@@ -1,0 +1,88 @@
+{
+  "before": {
+    "projection_version": 1,
+    "generation_id": "6d2de2cf97af4abdaf6159ab4e37a7f8",
+    "snapshot_id": "059db37db63bfb57cb389a4aae31c6de6d94e63e47469e147b128c2622c67758",
+    "source_revision": 26,
+    "target_revision": 26,
+    "evaluated_at": "2026-12-01T11:20:30.962949+00:00",
+    "evaluator_version": "delivery-readiness-evaluator/v13",
+    "freshness": "current",
+    "error_code": null
+  },
+  "after": {
+    "projection_version": 1,
+    "generation_id": "36a0c9e629054aa893a125f3a674701f",
+    "snapshot_id": "26808f5ca1e6bcd91d91cc53518f9600ea902add732191b0490726d35d30080e",
+    "source_revision": 27,
+    "target_revision": 27,
+    "evaluated_at": "2026-12-01T11:21:13.861357+00:00",
+    "evaluator_version": "delivery-readiness-evaluator/v13",
+    "freshness": "current",
+    "error_code": null
+  },
+  "spec_metrics": {
+    "implementation": {
+      "applicable": 7,
+      "counts_by_state": {
+        "conflict": 0,
+        "failed": 0,
+        "missing": 4,
+        "not_applicable": 0,
+        "partial": 0,
+        "satisfied": 3,
+        "stale": 0,
+        "unknown": 0,
+        "waived": 0
+      },
+      "known_counts": null,
+      "not_applicable": 0,
+      "percent": 42,
+      "reason_codes": [
+        "implementation_missing"
+      ],
+      "satisfied": 3,
+      "status": "known",
+      "total": 7,
+      "unit": "obligation",
+      "unknown": 0,
+      "unresolved": 4,
+      "waived": 0
+    },
+    "verification": {
+      "applicable": 7,
+      "counts_by_state": {
+        "conflict": 0,
+        "failed": 0,
+        "missing": 4,
+        "not_applicable": 0,
+        "partial": 0,
+        "satisfied": 3,
+        "stale": 0,
+        "unknown": 0,
+        "waived": 0
+      },
+      "known_counts": null,
+      "not_applicable": 0,
+      "percent": 42,
+      "reason_codes": [
+        "verification_dependency_pending"
+      ],
+      "satisfied": 3,
+      "status": "known",
+      "total": 7,
+      "unit": "obligation",
+      "unknown": 0,
+      "unresolved": 4,
+      "waived": 0
+    }
+  },
+  "delivery_gate": "blocked",
+  "records": 4,
+  "association": {
+    "actor_id": "author",
+    "actor_kind": "human",
+    "card_id": "test-card"
+  },
+  "replayed": true
+}

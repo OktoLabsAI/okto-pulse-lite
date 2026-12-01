@@ -2750,5 +2750,58 @@
         }
       }
     }
+  },
+  "current_installed_opt_in": {
+    "wheel": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/qa-r5-file-delta-1796067833145/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e"
+    },
+    "fixture": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/qa-r5-keyboard-deltas-1796087527009/a04-test-file-review/mcp-route-deltas/donly/ci-core-shards/installed-delivery-1362dd5a/seed-browser-pytest/test_inherited_br_promoted_ir_0/candidates.sqlite",
+      "sha256": "246ce89cbf552ca7ce5875d468b344a52de32e960128ad7894013c596f4e1e86"
+    },
+    "fixture_generation": {
+      "test_blob": "3f1e4581390ec8f846316921b3cac76b30aaa374",
+      "junit": {
+        "path": "inventory/evidence/changed-standard-replay/current-installed/native-pytest.xml",
+        "sha256": "63f4276a79fe7ecac5dc71a111be7359965a55c65d56528c27432e817f33bed9"
+      },
+      "browser_junit": {
+        "path": "inventory/evidence/changed-standard-replay/current-installed/native-browser.xml",
+        "sha256": "1cf341ac5c83610fedded4b1c422bd7977d1ed1558bec227051358d0be6d77c8"
+      },
+      "result": {
+        "path": "inventory/evidence/changed-standard-replay/current-installed/native-proof.json",
+        "sha256": "278bd1efe706be6b592afbc6b437608a1b42e98519cac606628d5aa74ded6fb7"
+      }
+    },
+    "selection": {
+      "path": "inventory/evidence/changed-standard-replay/current-installed/selection.json",
+      "sha256": "dafe40fa1b7e1022a7a06cfda1988ed8715bc25c6af500bb0f126705e879da3e"
+    },
+    "terminal": {
+      "path": "inventory/evidence/changed-standard-replay/current-installed/exit.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    "junit": {
+      "path": "inventory/evidence/changed-standard-replay/current-installed/junit.xml",
+      "sha256": "8dab6a1426d7dd11b6fb0b9a186e72bfd118adfc8b036fd6f50da540ec6c3563"
+    },
+    "test_log": {
+      "path": "inventory/evidence/changed-standard-replay/current-installed/pytest-output.txt",
+      "sha256": "d77e232d2e3603d7f5add71334212d5680450f50f795ad79113532902d7d9f0a"
+    },
+    "browser_junit": {
+      "path": "inventory/evidence/changed-standard-replay/current-installed/browser.xml",
+      "sha256": "83e4c17b575de625fc6eda20a62e37961bf7f9a2098cf3b24d16ed4afd6f9722"
+    },
+    "browser_log": {
+      "path": "inventory/evidence/changed-standard-replay/current-installed/browser-output.txt",
+      "sha256": "149e9323d7d4e40fd99c29ae8eb61c971aada167a040a920591072e09673cf9c"
+    },
+    "result": {
+      "path": "inventory/evidence/changed-standard-replay/current-installed/observations.json",
+      "sha256": "ea1f06f18f6127d7b5d08a5585415bee278f70f9de8917b4b65dff91ea87d631"
+    }
   }
 }

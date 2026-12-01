@@ -3,10 +3,12 @@
 from collections import Counter
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 from lite_baseline_inventory import tree_files
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit
+from verify_lite_wheel import verify_wheel_archive
 
 
 def verify_changed_standard_replay(root: Path, historical: dict, replay: dict) -> tuple[dict, set[tuple[str, str]]]:
@@ -82,11 +84,27 @@ def verify_installed_delivery_replay(root: Path, original: dict, replay: dict) -
     def read(proof: dict) -> dict:
         return json.loads(verify_file(root, proof).read_bytes())
 
-    release = json.loads((root / "inventory/r5-stage-creation-visual-pair.json").read_bytes())
-    kg = json.loads((root / "inventory/r5-kg-health-parity-probe-verification.json").read_bytes())
-    package = read(kg["qualified_replay"]["installed"]["observations"])["package"]
-    wheel = release["lite_wheel"]
-    source = release["lite_source_commit"]
+    if "wheel" in replay:
+        release = json.loads((root / "inventory/r5-final-runtime-file-deltas.json").read_bytes())
+        source = release["product_source"]
+        wheel = replay["wheel"]
+        require(wheel["sha256"] == release["wheel_sha256"], "The Delivery replay used a different release wheel")
+        with ZipFile(verify_file(root, wheel)) as archive:
+            package = verify_wheel_archive(archive, root)
+            record = package.pop("record_path")
+            package["installed_member_count"] = sum(
+                not entry.is_dir() and entry.filename != record for entry in archive.infolist()
+            )
+        package["wheel_sha256"] = wheel["sha256"]
+        verify_delivery_fixture_generation(root, replay["fixture_generation"])
+    else:
+        release = json.loads((root / "inventory/r5-stage-creation-visual-pair.json").read_bytes())
+        kg = json.loads((root / "inventory/r5-kg-health-parity-probe-verification.json").read_bytes())
+        package = read(kg["qualified_replay"]["installed"]["observations"])["package"]
+        wheel = release["lite_wheel"]
+        source = release["lite_source_commit"]
+        verify_file(root, wheel)
+        verify_file(root, replay["runner"])
     node = original["node"]
     paths = (
         node.partition("::")[0],
@@ -95,7 +113,6 @@ def verify_installed_delivery_replay(root: Path, original: dict, replay: dict) -
     )
     source_files, head = tree_files(source), tree_files("HEAD")
     require(all(source_files[path] == head[path] for path in paths), "The installed Delivery test sources changed")
-    verify_file(root, wheel)
     fixture = replay["fixture"]
     verify_file(root, fixture)
     require(read(replay["selection"]) == {
@@ -115,6 +132,23 @@ def verify_installed_delivery_replay(root: Path, original: dict, replay: dict) -
         ("installed-delivery.spec.ts", name): ["passed"] for name in original["browser_cases"]
     }, "The installed Delivery results differ from the original case selection")
     require(read(replay["terminal"]) == {"exit_code": 0}, "The installed Delivery replay process failed")
-    for artifact in ("test_log", "browser_log", "runner"):
+    for artifact in ("test_log", "browser_log"):
         verify_file(root, replay[artifact])
     return observations
+
+
+def verify_delivery_fixture_generation(root: Path, generation: dict) -> None:
+    path = "tests/test_native_verification_context.py"
+    node = f"{path}::test_inherited_br_promoted_ir_and_partial_work_remain_distinct[native_schema]"
+    require(generation["test_blob"] == tree_files("HEAD")[path][1],
+            "The native Delivery fixture test changed")
+    require(observe_junit(verify_file(root, generation["junit"])) == {junit_identity(node): ["passed"]},
+            "The native Delivery fixture did not pass")
+    browser = observe_junit(verify_file(root, generation["browser_junit"]))
+    require(browser == {
+        ("delivery-evidence.spec.ts", "native partial proof stays blocked in the read-only Spec rollup"): ["passed"],
+        ("delivery-evidence.spec.ts", "records authentic proof through the Card endpoint and reads it in the native interface"): ["passed"],
+    }, "The native Delivery fixture browser cases differ")
+    proof = json.loads(verify_file(root, generation["result"]).read_bytes())
+    require(proof["records"] == 4 and proof["delivery_gate"] == "blocked" and proof["replayed"] is True,
+            "The native Delivery fixture did not preserve the four expected records")

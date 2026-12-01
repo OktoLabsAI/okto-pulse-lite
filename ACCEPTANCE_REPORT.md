@@ -16,10 +16,14 @@ Corrections to the inherited REST and keyboard behavior are
 the same four gaps across the 425 tagged application routes.
 
 Every file referenced by the 92-row acceptance register is versioned in
-this checkout. Strict replay verification stops at a missing historical
-SQLite fixture for the installed Delivery browser test. The recorded
-browser results are versioned with their provenance.
-[Installed Delivery replay records](inventory/evidence/changed-standard-replay/installed/).
+this checkout. The current installed Delivery replay regenerated its
+synthetic SQLite fixture on D:. Both native browser cases and both
+installed browser cases passed. The wheel preserved four evidence records
+and added one human test record under `local-user`. The replay checked the
+fixture digest before and after the installed test. The historical result
+and its original digest remain recorded.
+[Current Delivery replay](inventory/evidence/changed-standard-replay/current-installed/) ·
+[Historical Delivery replay](inventory/evidence/changed-standard-replay/installed/).
 
 The hosted Core run recorded all 15,845 selected cases. It reported 15,803
 passes, 27 failures and 15 skips across eight jobs. The failures included

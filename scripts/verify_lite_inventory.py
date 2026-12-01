@@ -3849,8 +3849,9 @@ def verify_changed_test_replay(
         "fixture_sha256": installed["fixture"]["sha256"],
     })
     if verify_artifacts:
-        if "qualified_installed_opt_in" in report:
-            cases["installed_opt_in"] = verify_installed_delivery_replay(root, installed, report["qualified_installed_opt_in"])
+        qualified_installed = report.get("current_installed_opt_in", report.get("qualified_installed_opt_in"))
+        if qualified_installed:
+            cases["installed_opt_in"] = verify_installed_delivery_replay(root, installed, qualified_installed)
         else:
             verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
             for key in ("fixture", "test_log", "browser_log"):
