@@ -15,6 +15,12 @@ Corrections to the inherited REST and keyboard behavior are
 `UNDECIDED_BLOCKING` under DEFAULT KEEP. The current REST census found
 the same four gaps across the 425 tagged application routes.
 
+Every file referenced by the 92-row acceptance register is versioned in
+this checkout. Strict replay verification stops at a missing historical
+SQLite fixture for the installed Delivery browser test. The recorded
+browser results are versioned with their provenance.
+[Installed Delivery replay records](inventory/evidence/changed-standard-replay/installed/).
+
 The installed Board Config and Global Default tabs kept visible
 keyboard focus within the viewport at 320 and 390 CSS pixels. Enter
 activated the focused tab. Tab entered the panel, Shift+Tab returned

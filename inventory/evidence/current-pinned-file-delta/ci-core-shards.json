@@ -1,7 +1,7 @@
 {
   "scope": "Partition unchanged test modules across hosted runner disks while preserving every selected Core case.",
-  "workflow_source_commit": "2e088bf36d3b02ef080f2602209a8a4f51da210d",
-  "workflow_git_blob": "91382af1ad95af08a9f9f6753e46e1d36f37d568",
+  "workflow_source_commit": "dd4f3116dabcbade84680a3fe51657b5cec7785e",
+  "workflow_git_blob": "52adab584503e0094c0d34656ad209fc15c3a00a",
   "test_trees": {
     "upstream/core/tests": "0669be6990825fd9aee8705cbde8a61d58102942",
     "tests": "f42a6c355aa9ef323e5ee3b85d831e18dc5e4330"
@@ -78,8 +78,8 @@
   "community_arguments": [
     "tests"
   ],
-  "workflow_run_sha256": "4625b258fc13a9834abb04d529fc5c57002441bdcc76294bce252ebb83f84290",
-  "python_job_sha256": "a3085cbe0a76798b565dba80f3058a16c2ea556e71e8ccaf841a620d71e39cb8",
+  "workflow_run_sha256": "c8f06d8d194da3429c86f441c7c7da5e81ce2f0123e5efd803f043b5df6b4187",
+  "python_job_sha256": "bc79162ad205db4b78a9d651de8ff5bf71a66a718dce31736ff99c7c2ebc1013",
   "session_batches": {
     "same_modules_in_order_per_shard": true,
     "separate_session_directories": true,
@@ -87,20 +87,21 @@
     "continued_after_failed_batch": true,
     "reported_failed_batch_status": 7,
     "continued_after_failed_case": true,
+    "refinement_module_is_one_separate_command": true,
     "core_sessions_per_shard": [
       10,
       9,
       9,
       9,
-      9,
+      11,
       9,
       9,
       9
     ],
     "community_sessions": 1,
     "maximum_core_modules_per_session": 16,
-    "python_job_sha256": "a3085cbe0a76798b565dba80f3058a16c2ea556e71e8ccaf841a620d71e39cb8",
-    "workflow_run_sha256": "4625b258fc13a9834abb04d529fc5c57002441bdcc76294bce252ebb83f84290",
+    "python_job_sha256": "bc79162ad205db4b78a9d651de8ff5bf71a66a718dce31736ff99c7c2ebc1013",
+    "workflow_run_sha256": "c8f06d8d194da3429c86f441c7c7da5e81ce2f0123e5efd803f043b5df6b4187",
     "previous_disk_exhaustion_jobs": [
       "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434985",
       "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434890"
@@ -116,6 +117,17 @@
       "kg-cognitive-source-local": 11,
       "kg-global-local": 25,
       "kg-global-prefix-local": 21
+    },
+    "refinement_db_isolation": {
+      "hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522788",
+      "selector": "test_refinement_with_design_finishes_without_spec_candidate_approval",
+      "shared_session_predecessor": "upstream/core/tests/test_r4_imp4_gate_readiness.py",
+      "shared_session_failures": 1,
+      "shared_session_cases": 19,
+      "isolated_session_passes": 12,
+      "module_is_one_separate_command": true,
+      "shared_junit_sha256": "5bcd32cfc662d6354e10bebb101e0b32aa3d4430381f17126d5c84915ede428f",
+      "isolated_junit_sha256": "66a3e30512ae60cb9c8eccf4e92b504b0a80d890f953e46802f3b8e2447563c4"
     }
   }
 }
