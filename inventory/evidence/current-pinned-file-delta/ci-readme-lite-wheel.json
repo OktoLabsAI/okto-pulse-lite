@@ -25,5 +25,31 @@
     "wheel_sha256": "b6eba48bff0724f096831ab3869b3f86369b7565438512af5d3a61b3d79e569b",
     "installed_member_count": 1489
   },
-  "original_stores_used": false
+  "original_stores_used": false,
+  "external_checkout_smoke": {
+    "scope": "Ran the newly installed wheel outside the source tree on D: with the existing verified runtime dependency directory. That directory contains no Pulse distribution or package.",
+    "runner": "scripts/smoke_lite_wheel.py",
+    "runner_sha256": "f1ff121ee1ff88285c6eb63aa7f10e17f4ac9182c75a4fa3956e1779beffda0a",
+    "output_sha256": "cd6c97802395ab2259e31e5e4ae25719e29f26f8d94772e2af114f6de753313f",
+    "exit": 0,
+    "runtime": {
+      "html_sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "checks": {
+      "restart": true,
+      "init": true,
+      "cold_board_deletion_verified": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true
+    },
+    "backup_source_files": 1789
+  }
 }

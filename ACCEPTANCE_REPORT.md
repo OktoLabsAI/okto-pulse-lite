@@ -31,7 +31,11 @@ The wheel rebuilt and installed successfully with that README. Its 1,485
 package members matched the qualified payload byte for byte. The rebuild
 changed `METADATA` and `RECORD`, leaving the metadata headers intact.
 The F16 closure audit checked 9,891 ownership rows and returned zero
-findings.
+findings. The rebuilt wheel also passed a replay outside the checkout on
+D: using the verified dependency directory. The replay checked all 19
+MCP tools and eight resources, the packaged UI and REST, restart, and full
+backup and restore. It verified refusal of a disposable unmarked store
+without modifying its database.
 [README and installed wheel comparison](inventory/evidence/current-pinned-file-delta/ci-readme-lite-wheel.json).
 
 The hosted Core run recorded all 15,845 selected cases. It reported 15,803
@@ -58,6 +62,13 @@ all four original browser cases. The three Readiness entry points
 passed locally, and all 27 Python case IDs in the module matched
 the previous CI collection.
 [Readiness selector evidence](inventory/evidence/current-pinned-file-delta/ci-readiness-portable-selector.json).
+
+The primary Ubuntu 24.04 run recorded all 15,845 Core case IDs,
+with 15,808 passes, 22 failures and 15 skips. SC19, SC20, SC21 and SC23
+passed on the hosted runner. The 22 failures comprise 21 graph cases
+reproduced on the pinned Core and SC24, whose retained Community wheel
+was unavailable to the runner.
+[Complete Core outcomes](inventory/evidence/current-pinned-file-delta/ci-core-complete-63e2b1aa.json).
 
 The original Ubuntu 24.04 Core shard 5 runner exhausted its disk.
 The smaller-session replay preserved all 1,946 case IDs and completed
@@ -137,8 +148,11 @@ continues to exercise the original fixture behavior.
 Local Readiness replays passed SC19, SC20, SC21, SC23 and SC24. The SC24
 replay verified the SHA of the retained Community 0.4.2 wheel and used
 the published Core 0.4.2 wheel in a disposable directory. The hosted runner
-still requires the retained Community artifact for that scenario.
-[Hosted test and replay evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
+still requires the retained Community artifact for that scenario. The
+Community wheel published as 0.4.2 on PyPI already uses schema 405. The
+SC24 predecessor requires schema 401 and the recorded wheel digest.
+[Hosted test and replay evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json) ·
+[Published wheel control](inventory/evidence/current-pinned-file-delta/ci-core-complete-63e2b1aa.json).
 
 The installed Board Config and Global Default tabs kept visible
 keyboard focus within the viewport at 320 and 390 CSS pixels. Enter
