@@ -1,0 +1,361 @@
+{
+  "acceptance": [
+    "A04",
+    "A68"
+  ],
+  "scope": "All 27 frontend unit test sources awaiting file review in the current pinned comparison.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "files": {
+    "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {
+      "id": "files:community:frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+      "authority": "K13/A62",
+      "baseline_blob": "ef4a5baae847d2974a3f2fa700fb070427e95f33",
+      "candidate_blob": "0f472c3c2630d3866427162a624a272316294b09",
+      "authorized_delta": "Add focus restoration to Refresh after confirming the existing Excalidraw import.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {
+      "id": "files:community:frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx",
+      "authority": "K13/A62",
+      "baseline_blob": "dbf41e23e0074ffd206b2a39e3d92ef3ac5afa3d",
+      "candidate_blob": "18fa56fe63c9e817cc58ecc23526ed59f0f83392",
+      "authorized_delta": "Assert the named import dialog, focus entry, Tab wrap, Escape and restoration to the opener.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": {
+      "id": "files:community:frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+      "authority": "M03/M08/R02/K06/A1-07/A16",
+      "baseline_blob": "8aed6d655450ee68ea15075b8e5a7b2997d6af17",
+      "candidate_blob": "4b80bf7ea08ca9129431e84fc8f538f8c67ab307",
+      "authorized_delta": "Assert first-template Lite defaults, persisted warning and off reviewer attribution, and Bug regression severity without dropping neighboring Board fields.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ],
+      "renamed_cases": {
+        "versions the independent reviewer policy in Global Default": "versions the reviewer attribution setting in Global Default"
+      }
+    },
+    "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": {
+      "id": "files:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx",
+      "authority": "A1-14/A62",
+      "baseline_blob": "8499d9e2e2c1e5875768e74320a5ddca717e9235",
+      "candidate_blob": "12d13fd6f2e54aa1afeb94736a6de40be92679a9",
+      "authorized_delta": "Add keyboard focus restoration and prove that editing Design System prose preserves structured tokens and rules.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": {
+      "id": "files:community:frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx",
+      "authority": "M02/M13/R03/R08/A1-01",
+      "baseline_blob": "0f286f6ec3209942ec39278876776e573c688fa7",
+      "candidate_blob": "2fe0fe7911d31691d3d82c6079b7dac3cce4eaf4",
+      "authorized_delta": "Check the current scoped discovery and evidence links when copying the agent workflow, the optional receipt guidance, and the exact selectable fallback after clipboard denial.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {
+      "id": "files:community:frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx",
+      "authority": "K01/K10/A62",
+      "baseline_blob": "5b36aebccafb03557e33350e8c9624726aeab1b2",
+      "candidate_blob": "34e3a053711e7b2166293eef34624c425ab668ae",
+      "authorized_delta": "Check that pausing a requested tour retains its current step and that resuming preserves focus on the Board control.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {
+      "id": "files:community:frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx",
+      "authority": "M03/M08/M13/A1-06",
+      "baseline_blob": "8d7ffbcf6ad8fef40802be254338b40c4a0d6a42",
+      "candidate_blob": "21888a3d7f94bf7daeaea6d43131d6606b7c8e38",
+      "authorized_delta": "Assert the authorized Review and Approved stages in the retained Refinement ambiguity guidance.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {
+      "id": "files:community:frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx",
+      "authority": "M02/M13/R08",
+      "baseline_blob": "c7dbf1d620980b35aa74b9d8e42cd096198a64a3",
+      "candidate_blob": "14e852925747f65fbf94730e2be8e1c6d3ee929e",
+      "authorized_delta": "Assert callable Lite knowledge tools and the preserved REST graph operations in the guide.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
+      "id": "files:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx",
+      "authority": "M02/M13/M14/R04/A1-13",
+      "baseline_blob": "9cec12228f4776049eacddc71071414d3d4bab5b",
+      "candidate_blob": "e10f128386a31019883ab152c3734fdb9e342387",
+      "authorized_delta": "Check read-only historical metric definitions, carried-forward Board overrides, the local Board policy, and current guide links.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ],
+      "renamed_cases": {
+        "opens semantic metric authoring and board-configuration guidance": "opens semantic metric history and board-configuration guidance"
+      }
+    },
+    "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {
+      "id": "files:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx",
+      "authority": "K06/M08/A1-06/A16",
+      "baseline_blob": "c426cc5ce3b3dbd092d0b1a45d46724272da1287",
+      "candidate_blob": "70e49cd34e52779a26d9c1bf3eca58ca64f6cc88",
+      "authorized_delta": "Keep quality viewable and show a disabled policy from the current Board, with no override action and no policy leakage from an unrelated Board.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ],
+      "renamed_cases": {
+        "keeps quality readable but removes the gate wrapper and skip control when the board gate is disabled": "shows the disabled board gate alongside quality without an override control"
+      }
+    },
+    "frontend/src/components/kanban/__tests__/CardModal.test.tsx": {
+      "id": "files:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx",
+      "authority": "M05/M08/R05/K01/A62",
+      "baseline_blob": "55b0bd19d373dee167efb374010887152f3fba62",
+      "candidate_blob": "9f2997dbbe08d4481fc002ae8a20fcd5d20f3878",
+      "authorized_delta": "Add focus restoration and transition using the recorded progress. Keep the upstream source path in the provenance fixture.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": {
+      "id": "files:community:frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx",
+      "authority": "K01/K06/M08/A16/A62",
+      "baseline_blob": "c9c882dd938f4cd8b8861cd2d515e2a0e652366b",
+      "candidate_blob": "b662b07fc481686e18af8fc12408a83e75c3ef51",
+      "authorized_delta": "Cover keyboard and accessible controls and recheck the current Board scenario limit on submit while preserving existing authoring cases.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx": {
+      "id": "files:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx",
+      "authority": "K01/A62/A68",
+      "baseline_blob": "fabde22a5df8670bade3b2e4c8035e221e2c9fcb",
+      "candidate_blob": "9638f504e53f230a7ffd6b1a8fbd67958323f783",
+      "authorized_delta": "Assert that opening the Card dialog pauses the retained readiness query and closing resumes it.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {
+      "id": "files:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx",
+      "authority": "M02/R08/K17/A62",
+      "baseline_blob": "afabf00c6ca921ee3fe0506c388c91b614de6c7b",
+      "candidate_blob": "84222c1fcc4cdc4738268085c72ae7c2701dcae0",
+      "authorized_delta": "Assert real REST and Lite tool destinations, application operation progress captions, and accessible opening of a cross-Board result.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": {
+      "id": "files:community:frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx",
+      "authority": "M13/K10/A62",
+      "baseline_blob": "8ca15ca25a7a42f0f3ef794d3604bf956abd4abf",
+      "candidate_blob": "45c7f63c7c4ad040647bf5d85599d101430fe479",
+      "authorized_delta": "Keep schema guidance visible and verify that nested Help isolates graph hotkeys and returns focus after Escape.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": {
+      "id": "files:community:frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx",
+      "authority": "K01/K09/A62",
+      "baseline_blob": "c397386f5f64abd64884290ee3dfb40e29e2d507",
+      "candidate_blob": "829ada8d72e73d21fafea9d393582adc8c9758a7",
+      "authorized_delta": "Add keyboard and pointer controls for the existing sidebar, exact bounds, persistence and focus restoration.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/layout/Header.board-settings.test.tsx": {
+      "id": "files:community:frontend/src/components/layout/Header.board-settings.test.tsx",
+      "authority": "M08/M13/M14/R04/K06/A1-06/A1-07/A16/A62",
+      "baseline_blob": "32e042694b8eb8a071ab23ed46ea6d46e76b4f19",
+      "candidate_blob": "6291d74aaa73c0d96cd9be2bb667c418b682866e",
+      "authorized_delta": "Cover keyboard navigation and existing Header destinations, scoped Board tuning and historical settings retention alongside removal of legacy separation and role-editing controls.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ],
+      "renamed_cases": {
+        "persists agent self-answering through the existing board update flow": "preserves historical self-answering settings when another policy changes"
+      }
+    },
+    "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": {
+      "id": "files:community:frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx",
+      "authority": "K01/K06/A62",
+      "baseline_blob": "52ca86559d5e9d60eb45f27a6397bd18dee63565",
+      "candidate_blob": "037ba26979c0dfe9b9df60a8952ea99445555316",
+      "authorized_delta": "Verify accessible Board creation, Tab wrap, Escape, and focus restoration when creating the first Board removes its launcher.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {
+      "id": "files:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx",
+      "authority": "K01/K09/K14/A62",
+      "baseline_blob": "120a299094b17edebcabb950e9422817dbc1d455",
+      "candidate_blob": "4921194a7090a13ed9473662c04f6e7701ffab1c",
+      "authorized_delta": "Exercise the retained graph node drill-down with mocked node content, real dialog navigation, focus restoration and keyboard Back.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": {
+      "id": "files:community:frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx",
+      "authority": "K06/M08/A1-06/A16",
+      "baseline_blob": "219ed4acb239b8217f54561979ef5370c74ef9d6",
+      "candidate_blob": "8239346ece6ee3bbaa11b197276520a6fcfd0fd7",
+      "authorized_delta": "Show the disabled Board policy and the absence of an assessment for the current edition, with no override action.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ],
+      "renamed_cases": {
+        "hides the panel when the board policy is disabled": "shows the disabled board gate even when the current edition has no assessment"
+      }
+    },
+    "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": {
+      "id": "files:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx",
+      "authority": "M08/A16",
+      "baseline_blob": "229b2184a53de4bf5e7abc859c61aa950cd359bd",
+      "candidate_blob": "919b2334cc57fbcc0b1641505120a874acd64a47",
+      "authorized_delta": "Check native gate identity, reasons, revision and blocked, passed and skipped states across a corrected finding without exposing denied details.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ],
+      "renamed_cases": {
+        "shows exact references and current policy, then clears a corrected observation": "shows the exact references and keeps the gate visible through policy and finding changes"
+      }
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
+      "id": "files:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx",
+      "authority": "M06/K01/A62",
+      "baseline_blob": "4c3c43675ed0bbe0dc32c79773bbc3208b4944c6",
+      "candidate_blob": "6e516ec7b6bc2e135850448a578b069c0422c1d3",
+      "authorized_delta": "Cover Spec dialog focus and scenario disclosures, and verify adding a draft scenario during execution preserves the current snapshot and prior scenario.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
+      "id": "files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx",
+      "authority": "M08/A1-06",
+      "baseline_blob": "231c22530e052bd6f6d9405cd09dec478223464c",
+      "candidate_blob": "678db9cad08698c2a15a6155bb70a41c5c7c7101",
+      "authorized_delta": "Confirm the native Spec validation blocker is described independently of completed dependency checks.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx": {
+      "id": "files:community:frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+      "authority": "M08/K06/A16/A1-06",
+      "baseline_blob": "1c82fefb45ccc37098762052ee6aa0fb3d1d741c",
+      "candidate_blob": "f53d4b0dbbaac0572311af910de6c7243c129dfe",
+      "authorized_delta": "Check explanations for disabled policies, recorded exceptions and not-applicable planning gates.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
+      "id": "files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx",
+      "authority": "M07",
+      "baseline_blob": "1c3ed82afb47dde71dfc9e7e21cc3da5aa37a3df",
+      "candidate_blob": "6473341c20de6c3608e3c6383b412b7df59b2e63",
+      "authorized_delta": "Verify the retained corrective Bug link, its direction and declared source are visible in lineage.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {
+      "id": "files:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx",
+      "authority": "K03/A1-11/A27/A62",
+      "baseline_blob": "6460b6472456a2d9a6e43e21fc8b3851ed6d2188",
+      "candidate_blob": "9ac7eada67715a2e81302c14a32cfa7e612de66f",
+      "authorized_delta": "Exercise the real lineage selection handler with mocked React Flow keyboard events and preserve opening the selected Card detail.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ]
+    },
+    "frontend/src/hooks/useBoardRuntimeActivation.test.tsx": {
+      "id": "files:community:frontend/src/hooks/useBoardRuntimeActivation.test.tsx",
+      "authority": "K01/M11/A62",
+      "baseline_blob": "78b2707c03763500b14f4e21f1814135e322ea6d",
+      "candidate_blob": "a54fb6bf3c4d1c014029cdca1eb9300fe2340eef",
+      "authorized_delta": "Verify the new bounded busy retry window, later recovery, one shared request, and separate typed exhaustion and unavailability.",
+      "replays": [
+        "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml"
+      ],
+      "renamed_cases": {
+        "exhausts typed busy after three attempts and reports it separately from unavailable": "exhausts typed busy after four attempts and reports it separately from unavailable"
+      }
+    }
+  },
+  "packaged_sources": {},
+  "replays": [
+    {
+      "runner": "vitest",
+      "passed": 552,
+      "files": {
+        "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": "0f472c3c2630d3866427162a624a272316294b09",
+        "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": "18fa56fe63c9e817cc58ecc23526ed59f0f83392",
+        "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": "4b80bf7ea08ca9129431e84fc8f538f8c67ab307",
+        "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": "12d13fd6f2e54aa1afeb94736a6de40be92679a9",
+        "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": "2fe0fe7911d31691d3d82c6079b7dac3cce4eaf4",
+        "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": "34e3a053711e7b2166293eef34624c425ab668ae",
+        "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": "21888a3d7f94bf7daeaea6d43131d6606b7c8e38",
+        "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": "14e852925747f65fbf94730e2be8e1c6d3ee929e",
+        "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": "e10f128386a31019883ab152c3734fdb9e342387",
+        "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": "70e49cd34e52779a26d9c1bf3eca58ca64f6cc88",
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": "9f2997dbbe08d4481fc002ae8a20fcd5d20f3878",
+        "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": "b662b07fc481686e18af8fc12408a83e75c3ef51",
+        "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx": "9638f504e53f230a7ffd6b1a8fbd67958323f783",
+        "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": "84222c1fcc4cdc4738268085c72ae7c2701dcae0",
+        "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": "45c7f63c7c4ad040647bf5d85599d101430fe479",
+        "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": "829ada8d72e73d21fafea9d393582adc8c9758a7",
+        "frontend/src/components/layout/Header.board-settings.test.tsx": "6291d74aaa73c0d96cd9be2bb667c418b682866e",
+        "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": "037ba26979c0dfe9b9df60a8952ea99445555316",
+        "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": "4921194a7090a13ed9473662c04f6e7701ffab1c",
+        "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": "8239346ece6ee3bbaa11b197276520a6fcfd0fd7",
+        "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": "919b2334cc57fbcc0b1641505120a874acd64a47",
+        "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": "6e516ec7b6bc2e135850448a578b069c0422c1d3",
+        "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": "678db9cad08698c2a15a6155bb70a41c5c7c7101",
+        "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx": "f53d4b0dbbaac0572311af910de6c7243c129dfe",
+        "frontend/src/components/traceability/LineagePathsPanel.test.tsx": "6473341c20de6c3608e3c6383b412b7df59b2e63",
+        "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": "9ac7eada67715a2e81302c14a32cfa7e612de66f",
+        "frontend/src/hooks/useBoardRuntimeActivation.test.tsx": "a54fb6bf3c4d1c014029cdca1eb9300fe2340eef"
+      },
+      "junit": {
+        "path": "inventory/evidence/frontend-test-file-deltas/pending-frontend.xml",
+        "sha256": "6cf99beffc3291104bacc8608a91031f213684a612eee44c1d6a6ee42e43a76d"
+      },
+      "original_junit_sha256": "29b10ff42d4189fba3a612202c8199346d6cea97e49f871ce486a533495b07ea"
+    }
+  ],
+  "installed_replay_references": [
+    {
+      "path": "inventory/r5-board-activation-retry-verification.json",
+      "sha256_lf": "a3636000e4fbaca24a692feb76def978d9520f642c7d9aecc70cf5b48b64341e"
+    },
+    {
+      "path": "inventory/r5-task-threshold-labels-verification.json",
+      "sha256_lf": "dc892937b7955bcc242a6a480bf47e3af476fe75133970ba26f0378afbe69084"
+    },
+    {
+      "path": "inventory/r5-board-qa-policy-verification.json",
+      "sha256_lf": "160d258cdfaafb750b0b224e291791b28ed8e54c7c1b7507d635946c61ee17f8"
+    },
+    {
+      "path": "inventory/r5-guideline-metric-file-deltas.json",
+      "sha256_lf": "e5e6b60d9d323fcd354e4a5910bfb4891b030cf517b72f8d254623f1cef62a30"
+    }
+  ]
+}

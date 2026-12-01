@@ -23,6 +23,7 @@ GRAPH_AND_PLANNING = "inventory/r5-graph-planning-file-deltas.json"
 NATIVE_DELIVERY = "inventory/r5-native-delivery-test-file-deltas.json"
 LIFECYCLE_DELIVERY = "inventory/r5-lifecycle-review-file-deltas.json"
 MERMAID_AND_CREDENTIALS = "inventory/r5-mermaid-credential-file-deltas.json"
+FRONTEND_TESTS = "inventory/r5-frontend-test-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -40,6 +41,7 @@ FILE_REPORTS = (
     NATIVE_DELIVERY,
     LIFECYCLE_DELIVERY,
     MERMAID_AND_CREDENTIALS,
+    FRONTEND_TESTS,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -100,6 +102,7 @@ def verify_release_identity(root, proof):
 
 
 def verify_passing_replays(root, replays, tree):
+    case_names = {}
     for evidence in replays:
         runner = evidence["runner"]
         cases = ElementTree.parse(verify_file(root, evidence["junit"])).findall(".//testcase")
@@ -113,14 +116,34 @@ def verify_passing_replays(root, replays, tree):
             modules = {path.removeprefix("frontend/") for path in evidence["files"]}
         require(len(modules) == len(evidence["files"]), f"Ambiguous {runner} replay sources")
         observed = set()
+        names = defaultdict(set)
         for case in cases:
             owner = case.attrib["classname"]
             matches = {module for module in modules if owner == module
                        or (runner == "pytest" and owner.startswith(module + "."))}
             require(len(matches) == 1, f"Unexpected {runner} test module: {owner}")
             observed.update(matches)
+            module, = matches
+            names[module].add(case.attrib["name"])
         require(observed == modules and all(tree[path][1] == blob for path, blob in evidence["files"].items()),
                 f"{runner} replay sources changed")
+        case_names[evidence["junit"]["path"]] = names
+    return case_names
+
+
+def verify_frontend_test_renames(receipts, case_names):
+    renamed = {path: receipt for path, receipt in receipts.items() if receipt.get("renamed_cases")}
+    blobs = read_blobs({receipt[key] for receipt in renamed.values() for key in ("baseline_blob", "candidate_blob")})
+    for path, receipt in renamed.items():
+        before = blobs[receipt["baseline_blob"]].decode()
+        after = blobs[receipt["candidate_blob"]].decode()
+        module = path.removeprefix("frontend/")
+        passed = {name.rsplit(" > ", 1)[-1] for replay in receipt["replays"]
+                  for name in case_names[replay].get(module, ())}
+        for original, replacement in receipt["renamed_cases"].items():
+            require(f"it('{original}'" in before and f"it('{original}'" not in after
+                    and f"it('{replacement}'" not in before and f"it('{replacement}'" in after
+                    and replacement in passed, f"Missing executed frontend test rename: {path} ({replacement})")
 
 
 def verify_reviewer_recheck(root, report):
@@ -141,7 +164,7 @@ def verify_reviewer_recheck(root, report):
 def verify_packaged_file_review(root, report, deltas):
     verify_release_identity(root, report)
     tree = tree_files("HEAD")
-    verify_passing_replays(root, report["replays"], tree)
+    case_names = verify_passing_replays(root, report["replays"], tree)
     suites = {suite["junit"]["path"]: suite for suite in report["replays"]}
     require(suites and len(suites) == len(report["replays"]), "Duplicate packaged file replays")
     files = report["files"]
@@ -179,6 +202,7 @@ def verify_packaged_file_review(root, report, deltas):
                 f"Test failure observation has no matching replay: {path}")
     for outcome in report.get("behavior_observations", []):
         verify_file(root, outcome)
+    verify_frontend_test_renames(files, case_names)
 
 
 def build_file_review_index(root: Path, matrix):
@@ -197,7 +221,7 @@ def build_file_review_index(root: Path, matrix):
         if relative == PACKAGED_GUIDES:
             verify_reviewer_recheck(root, reviewed)
         if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
-                        LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS}:
+                        LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS}:
             verify_packaged_file_review(root, reviewed, deltas)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
