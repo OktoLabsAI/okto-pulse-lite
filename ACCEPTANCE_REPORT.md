@@ -21,6 +21,19 @@ SQLite fixture for the installed Delivery browser test. The recorded
 browser results are versioned with their provenance.
 [Installed Delivery replay records](inventory/evidence/changed-standard-replay/installed/).
 
+The hosted Core run recorded all 15,845 selected cases. It reported 15,803
+passes, 27 failures and 15 skips across eight jobs. The failures included
+21 graph health admission cases, four Readiness frontend setup failures,
+one missing predecessor wheel and one shared SQLite fixture failure.
+Frontend tests, the installed wheel and the Docker image passed.
+[Hosted run](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785).
+
+Local Readiness replays passed SC19, SC20, SC21, SC23 and SC24. The SC24
+replay verified the SHA of the retained Community 0.4.2 wheel and used
+the published Core 0.4.2 wheel in a disposable directory. The hosted runner
+still requires the retained Community artifact for that scenario.
+[Hosted test and replay evidence](inventory/evidence/current-pinned-file-delta/ci-core-shards.json).
+
 The installed Board Config and Global Default tabs kept visible
 keyboard focus within the viewport at 320 and 390 CSS pixels. Enter
 activated the focused tab. Tab entered the panel, Shift+Tab returned
