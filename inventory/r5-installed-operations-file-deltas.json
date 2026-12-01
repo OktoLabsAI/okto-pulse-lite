@@ -1,0 +1,355 @@
+{
+  "scope": "Tagged-to-release review of installed recovery, distribution, startup and relational boundaries.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "9f62a48fe9ee3addf8c66648ed7103a031d982c1",
+  "standard_marker": "not e2e and not stress",
+  "raw_replay_environment": "The Lite wheel, package dependencies, test data, caches and temporary paths were on D:.",
+  "installed_operations": {
+    "installed_release": [
+      {
+        "path": "inventory/evidence/installed-operations-file-deltas/installed-release-1.json",
+        "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+      },
+      {
+        "path": "inventory/evidence/installed-operations-file-deltas/installed-release-2.json",
+        "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+      }
+    ],
+    "runtime_matrix": {
+      "path": "inventory/evidence/installed-operations-file-deltas/runtime-matrix.json",
+      "sha256": "1e90b4d2bd19d9679daf8ef2cc95429af6d02bc5045a3655f09dbf5dfd71241f"
+    },
+    "offline_smoke": {
+      "path": "inventory/evidence/installed-operations-file-deltas/offline-preservation-smoke.json",
+      "sha256": "52761f1036661b2149cf33eca345b37ef0d94df5fca39af6765ca52a8fdba7f1"
+    }
+  },
+  "recovery_replay_note": "The initial campaign passed seven cases. The hard-kill path guard required the expected disposable directory name. The unchanged case passed in a fresh campaign using that directory and the identical wheels.",
+  "raw_observations": {
+    "distribution-contracts": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "raw_junit_sha256": "d7576e51ee5ee7b9727b19e5ef2b855fe70c6f82ece53b044a04ea2c5aae8308",
+      "passed": 29,
+      "campaign": "not e2e and not stress"
+    },
+    "core-distribution-contracts": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "raw_junit_sha256": "3be0b8f8caecd41e8ad78437f778043e9a02a7f51434ace11f574379b5337cb9",
+      "passed": 21,
+      "campaign": "not e2e and not stress"
+    },
+    "runtime-boundary-rest": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "raw_junit_sha256": "98f31ae4cc682688cf4bc2ff8d24a0729cc87bd1843731df0529c02e665321a5",
+      "passed": 34,
+      "campaign": "not e2e and not stress"
+    },
+    "runtime-boundary-targeted": {
+      "test_source": "9888dc94768211140b8cca05be35357a89ecb9bf",
+      "raw_junit_sha256": "a4ad199c33dc5486209077a33f0d8aec7053babb3bf608dff093890760e20aa7",
+      "passed": 19,
+      "campaign": "not e2e and not stress"
+    },
+    "installed-recovery": {
+      "test_source": "4c24b141008b1a323a10dc0877c24fe8cfe63050",
+      "raw_junit_sha256": "cad68766f004df39d6bc53d2ff46746a6ebf5402acc503d160d2497653d0bdb4",
+      "passed": 7,
+      "campaign": "installed e2e"
+    },
+    "installed-recovery-hard-kill": {
+      "test_source": "9888dc94768211140b8cca05be35357a89ecb9bf",
+      "raw_junit_sha256": "12cefba071e59ea53ac6d6c778fe66a96591daa15d681e52f989a0c46e8e3149",
+      "passed": 1,
+      "campaign": "installed e2e"
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/installed-operations-file-deltas/distribution-contracts.xml",
+        "sha256": "4c2977f3ca4a969f06fc7d1af1c659137489fb196ddcbe1f7914988dd4b8c448"
+      },
+      "passed": 29,
+      "files": {
+        "tests/test_af21_core_import_boundary.py": "d192bdbdc29c3e04c81003b97fdc51424a9bf53c",
+        "tests/test_r05e_imp2_community_preservation.py": "5d2f26063ce2cf4808c0a5ec39196b2aff81a0f8",
+        "tests/test_r15b_community_smoke_evidence.py": "4392862352a59182258be9d68dcbe98106d4e60b",
+        "tests/test_release_projection_oracle.py": "0e72f866bddae6e584ff7f40032ba42adae21add"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/installed-operations-file-deltas/core-distribution-contracts.xml",
+        "sha256": "302c3fd2e8ac9c771e2fe9bb69816d21fa8b12f781b0d1a06288e58ef5d7403c"
+      },
+      "passed": 21,
+      "files": {
+        "upstream/core/tests/test_delivery_readiness_errors.py": "7bd1cc066e4b8557f685bfad0a87fbe1439f9727",
+        "upstream/core/tests/test_public_contract_manifest.py": "5cf32a6faefd7a08f67ac5201c8907121399e352",
+        "upstream/core/tests/test_retired_kg_cli_contracts.py": "deca34256fa864c750135aa2d4d3341367be5fce"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/installed-operations-file-deltas/runtime-boundary-rest.xml",
+        "sha256": "7e5026d5ed8b1c1249ada3d181d5fe095010c202d295f67309ddda91f26ace9d"
+      },
+      "passed": 34,
+      "files": {
+        "tests/test_application_persistence_adapter.py": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+        "tests/test_lite_mcp_projects.py": "c89500a10d5ef1a026d298947e0b286a3f8655ba",
+        "tests/test_r08a_mcp_auth_adapter.py": "2c5b323e02371190a1a6bbbc39b54fcb6dd7fb5a",
+        "tests/test_rest_board_scope_hardening.py": "ea29cf2762ba7d5817fc764b50e7b84c9463ae10",
+        "tests/test_uow_begin_write_by_http_method.py": "2614a2a17ce2a9ad159f6ed800f6b425395f0aba"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/installed-operations-file-deltas/runtime-boundary-targeted.xml",
+        "sha256": "5ebe644d4e2a094eb4f606df894e13e689d829b4c0f22e880b6a0a255c32ef55"
+      },
+      "passed": 19,
+      "files": {
+        "tests/test_agent_card_dependencies_rest.py": "addba18af680f119720e6cc1b321ac5d8442fbc1",
+        "tests/test_attachment_storage_compensation.py": "25af9a103510b34c0d1db6ec7aee6decaab5f6c4",
+        "tests/test_mcp_admission_control.py": "7eef3f6ba156168cf016681fd6bead62a51a160c",
+        "tests/test_release_artifact_gate.py": "ccb17b33acb1828f852dd7b086b9ecafbbe2c029"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/installed-operations-file-deltas/installed-recovery.xml",
+        "sha256": "7d044eb73686eeb5095807c81e58869fa78c222a80df24d0b0fe8e849fdbd121"
+      },
+      "passed": 7,
+      "files": {
+        "tests/test_global_discovery_recovery_installed_e2e.py": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/installed-operations-file-deltas/installed-recovery-hard-kill.xml",
+        "sha256": "f37b264a8a1af1ead65ed283982b81ee4c22fc4780e15a9eecb65f70122e3002"
+      },
+      "passed": 1,
+      "files": {
+        "tests/test_global_discovery_recovery_installed_e2e.py": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml",
+        "sha256": "563637b8505fa5a2239587f50cef1ef2ef5a186fa97cc7f425f3bac340a7ff7f"
+      },
+      "passed": 19,
+      "files": {
+        "tests/test_lite_bug_regression.py": "bab331b4d1f730578fb5a4d73e63fcbfb4990195",
+        "tests/test_lite_completion.py": "0db8225ccb657fe36aa332e2c63ef1467db188d7",
+        "tests/test_lite_quality_assessment_transport.py": "ba75fd495d1b7c0c0c3e179fa0ca74a9ddf247d3",
+        "tests/test_structured_spec_transport.py": "f08819a22f419cb0acfb2a48aa0ee3d219d3d83e"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml",
+        "sha256": "02f2aa544c7b30c66dc0727520656bb422183aec5b5257ab01f3e0d13747a146"
+      },
+      "passed": 8,
+      "files": {
+        "tests/test_lite_guideline_migration.py": "73ea700c341ecbfeb73adb3e1b75c600c019a923",
+        "tests/test_lite_mcp_spec_evaluations.py": "ed10f1a17aefb61ec47c6dc1e68e635da0d6c55f",
+        "tests/test_lite_validation_transport.py": "3dd7e1a742e637b634713490e009a222b0019c8b",
+        "tests/test_skb_b04_guideline_lifecycle_persistence.py": "63fd6ef69505b40d6f4038d5adef52aefba420ba",
+        "tests/test_skb_b12_guideline_import_export_persistence.py": "82cdd6c33b0850ed6a39493d136e379aa4a5cdfd"
+      }
+    }
+  ],
+  "packaged_sources": {
+    "src/pulse_lite/adapters/adapter_provenance.py": {
+      "wheel_member": "pulse_lite/adapters/adapter_provenance.py",
+      "sha256_lf": "521b2a5e05f1309d8922fc4ee28365a1e1e6f2b13f0bba4533a98aff665bfffa"
+    },
+    "src/core/application/boundary/public_contract_manifest.py": {
+      "wheel_member": "core/application/boundary/public_contract_manifest.py",
+      "sha256_lf": "623c7806e054a0c7b37d9643d490746f54967bc6a8d521e014021e699d407aeb"
+    },
+    "src/pulse_lite/adapters/relational_application.py": {
+      "wheel_member": "pulse_lite/adapters/relational_application.py",
+      "sha256_lf": "f3df6817524875a13e823317159855e683ab37dd6f773b86cd49833a2af0dc9e"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_unit_of_work.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_unit_of_work.py",
+      "sha256_lf": "9dd303f6406ece9e10fe2e8f541da0daf248a556d05b154139d3c6cbfe082fcb"
+    },
+    "src/pulse_lite/api/boards.py": {
+      "wheel_member": "pulse_lite/api/boards.py",
+      "sha256_lf": "522a71277cfa0424cfe2d0f2a2a42a7a68b0f7ddeac0feb6afb30d8673bba943"
+    },
+    "src/pulse_lite/main.py": {
+      "wheel_member": "pulse_lite/main.py",
+      "sha256_lf": "53df387eb53367fff8c2409afb8420c9285611e563a9872f1fb6db15de9adfc2"
+    }
+  },
+  "installed_replay_references": [],
+  "files": {
+    "scripts/r05e_community_preservation_smoke.py": {
+      "id": "files:community:scripts/r05e_community_preservation_smoke.py",
+      "authority": "M01/M02/K17/R07/R08",
+      "baseline_blob": "906c9f8f6a80dac17ab7f533ce4a6c58a30fa557",
+      "candidate_blob": "f5f9f0bb45ec16693b01c1b7f2b965e9b7493ded",
+      "authorized_delta": "Run the offline preservation smoke against the active package roots and verify the Lite public catalog alongside the preserved native operations.",
+      "review": "The offline smoke resolves the installed package roots, restores environment and runtime state, verifies native operations, and in Lite verifies the separate public tool and resource catalogs.",
+      "cases": [
+        "tests/test_r05e_imp2_community_preservation.py::test_community_functional_preservation_offline",
+        "tests/test_r05e_imp2_community_preservation.py::test_json_evidence_defaults_to_loaded_release_versions"
+      ],
+      "replays": [
+        "inventory/evidence/installed-operations-file-deltas/distribution-contracts.xml"
+      ]
+    },
+    "scripts/release_runtime_matrix_probe.py": {
+      "id": "files:community:scripts/release_runtime_matrix_probe.py",
+      "authority": "M01/K17/R07",
+      "baseline_blob": "5190a06ec685f26becd31c37eabd85608349878b",
+      "candidate_blob": "d1fa10ed2ad84cce9d30670886f45e3cbf5e46d8",
+      "authorized_delta": "Run the same SQLite and projection release matrix against the active Lite or legacy package roots.",
+      "review": "The installed release matrix resolves the module roots of the monorepo or tagged paired edition and continues to verify isolated schema init, crash recovery, and native graph projection.",
+      "cases": [
+        "tests/test_release_projection_oracle.py::test_release_projection_fingerprint_covers_all_active_set_families",
+        "tests/test_release_projection_oracle.py::test_release_projection_oracle_runs_with_current_worker_contract"
+      ],
+      "replays": [
+        "inventory/evidence/installed-operations-file-deltas/distribution-contracts.xml"
+      ]
+    },
+    "src/core/application/boundary/public_contract_manifest.py": {
+      "id": "files:core:src/okto_pulse/core/application/boundary/public_contract_manifest.py",
+      "authority": "M01/M02/R07/R08/K17",
+      "baseline_blob": "d6e29c8d4db6dba2b899b5f79069bcb59f4a35b4",
+      "candidate_blob": "3cd0ea625499991e0b1effda06fc3f32028d14bb",
+      "authorized_delta": "Declare individual native graph, validation, Knowledge and Card contracts used by retained REST and Lite workflows.",
+      "review": "The Core contract explicitly lists the retained transport's typed KG, graph, policy and coverage dependencies. Exact and descendant resolution stay package-safe.",
+      "cases": [
+        "tests/test_af21_core_import_boundary.py::test_af42_full_inventory_classifies_every_core_import",
+        "tests/test_af21_core_import_boundary.py::test_public_allowlist_is_sourced_from_installed_core_manifest",
+        "upstream/core/tests/test_public_contract_manifest.py::test_public_contract_manifest_is_stable_unique_and_package_safe",
+        "upstream/core/tests/test_public_contract_manifest.py::test_public_contract_resolution_is_exact_or_descendant_only"
+      ],
+      "replays": [
+        "inventory/evidence/installed-operations-file-deltas/core-distribution-contracts.xml",
+        "inventory/evidence/installed-operations-file-deltas/distribution-contracts.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/adapter_provenance.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/adapter_provenance.py",
+      "authority": "M01/M02/R07/R08/K17",
+      "baseline_blob": "7a1708db70889fde236076a3baba82b90412bc33",
+      "candidate_blob": "070ecdb7d0d257e69992bd08ccd541f1e1c4f701",
+      "authorized_delta": "Audit the relocated adapter and match the precise public contracts used by retained REST and Lite workflows.",
+      "review": "The edition audit resolves the transplanted package root and publishes the exact Core symbols consumed by preserved REST operations. The boundary checks still detect unknown private imports.",
+      "cases": [
+        "tests/test_af21_core_import_boundary.py::test_af42_full_inventory_classifies_every_core_import",
+        "tests/test_af21_core_import_boundary.py::test_boundary_audits_scan_the_lite_package_and_preserve_private_import_checks",
+        "tests/test_af21_core_import_boundary.py::test_public_allowlist_is_sourced_from_installed_core_manifest",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_new_private_core_import_fails_closed"
+      ],
+      "replays": [
+        "inventory/evidence/installed-operations-file-deltas/distribution-contracts.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/relational_application.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/relational_application.py",
+      "authority": "M14/R04",
+      "baseline_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+      "candidate_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+      "authorized_delta": "Resolve the local operator without inherited agent policy and retain preset records.",
+      "review": "The local operator receives the edition's effective permission projection. The Lite authenticator can omit the legacy role payload while keeping the native identity checks. The optional completion store is wired only by Lite composition.",
+      "cases": [
+        "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+        "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state",
+        "tests/test_r08a_mcp_auth_adapter.py::test_ts_5f381019_inactive_agent_returns_none",
+        "tests/test_r08a_mcp_auth_adapter.py::test_ts_5f381019_invalid_key_returns_none",
+        "tests/test_r08a_mcp_auth_adapter.py::test_ts_75846b3a_valid_key_authenticates_without_touching_last_used"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/delivery-native-side.xml",
+        "inventory/evidence/installed-operations-file-deltas/runtime-boundary-rest.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_unit_of_work.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py",
+      "authority": "M02/M03/M08/M10/M11/K15",
+      "baseline_blob": "0a476a04f1336351bdfcbb0113c84ba653ba79f6",
+      "candidate_blob": "054b10303b6a0d86fcb5393667c034ea7415a7d2",
+      "authorized_delta": "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction. Give the Board overview adapter access to the current read snapshot. Preserve only the native denial audit after a critical action rolls back.",
+      "review": "One native transaction owns projection and store wiring, revision materialization, and the critical-context denial audit. Interrupted attachment mutations retain committed rows and clean up unowned files.",
+      "cases": [
+        "tests/test_attachment_storage_compensation.py::test_restore_is_idempotent_and_refuses_to_clobber",
+        "tests/test_attachment_storage_compensation.py::test_save_publishes_atomically_and_cleans_failed_temporary",
+        "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history",
+        "tests/test_uow_begin_write_by_http_method.py::test_begin_write_is_idempotent_and_noop_inside_active_transaction",
+        "tests/test_uow_begin_write_by_http_method.py::test_ts6_write_methods_emit_begin_immediate_once_before_handler"
+      ],
+      "replays": [
+        "inventory/evidence/installed-operations-file-deltas/runtime-boundary-rest.xml",
+        "inventory/evidence/installed-operations-file-deltas/runtime-boundary-targeted.xml",
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml"
+      ]
+    },
+    "src/pulse_lite/api/boards.py": {
+      "id": "files:community:src/okto_pulse/community/api/boards.py",
+      "authority": "M01/M02/M14/R08/K15/K17",
+      "baseline_blob": "29d160b2db21813712c1ac6e2b279500f3c73279",
+      "candidate_blob": "2ce62ee1a23e25cdd95736895b0196c9b0dbef0c",
+      "authorized_delta": "Preserve native Card dependency readiness for an assigned Board agent.",
+      "review": "A closed typed REST operation exposes the native Card prerequisite and dependent projections under exactly the authenticated agent's assigned Board.",
+      "cases": [
+        "tests/test_agent_card_dependencies_rest.py::test_agent_card_dependencies_match_native_and_stay_on_assigned_board"
+      ],
+      "replays": [
+        "inventory/evidence/installed-operations-file-deltas/runtime-boundary-targeted.xml"
+      ]
+    },
+    "src/pulse_lite/main.py": {
+      "id": "files:community:src/okto_pulse/community/main.py",
+      "authority": "M11/M12/M14",
+      "baseline_blob": "f387b5e7e57d139755b7a64a29dad6c39dd9eda4",
+      "candidate_blob": "39712d3b04ffda2c0ff4259e33336100aa0a8646",
+      "authorized_delta": "Bootstrap the initial Board and Global Discovery graphs under Lite data-home ownership and compose active-key authentication for local MCP and the bounded Code Evidence REST operations.",
+      "review": "Initial startup claims a disposable Lite home, completes the seeded Board and global graph before readiness, and serves the closed Lite MCP catalog with the same API/UI dispatch and bounded admission.",
+      "cases": [
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_grafx_candidate_materializes_board_and_global_routes",
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_internal_recovery_and_public_dlq_retirement",
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http",
+        "tests/test_mcp_admission_control.py::test_admission_policy_is_closed_and_loads_community_settings_shape",
+        "tests/test_mcp_admission_control.py::test_dual_server_keeps_api_ui_app_outside_mcp_admission"
+      ],
+      "replays": [
+        "inventory/evidence/installed-operations-file-deltas/installed-recovery.xml",
+        "inventory/evidence/installed-operations-file-deltas/runtime-boundary-targeted.xml"
+      ]
+    },
+    "tests/test_global_discovery_recovery_installed_e2e.py": {
+      "id": "files:community:tests/test_global_discovery_recovery_installed_e2e.py",
+      "authority": "M01/M02/M11/R07/R08",
+      "baseline_blob": "7b15818237f9a8f038f35b9b50abf233ef10cb35",
+      "candidate_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+      "authorized_delta": "Qualify the single Lite wheel and the explicit Grafx artifact. Exercise native recovery and verify the 19 tools and eight guides over public MCP.",
+      "review": "Checks the installed Lite and Grafx artifacts, public recovery catalog, internal recovery and both terminal-input failures. The disposable server hard-kill case verifies same-run adoption, exactly-once crash charging, and completion.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/installed-operations-file-deltas/installed-recovery-hard-kill.xml",
+        "inventory/evidence/installed-operations-file-deltas/installed-recovery.xml"
+      ]
+    }
+  }
+}

@@ -24,8 +24,25 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 778 files to strict or scoped source
-reviews. The broader review remains open for 42 files.
+approved matrix. It links 802 files to strict or scoped source
+reviews. The broader review remains open for 18 files.
+The installed operations review covers nine files and 111 cases on D:.
+All eight cases for the installed recovery suite passed. The hard-kill
+case used a fresh disposable campaign with the required directory name
+and verified same-run adoption, exactly-once crash charging, and
+completion. The standalone installed tests also verified concurrent
+SQLite initialization, crash recovery, preservation of incompatible
+store bytes and sidecars, and deterministic graph projection parity.
+[Installed operations evidence](inventory/r5-installed-operations-file-deltas.json).
+
+The retained frontend review covers 15 changed runtime components.
+The evidence links 572 passing Vitest cases to original authoring,
+Board settings, Code Traceability, Agent management, Help, the Knowledge
+Graph and lineage. Four suites passed unchanged in isolation after the
+combined run failed in those suites. Chromium also exercised the
+installed Board and Knowledge Graph entrypoints.
+[Retained frontend runtime evidence](inventory/r5-retained-ui-runtime-file-deltas.json).
+
 The browser and frontend test review covers 14 changed files.
 Thirty Chromium cases and three credential-scan cases passed on D:.
 The installed package served the matching wheel asset on a disposable

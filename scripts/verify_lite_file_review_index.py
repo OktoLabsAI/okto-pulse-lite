@@ -35,6 +35,8 @@ KNOWLEDGE_OPERATIONS = "inventory/r5-knowledge-operations-file-deltas.json"
 POLICY_LIFECYCLE = "inventory/r5-policy-lifecycle-file-deltas.json"
 RETAINED_TRANSPORTS = "inventory/r5-retained-transport-file-deltas.json"
 BROWSER_FILE_SCOPE = "inventory/r5-browser-file-deltas.json"
+INSTALLED_OPERATIONS = "inventory/r5-installed-operations-file-deltas.json"
+RETAINED_UI_RUNTIME = "inventory/r5-retained-ui-runtime-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -62,6 +64,8 @@ FILE_REPORTS = (
     POLICY_LIFECYCLE,
     RETAINED_TRANSPORTS,
     BROWSER_FILE_SCOPE,
+    INSTALLED_OPERATIONS,
+    RETAINED_UI_RUNTIME,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -322,6 +326,31 @@ def verify_startup_storage_scope(root, report):
             "Installed upgrade-copy evidence evaluated a different CLI")
 
 
+def verify_installed_operations_scope(root, report):
+    verify_community_pytest_scope(root, report)
+    evidence = report["installed_operations"]
+    for release in evidence["installed_release"]:
+        installed = json.loads(verify_file(root, release).read_bytes())
+        require(installed["wheel_sha256"] == report["wheel_sha256"], "Recovery used a different wheel")
+
+    matrix = json.loads(verify_file(root, evidence["runtime_matrix"]).read_bytes())
+    sqlite = matrix["sqlite"]
+    require(matrix["status"] == "passed" and matrix["kg_parity"]["fail_closed"]
+            and not matrix["kg_parity"]["mismatches"]
+            and sqlite["concurrency"]["hash_identical_to_single"]
+            and sqlite["crash_resume"]["logical_sha256"] == sqlite["fresh"]["logical_sha256"]
+            and sqlite["incompatible_storage"]["byte_identical"]
+            and sqlite["incompatible_storage"]["sidecars_unchanged"]
+            and sqlite["non_sqlite"]["rejected"], "Missing installed runtime matrix gates")
+
+    smoke = json.loads(verify_file(root, evidence["offline_smoke"]).read_bytes())
+    require(smoke["gate_report"]["status"] == "passed"
+            and smoke["core_version"] == smoke["community_version"] == "0.4.3"
+            and all(smoke["checks"][name]["status"] == "passed" for name in (
+                "cli", "composition", "imports", "install", "mcp", "routes", "seed",
+            )), "Missing installed preservation smoke checks")
+
+
 def verify_reviewer_recheck(root, report):
     recheck = report["reviewer_guide_recheck"]
     verify_release_identity(root, recheck)
@@ -408,13 +437,19 @@ def build_file_review_index(root: Path, matrix):
         if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
                         LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME,
                         CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE, RESOURCE_LINEAGE, DELIVERY_CURRENTNESS,
-                        KNOWLEDGE_OPERATIONS, POLICY_LIFECYCLE, RETAINED_TRANSPORTS, BROWSER_FILE_SCOPE}:
-            verify_packaged_file_review(root, reviewed, deltas, frontend_runtime=relative == FRONTEND_RUNTIME,
+                        KNOWLEDGE_OPERATIONS, POLICY_LIFECYCLE, RETAINED_TRANSPORTS, BROWSER_FILE_SCOPE,
+                        INSTALLED_OPERATIONS, RETAINED_UI_RUNTIME}:
+            verify_packaged_file_review(root, reviewed, deltas,
+                                        frontend_runtime=relative in {FRONTEND_RUNTIME, RETAINED_UI_RUNTIME},
                                         browser_tests=relative == BROWSER_FILE_SCOPE)
         if relative == CORE_BEHAVIORAL_TESTS:
             verify_core_behavioral_test_scope(root, reviewed)
         if relative == STARTUP_STORAGE:
             verify_startup_storage_scope(root, reviewed)
+        if relative == INSTALLED_OPERATIONS:
+            verify_installed_operations_scope(root, reviewed)
+        if relative == RETAINED_UI_RUNTIME:
+            verify_replay_checkout(reviewed)
         if relative in {RESOURCE_LINEAGE, DELIVERY_CURRENTNESS, KNOWLEDGE_OPERATIONS, POLICY_LIFECYCLE,
                         RETAINED_TRANSPORTS}:
             verify_community_pytest_scope(root, reviewed)
