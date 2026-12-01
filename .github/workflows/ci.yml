@@ -110,6 +110,25 @@ jobs:
             index=$((index + 1))
           done
           test "${#selected[@]}" -gt 0
+          for module in "${selected[@]}"; do
+            case "$module" in
+              tests/test_digest_reconciliation_acceptance.py)
+                rtk_archive="$test_root/rtk.tar.gz"
+                rtk_bin="$test_root/bin"
+                mkdir -p "$rtk_bin"
+                curl --fail --silent --show-error --location --retry 3 \
+                  --output "$rtk_archive" \
+                  https://github.com/rtk-ai/rtk/releases/download/v0.48.0/rtk-x86_64-unknown-linux-musl.tar.gz
+                printf '%s  %s\n' e4e650fa1677c0de2f6839a6040d7b17f312d32f163c402b75af70e9e5af1a91 "$rtk_archive" \
+                  | sha256sum -c -
+                tar -xzf "$rtk_archive" -C "$rtk_bin" rtk
+                export PATH="$rtk_bin:$PATH"
+                ;;
+              tests/test_pulse_outbox_scenario_runner.py)
+                export OKTO_PULSE_CORE_REPO="$PWD"
+                ;;
+            esac
+          done
           # Release session-scoped graph and database files between groups.
           batch_size=16
           # This integration module asserts zero Specs and Cards across its database.
