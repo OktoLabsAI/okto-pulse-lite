@@ -798,12 +798,12 @@
     }
   },
   "worker_current_replay": {
-    "source_commit": "11e32619a38700c7fa5324baaed5514dc07f504a",
+    "source_commit": "409afd34ac9890a66f6c1f80b976c9782f69e743",
     "test_blob": "314b66b67cdb06471adf042afe6e4ac1afb19cc9",
     "original_junit_sha256": "1ad973284b0c94deb3cb8c095f7f6d490c80336095a9fb343934cb352a01fc5d",
     "junit": {
-      "path": "inventory/evidence/core-behavioral-test-file-deltas/readiness-worker.xml",
-      "sha256": "979dd0fac7a7f38209e9df8924cf23ae61c4f89d0d5ac2ad6b02c73a78d43471"
+      "path": "inventory/evidence/current-pinned-file-delta/ci-readiness-worker-after-selector.xml",
+      "sha256": "221c738c2b990f8eb23f68c905de5d67b7930b635a1392f836888cc062a18925"
     }
   }
 }
