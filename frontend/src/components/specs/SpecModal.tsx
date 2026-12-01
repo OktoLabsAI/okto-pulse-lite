@@ -118,10 +118,7 @@ import { SpecValidationPanel } from './SpecValidationPanel';
 import { canSubmitFromSpecStatus } from './specValidationAvailability';
 import {
   isAllowedTransitionActionable,
-  policyTransitionRejectionMessage,
-  readPolicyTransitionRejection,
   requirePolicyTransitionEnvelope,
-  type PolicyTransitionRejection,
   type PolicyTransitionPreviewLoadState,
 } from '@/components/policy-compliance';
 import { ValidationErrorDisplay } from './ValidationErrorDisplay';
@@ -296,7 +293,6 @@ function TestScenariosTab({
   onUpdate,
   onSpecUpdate,
   onReload,
-  canReadPolicyCompliance,
   policyRefreshKey,
   readCurrent,
 }: {
@@ -305,7 +301,6 @@ function TestScenariosTab({
   onUpdate: (scenarios: TestScenario[], expectedVersion: number, expectedSnapshot: string) => Promise<void>;
   onSpecUpdate: (data: Record<string, unknown>) => Promise<void>;
   onReload: () => Promise<Spec>;
-  canReadPolicyCompliance: boolean;
   policyRefreshKey: number;
   readCurrent: boolean;
 }) {
@@ -755,7 +750,6 @@ function TestScenariosTab({
                   specId={spec.id}
                   specArchived={Boolean(spec.archived)}
                   scenario={scenario}
-                  canReadPolicyCompliance={canReadPolicyCompliance}
                   refreshKey={policyRefreshKey}
                   onReload={reloadScenarios}
                 />}
@@ -1302,9 +1296,6 @@ export function SpecModal({
   const canReadCoverage = ['board.read', 'spec.entity.read', 'card.entity.read', 'spec.tests.read',
     'spec.integration_requirements.read', 'spec.observability_requirements.read'].every(flag => perms.has(flag));
   const canReadProjectStructure = perms.has('spec.entity.read');
-  const canReadPolicyCompliance = perms.has(
-    'guidelines.assessments.read',
-  );
   const { canReadProjection: canReadCodeTraceability } =
     useCodeTraceabilityAuthority(_boardId || currentBoard?.id);
   const [spec, setSpec] = useState<Spec | null>(null);
@@ -1449,10 +1440,6 @@ export function SpecModal({
     transitions: [],
     error: null,
   });
-  const [
-    policyTransitionRejection,
-    setPolicyTransitionRejection,
-  ] = useState<PolicyTransitionRejection | null>(null);
   const lastTransitionSubjectKey = useRef<string | null>(null);
   const transitionRequestId = useRef(0);
   const specReloadGeneration = useRef(0);
@@ -1503,7 +1490,6 @@ export function SpecModal({
   useEffect(() => {
     const validationAvailable =
       canReadQuality
-      || canReadPolicyCompliance
       || canReadChecklist
       || canReadSpecValidation
       || canReadDecomposition;
@@ -1516,7 +1502,6 @@ export function SpecModal({
   }, [
     activeTab,
     canReadChecklist,
-    canReadPolicyCompliance,
     canReadQuality,
     canReadSpecValidation,
     canReadDecomposition,
@@ -1614,7 +1599,6 @@ export function SpecModal({
       data.version,
       data.status,
     ].join(':');
-    setPolicyTransitionRejection(null);
     setNextStatuses([]);
     setPolicyTransitionPreview({
       status: 'loading',
@@ -2078,7 +2062,6 @@ export function SpecModal({
       return;
     }
     setMovingTo(status);
-    setPolicyTransitionRejection(null);
     try {
       const updated = await api.moveSpec(specId, {
         status,
@@ -2089,20 +2072,8 @@ export function SpecModal({
       onChanged();
       toast.success(`Spec moved to ${SPEC_STATUS_LABELS[status]}`);
     } catch (err) {
-      const rejection = readPolicyTransitionRejection(err, {
-        boardId: spec.board_id,
-        entityType: 'spec',
-        subjectId: spec.id,
-        currentStatus: spec.status,
-        toStatus: status,
-      });
-      toast.error(
-        rejection
-          ? policyTransitionRejectionMessage(rejection, 'lifecycle-edition')
-          : getErrorMessage(err),
-      );
+      toast.error(getErrorMessage(err));
       await loadAllowedTransitions(spec);
-      setPolicyTransitionRejection(rejection);
     } finally { setMovingTo(null); }
   };
 
@@ -2164,7 +2135,6 @@ export function SpecModal({
   const unansweredQA = spec.qa_items?.filter((q) => !q.answered_at).length || 0;
   const showValidationTab =
     canReadQuality
-    || canReadPolicyCompliance
     || canReadChecklist
     || canReadSpecValidation
     || canReadDecomposition;
@@ -2610,7 +2580,6 @@ export function SpecModal({
               key={`${spec.board_id}:${spec.id}`}
               focusReceipt={readinessReference?.startsWith('receipt:') ? readinessReference.slice('receipt:'.length) : null}
               spec={spec}
-              canReadPolicyCompliance={canReadPolicyCompliance}
               policyRefreshKey={testScenarioPolicyRefreshKey}
               readCurrent={!permissionCheckPending && !workspaceReadPending && !workspaceSyncError && syncState === 'current'}
               onUpdate={async (scenarios, expectedVersion, expectedSnapshot) => {
@@ -3038,17 +3007,11 @@ export function SpecModal({
               canReadDecomposition={canReadDecomposition}
               canSubmitDecomposition={hasPermissionWithState(perms.has, 'spec.evaluations.submit', 'spec', spec.status)}
               canReadQuality={canReadQuality}
-              canReadPolicyCompliance={canReadPolicyCompliance}
-              policyTransitionPreview={policyTransitionPreview}
-              policyTransitionRejection={policyTransitionRejection}
               specArchived={spec.archived ?? false}
               validationHistoryRefreshKey={
                 validationHistoryRefreshKey
               }
               onAssessmentRecorded={onChanged}
-              onPolicyEvaluated={() => {
-                void loadAllowedTransitions(spec);
-              }}
               onOpenRequirementLintHelp={() =>
                 openContextualHelp('requirement-lint')}
               canSubmitValidation={

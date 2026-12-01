@@ -92,6 +92,7 @@ from core.application.use_cases import (
 from core.application.ideation_scope import (
     IdeationScopeValidationError,
 )
+from core.application.use_cases.base import CommandValidationError
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from core.domain.guideline_semantic_transition import (
     PolicyTransitionRejected,
@@ -186,7 +187,8 @@ async def list_ideations(
         resolved_offset, resolved_limit = resolve_window(offset, limit)
         filters: tuple[ApplicationFilter, ...] = ()
         if status_filter:
-            filters = (ApplicationFilter("status", "eq", status_filter),)
+            statuses = tuple(value.strip() for value in status_filter.split(","))
+            filters = (ApplicationFilter("status", "in", statuses),)
         if derivation_pending is not None:
             filters = (
                 *filters,
@@ -375,6 +377,8 @@ async def move_ideation(
             actor=RESTAdapterContract.actor(user_id),
             uow=uow,
         )
+    except CommandValidationError as e:
+        raise RESTAdapterContract.http_error(e) from e
     except CancellationReasonRequiredError as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST, detail=e.to_dict()

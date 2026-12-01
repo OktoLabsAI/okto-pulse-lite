@@ -10,7 +10,6 @@ import type {
   CardSummary,
   CardStatus,
   Spec,
-  PolicyComplianceTransitionDecision,
   TestScenario,
 } from '@/types';
 import { AuthenticatedFetchError } from '@/lib/authFetch';
@@ -376,112 +375,6 @@ function transitionEnvelope(
   };
 }
 
-function policyDecision(
-  state:
-    | 'policy_compliance_blocked'
-    | 'policy_compliance_ready',
-): PolicyComplianceTransitionDecision {
-  const blocked = state === 'policy_compliance_blocked';
-  return {
-    projection: 'full',
-    state,
-    allowed: !blocked,
-    policy_compliance_required: true,
-    reason_codes: [state],
-    decision_digest: 'a'.repeat(64),
-    fence_digest: 'b'.repeat(64),
-    receipt_ids: ['receipt-card-1'],
-    currentness: 'current',
-    currentness_reasons: [],
-    applicable_metric_count: 2,
-    applicable_blocking_metric_count: 2,
-    failed_metric_count: blocked ? 1 : 0,
-    blocking_metric_count: blocked ? 1 : 0,
-    waived_metric_count: 0,
-    advisory_issue_count: 0,
-    skipped_binding_count: 0,
-    diagnostic_codes: blocked ? ['policy_metric_threshold_failed'] : [],
-    binding_decisions: [{
-      binding_id: 'binding-card-1',
-      guideline_id: 'guideline-card-1',
-      enforcement: 'blocking',
-      applicable_metric_count: 2,
-      allowed: !blocked,
-      assessment_available: true,
-      receipt_id: 'receipt-card-1',
-      currentness: 'current',
-      currentness_reasons: [],
-      inadmissibility_cause: null,
-      failed_metric_count: blocked ? 1 : 0,
-      waived_metric_count: 0,
-      blocking_metric_count: blocked ? 1 : 0,
-      advisory_issue_count: 0,
-      skipped: false,
-      diagnostic_codes:
-        blocked ? ['policy_metric_threshold_failed'] : [],
-    }],
-  };
-}
-
-function policyRejection(
-  cardId: string,
-  fromStatus: CardStatus,
-  toStatus: CardStatus,
-): AuthenticatedFetchError {
-  return new AuthenticatedFetchError({
-    status: 409,
-    code: 'policy_compliance_blocked',
-    message: 'policy_compliance_blocked',
-    details: {
-      outcome: 'error',
-      error: 'policy_compliance_blocked',
-      code: 'policy_compliance_blocked',
-      message: 'policy_compliance_blocked',
-      reason_codes: ['policy_compliance_blocked'],
-      decision_digest: 'a'.repeat(64),
-      fence_digest: 'b'.repeat(64),
-      receipt_ids: ['receipt-card-1'],
-      currentness: 'current',
-      currentness_reasons: [],
-      counts: {
-        applicable_metrics: 2,
-        applicable_blocking_metrics: 2,
-        failed_metrics: 1,
-        blocking_metrics: 1,
-        waived_metrics: 0,
-        advisory_issues: 0,
-        skipped_bindings: 0,
-      },
-      diagnostic_codes: ['policy_metric_threshold_failed'],
-      binding_decisions: [{
-        binding_id: 'binding-card-1',
-        guideline_id: 'guideline-card-1',
-        enforcement: 'blocking',
-        applicable_metric_count: 2,
-        allowed: false,
-        assessment_available: true,
-        receipt_id: 'receipt-card-1',
-        currentness: 'current',
-        currentness_reasons: [],
-        inadmissibility_cause: null,
-        failed_metric_count: 1,
-        waived_metric_count: 0,
-        blocking_metric_count: 1,
-        advisory_issue_count: 0,
-        skipped: false,
-        diagnostic_codes: ['policy_metric_threshold_failed'],
-      }],
-      transition: {
-        entity_type: 'card',
-        subject_id: cardId,
-        from_status: fromStatus,
-        to_status: toStatus,
-      },
-      policy_compliance_required: true,
-    },
-  });
-}
-
 describe('CardModal', () => {
   it('focuses the named card dialog on opening and returns focus on Escape', async () => {
     const showCard = (open: boolean) => (
@@ -726,10 +619,10 @@ describe('CardModal', () => {
         within(validationTabs).queryByRole('tab', { name: /^Task validation/ }) !== null,
       ).toBe(hasTaskValidation);
       expect(
-        within(validationTabs).getByRole('tab', {
+        within(validationTabs).queryByRole('tab', {
           name: /^Policy Compliance$/,
         }),
-      ).toBeInTheDocument();
+      ).not.toBeInTheDocument();
     },
   );
 
@@ -1043,17 +936,13 @@ describe('CardModal', () => {
     });
   });
 
-  it('fails closed and excludes a policy-blocked transition from the lifecycle selector', async () => {
+  it('fails closed and excludes a blocked transition from the lifecycle selector', async () => {
     apiMock.getAllowedTransitions.mockResolvedValue(
       transitionEnvelope('bug-1', 'not_started', [
         allowedTransition('in_progress', {
-          gate: 'policy_compliance',
-          blocked_reason: 'Policy Compliance blocked this transition.',
-          reason_codes: ['policy_compliance_blocked'],
-          policy_compliance: true,
-          policy_compliance_decision: policyDecision(
-            'policy_compliance_blocked',
-          ),
+          gate: 'resource_gate',
+          blocked_reason: 'An existing architecture finding is unresolved.',
+          reason_codes: ['architecture_findings_block_done'],
         }),
         allowedTransition('cancelled'),
       ]),
@@ -1070,16 +959,7 @@ describe('CardModal', () => {
     ).toEqual(['Not Started', 'Cancelled']);
 
     fireEvent.click(screen.getByRole('tab', { name: /^Validation/ }));
-    fireEvent.click(
-      screen.getByRole('tab', { name: /^Policy Compliance$/ }),
-    );
-    expect(await screen.findByTestId('policy-compliance-panel')).toBeInTheDocument();
-    expect(policyComplianceMock.panelProps).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        transitionPreview: expect.objectContaining({ status: 'ready' }),
-      }),
-    );
-    expect(screen.queryByTestId('policy-transition-preview')).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: /^Policy Compliance$/ })).not.toBeInTheDocument();
   });
 
   it('keeps lifecycle fail-closed when the canonical transition envelope is malformed', async () => {
@@ -1101,21 +981,12 @@ describe('CardModal', () => {
     ).toEqual(['Not Started']);
 
     fireEvent.click(screen.getByRole('tab', { name: /^Validation/ }));
-    fireEvent.click(
-      screen.getByRole('tab', { name: /^Policy Compliance$/ }),
-    );
-    expect(await screen.findByTestId('policy-compliance-panel')).toBeInTheDocument();
-    expect(policyComplianceMock.panelProps).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        transitionPreview: expect.objectContaining({ status: 'error' }),
-      }),
-    );
-    expect(screen.queryByTestId('policy-transition-preview')).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: /^Policy Compliance$/ })).not.toBeInTheDocument();
   });
 
-  it('reports a structured policy 409 and reloads transition authority without a readiness card', async () => {
+  it('reports a failed move and reloads transition authority', async () => {
     apiMock.moveCard.mockRejectedValueOnce(
-      policyRejection('bug-1', 'not_started', 'in_progress'),
+      new Error('Move rejected'),
     );
 
     render(<CardModal boardId="board-1" />);
@@ -1131,15 +1002,11 @@ describe('CardModal', () => {
       expect.objectContaining({ status: 'in_progress' }),
     ));
     fireEvent.click(screen.getByRole('tab', { name: /^Validation/ }));
-    fireEvent.click(
-      screen.getByRole('tab', { name: /^Policy Compliance$/ }),
-    );
-    expect(await screen.findByTestId('policy-compliance-panel')).toBeInTheDocument();
-    expect(screen.queryByTestId('policy-transition-preview')).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: /^Policy Compliance$/ })).not.toBeInTheDocument();
     expect(apiMock.getAllowedTransitions.mock.calls.length).toBeGreaterThan(1);
   });
 
-  it('exposes Policy Compliance as the only Validation workspace for a restricted test card', async () => {
+  it('keeps the Validation workspace hidden when only historical policy authority is available', async () => {
     const testCard = cardForType('test');
     storeMock.selectedCardId = testCard.id;
     apiMock.getCard.mockResolvedValue(testCard);
@@ -1158,56 +1025,14 @@ describe('CardModal', () => {
 
     render(<CardModal boardId="board-1" />);
 
-    fireEvent.click(await screen.findByRole('tab', { name: /^Validation/ }));
-    const validationTabs = await screen.findByRole('tablist', {
-      name: 'Card validation sections',
-    });
-    expect(
-      within(validationTabs).getAllByRole('tab').map((tab) => tab.textContent),
-    ).toEqual(['Policy Compliance']);
-    fireEvent.click(
-      within(validationTabs).getByRole('tab', {
-        name: 'Policy Compliance',
-      }),
-    );
-    expect(await screen.findByTestId('policy-compliance-panel')).toBeVisible();
-    expect(policyComplianceMock.panelProps).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        boardId: 'board-1',
-        entityType: 'card',
-        subjectId: testCard.id,
-      }),
-    );
-  });
-
-  it('refreshes lifecycle authority after Policy Compliance evaluation and refresh', async () => {
-    render(<CardModal boardId="board-1" />);
-    fireEvent.click(await screen.findByRole('tab', { name: /^Validation/ }));
-    fireEvent.click(
-      screen.getByRole('tab', { name: /^Policy Compliance$/ }),
-    );
-    await screen.findByTestId('policy-compliance-panel');
-    const initialCalls = apiMock.getAllowedTransitions.mock.calls.length;
-
-    fireEvent.click(screen.getByRole('button', { name: 'Policy evaluated' }));
-    await waitFor(() => expect(
-      apiMock.getAllowedTransitions.mock.calls.length,
-    ).toBeGreaterThan(initialCalls));
-    const afterEvaluation = apiMock.getAllowedTransitions.mock.calls.length;
-
-    fireEvent.click(screen.getByRole('button', { name: 'Policy refreshed' }));
-    await waitFor(() => expect(
-      apiMock.getAllowedTransitions.mock.calls.length,
-    ).toBeGreaterThan(afterEvaluation));
+    await screen.findByRole('combobox', { name: 'Card status' });
+    expect(screen.queryByRole('tab', { name: /^Validation/ })).not.toBeInTheDocument();
   });
 
   it('refreshes lifecycle authority after a Knowledge resource mutation', async () => {
     render(<CardModal boardId="board-1" />);
-    fireEvent.click(await screen.findByRole('tab', { name: /^Validation/ }));
-    fireEvent.click(
-      screen.getByRole('tab', { name: /^Policy Compliance$/ }),
-    );
-    await screen.findByTestId('policy-compliance-panel');
+    await screen.findByRole('combobox', { name: 'Card status' });
+    await waitFor(() => expect(apiMock.getAllowedTransitions).toHaveBeenCalled());
     const initialCalls = apiMock.getAllowedTransitions.mock.calls.length;
 
     fireEvent.click(screen.getByRole('tab', { name: /^Resources/ }));

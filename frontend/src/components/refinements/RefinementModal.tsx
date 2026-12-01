@@ -86,12 +86,8 @@ import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { usePermissions } from '@/hooks/usePermissions';
 import { QualityPanel } from '@/components/quality';
 import {
-  PolicyCompliancePanel,
   isAllowedTransitionActionable,
-  policyTransitionRejectionMessage,
-  readPolicyTransitionRejection,
   requirePolicyTransitionEnvelope,
-  type PolicyTransitionPreviewLoadState,
 } from '@/components/policy-compliance';
 import { useOptionalModalStack } from '@/contexts/ModalStackContext';
 import type { RefinementModalTab } from '@/components/shared/tabRouting';
@@ -116,7 +112,7 @@ interface RefinementModalProps {
 }
 
 type ModalTab = RefinementModalTab;
-type ValidationSubTab = 'ambiguity' | 'policy-compliance';
+type ValidationSubTab = 'ambiguity';
 
 const STATUS_ICON: Record<RefinementStatus, React.ReactNode> = {
   draft: <FileText size={14} />,
@@ -960,29 +956,18 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
   const canReadResearchDecisions = perms.has('refinement.research_decisions.read');
   const { canReadProjection: canReadCodeTraceability } =
     useCodeTraceabilityAuthority(_boardId);
-  const canReadPolicyCompliance = perms.has(
-    'guidelines.assessments.read',
-  );
   const hasBoardSettings = currentBoard?.id === _boardId;
   const requiresAmbiguityGate = hasBoardSettings
     && currentBoard.settings?.require_refinement_ambiguity_gate === true;
   const canAccessAmbiguityAssessment =
     canReadQuality || requiresAmbiguityGate;
   const canViewValidation =
-    canAccessAmbiguityAssessment || canReadPolicyCompliance;
+    canAccessAmbiguityAssessment;
   const [refinement, setRefinement] = useState<Refinement | null>(null);
   const [loading, setLoading] = useState(true);
   const [derivingSpec, setDerivingSpec] = useState(false);
   const [movingTo, setMovingTo] = useState<RefinementStatus | null>(null);
   const [nextStatuses, setNextStatuses] = useState<RefinementStatus[]>([]);
-  const [
-    policyTransitionPreview,
-    setPolicyTransitionPreview,
-  ] = useState<PolicyTransitionPreviewLoadState>({
-    status: 'loading',
-    transitions: [],
-    error: null,
-  });
   const lastTransitionSubjectKey = useRef<string | null>(null);
   const transitionRequestId = useRef(0);
   const [activeTab, setActiveTab] = useState<ModalTab>('details');
@@ -1016,30 +1001,6 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
     canViewValidation,
   ]);
 
-  useEffect(() => {
-    if (!canViewValidation) {
-      return;
-    }
-    if (
-      validationSubTab === 'ambiguity'
-      && !canAccessAmbiguityAssessment
-    ) {
-      setValidationSubTab('policy-compliance');
-      return;
-    }
-    if (
-      validationSubTab === 'policy-compliance'
-      && !canReadPolicyCompliance
-    ) {
-      setValidationSubTab('ambiguity');
-    }
-  }, [
-    canAccessAmbiguityAssessment,
-    canReadPolicyCompliance,
-    canViewValidation,
-    validationSubTab,
-  ]);
-
   // Build mentionables from board agents + owner
   const mentionables: Mentionable[] = [];
   if (currentBoard) {
@@ -1067,11 +1028,6 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
       data.status,
     ].join(':');
     setNextStatuses([]);
-    setPolicyTransitionPreview({
-      status: 'loading',
-      transitions: [],
-      error: null,
-    });
     try {
       const response = await api.getAllowedTransitions(data.board_id || _boardId, {
         entity_type: 'refinement',
@@ -1086,29 +1042,17 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
         subjectId: data.id,
         currentStatus: data.status,
       });
-      setPolicyTransitionPreview({
-        status: 'ready',
-        transitions,
-        error: null,
-      });
       setNextStatuses(
         transitions
           .filter(isAllowedTransitionActionable)
           .map((item) => item.to_status)
           .filter((status): status is RefinementStatus => REFINEMENT_STATUSES.includes(status as RefinementStatus))
       );
-    } catch (caught) {
+    } catch {
       if (transitionRequestId.current !== requestId) {
         return;
       }
       setNextStatuses([]);
-      setPolicyTransitionPreview({
-        status: 'error',
-        transitions: [],
-        error: caught instanceof Error
-          ? caught.message
-          : 'The server transition contract could not be loaded.',
-      });
     }
   }, [api, _boardId]);
 
@@ -1155,18 +1099,7 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
       onChanged();
       toast.success(`Refinement moved to ${REFINEMENT_STATUS_LABELS[status]}`);
     } catch (err) {
-      const rejection = readPolicyTransitionRejection(err, {
-        boardId: refinement.board_id || _boardId,
-        entityType: 'refinement',
-        subjectId: refinement.id,
-        currentStatus: refinement.status,
-        toStatus: status,
-      });
-      toast.error(
-        rejection
-          ? policyTransitionRejectionMessage(rejection, 'lifecycle-edition')
-          : getErrorMessage(err),
-      );
+      toast.error(getErrorMessage(err));
       await loadAllowedTransitions(refinement);
     } finally { setMovingTo(null); }
   };
@@ -1333,12 +1266,6 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
   }[] = [
     ...(canAccessAmbiguityAssessment
       ? [{ id: 'ambiguity' as const, label: 'Ambiguity Assessment' }]
-      : []),
-    ...(canReadPolicyCompliance
-      ? [{
-          id: 'policy-compliance' as const,
-          label: 'Policy Compliance',
-        }]
       : []),
   ];
   const allTabs: { id: ModalTab; label: string; icon: React.ReactNode; count?: number; highlight?: boolean; permission?: string }[] = [
@@ -1715,32 +1642,6 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
                   </AccessibleTabPanel>
                 )}
 
-                {canReadPolicyCompliance && (
-                  <AccessibleTabPanel
-                    idBase={`refinement-${refinement.id}-validation`}
-                    tabId="policy-compliance"
-                    value={validationSubTab}
-                    mount="lazy-keep"
-                    className="space-y-4"
-                  >
-                    <PolicyCompliancePanel
-                      boardId={refinement.board_id || _boardId}
-                      entityType="refinement"
-                      subjectId={refinement.id}
-                      subjectVersion={refinement.version}
-                      subjectEdition={refinement.edition ?? 1}
-                      presentationMode="lifecycle-edition"
-                      transitionPreview={policyTransitionPreview}
-                      refreshKey={refinement.version}
-                      onEvaluated={() => {
-                        void loadAllowedTransitions(refinement);
-                      }}
-                      onRefreshed={() => {
-                        void loadAllowedTransitions(refinement);
-                      }}
-                    />
-                  </AccessibleTabPanel>
-                )}
               </div>
             </AccessibleTabPanel>
           )}

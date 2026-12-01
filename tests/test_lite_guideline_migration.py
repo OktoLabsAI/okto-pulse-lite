@@ -6,11 +6,13 @@ from uuid import UUID, uuid5
 from fastapi import FastAPI
 from fastmcp import Client
 from httpx import ASGITransport, AsyncClient
+from pydantic import ValidationError
 import pytest
 
 from core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
 from core.infra.config import configure_settings
 from core.mcp.catalog import CoreMcpCatalog
+from core.models.schemas import GuidelineCreate
 from core.mcp.policy_governance_tools import register_policy_governance_tools
 from core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
 from core.ports.relational_application import register_relational_application_adapter
@@ -27,6 +29,13 @@ from pulse_lite.auth import LocalAuthProvider
 from pulse_lite.config import CommunitySettings
 
 from test_skb31_semantic_pinpoint_v2_persistence import _request, _seed_semantic_authority
+
+
+def test_lite_guideline_create_accepts_context_and_rejects_custom_metrics():
+    payload = {"title": "Review guidance", "content": "Check the source."}
+    assert GuidelineCreate.model_validate(payload).content == payload["content"]
+    with pytest.raises(ValidationError, match="custom metric authoring"):
+        GuidelineCreate.model_validate({**payload, "metrics": [{"code": "custom"}]})
 
 
 def _policy_values(value):

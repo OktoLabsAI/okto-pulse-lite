@@ -348,38 +348,14 @@ describe('IdeationModal Max ambiguity gate panel', () => {
     expect(screen.getByTestId('toggle-skip-ambiguity-gate')).toHaveAttribute('aria-checked', 'false');
   });
 
-  it('composes Policy Compliance inside Evaluation with exact subject identity', async () => {
+  it('shows ambiguity without a Policy Compliance tab even for a policy reader', async () => {
     render(<IdeationModal ideationId="ideation-1" boardId="board-1" onClose={vi.fn()} onChanged={vi.fn()} />);
 
     await screen.findByText('My Ideation');
     fireEvent.click(screen.getByRole('tab', { name: 'Evaluation' }));
-    fireEvent.click(
-      screen.getByRole('tab', { name: 'Policy Compliance' }),
-    );
 
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-board-id',
-      'board-1',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-entity-type',
-      'ideation',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-subject-id',
-      'ideation-1',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-subject-edition',
-      '1',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-presentation-mode',
-      'lifecycle-edition',
-    );
-    expect(
-      screen.queryByTestId('policy-transition-preview'),
-    ).not.toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Ambiguity Assessment' })).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Policy Compliance' })).not.toBeInTheDocument();
   });
 
   it('does not expose Policy Compliance without its exact read capability', async () => {
@@ -434,9 +410,6 @@ describe('IdeationModal Max ambiguity gate panel', () => {
   });
 
   it('surfaces a structured mutation rejection and refreshes authority', async () => {
-    policyRejectionState.value = {
-      code: 'policy_compliance_blocked',
-    };
     apiMock.moveIdeation.mockRejectedValue(new Error('409 conflict'));
 
     render(
@@ -453,7 +426,7 @@ describe('IdeationModal Max ambiguity gate panel', () => {
 
     await waitFor(() => {
       expect(toastMock.error).toHaveBeenCalledWith(
-        'Authoritative rejection: policy_compliance_blocked',
+        '409 conflict',
       );
     });
     await waitFor(() => {
@@ -461,9 +434,7 @@ describe('IdeationModal Max ambiguity gate panel', () => {
     });
 
     fireEvent.click(screen.getByRole('tab', { name: 'Evaluation' }));
-    fireEvent.click(
-      screen.getByRole('tab', { name: 'Policy Compliance' }),
-    );
+    expect(screen.queryByRole('tab', { name: 'Policy Compliance' })).not.toBeInTheDocument();
     expect(screen.queryByTestId('policy-transition-preview'))
       .not.toBeInTheDocument();
   });

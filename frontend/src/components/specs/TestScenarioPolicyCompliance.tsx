@@ -3,7 +3,6 @@ import { AlertTriangle, ArrowRight, LoaderCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import {
-  PolicyCompliancePanel,
   usePolicyTransitionAuthority,
 } from '@/components/policy-compliance';
 import { useDashboardApi } from '@/services/api';
@@ -64,7 +63,6 @@ export interface TestScenarioPolicyComplianceProps {
   specId: string;
   specArchived: boolean;
   scenario: TestScenario;
-  canReadPolicyCompliance: boolean;
   canSubmitVerificationReport?: boolean;
   readCurrent?: boolean;
   missing?: boolean;
@@ -74,7 +72,7 @@ export interface TestScenarioPolicyComplianceProps {
 }
 
 /**
- * Scenario-scoped lifecycle and Policy Compliance surface.
+ * Scenario-scoped lifecycle and evaluation report.
  *
  * Scenario status is an operational child lifecycle. This component never
  * rewrites the parent spec's complete test_scenarios collection and never
@@ -90,7 +88,6 @@ function ScenarioPolicySurface({
   specId,
   specArchived,
   scenario,
-  canReadPolicyCompliance,
   canSubmitVerificationReport = false,
   readCurrent = true,
   missing = false,
@@ -152,23 +149,13 @@ function ScenarioPolicySurface({
         setReadError('The transition was saved, but the current scenario could not be loaded. Reload without repeating it.');
         return;
       }
-      const policyRejected = await authority.handleTransitionError(
-        caught,
-        target,
-      );
       try {
         await refreshWholeSpec();
       } catch {
         if (live.current) { setNeedsRead(true); setReadError('The scenario change could not be confirmed. Reload its current state before another action.'); }
       }
       if (!live.current) return;
-      toast.error(
-        policyRejected
-          ? 'Policy Compliance rejected this test scenario transition. Review the structured evidence below.'
-          : caught instanceof Error
-            ? caught.message
-            : 'Failed to update test scenario status',
-      );
+      toast.error(caught instanceof Error ? caught.message : 'Failed to update test scenario status');
     } finally {
       moving.current = false;
       if (live.current) setMovingTo(null);
@@ -287,35 +274,6 @@ function ScenarioPolicySurface({
         <p className="text-xs">Reported outcome: {scenario.evidence.verification_report.result}. {scenario.evidence.verification_report.conclusion}</p>
       )}
 
-      {!missing && canReadPolicyCompliance && (
-        <div
-          className="space-y-3"
-          data-testid="test-scenario-policy-compliance"
-        >
-          <PolicyCompliancePanel
-            boardId={boardId}
-            entityType="test_scenario"
-            presentationMode="subject-version"
-            subjectId={scenario.id}
-            transitionPreview={authority.preview}
-            evaluationEnabled={!specArchived && readCurrent && !needsRead}
-            evaluationUnavailableReason={
-              specArchived
-                ? 'Restore the parent spec before evaluating this test scenario.'
-                : !readCurrent || needsRead ? 'Reload the current scenario before evaluating.' : undefined
-            }
-            refreshKey={refreshKey}
-            onEvaluated={() => {
-              authority.clearRejection();
-              void authority.refresh();
-            }}
-            onRefreshed={() => {
-              authority.clearRejection();
-              void authority.refresh();
-            }}
-          />
-        </div>
-      )}
     </section>
   );
 }

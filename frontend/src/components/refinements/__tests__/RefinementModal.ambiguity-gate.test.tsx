@@ -623,7 +623,7 @@ describe('RefinementModal ambiguity gate', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('keeps Validation available and selects Policy Compliance for a policy-only actor', async () => {
+  it('hides Validation when only historical policy authority is available', async () => {
     boardState.currentBoard = {
       id: 'board-1',
       owner_id: 'owner-1',
@@ -644,37 +644,8 @@ describe('RefinementModal ambiguity gate', () => {
     );
 
     await screen.findByText('My Refinement');
-    fireEvent.click(screen.getByRole('tab', { name: 'Validation' }));
-
-    expect(
-      screen.getByRole('tab', { name: 'Policy Compliance' }),
-    ).toHaveAttribute('aria-selected', 'true');
-    expect(
-      screen.queryByRole('tab', { name: 'Ambiguity Assessment' }),
-    ).not.toBeInTheDocument();
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-board-id',
-      'board-1',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-entity-type',
-      'refinement',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-subject-id',
-      'refinement-1',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-subject-edition',
-      '1',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-presentation-mode',
-      'lifecycle-edition',
-    );
-    expect(
-      screen.queryByTestId('policy-transition-preview'),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Validation' })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('policy-compliance-panel')).not.toBeInTheDocument();
   });
 
   it('fails closed on approved-to-done while keeping cancellation available', async () => {

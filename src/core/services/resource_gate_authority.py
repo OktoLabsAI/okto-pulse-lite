@@ -1,9 +1,8 @@
 """Explicit authority policy for Resource Gate evaluation contexts.
 
 Resource lineage records what is present.  This module decides which of those
-records can block a lifecycle transition.  Keeping the two concerns separate
-preserves historical/grandfathered lineage while preventing advisory Knowledge
-Base material from becoming a mandatory completion or coverage obligation.
+records can block a lifecycle transition. In Lite, attached resources are
+advisory. Lineage and history remain available for existing attachments.
 """
 
 from __future__ import annotations
@@ -30,8 +29,8 @@ _AUTHORITY_MATRIX: Final[
     ]
 ] = {
     context: {
-        "architecture": "blocking",
-        "mockup": "blocking",
+        "architecture": "advisory",
+        "mockup": "advisory",
         "knowledge_base": "advisory",
     }
     for context in ("entity_completion", "spec_validation", "spec_done")

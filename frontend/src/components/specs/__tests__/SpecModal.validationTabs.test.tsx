@@ -1160,7 +1160,6 @@ describe('SpecModal validation navigation', () => {
       'Task decomposition',
       'Checklist',
       'Requirement lint',
-      'Policy Compliance',
     ]);
     expect(screen.getByTestId('spec-validation-previous-toggle')).toBeInTheDocument();
     expect(screen.queryByTestId('checklist-panel')).not.toBeInTheDocument();
@@ -1197,72 +1196,14 @@ describe('SpecModal validation navigation', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('keeps Validation reachable for a policy-only actor in Draft', async () => {
+  it('requires an evaluation permission to open Validation', async () => {
     permissionMock.allowAll = false;
-    permissionMock.allowed = new Set([
-      'guidelines.assessments.read',
-    ]);
+    permissionMock.allowed = new Set(['guidelines.assessments.read']);
     renderSpec('draft');
 
     await screen.findByText(baseSpec.title);
-    fireEvent.click(
-      screen.getByRole('tab', { name: 'Validation' }),
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'Details' }));
 
-    expect(screen.getByRole('tab', { name: 'Policy Compliance' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
-    expect(screen.queryByRole('tab', { name: 'Requirement lint' })).not.toBeInTheDocument();
-    expect(screen.queryByTestId('spec-validation-current')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('spec-validation-previous-toggle')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('spec-validation-technical-audit-toggle'))
-      .not.toBeInTheDocument();
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-board-id',
-      'board-1',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-entity-type',
-      'spec',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-subject-id',
-      baseSpec.id,
-    );
-    expect(screen.queryByTestId('policy-transition-preview')).not.toBeInTheDocument();
-  });
-
-  it('removes Policy details when its permission is revoked without hiding lint', async () => {
-    permissionMock.allowAll = false;
-    permissionMock.allowed = new Set([
-      'guidelines.assessments.read',
-      'spec.quality.read',
-    ]);
-    const rendered = renderSpec('draft');
-
-    await screen.findByText(baseSpec.title);
-    fireEvent.click(screen.getByRole('tab', { name: 'Validation' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Details' }));
-    fireEvent.click(screen.getByRole('tab', { name: 'Policy Compliance' }));
-    expect(screen.getByTestId('policy-compliance-panel'))
-      .toBeInTheDocument();
-
-    permissionMock.allowed = new Set(['spec.quality.read']);
-    rendered.rerender(
-      <SpecModal
-        specId={baseSpec.id}
-        boardId={baseSpec.board_id}
-        onClose={vi.fn()}
-        onChanged={vi.fn()}
-      />,
-    );
-
-    expect(
-      screen.queryByRole('tab', { name: 'Policy Compliance' }),
-    ).not.toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Requirement lint' })).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Validation' })).not.toBeInTheDocument();
   });
 
   it('withholds every transition action while authority loading fails', async () => {

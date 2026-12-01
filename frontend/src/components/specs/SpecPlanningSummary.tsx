@@ -5,7 +5,7 @@ import { validationVerdicts as verdicts } from './validationHelp';
 
 const labels: Record<string, string> = {
   spec_validation: 'Spec quality', decomposition: 'Task decomposition',
-  requirement_lint: 'Requirement lint', curated_checklist: 'Checklist', policy_compliance: 'Policy compliance',
+  requirement_lint: 'Requirement lint', curated_checklist: 'Checklist',
   acceptance_coverage: 'Acceptance criteria', test_card_coverage: 'Test planning',
   business_coverage: 'Functional and business requirements', technical_coverage: 'Technical requirements',
   contract_coverage: 'Contracts', integration_coverage: 'Integration requirements', observability_coverage: 'Observability requirements',
@@ -73,7 +73,7 @@ export function SpecPlanningSummary({ readiness, loading, onReview }: {
 }) {
   if (loading) return <PulseLoader size="sm" label="Checking planning readiness…" className="py-4" />;
   const state = readiness?.state ?? 'unavailable';
-  const pending = readiness?.components.filter(item => item.state !== 'ready') ?? [];
+  const pending = readiness?.components.filter(item => item.key !== 'policy_compliance' && item.state !== 'ready') ?? [];
   const title = state === 'ready' ? 'Planning checks satisfied'
     : state === 'blocked' ? 'Planning needs attention' : 'Planning readiness unavailable';
   return <section className="rounded-xl border border-surface-200 bg-surface-50 p-4 dark:border-surface-700 dark:bg-surface-900/40"
@@ -94,7 +94,7 @@ export function SpecPlanningSummary({ readiness, loading, onReview }: {
     {readiness && <details className="mt-3">
       <summary className="cursor-pointer text-xs font-semibold text-surface-700 dark:text-surface-200">Review planning checks</summary>
       <div className="mt-2 divide-y divide-surface-200 dark:divide-surface-700">
-        {readiness.components.map(item => <details key={item.key} className="group py-2">
+        {readiness.components.filter(item => item.key !== 'policy_compliance').map(item => <details key={item.key} className="group py-2">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs">
             <span className="font-medium text-surface-800 dark:text-surface-100">{labels[item.key] ?? humanize(item.key)}</span>
             <span className={item.state === 'ready' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}>

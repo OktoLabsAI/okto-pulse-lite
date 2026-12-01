@@ -156,7 +156,7 @@ export function ResourceGateSummary({
         <div>
           <h4 className="text-sm font-semibold text-gray-800 dark:text-gray-100">Resource Gate</h4>
           <p className="text-xs text-gray-500 dark:text-gray-400">
-            Architecture and Mockup are blocking; Knowledge Base is advisory
+            Project resources are optional.
           </p>
         </div>
         <button

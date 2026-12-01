@@ -55,9 +55,8 @@ LITE_TRANSITION_DESTINATIONS = {
         "complete": {"draft": "ready", "triage": "ready"},
     },
     "ideation": {
-        "evaluate": {"draft": "evaluating", "approved": "evaluating"},
+        "evaluate": {status: "evaluating" for status in ("draft", "review", "approved")},
         "revise": {"review": "draft", "evaluating": "draft"},
-        "approve": {"review": "approved", "evaluating": "approved"},
         "complete": {"evaluating": "done"}, "reopen": {"done": "draft", "cancelled": "draft"},
     },
     "refinement": {

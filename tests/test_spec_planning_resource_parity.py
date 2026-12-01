@@ -90,7 +90,6 @@ async def test_native_resource_readiness_matches_public_promotions(
     if quality_enabled:
         await _record_lint(db_factory, board_id, spec_id, findings=())
     before = await _state(db_factory, spec_id)
-    blocked = resource == 'architecture_missing' or (resource == 'uncovered_mockup' and quality_enabled)
     key = 'resource_coverage' if resource == 'uncovered_mockup' else 'architecture'
     async with db_factory() as db:
         spec, board = await db.get(Spec, spec_id), await db.get(Board, board_id)
@@ -98,19 +97,8 @@ async def test_native_resource_readiness_matches_public_promotions(
             spec, board, can_read=lambda _: True, can_act=lambda _: True,
         )
         component = next(item for item in summary.components if item.key == key)
-        assert component.state == ('blocked' if blocked else 'ready'), component
-        if resource == 'architecture_off':
-            assert (component.mode, component.native_result, component.reason_codes) == (
-                'off', 'off', ('architecture_not_required_by_board_policy',),
-            )
-        if resource == 'architecture_na':
-            assert (component.mode, component.applicable, component.native_result, component.reason_codes) == (
-                'blocking', False, 'not_applicable', ('architecture_marked_not_applicable',),
-            )
-        if resource == 'uncovered_mockup' and not quality_enabled:
-            assert (component.mode, component.native_result, component.reason_codes) == (
-                'off', 'off', ('spec_validation_disabled_by_board_policy',),
-            )
+        assert component.state == 'ready', component
+        assert component.mode == 'off' and component.native_result == 'off', component
         payload = {**_validation_payload(), 'expected_spec_version': spec.version,
                    'expected_planning_manifest': await current_manifest(db, spec_id),
                    'idempotency_key': 'resource-parity-conclusion'}
@@ -121,26 +109,13 @@ async def test_native_resource_readiness_matches_public_promotions(
     transition = next(item for item in preview.json()['allowed_transitions'] if item['to_status'] == 'validated')
     if quality_enabled:
         assert 'spec_validation_required' in transition['blocked_reason'], transition
-    elif blocked:
-        assert component.message in transition['blocked_reason'], transition
     else:
         assert transition['blocked_reason'] is None, transition
     assert await _state(db_factory, spec_id) == before
     status, response = await _promote(client, monkeypatch, board_id, spec_id, surface, quality_enabled, payload)
-    if blocked:
-        assert status in {None, 409}, response
-        diagnosis = response['detail'] if surface == 'rest' else response
-        # Native Resource Gate transports use distinct fields, preserving the
-        # same code/message/facts; do not demand a new envelope from the gate.
-        assert diagnosis['message' if surface == 'rest' else 'error'] == component.message, diagnosis
-        assert diagnosis['error' if surface == 'rest' else 'code'] == component.reason_codes[0], diagnosis
-        assert diagnosis['details']['spec_id'] == spec_id
-        assert diagnosis['details']['board_id'] == board_id
-        assert await _state(db_factory, spec_id) == before
-    else:
-        assert status in {None, 201 if quality_enabled else 200}, response
-        if surface == 'mcp':
-            assert (response.get('spec_status') == 'validated' if quality_enabled else response.get('success') is True), response
-        after = await _state(db_factory, spec_id)
-        assert after[0] == 'validated' and after[4] == before[4]
-        assert len(after[3] or []) == int(quality_enabled)
+    assert status in {None, 201 if quality_enabled else 200}, response
+    if surface == 'mcp':
+        assert (response.get('spec_status') == 'validated' if quality_enabled else response.get('success') is True), response
+    after = await _state(db_factory, spec_id)
+    assert after[0] == 'validated' and after[4] == before[4]
+    assert len(after[3] or []) == int(quality_enabled)

@@ -116,7 +116,6 @@ _REFINEMENT_COMPLETION = _edge(
         "cognitive_gate_blocked",
         "transition_not_allowed",
     ),
-    policy_compliance=True,
 )
 _SPEC_VALIDATION = _edge(
     "validated",
@@ -128,7 +127,6 @@ _SPEC_VALIDATION = _edge(
         "spec_checklist_gate_required",
         "transition_not_allowed",
     ),
-    policy_compliance=True,
 )
 _SPEC_START_EXECUTION = _edge(
     "in_progress",
@@ -146,13 +144,8 @@ _TEST_SCENARIO_PROGRESSION = dict(
     preconditions=("authenticated_test_evidence",),
     reason_codes=(
         "evidence_required",
-        "policy_compliance_receipt_missing",
-        "policy_compliance_receipt_stale",
-        "policy_compliance_blocked",
-        "policy_assessment_unavailable",
         "transition_not_allowed",
     ),
-    policy_compliance=True,
 )
 
 SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
@@ -173,22 +166,21 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
             {
                 "draft": [
                     _edge("evaluating"),
-                    _edge("review"),
                     _edge("cancelled", **_CANCEL),
                 ],
+                # Older stores can contain review and approved rows. Keep
+                # paths out of those states and preserve their stored history.
                 "review": [
                     _edge("draft", effects=_NEW_EDITION_EFFECTS),
-                    _edge("approved"),
+                    _edge("evaluating"),
                     _edge("cancelled", **_CANCEL),
                 ],
                 "approved": [
-                    _edge("review"),
                     _edge("evaluating"),
                     _edge("cancelled", **_CANCEL),
                 ],
                 "evaluating": [
                     _edge("draft", effects=_NEW_EDITION_EFFECTS),
-                    _edge("approved"),
                     _edge(
                         "done",
                         gate="ideation_done",
@@ -204,7 +196,6 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
                             "resource_gate_blocked",
                             "transition_not_allowed",
                         ),
-                        policy_compliance=True,
                     ),
                     _edge("cancelled", **_CANCEL),
                 ],
@@ -438,7 +429,6 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
                             "cognitive_gate_blocked",
                             "transition_not_allowed",
                         ),
-                        policy_compliance=True,
                     ),
                     _edge("on_hold", capabilities=("pause",)),
                     _edge("cancelled", **_CANCEL),
@@ -488,7 +478,6 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
                             "cognitive_gate_blocked",
                             "transition_not_allowed",
                         ),
-                        policy_compliance=True,
                     ),
                     _edge("on_hold", capabilities=("pause",)),
                     _edge("cancelled", **_CANCEL),

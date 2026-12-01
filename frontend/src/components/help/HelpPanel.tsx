@@ -572,22 +572,20 @@ Click **"+ New Ideation"** in the Ideations tab and fill in:
 
 ### Ideation lifecycle
 
-\`draft\` → \`review\` → \`approved\` → \`evaluating\` → \`done\`
+**Draft ? Evaluate ? Done**
 
-- **Draft** — Initial state; write and iterate freely
-- **Review** — Submitted for review by the team or AI agent
-- **Approved** — Accepted as viable; ready for complexity evaluation
-- **Evaluating** — Being assessed for complexity and feasibility
-- **Done** — Evaluation complete; complexity assigned (small / medium / large)
+- **Draft** is where you write and revise the idea.
+- **Evaluate** is where you assess ambiguity, complexity and feasibility.
+- **Done** records the finished evaluation and its complexity.
 
-Additional status: \`cancelled\`
+Return to Draft for material changes or cancel unfinished Ideations with a reason.
 
 ### Ambiguity assessment lifecycle
 
 Manual ambiguity assessment is available only while the Ideation is
-**Evaluating**. In every other lifecycle state, the assessment is read-only:
+**Evaluate**. In every other lifecycle state, the assessment is read-only:
 you can review the current and previous results, but cannot record a new
-manual result. Move the Ideation into **Evaluating** when a new assessment is
+manual result. Move the Ideation into **Evaluate** when a new assessment is
 required; previously recorded results remain available as history.
 
 ### Complexity and what comes next
@@ -599,7 +597,7 @@ required; previously recorded results remain available as history.
 
 ### Q&A and Choice Boards
 
-Use the Q&A section to ask and answer questions about the ideation. This creates a documented decision trail that stays with the idea.
+Record each decision as a multiple-choice Q&A. Mark one recommended option and enable a free-form observation so the answer can include additional context.
 
 **Choice questions** let you present multiple options (single or multi-select) for the team or AI agent to vote on. Responses are tracked with responder info and timestamps. You can also allow free-text responses alongside predefined choices.
 
@@ -780,7 +778,7 @@ Additional status: \`cancelled\`
 | **API Contracts** | Endpoint definitions — method, path, request body, success/error responses |
 | **Technical Reqs** | Technical constraints and implementation details, linked to task cards |
 | **Mockups** | HTML/Tailwind screen mockups with types (page, modal, drawer, popover, panel) and design annotations |
-| **Architecture** | Global description, entities, interfaces/contracts, diagrams, Excalidraw import |
+| **Architecture** | Global description, entities, interfaces/contracts and editable Mermaid diagrams |
 | **Knowledge Base** | Attach reference documents, technical notes, research, or file content |
 | **Q&A** | Text questions, choice boards (single/multi-select), free-text responses |
 | **Cards** | View all derived task cards, link/unlink cards |
@@ -1095,8 +1093,7 @@ revision never silently changes a board or a Global Default.
 - Onboarding documentation
 - Decision records
 
-For semantic metrics, board adoption, compliance receipts, waivers and
-permissions, read **Policy Governance** in this Help guide.
+For board adoption and legacy metric history, see **Policy Governance**.
 `,
     },
     {
@@ -1106,10 +1103,8 @@ permissions, read **Policy Governance** in this Help guide.
       content: `
 ## Policy Governance — Semantic guidelines with auditable board behavior
 
-Policy Governance turns reusable guideline prose into optional, explainable
-semantic assessments. A guideline always provides context to people and
-agents. Published revisions can contain legacy custom metrics with scoring
-rubrics and archived assessment results.
+Guidelines provide context to people and agents. Published revisions can
+contain read-only legacy metric definitions and archived results.
 
 ### Revisions and semantic versions
 
@@ -1139,11 +1134,8 @@ update, but is never adopted automatically.
 
 1. Select **Add to board** (or **Configure for this board** for an existing
    binding).
-2. Choose **Advisory** or **Blocking** and set the minimum assessment
-   confidence. Review the effective thresholds for legacy metrics.
-3. Review the impact preview and its affected targets, artifacts, and waivers.
-4. If authority changed while the dialog was open, refresh and review a new
-   preview before confirming.
+2. Review the pinned revision and the impact preview.
+3. Generate a fresh preview if the revision or binding changed, then confirm.
 
 **Remove from board** stops future application while preserving revision, binding,
 Activity and KG lineage. Import accepts context-only v3 guideline packages and
@@ -1151,79 +1143,11 @@ checks them before commit. A text import into an existing guideline carries
 forward its legacy metric definitions. Export includes those definitions for
 audit.
 
-### Policy Compliance
+### Archived assessments
 
-Evaluation records confidence plus one result for every applicable custom
-metric. Each result includes a 0–100 score, rationale, evidence references, and
-pinpoint findings. Threshold comparison is deterministic after the semantic
-assessment has been recorded:
+Past assessments, waivers and revision history remain available for audit.
+Current evaluations use the entity's native assessment and validation checks.
 
-| State | Meaning |
-|-------|---------|
-| **Ready** | Applicable metric thresholds passed, or only advisory findings remain |
-| **Blocked** | A current blocking finding prevents a supported transition |
-| **Ready with waivers** | Blocking findings are covered by effective waivers |
-| **Not applicable** | No adopted semantic metric targets this subject |
-
-One **Current** policy result belongs to the entity's active validation edition.
-When the entity returns to Draft, that result moves to **Previous**. A new
-evaluation is required when the entity enters Validation again; earlier results
-remain available for review and never authorize the new edition.
-
-Advisory findings never block. Blocking bindings compose with the existing
-entity gate at supported completion transitions; they do not create another
-state machine or replace ambiguity, Resources, checklist, validation,
-evaluation, test or cognitive gates. Policy Compliance is not a Quality score.
-
-### Governed waivers
-
-A waiver belongs to one exact, waivable finding. A request requires a
-justification, evidence and future expiry. An authorized reviewer who is
-independent from the requester may approve or reject it; revalidation also
-requires that separation.
-
-**Approved** does not always mean **effective**. The waiver must still be
-unexpired and match current subject, guideline revision and metric evidence.
-Expiry, revocation or source drift removes its effect.
-
-### Lists and evidence
-
-Policy lists use opaque keyset cursors. Keep filters and projection unchanged
-between pages, pass the cursor back without decoding it, and keep the same
-waiver snapshot time. **Summary** is for browsing; load **Full** for the
-bounded score, rationale, evidence and pinpoint set you need. Result and
-waiver-event history is append-only.
-
-### Capabilities and fail-closed UI
-
-| Area | Capability group |
-|------|------------------|
-| Revisions | \`guidelines.revisions.*\` |
-| Impact and adoption | \`guidelines.impact.preview\`, \`guidelines.adoption.manage\` |
-| Assessments | \`guidelines.assessments.read\`, \`guidelines.assessments.record\` |
-| Waivers | \`guidelines.waiver.*\` |
-
-Menus, tabs and actions remain hidden or disabled until current board authority
-is known. Pulse Lite checks the local operator's access to the board and applies
-its configured guideline policy.
-
-### Recover safely
-
-- **Permission denied** — check your board access and the operation's requirements.
-- **Invalid cursor** — restart from the first page with a new snapshot.
-- **Conflict** — refresh the exact revision, preview or binding head and review again; do not auto-replay.
-- **Under-bump** — choose at least the minimum version returned by the server.
-- **Unavailable assessment** — blocking policy fails closed; report or retry without changing the intent.
-
-A human skip is an explicit board-owner exception for one binding and subject
-version. Agents cannot create it through MCP. It never changes the assessment
-evidence, remains visible in the transition decision, and becomes ineffective
-when its governed scope drifts or it is revoked.
-
-AI agents should read \`pulse-lite://guides/project-resources\` and the
-effective Board context with \`pulse_read\` before working with guidelines.
-Use the local OpenAPI documentation at \`/docs\` for the retained policy
-evaluation and waiver operations.
 `,
     },
     {
@@ -1236,16 +1160,10 @@ evaluation and waiver operations.
 Review the definitions and results stored with historical revisions when a
 guideline already uses semantic metrics.
 
-### Confidence is fixed and system-owned
+### Historical assessment confidence
 
-Every assessment carries a **Confidence** score from 0 to 100. It communicates
-how strongly the available evidence supports the assessment. Confidence is
-not a custom metric: it cannot be renamed, removed, targeted, or added to the
-metric override map.
-
-The board's **minimum confidence** is a currentness safeguard. A blocking
-binding cannot pass from an assessment below that value, even when its metric
-scores pass.
+Older assessments recorded a system-owned **Confidence** score from 0 to 100.
+It expresses how strongly the evidence supported the assessment.
 
 ### Reading a historical metric
 
@@ -1274,22 +1192,11 @@ evidence also covers trade-offs and failure cases."
 A revision with no custom metrics remains available as context to all entities.
 It produces no scored metric result and creates no blocking behavior.
 
-### Board-specific behavior
+### Revision and board history
 
-When adding or updating a guideline on a board:
+Legacy metric definitions and thresholds remain readable in their revision
+and board binding history. New guidelines provide prose, scope and tags.
 
-1. Choose **Advisory** to record findings without blocking, or **Blocking** to
-   participate in supported transition gates.
-2. Set minimum assessment confidence from 0 to 100.
-3. Review the effective thresholds. Existing board overrides carry forward by
-   metric key when that key is present in the target revision.
-4. Generate a fresh impact preview.
-5. Confirm adoption only while the preview digest and binding head remain
-   current.
-
-Changing any setting invalidates the visible preview. A stale preview or
-binding-head conflict requires a new preview; the UI never silently replays a
-different configuration.
 `,
     },
     {
@@ -1377,15 +1284,12 @@ Specs and refinements cannot transition to \`done\` while they (or their decisio
 
 Boards can set \`skip_cognitive_consolidation\` to allow \`done\` transitions anyway — badges and the KG Health pending list **remain visible** so the debt is never silently hidden.
 
-### Resource Gate (Architecture / Mockups blocking; Knowledge advisory)
+### Optional project resources
 
-Resource Gate tracks all three resource types, but their authority is different:
-
-- **Architecture designs and screen mockups are blocking.** Before entity completion, each must be present or explicitly marked N/A with a real justification. At \`spec_validation\` and \`spec_done\`, every effective Architecture/Mockup root must also be covered by a non-cancelled task.
-- **Knowledge Base entries are advisory.** They remain visible with lineage, relevance and provenance, but a missing or uncovered KB never blocks entity completion, spec validation or spec completion. Attach or copy a KB when it materially improves implementation context; do not create filler solely to satisfy a gate.
-- Effective N/A marks and resources inherit down the ideation → refinement → spec → card chain. Clear an inherited or local N/A only when the resource becomes applicable.
-- Cards enter \`in_progress\` after the execution gates pass; \`validation → done\` enforces the blocking Architecture/Mockup policy and architecture findings.
-- The **Resource Gate Summary** shows each resource's \`blocking\` or \`advisory\` authority instead of treating all three as peers.
+Architecture diagrams, mockups, Knowledge Base entries and attachments are
+optional during evaluation, validation and completion. Attach them when
+they clarify the work. Resource information and lineage remain available
+through Ideation, Refinement, Spec and Card views.
 
 ### Architecture Finding Done Gate
 
@@ -1617,7 +1521,7 @@ The result submitted for the active validation edition appears as **Current**. W
 
 ### Advisory authority
 
-An accepted requirement-lint result for the current edition is required to continue. The finding count and severity remain advisory: **zero findings does not authorize a transition**, and one or more findings do not block by count or severity. **Checklist**, **Policy compliance**, and **Spec Validation** remain independent controls shown in the neighboring Validation workspace.
+An accepted requirement-lint result for the current edition is required to continue. The finding count and severity remain advisory: **zero findings does not authorize a transition**, and one or more findings do not block by count or severity. **Checklist** and **Spec Validation** remain independent controls in the Validation workspace.
 
 Use lint findings to improve the Spec before formal validation; use the authoritative controls to determine whether the Spec may advance.
 `,

@@ -48,7 +48,6 @@ _VALIDATION_NEXT_ACTIONS = {
     "submit_spec_evaluation": "spec.evaluations.submit",
     "record_requirement_lint": "spec.quality.assess",
     "complete_curated_checklist": "spec.checklist.execute",
-    "complete_policy_compliance": "guidelines.assessments.record",
     "review_planning_content": "spec.entity.edit_fields",
     "review_architecture": "spec.entity.edit_fields",
     "review_resource_task_coverage": "spec.entity.edit_fields",

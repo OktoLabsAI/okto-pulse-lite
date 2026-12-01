@@ -114,7 +114,7 @@ export function IdeationsPanel({ boardId }: IdeationsPanelProps) {
     setLoading(true);
     setLoadError(null);
     void apiRef.current.listIdeationsPage(boardId, {
-      status: filterStatus || undefined,
+      status: filterStatus === 'draft' ? 'draft,review,approved' : filterStatus || undefined,
       search: debouncedSearch || undefined,
       derivationPending: showWithoutDerivation ? true : undefined,
       includeArchived: showArchived,
@@ -166,10 +166,9 @@ export function IdeationsPanel({ boardId }: IdeationsPanelProps) {
   const statusFilters = [
     { value: '', label: 'All' },
     { value: 'draft', label: 'Draft' },
-    { value: 'review', label: 'Review' },
-    { value: 'approved', label: 'Approved' },
-    { value: 'evaluating', label: 'Evaluating' },
+    { value: 'evaluating', label: 'Evaluate' },
     { value: 'done', label: 'Done' },
+    { value: 'cancelled', label: 'Cancelled' },
   ];
 
   return (

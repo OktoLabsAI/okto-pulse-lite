@@ -17,6 +17,7 @@ from typing import Any
 
 from core.application.use_cases.base import (
     ActorContext,
+    CommandValidationError,
     EntityNotFoundError,
     commit,
 )
@@ -27,6 +28,7 @@ from core.application.use_cases.mutation_permissions import (
 from core.application.use_cases.ideations_crud import (
     _require_accessible_ideation,
 )
+from core.domain.sdlc_registry import is_transition_allowed
 from core.models import IdeationMove
 
 
@@ -65,6 +67,10 @@ class MoveIdeationUseCase:
         existing = await _require_accessible_ideation(
             uow, command.ideation_id, actor, write=True
         )
+        if not is_transition_allowed("ideation", existing.status.value, command.data.status.value):
+            raise CommandValidationError(
+                f"Cannot move ideation from '{existing.status.value}' to '{command.data.status.value}'."
+            )
         await require_authorization(
             actor,
             transition_permission_requirement(

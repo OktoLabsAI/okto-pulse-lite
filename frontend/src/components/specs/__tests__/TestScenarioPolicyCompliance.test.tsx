@@ -166,7 +166,7 @@ describe('TestScenarioPolicyCompliance', () => {
   it('does not execute a cached transition while the parent read is stale', () => {
     mocks.useAuthority.mockReturnValue(authority([transition('draft')]));
     render(<TestScenarioPolicyCompliance boardId="board-1" specId="spec-1" specArchived={false}
-      scenario={scenario} canReadPolicyCompliance refreshKey={0} onReload={mocks.getSpec} readCurrent={false} />);
+      scenario={scenario} refreshKey={0} onReload={mocks.getSpec} readCurrent={false} />);
     const button = screen.getByRole('button', { name: 'Move to Draft' });
     expect(button).toBeDisabled(); fireEvent.click(button);
     expect(mocks.updateStatus).not.toHaveBeenCalled();
@@ -175,7 +175,7 @@ describe('TestScenarioPolicyCompliance', () => {
     mocks.useAuthority.mockReturnValue(authority([transition('draft')]));
     const onReload = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(refreshedSpec);
     render(<TestScenarioPolicyCompliance boardId="board-1" specId="spec-1" specArchived={false}
-      scenario={scenario} canReadPolicyCompliance refreshKey={0} onReload={onReload} />);
+      scenario={scenario} refreshKey={0} onReload={onReload} />);
     fireEvent.click(screen.getByRole('button', { name: 'Move to Draft' }));
     await screen.findByText(/transition was saved, but/);
     expect(screen.getByRole('button', { name: 'Move to Draft' })).toBeDisabled();
@@ -192,10 +192,10 @@ describe('TestScenarioPolicyCompliance', () => {
     mocks.updateStatus.mockImplementationOnce(() => new Promise(done => { resolve = done; }));
     const onReload = vi.fn().mockResolvedValue(refreshedSpec);
     const view = render(<TestScenarioPolicyCompliance boardId="board-1" specId="spec-1" specArchived={false}
-      scenario={scenario} canReadPolicyCompliance refreshKey={0} onReload={onReload} />);
+      scenario={scenario} refreshKey={0} onReload={onReload} />);
     fireEvent.click(screen.getByRole('button', { name: 'Move to Draft' }));
     view.rerender(<TestScenarioPolicyCompliance boardId="board-1" specId="other" specArchived={false}
-      scenario={scenario} canReadPolicyCompliance refreshKey={0} onReload={onReload} />);
+      scenario={scenario} refreshKey={0} onReload={onReload} />);
     resolve({});
     await Promise.resolve();
     expect(onReload).not.toHaveBeenCalled();
@@ -228,7 +228,7 @@ describe('TestScenarioPolicyCompliance', () => {
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
   });
 
-  it('scopes panel and preview to the expanded scenario under exact permission', () => {
+  it('loads the scenario transitions and omits historical policy evidence', () => {
     mocks.useAuthority.mockReturnValue(
       authority([], {
         rejection: { code: 'policy_compliance_blocked' },
@@ -241,7 +241,6 @@ describe('TestScenarioPolicyCompliance', () => {
         specId="spec-1"
         specArchived={false}
         scenario={scenario}
-        canReadPolicyCompliance
         refreshKey={3}
         onReload={mocks.getSpec}
       />,
@@ -254,43 +253,9 @@ describe('TestScenarioPolicyCompliance', () => {
       currentStatus: 'ready',
       refreshKey: 3,
     });
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-entity-type',
-      'test_scenario',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-subject-id',
-      'scenario-1',
-    );
-    expect(screen.getByTestId('policy-compliance-panel')).toHaveAttribute(
-      'data-transition-status',
-      'ready',
-    );
+    expect(screen.queryByTestId('policy-compliance-panel')).not.toBeInTheDocument();
     expect(screen.queryByTestId('policy-transition-preview'))
       .not.toBeInTheDocument();
-  });
-
-  it('does not expose policy evidence without the exact read permission', () => {
-    mocks.useAuthority.mockReturnValue(authority([]));
-
-    render(
-      <TestScenarioPolicyCompliance
-        boardId="board-1"
-        specId="spec-1"
-        specArchived={false}
-        scenario={scenario}
-        canReadPolicyCompliance={false}
-        refreshKey={0}
-        onReload={mocks.getSpec}
-      />,
-    );
-
-    expect(
-      screen.queryByTestId('policy-compliance-panel'),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByTestId('policy-transition-preview'),
-    ).not.toBeInTheDocument();
   });
 
   it('executes only actionable edges that do not require authenticated evidence', async () => {
@@ -308,7 +273,6 @@ describe('TestScenarioPolicyCompliance', () => {
         specId="spec-1"
         specArchived={false}
         scenario={scenario}
-        canReadPolicyCompliance
         refreshKey={0}
         onReload={onReload}
       />,
@@ -334,12 +298,11 @@ describe('TestScenarioPolicyCompliance', () => {
     expect(mocks.getSpec).not.toHaveBeenCalled();
   });
 
-  it('routes a structured rejection through the shared authority and refreshes the full spec', async () => {
+  it('refreshes the full spec after a rejected transition', async () => {
     const recovery = transition('draft');
     const error = new Error('structured 409');
     mocks.useAuthority.mockReturnValue(authority([recovery]));
     mocks.updateStatus.mockRejectedValue(error);
-    mocks.handleTransitionError.mockResolvedValue(true);
     const onReload = vi.fn().mockResolvedValue(refreshedSpec);
 
     render(
@@ -348,7 +311,6 @@ describe('TestScenarioPolicyCompliance', () => {
         specId="spec-1"
         specArchived={false}
         scenario={scenario}
-        canReadPolicyCompliance
         refreshKey={0}
         onReload={onReload}
       />,
@@ -356,13 +318,8 @@ describe('TestScenarioPolicyCompliance', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Move to Draft' }));
 
-    await waitFor(() => {
-      expect(mocks.handleTransitionError).toHaveBeenCalledWith(error, 'draft');
-    });
-    expect(onReload).toHaveBeenCalledOnce();
+    await waitFor(() => expect(onReload).toHaveBeenCalledOnce());
     expect(mocks.getSpec).not.toHaveBeenCalled();
-    expect(mocks.toastError).toHaveBeenCalledWith(
-      expect.stringContaining('Policy Compliance rejected'),
-    );
+    expect(mocks.toastError).toHaveBeenCalledWith('structured 409');
   });
 });

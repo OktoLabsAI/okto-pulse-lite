@@ -941,19 +941,6 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
           })}
         </div>
 
-        <SettingRow label="Require resource-to-task coverage" description="Spec Architecture, Mockup and KB must be linked to tasks.">
-          <SettingsToggle
-            checked={settings.require_spec_resource_task_coverage !== false}
-            onChange={() =>
-              onChange({
-                require_spec_resource_task_coverage: !(settings.require_spec_resource_task_coverage !== false),
-              })
-            }
-            ariaLabel="Require resource-to-task coverage"
-            testId="toggle-resource-task-coverage"
-          />
-        </SettingRow>
-
         <SettingRow label="Require spec validation" description="Specs must pass Confidence, Clarity, Assertiveness, Decidability and Ambiguity gates before Validated.">
           <SettingsToggle
             checked={settings.require_spec_validation ?? true}

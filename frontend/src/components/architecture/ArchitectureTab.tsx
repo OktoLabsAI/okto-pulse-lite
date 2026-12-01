@@ -10,7 +10,6 @@ import {
   Copy,
   Cpu,
   Database,
-  FileUp,
   Focus,
   GitBranch,
   Globe2,
@@ -40,7 +39,6 @@ import type {
   ArchitectureDesignValidationResult,
   ArchitectureDesignSummary,
   ArchitectureDiagram,
-  ArchitectureDiagramType,
   ArchitectureEntity,
   ArchitectureInterface,
   ArchitectureParentType,
@@ -51,9 +49,7 @@ import type {
   ScreenMockup,
 } from '@/types';
 import { ArchitectureDiagramEditor } from './ArchitectureDiagramEditor';
-import { ExcalidrawImportDialog } from './ExcalidrawImportDialog';
 import {
-  ARCHITECTURE_COMPONENT_SEGMENTS,
   colorForArchitectureType,
   iconForArchitectureType,
   type ArchitectureVisualIcon,
@@ -111,7 +107,7 @@ type ArchitectureEntityDraft = ArchitectureEntity & {
   icon?: ArchitectureVisualIcon | null;
 };
 
-type ArchitecturePanelKey = 'metadata' | 'components' | 'entities' | 'interfaces' | 'screens';
+type ArchitecturePanelKey = 'metadata' | 'entities' | 'interfaces' | 'screens';
 
 interface CollapsibleSectionProps {
   id: ArchitecturePanelKey;
@@ -120,20 +116,6 @@ interface CollapsibleSectionProps {
   onToggle: (id: ArchitecturePanelKey) => void;
   children: ReactNode;
   action?: ReactNode;
-}
-
-interface ArchitectureComponentPreset {
-  id: string;
-  label: string;
-  entityType: string;
-  icon: ArchitectureVisualIcon;
-  color: string;
-}
-
-interface ArchitectureComponentSegment {
-  id: string;
-  label: string;
-  items: ArchitectureComponentPreset[];
 }
 
 const ENTITY_ICON_OPTIONS: Array<{ value: ArchitectureVisualIcon; label: string; icon: LucideIcon }> = [
@@ -154,8 +136,6 @@ const ENTITY_ICON_OPTIONS: Array<{ value: ArchitectureVisualIcon; label: string;
   { value: 'terminal', label: 'CLI/Job', icon: Terminal },
   { value: 'workflow', label: 'Workflow', icon: Workflow },
 ];
-
-const COMPONENT_SEGMENTS: ArchitectureComponentSegment[] = ARCHITECTURE_COMPONENT_SEGMENTS;
 
 const INTERFACE_DIRECTIONS: Array<{ value: InterfaceDirection; label: string }> = [
   { value: 'source_to_target', label: 'Source -> Target' },
@@ -479,7 +459,7 @@ function resolveSelectedDiagramId(
     const byOrder = diagrams.find((diagram) => diagram.order_index === previous.order_index);
     if (byOrder?.id) return byOrder.id;
   }
-  return diagrams[0]?.id || '';
+  return diagrams.find((diagram) => diagram.format === 'mermaid')?.id || diagrams[0]?.id || '';
 }
 
 function nextCanvasId(prefix: string): string {
@@ -538,27 +518,15 @@ function textToSchema(value: string): Record<string, unknown> | null {
 }
 
 const MERMAID_STARTER = 'flowchart LR\n  Client --> Service\n';
-type AuthoringDiagramFormat = 'mermaid' | 'excalidraw_json';
-
-function makeBlankDiagram(
-  order: number,
-  format: AuthoringDiagramFormat,
-  source = MERMAID_STARTER,
-): ArchitectureDiagram {
+function makeBlankDiagram(order: number, source = MERMAID_STARTER): ArchitectureDiagram {
   return {
     id: `diag_${Date.now()}`,
     title: `Diagram ${order + 1}`,
     diagram_type: 'container',
-    format,
+    format: 'mermaid',
     description: null,
     order_index: order,
-    adapter_payload: format === 'mermaid' ? source : {
-      type: 'excalidraw',
-      version: 2,
-      elements: [],
-      appState: {},
-      files: {},
-    },
+    adapter_payload: source,
   };
 }
 
@@ -701,7 +669,6 @@ export function ArchitectureTab({
   const currentReadScope = useRef({ scope: readScope, active, generation: 0 });
   currentReadScope.current = { scope: readScope, active,
     generation: currentReadScope.current.generation + (currentReadScope.current.scope === readScope ? 0 : 1) };
-  const renderedGeneration = currentReadScope.current.generation;
   const listEpoch = useRef(0);
   const effectiveEpoch = useRef(0);
   const [saving, setSaving] = useState(false);
@@ -711,31 +678,20 @@ export function ArchitectureTab({
   const [validationError, setValidationError] = useState<string | null>(null);
   const [warningAcknowledged, setWarningAcknowledged] = useState(false);
   const [focusRequest, setFocusRequest] = useState<{ diagramId: string; elementId: string; signal: number } | null>(null);
-  const [showImport, setShowImport] = useState(false);
-  const refreshButtonRef = useRef<HTMLButtonElement>(null);
-  const importSaved = useRef(false);
-  // A confirmed import also refreshes the parent resources, which can disable
-  // the launcher again after the dialog closes. Refresh stays available.
-  const restoreImportFocus = useCallback((opener: HTMLElement | null) =>
-    importSaved.current || (opener instanceof HTMLButtonElement && opener.disabled)
-      ? refreshButtonRef.current : null, []);
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
-  const [newDiagramFormat, setNewDiagramFormat] = useState<AuthoringDiagramFormat>('mermaid');
   const [newMermaidSource, setNewMermaidSource] = useState(MERMAID_STARTER);
   const [entityDraft, setEntityDraft] = useState<ArchitectureEntityDraft | null>(null);
   const [interfaceDraft, setInterfaceDraft] = useState<ArchitectureInterface | null>(null);
   const [editingEntityIndex, setEditingEntityIndex] = useState<number | null>(null);
   const [editingInterfaceIndex, setEditingInterfaceIndex] = useState<number | null>(null);
-  draftProtected.current = draftDirty || showImport || Boolean(entityDraft || interfaceDraft || confirmedSave || saveOutcomeUnknown);
+  draftProtected.current = draftDirty || Boolean(entityDraft || interfaceDraft || confirmedSave || saveOutcomeUnknown);
   const [openPanels, setOpenPanels] = useState<Record<ArchitecturePanelKey, boolean>>({
     metadata: true,
-    components: true,
     entities: true,
     interfaces: true,
     screens: true,
   });
-  const [selectedComponentSegmentId, setSelectedComponentSegmentId] = useState(COMPONENT_SEGMENTS[0].id);
   const summaries = useMemo<EffectiveArchitectureDesignSummary[]>(() => {
     const directIds = new Set(directSummaries.map((item) => item.id));
     const inherited = effectiveArchitecture
@@ -762,7 +718,7 @@ export function ArchitectureTab({
   const authoringLocked = locked || saving || creating || Boolean(confirmedSave) || saveOutcomeUnknown;
   const selectionRemoved = directReady && effectiveReady && Boolean(selectedId) && !selectedSummary;
   const baseChanged = Boolean(design && latestDesign?.id === design.id && latestDesign.version !== design.version);
-  const writeBlocked = authoringLocked || !readCurrent || !active || loading || Boolean(readError) || selectionRemoved || baseChanged || showImport || Boolean(entityDraft || interfaceDraft || newTitle);
+  const writeBlocked = authoringLocked || !readCurrent || !active || loading || Boolean(readError) || selectionRemoved || baseChanged || Boolean(entityDraft || interfaceDraft || newTitle);
 
   const receiveDesign = useCallback((next: ArchitectureDesign) => {
     if (latestDesignRef.current?.id === next.id && latestDesignRef.current.version > next.version) return;
@@ -778,7 +734,6 @@ export function ArchitectureTab({
     () => design?.diagrams.find((item) => item.id === selectedDiagramId) || design?.diagrams[0] || null,
     [design, selectedDiagramId],
   );
-  const selectedComponentSegment = COMPONENT_SEGMENTS.find((segment) => segment.id === selectedComponentSegmentId) || COMPONENT_SEGMENTS[0];
   const structuredWarningKeys = useMemo(
     () => (validation?.structured_warnings || [])
       .map((warning) => warning.finding_key)
@@ -837,7 +792,6 @@ export function ArchitectureTab({
       setInterfaceDraft(null);
       setNewTitle('');
       setNewDescription('');
-      setShowImport(false);
       setConfirmedSave(null);
       setSaveOutcomeUnknown(false);
       setUncertainReadCompleted(false);
@@ -938,7 +892,6 @@ export function ArchitectureTab({
     setInterfaceDraft(null);
     setNewTitle('');
     setNewDescription('');
-    setShowImport(false);
     setSaving(false);
     setCreating(false);
     setReadError(null);
@@ -1060,7 +1013,7 @@ export function ArchitectureTab({
 
   const selectDesign = (id: string) => {
     if (id === selectedId) return;
-    if (confirmedSave || saving || creating || showImport || saveOutcomeUnknown) return;
+    if (confirmedSave || saving || creating || saveOutcomeUnknown) return;
     if (draftProtected.current && !window.confirm('Discard the unsaved architecture draft and select another design?')) return;
     draftProtected.current = false;
     setDraftDirty(false);
@@ -1172,7 +1125,7 @@ export function ArchitectureTab({
     if (!uncertainReadCompleted || saving || readError) return;
     setSaveOutcomeUnknown(false);
     setUncertainReadCompleted(false);
-    setNewTitle(''); setNewDescription(''); setShowImport(false);
+    setNewTitle(''); setNewDescription('');
     setDraftDirty(false); setEntityDraft(null); setInterfaceDraft(null);
     draftProtected.current = false;
     if (latestDesign && directSummaries.some(item => item.id === latestDesign.id)) acceptCurrentDesign();
@@ -1190,7 +1143,7 @@ export function ArchitectureTab({
   const createDesign = async () => {
     if (
       entityAuthoringLocked || !newTitle.trim() || !newDescription.trim()
-      || (newDiagramFormat === 'mermaid' && !newMermaidSource.trim())
+      || !newMermaidSource.trim()
     ) return;
     setCreating(true);
     const origin = currentReadScope.current;
@@ -1201,7 +1154,7 @@ export function ArchitectureTab({
         global_description: newDescription.trim(),
         entities: [],
         interfaces: [],
-        diagrams: [makeBlankDiagram(0, newDiagramFormat, newMermaidSource)],
+        diagrams: [makeBlankDiagram(0, newMermaidSource)],
       });
       if (!isCurrent()) return;
       const receipt = { id: created.id, version: created.version, kind: 'create' as const };
@@ -1290,57 +1243,6 @@ export function ArchitectureTab({
     }
   };
 
-  const importExcalidraw = async (data: {
-    title: string;
-    description?: string;
-    diagramType: ArchitectureDiagramType;
-    payload: Record<string, unknown>;
-    replaceDiagramId?: string | null;
-  }) => {
-    if (entityAuthoringLocked || baseChanged || selectionRemoved || draftDirty || entityDraft || interfaceDraft) {
-      throw new Error('Review the current architecture base before importing. Your import draft is retained.');
-    }
-    const origin = currentReadScope.current;
-    const isCurrent = () => currentReadScope.current.scope === origin.scope && currentReadScope.current.generation === origin.generation;
-    setSaving(true);
-    try {
-      const updated = !design || selectedInheritedReadOnly
-        ? await apiRef.current.createArchitectureDesign(parentType, parentId, {
-        title: data.title,
-        global_description: data.description || `Imported ${data.title}`,
-        entities: [],
-        interfaces: [],
-        diagrams: [{
-          title: data.title,
-          description: data.description || null,
-          diagram_type: data.diagramType,
-          format: 'excalidraw_json',
-          order_index: 0,
-          adapter_payload: data.payload,
-        }],
-      })
-        : await apiRef.current.importExcalidrawArchitectureDiagram(design.id, {
-      title: data.title,
-      description: data.description,
-      diagram_type: data.diagramType,
-      payload: data.payload,
-      replace_diagram_id: data.replaceDiagramId || null,
-      expected_version: design.version,
-    });
-      if (!isCurrent()) throw new Error('Architecture context changed. Read the original resource to inspect the outcome.');
-      const receipt = { id: updated.id, version: updated.version, kind: 'import' as const };
-      importSaved.current = true;
-      setConfirmedSave(receipt);
-      await reloadSavedArchitecture(receipt);
-      if (isCurrent()) setShowImport(false);
-    } catch (error) {
-      if (isCurrent()) handleMutationError(error);
-      throw error;
-    } finally {
-      if (isCurrent()) setSaving(false);
-    }
-  };
-
   const updateDiagram = (next: ArchitectureDiagram) => {
     if (!design) return;
     let normalized = next;
@@ -1394,65 +1296,11 @@ export function ArchitectureTab({
     });
   };
 
-  const addDiagram = (format: AuthoringDiagramFormat) => {
+  const addDiagram = () => {
     if (!design || authoringLocked) return;
-    const next = makeBlankDiagram(design.diagrams.length, format);
+    const next = makeBlankDiagram(design.diagrams.length);
     patchDesign({ diagrams: [...design.diagrams, next] });
     setSelectedDiagramId(next.id || '');
-  };
-
-  const addEntityNodeToDiagram = (diagram: ArchitectureDiagram, entity: ArchitectureEntity, index: number): ArchitectureDiagram => {
-    const ref = entityRef(entity, index);
-    const elements = canvasElements(diagram);
-    if (elements.some((element) => element.linkedEntityId === ref)) return diagram;
-    const nodeCount = elements.filter((element) => element.type !== 'arrow').length;
-    const visual = entity as ArchitectureEntityDraft;
-    const node: ArchitectureCanvasElement = {
-      id: nextCanvasId('entity_node'),
-      type: 'rectangle',
-      x: 80 + (nodeCount % 3) * 230,
-      y: 80 + Math.floor(nodeCount / 3) * 150,
-      width: 190,
-      height: 86,
-      text: entity.name || 'Unnamed entity',
-      displayType: entity.entity_type || 'Entity',
-      architectureKind: entity.entity_type || 'entity',
-      strokeColor: visual.color || colorForEntityType(entity.entity_type),
-      iconName: visual.icon || iconForEntityType(entity.entity_type),
-      linkedEntityId: ref,
-    };
-    return withCanvasElements(diagram, [...elements, node]);
-  };
-
-  const addEntityToCurrentDiagram = (entity: ArchitectureEntity, index: number) => {
-    if (!design || !selectedDiagram || selectedDiagram.format === 'mermaid' || authoringLocked) return;
-    const nextDiagram = addEntityNodeToDiagram(selectedDiagram, entity, index);
-    patchDesign({
-      diagrams: design.diagrams.map((diagram) => (diagram.id === nextDiagram.id ? nextDiagram : diagram)),
-    });
-  };
-
-  const addComponentToCurrentDiagram = (preset: ArchitectureComponentPreset) => {
-    if (!design || !selectedDiagram || selectedDiagram.format === 'mermaid' || authoringLocked) return;
-    const entity: ArchitectureEntityDraft = {
-      id: nextCanvasId(preset.id),
-      name: `New ${preset.label}`,
-      entity_type: preset.entityType,
-      color: preset.color,
-      icon: preset.icon,
-      responsibility: '',
-      boundaries: [],
-      technologies: [],
-      relationships: [],
-      notes: '',
-    };
-    const nextEntities = [...design.entities, entity];
-    const nextIndex = nextEntities.length - 1;
-    const nextDiagram = addEntityNodeToDiagram(selectedDiagram, entity, nextIndex);
-    patchDesign({
-      entities: nextEntities,
-      diagrams: design.diagrams.map((diagram) => (diagram.id === nextDiagram.id ? nextDiagram : diagram)),
-    });
   };
 
   const updateEntity = (index: number, patch: Partial<ArchitectureEntity>) => {
@@ -1538,11 +1386,7 @@ export function ArchitectureTab({
       icon: entityDraft.icon || iconForEntityType(entityDraft.entity_type),
     };
     const nextEntities = [...design.entities, draft];
-    const nextIndex = nextEntities.length - 1;
-    const nextDiagrams = selectedDiagram
-      ? design.diagrams.map((diagram) => (diagram.id === selectedDiagram.id ? addEntityNodeToDiagram(diagram, draft, nextIndex) : diagram))
-      : design.diagrams;
-    patchDesign({ entities: nextEntities, diagrams: nextDiagrams });
+    patchDesign({ entities: nextEntities });
     setEntityDraft(null);
   };
 
@@ -1625,10 +1469,7 @@ export function ArchitectureTab({
     };
     const nextEntities = [...design.entities, entity];
     const nextIndex = nextEntities.length - 1;
-    const nextDiagrams = selectedDiagram
-      ? design.diagrams.map((diagram) => (diagram.id === selectedDiagram.id ? addEntityNodeToDiagram(diagram, entity, nextIndex) : diagram))
-      : design.diagrams;
-    patchDesign({ entities: nextEntities, diagrams: nextDiagrams });
+    patchDesign({ entities: nextEntities });
     setEditingEntityIndex(nextIndex);
   };
 
@@ -1718,7 +1559,6 @@ export function ArchitectureTab({
           {!lockedProp && !cardSnapshotReadOnly && (
             <button type="button" disabled={entityAuthoringLocked || draftDirty || Boolean(entityDraft || interfaceDraft)} onClick={() => {
               if (!newTitle) {
-                setNewDiagramFormat('mermaid');
                 setNewMermaidSource(MERMAID_STARTER);
               }
               setNewTitle(newTitle ? '' : 'New architecture');
@@ -1733,15 +1573,7 @@ export function ArchitectureTab({
               <Copy size={15} />
             </button>
           )}
-          {!lockedProp && !cardSnapshotReadOnly && (
-            <button type="button" disabled={entityAuthoringLocked || draftDirty || Boolean(entityDraft || interfaceDraft || newTitle)} onClick={() => {
-              importSaved.current = false;
-              setShowImport(true);
-            }} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50" title="Import Excalidraw">
-              <FileUp size={15} />
-            </button>
-          )}
-          <button ref={refreshButtonRef} type="button" onClick={() => void refresh()} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" title="Refresh">
+          <button type="button" onClick={() => void refresh()} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" title="Refresh">
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
           </button>
         </div>
@@ -1783,19 +1615,6 @@ export function ArchitectureTab({
               <input value={newDescription} disabled={creating || saving || Boolean(confirmedSave) || saveOutcomeUnknown} onChange={(event) => setNewDescription(event.target.value)} className="mt-1 w-full px-2 py-1.5 text-sm border border-gray-300 dark:border-gray-700 rounded bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100" />
             </label>
           </div>
-          <label className="block">
-            <span className="text-xs text-gray-500">Diagram format</span>
-            <select
-              value={newDiagramFormat}
-              disabled={entityAuthoringLocked}
-              onChange={(event) => setNewDiagramFormat(event.target.value as AuthoringDiagramFormat)}
-              className="mt-1 w-full px-2 py-1.5 text-sm border border-gray-300 dark:border-gray-700 rounded bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100"
-            >
-              <option value="mermaid">Mermaid</option>
-              <option value="excalidraw_json">Excalidraw</option>
-            </select>
-          </label>
-          {newDiagramFormat === 'mermaid' && (
             <label className="block">
               <span className="text-xs text-gray-500">Mermaid source</span>
               <textarea
@@ -1806,10 +1625,9 @@ export function ArchitectureTab({
                 className="mt-1 w-full px-2 py-1.5 text-xs font-mono border border-gray-300 dark:border-gray-700 rounded bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 resize-y"
               />
             </label>
-          )}
           <div className="flex justify-end gap-2">
             <button type="button" disabled={creating || saving || Boolean(confirmedSave) || saveOutcomeUnknown} onClick={() => setNewTitle('')} className="btn btn-secondary text-sm">Cancel</button>
-            <button type="button" onClick={createDesign} disabled={!newTitle.trim() || !newDescription.trim() || entityAuthoringLocked || (newDiagramFormat === 'mermaid' && !newMermaidSource.trim())} className="btn btn-primary text-sm disabled:opacity-50">
+            <button type="button" onClick={createDesign} disabled={!newTitle.trim() || !newDescription.trim() || entityAuthoringLocked || !newMermaidSource.trim()} className="btn btn-primary text-sm disabled:opacity-50">
               {creating ? 'Creating...' : 'Create'}
             </button>
           </div>
@@ -1885,42 +1703,6 @@ export function ArchitectureTab({
               />
             </CollapsibleSection>
 
-            <CollapsibleSection id="components" title="Components" open={openPanels.components} onToggle={togglePanel}>
-              <div className="flex gap-1 overflow-x-auto pb-1">
-                {COMPONENT_SEGMENTS.map((segment) => (
-                  <button
-                    key={segment.id}
-                    type="button"
-                    onClick={() => setSelectedComponentSegmentId(segment.id)}
-                    className={`px-2 py-1 rounded text-[11px] whitespace-nowrap ${
-                      selectedComponentSegment.id === segment.id
-                        ? 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-200'
-                        : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                    }`}
-                  >
-                    {segment.label}
-                  </button>
-                ))}
-              </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                {selectedComponentSegment.items.map((item) => {
-                  const ComponentIcon = iconComponentForName(item.icon);
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => addComponentToCurrentDiagram(item)}
-                      disabled={authoringLocked || selectedDiagram?.format === 'mermaid'}
-                      title={`Add ${item.label} component`}
-                      className="min-h-[58px] rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-1.5 py-2 text-[11px] font-medium text-gray-700 dark:text-gray-200 hover:border-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-200 disabled:opacity-50 flex flex-col items-center justify-center gap-1"
-                    >
-                      <ComponentIcon size={16} style={{ color: item.color }} />
-                      <span className="max-w-full truncate">{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </CollapsibleSection>
           </aside>
 
           <main className="min-w-0 min-h-[600px] overflow-hidden flex flex-col gap-3 [@container_architecture-tab_(min-width:940px)]:min-h-0">
@@ -1937,16 +1719,13 @@ export function ArchitectureTab({
               ))}
               {!authoringLocked && (
                 <>
-                  <button type="button" onClick={() => addDiagram('mermaid')} className="px-2 py-1 rounded text-xs text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 flex items-center gap-1">
+                  <button type="button" onClick={addDiagram} className="px-2 py-1 rounded text-xs text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 flex items-center gap-1">
                     <Plus size={12} /> Mermaid
-                  </button>
-                  <button type="button" onClick={() => addDiagram('excalidraw_json')} className="px-2 py-1 rounded text-xs text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 flex items-center gap-1">
-                    <Plus size={12} /> Excalidraw
                   </button>
                 </>
               )}
             </div>
-            {selectedDiagram && (
+            {selectedDiagram?.format === 'mermaid' && (
               <div className="shrink-0 grid grid-cols-2 gap-2">
                 <label className="block">
                   <span className="text-xs text-gray-500 dark:text-gray-400">Diagram title</span>
@@ -1959,17 +1738,25 @@ export function ArchitectureTab({
               </div>
             )}
             <div className="min-h-0 flex-1 overflow-hidden">
-              <ArchitectureDiagramEditor
-                diagram={selectedDiagram}
-                entities={design.entities}
-                interfaces={design.interfaces}
-                mockups={availableMockups}
-                readOnly={authoringLocked}
-                onChange={updateDiagram}
-                onDeleteLinkedEntity={deleteEntityByRef}
-                focusElementId={focusRequest && focusRequest.diagramId === selectedDiagram?.id ? focusRequest.elementId : null}
-                focusSignal={focusRequest?.signal || 0}
-              />
+              {selectedDiagram?.format === 'mermaid' ? (
+                <ArchitectureDiagramEditor
+                  diagram={selectedDiagram}
+                  entities={design.entities}
+                  interfaces={design.interfaces}
+                  mockups={availableMockups}
+                  readOnly={authoringLocked}
+                  onChange={updateDiagram}
+                  onDeleteLinkedEntity={deleteEntityByRef}
+                  focusElementId={focusRequest && focusRequest.diagramId === selectedDiagram?.id ? focusRequest.elementId : null}
+                  focusSignal={focusRequest?.signal || 0}
+                />
+              ) : (
+                <p className="p-4 text-sm text-gray-500 dark:text-gray-400">
+                  {selectedDiagram
+                    ? 'This diagram uses a legacy format. The Architecture tab previews Mermaid diagrams.'
+                    : 'Add a Mermaid diagram to see a preview.'}
+                </p>
+              )}
             </div>
           </main>
 
@@ -2149,9 +1936,6 @@ export function ArchitectureTab({
                     {!locked && (
                       <div className="flex justify-end gap-2">
                         <button type="button" onClick={() => setEditingEntityIndex(null)} className="btn btn-secondary text-xs">Done</button>
-                        <button type="button" onClick={() => addEntityToCurrentDiagram(entity, index)} disabled={selectedDiagram?.format === 'mermaid'} className="text-xs text-cyan-600 hover:text-cyan-500 disabled:opacity-50">
-                          Add to diagram
-                        </button>
                       </div>
                     )}
                   </div>
@@ -2352,25 +2136,6 @@ export function ArchitectureTab({
         </div>
       )}
 
-      <ExcalidrawImportDialog
-        key={`${readScope}:${renderedGeneration}`}
-        open={showImport}
-        restoreFocusFallback={restoreImportFocus}
-        onClose={() => { if (currentReadScope.current.scope === readScope && currentReadScope.current.generation === renderedGeneration && !saving) setShowImport(false); }}
-        onImport={importExcalidraw}
-        blockedReason={saveOutcomeUnknown ? 'The import outcome is unknown. Close this dialog and inspect current resources before a new operation.'
-          : selectionRemoved ? 'The selected architecture was removed. Close this dialog and select a current resource.'
-          : baseChanged ? 'The architecture changed while this import was being prepared. Review its current base below.'
-          : entityAuthoringLocked ? 'Architecture writes are unavailable until the current resource and permissions are loaded.' : undefined}
-        baseReview={baseChanged && latestDesign && !saveOutcomeUnknown ? <div className="space-y-2 text-sm">
-          <p>Current architecture v{latestDesign.version}: {latestDesign.title}</p>
-          <p>{latestDesign.global_description}</p>
-          <p>Diagrams: {latestDesign.diagrams.map(item => item.title).join(', ') || 'None'}</p>
-          <button type="button" className="btn btn-secondary text-xs" disabled={!readCurrent || Boolean(readError) || loading}
-            onClick={acceptCurrentDesign}>Use reviewed architecture base for import</button>
-        </div> : undefined}
-        replaceOptions={(design?.diagrams || []).filter((item) => item.id).map((item) => ({ id: item.id as string, title: item.title }))}
-      />
     </div>
   );
 }

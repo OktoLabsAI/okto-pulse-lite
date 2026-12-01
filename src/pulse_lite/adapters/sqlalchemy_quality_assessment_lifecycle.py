@@ -54,7 +54,6 @@ from core.domain.checklist import (
     ChecklistPhase,
     ChecklistTargetType,
 )
-from core.domain.guideline_policy import PolicyEntityType
 from core.domain.quality_assessment_lifecycle import (
     AssessmentHeadStrategy,
     AssessmentLifecycleHead,
@@ -307,26 +306,6 @@ class CommunitySqlAlchemyQualityAssessmentLifecycle:
             await freeze_requirement_lint_validation_snapshot(
                 self._session,
                 spec=spec_row,
-            )
-
-        validation_statuses = {
-            AssessmentSubjectType.IDEATION: {"evaluating"},
-            AssessmentSubjectType.REFINEMENT: {"review", "approved"},
-            AssessmentSubjectType.SPEC: SPEC_VALIDATION_SOURCE_STATES,
-        }[subject.subject_type]
-        if transition.after.status in validation_statuses:
-            from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
-                CommunitySqlAlchemySemanticGuidelineAssessment,
-            )
-
-            await CommunitySqlAlchemySemanticGuidelineAssessment(
-                self._session
-            ).freeze_validation_policy_scope(
-                board_id=subject.board_id,
-                entity_type=PolicyEntityType(subject.subject_type.value),
-                subject_id=subject.subject_id,
-                subject_edition=int(subject.subject_edition),
-                lock=True,
             )
 
         event_id = f"qal_evt_{transition.transition_digest[:24]}"

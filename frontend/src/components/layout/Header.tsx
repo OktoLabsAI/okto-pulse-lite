@@ -274,7 +274,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
         max_refinement_ambiguity: normalizeRefinementAmbiguityThreshold(
           currentBoard.settings.max_refinement_ambiguity,
         ),
-        require_spec_resource_task_coverage: currentBoard.settings.require_spec_resource_task_coverage ?? true,
+        require_spec_resource_task_coverage: currentBoard.settings.require_spec_resource_task_coverage ?? false,
         auto_derive_spec_resources_enabled: currentBoard.settings.auto_derive_spec_resources_enabled ?? false,
         auto_derive_spec_resource_types: currentBoard.settings.auto_derive_spec_resource_types ?? [],
         design_system_gate_mode: normalizeDesignSystemGateMode(currentBoard.settings.design_system_gate_mode),
@@ -313,7 +313,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
         max_ideation_ambiguity: 3,
         require_refinement_ambiguity_gate: false,
         max_refinement_ambiguity: 3,
-        require_spec_resource_task_coverage: true,
+        require_spec_resource_task_coverage: false,
         auto_derive_spec_resources_enabled: false,
         auto_derive_spec_resource_types: [],
         design_system_gate_mode: 'off',

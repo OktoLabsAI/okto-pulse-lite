@@ -3,10 +3,8 @@ from core.domain.enums import CardStatus, SpecStatus
 from core.domain.code_traceability import CodeTraceabilitySubjectType, CodeTraceabilityContractError, CodeDeliveryContextRequired
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.bug_learning_policy import LEARNING_CAPTURE_REQUIRED, requires_bug_learning_capture
-from core.domain.guideline_semantic_transition import PolicyTransitionDecision, PolicyTransitionReasonCode
-from core.domain.sdlc_registry import is_transition_allowed, transition_requires_policy_compliance
+from core.domain.sdlc_registry import is_transition_allowed
 from core.ports.delivery_readiness import ReadinessNativeLifecycle, ReadinessReadError
-from core.ports.guideline_policy import GuidelinePolicyPersistenceError
 from core.ports.code_traceability import CodeTraceabilityPersistenceError
 from core.services.gate_contracts import GateContractError
 from core.services.card_errors import CardOperationError
@@ -44,9 +42,8 @@ class DeliveryReadinessLifecycleService:
         status = getattr(status, 'value', status)
         traceability_basis = None
         critical_basis = None
-        def result(check, reasons, blockers=(), *, basis_digest=None, required_inputs=(), completion_recorded=False):
-            if traceability_basis is not None:
-                basis_digest = delivery_digest({'traceability': traceability_basis, 'policy': basis_digest})
+        def result(check, reasons, blockers=(), *, required_inputs=(), completion_recorded=False):
+            basis_digest = traceability_basis
             if critical_basis is not None:
                 basis_digest = delivery_digest({'critical_context': critical_basis, 'native': basis_digest})
             return ReadinessNativeLifecycle(card_id, status, check, tuple(reasons),
@@ -136,53 +133,24 @@ class DeliveryReadinessLifecycleService:
                 if 'code_investigation_currentness_unknown' in codes:
                     return result('not_evaluated', codes)
                 return result('blocked', codes, codes)
-        policy = None
-        if transition_requires_policy_compliance(entity, status, 'done'):
-            try:
-                policy = await self.services.guidelines.preview_policy_transition(
-                    board_id=scope.board_id, entity_type=entity, subject_id=subject.id,
-                    from_status=status, to_status='done')
-            except GuidelinePolicyPersistenceError:
-                return result('not_evaluated', ('policy_assessment_unavailable' if access.allows(
-                    'guidelines.assessments.read') else 'native_completion_infrastructure_unavailable',))
-            if policy is None:
-                raise ReadinessReadError('readiness_assessment_unavailable',
-                    native_code='policy_transition_preview_missing')
-        if policy is not None:
-            if (not isinstance(policy, PolicyTransitionDecision) or policy.entity_type.value != entity
-                or policy.subject_id != subject.id or policy.from_status != status or policy.to_status != 'done'):
-                raise ReadinessReadError('readiness_snapshot_changed')
-            if policy.observation_digest is None:
-                raise ReadinessReadError('readiness_assessment_unavailable', native_code='policy_observation_basis_missing')
-            # Same redaction boundary as native allowed-transitions: transition
-            # authority alone does not expose assessment reasons or evidence.
-            can_read = access.allows('guidelines.assessments.read')
-            if PolicyTransitionReasonCode.POLICY_ASSESSMENT_UNAVAILABLE in policy.reason_codes:
-                codes = (('policy_assessment_unavailable',) if can_read
-                    else ('native_completion_infrastructure_unavailable',))
-                return result('not_evaluated', codes, basis_digest=policy.observation_digest)
-            if not policy.allowed:
-                codes = tuple(c.value for c in policy.reason_codes) if can_read else ('policy_compliance_blocked',)
-                return result('blocked', codes, codes, basis_digest=policy.observation_digest)
         if card:
             # These are the same native read checks used by allowed-transitions
             # and move_card. No report is submitted and no gate is dry-run.
-            basis = policy.observation_digest if policy else None
             try:
                 await self.services.cards._validate_cognitive_done(subject, board, read_only_preview=True)
                 await self.services.resource_gate.validate_or_raise_entity_completion(
                     scope.board_id, 'card', subject.id, phase='card_done')
             except CompletionInfrastructureUnavailable:
-                return result('not_evaluated', ('native_completion_infrastructure_unavailable',), basis_digest=basis)
+                return result('not_evaluated', ('native_completion_infrastructure_unavailable',))
             except (GovernedCompletionBlocked, ResourceGateViolation) as exc:
-                return result('blocked', (exc.code,), (exc.code,), basis_digest=basis)
+                return result('blocked', (exc.code,), (exc.code,))
         try:
             critical = await self.critical_context_evaluator(self.context, board_id=scope.board_id,
                 actor_id=access.actor_id, entity_type=entity, entity_id=subject.id,
                 critical_action=CriticalAction.CARD_CLOSEOUT if card else CriticalAction.SPEC_CLOSEOUT,
                 surface='service')
         except FullContextGuardError as exc:
-            return result('not_evaluated', (exc.reason,), basis_digest=policy.observation_digest if policy else None)
+            return result('not_evaluated', (exc.reason,))
         if (not isinstance(critical, CriticalContextDecision) or critical.board_id != scope.board_id
             or critical.actor_id != access.actor_id or critical.entity_type != entity
             or critical.entity_id != subject.id or critical.outcome != 'allow'):
@@ -200,4 +168,4 @@ class DeliveryReadinessLifecycleService:
                 reasons.append('impact_evidence_required')
                 required_inputs.append('impact_evidence_or_delivery_selection_reuse_impact')
         return result('not_evaluated' if card else 'allowed', reasons,
-            basis_digest=policy.observation_digest if policy else None, required_inputs=required_inputs)
+            required_inputs=required_inputs)

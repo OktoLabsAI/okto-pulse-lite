@@ -3,34 +3,34 @@
     {
       "name": "bootstrap",
       "uri": "pulse-lite://guides/bootstrap",
-      "version": 2,
-      "sha256": "530a6be115f9fde91c85a89aeb3afcba1c53dad48479ae2380e60d7f35d72d80",
-      "content_bytes": 693,
-      "token_budget": 768
+      "version": 3,
+      "sha256": "c5f0abd2f237ea34f2e5b15dff97c9b56d38a6b7a6a4fac3ab08f1c39b8db623",
+      "content_bytes": 844,
+      "token_budget": 844
     },
     {
       "name": "discovery",
       "uri": "pulse-lite://guides/discovery",
-      "version": 9,
-      "sha256": "a77f2084aa7bbf929888777d82ea8a9527cd3a344980199fdecd68ab5b2fd07c",
-      "content_bytes": 1283,
-      "token_budget": 1283
+      "version": 10,
+      "sha256": "517d7aed06cf57d81d577e6b9787fa14276447961e4661a50ba03ab2e90f941f",
+      "content_bytes": 2409,
+      "token_budget": 2409
     },
     {
       "name": "specification",
       "uri": "pulse-lite://guides/specification",
-      "version": 9,
-      "sha256": "1912feb5f83d589c7f90e46f2ea913186170dcbcb8c30b18532f69f3ea5d99c2",
-      "content_bytes": 2727,
-      "token_budget": 2727
+      "version": 10,
+      "sha256": "091793f96cc3b7631770be142453ee289f0afbc1a624d356c4c806f81c36b0e7",
+      "content_bytes": 2941,
+      "token_budget": 2941
     },
     {
       "name": "execution",
       "uri": "pulse-lite://guides/execution",
-      "version": 9,
-      "sha256": "73d5ad8f9f0b128b4076a74962dcefe8aad72bc2eebd7a3c5f388da4a390a30a",
-      "content_bytes": 1525,
-      "token_budget": 1525
+      "version": 10,
+      "sha256": "dcb401671090dab8e850a90a4dd640ef70684e11fad61b74a9954f5db9ec89cf",
+      "content_bytes": 1907,
+      "token_budget": 1907
     },
     {
       "name": "progress",
@@ -43,10 +43,10 @@
     {
       "name": "project-resources",
       "uri": "pulse-lite://guides/project-resources",
-      "version": 9,
-      "sha256": "653beae984ff9929a51e74a35e6d463f2cb7e72e5b6b95ad008d9a051d41d73a",
-      "content_bytes": 3286,
-      "token_budget": 3286
+      "version": 10,
+      "sha256": "b80f3aef92e8e5d869421f7b300472496616a878972889e95fc3918b8454bc30",
+      "content_bytes": 3294,
+      "token_budget": 3294
     },
     {
       "name": "knowledge",

@@ -63,19 +63,11 @@ class ResourceGateService:
 
     @staticmethod
     def is_spec_resource_task_coverage_required(board: Any | None) -> bool:
-        settings = (getattr(board, "settings", None) or {}) if board else {}
-        return bool(settings.get("require_spec_resource_task_coverage", True))
+        return bool(resource_gate_authority_policy("spec_done").to_dict()["blocking_resource_types"])
 
     @staticmethod
     def is_spec_architecture_required_for_validation(board: Any | None) -> bool:
-        settings = (getattr(board, "settings", None) or {}) if board else {}
-        if not bool(settings.get("auto_derive_spec_resources_enabled", False)):
-            return False
-        configured = settings.get("auto_derive_spec_resource_types") or []
-        return "architecture" in {
-            str(getattr(resource_type, "value", resource_type))
-            for resource_type in configured
-        }
+        return resource_gate_authority_policy("spec_validation").is_blocking("architecture")
 
     async def get_summary(
         self,

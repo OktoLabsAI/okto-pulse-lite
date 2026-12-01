@@ -29,7 +29,7 @@ from test_lite_mcp_spec_children import _draft_spec
 
 
 @pytest.mark.asyncio
-async def test_lite_transition_discovery_preserves_registry_scope_and_policy(tmp_path, monkeypatch):
+async def test_lite_transition_discovery_preserves_registry_scope_without_policy(tmp_path, monkeypatch):
     runtime = configure_community_database(f"sqlite+aiosqlite:///{tmp_path / 'transitions.db'}")
     settings = CommunitySettings(
         data_dir=str(tmp_path / "data"), kg_base_dir=str(tmp_path / "kg"),
@@ -134,21 +134,22 @@ async def test_lite_transition_discovery_preserves_registry_scope_and_policy(tmp
                 assert preview["result"]["entity_id"] is None
                 assert preview["provenance"] == [{"type": "board", "id": "work"}]
                 for edge in preview["result"]["allowed_transitions"]:
-                    if edge["policy_compliance"]:
-                        assert edge["policy_compliance_decision"]["state"] == "policy_subject_required"
+                    assert edge["policy_compliance"] is False
+                    assert edge["policy_compliance_decision"] is None
             full = await same("spec", target_id="spec", current_status="done")
             assert full["result"]["current_status"] == "approved"
             assert full["provenance"] == [{"type": "spec", "id": "spec"}]
             validated = next(e for e in full["result"]["allowed_transitions"] if e["to_status"] == "validated")
-            assert validated["policy_compliance_decision"]["projection"] == "full"
+            assert validated["policy_compliance"] is False
+            assert validated["policy_compliance_decision"] is None
             scenario = await same("test_scenario", target_id="scenario")
             assert scenario["result"]["current_status"] == "ready"
             assert scenario["provenance"] == [{"type": "test_scenario", "id": "scenario"}]
             current_actor = limited
             redacted = await same("spec", target_id="spec")
             edge = next(e for e in redacted["result"]["allowed_transitions"] if e["to_status"] == "validated")
-            assert edge["policy_compliance_decision"]["projection"] == "redacted"
-            assert redacted["revision"] != full["revision"]
+            assert edge["policy_compliance"] is False
+            assert edge["policy_compliance_decision"] is None
 
             for reply, code in (
                 (await read("spec", target_id="outside-spec"), "NOT_FOUND"),

@@ -27,14 +27,8 @@ PLANNING_COVERAGE_CHECKS = (
 )
 
 
-def count_effective_planning_exceptions(*, spec, board, planning, policy_counts,
-                                        can_read_waivers: bool) -> int | None:
-    """Count effective decisions, not historical events or disabled policies.
-
-    Policy counts must come from the current edition's native policy projection.
-    A skip shared by multiple coverage checks counts once. Board configuration
-    that disables a gate is distinct from a per-Spec human exception.
-    """
+def count_effective_planning_exceptions(*, spec, board, planning) -> int | None:
+    """Count current Spec coverage exceptions, once per shared skip."""
     if planning.state == "unavailable":
         return None
     components = {item.key: item for item in planning.components}
@@ -46,16 +40,8 @@ def count_effective_planning_exceptions(*, spec, board, planning, policy_counts,
             and components["decomposition"].mode == "off"
             and not ((getattr(board, "settings", None) or {}).get("auto_validate", False))):
         skips.add("skip_qualitative_validation")
-    if components["policy_compliance"].applicable is False:
-        return len(skips)
-    if not can_read_waivers or policy_counts is None:
-        return None
-    values = [policy_counts.get(key) for key in ("skipped", "waived_metrics")]
-    if any(type(value) is not int or value < 0 for value in values):
-        return None
-    if any(policy_counts.get(key, 0) for key in ("inconsistent", "scope_inconsistent")):
-        return None
-    return len(skips) + sum(values)
+    return len(skips)
+
 
 _COVERAGE_READ_PERMISSIONS = {
     "acceptance_coverage": ("spec.tests.read",),
@@ -81,7 +67,7 @@ async def require_planning_coverage(cards, spec, board, *, quality_enabled: bool
 
 async def read_spec_planning_readiness(
     *, spec, board, specs, cards, resources, checklist: Callable[[], Awaitable],
-    policy: Callable[[], Awaitable], can_read: Callable[[str], bool],
+    can_read: Callable[[str], bool],
     can_act: Callable[[str], bool],
 ) -> SpecPlanningReadiness:
     """No metadata polling: full admission reads run on explicit workspace load.
@@ -120,7 +106,7 @@ async def read_spec_planning_readiness(
             projection_unavailable = isinstance(exc, CodeTraceabilityContractError) and exc.code in {
                 "code_investigation_currentness_unknown", "code_traceability_projection_incomplete",
             }
-            if projection_unavailable or key in {"spec_validation", "decomposition", "policy_compliance", "curated_checklist"}:
+            if projection_unavailable or key in {"spec_validation", "decomposition", "curated_checklist"}:
                 results[key] = SpecPlanningComponent(
                     key, "unavailable", None, None,
                     reason_codes=(exc.code if projection_unavailable else key + "_authority_invalid",),
@@ -211,25 +197,9 @@ async def read_spec_planning_readiness(
 
     await observe("curated_checklist", "spec.checklist.read", checklist, interpret=interpret_checklist)
 
-    def interpret_policy(decision):
-        if decision is None:
-            return SpecPlanningComponent("policy_compliance", "ready", "off", False, native_result="not_applicable")
-        unavailable = any(reason.value == "policy_assessment_unavailable" for reason in decision.reason_codes)
-        if (not decision.policy_compliance_required
-                or decision.reason_code.value == "policy_compliance_not_applicable"):
-            return SpecPlanningComponent(
-                "policy_compliance", "ready", "off", False,
-                native_result=decision.reason_code.value,
-            )
-        return SpecPlanningComponent(
-            "policy_compliance", "unavailable" if unavailable else "ready" if decision.allowed else "blocked",
-            None if unavailable else "blocking" if not decision.allowed or decision.applicable_blocking_metric_count else "advisory", True,
-            native_result=decision.reason_code.value, result_ids=tuple(decision.receipt_ids),
-            reason_codes=tuple(reason.value for reason in decision.reason_codes),
-            next_action=None if decision.allowed else action("guidelines.assessments.record", "complete_policy_compliance"),
-        )
-
-    await observe("policy_compliance", "guidelines.assessments.read", policy, interpret=interpret_policy)
+    results["policy_compliance"] = SpecPlanningComponent(
+        "policy_compliance", "ready", "off", False, native_result="off",
+    )
 
     def interpret_code_evidence(evaluation, disabled_reason):
         # The native predicate checks projection integrity even when the human

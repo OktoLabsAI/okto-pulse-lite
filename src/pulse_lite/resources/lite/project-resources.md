@@ -15,10 +15,10 @@ with the impact receipt and digest. A null design system link restores the
 snapshotted default.
 
 Use `pulse_resource_save` for KB, diagrams, HTML mockups and Card attachments.
+These resources are optional. Attach them when they clarify the work.
 Link new architecture diagrams to their parent with `format: "mermaid"` and
-Mermaid text as `adapter_payload`. Record decisions in the description. The
-Architecture tab previews Mermaid and retains the Excalidraw editor/import
-(`format: "excalidraw_json"`). The scoped `native` profile returns the revision
+Mermaid text as `adapter_payload`. Record decisions in the description and
+use the Architecture tab to preview Mermaid. The scoped `native` profile returns the revision
 and content reference, including for read-only architecture and mockup snapshots
 on Cards. Refresh Card snapshots through the native copy operations.
 

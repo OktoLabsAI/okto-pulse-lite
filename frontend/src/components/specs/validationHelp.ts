@@ -30,7 +30,7 @@ ${Object.values(validationVerdicts).map(([title, description]) => `| **${title}*
 
 ### Details and history
 
-**Details** starts closed. Open it for Spec Validation, Task decomposition, Checklist, Requirement lint and Policy Compliance, according to your permissions. The individual systems keep their own results and history. Collapsing Details preserves drafts while you remain in the same Spec edition.
+**Details** starts closed. Open it for Spec Validation, Task decomposition, Checklist and Requirement lint, according to your permissions. The individual systems keep their own results and history. Collapsing Details preserves drafts while you remain in the same Spec edition.
 
 The main result always concerns the **current edition**. A new edition needs its own validation; earlier approvals remain in history. If current checks need attention after an earlier conclusion, the main result shows the current situation and Details retains the recorded conclusion.
 

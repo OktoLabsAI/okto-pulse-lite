@@ -83,12 +83,8 @@ import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { usePermissions } from '@/hooks/usePermissions';
 import { QualityPanel } from '@/components/quality';
 import {
-  PolicyCompliancePanel,
   isAllowedTransitionActionable,
-  policyTransitionRejectionMessage,
-  readPolicyTransitionRejection,
   requirePolicyTransitionEnvelope,
-  type PolicyTransitionPreviewLoadState,
 } from '@/components/policy-compliance';
 import { IdeationReferencesPanel } from './IdeationReferencesPanel';
 
@@ -111,8 +107,7 @@ type ModalTab =
 type ResourceSubTab = 'mockups' | 'knowledge' | 'architecture';
 type EvaluationSubTab =
   | 'evaluation'
-  | 'ambiguity'
-  | 'policy-compliance';
+  | 'ambiguity';
 
 const STATUS_ICON: Record<IdeationStatus, React.ReactNode> = {
   draft: <Lightbulb size={14} />,
@@ -956,9 +951,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
   const canReadQuality = perms.has('ideation.quality.read');
   const canAssessQuality = perms.has('ideation.quality.assess');
   const canProposeQualityQuestions = perms.has('ideation.qa.ask');
-  const canReadPolicyCompliance = perms.has(
-    'guidelines.assessments.read',
-  );
   const hasBoardSettings = currentBoard?.id === _boardId;
   const ambiguityGateRequired = hasBoardSettings
     && currentBoard.settings?.require_ideation_ambiguity_gate === true;
@@ -967,14 +959,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
   const [loading, setLoading] = useState(true);
   const [movingTo, setMovingTo] = useState<IdeationStatus | null>(null);
   const [nextStatuses, setNextStatuses] = useState<IdeationStatus[]>([]);
-  const [
-    policyTransitionPreview,
-    setPolicyTransitionPreview,
-  ] = useState<PolicyTransitionPreviewLoadState>({
-    status: 'loading',
-    transitions: [],
-    error: null,
-  });
   const lastTransitionSubjectKey = useRef<string | null>(null);
   const transitionRequestId = useRef(0);
   const [savingSkip, setSavingSkip] = useState(false);
@@ -996,17 +980,9 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
   useEffect(() => {
     if (evaluationSubTab === 'ambiguity' && !canAccessAmbiguityAssessment) {
       setEvaluationSubTab('evaluation');
-      return;
-    }
-    if (
-      evaluationSubTab === 'policy-compliance'
-      && !canReadPolicyCompliance
-    ) {
-      setEvaluationSubTab('evaluation');
     }
   }, [
     canAccessAmbiguityAssessment,
-    canReadPolicyCompliance,
     evaluationSubTab,
   ]);
 
@@ -1044,11 +1020,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
       data.status,
     ].join(':');
     setNextStatuses([]);
-    setPolicyTransitionPreview({
-      status: 'loading',
-      transitions: [],
-      error: null,
-    });
     try {
       const response = await api.getAllowedTransitions(data.board_id || _boardId, {
         entity_type: 'ideation',
@@ -1063,29 +1034,17 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
         subjectId: data.id,
         currentStatus: data.status,
       });
-      setPolicyTransitionPreview({
-        status: 'ready',
-        transitions,
-        error: null,
-      });
       setNextStatuses(
         transitions
           .filter(isAllowedTransitionActionable)
           .map((item) => item.to_status)
           .filter((status): status is IdeationStatus => IDEATION_STATUSES.includes(status as IdeationStatus))
       );
-    } catch (caught) {
+    } catch {
       if (transitionRequestId.current !== requestId) {
         return;
       }
       setNextStatuses([]);
-      setPolicyTransitionPreview({
-        status: 'error',
-        transitions: [],
-        error: caught instanceof Error
-          ? caught.message
-          : 'The server transition contract could not be loaded.',
-      });
     }
   }, [api, _boardId]);
 
@@ -1126,18 +1085,7 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
       onChanged();
       toast.success(`Ideation moved to ${IDEATION_STATUS_LABELS[status]}`);
     } catch (err) {
-      const rejection = readPolicyTransitionRejection(err, {
-        boardId: ideation.board_id || _boardId,
-        entityType: 'ideation',
-        subjectId: ideation.id,
-        currentStatus: ideation.status,
-        toStatus: status,
-      });
-      toast.error(
-        rejection
-          ? policyTransitionRejectionMessage(rejection, 'lifecycle-edition')
-          : getErrorMessage(err),
-      );
+      toast.error(getErrorMessage(err));
       await loadAllowedTransitions(ideation);
     } finally { setMovingTo(null); }
   };
@@ -1283,9 +1231,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
     { id: 'evaluation', label: 'Evaluation' },
     ...(canAccessAmbiguityAssessment
       ? [{ id: 'ambiguity' as const, label: 'Ambiguity Assessment' }]
-      : []),
-    ...(canReadPolicyCompliance
-      ? [{ id: 'policy-compliance' as const, label: 'Policy Compliance' }]
       : []),
   ];
 
@@ -1709,32 +1654,6 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
                 </AccessibleTabPanel>
               )}
 
-              {canReadPolicyCompliance && (
-                <AccessibleTabPanel
-                  idBase={`ideation-${ideationId}-evaluation`}
-                  tabId="policy-compliance"
-                  value={evaluationSubTab}
-                  mount="lazy-keep"
-                  className="space-y-4"
-                >
-                  <PolicyCompliancePanel
-                    boardId={ideation.board_id || _boardId}
-                    entityType="ideation"
-                    subjectId={ideation.id}
-                    subjectVersion={ideation.version}
-                    subjectEdition={ideation.edition ?? 1}
-                    presentationMode="lifecycle-edition"
-                    transitionPreview={policyTransitionPreview}
-                    refreshKey={ideation.version}
-                    onEvaluated={() => {
-                      void loadAllowedTransitions(ideation);
-                    }}
-                    onRefreshed={() => {
-                      void loadAllowedTransitions(ideation);
-                    }}
-                  />
-                </AccessibleTabPanel>
-              )}
             </div>
           )}
 

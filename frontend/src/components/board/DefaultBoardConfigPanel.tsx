@@ -76,7 +76,7 @@ const DEFAULT_TEMPLATE_SETTINGS: Record<string, unknown> = {
   max_ideation_ambiguity: 3,
   require_refinement_ambiguity_gate: false,
   max_refinement_ambiguity: 3,
-  require_spec_resource_task_coverage: true,
+  require_spec_resource_task_coverage: false,
   auto_derive_spec_resources_enabled: false,
   auto_derive_spec_resource_types: [],
   require_test_task_for_bug: true,
@@ -166,7 +166,7 @@ function toBoardSettings(raw: Record<string, unknown>): BoardSettings {
     max_ideation_ambiguity: num('max_ideation_ambiguity', 3),
     require_refinement_ambiguity_gate: bool('require_refinement_ambiguity_gate', false),
     max_refinement_ambiguity: normalizeRefinementAmbiguityThreshold(raw.max_refinement_ambiguity),
-    require_spec_resource_task_coverage: bool('require_spec_resource_task_coverage', true),
+    require_spec_resource_task_coverage: bool('require_spec_resource_task_coverage', false),
     auto_derive_spec_resources_enabled: bool('auto_derive_spec_resources_enabled', false),
     auto_derive_spec_resource_types: Array.isArray(raw.auto_derive_spec_resource_types)
       ? (raw.auto_derive_spec_resource_types as SpecResourceAutoDeriveType[])

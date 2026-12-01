@@ -28,3 +28,10 @@ Post via `pulse_message_post` and read with `profile: "discussion"`.
 Use `comment_edit` or `comment_delete` as `message_type` for your own Card
 comment. Pass its `comment_id`, the current discussion `expected_revision`
 and a request ID. Supply `body` on edits.
+
+For a Card question that requires a decision, use `message_type: "choice"`
+with two or more options, exactly one marked `recommended: true`, and
+`allow_free_text: true` for the optional observation. Read it with
+`profile: "discussion"`. To answer, use `message_type: "answer"` and
+`reply_kind: "choice_comment"`, with `reply_to`, `selected`, and an
+optional observation in `body`.

@@ -3,6 +3,7 @@ from core.domain.code_traceability import CodeTraceabilitySubjectType
 from core.domain.pending_qa import planning_qa_transition_requires_answers
 from core.domain.permissions import (
     LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
+    LITE_IDEATION_REVIEW_EXIT_PERMISSION_V1,
     LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
     SDLC_TRANSITION_PERMISSION_INTRODUCTION_V1,
 )
@@ -12,9 +13,11 @@ from core.services.code_traceability_gate import phases_for_transition
 
 def test_ideation_can_enter_evaluation_and_return_to_draft():
     moves = transition_map("ideation")
-    assert IdeationStatus.EVALUATING in moves[IdeationStatus.DRAFT]
-    assert IdeationStatus.DRAFT in moves[IdeationStatus.EVALUATING]
-    assert IdeationStatus.REVIEW in moves[IdeationStatus.DRAFT]
+    assert set(moves[IdeationStatus.DRAFT]) == {IdeationStatus.EVALUATING, IdeationStatus.CANCELLED}
+    assert set(moves[IdeationStatus.EVALUATING]) == {IdeationStatus.DRAFT, IdeationStatus.DONE, IdeationStatus.CANCELLED}
+    assert IdeationStatus.EVALUATING in moves[IdeationStatus.REVIEW]
+    assert IdeationStatus.EVALUATING in moves[IdeationStatus.APPROVED]
+    assert all(not {IdeationStatus.REVIEW, IdeationStatus.APPROVED}.intersection(targets) for targets in moves.values())
     assert planning_qa_transition_requires_answers("ideation", IdeationStatus.EVALUATING)
 
 
@@ -22,7 +25,7 @@ def test_ideation_completion_reuses_structural_gates():
     edge = next(item for item in transition_contracts("ideation", "evaluating") if item.to_status == "done")
     assert edge.gate == "ideation_done"
     assert {"ambiguity_gate_ready", "resource_gate_ready"} <= set(edge.preconditions)
-    assert edge.policy_compliance
+    assert not edge.policy_compliance
 
 
 def test_new_transitions_use_a_separate_permission_generation():
@@ -34,6 +37,9 @@ def test_new_transitions_use_a_separate_permission_generation():
     assert set(introduced.leaves) == expected
     assert set(introduced.leaves).isdisjoint(SDLC_TRANSITION_PERMISSION_INTRODUCTION_V1.leaves)
     assert set(dict(introduced.preset_grants)["Spec"]) == expected
+    assert LITE_IDEATION_REVIEW_EXIT_PERMISSION_V1.leaves == (
+        transition_permission_flag("ideation", "review", "evaluating"),
+    )
 
 
 def test_refinement_can_complete_from_review_with_the_existing_gates():
@@ -75,10 +81,16 @@ def test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation(tmp_pat
             "title": "Show current model results",
         }), 201)
         path = f"/api/v1/ideations/{target['id']}"
-        question = checked(client.post(path + "/qa", json={"question": "Which results qualify?"}), 201)
+        choices = [{"id": "current", "label": "Current revision", "recommended": True},
+                   {"id": "all", "label": "All revisions"}]
+        question = checked(client.post(path + "/qa", json={
+            "question": "Which results qualify?",
+            "question_type": "choice", "choices": choices, "allow_free_text": True,
+        }), 201)
+        assert question["allow_free_text"] and question["choices"][0]["recommended"]
         answered = checked(client.post(
             path + f"/qa/{question['id']}/answer",
-            json={"answer": "Results for the current revision"},
+            json={"selected": ["current"], "answer": "Include only complete results."},
         ))
         assert answered["answered_at"]
         response = checked(client.post(path + "/move", json={"status": "evaluating"}))
@@ -89,19 +101,7 @@ def test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation(tmp_pat
         qa = checked(client.get(path + "/qa"))
         assert [item["id"] for item in qa] == [question["id"]]
 
-        def mark_not_applicable(kind, entity_id, resource_types):
-            for resource_type in resource_types:
-                checked(client.post(
-                    f"/api/v1/resource-gate/{kind}/{entity_id}/not-applicable",
-                    params={"board_id": board["id"]},
-                    json={
-                        "resource_type": resource_type,
-                        "justification": "This delivery only changes a result display label.",
-                        "source_channel": "ui",
-                    },
-                ))
-
-        mark_not_applicable("ideation", target["id"], ("architecture", "mockup"))
+        checked(client.post(path + "/move", json={"status": "review"}), 400)
         checked(client.post(path + "/move", json={"status": "evaluating"}))
         checked(client.post(path + "/move", json={"status": "done"}))
 
@@ -112,7 +112,6 @@ def test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation(tmp_pat
             "delivery_context": "greenfield",
         }), 201)
         refinement_path = f"/api/v1/refinements/{refinement['id']}"
-        mark_not_applicable("refinement", refinement["id"], ("architecture", "mockup", "knowledge_base"))
         checked(client.patch(f"/api/v1/boards/{board['id']}", json={
             "settings": {"require_refinement_ambiguity_gate": True},
         }))

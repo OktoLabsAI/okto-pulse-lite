@@ -939,7 +939,7 @@ export function GuidelineImpactDialog({
               <section className="rounded-lg border border-surface-200 p-3 dark:border-surface-700">
                 <h3 className="flex items-center gap-2 text-xs font-semibold text-surface-800 dark:text-surface-100">
                   <Gauge size={15} className="text-violet-500" aria-hidden="true" />
-                  Semantic assessment
+                  Legacy metric history
                 </h3>
                 <p className="mt-2 text-2xl font-semibold text-surface-900 dark:text-white">
                   {metrics.length}
@@ -1015,9 +1015,7 @@ export function GuidelineImpactDialog({
                   </div>
                   {contextOnly && (
                     <p className="mt-2 text-[11px] text-surface-500">
-                      Context-only revisions do not evaluate metrics, so
-                      enforcement becomes effective only after a revision adds
-                      at least one custom metric.
+                      Context-only revisions provide guidance to all entities.
                     </p>
                   )}
                 </fieldset>

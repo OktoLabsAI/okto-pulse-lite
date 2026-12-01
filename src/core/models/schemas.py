@@ -4243,6 +4243,13 @@ class GuidelineCreate(BaseModel):
     board_id: str | None = None
     priority: int = Field(default=0, ge=0)
 
+    @model_validator(mode="before")
+    @classmethod
+    def reject_custom_metrics(cls, value: Any) -> Any:
+        if isinstance(value, dict) and "metrics" in value:
+            raise ValueError("Guideline custom metric authoring is unavailable in Lite.")
+        return value
+
 
 
 
@@ -4544,7 +4551,7 @@ class BoardSettings(BaseModel):
     require_refinement_ambiguity_gate: bool = False
     max_refinement_ambiguity: int = 3  # max allowed ambiguity (1-5)
     # Resource Gate - Level 2 spec resource-to-task coverage.
-    require_spec_resource_task_coverage: bool = True
+    require_spec_resource_task_coverage: bool = False
     # Spec resource automation — when enabled, selected resources are copied
     # from a linked Spec to newly-created or newly-linked cards.
     auto_derive_spec_resources_enabled: bool = False

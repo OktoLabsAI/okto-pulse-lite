@@ -14,6 +14,10 @@ Use `pulse_list` with `projection: "native"` and `filter.parent_id` for
 typed requirements and test scenarios. The scenario list includes authored
 coverage for the entire Spec.
 
+Record Spec clarification questions as structured choice Q&A with a
+recommended option and `allow_free_text: true`, as shown in the Discovery
+guide. Architecture diagrams and other project resources are optional.
+
 For example, use `pulse_requirement_save` to record an observability
 requirement and `pulse_criterion_save` to add an observable outcome. Link a
 scenario that exercises it. Use `pulse_next` to inspect missing links,

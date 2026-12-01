@@ -13,7 +13,6 @@ const apiMock = vi.hoisted(() => ({
   validateArchitectureDesign: vi.fn(),
   deleteArchitectureDesign: vi.fn(),
   copyArchitectureToCard: vi.fn(),
-  importExcalidrawArchitectureDiagram: vi.fn(),
   getEffectiveResources: vi.fn(),
 }));
 
@@ -26,6 +25,10 @@ vi.mock('react-hot-toast', () => ({
     error: vi.fn(),
     success: vi.fn(),
   },
+}));
+
+vi.mock('../ArchitectureMermaidPreview', () => ({
+  ArchitectureMermaidPreview: ({ source }: { source: string }) => <pre>{source}</pre>,
 }));
 
 const summary: ArchitectureDesignSummary = {
@@ -57,15 +60,9 @@ const design: ArchitectureDesign = {
       id: 'diag-1',
       title: 'Context',
       diagram_type: 'context',
-      format: 'excalidraw_json',
+      format: 'mermaid',
       adapter_payload_ref: 'payload-1',
-      adapter_payload: {
-        type: 'excalidraw',
-        version: 2,
-        elements: [],
-        appState: {},
-        files: {},
-      },
+      adapter_payload: 'flowchart LR\n  Client --> API',
       description: null,
       order_index: 0,
     },
@@ -233,47 +230,23 @@ describe('ArchitectureTab', () => {
     } finally { confirm.mockRestore(); }
   }, 15000);
 
-  it('preserves import input across an external change and imports once on the explicitly reviewed base', async () => {
-    const view = render(<ArchitectureTab parentType="ideation" parentId="ideation-1" revision={0} />);
-    await screen.findByDisplayValue(design.title);
-    fireEvent.click(screen.getByTitle('Import Excalidraw'));
-    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Local import' } });
-    apiMock.listArchitectureDesigns.mockResolvedValue([{ ...summary, version: 2 }]);
-    apiMock.getArchitectureDesign.mockResolvedValue({ ...design, version: 2 });
-    view.rerender(<ArchitectureTab parentType="ideation" parentId="ideation-1" revision={1} />);
-    await screen.findByText('Use reviewed architecture base for import', { selector: 'button' });
-    expect(screen.getByLabelText('Title')).toHaveValue('Local import');
-    expect(screen.getByText('Import', { selector: 'button' })).toBeDisabled();
-    fireEvent.click(screen.getByText('Use reviewed architecture base for import', { selector: 'button' }));
-    const imported = { ...design, version: 3 };
-    apiMock.importExcalidrawArchitectureDiagram.mockResolvedValue(imported);
-    apiMock.getArchitectureDesign.mockRejectedValueOnce(new Error('Imported detail read unavailable'));
-    fireEvent.click(screen.getByText('Import', { selector: 'button' }));
-    await screen.findByText('Imported detail read unavailable');
-    expect(apiMock.importExcalidrawArchitectureDiagram).toHaveBeenCalledWith('arch-1', expect.objectContaining({
-      title: 'Local import', expected_version: 2,
-    }));
-    apiMock.getArchitectureDesign.mockResolvedValue(imported);
-    apiMock.listArchitectureDesigns.mockResolvedValue([{ ...summary, version: 3 }]);
-    fireEvent.click(screen.getByText('Reload saved architecture', { selector: 'button' }));
-    await waitFor(() => expect(screen.queryByText('Reload saved architecture', { selector: 'button' })).not.toBeInTheDocument());
-    expect(apiMock.importExcalidrawArchitectureDiagram).toHaveBeenCalledTimes(1);
-  }, 15000);
+  it('preserves a legacy payload and allows only Mermaid authoring from the tab', async () => {
+    const legacy = {
+      ...design.diagrams[0],
+      format: 'excalidraw_json' as const,
+      adapter_payload: { type: 'excalidraw', elements: [{ id: 'legacy-node', text: 'Legacy node' }] },
+    };
+    apiMock.getArchitectureDesign.mockResolvedValue({ ...design, diagrams: [legacy] });
 
-  it('moves focus to Refresh when a confirmed import closes', async () => {
-    const imported = { ...design, version: 2 };
-    apiMock.importExcalidrawArchitectureDiagram.mockResolvedValue(imported);
     render(<ArchitectureTab parentType="ideation" parentId="ideation-1" />);
-    await screen.findByDisplayValue(design.title);
-    const launcher = screen.getByRole('button', { name: 'Import Excalidraw' });
-    launcher.focus();
-    fireEvent.click(launcher);
-    const dialog = screen.getByRole('dialog', { name: 'Import Excalidraw' });
-    apiMock.getArchitectureDesign.mockResolvedValue(imported);
-    apiMock.listArchitectureDesigns.mockResolvedValue([{ ...summary, version: 2 }]);
-    fireEvent.click(screen.getByRole('button', { name: /^Import$/ }));
-    await waitFor(() => expect(dialog).not.toBeInTheDocument());
-    expect(screen.getByRole('button', { name: 'Refresh' })).toHaveFocus();
+
+    expect(await screen.findByText(/uses a legacy format/)).toBeInTheDocument();
+    expect(screen.queryByText('Legacy node')).not.toBeInTheDocument();
+    expect(screen.queryByTitle('Import Excalidraw')).not.toBeInTheDocument();
+    expect(screen.queryByTitle('Add API component')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Mermaid' }));
+    expect(await screen.findByText(/Client --> Service/)).toBeInTheDocument();
+    expect(apiMock.updateArchitectureDesign).not.toHaveBeenCalled();
   });
 
   it('discards late creation results after a parent identity change', async () => {
@@ -483,7 +456,7 @@ describe('ArchitectureTab', () => {
       /Read-only inherited from ideation: Source idea/,
     );
     expect(screen.getByRole('button', { name: /New/i })).toBeInTheDocument();
-    expect(screen.getByTitle('Import Excalidraw')).toBeInTheDocument();
+    expect(screen.queryByTitle('Import Excalidraw')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Delete/i })).not.toBeInTheDocument();
     expect(apiMock.getArchitectureDesign).not.toHaveBeenCalled();
@@ -520,26 +493,6 @@ describe('ArchitectureTab', () => {
     expect(screen.queryByLabelText('Target entity')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Direction')).toBeInTheDocument();
     expect(screen.getByText('Checkout page')).toBeInTheDocument();
-  });
-
-  it('adds catalog components as entities linked to the selected diagram', async () => {
-    render(<ArchitectureTab parentType="ideation" parentId="ideation-1" />);
-
-    await waitFor(() => expect(screen.getByText('Runtime Architecture')).toBeInTheDocument());
-    fireEvent.click(await screen.findByTitle('Add API component'));
-
-    expect(screen.getAllByText('New API').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('API').length).toBeGreaterThan(0);
-  });
-
-  it('saves new catalog entities with an empty boundaries array', async () => {
-    apiMock.updateArchitectureDesign.mockResolvedValue(design);
-    render(<ArchitectureTab parentType="ideation" parentId="ideation-1" />);
-    await screen.findByText('Runtime Architecture');
-    fireEvent.click(await screen.findByTitle('Add API component'));
-    fireEvent.click(screen.getByText('Save'));
-    await waitFor(() => expect(apiMock.updateArchitectureDesign).toHaveBeenCalledTimes(1));
-    expect(apiMock.updateArchitectureDesign.mock.calls[0][1].entities[0].boundaries).toEqual([]);
   });
 
   it('edits and saves boundaries as the same ordered array sent to validation', async () => {
@@ -682,23 +635,7 @@ describe('ArchitectureTab', () => {
       diagrams: [
         {
           ...design.diagrams[0],
-          adapter_payload: {
-            type: 'excalidraw',
-            version: 2,
-            elements: [
-              {
-                id: 'box-save',
-                type: 'rectangle',
-                x: 40,
-                y: 40,
-                width: 160,
-                height: 80,
-                text: 'Saved API',
-              },
-            ],
-            appState: {},
-            files: {},
-          },
+          adapter_payload: 'flowchart LR\n  Client --> SavedAPI',
         },
       ],
     };
@@ -716,12 +653,12 @@ describe('ArchitectureTab', () => {
 
     render(<ArchitectureTab parentType="ideation" parentId="ideation-1" />);
 
-    expect(await screen.findByText('Saved API')).toBeInTheDocument();
+    expect(await screen.findByText(/Client --> SavedAPI/)).toBeInTheDocument();
     fireEvent.click(screen.getByText('Save'));
 
     await waitFor(() => expect(apiMock.updateArchitectureDesign).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(apiMock.getArchitectureDesign).toHaveBeenCalledTimes(2));
-    expect(screen.getByText('Saved API')).toBeInTheDocument();
+    expect(screen.getByText(/Client --> SavedAPI/)).toBeInTheDocument();
     expect(screen.getAllByDisplayValue('v2').length).toBeGreaterThan(0);
   });
 

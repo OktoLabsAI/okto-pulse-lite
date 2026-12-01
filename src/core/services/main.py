@@ -11670,10 +11670,6 @@ class SpecService:
         return await read_spec_planning_readiness(
             spec=spec, board=board, specs=self, cards=CardService(self.db),
             resources=ResourceGateService(self.db), checklist=checklist,
-            policy=lambda: GuidelineService(self.db).preview_policy_transition(
-                board_id=spec.board_id, entity_type="spec", subject_id=spec.id,
-                from_status=spec.status.value, to_status=SpecStatus.VALIDATED.value,
-            ),
             can_read=can_read, can_act=can_act,
         )
 
@@ -15143,7 +15139,7 @@ class IdeationService:
         """Move an ideation to a different status.
 
         Enforces transition rules:
-        - Draft can enter evaluation directly, with review still available
+        - Draft enters evaluation directly
         - Done â†’ Draft (creates new version)
         - Any (except Done) â†’ Cancelled
         - Evaluation can only happen in Evaluating status

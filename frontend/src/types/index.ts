@@ -453,13 +453,13 @@ export interface TaskValidationGateOverride {
 export type IdeationStatus = 'draft' | 'review' | 'approved' | 'evaluating' | 'done' | 'cancelled';
 export type IdeationComplexity = 'small' | 'medium' | 'large';
 
-export const IDEATION_STATUSES: IdeationStatus[] = ['draft', 'review', 'approved', 'evaluating', 'done', 'cancelled'];
+export const IDEATION_STATUSES: IdeationStatus[] = ['draft', 'evaluating', 'done', 'cancelled'];
 
 export const IDEATION_STATUS_LABELS: Record<IdeationStatus, string> = {
   draft: 'Draft',
-  review: 'Review',
-  approved: 'Approved',
-  evaluating: 'Evaluating',
+  review: 'Draft',
+  approved: 'Draft',
+  evaluating: 'Evaluate',
   done: 'Done',
   cancelled: 'Cancelled',
 };

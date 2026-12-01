@@ -26,12 +26,14 @@ const baseSummary: ResourceGateSummaryType = {
   board_id: 'board-1',
   entity_type: 'ideation',
   entity_id: 'idea-1',
-  blocking: true,
+  blocking: false,
   warnings: [],
   missing_resources: [],
   resources: [
     {
       resource_type: 'architecture',
+      authority: 'advisory',
+      blocking: false,
       state: 'missing',
       direct_count: 0,
       inherited_count: 0,
@@ -41,6 +43,8 @@ const baseSummary: ResourceGateSummaryType = {
     },
     {
       resource_type: 'mockup',
+      authority: 'advisory',
+      blocking: false,
       state: 'provided',
       direct_count: 1,
       inherited_count: 0,
@@ -50,6 +54,8 @@ const baseSummary: ResourceGateSummaryType = {
     },
     {
       resource_type: 'knowledge_base',
+      authority: 'advisory',
+      blocking: false,
       state: 'not_applicable',
       direct_count: 0,
       inherited_count: 0,
@@ -147,7 +153,7 @@ describe('ResourceGateSummary', () => {
     });
   });
 
-  it('labels a missing Knowledge Base as advisory and non-blocking', async () => {
+  it('labels every project resource as optional', async () => {
     apiMock.getResourceGateSummary.mockResolvedValue({
       ...baseSummary,
       missing_resources: baseSummary.resources.filter(
@@ -171,6 +177,9 @@ describe('ResourceGateSummary', () => {
     const knowledge = await screen.findByTestId('resource-gate-row-knowledge_base');
     expect(within(knowledge).getByText('Advisory')).toBeInTheDocument();
     expect(within(knowledge).getByText(/does not block the transition/i)).toBeInTheDocument();
-    expect(screen.getByText(/Architecture and Mockup are blocking/i)).toBeInTheDocument();
+    expect(screen.getByText('Project resources are optional.')).toBeInTheDocument();
+    for (const type of ['architecture', 'mockup', 'knowledge_base']) {
+      expect(within(screen.getByTestId(`resource-gate-row-${type}`)).getByText('Advisory')).toBeInTheDocument();
+    }
   });
 });

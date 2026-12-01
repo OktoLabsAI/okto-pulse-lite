@@ -1,7 +1,7 @@
-"""U2/UV09: one persisted policy state across planning and public promotion.
+"""Legacy guideline policy data is independent of planning and public promotion.
 
 HTTP/MCP actor injection isolates wire authentication (qualified by U4).
-Binding adoption, sealed assessment, currentness and transition gates are native.
+Binding adoption and sealed assessment use the existing native storage.
 """
 from datetime import datetime, timezone
 from dataclasses import replace
@@ -125,7 +125,7 @@ async def _policy(db_factory, board_id, spec_id, enforcement, score, *, enter_re
     ('blocking', None), ('blocking', 60), ('blocking', 95),
     ('unavailable', 95),
 ])
-async def test_native_policy_readiness_and_public_promotions(
+async def test_legacy_policy_does_not_block_public_promotions(
     composition_client, db_factory, monkeypatch, surface, quality_enabled, mode, score,
 ):
     client, spec_id, _ = composition_client
@@ -138,10 +138,11 @@ async def test_native_policy_readiness_and_public_promotions(
                 spec_id, USER_ID, 'Planning reviewer', _decomposition_submit_data(),
             )
             await uow.commit()
-    receipt_id = None if mode == 'off' else await _policy(
-        db_factory, board_id, spec_id,
-        GuidelineEnforcement.BLOCKING if mode == 'unavailable' else GuidelineEnforcement(mode), score,
-    )
+    if mode != 'off':
+        await _policy(
+            db_factory, board_id, spec_id,
+            GuidelineEnforcement.BLOCKING if mode == 'unavailable' else GuidelineEnforcement(mode), score,
+        )
     if quality_enabled:
         await _record_lint(db_factory, board_id, spec_id, findings=())
 
@@ -170,26 +171,20 @@ async def test_native_policy_readiness_and_public_promotions(
                                    SpecValidationOperationReceiptRow, SemanticGuidelineAssessmentV2Row)])
 
     before = await persisted()
-    # Receipt availability is mandatory for applicable policies, including
-    # Advisory. Only an accepted negative judgment is non-blocking in Advisory.
-    blocked = mode == 'unavailable' or (mode != 'off' and (score is None or (mode == 'blocking' and score < 80)))
     async with db_factory() as db:
         spec, board = await db.get(Spec, spec_id), await db.get(Board, board_id)
         summary = await SpecService(db).get_planning_readiness(
             spec, board, can_read=lambda _: True, can_act=lambda _: True,
         )
         component = next(item for item in summary.components if item.key == 'policy_compliance')
-        assert component.state == ('unavailable' if mode == 'unavailable' else 'blocked' if blocked else 'ready'), component
-        assert component.mode == (None if mode == 'unavailable' else 'blocking' if blocked else mode), component
-        if receipt_id and mode != 'unavailable':
-            assert receipt_id in component.result_ids
+        assert (component.state, component.mode, component.applicable) == ('ready', 'off', False)
+        assert component.result_ids == () and component.next_action is None
         redacted = await SpecService(db).get_planning_readiness(
             spec, board, can_read=lambda permission: permission != 'guidelines.assessments.read',
             can_act=lambda _: True,
         )
         hidden = next(item for item in redacted.components if item.key == 'policy_compliance')
-        assert hidden.state == 'unavailable' and hidden.reason_codes == ('read_access_required',), hidden
-        assert hidden.result_ids == () and hidden.native_result is None and hidden.next_action is None
+        assert hidden == component
         payload = {**_validation_payload(), 'expected_spec_version': spec.version,
                    'expected_planning_manifest': await current_manifest(db, spec_id),
                    'idempotency_key': 'policy-parity-conclusion'}
@@ -199,9 +194,9 @@ async def test_native_policy_readiness_and_public_promotions(
     })
     assert preview.status_code == 200, preview.text
     transition = next(item for item in preview.json()['allowed_transitions'] if item['to_status'] == 'validated')
-    assert bool(transition['blocked_reason']) == (blocked or quality_enabled), transition
-    if not quality_enabled:
-        assert transition['policy_compliance_decision']['allowed'] == (not blocked), transition
+    assert bool(transition['blocked_reason']) == quality_enabled, transition
+    assert transition['policy_compliance'] is False
+    assert transition['policy_compliance_decision'] is None
     assert await persisted() == before
 
     if surface == 'rest':
@@ -209,9 +204,7 @@ async def test_native_policy_readiness_and_public_promotions(
             f'/api/v1/specs/{spec_id}/validation' if quality_enabled else f'/api/v1/specs/{spec_id}/move',
             json=payload if quality_enabled else {'status': 'validated'},
         )
-        assert response.status_code == (409 if blocked else 201 if quality_enabled else 200), response.text
-        if blocked:
-            assert response.json()['detail']['reason_codes'] == list(component.reason_codes)
+        assert response.status_code == (201 if quality_enabled else 200), response.text
     else:
         monkeypatch.setattr(server, '_get_agent_ctx', AsyncMock(return_value=SimpleNamespace(
             agent_id=USER_ID, agent_name='Policy parity reviewer', realm_id='local',
@@ -227,26 +220,20 @@ async def test_native_policy_readiness_and_public_promotions(
         else:
             tool = await server.mcp.get_tool('okto_pulse_move_spec')
             result = json.loads(await tool.fn(board_id=board_id, spec_id=spec_id, status='validated'))
-        if blocked:
-            assert result['reason_codes'] == list(component.reason_codes), result
-        elif quality_enabled:
+        if quality_enabled:
             assert result['planning_result'] == 'ready' and result['spec_status'] == 'validated', result
         else:
             assert result['success'] is True and result['to_status'] == 'validated', result
     after = await persisted()
-    if blocked:
-        assert after == before
-    else:
-        assert after[0] == 'validated'
-        assert after[4] == before[4]
-        assert len(after[3] or []) == int(quality_enabled)
-        assert after[5][-1] == before[5][-1]
+    assert after[0] == 'validated'
+    assert after[4] == before[4]
+    assert len(after[3] or []) == int(quality_enabled)
+    assert after[5][-1] == before[5][-1]
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize('composition_client', ['draft'], indirect=True)
-@pytest.mark.parametrize('score', [None, 60, 95])
-async def test_review_freezes_and_enforces_the_native_guideline_scope(composition_client, db_factory, score):
+async def test_review_does_not_freeze_guideline_scope(composition_client, db_factory):
     client, spec_id, _ = composition_client
     async with db_factory() as db:
         board_id = (await db.get(Spec, spec_id)).board_id
@@ -255,15 +242,15 @@ async def test_review_freezes_and_enforces_the_native_guideline_scope(compositio
         response = client.post(f'/api/v1/specs/{spec_id}/move', json={'status': 'review'})
         assert response.status_code == 200, response.text
 
-    receipt_id = await _policy(
-        db_factory, board_id, spec_id, GuidelineEnforcement.BLOCKING, score,
+    await _policy(
+        db_factory, board_id, spec_id, GuidelineEnforcement.BLOCKING, None,
         enter_review=enter_review,
     )
     await _record_lint(db_factory, board_id, spec_id, findings=())
     async with db_factory() as db:
         spec = await db.get(Spec, spec_id)
         scope = await db.get(SemanticGuidelineValidationScopeRow, (board_id, 'spec', spec_id, spec.edition))
-        assert scope is not None
+        assert scope is None
         payload = {
             **_validation_payload(),
             'expected_spec_version': spec.version,
@@ -275,12 +262,10 @@ async def test_review_freezes_and_enforces_the_native_guideline_scope(compositio
             spec, await db.get(Board, board_id), can_read=lambda _: True, can_act=lambda _: True,
         )
         component = next(item for item in summary.components if item.key == 'policy_compliance')
-    assert component.state == ('ready' if score == 95 else 'blocked')
-    if receipt_id:
-        assert receipt_id in component.result_ids
+    assert (component.state, component.mode, component.applicable) == ('ready', 'off', False)
     response = client.post(f'/api/v1/specs/{spec_id}/validation', json=payload)
-    assert response.status_code == (201 if score == 95 else 409), response.text
+    assert response.status_code == 201, response.text
     async with db_factory() as db:
         spec = await db.get(Spec, spec_id)
-        assert spec.status.value == ('validated' if score == 95 else 'review')
-        assert len(spec.validations or []) == int(score == 95)
+        assert spec.status.value == 'validated'
+        assert len(spec.validations or []) == 1

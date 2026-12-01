@@ -66,9 +66,6 @@ import {
 } from '@/components/shared/AccessibleTabs';
 import { MetricScoreRing } from '@/components/shared/MetricScoreRing';
 import {
-  PolicyCompliancePanel,
-  policyTransitionRejectionMessage,
-  readPolicyTransitionRejection,
   usePolicyTransitionAuthority,
 } from '@/components/policy-compliance';
 import type {
@@ -86,7 +83,6 @@ import {
   type ResolvedTaskValidationThresholds,
   type TaskValidationThresholdSource,
 } from './taskValidationThresholds';
-import { resolveCardSemanticAnchor } from './cardSemanticAnchors';
 import { ContextualHelpLink } from '@/components/help';
 import {
   ProjectStructureErrorBoundary,
@@ -141,7 +137,7 @@ type CardReferencesTab = Extract<
 >;
 type CardValidationTab = Extract<
   CardModalSubtab,
-  'execution-report' | 'task-validation' | 'policy-compliance'
+  'execution-report' | 'task-validation'
 >;
 
 const TEST_EVIDENCE_FIELDS: Array<keyof TestScenarioEvidence> = [
@@ -524,7 +520,6 @@ export function CardModal({
   const canReadComments = perms.has('card.comments.read');
   const canReadConclusion = perms.has('card.conclusion.read');
   const canReadValidation = perms.has('card.validation.read');
-  const canReadPolicyCompliance = perms.has('guidelines.assessments.read');
   const canReadActivity = perms.has('card.activity_read');
   const { canReadProjection: canReadCodeTraceability } =
     useCodeTraceabilityAuthority(boardId);
@@ -1093,7 +1088,7 @@ export function CardModal({
     const hasValidation =
       canReadConclusion
       || (card.card_type !== 'test' && canReadValidation)
-      || canReadPolicyCompliance;
+;
     const unavailable =
       (activeTab === 'tests'
         && (!canReadTests || !['bug', 'test'].includes(card.card_type || 'normal')))
@@ -1139,7 +1134,6 @@ export function CardModal({
       ...(card.card_type !== 'test' && canReadValidation
         ? ['task-validation' as const]
         : []),
-      ...(canReadPolicyCompliance ? ['policy-compliance' as const] : []),
     ];
     if (
       visibleValidationTabs.length > 0
@@ -1157,7 +1151,6 @@ export function CardModal({
     canReadConclusion,
     canReadKnowledge,
     canReadMockups,
-    canReadPolicyCompliance,
     canReadProjectStructure,
     canReadQA,
     canReadTests,
@@ -1359,25 +1352,8 @@ export function CardModal({
       toast.success('Status updated');
       return true;
     } catch (err) {
-      const rejection = readPolicyTransitionRejection(err, {
-        boardId: card.board_id,
-        entityType: 'card',
-        subjectId: card.id,
-        currentStatus: card.status,
-        toStatus: status,
-      });
-      const handled =
-        await policyTransitionAuthority.handleTransitionError(err, status);
-      if (!handled) {
-        await policyTransitionAuthority.refresh();
-      }
-      toast.error(
-        rejection
-          ? policyTransitionRejectionMessage(rejection)
-          : err instanceof Error
-            ? err.message
-            : 'Failed to update status',
-      );
+      await policyTransitionAuthority.refresh();
+      toast.error(err instanceof Error ? err.message : 'Failed to update status');
       // AC-16: surface the rejection inside the still-open prompt. ANY
       // rejection keeps the typed report and evidence rows — a 422 from the
       // shape contract is as correctable as the 409 gate, and discarding the
@@ -1439,7 +1415,6 @@ export function CardModal({
     && (
       canReadConclusion
       || (card.card_type !== 'test' && canReadValidation)
-      || canReadPolicyCompliance
     )
   );
   const unansweredQA = card?.qa_items.filter(
@@ -2616,13 +2591,6 @@ export function CardModal({
                               count: card.validations?.length || 0,
                             }]
                           : []),
-                        ...(canReadPolicyCompliance
-                          ? [{
-                              id: 'policy-compliance' as const,
-                              label: 'Policy Compliance',
-                              icon: <ShieldCheck size={14} />,
-                            }]
-                          : []),
                       ]}
                       value={validationTab}
                       onValueChange={setValidationTab}
@@ -2669,36 +2637,6 @@ export function CardModal({
                       </AccessibleTabPanel>
                     )}
 
-                    {canReadPolicyCompliance && (
-                      <AccessibleTabPanel
-                        idBase={`${tabIdBase}-card-${card.id}-validation`}
-                        tabId="policy-compliance"
-                        value={validationTab}
-                        mount="lazy-keep"
-                        className="space-y-4"
-                      >
-                        <PolicyCompliancePanel
-                          boardId={card.board_id}
-                          entityType="card"
-                          presentationMode="subject-version"
-                          subjectId={card.id}
-                          transitionPreview={policyTransitionAuthority.preview}
-                          refreshKey={policyAuthorityRefreshKey}
-                          resolveSemanticAnchor={resolveCardSemanticAnchor}
-                          onNavigateSemanticAnchor={() => {
-                            setActiveTab('details');
-                          }}
-                          onEvaluated={() => {
-                            policyTransitionAuthority.clearRejection();
-                            void policyTransitionAuthority.refresh();
-                          }}
-                          onRefreshed={() => {
-                            policyTransitionAuthority.clearRejection();
-                            void policyTransitionAuthority.refresh();
-                          }}
-                        />
-                      </AccessibleTabPanel>
-                    )}
                   </div>
                 </AccessibleTabPanel>
               )}
