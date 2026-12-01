@@ -24,8 +24,15 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 553 files to strict or scoped source
-reviews. The broader review remains open for 267 files.
+approved matrix. It links 578 files to strict or scoped source
+reviews. The broader review remains open for 242 files.
+The frontend runtime review matched 25 changed source files to their
+tagged and release blobs. The focused Vitest replays passed all 498 cases
+across 29 suites, with specific case results linked to the files they
+exercise. Prior installed observations are linked to the matching source
+files and retain their original wheel provenance.
+[Frontend runtime evidence](inventory/r5-frontend-runtime-file-deltas.json).
+
 The frontend review matched the remaining 27 changed unit-test files.
 All 552 Vitest cases passed. The recorded file reviews cover keyboard
 navigation, Board settings, validation and guide updates. The audit

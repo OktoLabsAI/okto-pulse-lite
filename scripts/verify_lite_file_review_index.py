@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from xml.etree import ElementTree
 
-from lite_baseline_inventory import BASELINES, tree_files
+from lite_baseline_inventory import BASELINES, git, tree_files
 from verify_lite_file_delta import FILE_REVIEW, destination, read_blobs
 from verify_lite_retained_fixture_deltas import REPORT as FIXTURE_DELTAS, verify_retained_fixture_deltas
 from verify_lite_standard_followups import require, verify_file, verify_replay_source
@@ -24,6 +24,7 @@ NATIVE_DELIVERY = "inventory/r5-native-delivery-test-file-deltas.json"
 LIFECYCLE_DELIVERY = "inventory/r5-lifecycle-review-file-deltas.json"
 MERMAID_AND_CREDENTIALS = "inventory/r5-mermaid-credential-file-deltas.json"
 FRONTEND_TESTS = "inventory/r5-frontend-test-file-deltas.json"
+FRONTEND_RUNTIME = "inventory/r5-frontend-runtime-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -42,6 +43,7 @@ FILE_REPORTS = (
     LIFECYCLE_DELIVERY,
     MERMAID_AND_CREDENTIALS,
     FRONTEND_TESTS,
+    FRONTEND_RUNTIME,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -146,6 +148,36 @@ def verify_frontend_test_renames(receipts, case_names):
                     and replacement in passed, f"Missing executed frontend test rename: {path} ({replacement})")
 
 
+def verify_frontend_runtime_witnesses(report, root, suites, case_names):
+    observations = {}
+    for name, source in report["file_observations"].items():
+        verify_replay_source(root, source["artifact"])
+        evidence = read_json(root, source["artifact"]["path"])
+        commit = evidence
+        for key in source["source_commit_field"].split("."):
+            commit = commit[key]
+        require(commit == source["source_commit"], f"UI observation source changed: {name}")
+        observations[name] = commit
+
+    used = set()
+    for path, receipt in report["files"].items():
+        cases = receipt["case_witnesses"]
+        references = receipt["file_observations"]
+        require(cases or references, f"No behavioral witness for frontend file: {path}")
+        for source, names in cases.items():
+            module = source.removeprefix("frontend/")
+            observed = set()
+            for replay in receipt["replays"]:
+                if suites[replay]["runner"] == "vitest" and source in suites[replay]["files"]:
+                    observed.update(case_names[replay].get(module, ()))
+            require(names and set(names) <= observed, f"Missing executed frontend cases: {path} ({source})")
+        for name in references:
+            require(git("rev-parse", f"{observations[name]}:{path}").decode().strip() == receipt["candidate_blob"],
+                    f"UI observation evaluated another source blob: {path} ({name})")
+            used.add(name)
+    require(used == observations.keys(), "Unlinked frontend observation evidence")
+
+
 def verify_reviewer_recheck(root, report):
     recheck = report["reviewer_guide_recheck"]
     verify_release_identity(root, recheck)
@@ -161,7 +193,7 @@ def verify_reviewer_recheck(root, report):
     verify_passing_replays(root, recheck["replays"], tree)
 
 
-def verify_packaged_file_review(root, report, deltas):
+def verify_packaged_file_review(root, report, deltas, *, frontend_runtime=False):
     verify_release_identity(root, report)
     tree = tree_files("HEAD")
     case_names = verify_passing_replays(root, report["replays"], tree)
@@ -174,7 +206,8 @@ def verify_packaged_file_review(root, report, deltas):
     for path, receipt in files.items():
         require(deltas[receipt["id"]]["candidate_path"] == path
                 and deltas[receipt["id"]]["authority"] == receipt["authority"]
-                and set(receipt["replays"]) <= suites.keys() and receipt["replays"],
+                and set(receipt["replays"]) <= suites.keys()
+                and (receipt["replays"] or (frontend_runtime and receipt["file_observations"])),
                 f"Packaged file review lacks scope or replay evidence: {path}")
         if path.startswith(("tests/", "upstream/core/tests/", "frontend/tests/")) or "/__tests__/" in path:
             require(any(path in suites[replay]["files"] for replay in receipt["replays"]),
@@ -203,6 +236,8 @@ def verify_packaged_file_review(root, report, deltas):
     for outcome in report.get("behavior_observations", []):
         verify_file(root, outcome)
     verify_frontend_test_renames(files, case_names)
+    if frontend_runtime:
+        verify_frontend_runtime_witnesses(report, root, suites, case_names)
 
 
 def build_file_review_index(root: Path, matrix):
@@ -221,8 +256,8 @@ def build_file_review_index(root: Path, matrix):
         if relative == PACKAGED_GUIDES:
             verify_reviewer_recheck(root, reviewed)
         if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
-                        LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS}:
-            verify_packaged_file_review(root, reviewed, deltas)
+                        LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME}:
+            verify_packaged_file_review(root, reviewed, deltas, frontend_runtime=relative == FRONTEND_RUNTIME)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
         if relative == CORE_DISTRIBUTION:
