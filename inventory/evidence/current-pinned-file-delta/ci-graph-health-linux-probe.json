@@ -206,5 +206,34 @@
     ],
     "observed_teardown_error": "kg_health_probe_test_isolation_timeout"
   },
-  "conclusion": "The three isolated tmpfs cases passed in both editions. The hosted batch failure remains unreproduced."
+  "conclusion": "The three isolated tmpfs cases passed in both editions. The exact ordered 198-case hosted batch also passed in the local Linux environment. The hosted graph failure remains unreproduced.",
+  "exact_ci_batch_replay": {
+    "source_commit": "8e599c40b1db0421e98b9c69c0dcad3158df1628",
+    "hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522210",
+    "same_case_order_as_hosted": true,
+    "ordered_node_ids_sha256": "a90ef5dafaf2c78155da8d875729326c94e6b6bb4eb7ac5e09a588d9da30d824",
+    "modules": 16,
+    "hosted_failures": [
+      "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit"
+    ],
+    "hosted_log_sha256": "430e1b1aa365d7c61ee0005e06ae266eda0ea76edbbd6dac24f67e90897dde98",
+    "local_passes": 198,
+    "local_junit_sha256": "a4e162ad48c119cd14f07581b74e91487b0cccbe86f021bb7568db777feafd99",
+    "local_log_sha256": "1bae7be297bd79f379438b0dbbafb63d55d0c2e3891bd7c4ca527b77492f9164",
+    "local_health_observation": {
+      "test": "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+      "elapsed_seconds": 0.4946,
+      "graph_state": "at_risk",
+      "discovery_state": "at_risk",
+      "overall_state": "at_risk",
+      "metric_status": "unavailable",
+      "classification_reason": "graph:metric.unavailable;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity",
+      "probe_reason_codes": {
+        "board_graph": "materialization_evidence_provider_unavailable",
+        "board_census": "materialization_evidence_provider_unavailable",
+        "global_discovery": "materialization_evidence_provider_unavailable"
+      },
+      "total_nodes": null
+    }
+  }
 }

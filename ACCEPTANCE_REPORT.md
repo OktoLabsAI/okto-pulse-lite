@@ -31,8 +31,9 @@ Frontend tests, the installed wheel and the Docker image passed.
 Three of the hosted graph cases passed in isolated Linux runs on both
 Lite and the pinned 0.4.3 sources. Both editions reported `at_risk` with
 unavailable metrics. An additional Lite run on the Windows-mounted drive
-passed the test bodies and hit a probe teardown timeout. The failures in
-the hosted batches remain unreproduced.
+passed the test bodies and hit a probe teardown timeout. The ordered
+198-case hosted batch also passed in the local Linux environment. The
+hosted graph failure remains unreproduced.
 [Paired Linux graph probe](inventory/evidence/current-pinned-file-delta/ci-graph-health-linux-probe.json).
 
 Local Readiness replays passed SC19, SC20, SC21, SC23 and SC24. The SC24
