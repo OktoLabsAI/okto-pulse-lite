@@ -39,7 +39,7 @@
   "limitations": [
     "Fresh test links identify applicable assertions at the suite level.",
     "Retained observations include earlier installations and carry their individual editions, fixture scope and provenance in the referenced evidence.",
-    "The separate inherited accessibility issues remain open, including mobile overflow of focused Board tabs."
+    "The separate inherited dialog and navigation issues remain open. The current installed Board tab replay qualified keyboard focus at 320 and 390 CSS pixels."
   ],
   "files": [
     {

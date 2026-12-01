@@ -15,6 +15,12 @@ Corrections to the inherited REST and keyboard behavior are
 `UNDECIDED_BLOCKING` under DEFAULT KEEP. The current REST census found
 the same four gaps across the 425 tagged application routes.
 
+The installed Board Config and Global Default tabs kept visible
+keyboard focus within the viewport at 320 and 390 CSS pixels. Enter
+activated the focused tab. Tab entered the panel, Shift+Tab returned
+to its tab, and Escape restored the Board menu focus.
+[Current Board tab replay](inventory/evidence/board-tabs-focus-current/result.json).
+
 **A02 passes.** The pinned inventory includes 290 tools, 425 application
 REST registrations, 3,762 UI declarations, 4,327 domain declarations,
 78 tagged status transitions, 63 gate contracts and 58 typed Board
