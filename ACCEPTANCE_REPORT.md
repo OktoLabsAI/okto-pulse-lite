@@ -24,8 +24,16 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 632 files to strict or scoped source
-reviews. The broader review remains open for 188 files.
+approved matrix. It links 658 files to strict or scoped source
+reviews. The broader review remains open for 162 files.
+The startup and storage review covers eight runtime files and 18 test
+files. All 278 cases passed across the two focused Pytest runs. The final
+wheel initialized and restarted on disposable stores, refused an unmarked
+store, and served the restored full backup with 19 MCP tools and eight
+resources. The SQLite backup and the graph and upload data in the full
+backup were verified during the replay.
+[Startup and storage evidence](inventory/r5-startup-storage-file-deltas.json).
+
 The Core test review matched 54 files and all 1,047 collected cases.
 One case failed on Python 3.13 because the interpreter rendered the
 same validation gate AST differently. The corrected test hashes the

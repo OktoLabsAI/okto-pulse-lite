@@ -28,6 +28,7 @@ MERMAID_AND_CREDENTIALS = "inventory/r5-mermaid-credential-file-deltas.json"
 FRONTEND_TESTS = "inventory/r5-frontend-test-file-deltas.json"
 FRONTEND_RUNTIME = "inventory/r5-frontend-runtime-file-deltas.json"
 CORE_BEHAVIORAL_TESTS = "inventory/r5-core-behavioral-test-file-deltas.json"
+STARTUP_STORAGE = "inventory/r5-startup-storage-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -48,6 +49,7 @@ FILE_REPORTS = (
     FRONTEND_TESTS,
     FRONTEND_RUNTIME,
     CORE_BEHAVIORAL_TESTS,
+    STARTUP_STORAGE,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -182,6 +184,47 @@ def verify_frontend_runtime_witnesses(report, root, suites, case_names):
     require(used == observations.keys(), "Unlinked frontend observation evidence")
 
 
+def passing_pytest_selectors(root, replay):
+    modules = {path.removesuffix(".py").replace("/", "."): path for path in replay["files"]}
+    observed = set()
+    passed_declarations = defaultdict(set)
+    for path, context, name in junit_outcomes(root, replay["junit"], modules):
+        declaration = name.split("[", 1)[0]
+        owner = context.split(".") if context else []
+        observed.add("::".join([path, *owner, name]))
+        passed_declarations[path].add(".".join([*owner, declaration]))
+    return observed, passed_declarations
+
+
+def verify_reviewed_pytest_declarations(root, files, passed_declarations, *, edition, prefix=""):
+    passing = {"::".join([path, *name.split(".")])
+               for path, names in passed_declarations.items() for name in names}
+    replacements = read_json(root, REPLACED_TEST_SELECTORS)["scope"]["replacements"]
+    blobs = read_blobs({receipt[key] for receipt in files.values() for key in ("baseline_blob", "candidate_blob")})
+    for path, receipt in files.items():
+        tagged = test_declarations(blobs[receipt["baseline_blob"]])
+        lite = test_declarations(blobs[receipt["candidate_blob"]])
+        require(lite.keys() == passed_declarations[path], f"Unreplayed test source: {path}")
+        scope = path.removeprefix(prefix)
+        removed = {f"test_baseline:{edition}:{scope}#{name}" for name in tagged.keys() - lite.keys()}
+        require(removed == set(receipt["replaced_selectors"]), f"Unaccounted test replacements: {path}")
+        for identity in removed:
+            replacement = replacements[identity]
+            require(replacement["baseline_blob"] == receipt["baseline_blob"]
+                    and replacement["authority"] == receipt["authority"]
+                    and replacement["replacements"] and set(replacement["replacements"]) <= passing,
+                    f"Missing authorized passing test replacement: {identity}")
+
+
+def verify_replay_checkout(report):
+    require(not git("diff", "--name-only", report["product_source"], report["test_source"], "--",
+                    "src", "frontend", "contracts", "pyproject.toml", "uv.lock"),
+            "Replay checkout differs from the packaged product source")
+    tested = tree_files(report["test_source"])
+    require(all(tested[path][1] == blob for replay in report["replays"] for path, blob in replay["files"].items()),
+            "Replay was collected from different test source blobs")
+
+
 def verify_core_behavioral_test_scope(root, report):
     replay, = report["replays"]
     files = report["files"]
@@ -189,41 +232,50 @@ def verify_core_behavioral_test_scope(root, report):
             "Core file reviews and replay sources differ")
     require(all(path.startswith("upstream/core/tests/") for path in files),
             "Unexpected test source in the Core behavioral review")
-    require(not git("diff", "--name-only", report["product_source"], report["test_source"], "--",
-                    "src", "frontend", "contracts", "pyproject.toml", "uv.lock"),
-            "Core replay checkout differs from the packaged product source")
-    tested = tree_files(report["test_source"])
-    require(all(tested[path][1] == blob for path, blob in replay["files"].items()),
-            "Core replay was collected from different source blobs")
-    modules = {path.removesuffix(".py").replace("/", "."): path for path in files}
-    outcomes = junit_outcomes(root, replay["junit"], modules)
-    observed = set()
-    passed_targets = set()
-    passed_declarations = defaultdict(set)
-    for path, context, name in outcomes:
-        declaration = name.split("[", 1)[0]
-        owner = context.split(".") if context else []
-        observed.add("::".join([path, *owner, name]))
-        passed_targets.add("::".join([path, *owner, declaration]))
-        passed_declarations[path].add(".".join([*owner, declaration]))
+    verify_replay_checkout(report)
+    observed, passed_declarations = passing_pytest_selectors(root, replay)
     collected = verify_file(root, report["collection"]).read_text(encoding="utf-8").splitlines()
     require(len(collected) == len(observed) and set(collected) == observed,
             "Core behavioral replay differs from the collected test variants")
-    replacements = read_json(root, REPLACED_TEST_SELECTORS)["scope"]["replacements"]
-    blobs = read_blobs({receipt[key] for receipt in files.values() for key in ("baseline_blob", "candidate_blob")})
-    for path, receipt in files.items():
-        tagged = test_declarations(blobs[receipt["baseline_blob"]])
-        lite = test_declarations(blobs[receipt["candidate_blob"]])
-        require(lite.keys() == passed_declarations[path], f"Unreplayed Core test source: {path}")
-        scope = path.removeprefix("upstream/core/")
-        removed = {f"test_baseline:core:{scope}#{name}" for name in tagged.keys() - lite.keys()}
-        require(removed == set(receipt["replaced_selectors"]), f"Unaccounted Core test replacements: {path}")
-        for identity in removed:
-            replacement = replacements[identity]
-            require(replacement["baseline_blob"] == receipt["baseline_blob"]
-                    and replacement["authority"] == receipt["authority"]
-                    and replacement["replacements"] and set(replacement["replacements"]) <= passed_targets,
-                    f"Missing authorized passing Core replacement: {identity}")
+    verify_reviewed_pytest_declarations(root, files, passed_declarations, edition="core", prefix="upstream/core/")
+
+
+def verify_startup_storage_scope(root, report):
+    verify_replay_checkout(report)
+    by_replay = {}
+    declarations = defaultdict(set)
+    for replay in report["replays"]:
+        require(replay["runner"] == "pytest", "Startup and storage witnesses must be Pytest results")
+        observed, passed = passing_pytest_selectors(root, replay)
+        by_replay[replay["junit"]["path"]] = observed
+        for path, names in passed.items():
+            declarations[path].update(names)
+    tests = {path: receipt for path, receipt in report["files"].items() if path.startswith("tests/")}
+    verify_reviewed_pytest_declarations(root, tests, declarations, edition="community")
+    for path, receipt in report["files"].items():
+        if path.startswith("src/"):
+            observed = set().union(*(by_replay[replay] for replay in receipt["replays"]))
+            require(receipt["cases"] and set(receipt["cases"]) <= observed,
+                    f"Missing executed startup and storage witnesses for {path}")
+
+    smoke = report["installed_smoke"]
+    verify_replay_source(root, smoke["runner"])
+    result = json.loads(verify_file(root, smoke["result"]).read_bytes())
+    require(smoke["original_databases_used"] is False
+            and result["provenance"]["wheel_sha256"] == report["wheel_sha256"]
+            and result["version"] == "pulse-lite 0.4.3"
+            and result["runtime"]["tools"] == 19 and result["runtime"]["resources"] == 8
+            and all(result[key] is True for key in ("init", "restart", "preserved_unmarked_store", "cold_board_deletion_verified",
+                    "sqlite_backup_verified", "full_backup_verified", "full_backup_restored"))
+            and all(result["runtime"][key] is True for key in ("authenticated_project_read", "board_graph_ready",
+                    "created_project_graph_ready")), "Missing installed startup and recovery results")
+
+    migration = report["installed_migration"]
+    verify_replay_source(root, migration)
+    record = read_json(root, migration["path"])
+    cli, = (source for source in record["source_files"] if source["candidate_path"] == "src/pulse_lite/cli.py")
+    require(cli["candidate_blob"] == report["files"]["src/pulse_lite/cli.py"]["candidate_blob"],
+            "Installed upgrade-copy evidence evaluated a different CLI")
 
 
 def verify_reviewer_recheck(root, report):
@@ -308,10 +360,12 @@ def build_file_review_index(root: Path, matrix):
             verify_reviewer_recheck(root, reviewed)
         if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
                         LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS, FRONTEND_TESTS, FRONTEND_RUNTIME,
-                        CORE_BEHAVIORAL_TESTS}:
+                        CORE_BEHAVIORAL_TESTS, STARTUP_STORAGE}:
             verify_packaged_file_review(root, reviewed, deltas, frontend_runtime=relative == FRONTEND_RUNTIME)
         if relative == CORE_BEHAVIORAL_TESTS:
             verify_core_behavioral_test_scope(root, reviewed)
+        if relative == STARTUP_STORAGE:
+            verify_startup_storage_scope(root, reviewed)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)
         if relative == CORE_DISTRIBUTION:
