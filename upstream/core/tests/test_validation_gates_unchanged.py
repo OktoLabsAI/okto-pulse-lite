@@ -16,28 +16,34 @@ MAIN_PY = core_source_for(Path(__file__).resolve().parents[1]) / "services" / "m
 # Update this constant only after reviewing an intentional semantic change.
 EXPECTED_HASHES = {
     "submit_spec_validation": (
-        "0c41955fd02e00196a975e4061938fb7bd0641d2b437690c1703f307d5403774"
+        "4765296553845296d748245693ff9ba32411cac6a962f9a2387a8a0ffd6286bb"
     ),
 }
 
 
-def _function_source(file_path: Path, function_name: str) -> str:
-    """Extract the source of a function (free-floating or method) by name.
-
-    Walks the module AST until it finds the named FunctionDef/AsyncFunctionDef.
-    Returns the unparsed source — comments are stripped (ast doesn't keep
-    them), so the hash is robust to comment-only edits.
-    """
+def _function_node(file_path: Path, function_name: str) -> ast.FunctionDef | ast.AsyncFunctionDef:
+    """Find a function or method in the parsed module."""
     tree = ast.parse(file_path.read_text(encoding="utf-8"))
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             if node.name == function_name:
-                return ast.unparse(node)
+                return node
     raise LookupError(f"function {function_name!r} not found in {file_path}")
 
 
-def _hash(src: str) -> str:
-    return hashlib.sha256(src.encode("utf-8")).hexdigest()
+def _ast_structure(value):
+    """Keep grammar fields while ignoring source locations and empty type parameters."""
+    if isinstance(value, ast.AST):
+        fields = ((key, _ast_structure(child)) for key, child in ast.iter_fields(value)
+                  if key != "type_params" or child)
+        return type(value).__name__, tuple(fields)
+    if isinstance(value, list):
+        return tuple(map(_ast_structure, value))
+    return value
+
+
+def _hash(node: ast.AST) -> str:
+    return hashlib.sha256(repr(_ast_structure(node)).encode("utf-8")).hexdigest()
 
 
 # ---------------------------------------------------------------------------
@@ -48,7 +54,7 @@ def _hash(src: str) -> str:
 class TestValidationGatesUnchanged:
     def test_submit_spec_validation_has_marker_strings(self):
         """Validate the two source states and the native promotion target."""
-        src = _function_source(MAIN_PY, "submit_spec_validation")
+        src = ast.unparse(_function_node(MAIN_PY, "submit_spec_validation"))
         assert SPEC_VALIDATION_SOURCE_STATES == {"review", "approved"}
         assert "spec.status.value not in SPEC_VALIDATION_SOURCE_STATES" in src
         assert "spec.status = SpecStatus.VALIDATED" in src
@@ -58,7 +64,7 @@ class TestValidationGatesUnchanged:
         """Fail deterministically when a protected gate changes."""
         current_hashes = {
             "submit_spec_validation": _hash(
-                _function_source(MAIN_PY, "submit_spec_validation")
+                _function_node(MAIN_PY, "submit_spec_validation")
             ),
         }
 
