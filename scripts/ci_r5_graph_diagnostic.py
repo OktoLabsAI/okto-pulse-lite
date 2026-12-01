@@ -31,6 +31,22 @@ def report_graph_health(monkeypatch, caplog, request):
         with output.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps({"stage": stage, "test": request.node.nodeid, **fields}) + "\n")
 
+    if os.environ.get("PULSE_R5_GRAPH_CHECKPOINT_CONTROL") == "1":
+        module = request.module
+        seed = module._seed_entity_root_async
+        schema = import_module("kg_schema_testing")
+
+        async def seed_and_checkpoint(board_id, source_ref):
+            result = await seed(board_id, source_ref)
+            await module.run_blocking_graph_io(
+                lambda: schema._board_database(board_id).checkpoint(),
+                task_name="tests.closeout_ownership.checkpoint_disposable_fixture",
+            )
+            record("fixture_checkpoint", completed=True)
+            return result
+
+        monkeypatch.setattr(module, "_seed_entity_root_async", seed_and_checkpoint)
+
     async def observe_materialization(*args, **kwargs):
         evidence, reason, configured = await collect(*args, **kwargs)
         record("materialization", available=evidence is not None, reason=reason, configured=configured)

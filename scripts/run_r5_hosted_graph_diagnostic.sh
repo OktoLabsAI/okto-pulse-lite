@@ -42,9 +42,10 @@ run_probe() {
 
 candidate=upstream/core/tests
 case_name='test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit'
+export PULSE_R5_GRAPH_CHECKPOINT_CONTROL=1
 status=0
-run_probe lite-isolated "$workspace" core "$workspace/src" "$candidate/$case_name" || status=$?
+run_probe lite-checkpoint "$workspace" core "$workspace/src" "$candidate/$case_name" || status=$?
 OKTO_PULSE_CORE_REPO="$root/tagged-core" OKTO_PULSE_COMMUNITY_REPO="$root/tagged-community" \
-  run_probe tagged-isolated "$root/tagged-core" okto_pulse.core \
+  run_probe tagged-checkpoint "$root/tagged-core" okto_pulse.core \
     "$root/tagged-core/src:$root/tagged-community/src" "tests/$case_name" || status=$?
 exit "$status"
