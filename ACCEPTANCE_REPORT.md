@@ -28,6 +28,13 @@ one missing predecessor wheel and one shared SQLite fixture failure.
 Frontend tests, the installed wheel and the Docker image passed.
 [Hosted run](https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785).
 
+Three of the hosted graph cases passed in isolated Linux runs on both
+Lite and the pinned 0.4.3 sources. Both editions reported `at_risk` with
+unavailable metrics. An additional Lite run on the Windows-mounted drive
+passed the test bodies and hit a probe teardown timeout. The failures in
+the hosted batches remain unreproduced.
+[Paired Linux graph probe](inventory/evidence/current-pinned-file-delta/ci-graph-health-linux-probe.json).
+
 Local Readiness replays passed SC19, SC20, SC21, SC23 and SC24. The SC24
 replay verified the SHA of the retained Community 0.4.2 wheel and used
 the published Core 0.4.2 wheel in a disposable directory. The hosted runner
