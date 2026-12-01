@@ -25,6 +25,13 @@ and its original digest remain recorded.
 [Current Delivery replay](inventory/evidence/changed-standard-replay/current-installed/) ·
 [Historical Delivery replay](inventory/evidence/changed-standard-replay/installed/).
 
+The source installation guide in the README now directs operators to the
+single Lite checkout, the `pulse-lite` CLI and a separate Lite home.
+The wheel rebuilt and installed successfully with that README. Its 1,485
+package members matched the qualified payload byte for byte. The rebuild
+changed `METADATA` and `RECORD`, leaving the metadata headers intact.
+[README and installed wheel comparison](inventory/evidence/current-pinned-file-delta/ci-readme-lite-wheel.json).
+
 The hosted Core run recorded all 15,845 selected cases. It reported 15,803
 passes, 27 failures and 15 skips across eight jobs. The failures included
 21 graph health admission cases, four Readiness frontend setup failures,

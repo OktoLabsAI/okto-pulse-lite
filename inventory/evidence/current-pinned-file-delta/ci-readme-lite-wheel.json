@@ -1,0 +1,23 @@
+{
+  "scope": "README guidance for the unified source checkout, actual Lite CLI and separate Lite store",
+  "previous_source": "63e2b1aa07801f68a8116296acd113f919660d0a",
+  "readme_git_blob": "fc2fc240318ec7e674101af6ff5d927abfaeed62",
+  "before_wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "after_wheel_sha256": "b6eba48bff0724f096831ab3869b3f86369b7565438512af5d3a61b3d79e569b",
+  "identical_payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+  "changed_archive_members": [
+    "okto_pulse_lite-0.4.3.dist-info/METADATA",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD"
+  ],
+  "metadata_headers_changed": false,
+  "descriptions_match_readme": true,
+  "installed_archive": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+    "wheel_sha256": "b6eba48bff0724f096831ab3869b3f86369b7565438512af5d3a61b3d79e569b",
+    "installed_member_count": 1489
+  },
+  "original_stores_used": false
+}

@@ -168,10 +168,10 @@ Generated shape:
 }
 ```
 
-If you change the MCP port, regenerate the file:
+If you change the MCP port, regenerate the file using the same Lite home:
 
 ```bash
-okto-pulse init --agents
+pulse-lite init --home /path/to/pulse-lite-home --agents
 ```
 
 ## Token Usage
@@ -248,13 +248,13 @@ for recovery; direct SQL repair is unsupported.
 
 ## Architecture
 
-Okto Pulse ships as two packages: **`okto-pulse-core`** owns the SDLC domain, the governance gates
-and the Knowledge Graph contracts as pure `Protocol` seams; **`okto-pulse`** (this package) owns
-every concrete mechanism — SQLite, Okto Grafx, the filesystem, the scheduler, telemetry state,
-the REST app and the MCP host.
+Pulse Lite ships one Python wheel. The internal `core` package owns the
+SDLC domain, governance gates and Knowledge Graph contracts. The internal
+`pulse_lite` package supplies the SQLite and Grafx adapters, filesystem,
+scheduler, telemetry state, REST app and MCP host.
 
-Core never imports Community. Community fills the ports at startup, and an unfilled slot **fails
-closed** rather than falling back to a silent default.
+Core defines the ports and the Lite adapters fill them at startup. An
+unfilled slot fails closed.
 
 **→ [Architecture in full](docs/ARCHITECTURE.md)** — dependency owner matrix (AF-05/AF40),
 registration flow, the adapter source map, and the **port → adapter matrix** showing which core
@@ -264,23 +264,23 @@ contract each adapter module implements.
 
 | Command | Description |
 | --- | --- |
-| `okto-pulse init` | Initialize local data, seed the default board and generate `.mcp.json`. |
-| `okto-pulse init --agents` | Regenerate MCP agent configuration. |
-| `okto-pulse init --accept-terms` | Accept terms non-interactively. Also supported through `OKTO_PULSE_TERMS_ACCEPTED=1`. |
-| `okto-pulse serve` | Start API/UI and MCP in one Python process. |
-| `okto-pulse serve --api-port N --mcp-port M` | Override API/UI and MCP ports. |
-| `okto-pulse status` | Show service status, database path, size and board counts. |
-| `okto-pulse status --json` | Emit one status object; SQLite errors return exit 1 without an initialization hint. |
-| `okto-pulse code-traceability requests <board_id>` | List persisted code-investigation requests. |
-| `okto-pulse code-traceability receipts <board_id>` | List agent-attested execution receipts. |
-| `okto-pulse code-traceability inspect <board_id> <kind> <record_id>` | Inspect one persisted request or receipt. |
-| `okto-pulse code-traceability diagnose <board_id>` | Validate the persisted Code Traceability schema and board policy. |
-| `okto-pulse metrics status [--window-days N]` | Show local metrics state and aggregates; N is 1–400, default 30. |
-| `okto-pulse metrics enable-beacon --policy-version VERSION --yes` | Opt in to anonymous hourly aggregate metrics. |
-| `okto-pulse metrics disable` | Turn metrics off. |
-| `okto-pulse metrics export [--output PATH]` | Export local metrics as JSONL. |
-| `okto-pulse metrics purge-local --yes` | Delete local metrics files after explicit confirmation. |
-| `okto-pulse api-key --handoff-file PATH` | Atomically consume a reveal-once bootstrap API-key handoff. |
+| `pulse-lite init` | Initialize local data, seed the default board and generate `.mcp.json`. |
+| `pulse-lite init --agents` | Regenerate MCP agent configuration. |
+| `pulse-lite serve --accept-terms` | Accept terms non-interactively on startup. The environment variable `OKTO_PULSE_TERMS_ACCEPTED=1` also works. |
+| `pulse-lite serve` | Initialize an empty Lite home and start API/UI and MCP in one Python process. |
+| `pulse-lite serve --api-port N --mcp-port M` | Override API/UI and MCP ports. |
+| `pulse-lite status` | Show service status, database path, size and board counts. |
+| `pulse-lite status --json` | Emit one status object. SQLite errors return exit 1. |
+| `pulse-lite code-traceability requests <board_id>` | List persisted code-investigation requests. |
+| `pulse-lite code-traceability receipts <board_id>` | List agent-attested execution receipts. |
+| `pulse-lite code-traceability inspect <board_id> <kind> <record_id>` | Inspect one persisted request or receipt. |
+| `pulse-lite code-traceability diagnose <board_id>` | Validate the persisted Code Traceability schema and board policy. |
+| `pulse-lite metrics status [--window-days N]` | Show local metrics state and aggregates. N is 1–400 and defaults to 30. |
+| `pulse-lite metrics enable-beacon --policy-version VERSION --yes` | Opt in to anonymous hourly aggregate metrics. |
+| `pulse-lite metrics disable` | Turn metrics off. |
+| `pulse-lite metrics export [--output PATH]` | Export local metrics as JSONL. |
+| `pulse-lite metrics purge-local --yes` | Delete local metrics files after explicit confirmation. |
+| `pulse-lite api-key --handoff-file PATH` | Atomically consume a reveal-once bootstrap API-key handoff. |
 
 The former `reset`, `verify-pipeline` and `kg` command group are no longer accepted,
 including their help/options. The CLI returns the standard unknown-command
@@ -370,10 +370,11 @@ streaming, resources, prompts, and the API/UI listener do not enter this queue.
 
 ## Data Storage
 
-All default local state lives under `~/.okto-pulse/`:
+Pulse Lite stores its default local state under `~/.pulse-lite/`. Use
+`--home` or `DATA_DIR` to select a separate Lite home.
 
 ```text
-~/.okto-pulse/
+~/.pulse-lite/
 |-- data/
 |   `-- pulse.db
 |-- boards/
@@ -391,34 +392,22 @@ All default local state lives under `~/.okto-pulse/`:
 ```
 
 > [!WARNING]
-> Do not delete graph database directories to "fix" graph errors. Use the KG health and recovery tools so runtime issues remain diagnosable. Pulse 0.4.0 accepts only its current storage format; incompatible storage is refused without conversion or automatic deletion. Select a new storage location for a fresh installation.
+> Keep the existing Community data directory for the Community installation.
+> Use a new Lite home for a fresh installation and use KG Health to diagnose
+> graph errors. Follow the documented copy procedure for compatible stores.
+> [Backup and migration instructions](docs/INSTALL_LITE.md).
 
 ## From Source
 
-Clone both repositories next to each other:
+Clone the Lite repository and run the build from its root.
 
 ```bash
-git clone https://github.com/OktoLabsAI/okto-pulse-core.git
-git clone https://github.com/OktoLabsAI/okto-pulse.git
-cd okto-pulse
+git clone https://github.com/OktoLabsAI/okto-pulse-lite.git
+cd okto-pulse-lite
 ```
 
-Install both packages in editable mode:
-
-```bash
-pip install -e ../okto-pulse-core -e .
-okto-pulse init
-okto-pulse serve
-```
-
-Build the frontend before packaging:
-
-```bash
-cd frontend
-npm install
-npm run build
-cd ..
-```
+Build the frontend and single Python wheel, then install the wheel and
+serve it from a new Lite home. [Build and install commands](docs/INSTALL_LITE.md).
 
 ## Troubleshooting
 
@@ -428,7 +417,7 @@ cd ..
 Restore network access and restart:
 
 ```bash
-okto-pulse serve
+pulse-lite serve --home /path/to/pulse-lite-home
 ```
 
 </details>
@@ -439,8 +428,8 @@ okto-pulse serve
 Check that the MCP port in `.mcp.json` matches the running server:
 
 ```bash
-okto-pulse serve --api-port 8100 --mcp-port 8101
-okto-pulse init --agents
+pulse-lite serve --home /path/to/pulse-lite-home --api-port 8100 --mcp-port 8101
+pulse-lite init --home /path/to/pulse-lite-home --agents
 ```
 
 If running in Docker, expose the MCP listener with `MCP_HOST=0.0.0.0` and publish the port.
@@ -450,7 +439,8 @@ If running in Docker, expose the MCP listener with `MCP_HOST=0.0.0.0` and publis
 <details>
 <summary>Grafx reports lock, WAL or page-geometry errors</summary>
 
-First confirm that only one `okto-pulse serve` process is using the same data directory. Then open board settings and check:
+First confirm that only one `pulse-lite serve` process is using the same
+data directory. Then open board settings and check the following.
 
 - configured Board and Global Discovery providers
 - Grafx page size (fixed for each existing generation)
@@ -475,10 +465,11 @@ The release simplifies Spec validation and human task requirement decisions,
 with central and contextual Help. Startup continues to require the exact storage
 format; it never silently converts an existing database.
 
-An exact 0.4.2 database can be converted to a **new verified copy**:
+A supported predecessor database can be converted one schema at a time
+into **new verified copies**. [Supported sequence](docs/INSTALL_LITE.md).
 
 ```bash
-okto-pulse storage upgrade-copy --source-db ORIGINAL_DB --output-db NEW_DB --json
+pulse-lite storage upgrade-copy --source-db ORIGINAL_DB --output-db NEW_DB --json
 ```
 
 The output file must not exist. The command preserves every source table's rows
