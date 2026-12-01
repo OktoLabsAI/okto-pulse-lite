@@ -25,6 +25,13 @@ ID that needs a link and inspect the current gates. The Spec workflow goes from
 Draft to In Progress to Done. Once the Board gates pass, use `pulse_transition`
 with `action=start`. Verify Done with `pulse_next` before reporting the Spec finished.
 
+Before requesting Spec Validation, resolve the execution-plan gaps returned by
+`pulse_next`. Each required scenario must have a same-Spec Test Card whose
+`test_scenario_ids` includes the scenario. An implementation Task follows its
+requirement and criterion links to discover its relevant tests. Link each
+acceptance criterion to its requirement and its implementing Task through
+`pulse_criterion_save`. Scenario results are recorded during execution.
+
 When Spec Validation is enabled, submit the technical assessment from Draft
 with `pulse_transition` using `action: "validate"` and `spec_validation`. Get
 the planning manifest and submission fence from `pulse_next` with
@@ -39,6 +46,13 @@ use `GET /api/v1/specs/{spec_id}/requirement-lint/preflight` and
 `POST /api/v1/specs/{spec_id}/requirement-lint` first. A successful assessment
 records validation for the current edition. Refresh `pulse_next` and use its
 transition revision for `start`.
+
+Submit assessments you can justify from the current Spec when your credential
+has the corresponding permission. If both technical validation and decomposition
+are pending, the validation submission supports an accompanying `decomposition`.
+Ask for a human decision when a policy change, exception or actual product
+decision is required. If the Board has no checklist binding, the Board
+administrator must choose the policy in Board settings.
 
 To read decomposition evaluations, use `pulse_read` with `target_type: "spec"`
 and `profile: "evaluations"`. Use `evaluation_id` for one record, or use

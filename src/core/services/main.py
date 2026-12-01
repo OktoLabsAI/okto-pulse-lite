@@ -8876,24 +8876,30 @@ class SpecService:
             _build_default_cognitive_readiness_service
         )
 
-    async def require_execution_contract_ready(self, spec: object) -> None:
-        """Require the current execution contract and complete first-start planning."""
-        from core.domain.execution_contract import execution_contract
+    async def read_execution_plan(self, spec: object):
+        """Resolve the same authored Card and obligation population used for first start."""
         from core.domain.verification_plan import MAX_PLAN_NODES
         from core.ports.delivery_inventory import default_delivery_inventory_policy
         from core.ports.test_evidence import supported_test_verification_methods
-        from core.services.architecture_classification import ArchitectureClassificationService
 
-        execution_contract(spec)
         fields = ("id", "board_id", "spec_id", "card_type", "status", "archived",
                   "test_scenario_ids", "title", "description", "details")
         cards = await _application_list(self.db, "card", filters=(
             ApplicationFilter("board_id", "eq", spec.board_id),
             ApplicationFilter("spec_id", "eq", spec.id),
         ), select_fields=fields, limit=MAX_PLAN_NODES + 1)
-        plan = default_delivery_inventory_policy().execution_plan(spec=spec,
-            cards=[{field: getattr(card, field, None) for field in fields} for card in cards],
-            admitted_methods=supported_test_verification_methods())
+        return default_delivery_inventory_policy().execution_plan(
+            spec=spec, cards=[{field: getattr(card, field, None) for field in fields} for card in cards],
+            admitted_methods=supported_test_verification_methods(),
+        )
+
+    async def require_execution_contract_ready(self, spec: object) -> None:
+        """Require the current execution contract and complete first-start planning."""
+        from core.domain.execution_contract import execution_contract
+        from core.services.architecture_classification import ArchitectureClassificationService
+
+        execution_contract(spec)
+        plan = await self.read_execution_plan(spec)
         if not plan.complete:
             raise ValueError("spec_execution_plan_incomplete: resolve qualification, methods, criteria and Card contributions before first start")
         classification = await ArchitectureClassificationService(self.db).review(

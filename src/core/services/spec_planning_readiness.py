@@ -7,6 +7,7 @@ from core.domain.spec_planning_readiness import (
 from core.domain.spec_evaluation import spec_evaluation_is_current
 from core.domain.spec_validation import require_spec_validation_edition
 from core.domain.code_traceability import CodeTraceabilityContractError
+from core.services.checklist import ChecklistPortContractError
 
 
 _SPEC_COVERAGE_EXCEPTION = "disabled_by_spec_exception"
@@ -130,6 +131,21 @@ async def read_spec_planning_readiness(
             results[key] = (interpret(value) if interpret else SpecPlanningComponent(
                 key, "ready", "blocking", True, native_result="passed",
             ))
+        except ChecklistPortContractError as exc:
+            if key != "curated_checklist" or exc.code != "checklist_validation_binding_snapshot_missing":
+                results[key] = SpecPlanningComponent(
+                    key, "unavailable", None, None, reason_codes=(key + "_unavailable",),
+                )
+                return
+            results[key] = SpecPlanningComponent(
+                key, "unavailable", None, None, reason_codes=(exc.code,),
+                message=(
+                    "The checklist binding is missing for this Spec edition. Check "
+                    f"GET /api/v1/boards/{spec.board_id}/checklist-bindings/spec/spec_validation. "
+                    "If the Board binding is missing, a Board administrator must configure it."
+                ),
+                next_action="resolve_checklist_configuration",
+            )
         except ValueError as exc:
             projection_unavailable = isinstance(exc, CodeTraceabilityContractError) and exc.code in {
                 "code_investigation_currentness_unknown", "code_traceability_projection_incomplete",

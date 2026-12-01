@@ -79,6 +79,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "card.move.in_progress_to_on_hold", "card.move.on_hold_to_in_progress", "spec.move.review_to_in_progress",
         "spec.move.draft_to_in_progress", "spec.move.draft_to_validated", "spec.move.validated_to_in_progress",
         "spec.validation.submit", "spec.evaluations.submit", "spec.validation.read", "spec.evaluations.read",
+        "spec.quality.read", "spec.quality.assess", "spec.checklist.read",
         "story.entity.read", "story.move.draft_to_triage", "story.move.triage_to_ready",
         "ideation.entity.read", "ideation.move.draft_to_evaluating", "ideation.move.evaluating_to_draft",
         "ideation.move.evaluating_to_cancelled", "ideation.move.cancelled_to_draft",
@@ -349,8 +350,27 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             for text in ("pulse_next", "validation_cycle", "transition_revision", "action=validate", "spec_validation"):
                 assert text in technical_message
             technical_guide = await guide("spec", "ready-to-start")
-            assert any(technical_message in item["reason"] for item in technical_guide["pending"])
+            assert "record_requirement_lint" in technical_guide["next_actions"]
+            assert "submit_spec_validation" not in technical_guide["next_actions"]
+            assert any("requirement-lint/preflight" in item["reason"] for item in technical_guide["pending"])
             assert any(technical_message in item["evaluation_reason"] for item in technical_guide["gates"])
+
+            async with factory.begin() as session:
+                (await session.get(Card, "planned-test")).test_scenario_ids = []
+            incomplete_tests = await guide("spec", "ready-to-start")
+            assert {(item["source_ref"]["type"], item["source_ref"]["id"])
+                    for item in incomplete_tests["pending"]
+                    if item["next_action"] == "link_test_card_to_scenario"} == {
+                ("test", "planned-test"), ("scenario", "scenario-plan"),
+            }
+            assert "submit_spec_validation" not in incomplete_tests["next_actions"]
+            assert "report_scenario_result" not in incomplete_tests["next_actions"]
+            async with factory.begin() as session:
+                (await session.get(Card, "planned-test")).test_scenario_ids = ["scenario-plan"]
+            restored_tests = await guide("spec", "ready-to-start")
+            assert "link_test_card_to_scenario" not in restored_tests["next_actions"]
+            plan_gate = next(gate for gate in restored_tests["gates"] if gate["id"] == "spec.in_progress.execution_plan")
+            assert plan_gate["result"] == "pass"
             native = await rest.post("/specs/ready-to-start/move", json={"status": "in_progress"})
             assert native.status_code == 409
             assert native.json()["detail"]["code"] == "spec_validation_gate_required"

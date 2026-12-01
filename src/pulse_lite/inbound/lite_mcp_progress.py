@@ -31,6 +31,7 @@ from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteM
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
 from pulse_lite.inbound.lite_mcp_errors import AMBIGUITY_ASSESSMENT_GUIDANCE, LiteToolError, public_transition_blocker
+from pulse_lite.inbound.lite_mcp_planning import quality_pending, read_execution_planning
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
 
 
@@ -348,6 +349,7 @@ async def _guide(
     target: _Target, *, actor: ActorContext, uow: CommunityUnitOfWork,
     scope: AuthoredProgressScope | None = None, revision: int | None = None,
     cursor: str | None = None, limit: int | None = 25, include_delivery_gates: bool = False,
+    include_execution_planning: bool = False, planning_readiness: dict | None = None,
 ) -> dict:
     board_id, entity_id = target.board.id, target.entity.id
     reference = {"type": target.kind, "id": entity_id}
@@ -382,6 +384,35 @@ async def _guide(
     planning_links = await _planning_links(target, actor, uow, completion) if planning else []
     pending = list(planning_links)
     gates, recommended = [], []
+    projected_quality = False
+    if planning and target.native_kind == "spec" and include_execution_planning:
+        def can(flag: str) -> bool:
+            return _can_read_spec_planning(actor, target.status, flag)
+
+        execution = await read_execution_planning(target.entity, uow.services.specs, can_read=can)
+        if execution is not None:
+            ready, allocated, total, execution_gaps = execution
+            pending.extend(execution_gaps)
+            gates.append({
+                "id": "spec.in_progress.execution_plan",
+                "enabled": True, "severity": "blocking", "scope": reference, "revision": revision,
+                "evaluation_reason": (
+                    f"{allocated} of {total} planned scenarios have a Test Card. "
+                    + ("The execution plan is complete." if ready else
+                       "Resolve the remaining execution-plan gaps before submitting Spec Validation.")
+                ),
+                "result": "pass" if ready else "fail",
+            })
+        if not pending and execution is not None:
+            if planning_readiness is None:
+                planning_readiness = (await uow.services.specs.get_planning_readiness(
+                    target.entity, target.board, can_read=can, can_act=can,
+                )).to_dict()
+            projected_quality = True
+            pending.extend(quality_pending(entity_id, planning_readiness))
+    structural_pending = bool(planning_links) or any(
+        item["kind"] == "execution_plan_gap" for item in pending
+    )
     if not closed and not planning:
         pending = [_pending(item, reference, blocking=item in blockers)
                    for item in (completion.pending if completion else progress.pending)]
@@ -408,8 +439,16 @@ async def _guide(
             gate_id = f"{target.native_kind}.{destination}.{transition.gate}"
             blocked_reason = public_transition_blocker(transition.blocked_reason) if transition.blocked_reason else None
             reason_code = transition.blocked_reason.partition(":")[0] if transition.blocked_reason else None
-            link_blocked = destination == "in_progress" and bool(planning_links)
-            if blocked_reason and not (
+            link_blocked = destination == "in_progress" and structural_pending
+            covered_by_planning = (
+                (
+                    structural_pending and reason_code in {"spec_validation_gate_required", "spec_validation_required",
+                                                           "spec_execution_plan_incomplete"}
+                    or projected_quality and reason_code in {"spec_validation_gate_required", "spec_validation_required"}
+                )
+                and target.native_kind == "spec"
+            )
+            if blocked_reason and not covered_by_planning and not (
                 reason_code == "task_requirement_link_required"
                 and any(item["kind"] == reason_code for item in planning_links)
             ):
@@ -468,6 +507,10 @@ async def _guide(
     guide_names.add("execution" if target.native_kind == "card" else
                     "specification" if target.native_kind == "spec" else "discovery")
     next_actions = [item["next_action"] for item in pending] + recommended
+    if projected_quality and any(
+        item["kind"] in {"curated_checklist", "requirement_lint"} for item in pending
+    ):
+        next_actions = [action for action in next_actions if action != "submit_spec_validation"]
     if "transition:record_ambiguity" in recommended:
         next_actions.insert(0, "transition:record_ambiguity")
     if "transition:done" in recommended:
@@ -673,6 +716,12 @@ async def read_scope_progress(
     return {**payload, "snapshot_id": snapshot_id, "items": page, "next_cursor": next_cursor}
 
 
+def _can_read_spec_planning(actor: ActorContext, state: str, permission: str) -> bool:
+    requirement = (PermissionRequirement(permission, entity="spec", state=state)
+                   if permission.startswith("spec.") else PermissionRequirement(permission))
+    return decide_authorization(actor, requirement).allowed
+
+
 async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_consistent_read()
     target = await _target(arguments["board_id"], arguments["target_type"], arguments["target_id"], actor, uow)
@@ -692,9 +741,7 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
         selectors = arguments["validation_cycle"]
 
         def can(permission: str) -> bool:
-            requirement = (PermissionRequirement(permission, entity="spec", state=target.status)
-                           if permission.startswith("spec.") else PermissionRequirement(permission))
-            return decide_authorization(actor, requirement).allowed
+            return _can_read_spec_planning(actor, target.status, permission)
 
         try:
             cycle = await uow.spec_validation_cycle(
@@ -711,7 +758,10 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
         )
         details["task_validation"] = project_task_validation_public(result.validation, card_id=target.entity.id)
 
-    guide = await _guide(target, actor=actor, uow=uow, cursor=arguments.get("cursor"), limit=int(arguments.get("limit", 25)))
+    guide = await _guide(
+        target, actor=actor, uow=uow, cursor=arguments.get("cursor"), limit=int(arguments.get("limit", 25)),
+        include_execution_planning=True, planning_readiness=details.get("validation_cycle", {}).get("planning_readiness"),
+    )
     return {**guide, **details}
 
 
