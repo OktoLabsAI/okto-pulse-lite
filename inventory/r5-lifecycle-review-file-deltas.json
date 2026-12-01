@@ -1,0 +1,336 @@
+{
+  "acceptance": [
+    "A04",
+    "A68"
+  ],
+  "scope": "Native lifecycle, command transaction, and reviewer attribution file deltas.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "files": {
+    "src/core/application/use_cases/boards_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/boards_crud.py",
+      "authority": "M02/M03",
+      "baseline_blob": "46a365b7d2d0ad02d18012d812c07e2d38fd14fc",
+      "candidate_blob": "ab850dc133961e5e194db9a0a9633b7cde8b31e6",
+      "authorized_delta": "Support the enclosing Lite unit of work for the authorized owner or agent access, and preserve Board-scoped archive, restore, activity and reason checks.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml"
+      ]
+    },
+    "src/core/application/use_cases/card_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/card_crud.py",
+      "authority": "M03/M10",
+      "baseline_blob": "0e0c4a70ac941c21736f3fe3f63fa0c98a9cbd64",
+      "candidate_blob": "54262ed043f92e58786ccc9af6c9b8ca4fd9768e",
+      "authorized_delta": "Allow Card transitions and dependency writes to share the command transaction, preserving in-use caller commit defaults and rejection on invalid scope.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml"
+      ]
+    },
+    "src/core/application/use_cases/mcp_ideation_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/mcp_ideation_crud.py",
+      "authority": "M02/M03",
+      "baseline_blob": "a6c6e35b87be1f72ce9f98506449ae0ebbd5bd92",
+      "candidate_blob": "4ecc8e7cecca2800e5aefb9feed7f9dd7c679941",
+      "authorized_delta": "Enable the outer Lite transaction for Ideation creation, updates and Story associations while retaining the native services and returned records.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml"
+      ]
+    },
+    "src/core/application/use_cases/mcp_refinement_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/mcp_refinement_crud.py",
+      "authority": "M02/M03",
+      "baseline_blob": "27142bc1d01f2a82cb1cfa2e73e5a9f9c2f9b4b6",
+      "candidate_blob": "68eada0567baafed8bae5821406fbb862dbbe19f",
+      "authorized_delta": "Enable the outer transaction for Refinement creation and updates, with the same authoring service and missing-record checks.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml"
+      ]
+    },
+    "src/core/application/use_cases/mcp_resource_stories.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py",
+      "authority": "M02/M03",
+      "baseline_blob": "dfd4cc20d24b6e3672c0da3668e4ab750d1f203a",
+      "candidate_blob": "4f82e3815c695584c008191b095034d674ca5e2b",
+      "authorized_delta": "Allow Story authoring to join the command transaction and retain the existing Story fields, Board checks and old commit defaults.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml"
+      ]
+    },
+    "src/core/application/use_cases/mcp_spec_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/mcp_spec_crud.py",
+      "authority": "M02/M03",
+      "baseline_blob": "c2ebf995d13a18bdc6f6ade73f63047a68d53bf7",
+      "candidate_blob": "d511973cdeadf3e0ae699e3916f04987b52c70bd",
+      "authorized_delta": "Keep native Spec authoring while allowing the command transaction, standalone Spec creation and retained resource selection. Persist optional linked Task IDs and apply supersession without mutating the previous record in place.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml"
+      ]
+    },
+    "src/core/application/use_cases/move_ideation.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/move_ideation.py",
+      "authority": "M03/M10",
+      "baseline_blob": "59ec0bdf45d93d37787b69c8e5d9cdfa95a497e0",
+      "candidate_blob": "4ea398577dd7706dbd67020dd1e7f904035a685f",
+      "authorized_delta": "Use the same native Ideation transition, returning its result to the outer transaction when requested.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml"
+      ]
+    },
+    "src/core/application/use_cases/stories_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/stories_crud.py",
+      "authority": "M03/M10",
+      "baseline_blob": "2f1c1ed2d01f7ccf67cbc79caf47eb65719bccbc",
+      "candidate_blob": "3cf10a94947896128909afe29453d522ef5c5d00",
+      "authorized_delta": "Use the same scoped Story transition and preserve the default commit while allowing the Lite command transaction to own the write.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml"
+      ]
+    },
+    "src/core/services/code_traceability_gate.py": {
+      "id": "files:core:src/okto_pulse/core/services/code_traceability_gate.py",
+      "authority": "M03/M08",
+      "baseline_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+      "candidate_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+      "authorized_delta": "Apply the retained traceability gate predicate to the approved Refinement Review-to-Done and Spec Review-to-In-Progress paths.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-trace.xml",
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml"
+      ]
+    },
+    "src/core/services/reviewer_separation.py": {
+      "id": "files:core:src/okto_pulse/core/services/reviewer_separation.py",
+      "authority": "M04/M08/R02",
+      "baseline_blob": "b9301ddba3760a9450cfb804e0e36948f10ef62b",
+      "candidate_blob": "7d6cdf580fe276487fa8122671e2d75410e99477",
+      "authorized_delta": "Default to advisory attribution and interpret legacy enforce as warn. Preserve recorded conflict causes, stored policy and invalid history rejection.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml",
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-community.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_checklist.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py",
+      "authority": "M03/M08",
+      "baseline_blob": "689defec44e896c5be809ce5aedf3afbb1807ade",
+      "candidate_blob": "9cdc880241018b9c737f7ab2190d5cf85eaedd2a",
+      "authorized_delta": "Apply the current checklist store operations in Review and Approved while preserving the archive and other lifecycle refusals.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-community.xml"
+      ]
+    },
+    "tests/test_executor_reviewer_handoff.py": {
+      "id": "files:community:tests/test_executor_reviewer_handoff.py",
+      "authority": "M04/M08/R02",
+      "baseline_blob": "dffa722f64c96f4c9f57bc5d46f930b43d2d0a52",
+      "candidate_blob": "ab101c49c8ef49591f8883a2815fbdbeebec1ff9",
+      "authorized_delta": "Keep grant denial, approval, rejection and rework cases. Assert the authorized same-actor warning and stored identities with the implementation report preserved.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-community.xml"
+      ]
+    },
+    "tests/test_task_review_currentness.py": {
+      "id": "files:community:tests/test_task_review_currentness.py",
+      "authority": "M04/M08/R02",
+      "baseline_blob": "e2115cbafb317bb94da138f690ede0fb5e144c41",
+      "candidate_blob": "fdff4adfe93e65ab56944d3ae21caa73b2272ec2",
+      "authorized_delta": "Retain the race between the initial read and committed Board policy change. Verify the current advisory policy and exact persisted validation instead of the removed separation denial.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-community.xml"
+      ]
+    },
+    "upstream/core/tests/test_c11_mcp_pagination_goldens.py": {
+      "id": "files:core:tests/test_c11_mcp_pagination_goldens.py",
+      "authority": "M03/M08",
+      "baseline_blob": "248f37aa35d33db395c57747d672a566e038fc27",
+      "candidate_blob": "cb61fd07184fd87f971cdb8ee37ac03593a61a23",
+      "authorized_delta": "Cover the supported In Progress filter, the retained archived Started record, and rejection of the retired status as a live filter.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml"
+      ]
+    },
+    "upstream/core/tests/test_decision_review.py": {
+      "id": "files:core:tests/test_decision_review.py",
+      "authority": "M04/M08/R02",
+      "baseline_blob": "b32586d718cf0c0f39c9c4d6b3d013fa682ef7d3",
+      "candidate_blob": "8370e50e56ea66140b0b1bde54275acd9aa016bd",
+      "authorized_delta": "Verify known and unknown authorship and executor conflicts under advisory modes, including legacy settings.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml"
+      ]
+    },
+    "upstream/core/tests/test_delivery_readiness_authorization.py": {
+      "id": "files:core:tests/test_delivery_readiness_authorization.py",
+      "authority": "M02/M03",
+      "baseline_blob": "96284adfaca8ccbabda0060b07c5156d3caa757a",
+      "candidate_blob": "855fadae7070afda6c0327955bc1bf270abf317e",
+      "authorized_delta": "Import the shared public Spec permission classifier and keep the required coverage edit flag assertion.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml"
+      ]
+    },
+    "upstream/core/tests/test_ir_or_requirements.py": {
+      "id": "files:core:tests/test_ir_or_requirements.py",
+      "authority": "M02/M03",
+      "baseline_blob": "1189694c488f8e5958a2c7cd150b3f5d7354f000",
+      "candidate_blob": "a1e0bd1fafd559916e54900102f7e23b38c5ee56",
+      "authorized_delta": "Use the shared Spec permission classifier while preserving all assertions for integration requirements and coverage permission.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml"
+      ]
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py": {
+      "id": "files:core:tests/test_r4_imp4_gate_readiness.py",
+      "authority": "M03/M08",
+      "baseline_blob": "7ce0aca6ecfa60b3326bf8ae5e4a7f6311026b51",
+      "candidate_blob": "769979082d309a3dd4d0193d82e8f44fc6a7610c",
+      "authorized_delta": "Keep gate visibility, summaries and permission omission checks. Exercise the Review and Approved validation gates through the current checklist read grant.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml"
+      ]
+    },
+    "upstream/core/tests/test_spec_dependencies_core.py": {
+      "id": "files:core:tests/test_spec_dependencies_core.py",
+      "authority": "M03/M08",
+      "baseline_blob": "a18bf05233595e7d0339b971e5c8d9c950e15780",
+      "candidate_blob": "bcdae330cb256614c2ee83c9444dc2a791dbce99",
+      "authorized_delta": "Retain precedence checks on execution entry, ignore Started as a transition destination for migration, and assert the approved Review, Validated and Done Spec entry cases.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml"
+      ]
+    },
+    "upstream/core/tests/test_task_reviewer_separation.py": {
+      "id": "files:core:tests/test_task_reviewer_separation.py",
+      "authority": "M04/M08/R02",
+      "baseline_blob": "b573fdc4af195a37af6d82392bcef1ff61d8d257",
+      "candidate_blob": "f2319bf5c668a3b825a43691174b8557e9fd07f0",
+      "authorized_delta": "Preserve recorded reviewer identity, conflicts and historical settings for same-actor and independent validation. Keep invalid executor history fail-closed and retain the packaged guide assertions.",
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml"
+      ]
+    }
+  },
+  "packaged_sources": {
+    "src/core/application/use_cases/boards_crud.py": {
+      "wheel_member": "core/application/use_cases/boards_crud.py",
+      "sha256_lf": "b6144726009561827cd5837203dc13f057dc90706e74e39e2144c4da9f84bab9"
+    },
+    "src/core/application/use_cases/card_crud.py": {
+      "wheel_member": "core/application/use_cases/card_crud.py",
+      "sha256_lf": "1bf4a3bd6bc2be6da7c4e4d105f52955920543583ed415d1b82324353ff59acd"
+    },
+    "src/core/application/use_cases/mcp_ideation_crud.py": {
+      "wheel_member": "core/application/use_cases/mcp_ideation_crud.py",
+      "sha256_lf": "e826a9069a3c5ee939680f16d25e9745c1cd33e243a9213e1403a3c69107d27d"
+    },
+    "src/core/application/use_cases/mcp_refinement_crud.py": {
+      "wheel_member": "core/application/use_cases/mcp_refinement_crud.py",
+      "sha256_lf": "31a4e4099272d3945e307bb5884a58fbfa5e50f6f506f7c965eba5913f79b308"
+    },
+    "src/core/application/use_cases/mcp_resource_stories.py": {
+      "wheel_member": "core/application/use_cases/mcp_resource_stories.py",
+      "sha256_lf": "d3da9a9d51ffa2b77a840b59392b317a9b7cecf81d9b11c5d036b08c570dc83a"
+    },
+    "src/core/application/use_cases/mcp_spec_crud.py": {
+      "wheel_member": "core/application/use_cases/mcp_spec_crud.py",
+      "sha256_lf": "dd61a5be10301d070790b6fe4c69e404d408e08cbf0c81bace203fd2ddb62bc0"
+    },
+    "src/core/application/use_cases/move_ideation.py": {
+      "wheel_member": "core/application/use_cases/move_ideation.py",
+      "sha256_lf": "3a476c2b75ec2729ffe1b5606e53c3c01cb67155297d30b5f453076e22d85f29"
+    },
+    "src/core/application/use_cases/stories_crud.py": {
+      "wheel_member": "core/application/use_cases/stories_crud.py",
+      "sha256_lf": "1de61599ecbf7f497b426fa99a5e8084dc8a5572c652cae10f6c07702464196a"
+    },
+    "src/core/services/code_traceability_gate.py": {
+      "wheel_member": "core/services/code_traceability_gate.py",
+      "sha256_lf": "c94303336351343a8d238ff266b670205be64c90879c01c6feae0b9abf680f7d"
+    },
+    "src/core/services/reviewer_separation.py": {
+      "wheel_member": "core/services/reviewer_separation.py",
+      "sha256_lf": "035902cc921c770e552e2d1e001d477dc02f560724baa3a4c2d7fff06c9b1e98"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_checklist.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_checklist.py",
+      "sha256_lf": "341ca21ef6cc23ba08f8ad959d457e0ac5be06df7fbdfa91aa7d6d5490e940db"
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "passed": 238,
+      "files": {
+        "upstream/core/tests/test_c11_mcp_pagination_goldens.py": "cb61fd07184fd87f971cdb8ee37ac03593a61a23",
+        "upstream/core/tests/test_decision_review.py": "8370e50e56ea66140b0b1bde54275acd9aa016bd",
+        "upstream/core/tests/test_delivery_readiness_authorization.py": "855fadae7070afda6c0327955bc1bf270abf317e",
+        "upstream/core/tests/test_ir_or_requirements.py": "a1e0bd1fafd559916e54900102f7e23b38c5ee56",
+        "upstream/core/tests/test_r4_imp4_gate_readiness.py": "769979082d309a3dd4d0193d82e8f44fc6a7610c",
+        "upstream/core/tests/test_spec_dependencies_core.py": "bcdae330cb256614c2ee83c9444dc2a791dbce99",
+        "upstream/core/tests/test_task_reviewer_separation.py": "f2319bf5c668a3b825a43691174b8557e9fd07f0"
+      },
+      "junit": {
+        "path": "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml",
+        "sha256": "575cd3dc6292b98548627f82887b8e730339c4708e1a8a55e60f5ecd5e2326e6"
+      },
+      "original_junit_sha256": "05d3ef0d2e41a476948228409c1100ab03d71ef945cb5636ca1de0c3b77589d0"
+    },
+    {
+      "runner": "pytest",
+      "passed": 28,
+      "files": {
+        "tests/test_executor_reviewer_handoff.py": "ab101c49c8ef49591f8883a2815fbdbeebec1ff9",
+        "tests/test_task_review_currentness.py": "fdff4adfe93e65ab56944d3ae21caa73b2272ec2",
+        "tests/test_sqlalchemy_checklist.py": "0d89e08779f779126229538619fa1140805b931f"
+      },
+      "junit": {
+        "path": "inventory/evidence/lifecycle-review-file-deltas/lifecycle-community.xml",
+        "sha256": "4c4251cd3372fa9dcacad8dda4cf9e321c34d5b869226c4305b9db7325a98368"
+      },
+      "original_junit_sha256": "41ba06563e9a62612295b4f0140c3517866f9666a41d8e6aa3b430bc03540436"
+    },
+    {
+      "runner": "pytest",
+      "passed": 6,
+      "files": {
+        "tests/test_lite_mcp_projects.py": "c89500a10d5ef1a026d298947e0b286a3f8655ba",
+        "tests/test_lite_mcp_discovery.py": "e3ecdeaaad35bb467de127e2b0277084efa1adbc",
+        "tests/test_lite_mcp_specs.py": "c223e7f37393307b68a61618a6ff12b15d6dc21b",
+        "tests/test_lite_mcp_retire.py": "49daa7261891d46663e0d01c47466bc3b28a0111",
+        "tests/test_lite_mcp_cards.py": "410cadb3c9cd6e385c73203af640ee292eec67e9",
+        "tests/test_lite_lifecycle_transition_transport.py": "8f8f2fb1a9049b258c55105738661c73e5c55da8"
+      },
+      "junit": {
+        "path": "inventory/evidence/lifecycle-review-file-deltas/lifecycle-lite.xml",
+        "sha256": "e3ad5cedb06dd8f3fd56fc8a4bc4f5e01e74705861ad66aafad7b3bfcc348166"
+      },
+      "original_junit_sha256": "17bc0336fcd87c22e660d738b47335684c9e3d690aef0dd9682f3e101202a08e"
+    },
+    {
+      "runner": "pytest",
+      "passed": 17,
+      "files": {
+        "upstream/core/tests/test_code_traceability_gate.py": "032d3d9d16e2c171ff2b34ded4aee7ef64cdc96e"
+      },
+      "junit": {
+        "path": "inventory/evidence/lifecycle-review-file-deltas/lifecycle-trace.xml",
+        "sha256": "d26eb38e9e5bcd9bef9d453b004ed048071ebb3929c4f8f82f02bb1979d078c7"
+      },
+      "original_junit_sha256": "49f1e128279d75b88b1c8a7512b0546a51bc1f2d2cd0482fccb07cfefacd85ad"
+    }
+  ],
+  "installed_replay_references": [
+    {
+      "path": "inventory/r5-board-qa-policy-verification.json",
+      "sha256_lf": "160d258cdfaafb750b0b224e291791b28ed8e54c7c1b7507d635946c61ee17f8"
+    },
+    {
+      "path": "inventory/r5-sdlc-transition-verification.json",
+      "sha256_lf": "61214cf3ee08e737bcdc54fd95109bbdd2e4011b154b1d6593862d0386a09a6b"
+    },
+    {
+      "path": "inventory/r5-native-spec-validation-replay.json",
+      "sha256_lf": "f16d32fd001d7615b641de49183fc612fa1c973f1d5d5fd179b122836d1d5907"
+    }
+  ]
+}

@@ -21,6 +21,8 @@ PACKAGED_GUIDES = "inventory/r5-readiness-and-packaged-guides-qualification.json
 RETAINED_ROUTES = "inventory/r5-mcp-retained-route-file-deltas.json"
 GRAPH_AND_PLANNING = "inventory/r5-graph-planning-file-deltas.json"
 NATIVE_DELIVERY = "inventory/r5-native-delivery-test-file-deltas.json"
+LIFECYCLE_DELIVERY = "inventory/r5-lifecycle-review-file-deltas.json"
+MERMAID_AND_CREDENTIALS = "inventory/r5-mermaid-credential-file-deltas.json"
 FILE_REPORTS = (
     CORE_DISTRIBUTION,
     "inventory/r5-distribution-boundary-deltas.json",
@@ -36,6 +38,8 @@ FILE_REPORTS = (
     RETAINED_ROUTES,
     GRAPH_AND_PLANNING,
     NATIVE_DELIVERY,
+    LIFECYCLE_DELIVERY,
+    MERMAID_AND_CREDENTIALS,
 )
 FIELDS = (
     "id", "candidate_path", "authority", "disposition", "baseline_blob", "candidate_blob",
@@ -192,7 +196,8 @@ def build_file_review_index(root: Path, matrix):
             verify_retained_fixture_deltas(root, deltas, reviewed)
         if relative == PACKAGED_GUIDES:
             verify_reviewer_recheck(root, reviewed)
-        if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY}:
+        if relative in {RETAINED_ROUTES, GRAPH_AND_PLANNING, NATIVE_DELIVERY,
+                        LIFECYCLE_DELIVERY, MERMAID_AND_CREDENTIALS}:
             verify_packaged_file_review(root, reviewed, deltas)
         for identity in reported_file_reviews(reviewed, deltas):
             links[identity].add(relative)

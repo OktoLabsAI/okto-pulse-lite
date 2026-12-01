@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="lifecycle-trace">
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_done_card_can_reopen_to_repair_target_coverage" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_card_traceability_phase_rejects_started_destination_but_reads_legacy_source" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_code_evidence_coverage_skip_resolves_board_then_spec" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_native_metadata_only_receipt_requires_applicable_materiality" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_spec_inheritance_includes_prior_active_evidence_from_snapshot" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_card_gate_checks_current_resolution_overlap_and_advisory_mode" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_ac03_dirty_w2_with_same_revision_outdates_w1_resolution_and_evidence" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_ac10_dependency_refreshes_b_after_a_advances_the_source_head" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_traceability_report_summary_is_core_owned_and_deduplicated" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_card_execution_requires_current_agent_result_receipt" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_transition_projection_defaults_to_non_blocking_advisory" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_transition_runtime_surfaces_advisory_when_adapter_is_unavailable" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_spec_code_evidence_coverage_is_deterministic_and_skippable" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_spec_code_evidence_skip_does_not_mask_incomplete_projection" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_spec_code_evidence_skip_does_not_mask_read_adapter_failure" />
+    <testcase classname="upstream.core.tests.test_code_traceability_gate" name="test_projection_profiles_have_distinct_content_and_budgets" />
+  </testsuite>
+</testsuites>

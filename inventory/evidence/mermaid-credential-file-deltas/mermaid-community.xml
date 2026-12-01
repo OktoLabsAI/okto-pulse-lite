@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="mermaid-community">
+    <testcase classname="tests.test_lite_mcp_resources" name="test_lite_resource_saves_use_native_storage_and_revisions" />
+    <testcase classname="tests.test_lite_mcp_resources" name="test_native_lite_and_rest_preserve_entity_knowledge_and_governance" />
+    <testcase classname="tests.test_sqlalchemy_architecture_persistence" name="test_rollback_clears_tracked_records" />
+    <testcase classname="tests.test_sqlalchemy_architecture_persistence" name="test_version_fence_serializes_writers_and_rejects_stale_base" />
+    <testcase classname="tests.test_sqlalchemy_architecture_persistence" name="test_fence_itself_preserves_version_timestamp_and_rollback" />
+    <testcase classname="tests.test_architecture_acceptance_witnesses" name="test_same_origin_has_independent_persisted_decisions_in_two_specs" />
+    <testcase classname="tests.test_architecture_acceptance_witnesses" name="test_accepted_suggestion_preserves_complete_contract_and_workflow" />
+    <testcase classname="tests.test_architecture_acceptance_witnesses" name="test_new_candidate_after_batch_is_pending_and_homonymous_origins_stay_distinct" />
+    <testcase classname="tests.test_architecture_acceptance_witnesses" name="test_partial_publication_keeps_consumption_in_explicit_context" />
+    <testcase classname="tests.test_architecture_acceptance_witnesses" name="test_reference_only_http_read_has_no_remote_io_or_domain_writes" />
+    <testcase classname="tests.test_architecture_acceptance_witnesses" name="test_association_preserves_pending_local_delivery_and_rejects_foreign_ir" />
+    <testcase classname="tests.test_architecture_acceptance_witnesses" name="test_embedded_gate_instructions_remain_data_after_promotion" />
+    <testcase classname="tests.test_architecture_acceptance_witnesses" name="test_promoted_ir_cannot_be_dismissed_as_context_in_approved_scope" />
+    <testcase classname="tests.test_architecture_acceptance_witnesses" name="test_source_withdrawal_preserves_promoted_obligations_and_classification_history" />
+    <testcase classname="tests.test_lite_mcp_progress" name="test_report_commits_the_same_guide_as_next_and_preserves_scope" />
+  </testsuite>
+</testsuites>

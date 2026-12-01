@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="lifecycle-community">
+    <testcase classname="tests.test_executor_reviewer_handoff" name="test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries[grant-denied-approve-native_schema]" />
+    <testcase classname="tests.test_executor_reviewer_handoff" name="test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries[grant-denied-reject-native_schema]" />
+    <testcase classname="tests.test_executor_reviewer_handoff" name="test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries[advisory-conflict-approve-native_schema]" />
+    <testcase classname="tests.test_executor_reviewer_handoff" name="test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries[advisory-conflict-reject-native_schema]" />
+    <testcase classname="tests.test_task_review_currentness" name="test_review_rechecks_board_policy_changed_after_initial_read" />
+    <testcase classname="tests.test_task_review_currentness" name="test_review_cannot_approve_subject_edited_in_another_semantic_session" />
+    <testcase classname="tests.test_task_review_currentness" name="test_direct_done_preserves_required_task_validation[in_progress-normal]" />
+    <testcase classname="tests.test_task_review_currentness" name="test_direct_done_preserves_required_task_validation[in_progress-bug]" />
+    <testcase classname="tests.test_task_review_currentness" name="test_direct_done_preserves_required_task_validation[validation-normal]" />
+    <testcase classname="tests.test_task_review_currentness" name="test_direct_done_preserves_required_task_validation[validation-bug]" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_native_application_commands_preserve_start_submit_and_replay" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_checklist_retained_rest_matches_native_mcp_over_sqlite[rest]" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_checklist_retained_rest_matches_native_mcp_over_sqlite[mcp]" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_validation_snapshot_read_never_materializes_missing_policy" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_validation_entry_freezes_once_and_historical_read_does_not_repair" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_complete_receipts_gate_pagination_and_off_zero_write" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_write_fence_refreshes_preloaded_spec_lifecycle" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_current_head_refreshes_preloaded_identity" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_new_spec_edition_resets_current_head_and_projects_prior_history" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_mode_promotion_replays_open_execution_and_submits_without_reexecution" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_mode_revisions_racing_both_adapter_fences_remain_semantic" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_persisted_off_v1_announces_revision_one_and_allows_next_cas" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_create_board_atomically_bootstraps_advisory_binding" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_create_board_materializes_active_default_checklist_mode[off]" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_create_board_materializes_active_default_checklist_mode[blocking]" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_create_board_projects_legacy_null_default_mode_as_advisory" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_default_config_diff_includes_local_checklist_mode_override" />
+    <testcase classname="tests.test_sqlalchemy_checklist" name="test_board_bootstrap_rolls_back_board_binding_history_and_outbox" />
+  </testsuite>
+</testsuites>

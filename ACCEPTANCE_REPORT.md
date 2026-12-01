@@ -24,8 +24,21 @@ and the remaining REST failures.
 [A02 inventory qualification](inventory/r5-a02-inventory-qualification.json).
 
 The A04 index compares all 820 changed paths with Git and the
-approved matrix. It links 496 files to strict or scoped source
-reviews. The broader review remains open for 324 files.
+approved matrix. It links 526 files to strict or scoped source
+reviews. The broader review remains open for 294 files.
+The lifecycle and reviewer review matched 20 paths and
+289 passing Pytest cases. It covered shared command transactions,
+the supported lifecycle transitions, reviewer attribution, and the retained
+structural gates. Eleven source modules match the final wheel.
+[Lifecycle and reviewer evidence](inventory/r5-lifecycle-review-file-deltas.json).
+
+The Mermaid and credential review matched 10 paths. The suites
+passed 184 Pytest and 27 Vitest cases, covering versioned Mermaid
+source and validation, local authentication, and scoped Board grants. The
+whole-file review remains open for the existing diagram editor keyboard
+and fullscreen changes and the separate progress-store registration.
+[Mermaid and credential evidence](inventory/r5-mermaid-credential-file-deltas.json).
+
 The Delivery test now checks the exact follow-up links for each transport
 and requires exact equality of the shared payload. Seven Pytest and four
 Playwright cases passed across the source and wheel replays. The native
