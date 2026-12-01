@@ -124,6 +124,7 @@ from verify_lite_product_file_authority import verify_product_file_authority
 from verify_lite_core_test_paths import verify_core_test_paths
 from verify_lite_core_test_deltas import verify_core_test_deltas
 from verify_lite_distribution_boundaries import verify_distribution_boundaries
+from verify_lite_board_stage_keyboard import verify_board_stage_keyboard
 from verify_lite_replaced_test_selectors import verify_replaced_test_selectors
 from verify_lite_uow_test_fixtures import verify_uow_test_fixtures
 from replay_lite_architecture_closeout import installed_fixture
@@ -4951,6 +4952,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     )
     ui_screenshot_index = document("ui-screenshot-artifacts.json")
     ui_screenshots = verify_ui_report_screenshots(root, ui_screenshot_index)
+    board_stage_keyboard = verify_board_stage_keyboard(
+        root, document("r5-board-stage-keyboard-verification.json"), ui_screenshot_index["screenshots"],
+    )
     ui_navigation_captures = ui_navigation_capture_map(
         root, ui, ui_catalog, ui_screenshot_index, document("r5-ui-navigation-inventory.json"),
     )
@@ -5338,6 +5342,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "tagged_overlay_viewports": overlay_viewports,
             "story_topic_menu": story_topic_menu,
             "tagged_ui_renderers": ui_renderers,
+            "board_stage_keyboard": board_stage_keyboard,
             "tagged_ui_rest_entrypoints": ui_rest_entrypoints,
             "navigation_capture_pairs": sum(len(row["pairs"]) for row in ui_navigation_captures["navigation_captures"]),
             "architecture_boundaries": architecture_boundaries,

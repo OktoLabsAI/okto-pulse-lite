@@ -1613,6 +1613,18 @@
       "output/playwright/r5-contextual-controls/lite/mention-suggestions-390.png",
       "output/playwright/r5-contextual-controls/lite/connection-panel-1440.png",
       "output/playwright/r5-contextual-controls/lite/connection-panel-390.png"
+    ],
+    "output/playwright/r5-board-stage-keyboard/baseline": [
+      "output/playwright/r5-board-stage-keyboard/baseline/desktop-tasks.png",
+      "output/playwright/r5-board-stage-keyboard/baseline/mobile-tasks.png",
+      "output/playwright/r5-board-stage-keyboard/baseline/mobile-specs-enter.png",
+      "output/playwright/r5-board-stage-keyboard/baseline/mobile-ideations-space.png"
+    ],
+    "output/playwright/r5-board-stage-keyboard/lite": [
+      "output/playwright/r5-board-stage-keyboard/lite/desktop-tasks.png",
+      "output/playwright/r5-board-stage-keyboard/lite/mobile-tasks.png",
+      "output/playwright/r5-board-stage-keyboard/lite/mobile-specs-enter.png",
+      "output/playwright/r5-board-stage-keyboard/lite/mobile-ideations-space.png"
     ]
   },
   "screenshots": {
@@ -7628,6 +7640,46 @@
     },
     "output/playwright/r5-contextual-controls/lite/connection-panel-390.png": {
       "sha256": "1a1acc2563b21ebc03b6fb4d1bb7771a71eb06e5d2017c7f9bd2ec09571aa5db",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-board-stage-keyboard/baseline/desktop-tasks.png": {
+      "sha256": "3ee95ca1b5689b8744862829aabb675b1fa9c29c0cf03c1f33e85a88400e8e97",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-board-stage-keyboard/baseline/mobile-tasks.png": {
+      "sha256": "8dfe24d16fa6269f786984c88b3a639162f0dc88a573ec4087b3948dc436d1b2",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-board-stage-keyboard/baseline/mobile-specs-enter.png": {
+      "sha256": "267812963aaff99e62e5fbf1cb3520500f027bcdc787f806cd55a534669b2913",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-board-stage-keyboard/baseline/mobile-ideations-space.png": {
+      "sha256": "c38d66dce2de5a0671fc52a5176391774603eb76106c1b302f9af26d1ce2bf13",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-board-stage-keyboard/lite/desktop-tasks.png": {
+      "sha256": "fe3542ea97c0d1620256ec56be185fc5115f5d80c631037ff3d289f9efaa7bf4",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-board-stage-keyboard/lite/mobile-tasks.png": {
+      "sha256": "8dfe24d16fa6269f786984c88b3a639162f0dc88a573ec4087b3948dc436d1b2",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-board-stage-keyboard/lite/mobile-specs-enter.png": {
+      "sha256": "267812963aaff99e62e5fbf1cb3520500f027bcdc787f806cd55a534669b2913",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-board-stage-keyboard/lite/mobile-ideations-space.png": {
+      "sha256": "c38d66dce2de5a0671fc52a5176391774603eb76106c1b302f9af26d1ce2bf13",
       "width": 390,
       "height": 844
     }

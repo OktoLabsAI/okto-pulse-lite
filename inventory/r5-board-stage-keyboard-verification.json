@@ -1,0 +1,120 @@
+{
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "tagged_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheels": {
+    "tagged": {
+      "okto_pulse_core-0.4.3-py3-none-any.whl": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "okto_pulse-0.4.3-py3-none-any.whl": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    },
+    "lite": {
+      "okto_pulse_lite-0.4.3-py3-none-any.whl": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e"
+    }
+  },
+  "source_proof": {
+    "view_group_sha256": "55a1f54abc5206b80cd982cc19df54739084760de0cc1ba2ef5ab75c6548d7f4",
+    "workspace_revision_read": {
+      "src/pulse_lite/api/validation_cycles.py": {
+        "origin": "src/okto_pulse/community/api/validation_cycles.py",
+        "tagged_blob": "8d45c8d310eb39781008f1b8af853664f696fefa",
+        "lite_blob": "c1084c6c2bbd7bbaaaa73d290d7c523c65ae79b4",
+        "relocated_ast_sha256": "06987e1483566566c35d2af72262f801d156d3974afd76d55564efcb155c1ed2"
+      },
+      "src/core/application/use_cases/validation_cycle.py": {
+        "origin": "src/okto_pulse/core/application/use_cases/validation_cycle.py",
+        "tagged_blob": "627b7f4772a31e8e82405c5278f8500d660f7855",
+        "lite_blob": "a63a8c06bd155501e4701ff27a57ddbad257ed8e",
+        "relocated_ast_sha256": "8c78995bdbdc79174821f5b03e796cc8ff15a0b3e252ee0d0fa212215d9a374a"
+      },
+      "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py": {
+        "origin": "src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py",
+        "tagged_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "relocated_ast_sha256": "fe7c8e6d4c0c2005724d083ee254fbe8d3ce7a4561e5fc15f5644d4573309c4b"
+      }
+    }
+  },
+  "runners": {
+    "fixture.py": {
+      "path": "inventory/evidence/board-stage-keyboard/fixture.py",
+      "sha256_lf": "f50c526b3c20b5618af66f9bfbe6c1d4272b4fb21701fdb8a81b07a970cbbc24"
+    },
+    "browser.js": {
+      "path": "inventory/evidence/board-stage-keyboard/browser.js",
+      "sha256_lf": "e989d13e75c5483c8eb9735cc1e037a6b118392208cc2bb87f5d1dae0be0c15e"
+    }
+  },
+  "editions": {
+    "baseline": {
+      "browser": {
+        "path": "inventory/evidence/board-stage-keyboard/baseline-browser.json",
+        "sha256_lf": "7cf44061d37990caf32f5b931ac93916ad1a0e0d580875ae68928573399fe2ec"
+      },
+      "storage": {
+        "path": "inventory/evidence/board-stage-keyboard/baseline-storage.json",
+        "sha256_lf": "93c7667c37495f5cd8787c49026cf61cf1ec21a07cc3439aa380c8858a0d00cd"
+      },
+      "screenshots": {
+        "desktop-tasks.png": {
+          "path": "output/playwright/r5-board-stage-keyboard/baseline/desktop-tasks.png",
+          "sha256": "3ee95ca1b5689b8744862829aabb675b1fa9c29c0cf03c1f33e85a88400e8e97",
+          "width": 1440,
+          "height": 960
+        },
+        "mobile-tasks.png": {
+          "path": "output/playwright/r5-board-stage-keyboard/baseline/mobile-tasks.png",
+          "sha256": "8dfe24d16fa6269f786984c88b3a639162f0dc88a573ec4087b3948dc436d1b2",
+          "width": 390,
+          "height": 844
+        },
+        "mobile-specs-enter.png": {
+          "path": "output/playwright/r5-board-stage-keyboard/baseline/mobile-specs-enter.png",
+          "sha256": "267812963aaff99e62e5fbf1cb3520500f027bcdc787f806cd55a534669b2913",
+          "width": 390,
+          "height": 844
+        },
+        "mobile-ideations-space.png": {
+          "path": "output/playwright/r5-board-stage-keyboard/baseline/mobile-ideations-space.png",
+          "sha256": "c38d66dce2de5a0671fc52a5176391774603eb76106c1b302f9af26d1ce2bf13",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    "lite": {
+      "browser": {
+        "path": "inventory/evidence/board-stage-keyboard/lite-browser.json",
+        "sha256_lf": "b96dfa3822c6ae1dcf7a0d8c03ea98931ba3ef71a72b2ae9350962d38f469730"
+      },
+      "storage": {
+        "path": "inventory/evidence/board-stage-keyboard/lite-storage.json",
+        "sha256_lf": "47636b8e7773b8181382bab146381bb156d86a9f17fce4d8132f65f2de7999b1"
+      },
+      "screenshots": {
+        "desktop-tasks.png": {
+          "path": "output/playwright/r5-board-stage-keyboard/lite/desktop-tasks.png",
+          "sha256": "fe3542ea97c0d1620256ec56be185fc5115f5d80c631037ff3d289f9efaa7bf4",
+          "width": 1440,
+          "height": 960
+        },
+        "mobile-tasks.png": {
+          "path": "output/playwright/r5-board-stage-keyboard/lite/mobile-tasks.png",
+          "sha256": "8dfe24d16fa6269f786984c88b3a639162f0dc88a573ec4087b3948dc436d1b2",
+          "width": 390,
+          "height": 844
+        },
+        "mobile-specs-enter.png": {
+          "path": "output/playwright/r5-board-stage-keyboard/lite/mobile-specs-enter.png",
+          "sha256": "267812963aaff99e62e5fbf1cb3520500f027bcdc787f806cd55a534669b2913",
+          "width": 390,
+          "height": 844
+        },
+        "mobile-ideations-space.png": {
+          "path": "output/playwright/r5-board-stage-keyboard/lite/mobile-ideations-space.png",
+          "sha256": "c38d66dce2de5a0671fc52a5176391774603eb76106c1b302f9af26d1ce2bf13",
+          "width": 390,
+          "height": 844
+        }
+      }
+    }
+  }
+}

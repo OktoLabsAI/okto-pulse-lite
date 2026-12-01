@@ -10494,3 +10494,20 @@ source tree. The Lite import and singleton gates each scanned 900
 installed files. The storage-bypass checks blocked on the same 11
 fingerprints across both installed packages.
 [Distribution boundary evidence](inventory/r5-distribution-boundary-deltas.json).
+
+### Board stage keyboard activation
+
+Both installed editions completed 36 keyboard activations across the
+1440- and 390-pixel viewports. Tab and Shift+Tab reached the five Board
+views in order. Enter and Space left focus on the activated button and
+the native server returned HTTP 200 for every stage. The recorded
+workspace revision queries and runtime activation requests also
+completed. The Board identity and all five stage counts matched after
+navigation and restart.
+
+At 390 pixels in both editions, the focused Specs button's center was
+at x=401 after Enter and the focused Ideations button's center was at
+x=10 after Space. The visible horizontal interval was x=16 to x=374.
+The pinned tag and the Lite wheel have identical JSX for the five view
+buttons. The inherited clipping remains open under A62.
+[Installed keyboard evidence](inventory/r5-board-stage-keyboard-verification.json).

@@ -1494,6 +1494,18 @@ renderers, the shared loader and paginator, and the empty Kanban column.
 [Lite captures](output/playwright/r5-board-stage-states/lite) ·
 [Installed comparison](inventory/r5-board-stage-states-verification.json).
 
+### Board stage keyboard navigation
+
+Tab reaches all five view buttons in order. Enter and Space activate
+the focused view and leave keyboard focus on its button. At 390 pixels,
+the same focus clipping occurs on both wheels when moving forward to
+Specs and backward to Ideations. The view activates and the native
+server returns the expected content in both cases. The screenshots show
+the cropped label and focus ring at the edges of the scroll container.
+[Tagged captures](output/playwright/r5-board-stage-keyboard/baseline) ·
+[Lite captures](output/playwright/r5-board-stage-keyboard/lite) ·
+[Keyboard observations](inventory/r5-board-stage-keyboard-verification.json).
+
 ### Knowledge Graph Help topics
 
 The pinned source links the Help panel's React body slot to its section

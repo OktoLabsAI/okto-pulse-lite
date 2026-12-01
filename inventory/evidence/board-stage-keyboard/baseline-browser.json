@@ -1,0 +1,281 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "tabsToStories": 2,
+    "actions": [
+      {
+        "view": "Stories",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 321,
+        "visible_x": [
+          272,
+          789
+        ]
+      },
+      {
+        "view": "Ideations",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 425,
+        "visible_x": [
+          272,
+          789
+        ]
+      },
+      {
+        "view": "Refinements",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 546,
+        "visible_x": [
+          272,
+          789
+        ]
+      },
+      {
+        "view": "Specs",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 657,
+        "visible_x": [
+          272,
+          789
+        ]
+      },
+      {
+        "view": "Tasks",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 745,
+        "visible_x": [
+          272,
+          789
+        ]
+      },
+      {
+        "view": "Specs",
+        "key": "Space",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 657,
+        "visible_x": [
+          272,
+          789
+        ]
+      },
+      {
+        "view": "Refinements",
+        "key": "Space",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 546,
+        "visible_x": [
+          272,
+          789
+        ]
+      },
+      {
+        "view": "Ideations",
+        "key": "Space",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 425,
+        "visible_x": [
+          272,
+          789
+        ]
+      },
+      {
+        "view": "Stories",
+        "key": "Space",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 321,
+        "visible_x": [
+          272,
+          789
+        ]
+      }
+    ],
+    "reads": {
+      "stories": [
+        200,
+        200
+      ],
+      "ideations": [
+        200,
+        200
+      ],
+      "refinements": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "specs": [
+        200,
+        200
+      ],
+      "columns": [
+        200
+      ]
+    },
+    "revisionQueries": [
+      200,
+      200,
+      200
+    ],
+    "runtimeActivations": [
+      200,
+      200
+    ],
+    "writes": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "tabsToStories": 6,
+    "actions": [
+      {
+        "view": "Stories",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 65,
+        "visible_x": [
+          16,
+          374
+        ]
+      },
+      {
+        "view": "Ideations",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 169,
+        "visible_x": [
+          16,
+          374
+        ]
+      },
+      {
+        "view": "Refinements",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 290,
+        "visible_x": [
+          16,
+          374
+        ]
+      },
+      {
+        "view": "Specs",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": false,
+        "center_x": 401,
+        "visible_x": [
+          16,
+          374
+        ]
+      },
+      {
+        "view": "Tasks",
+        "key": "Enter",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 330,
+        "visible_x": [
+          16,
+          374
+        ]
+      },
+      {
+        "view": "Specs",
+        "key": "Space",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 242,
+        "visible_x": [
+          16,
+          374
+        ]
+      },
+      {
+        "view": "Refinements",
+        "key": "Space",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 131,
+        "visible_x": [
+          16,
+          374
+        ]
+      },
+      {
+        "view": "Ideations",
+        "key": "Space",
+        "focus_visible": true,
+        "center_in_frame": false,
+        "center_x": 10,
+        "visible_x": [
+          16,
+          374
+        ]
+      },
+      {
+        "view": "Stories",
+        "key": "Space",
+        "focus_visible": true,
+        "center_in_frame": true,
+        "center_x": 65,
+        "visible_x": [
+          16,
+          374
+        ]
+      }
+    ],
+    "reads": {
+      "stories": [
+        200,
+        200
+      ],
+      "ideations": [
+        200,
+        200
+      ],
+      "refinements": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "specs": [
+        200,
+        200
+      ],
+      "columns": [
+        200
+      ]
+    },
+    "revisionQueries": [
+      200,
+      200,
+      200
+    ],
+    "runtimeActivations": [],
+    "writes": []
+  }
+}
