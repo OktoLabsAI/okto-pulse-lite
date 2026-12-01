@@ -1,0 +1,42 @@
+name: R5 Graph Health diagnostic
+
+on:
+  push:
+    branches: [diagnostics/pulse-lite-r5-graph-health]
+
+permissions:
+  contents: read
+
+jobs:
+  graph-health:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OktoLabsAI/okto-grafx
+          ref: 96bb4c42eb856a872981da9b75a8f98e6360b565
+          path: .ci/grafx
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OktoLabsAI/okto-pulse-core
+          ref: 58d9f64b18e46951eb86aecd2df38d7c6c5a99f5
+          path: .ci/tagged-core
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: OktoLabsAI/okto-pulse
+          ref: d2bfa4d235dfc4e522fcb94588fe9640c2795cad
+          path: .ci/tagged-community
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Compare the hosted Graph Health gate
+        env:
+          LC_ALL: C
+        run: bash scripts/run_r5_hosted_graph_diagnostic.sh
