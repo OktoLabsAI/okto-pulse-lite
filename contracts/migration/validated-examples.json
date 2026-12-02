@@ -529,6 +529,33 @@
       }
     }
   },
+  "pulse_knowledge_cypher": {
+    "valid_input": {
+      "board_id": "board-1",
+      "cypher": "MATCH (d:Decision) WHERE d.title CONTAINS $term RETURN d.id AS id, d.title AS title",
+      "params": {
+        "term": "Delivery"
+      },
+      "max_rows": 10
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "cypher": "MATCH (d:Decision) WHERE d.title CONTAINS $term RETURN d.id AS id, d.title AS title",
+      "params": {
+        "term": "Delivery"
+      },
+      "max_rows": 10,
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
   "pulse_knowledge_propose": {
     "valid_input": {
       "board_id": "board-1",

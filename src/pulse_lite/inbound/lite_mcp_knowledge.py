@@ -16,9 +16,11 @@ from core.composition import RuntimeProviderMissing
 from core.domain.delivery_inventory import delivery_digest
 from core.kg.blocking_io import run_blocking_graph_io
 from core.kg.interfaces.graph_errors import (
-    GraphCapabilityUnavailable, GraphError, GraphQueryResourceLimit, GraphQueryTimeout, GraphUnavailable,
+    GraphCapabilityUnavailable, GraphError, GraphInvalidQuery, GraphQueryResourceLimit, GraphQueryTimeout,
+    GraphUnavailable,
 )
-from core.kg.tier_power import TierPowerError
+from core.kg.tier_power import TierPowerError, execute_cypher_read_only
+from core.mcp.kg_query_safety import KGCypherResponseSanitizer, round_kg_numbers
 from core.ports.kg_query_policy import KGQueryPolicy
 from core.repositories import PulseUnitOfWork
 from core.services.application_kg import query_global
@@ -134,6 +136,47 @@ async def _board_hits(uow: PulseUnitOfWork, actor: ActorContext, board, query: s
         task_name="lite.knowledge.board",
     )
     return [_graph_hit(board.id, hit, terms) for hit in result["nodes"]]
+
+
+async def query_knowledge_cypher(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    board = await _accessible_board(arguments["board_id"], actor, uow)
+    await require_all(actor, PermissionRequirement("kg.power.cypher"), uow=uow, board_id=board.id)
+    await _require_graph_sources(uow, actor, board.id)
+    query = arguments["cypher"]
+    max_rows = arguments.get("max_rows", 25)
+    with _knowledge_graph_errors():
+        try:
+            result = await _run_board_query(
+                board,
+                lambda: execute_cypher_read_only(
+                    board.id, query, arguments.get("params"), max_rows=max_rows + 1,
+                ),
+                task_name="lite.knowledge.cypher",
+            )
+        except GraphInvalidQuery as exc:
+            raise LiteToolError(
+                "VALIDATION_ERROR", exc.code,
+                "Grafx could not parse or plan the query. Check the node labels, relationship types and parameters.",
+            ) from exc
+        except TierPowerError as exc:
+            if exc.code == "canonical_filter_unenforceable":
+                raise LiteToolError(
+                    "VALIDATION_ERROR", exc.code,
+                    "Name every node and use explicit hops, for example MATCH (a)-[r]->(b).",
+                ) from exc
+            if exc.code in {"unsafe_cypher", "unsupported_operation", "invalid_cypher"}:
+                raise LiteToolError("VALIDATION_ERROR", exc.code, exc.message) from exc
+            raise
+    truncated = bool(result.get("truncated")) or len(result["rows"]) > max_rows
+    safe = round_kg_numbers(
+        KGCypherResponseSanitizer().sanitize({**result, "rows": result["rows"][:max_rows]})
+    )
+    return {
+        "board_id": board.id, "graph_layer": "canonical",
+        "columns": safe["columns"], "rows": safe["rows"],
+        "max_rows": max_rows, "truncated": truncated,
+        "sanitized_fields": safe["sanitization"]["stripped_count"],
+    }
 
 
 def _resource_read_allowed(actor: ActorContext, kind: str, resource_type: str) -> bool:

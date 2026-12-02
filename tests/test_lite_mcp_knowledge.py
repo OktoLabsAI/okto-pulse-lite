@@ -159,6 +159,9 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
             async def search(arguments, *, error=None):
                 return await call("pulse_knowledge_search", arguments, error=error)
 
+            async def cypher(arguments, *, error=None):
+                return await call("pulse_knowledge_cypher", arguments, error=error)
+
             async def propose(arguments, *, error=None):
                 return await call("pulse_knowledge_propose", arguments, error=error)
 
@@ -187,6 +190,28 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
             assert [row["source_ref"]["id"] for row in native["hits"]] == ["knowledge-visible"]
             assert "after checking the durable state" in native["hits"][0]["excerpt"]
             assert native["hits"][0]["revision"].startswith("sha256:")
+            query = {
+                "board_id": BOARD_ID,
+                "cypher": "MATCH (d:Decision) WHERE d.id IN $ids RETURN d.id AS id, d.title AS title",
+                "params": {"ids": ["knowledge-visible", "knowledge-working"]},
+            }
+            queried = await cypher(query)
+            assert queried == {
+                "board_id": BOARD_ID, "graph_layer": "canonical", "columns": ["id", "title"],
+                "rows": [["knowledge-visible", "Delivery rule"]], "max_rows": 25,
+                "truncated": False, "sanitized_fields": 0,
+            }
+            page = await cypher({
+                "board_id": BOARD_ID, "cypher": "MATCH (d:Decision) RETURN d.id ORDER BY d.id", "max_rows": 1,
+            })
+            assert len(page["rows"]) == 1 and page["truncated"]
+            await cypher({"cypher": query["cypher"]}, error="VALIDATION_ERROR")
+            await cypher({**query, "board_id": "foreign"}, error="NOT_FOUND")
+            unsafe = await cypher({
+                "board_id": BOARD_ID, "cypher": "MATCH (d:Decision) SET d.title = 'changed' RETURN d.id",
+            }, error="VALIDATION_ERROR")
+            assert unsafe["reason"] == "unsafe_cypher"
+            assert await cypher(query) == queried
             with monkeypatch.context() as stub:
                 stub.setattr(configured_registry, "embedding_provider", SimpleNamespace(
                     embedding_metadata=lambda: {"is_stub": True},
@@ -253,6 +278,7 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
 
             current_actor = ActorContext("agent", "mcp", actor_kind="agent", board_id=BOARD_ID, realm_id="local",
                                          permissions=["board.read", "spec.entity.read"])
+            await cypher(query, error="POLICY_BLOCKED")
             await search(request, error="POLICY_BLOCKED")
             await propose(draft, error="POLICY_BLOCKED")
             await call("pulse_read", reading, error="POLICY_BLOCKED")

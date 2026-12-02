@@ -367,8 +367,8 @@ def check_crosswalk(root: Path, native: dict, public: dict, routes: dict) -> dic
 
     schema_dir = root / "contracts" / "migration"
     expected_public = {path.name.removesuffix(".input.schema.json") for path in schema_dir.glob("pulse_*.input.schema.json")}
-    if public.keys() != expected_public or len(public) != 19 or public.keys() & native.keys():
-        raise ValueError("Lite's 19 public tool contracts differ from the packaged schemas or leak a native name")
+    if public.keys() != expected_public or public.keys() & native.keys():
+        raise ValueError("Lite's public tool contracts differ from the packaged schemas or leak a native name")
     for name, directions in public.items():
         for direction, schema in directions.items():
             if schema != read_json(schema_dir / f"{name}.{direction}.schema.json"):

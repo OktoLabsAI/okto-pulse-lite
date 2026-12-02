@@ -1,9 +1,31 @@
 # Knowledge
 
-Use `pulse_knowledge_search` with a board ID for canonical graph search.
-An entity `scope`, such as `{"type":"spec","id":"spec-id"}`, searches its
-effective resources. With only a query, search canonical digests in boards
-you can access. Reuse the query, scope and limit with the returned cursor.
+Use `pulse_knowledge_search` with `board_id` to search one board's canonical
+graph. With only `query`, search published canonical digests across your
+accessible boards. An entity `scope`, such as `{"type":"spec","id":"spec-id"}`,
+searches its effective resources. Reuse the query, board, scope and limit with
+the returned cursor.
+
+## Explore graph relationships
+
+Use `pulse_knowledge_cypher` after finding a source or when you need an explicit
+join, property filter or count. Copy `board_id` and a graph node ID from your
+search results. The query runs against the canonical graph of that board.
+
+```json
+{
+  "board_id": "<board-id>",
+  "cypher": "MATCH (d:Decision)-[r]-(n) WHERE d.id = $id RETURN type(r) AS relation, labels(n) AS labels, n.id AS id, n.title AS title",
+  "params": {"id": "<source_ref.id>"},
+  "max_rows": 10
+}
+```
+
+Use labels such as `Decision`, `Requirement` and `Entity`, or inspect an
+existing node's neighbors with the example. Give each node an alias and write
+each hop explicitly. Return the columns you need. The default is 25 rows,
+with a maximum of 100. If `truncated` is true, narrow the query or page with
+a stable key such as `n.id`. `sanitized_fields` counts removed embedding values.
 
 List Knowledge metadata with `pulse_list`, `entity_type: "resource"` and
 `projection: "native"`. Set `filter.parent_type` and `filter.parent_id`.

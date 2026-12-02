@@ -27,6 +27,7 @@ _BOARD_OPERATIONS = (
     "guidelines.adoption.manage",
     "guidelines.unlink",
     "kg.power.natural",
+    "kg.power.cypher",
     "kg.query.global",
     "kg.query.related_context",
     "kg.query.learning_from_bugs",

@@ -3,7 +3,7 @@
 This branch contains the R5 reconstruction from both Okto Pulse 0.4.3
 releases. See [local installation](docs/INSTALL_LITE.md), the
 [baseline lock](BASELINE_LOCK.md) and the [acceptance report](ACCEPTANCE_REPORT.md).
-Pulse Lite exposes **19 MCP tools and eight resources**. The 290-tool
+Pulse Lite exposes **20 MCP tools and eight resources**. The 290-tool
 catalog from the pinned Core and Community releases is documented in the
 [MCP tool crosswalk](MCP_TOOL_CROSSWALK.csv).
 Sections that refer to the upstream Community edition describe the reference implementation.

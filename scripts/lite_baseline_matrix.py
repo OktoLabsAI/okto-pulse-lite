@@ -1149,6 +1149,7 @@ MCP_GROUPS = {
     ),
     "pulse_retire": ("archive_story", "restore_story", "archive_tree", "restore_tree"),
     "pulse_knowledge_search": (),
+    "pulse_knowledge_cypher": (),
     "pulse_knowledge_propose": (),
 }
 

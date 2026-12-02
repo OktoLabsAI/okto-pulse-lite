@@ -1855,6 +1855,21 @@ def input_for(models: dict, tools: dict) -> dict:
             }, "type", "id"),
             **paging,
         }, "query"),
+        "pulse_knowledge_cypher": closed({
+            "board_id": spec_authoring["board_id"],
+            "cypher": TEXT | {
+                "pattern": r"\S", "maxLength": 4000,
+                "description": "A read-only Cypher query. Give every node an alias and use named endpoints for each hop.",
+            },
+            "params": {
+                "type": "object", "maxProperties": 32,
+                "description": "Values for parameters such as $term in the Cypher query.",
+            },
+            "max_rows": {
+                "type": "integer", "minimum": 1, "maximum": 100, "default": 25,
+                "description": "Maximum rows to return. Narrow the query if truncated is true.",
+            },
+        }, "board_id", "cypher"),
         "pulse_knowledge_propose": closed({
             **spec_authoring, "scope_ref": ref("LiteKnowledgeScope"),
             "proposal": ref("LiteKnowledgeProposalDraft"),
@@ -2602,6 +2617,13 @@ def output_for() -> dict:
             }, "board_id", "title", "excerpt", "source_ref", "revision"), maxItems=100),
             "next_cursor": nullable(CURSOR),
         },
+        "pulse_knowledge_cypher": {
+            "board_id": IDENTIFIER, "graph_layer": constant("canonical"),
+            "columns": array({"type": "string"}),
+            "rows": array(array({}), maxItems=100),
+            "max_rows": {"type": "integer", "minimum": 1, "maximum": 100},
+            "truncated": BOOLEAN, "sanitized_fields": REVISION,
+        },
         "pulse_knowledge_propose": {
             "proposal": ref("LiteKnowledgeProposal"), "revision": constant(1), "status": constant("pending"),
         },
@@ -2981,6 +3003,11 @@ def draft_examples() -> dict:
         "pulse_transition": {**board, **request, "entity_ref": target, "action": "start", "expected_revision": 2},
         "pulse_retire": {**board, **request, "entity_ref": target, "action": "archive", "expected_revision": 2},
         "pulse_knowledge_search": {"query": "Delivery summary"},
+        "pulse_knowledge_cypher": {
+            "board_id": "board-1",
+            "cypher": "MATCH (d:Decision) WHERE d.title CONTAINS $term RETURN d.id AS id, d.title AS title",
+            "params": {"term": "Delivery"}, "max_rows": 10,
+        },
         "pulse_knowledge_propose": {
             **board, **request, "scope_ref": target,
             "proposal": {"title": "Delivery summary", "body": "Record its supported metrics"},
@@ -4187,7 +4214,7 @@ def generate(folder: Path) -> None:
     inputs = input_for(models, tools)
     outputs = output_for()
     if inputs.keys() != MCP_GROUPS.keys() or inputs.keys() != outputs.keys():
-        raise ValueError("The 19 operations and the crosswalk targets differ")
+        raise ValueError("The operation contracts and the crosswalk targets differ")
     folder.mkdir(parents=True, exist_ok=True)
     examples = draft_examples()
     standard_error = {

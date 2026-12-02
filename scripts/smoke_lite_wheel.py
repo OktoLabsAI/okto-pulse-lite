@@ -50,7 +50,7 @@ def verify_registry(registry: dict) -> None:
     expected_tools = {path.name.removesuffix(".input.schema.json") for path in contracts.glob("*.input.schema.json")}
     manifest = json.loads((root / "src/pulse_lite/resources/lite/manifest.json").read_text(encoding="utf-8"))
     expected_resources = {entry["uri"] for entry in manifest["resources"]}
-    assert len(registry["tools"]) == len(expected_tools) == 19
+    assert len(registry["tools"]) == len(expected_tools)
     assert len(registry["resources"]) == len(expected_resources) == 8
     assert {entry["name"] for entry in registry["tools"]} == expected_tools
     assert {entry["uri"] for entry in registry["resources"]} == expected_resources

@@ -50,7 +50,7 @@ from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_
 from pulse_lite.inbound.lite_mcp_cards import save_card
 from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_discovery import save_discovery
-from pulse_lite.inbound.lite_mcp_knowledge import search_knowledge
+from pulse_lite.inbound.lite_mcp_knowledge import query_knowledge_cypher, search_knowledge
 from pulse_lite.inbound.lite_mcp_knowledge_proposals import propose_knowledge, read_knowledge_proposal
 from pulse_lite.inbound.lite_mcp_messages import post_message, read_choice_comment, read_thread
 from pulse_lite.inbound.lite_mcp_planning_context import read_entity_context
@@ -442,7 +442,8 @@ def build_lite_mcp_host(
         ("pulse_message_post", "Post a question, answer, choice or Card comment, or edit or delete your own Card comment.", post_message, False, True),
         ("pulse_spec_save", "Create or edit a Spec with native lineage and validation.", save_spec, False, True),
         ("pulse_card_save", "Create or edit a Task or Bug and its prerequisites. Define tests as Spec scenarios with pulse_scenario_save.", save_card, False, True),
-        ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references.", search_knowledge, True, False),
+        ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references. Pass board_id to search a specific board. Omit it to search published digests across your boards.", search_knowledge, True, False),
+        ("pulse_knowledge_cypher", "Run a read-only Cypher query on the canonical graph of one accessible board. Use named nodes and explicit hops. See pulse-lite://guides/knowledge for examples.", query_knowledge_cypher, True, False),
         ("pulse_knowledge_propose", "Record a pending Knowledge proposal with verified sources.", propose_knowledge, False, True),
         ("pulse_retire", "Archive, cancel or restore work through the native lifecycle.", retire_work, False, True),
     ):

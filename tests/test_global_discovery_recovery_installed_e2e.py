@@ -66,7 +66,7 @@ BOARD_CENSUS_SIZE = 1_500
 # Observe the full 600s product attempt plus bounded polling/shutdown slack.
 # This does not extend the worker budget or reduce the 1,500-Board census.
 PREPARATION_OBSERVER_TIMEOUT = 660
-EXPECTED_TOOL_COUNT = 19
+EXPECTED_TOOL_COUNT = 20
 EXPECTED_RESOURCE_COUNT = 8
 LITE_ABOUT_LABEL = "Pulse Lite · Local edition · v"
 
