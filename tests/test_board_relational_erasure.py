@@ -11,6 +11,7 @@ from sqlalchemy.exc import IntegrityError
 
 import pulse_lite.app as _community_app  # noqa: F401
 import core.infra.database as database_module
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 import pulse_lite.adapters.sqlalchemy_kg_governance as kg_governance_module
 from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
@@ -33,6 +34,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
     ExactRebuildConsolidationCompensation,
     GlobalDiscoveryDeliveryRedriveControl,
     GlobalUpdateOutbox,
+    Ideation,
     KGCognitiveSource,
     KGCognitiveSourceRevision,
     KGCurationProposal,
@@ -44,6 +46,9 @@ from pulse_lite.adapters.sqlalchemy_models import (
     KnowledgeSnapshotRecord,
     KnowledgeTombstoneRecord,
     KuzuNodeRef,
+    Refinement,
+    RefinementSnapshot,
+    Spec,
 )
 
 
@@ -646,7 +651,29 @@ async def test_board_erasure_job_survives_source_commit_and_is_removed_on_comple
     now = datetime.now(timezone.utc)
 
     async with get_session_factory()() as session:
-        session.add(Board(realm_id="local", id=BOARD_ID, name="erase", owner_id="owner"))
+        session.add_all([
+            Board(realm_id="local", id=BOARD_ID, name="erase", owner_id="owner"),
+            Board(realm_id="local", id=OTHER_BOARD_ID, name="keep", owner_id="owner"),
+            Ideation(id="idea", board_id=BOARD_ID, title="Idea", created_by="owner"),
+            Refinement(
+                id="refinement", board_id=BOARD_ID, ideation_id="idea",
+                title="Refinement", created_by="owner",
+            ),
+            RefinementSnapshot(
+                id="snapshot", refinement_id="refinement", version=1,
+                title="Snapshot", created_by="owner",
+            ),
+        ])
+        await session.flush()
+        session.add(Spec(
+            id="spec", board_id=BOARD_ID, ideation_id="idea",
+            refinement_id="refinement", source_refinement_snapshot_id="snapshot",
+            source_refinement_version=1, title="Derived Spec", created_by="owner",
+            architecture_adoption=ArchitectureAdoptionScope(
+                board_id=BOARD_ID, spec_id="spec", adopted_in_edition=1,
+                actor_id="owner", inherited_resource_ids=(),
+            ).model_dump(mode="json"),
+        ))
         await session.commit()
 
     # Rollback proves the continuation is atomic with the source mutation.
@@ -681,6 +708,9 @@ async def test_board_erasure_job_survives_source_commit_and_is_removed_on_comple
 
     async with get_session_factory()() as session:
         assert await session.get(Board, BOARD_ID) is None
+        assert await session.get(Spec, "spec") is None
+        assert await session.get(RefinementSnapshot, "snapshot") is None
+        assert await session.get(Board, OTHER_BOARD_ID) is not None
         persisted = await store.get_board_erasure_job(session, board_id=BOARD_ID)
         assert persisted is not None
         assert persisted.actor_id == "owner"

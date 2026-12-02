@@ -1430,6 +1430,10 @@ class Spec(Base):
     refinement: Mapped["Refinement | None"] = relationship(
         "Refinement", back_populates="specs"
     )
+    # Specs must be deleted before their source snapshots during board erasure.
+    source_refinement_snapshot: Mapped["RefinementSnapshot | None"] = relationship(
+        "RefinementSnapshot"
+    )
     cards: Mapped[list["Card"]] = relationship("Card", back_populates="spec")
     knowledge_bases: Mapped[list["SpecKnowledgeBase"]] = relationship(
         "SpecKnowledgeBase", back_populates="spec", cascade="all, delete-orphan"
