@@ -3487,6 +3487,16 @@ export interface SpecReviewFinding {
   source_ref?: { type: string; id: string };
 }
 
+export type SpecQualitativeDimension = SpecValidationMetric | 'completeness';
+export type SpecQualitativeAssessment = Record<SpecQualitativeDimension, { score: number; justification: string }>;
+
+export interface SpecQualitativeReview {
+  dimensions: SpecQualitativeAssessment | null;
+  thresholds: Record<SpecQualitativeDimension, number>;
+  current: boolean;
+  failing_dimensions: SpecQualitativeDimension[];
+}
+
 export interface SpecKnowledgeResolution {
   finding_id: string;
   action: 'supersede' | 'coexist';
@@ -3511,6 +3521,7 @@ export interface SpecValidationReportRequest {
   validation?: {
     expected_planning_manifest: SpecPlanningManifest;
     findings?: SpecReviewFinding[];
+    qualitative_assessment?: SpecQualitativeAssessment;
     assessment?: SpecValidationAssessmentInput;
     decomposition?: SpecDecompositionInput;
     checklist?: SpecValidationChecklistInput[];
@@ -3553,6 +3564,7 @@ export interface SpecValidationReportResult {
     decomposition_required: boolean;
     review_required?: boolean;
     review_findings?: SpecReviewFinding[];
+    qualitative_review?: SpecQualitativeReview;
     knowledge_review?: {
       state: 'not_applicable' | 'unavailable' | 'restricted' | 'review_required' | 'checked' | 'recorded';
       limited: boolean;

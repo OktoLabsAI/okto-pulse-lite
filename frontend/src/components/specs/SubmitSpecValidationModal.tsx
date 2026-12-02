@@ -27,12 +27,14 @@ import type {
   SpecReviewFinding,
   SpecValidationWorkItem,
   SpecPlanningManifest,
+  SpecQualitativeAssessment,
   SpecDecompositionInput,
   ValidationSubmissionFence,
 } from '@/types';
 import { ValidationErrorDisplay } from './ValidationErrorDisplay';
 import { decompositionReady, emptyDecomposition, SpecDecompositionFields } from './SpecDecompositionFields';
 import { SpecValidationReport } from './SpecValidationReport';
+import { QualitativeAssessmentFields, qualitativeDimensions, type QualitativeDraft } from './SpecQualitativeAssessment';
 
 interface SubmitSpecValidationModalProps {
   specId: string;
@@ -202,8 +204,10 @@ export function SubmitSpecValidationModal({
     outcome: SpecValidationChecklistInput['outcome'] | ''; anchor: string; rationale: string;
   }>>({});
   const [findingsDraft, setFindingsDraft] = useState<SpecReviewFinding[] | null>(null);
+  const [qualityDraft, setQualityDraft] = useState<QualitativeDraft | null>(null);
   const [knowledgeDraft, setKnowledgeDraft] = useState<Record<string, { action: '' | 'supersede' | 'coexist'; rationale: string }>>({});
-  draftDirty.current ||= Object.keys(checklistDraft).length > 0 || findingsDraft !== null || Object.keys(knowledgeDraft).length > 0;
+  draftDirty.current ||= Object.keys(checklistDraft).length > 0 || findingsDraft !== null
+    || qualityDraft !== null || Object.keys(knowledgeDraft).length > 0;
   const report = unifiedResult?.validation_report;
 
   const { dialogRef, onKeyDown } = useDialogFocusTrap(true, undefined, restoreFocusFallback);
@@ -363,6 +367,21 @@ export function SubmitSpecValidationModal({
   const outcomePasses = violations.length === 0 && recommendation === 'approve';
   const showAssessment = !unified;
   const showReview = unified && Boolean(report?.review_required || report?.review_findings?.some(f => f.severity === 'blocking'));
+  const quality = report?.qualitative_review;
+  const showQuality = unified && report?.assessment_required && quality;
+  const savedQuality = quality?.current ? quality.dimensions : null;
+  const qualityFields: QualitativeDraft = qualityDraft ?? (savedQuality
+    ? Object.fromEntries(qualitativeDimensions.map(key => [key, {
+      score: String(savedQuality[key].score), justification: savedQuality[key].justification,
+    }])) : {});
+  const qualityReady = qualitativeDimensions.every(key => {
+    const item = qualityFields[key];
+    return item && /^(\d|[1-9]\d|100)$/.test(item.score) && item.justification.trim().length >= MIN_JUSTIFICATION_LENGTH;
+  });
+  const qualityPasses = quality && qualitativeDimensions.every(key => {
+    const score = Number(qualityFields[key]?.score);
+    return key === 'ambiguity' ? score <= quality.thresholds[key] : score >= quality.thresholds[key];
+  });
   const findings = findingsDraft ?? report?.review_findings ?? [];
   const findingsReady = findings.every(f => f.detail.trim() && f.remediation.trim());
   const checklistItems = report?.checklist_items ?? [];
@@ -376,9 +395,10 @@ export function SubmitSpecValidationModal({
     const entry = knowledgeDraft[item.id];
     return entry?.action && entry.rationale.trim() ? [{ finding_id: item.id, action: entry.action, rationale: entry.rationale.trim() }] : [];
   });
+  const reviewReady = (showReview || Boolean(showQuality)) && (!showReview || findingsReady) && (!showQuality || qualityReady);
   const canSubmitUnified = (
     report?.planning_manifest
-    && (showReview ? findingsReady : report.next_action === 'conclude_validation' || checklistItems.length > 0 && unifiedChecklistReady || knowledgeResolutions.length > 0)
+    && (reviewReady || report.next_action === 'conclude_validation' || checklistItems.length > 0 && unifiedChecklistReady || knowledgeResolutions.length > 0)
     && !basisConflict
   );
   const canSubmitLegacy =
@@ -424,6 +444,10 @@ export function SubmitSpecValidationModal({
     };
     try {
       if (unified && report?.planning_manifest && unifiedResult) {
+        const qualitativeAssessment = showQuality && reviewReady
+          ? Object.fromEntries(qualitativeDimensions.map(key => [key, {
+            score: Number(qualityFields[key]!.score), justification: qualityFields[key]!.justification.trim(),
+          }])) as SpecQualitativeAssessment : null;
         const checklist = checklistItems.flatMap(({ item_id }) => {
           const item = checklistDraft[item_id];
           return item?.outcome ? [{
@@ -434,7 +458,8 @@ export function SubmitSpecValidationModal({
           expected_revision: unifiedResult.revision,
           validation: {
             expected_planning_manifest: report.planning_manifest,
-            ...(showReview ? { findings: findings.map(f => ({ ...f, detail: f.detail.trim(), remediation: f.remediation.trim() })) } : {}),
+            ...(showReview && reviewReady ? { findings: findings.map(f => ({ ...f, detail: f.detail.trim(), remediation: f.remediation.trim() })) } : {}),
+            ...(qualitativeAssessment ? { qualitative_assessment: qualitativeAssessment } : {}),
             ...(unifiedChecklistReady && checklist.length ? { checklist } : {}),
             ...(knowledgeResolutions.length ? { knowledge_resolutions: knowledgeResolutions } : {}),
           },
@@ -443,6 +468,7 @@ export function SubmitSpecValidationModal({
         reportBasis.current = result;
         setUnifiedResult(result);
         setFindingsDraft(null);
+        setQualityDraft(null);
         setKnowledgeDraft({});
         onValidationChanged?.();
         return;
@@ -641,6 +667,8 @@ export function SubmitSpecValidationModal({
               }}>I reviewed the current plan — use this basis</button>}
           </section>}
 
+          {showQuality && <QualitativeAssessmentFields review={showQuality} draft={qualityFields}
+            disabled={submitting} onChange={setQualityDraft} />}
           {showAssessment && <section className="space-y-3" aria-labelledby="spec-validation-metrics-title">
             <div>
               <h3 id="spec-validation-metrics-title" className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -899,7 +927,8 @@ export function SubmitSpecValidationModal({
           >
             {unified ? 'Close' : 'Cancel'}
           </button>
-          {(!unified || showReview || checklistItems.length > 0 || report?.next_action === 'conclude_validation') && <button
+          {(!unified || showReview || showQuality || checklistItems.length > 0 || knowledgePending.length > 0
+            || report?.next_action === 'conclude_validation') && <button
             type="button"
             onClick={() => void handleSubmit()}
             disabled={!canSubmit}
@@ -907,6 +936,7 @@ export function SubmitSpecValidationModal({
           >
             <Check size={14} aria-hidden="true" />
             {submitting ? 'Submitting…' : unified && (report?.status === 'blocked' ||
+              showQuality && !qualityPasses ||
               findings.some(f => f.severity === 'blocking') || showReview && !unifiedChecklistReady)
               ? 'Save review' : 'Conclude planning validation'}
           </button>}

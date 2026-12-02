@@ -324,23 +324,48 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             combined = dashboard.json()["validation_report"]
             assert combined == (await guide("spec", "ready-to-start"))["validation_report"]
             assert combined["review_required"]
-            assert [(item["kind"], item["fields"]) for item in combined["remaining_work"]] == [
-                ("evidence", ["validation.findings"]),
-            ]
+            assert combined["assessment_required"]
+            assert {(item["kind"], tuple(item["fields"])) for item in combined["remaining_work"]} == {
+                ("evidence", ("validation.findings",)), ("evidence", ("validation.qualitative_assessment",)),
+            }
             checks = {item["key"]: item for item in combined["checks"]}
             assert checks["curated_checklist"]["mode"] == "off"
             assert checks["execution_plan"]["state"] == "ready"
             assert combined["requirement_lint"]["evaluated_rule_count"] > 0
 
             human = specs_api.RESTAdapterContract.actor("owner")
+            quality = {
+                dimension: {"score": 10 if dimension == "ambiguity" else 90,
+                            "justification": "The saved result and its visibility are specified in the criterion and scenario."}
+                for dimension in combined["qualitative_review"]["thresholds"]
+            }
             async with factory() as session, CommunityUnitOfWork(session, actor=human) as uow:
                 await uow.begin_write()
                 with monkeypatch.context() as sandbox:
                     sandbox.setattr(uow, "commit", uow.prepare_mutation_result)
+                    findings_only = await specs_api.run_spec_validation(
+                        "ready-to-start", specs_api.SpecValidationReportRequest(
+                            request_id="findings-without-ratings", expected_revision=combined["transition_revision"],
+                            validation={"expected_planning_manifest": combined["planning_manifest"], "findings": []},
+                        ), user_id="owner", uow=uow,
+                    )
+                    assert findings_only["state"] == "draft"
+                    assert findings_only["validation_report"]["assessment_required"]
+                    ambiguous = {**quality, "ambiguity": {**quality["ambiguity"], "score": 45}}
+                    failed = await specs_api.run_spec_validation(
+                        "ready-to-start", specs_api.SpecValidationReportRequest(
+                            request_id="ratings-fail-ambiguity", expected_revision=findings_only["revision"],
+                            validation={"expected_planning_manifest": findings_only["validation_report"]["planning_manifest"],
+                                        "qualitative_assessment": ambiguous},
+                        ), user_id="owner", uow=uow,
+                    )
+                    assert failed["state"] == "draft"
+                    assert failed["validation_report"]["qualitative_review"]["failing_dimensions"] == ["ambiguity"]
                     unconfigured = await specs_api.run_spec_validation(
                         "ready-to-start", specs_api.SpecValidationReportRequest(
-                            request_id="conclude-without-checklist", expected_revision=combined["transition_revision"],
-                            validation={"expected_planning_manifest": combined["planning_manifest"], "findings": []},
+                            request_id="conclude-without-checklist", expected_revision=failed["revision"],
+                            validation={"expected_planning_manifest": failed["validation_report"]["planning_manifest"],
+                                        "qualitative_assessment": quality},
                         ), user_id="owner", uow=uow,
                     )
                 assert unconfigured["state"] == "validated"
@@ -352,6 +377,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 checks = {check["key"]: check for check in post_validation["checks"]}
                 assert checks["spec_review"]["native_result"] == "review_recorded"
                 assert checks["curated_checklist"]["mode"] == "off"
+                assert post_validation["qualitative_review"]["dimensions"] == quality
                 assert post_validation["requirement_lint"]["evaluated_rule_count"] > 0
                 cycle = await uow.spec_validation_cycle(
                     subject=await session.get(Spec, "ready-to-start"), can=lambda _: True, include_planning=True,
@@ -392,6 +418,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                             request_id="guided-knowledge-resolution", expected_revision=outcome["revision"],
                             validation={
                                 "expected_planning_manifest": knowledge_report["planning_manifest"], "findings": [],
+                                "qualitative_assessment": quality,
                                 "knowledge_resolutions": [{"finding_id": finding["id"], "action": "supersede",
                                                            "rationale": "The existing constraint was removed."}],
                             },
@@ -466,7 +493,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 assert cleared["state"] == "draft"
                 assert any(item["instruction"] == finding["remediation"]
                            for item in cleared["validation_report"]["remaining_work"])
-                finalized = await validate("complete-review", cleared, findings=[])
+                finalized = await validate("complete-review", cleared, findings=[], qualitative_assessment=quality)
                 assert finalized["state"] == "validated", finalized
                 assert finalized["validation_report"]["remaining_work"] == []
                 started = await uow.services.specs.move_spec(

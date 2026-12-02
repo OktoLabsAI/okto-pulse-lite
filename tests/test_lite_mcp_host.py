@@ -96,7 +96,7 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
                         if "validation" in branch["properties"]
                     )
                     assert set(validation["properties"]) == {
-                        "expected_planning_manifest", "findings", "checklist", "knowledge_resolutions",
+                        "expected_planning_manifest", "findings", "checklist", "knowledge_resolutions", "qualitative_assessment",
                     }
                     Draft202012Validator.check_schema(advertised)
                 else:

@@ -76,6 +76,14 @@ graph is reported as such. Continue using `pulse_next` to check the outcome.
   `patch.linked_task_ids` to assign the Task that owns the criterion.
   Declare a split or override when several Tasks implement different parts.
 - Compare the promised behavior with the planned work and expected test results.
+  Submit `validation.qualitative_assessment` in the same call. Include
+  `confidence`, `clarity`, `assertiveness`, `decidability`, `completeness`
+  and `ambiguity`. Each dimension takes an integer `score` from 0 to 100 and
+  a `justification` grounded in the Spec or plan. Assess whether the Tasks
+  and scenarios cover the promised behavior for Completeness. Use lower
+  scores for lower ambiguity. Read the thresholds and failed dimensions
+  in `validation_report.qualitative_review`. Correct the underlying problem
+  and reassess when a dimension fails or the assessed plan changes.
   Submit `validation.findings` through `pulse_transition` with `action=validate`.
   Give each finding a problem, a concrete correction, severity and a source
   reference when available. Use an empty list after a review that finds no gaps.

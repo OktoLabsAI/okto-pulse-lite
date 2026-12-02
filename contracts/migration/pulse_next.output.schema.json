@@ -1287,6 +1287,89 @@
             "limited",
             "findings"
           ]
+        },
+        "qualitative_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dimensions",
+            "thresholds",
+            "current",
+            "failing_dimensions"
+          ],
+          "properties": {
+            "dimensions": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SpecQualitativeAssessment"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thresholds": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "confidence",
+                "clarity",
+                "assertiveness",
+                "decidability",
+                "completeness",
+                "ambiguity"
+              ],
+              "properties": {
+                "confidence": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "clarity": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "assertiveness": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "decidability": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "completeness": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "ambiguity": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            },
+            "current": {
+              "type": "boolean"
+            },
+            "failing_dimensions": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "confidence",
+                  "clarity",
+                  "assertiveness",
+                  "decidability",
+                  "completeness",
+                  "ambiguity"
+                ]
+              },
+              "uniqueItems": true
+            }
+          }
         }
       }
     },
@@ -3472,6 +3555,62 @@
         "expected_head_revision"
       ],
       "title": "ValidationSubmissionFenceResponse"
+    },
+    "SpecDimensionJudgment": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "justification": {
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Justification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "justification"
+      ],
+      "title": "SpecDimensionJudgment",
+      "type": "object"
+    },
+    "SpecQualitativeAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "clarity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "assertiveness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "decidability": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "completeness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "ambiguity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        }
+      },
+      "required": [
+        "confidence",
+        "clarity",
+        "assertiveness",
+        "decidability",
+        "completeness",
+        "ambiguity"
+      ],
+      "title": "SpecQualitativeAssessment",
+      "type": "object"
     }
   }
 }

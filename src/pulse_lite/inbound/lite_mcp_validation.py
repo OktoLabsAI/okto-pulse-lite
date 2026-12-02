@@ -19,6 +19,9 @@ from core.domain.requirement_lint import (
     RequirementLocale, lint_requirements, requirement_lint_children_from_spec_payload,
 )
 from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
+from core.domain.spec_qualitative_assessment import (
+    SpecQualitativeAssessment, failing_spec_dimensions, spec_qualitative_thresholds,
+)
 from core.domain.spec_knowledge_review import KNOWLEDGE_REVIEW_OPERATION
 from core.ports.spec_planning_manifest import SpecPlanningManifest, SpecPlanningManifestConflict, SpecPlanningManifestUnavailable
 from core.services.checklist import ChecklistError
@@ -306,28 +309,82 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
     if legacy is None and can("spec.validation.read"):
         review = await uow.lite_progress.spec_review(board_id=board.id, spec_id=spec.id, edition=spec.edition)
     findings = payload.get("findings") if payload is not None and legacy is None else None
-    if findings is not None:
+    submitted_assessment = payload.get("qualitative_assessment") if payload and legacy is None else None
+    review_updated = findings is not None or submitted_assessment is not None
+    if review_updated:
         if not can("spec.validation.submit"):
             raise LiteToolError("POLICY_BLOCKED", "spec_review_access_required",
                                 "Reviewing this Spec requires permission to submit validation.")
+        prior = review if review and review["spec_revision"] == spec.version else {}
+        review = {
+            "spec_id": spec.id, "edition": spec.edition, "spec_revision": spec.version,
+            "findings": prior.get("findings", []),
+            "findings_reviewed": prior.get("findings_reviewed", bool(prior)),
+            **{key: prior[key] for key in ("qualitative_assessment", "assessment_plan_basis") if key in prior},
+        }
+    if findings is not None:
         sources = _source_labels(spec)
         for finding in findings:
             source = finding.get("source_ref")
             if source and (source["type"], source["id"]) not in sources and source != {"type": "spec", "id": spec.id}:
                 raise LiteToolError("VALIDATION_ERROR", "spec_review_source_invalid",
                                     "A finding must reference an item in this Spec.")
-        review = {"spec_id": spec.id, "edition": spec.edition, "spec_revision": spec.version,
-                  "findings": findings}
+        review["findings"] = findings
+        review["findings_reviewed"] = True
+    if submitted_assessment is not None:
+        if plan is None:
+            raise LiteToolError("POLICY_BLOCKED", "qualitative_assessment_plan_read_access_required",
+                                "Read the execution plan before submitting its qualitative assessment.")
+        try:
+            review["qualitative_assessment"] = SpecQualitativeAssessment.model_validate(submitted_assessment).model_dump()
+        except ValueError as exc:
+            raise LiteToolError("VALIDATION_ERROR", "qualitative_assessment_invalid",
+                                "Provide a score from 0 to 100 and a justification for all six dimensions.") from exc
+        review["assessment_plan_basis"] = plan[4]
+    qualitative = None
+    if legacy is None:
+        thresholds = spec_qualitative_thresholds(
+            board.settings or {}, planning_threshold=getattr(spec, "validation_threshold", None),
+        )
+        ratings = review.get("qualitative_assessment") if review else None
+        assessment_current = bool(ratings and (not editable or (
+            review["spec_revision"] == spec.version and plan is not None and review.get("assessment_plan_basis") == plan[4]
+        )))
+        failed = failing_spec_dimensions(ratings, thresholds) if assessment_current else []
+        if can("spec.validation.read"):
+            qualitative = {"dimensions": ratings, "thresholds": thresholds, "current": assessment_current,
+                           "failing_dimensions": failed}
+        if editable:
+            reason, message = None, "The qualitative assessment meets all six thresholds."
+            if not can("spec.validation.read"):
+                reason, message = "qualitative_assessment_read_access_required", "Read access to Spec validation is required."
+            elif plan is None:
+                reason, message = "qualitative_assessment_plan_read_access_required", "Read access to the execution plan is required."
+            elif not assessment_current:
+                reason = "qualitative_assessment_stale" if ratings else "qualitative_assessment_required"
+                message = "Assess the six dimensions using the current Spec and execution plan."
+            elif failed:
+                reason = "qualitative_assessment_failed"
+                parts = [f"{key} {ratings[key]['score']}/100 ({'maximum' if key == 'ambiguity' else 'minimum'} {thresholds[key]})"
+                         for key in failed]
+                message = "Dimensions to address: " + ", ".join(parts) + "."
+            checks["qualitative_assessment"] = _check(
+                "qualitative_assessment", "blocked" if reason else "ready", reason, message,
+            )
+            if failed:
+                checks["qualitative_assessment"]["native_result"] = "failed"
+            needs_assessment = bool(reason and not reason.endswith("access_required") and can("spec.validation.submit"))
     current_findings = review["findings"] if review and can("spec.validation.read") else []
     blocking_findings = [item for item in review["findings"] if item["severity"] == "blocking"] if review else []
     if legacy is None and editable:
-        needs_review = not (review and review["spec_revision"] == spec.version)
+        needs_review = not (review and review["spec_revision"] == spec.version and review.get("findings_reviewed", True))
         if needs_review or blocking_findings:
             checks["spec_review"] = _check(
                 "spec_review", "blocked", "spec_review_required" if needs_review else "spec_review_findings_open",
                 "Review the planned behavior and tests." if needs_review else "Resolve the blocking findings.",
             )
-    if legacy is None and review and can("spec.validation.read") and "spec_review" not in checks:
+    if (legacy is None and review and review.get("findings_reviewed", True)
+            and can("spec.validation.read") and "spec_review" not in checks):
         checks["spec_review"] = _check(
             "spec_review", "ready", None, "The review is recorded for this edition.",
         )
@@ -347,7 +404,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         spec = target.entity
         current_manifest = await manifest()
         can_conclude = False
-    if findings is not None:
+    if review_updated:
         review["spec_revision"] = spec.version
         await uow.lite_progress.record_spec_review(actor=actor, board_id=board.id, details=review)
         await uow.prepare_mutation_result()
@@ -362,7 +419,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
     inputs = {
         *({"knowledge_review"} if knowledge_pending and can("spec.validation.submit") else ()),
         *({"spec_review"} if needs_review and can("spec.validation.submit") else ()),
-        *({"spec_validation"} if needs_assessment else ()),
+        *({("spec_validation" if legacy is not None else "qualitative_assessment")} if needs_assessment else ()),
         *({"decomposition"} if needs_decomposition else ()),
         *({"curated_checklist"} if needs_checklist else ()),
     }
@@ -414,6 +471,8 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
     }
     if lint_attached is not None:
         report["requirement_lint"] = lint_attached
+    if qualitative is not None:
+        report["qualitative_review"] = qualitative
     state = updated.status
     response = {"state": state, "revision": current_revision, "gates": [], "validation_report": report}
     if conclusion is not None:
@@ -425,6 +484,7 @@ _REPORT_READS = {
     **_COVERAGE_READ_PERMISSIONS,
     "spec_validation": ("spec.validation.read",),
     "spec_review": ("spec.validation.read",),
+    "qualitative_assessment": ("spec.validation.read",),
     "knowledge_review": ("spec.validation.read", "kg.power.natural"),
     "decomposition": ("spec.evaluations.read",),
     "requirement_lint": ("spec.quality.read",),
@@ -444,7 +504,7 @@ async def require_validation_replay_access(target, replay, actor, uow):
         if check["mode"] != "off" and not any(code.endswith("read_access_required") for code in check["reason_codes"])
         for operation in _REPORT_READS.get(check["key"], ())
     }
-    if report.get("review_findings"):
+    if report.get("review_findings") or (report.get("qualitative_review") or {}).get("dimensions"):
         operations.add("spec.validation.read")
     knowledge = (report.get("knowledge_review") or {}).get("findings", ())
     if knowledge:

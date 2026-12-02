@@ -1353,6 +1353,45 @@ describe('SpecModal validation navigation', () => {
     })));
   });
 
+  it('collects the six qualitative dimensions in the unified validation submission', async () => {
+    const result = await apiMock.runSpecValidation.getMockImplementation()!();
+    apiMock.runSpecValidation.mockResolvedValue({
+      ...result,
+      validation_report: {
+        ...result.validation_report, assessment_required: true, review_required: true,
+        qualitative_review: {
+          dimensions: null, current: false, failing_dimensions: [],
+          thresholds: { confidence: 70, clarity: 80, assertiveness: 80, decidability: 80, completeness: 80, ambiguity: 30 },
+        },
+      },
+    });
+    renderSpec('approved');
+    await screen.findByText(baseSpec.title);
+    fireEvent.click(screen.getByRole('button', { name: 'Validate Spec' }));
+    const section = await screen.findByRole('region', { name: 'Qualitative assessment' });
+    expect(screen.getByRole('button', { name: 'Save review' })).toBeDisabled();
+    for (const label of ['Confidence', 'Clarity', 'Assertiveness', 'Decidability', 'Planning completeness', 'Ambiguity']) {
+      fireEvent.change(within(section).getByLabelText(`${label} assessment score`),
+        { target: { value: label === 'Ambiguity' ? '10' : '90' } });
+      fireEvent.change(within(section).getByLabelText(`${label} assessment justification`),
+        { target: { value: 'The recorded scenario verifies the promised behavior.' } });
+    }
+    const submit = screen.getByRole('button', { name: /Conclude planning validation|Save review/ });
+    expect(submit).toBeEnabled();
+    fireEvent.click(submit);
+    await waitFor(() => expect(apiMock.runSpecValidation).toHaveBeenCalledWith(baseSpec.id, expect.objectContaining({
+      expected_revision: result.revision,
+      validation: expect.objectContaining({
+        findings: [],
+        qualitative_assessment: expect.objectContaining({
+          decidability: expect.objectContaining({ score: 90 }),
+          completeness: expect.objectContaining({ score: 90 }),
+          ambiguity: expect.objectContaining({ score: 10 }),
+        }),
+      }),
+    })));
+  });
+
   it('shows a recorded agent review and lint after validation with no checklist binding', async () => {
     const result = await apiMock.runSpecValidation.getMockImplementation()!();
     apiMock.runSpecValidation.mockResolvedValue({

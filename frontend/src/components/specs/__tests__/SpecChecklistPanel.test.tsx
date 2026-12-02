@@ -65,7 +65,7 @@ const itemIds = [
   'chk_decisions_rationale',
 ];
 
-it('submits assessment, decomposition and checklist in the same validation request', async () => {
+it('submits qualitative assessment, findings and checklist in the same validation request', async () => {
   const manifest = {
     board_id: 'board-1', spec_id: 'spec-1', edition: 1, spec_version: 4,
     subject_incarnation: 'subject', subject_revision: 2, authority_incarnation: 'board', authority_revision: 3,
@@ -73,7 +73,11 @@ it('submits assessment, decomposition and checklist in the same validation reque
   const report = {
     planning_manifest: manifest, status: 'needs_input', edition: 1, spec_revision: 4,
     checks: [], pending: [], total_pending: 0,
-    assessment_required: true, decomposition_required: true,
+    assessment_required: true, decomposition_required: false, review_required: true,
+    qualitative_review: {
+      dimensions: null, current: false, failing_dimensions: [],
+      thresholds: { confidence: 70, clarity: 80, assertiveness: 80, decidability: 80, completeness: 70, ambiguity: 30 },
+    },
     checklist_items: itemIds.map(item_id => ({ item_id, title: item_id, description: 'Check the Spec.', allow_na: false })),
   };
   apiMock.runSpecValidation
@@ -81,7 +85,7 @@ it('submits assessment, decomposition and checklist in the same validation reque
     .mockResolvedValueOnce({
       state: 'validated', revision: 24,
       validation_report: {
-        ...report, status: 'ready', assessment_required: false, decomposition_required: false, checklist_items: [],
+        ...report, status: 'ready', assessment_required: false, review_required: false, checklist_items: [],
       },
     });
   const onValidationChanged = vi.fn();
@@ -91,20 +95,21 @@ it('submits assessment, decomposition and checklist in the same validation reque
     onClose={() => {}} onValidationChanged={onValidationChanged}
   />);
   await screen.findByText('Validation needs evidence');
-  const submit = screen.getByRole('button', { name: 'Conclude planning validation' });
-  expect(submit).toBeDisabled();
-  fillPlanningReview();
-  for (const label of ['Breakdown completeness', 'Granularity', 'Dependency coherence', 'Test coverage quality', 'Overall decomposition']) {
-    fireEvent.change(screen.getByLabelText(`${label} justification`), {
+  expect(screen.getByRole('button', { name: 'Save review' })).toBeDisabled();
+  for (const label of ['Confidence', 'Clarity', 'Assertiveness', 'Decidability', 'Planning completeness', 'Ambiguity']) {
+    fireEvent.change(screen.getByLabelText(`${label} assessment score`), {
+      target: { value: label === 'Ambiguity' ? '10' : '90' },
+    });
+    fireEvent.change(screen.getByLabelText(`${label} assessment justification`), {
       target: { value: 'The planned task and verification were inspected.' },
     });
   }
-  fireEvent.change(screen.getByLabelText('Decomposition recommendation'), { target: { value: 'approve' } });
   for (const itemId of itemIds) {
     const item = within(screen.getByRole('group', { name: itemId }));
     fireEvent.change(item.getByLabelText('Result'), { target: { value: 'pass' } });
     fireEvent.change(item.getByLabelText('Evidence reference'), { target: { value: `spec://spec-1/${itemId}` } });
   }
+  const submit = screen.getByRole('button', { name: 'Conclude planning validation' });
   expect(submit).toBeEnabled();
   fireEvent.click(submit);
   await screen.findByText('Spec validated');
@@ -114,8 +119,11 @@ it('submits assessment, decomposition and checklist in the same validation reque
     expected_revision: 23,
     validation: {
       expected_planning_manifest: manifest,
-      assessment: expect.objectContaining({ recommendation: 'approve' }),
-      decomposition: expect.objectContaining({ recommendation: 'approve' }),
+      findings: [],
+      qualitative_assessment: expect.objectContaining({
+        completeness: expect.objectContaining({ score: 90 }),
+        ambiguity: expect.objectContaining({ score: 10 }),
+      }),
       checklist: itemIds.map(item_id => ({ item_id, outcome: 'pass', anchor: `spec://spec-1/${item_id}` })),
     },
   });

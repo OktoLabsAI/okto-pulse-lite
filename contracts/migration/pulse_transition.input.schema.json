@@ -423,6 +423,10 @@
                   "rationale"
                 ]
               }
+            },
+            "qualitative_assessment": {
+              "$ref": "#/$defs/SpecQualitativeAssessment",
+              "description": "Assess all six dimensions from 0 to 100 with Spec or plan evidence. Lower ambiguity is better. Submit concrete findings in the same validation."
             }
           }
         }
@@ -2162,6 +2166,62 @@
         "recommendation"
       ],
       "title": "Spec assessment",
+      "type": "object"
+    },
+    "SpecDimensionJudgment": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "justification": {
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Justification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "justification"
+      ],
+      "title": "SpecDimensionJudgment",
+      "type": "object"
+    },
+    "SpecQualitativeAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "clarity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "assertiveness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "decidability": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "completeness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "ambiguity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        }
+      },
+      "required": [
+        "confidence",
+        "clarity",
+        "assertiveness",
+        "decidability",
+        "completeness",
+        "ambiguity"
+      ],
+      "title": "SpecQualitativeAssessment",
       "type": "object"
     }
   }

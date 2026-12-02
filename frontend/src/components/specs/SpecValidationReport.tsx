@@ -1,4 +1,5 @@
 import type { SpecValidationReportResult, SpecValidationWorkItem } from '@/types';
+import { RecordedQualitativeAssessment } from './SpecQualitativeAssessment';
 
 const workGroups = [
   ['repair', 'Fix in the Spec'],
@@ -100,6 +101,7 @@ export function SpecValidationReport({
           </article>;
         })}
       </section>}
+      {report.qualitative_review && <RecordedQualitativeAssessment review={report.qualitative_review} />}
       {(reviewRecorded || Boolean(report.review_findings?.length)) && <section className="space-y-2" aria-label="Recorded review">
         <h3 className="font-semibold">Recorded review</h3>
         {report.review_findings?.some(finding => finding.severity === 'advisory') ? <ul className="space-y-2">

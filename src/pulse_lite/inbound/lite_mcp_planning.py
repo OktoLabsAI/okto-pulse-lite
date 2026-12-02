@@ -207,7 +207,8 @@ async def read_execution_planning(spec, specs, *, can_read):
         }
         pending.append(entry)
     allocated = sum(scenario["method_plan_complete"] for scenario in scenarios)
-    return plan.complete, allocated, len(scenarios), pending
+    basis = delivery_digest([plan.inventory.snapshot_sha256, qualification])
+    return plan.complete, allocated, len(scenarios), pending, basis
 
 
 _CHECK_NAMES = {
@@ -228,11 +229,13 @@ _CHECK_NAMES = {
     "requirement_lint": "Requirement Lint",
     "curated_checklist": "Board checklist",
     "spec_review": "Review the Spec",
+    "qualitative_assessment": "Qualitative Spec assessment",
     "spec_validation": "Spec assessment",
     "decomposition": "Decomposition",
 }
 _EVIDENCE_FIELDS = {
     "spec_review": ("validation.findings", "Check whether the plan and tests cover the promised behavior. Submit concrete findings with the item and the correction, or an empty list when the review finds no gaps."),
+    "qualitative_assessment": ("validation.qualitative_assessment", "Rate confidence, clarity, assertiveness, decidability, completeness and ambiguity from 0 to 100 with a justification based on the Spec and plan. Lower ambiguity is better. When a dimension fails, correct the underlying gap before reassessing and record concrete findings."),
     "spec_validation": ("validation.assessment", "Score the five dimensions from the Spec and justify each score. Set the recommendation to reflect the evidence."),
     "decomposition": ("validation.decomposition", "Assess the quality of the Task and Test breakdown and justify your recommendation."),
     "curated_checklist": ("validation.checklist", "Answer the configured checklist items and cite evidence for each result."),

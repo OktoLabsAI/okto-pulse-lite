@@ -418,7 +418,7 @@ async def _guide(
         validated = await validate_spec(target, {}, actor, uow, execution_plan=execution)
         validation_report = validated["validation_report"]
         if execution is not None:
-            ready, allocated, total, execution_gaps = execution
+            ready, allocated, total, execution_gaps, _ = execution
             pending.extend(execution_gaps)
             gates.append({
                 "id": "spec.in_progress.execution_plan",

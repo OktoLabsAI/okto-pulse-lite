@@ -309,6 +309,7 @@ async def _spec_planning_summary(
     current: ValidationCycleResultSummary | None,
 ) -> tuple[SpecPlanningReadiness, SpecValidationSummary]:
     from core.domain.spec_planning_readiness import SpecPlanningComponent, build_spec_validation_summary
+    from core.domain.spec_qualitative_assessment import failing_spec_dimensions, spec_qualitative_thresholds
     from core.services.spec_planning_readiness import count_effective_planning_exceptions
     from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
 
@@ -328,8 +329,16 @@ async def _spec_planning_summary(
         )
         if review or current_outcome is None:
             blocking_findings = bool(review and any(entry["severity"] == "blocking" for entry in review["findings"]))
-            reviewed = bool(review and (status in {"validated", "in_progress", "done"} or
-                                        review["spec_revision"] == spec.version) and not blocking_findings)
+            ratings = review.get("qualitative_assessment") if review else None
+            quality_passed = bool(ratings and not failing_spec_dimensions(
+                ratings, spec_qualitative_thresholds(
+                    board.settings or {}, planning_threshold=getattr(spec, "validation_threshold", None),
+                ),
+            ))
+            reviewed = bool(review and not blocking_findings and review.get("findings_reviewed", True) and (
+                status in {"validated", "in_progress", "done"}
+                or quality_passed and review["spec_revision"] == spec.version
+            ))
             if reviewed:
                 current_edition, current_outcome = edition, "success"
             review_check = SpecPlanningComponent(

@@ -433,7 +433,7 @@ def build_lite_mcp_host(
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
         ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),
         ("pulse_decision_save", "Create, edit or supersede a decision in a Draft Spec.", save_decision, False, True),
-        ("pulse_transition", "Apply a lifecycle action. For a Spec, action=validate previews or submits the same validation as the dashboard. Omit validation, request_id and expected_revision to inspect the current report.", save_transition, False, True),
+        ("pulse_transition", "Apply a lifecycle action. For a Spec, action=validate previews or submits the same validation as the dashboard. Omit validation, request_id and expected_revision to inspect the report. Submit its requested findings and all six qualitative scores with justifications in validation.", save_transition, False, True),
         ("pulse_discovery_save", (
             "Create or edit a Story, Ideation or Refinement. Pass the selected board_id, kind, request_id and patch "
             "at the top level. For a new Story, first list Topics and put title, description and topic_id in patch. "
