@@ -20,16 +20,18 @@ function checkLabel(check: SpecValidationReportResult['validation_report']['chec
 }
 
 export function SpecValidationReport({
-  result, loading, submitting, onRefresh, onOpenItem,
+  result, loading, submitting, onRefresh, onOpenItem, showLint = true,
 }: {
   result: SpecValidationReportResult | null;
   loading: boolean;
   submitting: boolean;
-  onRefresh: () => void;
+  onRefresh?: () => void;
+  showLint?: boolean;
   onOpenItem?: (item: SpecValidationWorkItem) => (() => void) | undefined;
 }) {
   const report = result?.validation_report;
   const work = report?.remaining_work ?? [];
+  const reviewRecorded = report?.checks.some(check => check.key === 'spec_review' && check.native_result === 'review_recorded');
   return <section className="space-y-4 rounded-lg border border-gray-200 p-4 text-sm dark:border-gray-700" aria-label="Validation report">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
@@ -44,9 +46,9 @@ export function SpecValidationReport({
             : `${report.remaining_work_count} pending validation item${report.remaining_work_count === 1 ? '' : 's'}`}
         </p>}
       </div>
-      <button type="button" className="btn btn-secondary text-xs" disabled={loading || submitting} onClick={onRefresh}>
+      {onRefresh && <button type="button" className="btn btn-secondary text-xs" disabled={loading || submitting} onClick={onRefresh}>
         Check again
-      </button>
+      </button>}
     </div>
     {report && <>
       {workGroups.map(([kind, title]) => {
@@ -75,24 +77,28 @@ export function SpecValidationReport({
       {report.remaining_work_count != null && report.remaining_work_count > work.length && <p className="text-xs text-gray-600 dark:text-gray-300">
         Showing {work.length} items. Fix these and check again to see the remaining items.
       </p>}
-      {report.review_findings?.some(finding => finding.severity === 'advisory') && <details className="text-xs">
-        <summary className="cursor-pointer font-semibold">Review observations</summary>
-        <ul className="mt-2 space-y-2">
-          {report.review_findings.filter(finding => finding.severity === 'advisory').map((finding, index) => <li key={index}>
-            <p>{finding.detail}</p>
-            <p className="text-gray-600 dark:text-gray-300">{finding.remediation}</p>
-          </li>)}
-        </ul>
-      </details>}
-      {report.requirement_lint && <details className="text-xs">
+      {(reviewRecorded || Boolean(report.review_findings?.length)) && <section className="space-y-2" aria-label="Recorded review">
+        <h3 className="font-semibold">Recorded review</h3>
+        {report.review_findings?.some(finding => finding.severity === 'advisory') ? <ul className="space-y-2">
+          {report.review_findings.filter(finding => finding.severity === 'advisory').map((finding, index) => {
+            const open = finding.source_ref && onOpenItem?.({
+              id: `review-${index}`, kind: 'repair', check: 'spec_review', action: 'resolve_finding',
+              title: finding.detail, instruction: finding.remediation, source_ref: finding.source_ref,
+              reason_codes: [], source_label: null, tool: null, fields: [], required_profiles: [],
+            });
+            return <li key={index} className="rounded-md border border-gray-200 p-3 dark:border-gray-700">
+              <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">Advisory finding</p>
+              <p className="mt-1">{finding.detail}</p>
+              <p className="mt-1 text-xs text-gray-600 dark:text-gray-300">{finding.remediation}</p>
+              {open && <button type="button" onClick={open} disabled={submitting}
+                className="mt-2 text-xs font-semibold text-violet-700 hover:underline dark:text-violet-300">Open affected item</button>}
+            </li>;
+          })}
+        </ul> : reviewRecorded && <p className="text-xs text-gray-600 dark:text-gray-300">No findings were recorded.</p>}
+      </section>}
+      {showLint && report.requirement_lint && <details className="text-xs">
         <summary className="cursor-pointer font-semibold">Requirement Lint · {report.requirement_lint.finding_count} advisory findings</summary>
-        <ul className="mt-2 space-y-2">
-          {report.requirement_lint.findings.map((finding, index) => <li key={`${finding.source_id}-${index}`}>
-            <code className="break-all">{finding.source_id}</code>
-            <p>{finding.message}</p>
-            {finding.remediation && <p className="text-gray-600 dark:text-gray-300">{finding.remediation}</p>}
-          </li>)}
-        </ul>
+        <SpecLintFindings lint={report.requirement_lint} />
       </details>}
       <details open={report.remaining_work === undefined} className="text-xs">
         <summary className="cursor-pointer font-semibold">All validation checks and policy</summary>
@@ -108,4 +114,20 @@ export function SpecValidationReport({
       </details>
     </>}
   </section>;
+}
+
+export function SpecLintFindings({ lint }: {
+  lint: NonNullable<SpecValidationReportResult['validation_report']['requirement_lint']>;
+}) {
+  return <div className="space-y-2 text-xs">
+    <p>{lint.evaluated_rule_count} checks run · {lint.finding_count} advisory {lint.finding_count === 1 ? 'finding' : 'findings'}</p>
+    {lint.findings.length > 0 ? <ul className="space-y-2">
+      {lint.findings.map((finding, index) => <li key={finding.source_id + ':' + index} className="rounded border border-gray-200 p-2 dark:border-gray-700">
+        <p>{finding.message}</p>
+        {finding.remediation && <p className="text-gray-600 dark:text-gray-300">{finding.remediation}</p>}
+        <code className="break-all text-gray-500 dark:text-gray-400">{finding.source_id}</code>
+      </li>)}
+    </ul> : <p>No advisory findings.</p>}
+    {lint.finding_count > lint.findings.length && <p>Showing {lint.findings.length} of {lint.finding_count} findings.</p>}
+  </div>;
 }

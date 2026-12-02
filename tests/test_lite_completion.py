@@ -329,6 +329,15 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                         ), user_id="owner", uow=uow,
                     )
                 assert unconfigured["state"] == "validated"
+                preview = await specs_api.run_spec_validation(
+                    "ready-to-start", specs_api.SpecValidationReportRequest(request_id="read-post-validation"),
+                    user_id="owner", uow=uow,
+                )
+                post_validation = preview["validation_report"]
+                checks = {check["key"]: check for check in post_validation["checks"]}
+                assert checks["spec_review"]["native_result"] == "review_recorded"
+                assert checks["curated_checklist"]["mode"] == "off"
+                assert post_validation["requirement_lint"]["evaluated_rule_count"] > 0
                 cycle = await uow.spec_validation_cycle(
                     subject=await session.get(Spec, "ready-to-start"), can=lambda _: True, include_planning=True,
                 )
@@ -366,6 +375,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 blocked = await validate("save-review-first", preview, findings=[finding])
                 assert blocked["state"] == "draft"
                 assert blocked["revision"] != preview["revision"]
+                assert (blocked["validation_report"]["planning_manifest"]["subject_revision"] >
+                        preview["validation_report"]["planning_manifest"]["subject_revision"])
                 fresh = await validate("read-recorded-review")
                 assert fresh["validation_report"]["review_findings"] == [finding]
                 assert not fresh["validation_report"]["review_required"]

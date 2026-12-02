@@ -3022,10 +3022,12 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
     async runSpecValidation(
       specId: string,
       data: SpecValidationReportRequest,
+      signal?: AbortSignal,
     ): Promise<SpecValidationReportResult> {
       return apiClient.fetchJson<SpecValidationReportResult>(`/specs/${specId}/validation-report`, {
         method: 'POST',
         body: JSON.stringify(data),
+        signal,
       });
     },
 

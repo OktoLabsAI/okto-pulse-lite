@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import and_, case, delete, exists, func, literal, literal_column, or_, select
+from sqlalchemy import and_, case, delete, exists, func, literal, literal_column, or_, select, update
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
@@ -27,7 +27,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, AppSetting, Board, Card, Comment, DomainEventRow, Ideation, IdeationQAItem,
     LiteCardProgressRevisionRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow,
     LiteProgressResultRow, QAItem, Refinement, RefinementQAItem, Spec, SpecDependencyOperation, SpecQAItem,
-    VerificationScenarioStateRow,
+    ValidationSourceRevisionRow, VerificationScenarioStateRow,
 )
 from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
 
@@ -429,10 +429,14 @@ class CommunityLiteProgressStore:
             ).order_by(LiteMutationReceiptRow.created_at.desc(), LiteMutationReceiptRow.request_id.desc()).limit(1)
         )
 
-    def record_spec_review(self, *, actor: ActorContext, board_id: str, details: dict) -> None:
+    async def record_spec_review(self, *, actor: ActorContext, board_id: str, details: dict) -> None:
         review_id = str(uuid4())
         self.remember(actor=actor, board_id=board_id, operation="spec_review", request_id=review_id,
                       request_digest=delivery_digest(details), response={**details, "review_id": review_id})
+        revision = ValidationSourceRevisionRow
+        await self.session.execute(update(revision).where(
+            revision.scope_kind == "spec", revision.scope_id == details["spec_id"],
+        ).values(revision=revision.revision + 1))
 
     async def corrective_links(self, *, board_id: str, spec_id: str) -> list[LiteCorrectiveLinkRow]:
         return list(await self.session.scalars(

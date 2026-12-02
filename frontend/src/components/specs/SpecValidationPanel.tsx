@@ -27,6 +27,8 @@ import { useDashboardApi } from '@/services/api';
 import type {
   SpecStatus,
   SpecValidationCycleSummary,
+  SpecValidationReportResult,
+  SpecValidationWorkItem,
   ValidationCycleCheckSummary,
   ValidationTechnicalAudit,
 } from '@/types';
@@ -36,6 +38,7 @@ import { SpecPlanningSummary, SpecValidationSummaryCard } from './SpecPlanningSu
 import { ContextualHelpLink } from '@/components/help/ContextualHelpLink';
 import { SpecDecompositionPanel } from './SpecDecompositionPanel';
 import { SpecValidationHistoryPanel } from './SpecValidationHistoryPanel';
+import { SpecLintFindings, SpecValidationReport } from './SpecValidationReport';
 import { canSubmitFromSpecStatus } from './specValidationAvailability';
 
 type ValidationSubTab =
@@ -67,6 +70,7 @@ interface SpecValidationPanelProps {
   canSubmitDecomposition?: boolean;
   onReviewPlanningComponent?: (key: string) => void;
   onCheckPending?: () => void;
+  onOpenWorkItem?: (item: SpecValidationWorkItem) => (() => void) | undefined;
 }
 
 interface CurrentValidationCardProps {
@@ -75,6 +79,7 @@ interface CurrentValidationCardProps {
   headline: string;
   description: string;
   children: ReactNode;
+  historical?: boolean;
 }
 
 function CurrentValidationCard({
@@ -83,6 +88,7 @@ function CurrentValidationCard({
   headline,
   description,
   children,
+  historical = false,
 }: CurrentValidationCardProps) {
   return (
     <section
@@ -100,7 +106,7 @@ function CurrentValidationCard({
       <header className="flex w-full items-start justify-between gap-3 p-4 text-left">
         <span>
           <span className="block text-[11px] font-semibold uppercase tracking-wide text-surface-500 dark:text-surface-400">
-            Current validation
+            {historical ? 'History' : 'Current validation'}
           </span>
           <span className="mt-1 block text-sm font-semibold text-surface-900 dark:text-white">
             {headline}
@@ -109,9 +115,9 @@ function CurrentValidationCard({
             {description}
           </span>
         </span>
-        <span className="flex shrink-0 items-center">
+        {(!historical || state !== 'not_started') && <span className="flex shrink-0 items-center">
           <ValidationCycleStatusBadge state={state} />
-        </span>
+        </span>}
       </header>
       <div
         className="border-t border-surface-200 p-4 dark:border-surface-700"
@@ -213,6 +219,7 @@ export function SpecValidationPanel({
   canSubmitDecomposition = false,
   onReviewPlanningComponent,
   onCheckPending,
+  onOpenWorkItem,
 }: SpecValidationPanelProps) {
   const api = useDashboardApi();
   const apiRef = useRef(api);
@@ -259,6 +266,9 @@ export function SpecValidationPanel({
   const [cycleLoading, setCycleLoading] = useState(true);
   const [cycleError, setCycleError] = useState<string | null>(null);
   const [cycleReloadKey, setCycleReloadKey] = useState(0);
+  const [reportResult, setReportResult] = useState<SpecValidationReportResult | null>(null);
+  const [reportLoading, setReportLoading] = useState(unified);
+  const [reportError, setReportError] = useState<string | null>(null);
   const [technicalAudit, setTechnicalAudit] =
     useState<ValidationTechnicalAudit | null>(null);
   const [technicalAuditLoading, setTechnicalAuditLoading] = useState(false);
@@ -321,6 +331,36 @@ export function SpecValidationPanel({
     specId,
     validationHistoryRefreshKey,
   ]);
+
+  useEffect(() => {
+    if (!unified) return;
+    const controller = new AbortController();
+    setReportLoading(true);
+    setReportError(null);
+    apiRef.current.runSpecValidation(specId, { request_id: crypto.randomUUID() }, controller.signal)
+      .then(result => {
+        if (controller.signal.aborted) return;
+        const report = result.validation_report;
+        if (report.edition !== specEdition || report.spec_revision < specVersion
+            || (report.planning_manifest && report.planning_manifest.spec_id !== specId)) {
+          throw new Error('The report does not match this Spec revision. Refresh the Spec and try again.');
+        }
+        setReportResult(result);
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        setReportResult(null);
+        setReportError(error instanceof Error ? error.message : 'The validation report could not be loaded.');
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setReportLoading(false);
+      });
+    return () => controller.abort();
+  }, [unified, specId, specEdition, specVersion, cycleReloadKey, validationHistoryRefreshKey]);
+
+  const report = !reportLoading && !reportError ? reportResult?.validation_report : undefined;
+  const reportChecklist = report?.checks.find(check => check.key === 'curated_checklist');
+  const reportLint = report?.checks.find(check => check.key === 'requirement_lint');
 
   const checksByType = useMemo(() => new Map(
     (cycleSummary?.checks ?? []).map((check) => [check.result_type, check]),
@@ -461,7 +501,7 @@ export function SpecValidationPanel({
             <button
               type="button"
               onClick={refreshWorkspace}
-              disabled={cycleLoading}
+              disabled={unified ? reportLoading : cycleLoading}
               aria-label="Refresh validation cycle"
               className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-surface-300 bg-white px-3 py-2 text-xs font-semibold text-surface-700 hover:bg-surface-50 disabled:opacity-50 dark:border-surface-600 dark:bg-surface-800 dark:text-surface-200"
             >
@@ -472,7 +512,10 @@ export function SpecValidationPanel({
         )}
       />
 
-      {cycleError && (
+      {unified && reportError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">
+        {reportError}
+      </p>}
+      {cycleError && (!unified || detailsExpanded) && (
         <p
           role="alert"
           className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:border-red-800 dark:bg-red-950/30 dark:text-red-300"
@@ -481,10 +524,13 @@ export function SpecValidationPanel({
         </p>
       )}
 
-      <SpecValidationSummaryCard summary={summary} edition={specEdition} loading={cycleLoading}
+      {unified ? <SpecValidationReport
+        result={report ? reportResult : null} loading={reportLoading} submitting={false}
+        onOpenItem={onOpenWorkItem} showLint={false}
+      /> : <SpecValidationSummaryCard summary={summary} edition={specEdition} loading={cycleLoading}
         actionLabel={canConclude ? 'Conclude planning validation' : 'Review pending check'}
-        onAction={canConclude ? onSubmitValidation : !unified && canReviewPending ? reviewPending : undefined}
-      />
+        onAction={canConclude ? onSubmitValidation : canReviewPending ? reviewPending : undefined}
+      />}
 
       <button type="button" aria-expanded={detailsExpanded} aria-controls={`${tabIdPrefix}-details`}
         className="btn btn-secondary text-sm" onClick={() => {
@@ -496,7 +542,7 @@ export function SpecValidationPanel({
       {detailsVisited && <>
       {!summary && canSubmitValidation && onSubmitValidation && <button type="button" onClick={onSubmitValidation}
         className="btn btn-primary text-sm">Conclude planning validation</button>}
-      <SpecPlanningSummary readiness={cycleSummary?.planning_readiness} loading={cycleLoading}
+      {!unified && <SpecPlanningSummary readiness={cycleSummary?.planning_readiness} loading={cycleLoading}
         onReview={{
           ...(canReadValidation ? { spec_validation: () => setActiveTab('spec-validation') } : {}),
           ...(canReadDecomposition ? { decomposition: () => setActiveTab('decomposition') } : {}),
@@ -507,7 +553,7 @@ export function SpecValidationPanel({
             'contract_coverage', 'integration_coverage', 'observability_coverage', 'task_requirement_links',
             'decision_verification', 'code_evidence', 'architecture', 'resource_coverage',
           ].map(key => [key, () => onReviewPlanningComponent(key)]) : []),
-        }} />
+        }} />}
 
       <AccessibleTabList
         idBase={tabIdPrefix}
@@ -528,18 +574,21 @@ export function SpecValidationPanel({
         >
           <CurrentValidationCard
             edition={specEdition}
-            state={validationState}
-            headline={currentHeadline}
-            description={currentDescription}
+            state={unified && !currentResult ? 'not_started' : validationState}
+            historical={unified}
+            headline={unified ? 'Score-based validation history' : currentHeadline}
+            description={unified ? 'Results recorded with the previous validation format.' : currentDescription}
           >
-            <SpecValidationHistoryPanel
+            {unified && !currentResult ? <p className="text-xs text-surface-500 dark:text-surface-400">
+              No score-based validation for this edition.
+            </p> : <SpecValidationHistoryPanel
               key={`current:${workspaceReloadKey}`}
               specId={specId}
               currentEdition={specEdition}
               refreshKey={validationHistoryRefreshKey}
               view="current"
               anchorTexts={anchorTexts}
-            />
+            />}
           </CurrentValidationCard>
 
           {!unified && (cycleSummary?.remaining_actions.length ?? 0) > 0 && (
@@ -576,7 +625,7 @@ export function SpecValidationPanel({
             />
           </PreviousResultsSection>
 
-          <TechnicalAuditSection
+          {(!unified || currentResult) && <TechnicalAuditSection
             expanded={technicalAuditExpanded}
             onToggle={() => setTechnicalAuditExpanded((value) => !value)}
             testId="spec-validation-technical-audit"
@@ -612,11 +661,12 @@ export function SpecValidationPanel({
                 No technical record exists for the current edition.
               </p>
             )}
-          </TechnicalAuditSection>
+          </TechnicalAuditSection>}
         </AccessibleTabPanel>
       )}
 
       {canReadDecomposition && <AccessibleTabPanel idBase={tabIdPrefix} tabId="decomposition" value={activeTab} mount="lazy-keep" className="space-y-3">
+        {unified && <p className="text-xs text-surface-600 dark:text-surface-300">Historical scores from earlier decomposition reviews.</p>}
         <SpecDecompositionPanel specId={specId} edition={specEdition}
           canSubmit={!unified && canSubmitDecomposition && (canSubmitFromSpecStatus(specStatus) || specStatus === 'validated') && !specArchived}
           refreshKey={validationHistoryRefreshKey + workspaceReloadKey + cycleReloadKey}
@@ -625,13 +675,19 @@ export function SpecValidationPanel({
 
       {canReadChecklist && (
         <AccessibleTabPanel idBase={tabIdPrefix} tabId="checklist" value={activeTab} mount="lazy-keep" className="space-y-3">
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-surface-200 bg-surface-50 px-3 py-2 dark:border-surface-700 dark:bg-surface-900/40" data-testid="spec-validation-checklist-summary">
+          {unified ? <div data-testid="spec-validation-checklist-summary" className="rounded-lg border border-surface-200 p-3 text-xs dark:border-surface-700">
+            {reportLoading ? <p role="status">Loading checklist status…</p> :
+              reportChecklist?.mode === 'off' ? <p>Checklist is not required for this Spec edition.</p> :
+              reportChecklist?.state === 'unavailable' || !reportChecklist ? <p>{reportChecklist?.message ?? 'Checklist status could not be verified.'}</p> :
+              reportChecklist.state === 'blocked' ? <p>Complete the required items in the validation report.</p> :
+              <p>{reportChecklist.mode === 'advisory' ? 'This checklist is advisory.' : 'The required checklist is complete.'}</p>}
+          </div> : <div className="flex items-center justify-between gap-3 rounded-lg border border-surface-200 bg-surface-50 px-3 py-2 dark:border-surface-700 dark:bg-surface-900/40" data-testid="spec-validation-checklist-summary">
             <p className="text-xs text-surface-600 dark:text-surface-300">
               {checklistNotRequired ? 'Checklist is disabled for this board.' : checklistCheck?.summary || 'Required checklist result for the current edition.'}
             </p>
             <ValidationCycleStatusBadge state={checklistState} label={checklistNotRequired ? 'Not required' : undefined} />
-          </div>
-          <SpecChecklistPanel
+          </div>}
+          {(!unified || (reportChecklist && reportChecklist.mode !== 'off' && reportChecklist.state !== 'unavailable')) && <SpecChecklistPanel
             refreshKey={validationHistoryRefreshKey + workspaceReloadKey}
             active={detailsExpanded && activeTab === 'checklist'}
             boardId={boardId}
@@ -643,13 +699,18 @@ export function SpecValidationPanel({
             validationStageActive={canSubmitFromSpecStatus(specStatus)}
             showHistory
             embedded
-            onStateChange={refreshCycle}
-          />
+            onStateChange={unified ? undefined : refreshCycle}
+          />}
         </AccessibleTabPanel>
       )}
 
       {canReadQuality && (
         <AccessibleTabPanel idBase={tabIdPrefix} tabId="requirement-lint" value={activeTab} mount="lazy-keep" className="space-y-3">
+          {unified ? <div data-testid="spec-validation-lint-summary" className="space-y-2">
+            {reportLoading ? <p role="status" className="text-xs">Loading requirement lint…</p> :
+              report?.requirement_lint ? <SpecLintFindings lint={report.requirement_lint} /> :
+              <p className="text-xs">{reportLint?.message ?? 'Requirement lint could not be verified.'}</p>}
+          </div> : <>
           <div className="flex items-center justify-between gap-3 rounded-lg border border-surface-200 bg-surface-50 px-3 py-2 dark:border-surface-700 dark:bg-surface-900/40" data-testid="spec-validation-lint-summary">
             <p className="text-xs text-surface-600 dark:text-surface-300">{lintCheck?.summary || 'Advisory observations for requirements in this edition.'}</p>
             <ValidationCycleStatusBadge state={lintState} />
@@ -673,6 +734,7 @@ export function SpecValidationPanel({
             }}
             onOpenHelp={onOpenRequirementLintHelp}
           />
+          </>}
         </AccessibleTabPanel>
       )}
 

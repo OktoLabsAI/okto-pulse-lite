@@ -2959,6 +2959,7 @@ export function SpecModal({
             </p>}
             <SpecValidationPanel
               unified
+              onOpenWorkItem={openValidationItem}
               onCheckPending={canOpenValidation && !spec.archived && (canSubmitFromSpecStatus(spec.status) || spec.status === 'validated')
                 ? () => setShowSubmitValidationModal(true) : undefined}
               onReviewPlanningComponent={key => {

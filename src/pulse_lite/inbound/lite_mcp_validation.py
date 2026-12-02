@@ -176,13 +176,14 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
 
     lint = None
     lint_attached = None
-    if editable and can("spec.quality.read"):
+    if (legacy is None or editable) and can("spec.quality.read"):
         try:
             lint = _lint(spec, board)
         except (RequirementLintContractError, ValueError):
             checks["requirement_lint"] = _check(
                 "requirement_lint", "unavailable", "requirement_lint_inputs_invalid",
                 "Requirement Lint could not read canonical requirements, criteria or the Board language profile.",
+                mode="advisory" if legacy is None else "blocking",
             )
         else:
             existing_lint_ids = checks["requirement_lint"]["result_ids"]
@@ -204,10 +205,11 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
             }
 
     quality_enabled = legacy is not None and checks["spec_validation"]["mode"] != "off"
-    if legacy is None:
-        checks["requirement_lint"]["mode"] = "advisory"
-        if checks["requirement_lint"]["state"] != "ready":
-            checks["requirement_lint"]["state"] = "ready"
+    if legacy is None and not can("spec.quality.read"):
+        checks["requirement_lint"] = _check(
+            "requirement_lint", "unavailable", "requirement_lint_read_access_required",
+            "Read access to quality findings is required.", mode="advisory",
+        )
     checklist = checks["curated_checklist"]
     if payload and "checklist" in payload and checklist["state"] != "unavailable":
         try:
@@ -221,7 +223,8 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
     assessment = payload.get("assessment") if payload else None
     decomposition = payload.get("decomposition") if payload else None
     blocking = [check for key, check in checks.items()
-                if key not in {"spec_validation", "decomposition"} and check["state"] != "ready"]
+                if key not in {"spec_validation", "decomposition"} and check["mode"] != "advisory"
+                and check["state"] != "ready"]
     lint_needed = quality_enabled and lint is not None and not checks["requirement_lint"]["result_ids"]
     can_record_lint = not lint_needed or can("spec.quality.assess")
     if editable and quality_enabled and assessment and not blocking and can_record_lint:
@@ -295,8 +298,8 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
                                     "A finding must reference an item in this Spec.")
         review = {"spec_id": spec.id, "edition": spec.edition, "spec_revision": spec.version,
                   "findings": findings}
-    current_findings = review["findings"] if review else []
-    blocking_findings = [item for item in current_findings if item["severity"] == "blocking"]
+    current_findings = review["findings"] if review and can("spec.validation.read") else []
+    blocking_findings = [item for item in review["findings"] if item["severity"] == "blocking"] if review else []
     if legacy is None and editable:
         needs_review = not (review and review["spec_revision"] == spec.version)
         if needs_review or blocking_findings:
@@ -304,7 +307,12 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
                 "spec_review", "blocked", "spec_review_required" if needs_review else "spec_review_findings_open",
                 "Review the planned behavior and tests." if needs_review else "Resolve the blocking findings.",
             )
-    unresolved = [check for check in checks.values() if check["state"] != "ready"]
+    if legacy is None and review and can("spec.validation.read") and "spec_review" not in checks:
+        checks["spec_review"] = _check(
+            "spec_review", "ready", None, "The review is recorded for this edition.",
+        )
+        checks["spec_review"]["native_result"] = "review_recorded"
+    unresolved = [check for check in checks.values() if check["mode"] != "advisory" and check["state"] != "ready"]
     reuse_approval = quality_enabled and uow.services.specs.current_spec_assessment_is_approved(spec, board)
     still_editable = not spec.archived and spec.status.value in SPEC_VALIDATION_SOURCE_STATES
     can_conclude = (
@@ -321,8 +329,9 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         can_conclude = False
     if findings is not None:
         review["spec_revision"] = spec.version
-        uow.lite_progress.record_spec_review(actor=actor, board_id=board.id, details=review)
+        await uow.lite_progress.record_spec_review(actor=actor, board_id=board.id, details=review)
         await uow.prepare_mutation_result()
+        current_manifest = await manifest()
     inputs = {
         *({"spec_review"} if needs_review and can("spec.validation.submit") else ()),
         *({"spec_validation"} if needs_assessment else ()),
@@ -344,7 +353,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
     else:
         next_action = "inspect_validation_checks"
     work = validation_work(spec, unresolved, gaps, inputs=inputs, coverage_gaps=coverage_gaps,
-                           review_findings=blocking_findings)
+                           review_findings=blocking_findings if can("spec.validation.read") else ())
     updated = target if spec is target.entity else replace(target, entity=spec, spec=spec)
     current_revision = await transition_revision(updated, uow)
     report = {
