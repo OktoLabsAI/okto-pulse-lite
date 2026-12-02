@@ -8,10 +8,10 @@ The table counts UTF-8 bytes in compact JSON for the schemas served by `tools/li
 
 | Payload | Before this cleanup | Current |
 | --- | ---: | ---: |
-| Input schemas | 212,178 B | 205,626 B |
+| Input schemas | 212,178 B | 205,833 B |
 | Output schemas | 625,060 B | 528,651 B |
-| Total schemas | 837,238 B | 734,277 B |
-| Body of all eight guides | 37,327 B | 39,268 B |
+| Total schemas | 837,238 B | 734,484 B |
+| Body of all eight guides | 37,327 B | 39,637 B |
 
 The largest output schemas are `pulse_read` and `pulse_list`. Guides can be fetched individually instead of loading the whole collection. The extra guide content includes tested Q&A and Mermaid requests and scoring anchors for Discovery.
 

@@ -3,10 +3,10 @@
     {
       "name": "bootstrap",
       "uri": "pulse-lite://guides/bootstrap",
-      "version": 6,
-      "sha256": "68bd6bd43b303485af9dbcebb014de7f46a92d5b85856e83fd8e1e35abda7a90",
-      "content_bytes": 1163,
-      "token_budget": 1163
+      "version": 7,
+      "sha256": "e417766d63693e70d6476de7d2003638b01a4deebdefe1850ef76a432577b6cd",
+      "content_bytes": 1532,
+      "token_budget": 1532
     },
     {
       "name": "discovery",

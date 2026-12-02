@@ -1,10 +1,20 @@
 # Bootstrap
 
-List the Boards available to your credential with
-`pulse_list({"entity_type":"board","projection":"native"})`. Use one of
-the returned IDs for board-scoped calls. Read the Board's effective context
-before changing its entities. Use
-`pulse_list` for paginated discovery, `pulse_read` for selected records and
+List boards on the MCP connection that will perform the work:
+
+```json pulse_list
+{"entity_type":"board"}
+```
+
+Choose the requested board by `items[].name`. Copy its `items[].id` into
+`board_id`, using the current list as the source. Older IDs and display names
+can return `NOT_FOUND`. In that case, rerun the directory call through the
+same connection before concluding that access is missing. If the board is
+absent, compare the returned `agent_name` with the agent assigned to it.
+
+Read the Board's effective context with `pulse_read` and `target_type: "context"`
+before changing its entities. Use `pulse_list` for paginated discovery,
+`pulse_read` for selected records and
 `pulse_next` for one target's current work. Follow `next_cursor` to continue
 the same query. Attach project resources only when they help the work.
 Use structured choice Q&A with a recommended option and free-form observation

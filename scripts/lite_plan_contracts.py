@@ -1419,15 +1419,21 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_project_save": project_save_input(models),
         "pulse_list": closed({
             **board,
-            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+            "board_id": IDENTIFIER | {
+                "maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH,
+                "description": "Copy items[].id from pulse_list with entity_type=board using the same connection.",
+            },
             "entity_type": choices(*targets["enum"], "card", "topic", "requirement", "criterion", "scenario", "resource", "decision"),
             "filter": ref("LiteFilter"), "projection": choices("summary", "full", "native"), **paging,
             "limit": LIMIT | {"maximum": 200}, "offset": {"type": "integer", "minimum": 0, "maximum": PAGE_OFFSET_MAX},
         }, "entity_type", allOf=[
             {
                 "if": {
-                    "properties": {"entity_type": constant("board"), "projection": constant("native")},
-                    "required": ["projection"],
+                    "properties": {"entity_type": constant("board")},
+                    "anyOf": [
+                        {"properties": {"projection": constant("native")}, "required": ["projection"]},
+                        {"properties": {"projection": constant("summary")}, "not": {"required": ["board_id"]}},
+                    ],
                 },
                 "then": {"not": {"anyOf": [{"required": ["board_id"]}, {"required": ["filter"]}]}},
                 "else": {"required": ["board_id"]},

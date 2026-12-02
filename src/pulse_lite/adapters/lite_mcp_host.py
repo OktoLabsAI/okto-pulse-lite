@@ -231,7 +231,7 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
 async def _list(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
     entity_type = arguments["entity_type"]
     projection = arguments.get("projection", "summary")
-    if entity_type == "board" and projection == "native":
+    if entity_type == "board" and "board_id" not in arguments:
         return await list_granted_boards(arguments, actor, uow)
     scope = {"board_id": arguments["board_id"], "actor": actor, "uow": uow}
     if projection == "native":
@@ -292,7 +292,16 @@ class _LiteTool(Tool):
             else:
                 actor = await self._resolve_global_actor() if self._resolve_global_actor else None
             if actor is None or actor.board_id != board_id:
-                return _error("NOT_FOUND", "The board is unavailable to this credential.")
+                if board_id is None:
+                    return _error("NOT_FOUND", "Pulse Lite could not authenticate this agent connection.")
+                return _error(
+                    "NOT_FOUND", "This board ID is unavailable on the current agent connection. "
+                    "List boards using the same connection and copy the selected item's id into board_id. "
+                    "If the board is absent from the list, check the connected agent and its board association.",
+                    reason="board_id_unavailable",
+                    remediation={"tool": "pulse_list", "arguments": {"entity_type": "board"},
+                                 "result_field": "items[].id"},
+                )
             async with self._open_uow(actor) as uow:
                 payload = await self._handler(arguments, actor, uow)
                 if not self._output_validator.is_valid(payload):
@@ -386,6 +395,7 @@ def build_lite_mcp_host(
     host = FastMCP(
         "Pulse Lite", version=__version__,
         instructions=(
+            "Select a board with pulse_list(entity_type=board) on this connection. Copy items[].id into board_id. "
             "Use pulse_next for the target's current work. For planning, follow validation_report.remaining_work. "
             "For execution, follow next_work and work.reporting. Check completion with pulse_next. "
             "Read workflow guides as needed, beginning with pulse-lite://guides/bootstrap for setup."
@@ -427,7 +437,7 @@ def build_lite_mcp_host(
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
         ("pulse_read", "Read a board-scoped entity or guide. Card detail and context include spec_links with saved requirement and scenario IDs and the current revisions for link edits. Also supports history, allowed transitions, Spec evaluations, lineage, traceability, design system and Knowledge.", _read, True, False),
-        ("pulse_list", "Discover boards granted to the credential or list work within a board in bounded pages.", _list, True, False),
+        ("pulse_list", "Call with entity_type=board to discover boards on this agent connection. Copy the selected items[].id to board_id to list work inside that board. Use each item's name for selection only.", _list, True, False),
         ("pulse_next", "Get executable work, work.resume and exact instructions in work.reporting. Check pending before completion and call again to confirm. For a planning Spec, follow validation_report.", next_progress, True, False),
         ("pulse_report_progress", "Save a checkpoint, criterion results or Spec scenario proof. Copy the write revisions from pulse_next work.reporting. Read pulse-lite://guides/progress for examples.", report_progress, False, True),
         ("pulse_relation_save", "Manage precedence, Bug/Story relations and Task links. To attach a Task to a Spec child, use relation_type=link_task, operation=add, source=Task, target=child and spec_id. Read the Task with pulse_read profile=detail for spec_links.spec_revision, spec_edition and card_revision. Provide them as expected_revision, expected_edition and expected_card_revision, with a new request_id.", save_relation, False, True),

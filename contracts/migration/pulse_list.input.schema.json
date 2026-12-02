@@ -7,7 +7,8 @@
     "board_id": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 36
+      "maxLength": 36,
+      "description": "Copy items[].id from pulse_list with entity_type=board using the same connection."
     },
     "entity_type": {
       "type": "string",
@@ -67,13 +68,31 @@
         "properties": {
           "entity_type": {
             "const": "board"
-          },
-          "projection": {
-            "const": "native"
           }
         },
-        "required": [
-          "projection"
+        "anyOf": [
+          {
+            "properties": {
+              "projection": {
+                "const": "native"
+              }
+            },
+            "required": [
+              "projection"
+            ]
+          },
+          {
+            "properties": {
+              "projection": {
+                "const": "summary"
+              }
+            },
+            "not": {
+              "required": [
+                "board_id"
+              ]
+            }
+          }
         ]
       },
       "then": {

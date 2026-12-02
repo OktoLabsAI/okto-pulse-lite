@@ -269,7 +269,7 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         assert anonymous["structuredContent"]["error"]["code"] == "NOT_FOUND"
         busy = call(None, 11, with_key=True, name="pulse_project_save", arguments=project)
         assert busy["structuredContent"]["error"]["details"]["reason"] == "persistence_busy"
-        directory = {"entity_type": "board", "projection": "native"}
+        directory = {"entity_type": "board"}
         anonymous = call(None, 13, with_key=False, name="pulse_list", arguments=directory)
         assert anonymous["isError"]
         assert anonymous["structuredContent"]["error"]["code"] == "NOT_FOUND"
@@ -281,6 +281,17 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
             "total_hint": 1, "next_cursor": None, "agent_id": identity.agent_id, "agent_name": "Alice",
         }
         read_directory.assert_awaited_once_with(identity.agent_id, offset=0, limit=25)
+        board_id = authenticated["structuredContent"]["items"][0]["id"]
+        accepted = call(board_id, 15, with_key=True)
+        assert not accepted["isError"]
+        name_as_id = call("Work", 16, with_key=True)
+        assert name_as_id["isError"]
+        assert name_as_id["structuredContent"]["error"]["details"] == {
+            "reason": "board_id_unavailable",
+            "remediation": {"tool": "pulse_list", "arguments": directory, "result_field": "items[].id"},
+        }
+        explicit = call(None, 17, with_key=True, name="pulse_list", arguments={**directory, "projection": "native"})
+        assert explicit["structuredContent"] == authenticated["structuredContent"]
 
 
 @pytest.mark.asyncio
