@@ -52,6 +52,7 @@ export function SpecValidationReport({
       </button>}
     </div>
     {report && <>
+      {report.qualitative_review && <RecordedQualitativeAssessment review={report.qualitative_review} />}
       {workGroups.map(([kind, title]) => {
         const items = work.filter(item => item.kind === kind && item.check !== 'knowledge_review');
         return items.length > 0 && <section key={kind} aria-label={title} className="space-y-2">
@@ -101,7 +102,6 @@ export function SpecValidationReport({
           </article>;
         })}
       </section>}
-      {report.qualitative_review && <RecordedQualitativeAssessment review={report.qualitative_review} />}
       {(reviewRecorded || Boolean(report.review_findings?.length)) && <section className="space-y-2" aria-label="Recorded review">
         <h3 className="font-semibold">Recorded review</h3>
         {report.review_findings?.some(finding => finding.severity === 'advisory') ? <ul className="space-y-2">

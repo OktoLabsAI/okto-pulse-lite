@@ -1,4 +1,5 @@
 import type { SpecQualitativeDimension, SpecQualitativeReview } from '@/types';
+import { SpecValidationScore } from './SpecValidationScore';
 
 const dimensions: Record<SpecQualitativeDimension, { label: string; prompt: string }> = {
   confidence: { label: 'Confidence', prompt: 'How strong is the evidence for this assessment?' },
@@ -50,16 +51,38 @@ export function QualitativeAssessmentFields({
 export function RecordedQualitativeAssessment({ review }: { review: SpecQualitativeReview }) {
   const scores = review.dimensions;
   if (!scores) return null;
-  return <section className="space-y-2" aria-label="Recorded qualitative assessment">
-    <h3 className="font-semibold">{review.current ? 'Recorded qualitative assessment' : 'Previous qualitative assessment'}</h3>
-    <dl className="grid gap-2 sm:grid-cols-2">
-      {qualitativeDimensions.map(key => <div key={key} className="rounded-md border border-gray-200 p-2 text-xs dark:border-gray-700">
-        <dt className="font-semibold">
-          {dimensions[key].label} · {scores[key].score}/100
-          {review.failing_dimensions.includes(key) && <span className="ml-1 text-amber-800 dark:text-amber-300">Outside threshold</span>}
-        </dt>
-        <dd className="mt-1 break-words">{scores[key].justification}</dd>
-      </div>)}
-    </dl>
-  </section>;
+  const title = review.current ? 'Recorded qualitative assessment' : 'Previous qualitative assessment';
+  const tone = !review.current
+    ? 'border-surface-200 bg-surface-50/70 dark:border-surface-700 dark:bg-surface-800/40'
+    : review.failing_dimensions.length > 0
+      ? 'border-red-300 bg-red-50/60 dark:border-red-800 dark:bg-red-950/20'
+      : 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-800 dark:bg-emerald-950/20';
+
+  return (
+    <section className={`rounded-xl border p-4 ${tone}`} aria-label={title}>
+      <h3 className="font-semibold text-surface-900 dark:text-white">{title}</h3>
+      <div className="my-4 grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-6">
+        {qualitativeDimensions.map(key => (
+          <SpecValidationScore
+            key={key}
+            dimension={key}
+            label={dimensions[key].label}
+            value={scores[key].score}
+            threshold={review.current ? review.thresholds[key] : undefined}
+            unavailableThresholdLabel="Threshold at assessment unavailable"
+            direction={key === 'ambiguity' ? 'max' : 'min'}
+          />
+        ))}
+      </div>
+      <dl className="mt-3 grid gap-x-6 gap-y-3 border-t border-surface-200 pt-3 text-xs text-surface-700 dark:border-surface-700 dark:text-surface-300 sm:grid-cols-2">
+        {qualitativeDimensions.map(key => (
+          <div key={key} className="min-w-0">
+            <dt className="font-semibold">{dimensions[key].label}</dt>
+            <dd className="mt-0.5 text-surface-600 dark:text-surface-400">{dimensions[key].prompt}</dd>
+            <dd className="mt-1 whitespace-pre-wrap break-words">{scores[key].justification}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
 }

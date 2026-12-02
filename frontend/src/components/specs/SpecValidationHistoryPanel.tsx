@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Check, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { ValidationCycleStatusBadge } from '@/components/validation-cycle/ValidationCyclePrimitives';
@@ -9,6 +9,7 @@ import type {
   SpecValidation,
   SpecValidationList,
 } from '@/types';
+import { SpecValidationScore } from './SpecValidationScore';
 
 interface SpecValidationHistoryPanelProps {
   specId: string;
@@ -256,35 +257,35 @@ function ValidationRecord({
       </div>
 
         <div className="my-4 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-          <ScoreCell
+          <SpecValidationScore
             dimension="confidence"
             label="Confidence"
             value={validation.confidence!}
             threshold={thresholds?.min_spec_confidence}
             direction="min"
           />
-          <ScoreCell
+          <SpecValidationScore
             dimension="clarity"
             label="Clarity"
             value={validation.clarity!}
             threshold={thresholds?.min_spec_clarity}
             direction="min"
           />
-          <ScoreCell
+          <SpecValidationScore
             dimension="assertiveness"
             label="Assertiveness"
             value={validation.assertiveness!}
             threshold={thresholds?.min_spec_assertiveness}
             direction="min"
           />
-          <ScoreCell
+          <SpecValidationScore
             dimension="decidability"
             label="Decidability"
             value={validation.decidability!}
             threshold={thresholds?.min_spec_decidability}
             direction="min"
           />
-          <ScoreCell
+          <SpecValidationScore
             dimension="ambiguity"
             label="Ambiguity"
             value={validation.ambiguity!}
@@ -384,67 +385,5 @@ function MetricJustificationEntries({ validation }: { validation: SpecValidation
       <div><dt className="font-semibold">Decidability</dt><dd>{validation.decidability_justification}</dd></div>
       <div><dt className="font-semibold">Ambiguity</dt><dd>{validation.ambiguity_justification}</dd></div>
     </>
-  );
-}
-
-interface ScoreCellProps {
-  dimension:
-    | 'confidence'
-    | 'clarity'
-    | 'assertiveness'
-    | 'decidability'
-    | 'ambiguity';
-  label: string;
-  value: number;
-  threshold?: number | null;
-  direction: 'min' | 'max';
-}
-
-function ScoreCell({
-  dimension,
-  label,
-  value,
-  threshold,
-  direction,
-}: ScoreCellProps) {
-  const passes = threshold == null
-    ? null
-    : direction === 'min'
-      ? value >= threshold
-      : value <= threshold;
-  const ringTone = passes == null
-    ? 'border-blue-400 text-blue-700 dark:border-blue-500 dark:text-blue-300'
-    : passes
-      ? 'border-emerald-400 text-emerald-700 dark:border-emerald-500 dark:text-emerald-300'
-      : 'border-red-400 text-red-700 dark:border-red-500 dark:text-red-300';
-  const thresholdLabel = threshold == null
-    ? 'No board threshold'
-    : `${direction === 'min' ? 'Minimum' : 'Maximum'} ${threshold}`;
-  const accessibleMetricLabel = label.toLowerCase().endsWith('score')
-    ? label
-    : `${label} score`;
-
-  return (
-    <div className="flex min-w-0 flex-col items-center text-center">
-      <div
-        role="img"
-        aria-label={`${accessibleMetricLabel} ${value} out of 100, ${thresholdLabel}`}
-        data-testid={`spec-validation-score-${dimension}`}
-        className={`flex h-20 w-20 items-center justify-center rounded-full border-4 ${ringTone}`}
-      >
-        <span aria-hidden="true" className="text-2xl font-bold leading-none">
-          {value}
-          <span className="ml-0.5 text-sm font-semibold text-surface-400">/100</span>
-        </span>
-      </div>
-      <p className="mt-2 text-xs font-semibold text-surface-700 dark:text-surface-200">
-        {label}
-      </p>
-      <p className="mt-1 flex items-center gap-1 text-[10px] text-surface-500 dark:text-surface-400">
-        {thresholdLabel}
-        {passes === true && <Check size={11} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />}
-        {passes === false && <X size={11} className="text-red-600 dark:text-red-400" aria-hidden="true" />}
-      </p>
-    </div>
   );
 }

@@ -1398,6 +1398,18 @@ describe('SpecModal validation navigation', () => {
       ...result, state: 'validated',
       validation_report: {
         ...result.validation_report, status: 'ready', review_required: false,
+        qualitative_review: {
+          current: true, failing_dimensions: [],
+          thresholds: { confidence: 90, clarity: 85, assertiveness: 90, decidability: 90, completeness: 95, ambiguity: 7 },
+          dimensions: {
+            confidence: { score: 95, justification: 'The reviewed scenarios and Tasks cover the requirements.' },
+            clarity: { score: 91, justification: 'The intended movement and rotation are explicit.' },
+            assertiveness: { score: 90, justification: 'The expected position can be checked directly.' },
+            decidability: { score: 94, justification: 'The decision defines how to handle collisions.' },
+            completeness: { score: 96, justification: 'Every requirement has an implementing Task and a scenario.' },
+            ambiguity: { score: 7, justification: 'Only one expected rotation outcome is described.' },
+          },
+        },
         review_findings: [{ severity: 'advisory', detail: 'Check whether the can stops moving.',
           remediation: 'Assert the position after trying to rotate it.' }],
         checks: [
@@ -1417,6 +1429,11 @@ describe('SpecModal validation navigation', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Validation' }));
     const report = await screen.findByRole('region', { name: 'Validation report' });
     expect(await within(report).findByText('Spec validated')).toBeVisible();
+    const assessment = within(report).getByRole('region', { name: 'Recorded qualitative assessment' });
+    expect(within(assessment).getAllByRole('img')).toHaveLength(6);
+    expect(within(assessment).getByRole('img', { name: 'Planning completeness score 96 out of 100, Minimum 95' })).toBeVisible();
+    expect(within(assessment).getByRole('img', { name: 'Ambiguity score 7 out of 100, Maximum 7' })).toHaveClass('border-emerald-400');
+    expect(within(assessment).getByText('Every requirement has an implementing Task and a scenario.')).toBeVisible();
     expect(within(report).getByText('Assert the position after trying to rotate it.')).toBeVisible();
 
     fireEvent.click(screen.getByRole('button', { name: 'Details' }));
