@@ -86,61 +86,26 @@ test('analytics menu, filters and entity links preserve the native drilldowns', 
   await expect(page.getByText('Find the latest saved record', { exact: true })).toBeVisible();
 });
 
-test('board analytics exposes coverage obligations and delivery status', async ({ page }, info) => {
-  test.setTimeout(90_000);
+test('Board Analytics keeps recorded progress and retires the five sections', async ({ page }, info) => {
+  test.skip(tagged, 'Requires the Lite Analytics navigation');
   const board = await boardPath(page);
-  await page.goto(`${board}?accept_terms=1`);
-  const readiness = page.getByRole('region', { name: 'Spec & Policy Readiness' });
-  const validation = readiness.getByRole('row').filter({ hasText: specTitle });
-  await expect(validation.getByRole('cell', { name: 'missing', exact: true })).toBeVisible();
-  await readiness.screenshot({ path: info.outputPath('readiness.png') });
-
-  const coverage = page.getByRole('region', { name: 'Canonical Coverage & Traceability' });
-  await coverage.getByRole('button', { name: 'Open full view' }).click();
-  const fullCoverage = page.getByTestId('canonical-coverage-full-view');
-  const summary = fullCoverage.getByRole('table', { name: 'Canonical coverage by obligation type' });
-  const count = tagged ? '3' : '4';
-  await expect(summary.getByRole('row', { name: /Acceptance Criteria/ }).getByRole('cell'))
-    .toHaveText(['Available', count, count, '0', '0', '100%']);
-  await expect(summary.getByRole('row', { name: /Test Scenario/ }).getByRole('cell'))
-    .toHaveText(['Available', '3', '3', '0', '0', '100%']);
-  await expect(summary.getByRole('row', { name: /Functional Requirement/ }).getByText('N/A')).toBeVisible();
-  await fullCoverage.getByRole('textbox', { name: 'Search coverage' }).fill('Delivery progress');
-  await expect(fullCoverage.getByTestId('coverage-spec-row')).toHaveCount(1);
-  const result = fullCoverage.getByTestId('coverage-spec-row');
-  await result.getByRole('button', { name: /Delivery progress fixture/ }).click();
-  await expect(result.getByText('criterion-done', { exact: true })).toBeVisible();
-  await expect(result.getByText('scenario-shared', { exact: true })).toBeVisible();
-  await result.screenshot({ path: info.outputPath('coverage.png') });
-  await result.getByRole('button', { name: 'Open Spec', exact: true }).click();
-  await expect(page).toHaveURL(url => url.pathname === `${board}/canonical-coverage/specs/progress-fixture-spec`);
-  await page.reload();
-  await expect(fullCoverage.getByTestId('coverage-spec-row')).toHaveCount(1);
-  await expect(fullCoverage.getByRole('textbox', { name: 'Search coverage' })).toHaveValue('progress-fixture-spec');
-  await fullCoverage.getByRole('button', { name: 'Back to Board Analytics' }).click();
-
-  const delivery = page.getByRole('region', { name: 'Delivery Intelligence' });
-  if (!tagged) {
-    await delivery.getByText('Recorded scope progress', { exact: true }).click();
-    const rollup = delivery.getByRole('region', { name: 'Board progress' });
-    await expect(rollup.getByRole('progressbar', { name: 'Implementation' }))
-      .toHaveAttribute('aria-valuetext', '50%, 2 of 4 criteria completed');
-    await expect(rollup.getByRole('progressbar', { name: 'Validation' }))
-      .toHaveAttribute('aria-valuetext', '33%, 1 of 3 scenarios passed');
-    await rollup.getByRole('button', { name: 'Search regression fixture', exact: true }).click();
-    await rollup.getByText('Criteria and scenarios', { exact: true }).click();
-    await expect(rollup.getByText('The latest scenario result failed.', { exact: true })).toBeVisible();
-    await rollup.screenshot({ path: info.outputPath('recorded-progress.png') });
+  await page.goto('/?accept_terms=1');
+  await page.goto(`${board}/canonical-coverage/specs/progress-fixture-spec?from=2026-05-01&to=2026-12-31&search=legacy`);
+  await expect(page).toHaveURL(url => url.pathname === board && url.search === '?from=2026-05-01&to=2026-12-31');
+  await expect(page.getByRole('heading', { name: 'Validation Gates' })).toBeVisible();
+  for (const name of ['Board KG Analytics', 'Canonical Coverage & Traceability', 'Flow Health', 'Spec & Policy Readiness', 'Delivery Intelligence']) {
+    await expect(page.getByRole('heading', { name, exact: true })).toHaveCount(0);
   }
-  await delivery.getByRole('button', { name: 'Open full view' }).click();
-  const intelligence = page.getByTestId('delivery-intelligence-full-view');
-  await expect(intelligence.getByRole('heading', { name: 'Contribution by role' })).toBeVisible();
-  await expect(intelligence.getByRole('cell', { name: 'Implementation agent', exact: true })).toBeVisible();
-  await intelligence.getByRole('combobox', { name: 'Contribution role' }).selectOption({ label: 'Implementation agent' });
-  await expect(page).toHaveURL(url => url.searchParams.get('role') === 'implementation_agent');
-  await page.reload();
-  await expect(intelligence.getByRole('combobox', { name: 'Contribution role' })).toHaveValue('implementation_agent');
-  await expect(intelligence.getByRole('cell', { name: 'Implementation agent', exact: true })).toBeVisible();
+  await page.getByText('Recorded scope progress', { exact: true }).click();
+  const rollup = page.getByRole('region', { name: 'Board progress' });
+  await expect(rollup.getByRole('progressbar', { name: 'Implementation' }))
+    .toHaveAttribute('aria-valuetext', '50%, 2 of 4 criteria completed');
+  await expect(rollup.getByRole('progressbar', { name: 'Validation' }))
+    .toHaveAttribute('aria-valuetext', '33%, 1 of 3 scenarios passed');
+  await rollup.getByRole('button', { name: 'Search regression fixture', exact: true }).click();
+  await rollup.getByText('Criteria and scenarios', { exact: true }).click();
+  await expect(rollup.getByText('The latest scenario result failed.', { exact: true })).toBeVisible();
+  await rollup.screenshot({ path: info.outputPath('recorded-progress.png') });
 });
 
 for (const theme of ['light', 'dark'] as const) {

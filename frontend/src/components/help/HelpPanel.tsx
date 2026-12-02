@@ -1029,7 +1029,7 @@ Click any board or entity in the overview to drill down. Breadcrumb navigation l
 - **Velocity** — Throughput and cycle time
 - **Validation gate metrics** — Spec and task validation pass/fail rates
 - **Agent performance** — Which agents are most active and effective
-- **Recorded scope progress** — Implementation and validation results in Delivery Intelligence
+- **Recorded scope progress** — Implementation and validation results for the board
 
 ### Filtering
 

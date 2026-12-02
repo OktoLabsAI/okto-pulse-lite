@@ -18,23 +18,11 @@ import {
   AlertTriangle,
   Bug,
   Clock,
-  Download,
   HelpCircle,
-  RefreshCw,
 } from 'lucide-react';
 import { useDashboardApi } from '@/services/api';
 import { PulseLoader } from '@/components/shared/PulseLoader';
 import { ScopeProgressPanel } from '@/components/code-traceability/ScopeProgressPanel';
-import { CanonicalCoveragePanel } from './CanonicalCoveragePanel';
-import { FlowHealthSummary } from './FlowHealthSummary';
-import { KgEffectivenessPanel } from './KgEffectivenessPanel';
-import { mergeBoardKgAnalyticsPages } from './kgEffectivenessPagination';
-import type { CanonicalCoverageQueryState } from './canonicalCoverageQueryState';
-import type {
-  BoardKgAnalyticsResponse,
-  CanonicalCoverageResponse,
-  FlowHealthResponse,
-} from './analyticsCanonicalTypes';
 // ---------------------------------------------------------------------------
 // Types matching backend responses
 // ---------------------------------------------------------------------------
@@ -144,55 +132,6 @@ interface ValidationsResponse {
   };
 }
 
-interface SpecReadinessResponse {
-  query_fingerprint: string;
-  as_of: string;
-  specs: Array<{
-    spec_id: string;
-    edition: number;
-    validation: {
-      state: string;
-      measures: {
-        confidence: number | null;
-        clarity: number | null;
-        assertiveness: number | null;
-        decidability: number | null;
-        ambiguity: number | null;
-      };
-      attempts: number;
-      lifecycle_ready: boolean | null;
-    };
-    lifecycle: { spec_pending_validation: boolean | null };
-  }>;
-}
-
-interface PolicyResourceReadinessResponse {
-  query_fingerprint: string;
-  as_of: string;
-  specs: Array<{
-    spec_id: string;
-    edition: number;
-    policy: {
-      totals: {
-        native_pass: number;
-        blocking_pending: number;
-        blocking_failed: number;
-        stale: number;
-        inconsistent: number;
-      };
-    };
-    resources: {
-      l1: Array<{ resource_type: string; state: string }>;
-      l2: Array<{
-        resource_type: string;
-        state: string;
-        covered_only_by_cancelled_task: boolean | null;
-      }>;
-      covered_only_by_cancelled_task: number;
-    };
-  }>;
-}
-
 interface AgentRow {
   actor_id: string;
   actor_name: string;
@@ -238,10 +177,6 @@ interface BoardDashboardProps {
   from: string;
   to: string;
   onSelectEntity: (type: 'ideation' | 'spec' | 'refinement' | 'card', id: string, name: string) => void;
-  onOpenFlowHealth?: () => void;
-  onOpenCanonicalCoverage?: (query: CanonicalCoverageQueryState) => void;
-  onOpenKgEffectiveness?: () => void;
-  onOpenDeliveryIntelligence?: () => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -292,11 +227,6 @@ function scatterDotColor(completeness: number, drift: number): string {
   return '#ef4444';
 }
 
-type AnalyticsEntityCatalogKind = 'spec' | 'card';
-
-function analyticsEntityCatalogKey(kind: string, id: string): string {
-  return `${kind}:${id}`;
-}
 
 // ---------------------------------------------------------------------------
 // Skeleton
@@ -368,10 +298,6 @@ export function BoardDashboard({
   from,
   to,
   onSelectEntity,
-  onOpenFlowHealth = () => {},
-  onOpenCanonicalCoverage,
-  onOpenKgEffectiveness,
-  onOpenDeliveryIntelligence,
 }: BoardDashboardProps) {
   const api = useDashboardApi();
   const [loading, setLoading] = useState(true);
@@ -382,37 +308,11 @@ export function BoardDashboard({
   const [quality, setQuality] = useState<QualityPoint[]>([]);
   const [agents, setAgents] = useState<AgentRow[]>([]);
   const [validations, setValidations] = useState<ValidationsResponse | null>(null);
-  const [kgAnalytics, setKgAnalytics] = useState<BoardKgAnalyticsResponse | null>(null);
-  const [kgLoading, setKgLoading] = useState(true);
-  const [kgError, setKgError] = useState<string | null>(null);
-  const [kgExportError, setKgExportError] = useState<string | null>(null);
-  const [kgRetry, setKgRetry] = useState(0);
-  const [kgExporting, setKgExporting] = useState(false);
-  const [canonicalCoverage, setCanonicalCoverage] = useState<CanonicalCoverageResponse | null>(null);
-  const [canonicalCoverageError, setCanonicalCoverageError] = useState<string | null>(null);
-  const [canonicalCoverageExportError, setCanonicalCoverageExportError] = useState<string | null>(null);
-  const [canonicalCoverageLoading, setCanonicalCoverageLoading] = useState(true);
-  const [canonicalCoverageRetry, setCanonicalCoverageRetry] = useState(0);
-  const [canonicalCoverageExporting, setCanonicalCoverageExporting] = useState(false);
-  const [flowHealth, setFlowHealth] = useState<FlowHealthResponse | null>(null);
-  const [flowHealthError, setFlowHealthError] = useState<string | null>(null);
-  const [flowHealthLoading, setFlowHealthLoading] = useState(true);
-  const [flowHealthRetry, setFlowHealthRetry] = useState(0);
-  const [readiness, setReadiness] = useState<{
-    spec: SpecReadinessResponse;
-    policyResource: PolicyResourceReadinessResponse;
-  } | null>(null);
-  const [readinessError, setReadinessError] = useState<string | null>(null);
-  const [readinessExportError, setReadinessExportError] = useState<{ kind: 'spec' | 'policy-resource'; message: string } | null>(null);
-  const [readinessLoading, setReadinessLoading] = useState(true);
-  const [readinessRetry, setReadinessRetry] = useState(0);
-  const [readinessExporting, setReadinessExporting] = useState<'spec' | 'policy-resource' | null>(null);
   const [entities, setEntities] = useState<Record<EntityTab, EntityListResponse | null>>({
     spec: null,
     ideation: null,
     card: null,
   });
-  const [entityTitleCatalog, setEntityTitleCatalog] = useState<Record<string, string>>({});
 
   const [activeTab, setActiveTab] = useState<EntityTab>('spec');
   const [entitySearch, setEntitySearch] = useState('');
@@ -451,171 +351,6 @@ export function BoardDashboard({
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [boardId, from, to]);
-
-  // KG Analytics has an independent lifecycle: failure here must not hide the
-  // usable funnel, coverage and validation panels.
-  useEffect(() => {
-    let cancelled = false;
-    setKgLoading(true);
-    setKgError(null);
-    const loadAllKgPages = async () => {
-      const pages: BoardKgAnalyticsResponse[] = [];
-      const seenCursors = new Set<string>();
-      let cursor: string | null = null;
-      do {
-        const payload = await api.getBoardKgAnalytics(boardId, from, to, {
-          cursor,
-          limit: 500,
-        });
-        if (!payload) return null;
-        pages.push(payload);
-        const nextCursor = payload.next_cursor;
-        if (nextCursor && seenCursors.has(nextCursor)) {
-          throw new Error('KG analytics pagination returned a repeated cursor.');
-        }
-        if (nextCursor) seenCursors.add(nextCursor);
-        cursor = nextCursor;
-      } while (cursor && !cancelled);
-      return mergeBoardKgAnalyticsPages(pages);
-    };
-    loadAllKgPages()
-      .then((payload) => {
-        if (!cancelled) setKgAnalytics(payload);
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setKgError(err instanceof Error ? err.message : 'Failed to load KG analytics');
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setKgLoading(false);
-      });
-    return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [boardId, from, to, kgRetry]);
-
-
-  useEffect(() => {
-    let cancelled = false;
-    setCanonicalCoverageLoading(true);
-    setCanonicalCoverageError(null);
-    api.getCanonicalBoardCoverage(boardId, from, to)
-      .then((payload) => {
-        if (!cancelled) setCanonicalCoverage(payload);
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setCanonicalCoverageError(err instanceof Error ? err.message : 'Failed to load canonical coverage');
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setCanonicalCoverageLoading(false);
-      });
-    return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [boardId, from, to, canonicalCoverageRetry]);
-
-  useEffect(() => {
-    let cancelled = false;
-    setFlowHealthLoading(true);
-    setFlowHealthError(null);
-    api.getBoardFlowHealth(boardId, from, to)
-      .then((payload) => {
-        if (!cancelled) setFlowHealth(payload);
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) setFlowHealthError(err instanceof Error ? err.message : 'Failed to load Flow Health');
-      })
-      .finally(() => {
-        if (!cancelled) setFlowHealthLoading(false);
-      });
-    return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [boardId, from, to, flowHealthRetry]);
-
-  useEffect(() => {
-    let cancelled = false;
-    setReadinessLoading(true);
-    setReadinessError(null);
-    Promise.all([api.getSpecReadiness(boardId, from, to), api.getPolicyResourceReadiness(boardId, from, to)])
-      .then(([spec, policyResource]) => {
-        if (!cancelled) {
-          setReadiness({
-            spec: spec as SpecReadinessResponse,
-            policyResource: policyResource as PolicyResourceReadinessResponse
-          });
-        }
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) setReadinessError(err instanceof Error ? err.message : 'Failed to load readiness');
-      })
-      .finally(() => {
-        if (!cancelled) setReadinessLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [boardId, from, to, readinessRetry]);
-
-  // Canonical Flow Health and readiness projections intentionally expose only
-  // stable entity identities. Resolve human-readable titles through the
-  // paginated analytics catalog and fail soft to those identities when either
-  // catalog is unavailable.
-  useEffect(() => {
-    let cancelled = false;
-    const CATALOG_PAGE_SIZE = 200;
-    setEntityTitleCatalog({});
-
-    const loadCatalog = async (kind: AnalyticsEntityCatalogKind): Promise<EntityItem[]> => {
-      const items: EntityItem[] = [];
-      let offset = 0;
-
-      while (!cancelled) {
-        const response = await api.getBoardAnalyticsEntities(
-          boardId,
-          kind,
-          undefined,
-          undefined,
-          offset,
-          CATALOG_PAGE_SIZE,
-        ) as EntityListResponse;
-        if (cancelled) return [];
-
-        const pageItems = Array.isArray(response.items) ? response.items : [];
-        items.push(...pageItems);
-        const nextOffset = offset + pageItems.length;
-        const total = Number.isInteger(response.total) && response.total >= 0
-          ? response.total
-          : nextOffset;
-        if (pageItems.length === 0 || nextOffset <= offset || nextOffset >= total) break;
-        offset = nextOffset;
-      }
-
-      return items;
-    };
-
-    Promise.allSettled([loadCatalog('spec'), loadCatalog('card')]).then((results) => {
-      if (cancelled) return;
-      const nextCatalog: Record<string, string> = {};
-      results.forEach((result, index) => {
-        if (result.status !== 'fulfilled') return;
-        const kind: AnalyticsEntityCatalogKind = index === 0 ? 'spec' : 'card';
-        result.value.forEach((item) => {
-          const title = typeof item.title === 'string' ? item.title.trim() : '';
-          if (item.id && title) {
-            nextCatalog[analyticsEntityCatalogKey(kind, item.id)] = title;
-          }
-        });
-      });
-      setEntityTitleCatalog(nextCatalog);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [boardId]);
 
   // Load entities separately — responds to tab, search, page changes
   useEffect(() => {
@@ -678,22 +413,6 @@ export function BoardDashboard({
     return [...current.items].sort((a, b) => (a.title || '').localeCompare(b.title || ''));
   }, [entities, activeTab]);
 
-  const exportReadiness = async (kind: 'spec' | 'policy-resource') => {
-    if (readinessExporting !== null) return;
-    setReadinessExporting(kind);
-    setReadinessExportError(null);
-    try {
-      await api.exportReadinessCsv(boardId, kind, from, to);
-    } catch (err) {
-      setReadinessExportError({
-        kind,
-        message: err instanceof Error ? err.message : 'Readiness export failed',
-      });
-    } finally {
-      setReadinessExporting(null);
-    }
-  };
-
   // ---------------------------------------------------------------------------
   // Render
   // ---------------------------------------------------------------------------
@@ -712,200 +431,6 @@ export function BoardDashboard({
   if (!kpis) return null;
 
   const tabLabels: Record<EntityTab, string> = { spec: 'Specs', ideation: 'Ideations', card: 'Tasks' };
-  const readinessSummary = readiness
-    ? {
-        specs: readiness.spec.specs.length,
-        current: readiness.spec.specs.filter((item) => item.validation.state === 'current').length,
-        ready: readiness.spec.specs.filter((item) => item.validation.lifecycle_ready === true).length,
-        pending: readiness.spec.specs.filter((item) => item.lifecycle.spec_pending_validation === true).length,
-        nativePass: readiness.policyResource.specs.reduce((total, item) => total + item.policy.totals.native_pass, 0),
-        policyPending: readiness.policyResource.specs.reduce((total, item) => total + item.policy.totals.blocking_pending, 0),
-        policyFailed: readiness.policyResource.specs.reduce((total, item) => total + item.policy.totals.blocking_failed, 0),
-        resourcesProvided: readiness.policyResource.specs.reduce((total, item) => total + item.resources.l1.filter((resource) => resource.state === 'provided').length, 0),
-        resourcesMissing: readiness.policyResource.specs.reduce((total, item) => total + item.resources.l1.filter((resource) => resource.state === 'missing').length, 0),
-        cancelledOnly: readiness.policyResource.specs.reduce((total, item) => total + item.resources.covered_only_by_cancelled_task, 0)
-      }
-    : null;
-
-  const governedAnalyticsSections = (
-    <>
-      <KgEffectivenessPanel
-        data={kgAnalytics}
-        loading={kgLoading}
-        error={kgError}
-        exportError={kgExportError}
-        exporting={kgExporting}
-        from={from}
-        to={to}
-        mode="compact"
-        onOpenFullView={onOpenKgEffectiveness}
-        onRetry={() => setKgRetry((value) => value + 1)}
-        onExport={async () => {
-          if (kgExporting) return;
-          setKgExporting(true);
-          setKgExportError(null);
-          try {
-            await api.exportBoardKgAnalyticsCsv(boardId, from, to);
-          } catch (err) {
-            setKgExportError(err instanceof Error ? err.message : 'KG effectiveness export failed');
-          } finally {
-            setKgExporting(false);
-          }
-        }}
-      />
-
-      <CanonicalCoveragePanel
-        data={canonicalCoverage}
-        loading={canonicalCoverageLoading}
-        error={canonicalCoverageError}
-        exportError={canonicalCoverageExportError}
-        exporting={canonicalCoverageExporting}
-        from={from}
-        to={to}
-        specTitles={Object.fromEntries(
-          Object.entries(entityTitleCatalog)
-            .filter(([key]) => key.startsWith('spec:'))
-            .map(([key, value]) => [key.slice('spec:'.length), value]),
-        )}
-        onRetry={() => setCanonicalCoverageRetry((value) => value + 1)}
-        onExport={async () => {
-          if (canonicalCoverageExporting) return;
-          setCanonicalCoverageExporting(true);
-          setCanonicalCoverageExportError(null);
-          try {
-            await api.exportCanonicalBoardCoverageCsv(boardId, from, to);
-          } catch (err) {
-            setCanonicalCoverageExportError(err instanceof Error ? err.message : 'Coverage export failed');
-          } finally {
-            setCanonicalCoverageExporting(false);
-          }
-        }}
-        onOpenSpec={(specId, title) => onSelectEntity('spec', specId, title)}
-        onOpenFullView={onOpenCanonicalCoverage}
-        viewMode="summary"
-      />
-
-      <FlowHealthSummary
-        data={flowHealth}
-        loading={flowHealthLoading}
-        error={flowHealthError}
-        from={from}
-        to={to}
-        onRetry={() => setFlowHealthRetry((value) => value + 1)}
-        onOpenFullView={onOpenFlowHealth}
-        subjectTitles={entityTitleCatalog}
-        onOpenSubject={(type, id, title) => {
-          const normalized = type === 'task' ? 'card' : type;
-          if (normalized === 'spec' || normalized === 'card' || normalized === 'ideation' || normalized === 'refinement') {
-            onSelectEntity(normalized, id, title);
-          }
-        }}
-      />
-
-      <section aria-labelledby="readiness-heading" className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 id="readiness-heading" className="text-sm font-semibold text-gray-700 dark:text-gray-200">
-              Spec &amp; Policy Readiness
-            </h3>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Current-edition validation, native policy outcomes and governed L1/L2 resource evidence.</p>
-          </div>
-          <div className="flex flex-wrap justify-end gap-2">
-            {(['spec', 'policy-resource'] as const).map((kind) => (
-              <button
-                key={kind}
-                type="button"
-                disabled={readinessExporting !== null || readinessLoading || readiness === null}
-                onClick={() => void exportReadiness(kind)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-md border border-gray-200 dark:border-gray-600 disabled:opacity-50"
-              >
-                <Download className="w-3.5 h-3.5" />
-                {readinessExporting === kind ? 'Exporting…' : kind === 'spec' ? 'Spec CSV' : 'Policy/resource CSV'}
-              </button>
-            ))}
-          </div>
-        </div>
-        {readinessLoading && (
-          <p className="mt-4 text-xs text-gray-500" role="status">
-            Loading readiness…
-          </p>
-        )}
-        {!readinessLoading && readinessError && (
-          <div className="mt-4 flex items-center justify-between rounded-md bg-red-50 dark:bg-red-900/20 px-3 py-2" role="alert">
-            <span className="text-xs text-red-700 dark:text-red-300">{readinessError}</span>
-            <button type="button" onClick={() => setReadinessRetry((value) => value + 1)} className="inline-flex items-center gap-1 text-xs text-red-700 dark:text-red-300">
-              <RefreshCw className="w-3.5 h-3.5" /> Retry
-            </button>
-          </div>
-        )}
-        {readinessExportError && (
-          <div className="mt-4 flex items-center justify-between rounded-md bg-red-50 px-3 py-2 dark:bg-red-900/20" role="alert">
-            <span className="text-xs text-red-700 dark:text-red-300">CSV export failed: {readinessExportError.message}</span>
-            <button type="button" disabled={readinessExporting !== null} onClick={() => void exportReadiness(readinessExportError.kind)} className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 disabled:opacity-50 dark:text-red-300">
-              <Download className="h-3.5 w-3.5" /> Retry export
-            </button>
-          </div>
-        )}
-        {!readinessLoading && !readinessError && readiness && readinessSummary && (
-          <div className="mt-4 space-y-3">
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-3" aria-label="Readiness facts">
-              {[
-                ['Ready specs', `${readinessSummary.ready}/${readinessSummary.specs}`],
-                ['Pending validation', readinessSummary.pending],
-                ['Native policy pass', readinessSummary.nativePass],
-                ['Resources provided', readinessSummary.resourcesProvided],
-                ['Resources missing', readinessSummary.resourcesMissing]
-              ].map(([label, value]) => (
-                <div key={String(label)} className="rounded-md bg-gray-50 dark:bg-gray-900/40 p-3">
-                  <p className="text-[10px] uppercase text-gray-400">{label}</p>
-                  <p className="mt-1 text-lg font-semibold text-gray-800 dark:text-gray-100">{value}</p>
-                </div>
-              ))}
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs">
-                <thead>
-                  <tr className="border-b border-gray-200 dark:border-gray-700 text-left text-[10px] uppercase text-gray-400">
-                    <th className="py-2">Spec</th>
-                    <th>Edition</th>
-                    <th>Validation</th>
-                    <th>Attempts</th>
-                    <th>Policy</th>
-                    <th>Resources L1</th>
-                    <th>Cancelled-only</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {readiness.spec.specs.map((spec) => {
-                    const policy = readiness.policyResource.specs.find((item) => item.spec_id === spec.spec_id && item.edition === spec.edition);
-                    const provided = policy?.resources.l1.filter((item) => item.state === 'provided').length ?? 0;
-                    const specTitle = entityTitleCatalog[analyticsEntityCatalogKey('spec', spec.spec_id)];
-                    return (
-                      <tr key={`${spec.spec_id}:${spec.edition}`} className="border-b border-gray-100 dark:border-gray-700/50">
-                        <td className="py-2 font-medium" title={specTitle ? spec.spec_id : undefined}>
-                          {specTitle ?? spec.spec_id}
-                        </td>
-                        <td>{spec.edition}</td>
-                        <td>{spec.validation.lifecycle_ready === true ? 'ready' : spec.validation.state}</td>
-                        <td>{spec.validation.attempts}</td>
-                        <td>{policy ? `${policy.policy.totals.native_pass} pass / ${policy.policy.totals.blocking_pending} pending / ${policy.policy.totals.blocking_failed} failed` : 'unavailable'}</td>
-                        <td>{policy ? `${provided}/${policy.resources.l1.length}` : '—'}</td>
-                        <td>{policy?.resources.covered_only_by_cancelled_task ?? '—'}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-[10px] text-gray-400">
-              current {readinessSummary.current} · policy pending {readinessSummary.policyPending} · policy failed {readinessSummary.policyFailed} · cancelled-only resources {readinessSummary.cancelledOnly} · as_of {readiness.spec.as_of} · query {readiness.spec.query_fingerprint.slice(0, 12)}…
-            </p>
-          </div>
-        )}
-      </section>
-    </>
-  );
-
   return (
     <div className="space-y-6">
 
@@ -1416,17 +941,11 @@ export function BoardDashboard({
         </div>
       )}
 
-      {governedAnalyticsSections}
-
-      <section aria-labelledby="delivery-intelligence-heading" className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800" data-testid="delivery-summary">
-        <h3 id="delivery-intelligence-heading" className="text-sm font-semibold">Delivery Intelligence</h3>
-        <p className="mt-1 text-xs text-gray-500">Delivery metrics and contribution by role.</p>
-        <details key={boardId} className="mt-3" onToggle={event => setProgressBoard(event.currentTarget.open ? boardId : null)}>
-          <summary className="mb-2 cursor-pointer text-sm font-medium">Recorded scope progress</summary>
-          {progressBoard === boardId && <ScopeProgressPanel boardId={boardId} />}
-        </details>
-        <button type="button" onClick={onOpenDeliveryIntelligence} disabled={!onOpenDeliveryIntelligence} className="mt-3 rounded-md border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 disabled:opacity-50 dark:border-blue-800 dark:text-blue-300">Open full view</button>
-      </section>
+      <details key={boardId} className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+        onToggle={event => setProgressBoard(event.currentTarget.open ? boardId : null)}>
+        <summary className="cursor-pointer text-sm font-semibold">Recorded scope progress</summary>
+        {progressBoard === boardId && <div className="mt-3"><ScopeProgressPanel boardId={boardId} /></div>}
+      </details>
     </div>
   );
 }

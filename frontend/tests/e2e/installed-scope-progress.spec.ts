@@ -70,11 +70,11 @@ test('installed Board and Bug show the weighted rollup and its underlying result
     if (new URL(request.url()).pathname === boardPath) reads += 1;
   });
   await page.goto(`/analytics/boards/${board!.id}?accept_terms=1`);
-  const intelligence = page.getByRole('region', { name: 'Delivery Intelligence' });
-  await expect(intelligence.getByRole('button', { name: 'Open full view' })).toBeVisible();
+  const progress = page.getByText('Recorded scope progress', { exact: true });
+  await expect(progress).toBeVisible();
   expect(reads).toBe(0);
-  await intelligence.getByText('Recorded scope progress', { exact: true }).click();
-  const rollup = intelligence.getByRole('region', { name: 'Board progress' });
+  await progress.click();
+  const rollup = page.getByRole('region', { name: 'Board progress' });
   await expect(rollup.getByRole('progressbar', { name: 'Implementation' }))
     .toHaveAttribute('aria-valuetext', '50%, 2 of 4 criteria completed');
   await expect(rollup.getByRole('progressbar', { name: 'Validation' }))

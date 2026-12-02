@@ -5,41 +5,13 @@ import { DateFilter } from './DateFilter';
 import { OverviewDashboard } from './OverviewDashboard';
 import { BoardDashboard } from './BoardDashboard';
 import { EntityDetail } from './EntityDetail';
-import { CanonicalCoverageRoute } from './CanonicalCoverageRoute';
-import { DeliveryIntelligenceFullView } from './DeliveryIntelligenceFullView';
-import { FlowHealthFullView } from './FlowHealthFullView';
-import { FlowHealthSettingsPage } from './FlowHealthSettingsPage';
-import { KgEffectivenessFullView } from './KgEffectivenessFullView';
 import { BugClustersView } from './BugClustersView';
-import type { KgEffectivenessFilterState } from './KgEffectivenessFullView';
-import {
-  canonicalCoverageFullViewPath,
-  canonicalCoverageSearchParams,
-  parseCanonicalCoverageQuery,
-} from './canonicalCoverageQueryState';
-import type { CanonicalCoverageQueryState } from './canonicalCoverageQueryState';
-import {
-  deliveryFiltersFromSearch,
-  deliveryFiltersToSearch,
-} from './deliveryIntelligenceQueryState';
-import type { DeliveryIntelligenceFilters } from './analyticsDeliveryTypes';
-import type { BoardKgCognitiveStatus } from './analyticsCanonicalTypes';
-import {
-  analyticsQueryString,
-  readFlowHealthRouteFilters,
-} from './flowHealthQueryState';
-import type { FlowHealthRouteFilters } from './flowHealthQueryState';
 import { useDashboardApi } from '@/services/api';
 
 type AnalyticsLevel =
   | 'overview'
   | 'board'
   | 'entity'
-  | 'canonical-coverage'
-  | 'delivery-intelligence'
-  | 'flow-health'
-  | 'flow-health-settings'
-  | 'kg-effectiveness'
   | 'bug-clusters';
 
 interface AnalyticsState {
@@ -49,8 +21,6 @@ interface AnalyticsState {
   entityType?: 'ideation' | 'spec' | 'refinement' | 'card';
   entityId?: string;
   entityName?: string;
-  focusedCoverageSpecId?: string;
-  focusedCoverageSpecName?: string;
 }
 
 function daysAgo(days: number): string {
@@ -91,45 +61,6 @@ function stateFromPath(pathname: string): AnalyticsState {
       };
     }
   }
-  const flowSettingsMatch = pathname.match(/^\/analytics\/boards\/([^/]+)\/flow-health\/settings\/?$/);
-  if (flowSettingsMatch) {
-    const boardId = decodePathSegment(flowSettingsMatch[1]);
-    if (boardId !== undefined) return { level: 'flow-health-settings', boardId, boardName: '' };
-  }
-  const flowMatch = pathname.match(/^\/analytics\/boards\/([^/]+)\/flow-health\/?$/);
-  if (flowMatch) {
-    const boardId = decodePathSegment(flowMatch[1]);
-    if (boardId !== undefined) return { level: 'flow-health', boardId, boardName: '' };
-  }
-  const coverageSpecMatch = pathname.match(/^\/analytics\/boards\/([^/]+)\/canonical-coverage\/specs\/([^/]+)\/?$/);
-  if (coverageSpecMatch) {
-    const boardId = decodePathSegment(coverageSpecMatch[1]);
-    const focusedCoverageSpecId = decodePathSegment(coverageSpecMatch[2]);
-    if (boardId !== undefined && focusedCoverageSpecId !== undefined) {
-      return {
-        level: 'canonical-coverage',
-        boardId,
-        boardName: '',
-        focusedCoverageSpecId,
-        focusedCoverageSpecName: '',
-      };
-    }
-  }
-  const coverageMatch = pathname.match(/^\/analytics\/boards\/([^/]+)\/canonical-coverage\/?$/);
-  if (coverageMatch) {
-    const boardId = decodePathSegment(coverageMatch[1]);
-    if (boardId !== undefined) return { level: 'canonical-coverage', boardId, boardName: '' };
-  }
-  const deliveryMatch = pathname.match(/^\/analytics\/boards\/([^/]+)\/delivery-intelligence\/?$/);
-  if (deliveryMatch) {
-    const boardId = decodePathSegment(deliveryMatch[1]);
-    if (boardId !== undefined) return { level: 'delivery-intelligence', boardId, boardName: '' };
-  }
-  const kgMatch = pathname.match(/^\/analytics\/boards\/([^/]+)\/kg-effectiveness\/?$/);
-  if (kgMatch) {
-    const boardId = decodePathSegment(kgMatch[1]);
-    if (boardId !== undefined) return { level: 'kg-effectiveness', boardId, boardName: '' };
-  }
   const clustersMatch = pathname.match(/^\/analytics\/boards\/([^/]+)\/bug-clusters\/?$/);
   if (clustersMatch) {
     const boardId = decodePathSegment(clustersMatch[1]);
@@ -149,24 +80,6 @@ function pathFromState(state: AnalyticsState): string {
   if (state.level === 'board' && state.boardId) {
     return `/analytics/boards/${encodeURIComponent(state.boardId)}`;
   }
-  if (state.level === 'flow-health' && state.boardId) {
-    return `/analytics/boards/${encodeURIComponent(state.boardId)}/flow-health`;
-  }
-  if (state.level === 'flow-health-settings' && state.boardId) {
-    return `/analytics/boards/${encodeURIComponent(state.boardId)}/flow-health/settings`;
-  }
-  if (state.level === 'canonical-coverage' && state.boardId) {
-    const base = `/analytics/boards/${encodeURIComponent(state.boardId)}/canonical-coverage`;
-    return state.focusedCoverageSpecId
-      ? `${base}/specs/${encodeURIComponent(state.focusedCoverageSpecId)}`
-      : base;
-  }
-  if (state.level === 'delivery-intelligence' && state.boardId) {
-    return `/analytics/boards/${encodeURIComponent(state.boardId)}/delivery-intelligence`;
-  }
-  if (state.level === 'kg-effectiveness' && state.boardId) {
-    return `/analytics/boards/${encodeURIComponent(state.boardId)}/kg-effectiveness`;
-  }
   if (state.level === 'entity' && state.boardId && state.entityType && state.entityId) {
     return `/analytics/boards/${encodeURIComponent(state.boardId)}/entities/${state.entityType}/${encodeURIComponent(state.entityId)}`;
   }
@@ -179,24 +92,7 @@ function dateFromSearch(name: 'from' | 'to', fallback: string): string {
   return value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : fallback;
 }
 
-function kgFiltersFromSearch(search: string, fallbackFrom: string, fallbackTo: string): KgEffectivenessFilterState {
-  const params = new URLSearchParams(search);
-  const limitValue = Number(params.get('limit') ?? 100);
-  return {
-    from: params.get('from') || fallbackFrom,
-    to: params.get('to') || fallbackTo,
-    cognitiveStatus: params.getAll('cognitive_status') as BoardKgCognitiveStatus[],
-    artifactTypes: params.getAll('artifact_type'),
-    limit: Number.isFinite(limitValue) ? Math.min(500, Math.max(1, Math.trunc(limitValue))) : 100,
-  };
-}
-
-function kgFiltersSearchParams(filters: KgEffectivenessFilterState): URLSearchParams {
-  const params = new URLSearchParams({ from: filters.from, to: filters.to, limit: String(filters.limit) });
-  [...new Set(filters.cognitiveStatus)].sort().forEach((value) => params.append('cognitive_status', value));
-  [...new Set(filters.artifactTypes)].sort().forEach((value) => params.append('artifact_type', value));
-  return params;
-}
+const retiredBoardRoute = /^\/analytics\/boards\/[^/]+\/(?:canonical-coverage(?:\/specs\/[^/]+)?|delivery-intelligence|flow-health(?:\/settings)?|kg-effectiveness)\/?$/;
 
 function dateSearchParams(from: string, to: string): URLSearchParams {
   return new URLSearchParams({ from, to });
@@ -209,18 +105,6 @@ export function AnalyticsPage() {
   );
   const [from, setFrom] = useState(() => dateFromSearch('from', daysAgo(30)));
   const [to, setTo] = useState(() => dateFromSearch('to', today()));
-  const [coverageQuery, setCoverageQuery] = useState<CanonicalCoverageQueryState>(() => (
-    parseCanonicalCoverageQuery(window.location.search, { from, to })
-  ));
-  const [deliveryFilters, setDeliveryFilters] = useState<DeliveryIntelligenceFilters>(() => (
-    deliveryFiltersFromSearch(window.location.search)
-  ));
-  const [kgFilters, setKgFilters] = useState<KgEffectivenessFilterState>(() => (
-    kgFiltersFromSearch(window.location.search, from, to)
-  ));
-  const [flowFilters, setFlowFilters] = useState<FlowHealthRouteFilters>(() => (
-    readFlowHealthRouteFilters(window.location.search)
-  ));
   const [exporting, setExporting] = useState(false);
 
   // Sincroniza state com popstate (back/forward do browser).
@@ -228,14 +112,21 @@ export function AnalyticsPage() {
     const handlePopstate = () => {
       const nextFrom = dateFromSearch('from', daysAgo(30));
       const nextTo = dateFromSearch('to', today());
-      setState(stateFromPath(window.location.pathname));
+      const { pathname, search, hash } = window.location;
+      const next = stateFromPath(pathname);
+      if (next.level === 'board' && retiredBoardRoute.test(pathname)) {
+        const query = new URLSearchParams(search);
+        for (const key of [...query.keys()]) {
+          if (key !== 'from' && key !== 'to') query.delete(key);
+        }
+        const dates = query.toString();
+        window.history.replaceState(window.history.state, '', `${pathFromState(next)}${dates ? `?${dates}` : ''}${hash}`);
+      }
+      setState(next);
       setFrom(nextFrom);
       setTo(nextTo);
-      setFlowFilters(readFlowHealthRouteFilters(window.location.search));
-      setCoverageQuery(parseCanonicalCoverageQuery(window.location.search, { from: nextFrom, to: nextTo }));
-      setDeliveryFilters(deliveryFiltersFromSearch(window.location.search));
-      setKgFilters(kgFiltersFromSearch(window.location.search, nextFrom, nextTo));
     };
+    handlePopstate();
     window.addEventListener('popstate', handlePopstate);
     return () => window.removeEventListener('popstate', handlePopstate);
   }, []);
@@ -260,22 +151,16 @@ export function AnalyticsPage() {
   }, [state.boardId, state.level]);
 
   // Empurra nova URL quando o state muda por navegação interna (clique em board/entity).
-  const pushPath = useCallback((next: AnalyticsState, nextFrom = from, nextTo = to, nextFilters = flowFilters) => {
-    const nextPath = pathFromState(next);
-    const query = next.level === 'flow-health' || next.level === 'flow-health-settings'
-      ? analyticsQueryString(nextFrom, nextTo, nextFilters)
-      : dateSearchParams(nextFrom, nextTo).toString();
-    const nextUrl = `${nextPath}?${query}`;
+  const pushPath = useCallback((next: AnalyticsState, nextFrom = from, nextTo = to) => {
+    const nextUrl = `${pathFromState(next)}?${dateSearchParams(nextFrom, nextTo)}`;
     if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
       window.history.pushState({}, '', nextUrl);
     }
-  }, [flowFilters, from, to]);
+  }, [from, to]);
 
   const handleDateChange = (newFrom: string, newTo: string) => {
     setFrom(newFrom);
     setTo(newTo);
-    setCoverageQuery((current) => ({ ...current, from: newFrom, to: newTo }));
-    setKgFilters((current) => ({ ...current, from: newFrom, to: newTo }));
     pushPath(state, newFrom, newTo);
   };
 
@@ -289,135 +174,6 @@ export function AnalyticsPage() {
     const next: AnalyticsState = { level: 'board', boardId, boardName };
     setState(next);
     pushPath(next);
-  };
-
-  const navigateToFlowHealth = () => {
-    if (!state.boardId) return;
-    const next: AnalyticsState = {
-      level: 'flow-health',
-      boardId: state.boardId,
-      boardName: state.boardName,
-    };
-    setState(next);
-    pushPath(next);
-  };
-
-  const navigateToFlowHealthSettings = () => {
-    if (!state.boardId) return;
-    const next: AnalyticsState = {
-      level: 'flow-health-settings',
-      boardId: state.boardId,
-      boardName: state.boardName,
-    };
-    setState(next);
-    pushPath(next);
-  };
-
-  const updateFlowFilters = (filters: FlowHealthRouteFilters) => {
-    setFlowFilters(filters);
-    const path = pathFromState(state);
-    const query = analyticsQueryString(from, to, filters);
-    window.history.replaceState({}, '', `${path}?${query}`);
-  };
-
-  const navigateToCanonicalCoverage = (query: CanonicalCoverageQueryState = coverageQuery) => {
-    if (!state.boardId) return;
-    const next: AnalyticsState = {
-      level: 'canonical-coverage',
-      boardId: state.boardId,
-      boardName: state.boardName,
-    };
-    setState(next);
-    setFrom(query.from);
-    setTo(query.to);
-    setCoverageQuery(query);
-    window.history.pushState({}, '', canonicalCoverageFullViewPath(state.boardId, query));
-  };
-
-  const updateCoverageQuery = (query: CanonicalCoverageQueryState) => {
-    setCoverageQuery(query);
-    setFrom(query.from);
-    setTo(query.to);
-    const path = pathFromState(state);
-    window.history.replaceState({}, '', `${path}?${canonicalCoverageSearchParams(query).toString()}`);
-  };
-
-  const navigateToCanonicalSpec = (
-    specId: string,
-    title: string,
-    query: CanonicalCoverageQueryState,
-  ) => {
-    if (!state.boardId) return;
-    const focusedQuery = { ...query, search: specId };
-    const next: AnalyticsState = {
-      level: 'canonical-coverage',
-      boardId: state.boardId,
-      boardName: state.boardName,
-      focusedCoverageSpecId: specId,
-      focusedCoverageSpecName: title,
-    };
-    setState(next);
-    setCoverageQuery(focusedQuery);
-    const path = pathFromState(next);
-    window.history.pushState({}, '', `${path}?${canonicalCoverageSearchParams(focusedQuery).toString()}`);
-  };
-
-  const navigateToDeliveryIntelligence = () => {
-    if (!state.boardId) return;
-    const next: AnalyticsState = {
-      level: 'delivery-intelligence',
-      boardId: state.boardId,
-      boardName: state.boardName,
-    };
-    setState(next);
-    const params = dateSearchParams(from, to);
-    deliveryFiltersToSearch(deliveryFilters).forEach((value, key) => params.set(key, value));
-    window.history.pushState({}, '', `${pathFromState(next)}?${params.toString()}`);
-  };
-
-  const updateDeliveryFilters = (filters: DeliveryIntelligenceFilters) => {
-    setDeliveryFilters(filters);
-    const params = dateSearchParams(from, to);
-    deliveryFiltersToSearch(filters).forEach((value, key) => params.set(key, value));
-    window.history.replaceState({}, '', `${pathFromState(state)}?${params.toString()}`);
-  };
-
-  const updateDeliveryPeriod = (days: 30 | 90) => {
-    const end = new Date(`${to}T00:00:00Z`);
-    const start = new Date(end);
-    start.setUTCDate(start.getUTCDate() - (days - 1));
-    const nextFrom = start.toISOString().slice(0, 10);
-    setFrom(nextFrom);
-    const params = dateSearchParams(nextFrom, to);
-    deliveryFiltersToSearch(deliveryFilters).forEach((value, key) => params.set(key, value));
-    window.history.replaceState({}, '', `${pathFromState(state)}?${params.toString()}`);
-  };
-
-  const navigateToKgEffectiveness = () => {
-    if (!state.boardId) return;
-    const next: AnalyticsState = {
-      level: 'kg-effectiveness',
-      boardId: state.boardId,
-      boardName: state.boardName,
-    };
-    setState(next);
-    setKgFilters((current) => ({ ...current, from, to }));
-    window.history.pushState(
-      {},
-      '',
-      `${pathFromState(next)}?${kgFiltersSearchParams({ ...kgFilters, from, to }).toString()}`,
-    );
-  };
-
-  const updateKgFilters = (filters: KgEffectivenessFilterState) => {
-    setKgFilters(filters);
-    setFrom(filters.from);
-    setTo(filters.to);
-    window.history.replaceState(
-      {},
-      '',
-      `${pathFromState(state)}?${kgFiltersSearchParams(filters).toString()}`,
-    );
   };
 
   const navigateToEntity = (
@@ -450,50 +206,9 @@ export function AnalyticsPage() {
       });
     }
 
-    if (state.level === 'flow-health' || state.level === 'flow-health-settings') {
-      segments.push({
-        label: 'Flow Health',
-        onClick: navigateToFlowHealth,
-      });
-    }
-
-    if (state.level === 'flow-health-settings') {
-      segments.push({
-        label: 'Settings',
-        onClick: undefined as unknown as () => void,
-      });
-    }
-
-    if (state.level === 'canonical-coverage') {
-      segments.push({
-        label: 'Coverage & Traceability',
-        onClick: () => navigateToCanonicalCoverage({ ...coverageQuery, search: '' }),
-      });
-      if (state.focusedCoverageSpecId) {
-        segments.push({
-          label: state.focusedCoverageSpecName || 'Canonical Spec',
-          onClick: undefined as unknown as () => void,
-        });
-      }
-    }
-
-    if (state.level === 'delivery-intelligence') {
-      segments.push({
-        label: 'Delivery Intelligence',
-        onClick: undefined as unknown as () => void,
-      });
-    }
-
     if (state.level === 'bug-clusters') {
       segments.push({ label: 'Bug clusters', onClick: undefined as unknown as () => void });
     }
-    if (state.level === 'kg-effectiveness') {
-      segments.push({
-        label: 'KG Health & Cognitive Effectiveness',
-        onClick: undefined as unknown as () => void,
-      });
-    }
-
     if (state.level === 'entity') {
       segments.push({
         label: state.entityName || 'Entity',
@@ -512,8 +227,6 @@ export function AnalyticsPage() {
         await api.exportOverviewCsv(from, to);
       } else if (state.level === 'board' && state.boardId) {
         await api.exportBoardCsv(state.boardId, from, to);
-      } else if (state.level === 'flow-health' && state.boardId) {
-        await api.exportBoardFlowHealthCsv(state.boardId, from, to);
       } else if (state.level === 'entity' && state.boardId && state.entityType && state.entityId) {
         await api.exportEntityCsv(state.boardId, state.entityType, state.entityId);
       }
@@ -531,7 +244,7 @@ export function AnalyticsPage() {
         <Breadcrumb segments={buildBreadcrumbSegments()} />
 
         <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
-          {!['flow-health-settings', 'canonical-coverage', 'delivery-intelligence', 'kg-effectiveness', 'bug-clusters'].includes(state.level) && <DateFilter from={from} to={to} onChange={handleDateChange} />}
+          {state.level !== 'bug-clusters' && <DateFilter from={from} to={to} onChange={handleDateChange} />}
           {state.level === 'board' && <button className="border rounded px-3 py-1.5 text-sm" type="button" onClick={() => {
             const next: AnalyticsState = { ...state, level: 'bug-clusters' };
             setState(next);
@@ -563,59 +276,7 @@ export function AnalyticsPage() {
           from={from}
           to={to}
           onSelectEntity={navigateToEntity}
-          onOpenCanonicalCoverage={navigateToCanonicalCoverage}
-          onOpenDeliveryIntelligence={navigateToDeliveryIntelligence}
-          onOpenFlowHealth={navigateToFlowHealth}
-          onOpenKgEffectiveness={navigateToKgEffectiveness}
         />
-      )}
-      {state.level === 'canonical-coverage' && state.boardId && (
-        <CanonicalCoverageRoute
-          boardId={state.boardId}
-          queryState={coverageQuery}
-          onQueryStateChange={updateCoverageQuery}
-          onBack={() => navigateToBoard(state.boardId!, state.boardName ?? '')}
-          onOpenSpec={navigateToCanonicalSpec}
-        />
-      )}
-      {state.level === 'delivery-intelligence' && state.boardId && (
-        <DeliveryIntelligenceFullView
-          boardId={state.boardId}
-          from={from}
-          to={to}
-          initialFilters={deliveryFilters}
-          onFiltersChange={updateDeliveryFilters}
-          onPeriodChange={updateDeliveryPeriod}
-        />
-      )}
-      {state.level === 'kg-effectiveness' && state.boardId && (
-        <KgEffectivenessFullView
-          key={`${state.boardId}:${kgFiltersSearchParams(kgFilters).toString()}`}
-          boardId={state.boardId}
-          boardLabel={state.boardName}
-          from={kgFilters.from}
-          to={kgFilters.to}
-          initialCognitiveStatus={kgFilters.cognitiveStatus}
-          initialArtifactTypes={kgFilters.artifactTypes}
-          pageLimit={kgFilters.limit}
-          onBack={() => navigateToBoard(state.boardId!, state.boardName ?? '')}
-          onFiltersChange={updateKgFilters}
-        />
-      )}
-      {state.level === 'flow-health' && state.boardId && (
-        <FlowHealthFullView
-          boardId={state.boardId}
-          from={from}
-          to={to}
-          filters={flowFilters}
-          onFiltersChange={updateFlowFilters}
-          onBack={() => navigateToBoard(state.boardId!, state.boardName ?? '')}
-          onOpenSettings={navigateToFlowHealthSettings}
-          onSelectEntity={navigateToEntity}
-        />
-      )}
-      {state.level === 'flow-health-settings' && state.boardId && (
-        <FlowHealthSettingsPage boardId={state.boardId} onBack={navigateToFlowHealth} />
       )}
       {state.level === 'entity' && state.boardId && state.entityId && state.entityType && (
         <EntityDetail

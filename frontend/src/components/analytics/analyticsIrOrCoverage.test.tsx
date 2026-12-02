@@ -11,14 +11,8 @@ const mockApi = vi.hoisted(() => ({
   getBoardAnalyticsCoverage: vi.fn(),
   getCanonicalBoardCoverage: vi.fn(),
   exportCanonicalBoardCoverageCsv: vi.fn(),
-  getBoardFlowHealth: vi.fn(),
-  exportBoardFlowHealthCsv: vi.fn(),
-  getSpecReadiness: vi.fn(),
-  getPolicyResourceReadiness: vi.fn(),
-  exportReadinessCsv: vi.fn(),
   getBoardAnalyticsAgents: vi.fn(),
   getBoardAnalyticsValidations: vi.fn(),
-  getBoardAnalyticsSprints: vi.fn(),
   getBoardKgAnalytics: vi.fn(),
   exportBoardKgAnalyticsCsv: vi.fn(),
   getBoardAnalyticsEntities: vi.fn(),
@@ -103,15 +97,6 @@ describe('analytics IR/OR coverage UI', () => {
     mockApi.getBoardAnalyticsQuality.mockResolvedValue({ conclusion_reported: [], validation_reported: [] });
     mockApi.getBoardAnalyticsAgents.mockResolvedValue([]);
     mockApi.getBoardAnalyticsValidations.mockResolvedValue(validations);
-    mockApi.getBoardAnalyticsSprints.mockResolvedValue({
-      summary: {
-        total_sprints: 0,
-        status_breakdown: {},
-        avg_completion_rate: null,
-        sprint_evaluation: { total_submitted: 0, approve_rate: null, avg_overall_score: null },
-      },
-      sprints: [],
-    });
     mockApi.getBoardAnalyticsEntities.mockResolvedValue({ total: 0, offset: 0, limit: 50, items: [] });
     mockApi.getBoardKgAnalytics.mockResolvedValue({
       contract_version: '2',
@@ -224,82 +209,6 @@ describe('analytics IR/OR coverage UI', () => {
         rows: [],
       }],
     });
-    mockApi.getBoardFlowHealth.mockResolvedValue({
-      query_fingerprint: 'c'.repeat(64),
-      as_of: '2026-05-28T12:00:00.000000Z',
-      effective_policy: {
-        version: 2,
-        general_stale_hours: 72,
-        rejected_stale_hours: 96,
-      },
-      summary: {
-        healthy: 1,
-        at_risk: 0,
-        blocked: 1,
-        stale: 0,
-        restricted: 0,
-        unavailable: 0,
-        inconsistent: 0,
-      },
-      items: [{
-        subject: { type: 'card', id: 'card-1' },
-        state: 'blocked',
-        reason_codes: ['spec_pending_validation'],
-        current_episode: { state: 'in_progress', age_seconds: 3600, entered_at: '2026-05-28T11:00:00Z' },
-        rework: [],
-      }],
-    });
-    mockApi.getSpecReadiness.mockResolvedValue({
-      query_fingerprint: 'd'.repeat(64),
-      as_of: '2026-05-28T12:00:00.000000Z',
-      specs: [
-        {
-          spec_id: 'spec-1',
-          edition: 3,
-          validation: {
-            state: 'current',
-            measures: {
-              confidence: 80,
-              clarity: 81,
-              assertiveness: 82,
-              decidability: 83,
-              ambiguity: 12
-            },
-            attempts: 2,
-            lifecycle_ready: true
-          },
-          lifecycle: { spec_pending_validation: false }
-        }
-      ]
-    });
-    mockApi.getPolicyResourceReadiness.mockResolvedValue({
-      query_fingerprint: 'e'.repeat(64),
-      as_of: '2026-05-28T12:00:00.000000Z',
-      specs: [
-        {
-          spec_id: 'spec-1',
-          edition: 3,
-          policy: {
-            totals: {
-              native_pass: 1,
-              blocking_pending: 0,
-              blocking_failed: 0,
-              stale: 0,
-              inconsistent: 0
-            }
-          },
-          resources: {
-            l1: [
-              { resource_type: 'architecture', state: 'provided' },
-              { resource_type: 'mockup', state: 'missing' },
-              { resource_type: 'knowledge_base', state: 'provided' }
-            ],
-            l2: [],
-            covered_only_by_cancelled_task: 1
-          }
-        }
-      ]
-    });
   });
 
   it('shows all five Spec validation averages without the old completeness dimension', async () => {
@@ -314,141 +223,6 @@ describe('analytics IR/OR coverage UI', () => {
     expect(panel.getByText('avg ambig')).toBeInTheDocument();
     expect(panel.queryByText('avg complete')).not.toBeInTheDocument();
     expect(screen.getByText('avg complete')).toBeInTheDocument();
-  });
-
-  it('renders canonical Spec, policy and resource readiness independently', async () => {
-    mockApi.getBoardAnalyticsCoverage.mockResolvedValue([]);
-
-    render(<BoardDashboard boardId="board-1" from="2026-05-01" to="2026-05-28" onSelectEntity={vi.fn()} />);
-
-    const heading = await screen.findByRole('heading', {
-      name: 'Spec & Policy Readiness'
-    });
-    const panel = heading.closest('section');
-    expect(panel).not.toBeNull();
-    expect(within(panel as HTMLElement).getByText('1/1')).toBeInTheDocument();
-    expect(within(panel as HTMLElement).getByText('1 pass / 0 pending / 0 failed')).toBeInTheDocument();
-    expect(within(panel as HTMLElement).getByText('2/3')).toBeInTheDocument();
-    expect(within(panel as HTMLElement).getByText('spec-1')).toBeInTheDocument();
-    expect(within(panel as HTMLElement).getByText(/cancelled-only resources 1/)).toBeInTheDocument();
-  });
-
-  it('resolves Flow Health and readiness titles from paginated entity catalogs', async () => {
-    mockApi.getBoardAnalyticsCoverage.mockResolvedValue([]);
-    mockApi.getBoardAnalyticsEntities.mockImplementation(async (
-      _boardId: string,
-      type: string,
-      _from?: string,
-      _to?: string,
-      offset = 0,
-      limit = 50,
-    ) => {
-      if (limit !== 200) {
-        return { total: 0, offset, limit, items: [] };
-      }
-      if (type === 'spec' && offset === 0) {
-        return {
-          total: 2,
-          offset,
-          limit,
-          items: [{ id: 'spec-other', title: 'Another spec', status: 'current' }],
-        };
-      }
-      if (type === 'spec' && offset === 1) {
-        return {
-          total: 2,
-          offset,
-          limit,
-          items: [{ id: 'spec-1', title: 'Checkout readiness spec', status: 'current' }],
-        };
-      }
-      if (type === 'card') {
-        return {
-          total: 1,
-          offset,
-          limit,
-          items: [{ id: 'card-1', title: 'Checkout implementation card', status: 'in_progress' }],
-        };
-      }
-      return { total: 0, offset, limit, items: [] };
-    });
-
-    render(<BoardDashboard boardId="board-1" from="2026-05-01" to="2026-05-28" onSelectEntity={vi.fn()} />);
-
-    const flowHeading = await screen.findByRole('heading', { name: 'Flow Health' });
-    const flowPanel = flowHeading.closest('section');
-    const readinessHeading = screen.getByRole('heading', { name: 'Spec & Policy Readiness' });
-    const readinessPanel = readinessHeading.closest('section');
-    expect(flowPanel).not.toBeNull();
-    expect(readinessPanel).not.toBeNull();
-
-    await waitFor(() => {
-      expect(within(flowPanel!).getByText('Checkout implementation card')).toBeInTheDocument();
-      expect(within(readinessPanel!).getByText('Checkout readiness spec')).toBeInTheDocument();
-    });
-    expect(within(flowPanel!).getByText('Checkout implementation card').closest('button'))
-      .toHaveAttribute('title', 'card:card-1');
-    expect(within(readinessPanel!).getByText('Checkout readiness spec').closest('td'))
-      .toHaveAttribute('title', 'spec-1');
-    expect(mockApi.getBoardAnalyticsEntities).toHaveBeenCalledWith(
-      'board-1',
-      'spec',
-      undefined,
-      undefined,
-      1,
-      200,
-    );
-  });
-
-  it('places governed analytics panels after Validation Gates in DOM order', async () => {
-    mockApi.getBoardAnalyticsCoverage.mockResolvedValue([]);
-
-    render(<BoardDashboard boardId="board-1" from="2026-05-01" to="2026-05-28" onSelectEntity={vi.fn()} />);
-
-    let previousHeading = await screen.findByRole('heading', { name: 'Validation Gates' });
-    for (const headingName of [
-      'Board KG Analytics',
-      'Canonical Coverage & Traceability',
-      'Flow Health',
-      'Spec & Policy Readiness',
-    ]) {
-      const currentHeading = screen.getByRole('heading', { name: headingName });
-      expect(previousHeading.compareDocumentPosition(currentHeading) & Node.DOCUMENT_POSITION_FOLLOWING)
-        .not.toBe(0);
-      previousHeading = currentHeading;
-    }
-  });
-
-  it('loads every KG cursor page before presenting the board summary', async () => {
-    const base = await mockApi.getBoardKgAnalytics('board-1', '2026-05-01', '2026-05-28');
-    const cursor = `snapshot:${'c'.repeat(64)}:offset:500`;
-    mockApi.getBoardKgAnalytics.mockReset();
-    mockApi.getBoardKgAnalytics
-      .mockResolvedValueOnce({ ...base, next_cursor: cursor })
-      .mockResolvedValueOnce({
-        ...base,
-        query: { ...base.query, cursor },
-        next_cursor: null,
-      });
-
-    render(<BoardDashboard boardId="board-1" from="2026-05-01" to="2026-05-28" onSelectEntity={vi.fn()} />);
-
-    await waitFor(() => expect(mockApi.getBoardKgAnalytics).toHaveBeenCalledTimes(2));
-    expect(mockApi.getBoardKgAnalytics).toHaveBeenNthCalledWith(
-      1,
-      'board-1',
-      '2026-05-01',
-      '2026-05-28',
-      { cursor: null, limit: 500 },
-    );
-    expect(mockApi.getBoardKgAnalytics).toHaveBeenNthCalledWith(
-      2,
-      'board-1',
-      '2026-05-01',
-      '2026-05-28',
-      { cursor, limit: 500 },
-    );
-    expect(await screen.findByRole('heading', { name: 'Board KG Analytics' })).toBeInTheDocument();
   });
 
   it('maps every canonical obligation type to a descriptive label', async () => {
@@ -682,7 +456,7 @@ describe('analytics IR/OR coverage UI', () => {
 
     render(<BoardDashboard boardId="board-1" from="2026-05-01" to="2026-05-28" onSelectEntity={vi.fn()} />);
 
-    await screen.findByRole('heading', { name: 'Canonical Coverage & Traceability' });
+    await screen.findByRole('heading', { name: 'Validation Gates' });
     expect(mockApi.getBoardAnalyticsCoverage).not.toHaveBeenCalled();
     expect(screen.queryByText('Legacy Spec')).not.toBeInTheDocument();
     expect(screen.queryByText('IRs')).not.toBeInTheDocument();
@@ -705,19 +479,6 @@ describe('analytics IR/OR coverage UI', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Completeness help' }));
     expect(scrollIntoView).toHaveBeenCalled();
-  });
-
-  it('renders governed Flow Health independently and falls back to the subject identity when title lookup fails', async () => {
-    mockApi.getBoardAnalyticsCoverage.mockResolvedValue([]);
-    mockApi.getBoardAnalyticsEntities.mockRejectedValue(new Error('catalog unavailable'));
-
-    render(<BoardDashboard boardId="board-1" from="2026-05-01" to="2026-05-28" onSelectEntity={vi.fn()} />);
-
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'Flow Health' })).toBeInTheDocument());
-    const panel = screen.getByRole('heading', { name: 'Flow Health' }).closest('section');
-    expect(within(panel!).getByText('Card card-1')).toBeInTheDocument();
-    expect(within(panel!).getByText('In Progress')).toBeInTheDocument();
-    expect(within(panel!).getByText('v2')).toBeInTheDocument();
   });
 
   it('renders spec-detail IR/OR drilldowns and header help targets', async () => {

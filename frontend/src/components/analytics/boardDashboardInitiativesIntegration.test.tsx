@@ -1,13 +1,11 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CanonicalCoverageQueryState } from './canonicalCoverageQueryState';
 
 const apiMock = vi.hoisted(() => ({
   getBoardAnalyticsFunnel: vi.fn(),
   getBoardAnalyticsQuality: vi.fn(),
   getBoardAnalyticsAgents: vi.fn(),
   getBoardAnalyticsValidations: vi.fn(),
-  getBoardAnalyticsSprints: vi.fn(),
   getBoardDeliveryForecast: vi.fn(),
   getBoardKgAnalytics: vi.fn(),
   getCanonicalBoardCoverage: vi.fn(),
@@ -15,10 +13,6 @@ const apiMock = vi.hoisted(() => ({
   getSpecReadiness: vi.fn(),
   getPolicyResourceReadiness: vi.fn(),
   getBoardAnalyticsEntities: vi.fn(),
-  exportBoardDeliveryForecastCsv: vi.fn(),
-  exportBoardKgAnalyticsCsv: vi.fn(),
-  exportCanonicalBoardCoverageCsv: vi.fn(),
-  exportReadinessCsv: vi.fn(),
 }));
 
 vi.mock('@/services/api', () => ({ useDashboardApi: () => apiMock }));
@@ -31,39 +25,6 @@ vi.mock('recharts', () => ({
   ReferenceLine: () => null,
   ResponsiveContainer: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
   Cell: () => null,
-}));
-vi.mock('./KgEffectivenessPanel', () => ({
-  KgEffectivenessPanel: ({ onOpenFullView }: { onOpenFullView?: () => void }) => (
-    <section data-testid="kg-summary"><h3>Board KG Analytics</h3><button type="button" onClick={onOpenFullView}>Open full view</button></section>
-  ),
-}));
-vi.mock('./CanonicalCoveragePanel', () => ({
-  CanonicalCoveragePanel: ({
-    onOpenFullView,
-  }: {
-    onOpenFullView?: (query: CanonicalCoverageQueryState) => void;
-  }) => (
-    <section data-testid="canonical-summary">
-      <h3>Canonical Coverage &amp; Traceability</h3>
-      <button
-        type="button"
-        onClick={() => onOpenFullView?.({
-          from: '2026-07-01',
-          to: '2026-07-31',
-          lifecycle: 'all',
-          outcome: 'all',
-          search: '',
-        })}
-      >
-        Open full view
-      </button>
-    </section>
-  ),
-}));
-vi.mock('./FlowHealthSummary', () => ({
-  FlowHealthSummary: ({ onOpenFullView }: { onOpenFullView?: () => void }) => (
-    <section data-testid="flow-summary"><h3>Flow Health</h3><button type="button" onClick={onOpenFullView}>Open full view</button></section>
-  ),
 }));
 import { BoardDashboard } from './BoardDashboard';
 
@@ -122,85 +83,28 @@ const validations = {
   sprint_evaluation: { total_submitted: 0, approve_rate: null, avg_overall_score: null, sprints_with_evaluation: 0 },
 };
 
-describe('Board dashboard A3-A6 integration', () => {
+describe('Board Analytics', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     apiMock.getBoardAnalyticsFunnel.mockResolvedValue(funnel);
     apiMock.getBoardAnalyticsQuality.mockResolvedValue({ conclusion_reported: [], validation_reported: [] });
     apiMock.getBoardAnalyticsAgents.mockResolvedValue([]);
     apiMock.getBoardAnalyticsValidations.mockResolvedValue(validations);
-    apiMock.getBoardAnalyticsSprints.mockResolvedValue({ summary: {}, sprints: [] });
-    apiMock.getBoardDeliveryForecast.mockResolvedValue(null);
-    apiMock.getBoardKgAnalytics.mockResolvedValue(null);
-    apiMock.getCanonicalBoardCoverage.mockResolvedValue(null);
-    apiMock.getBoardFlowHealth.mockResolvedValue(null);
-    apiMock.getSpecReadiness.mockResolvedValue({ query_fingerprint: 'a'.repeat(64), as_of: '2026-07-31T00:00:00Z', specs: [] });
-    apiMock.getPolicyResourceReadiness.mockResolvedValue({ query_fingerprint: 'b'.repeat(64), as_of: '2026-07-31T00:00:00Z', specs: [] });
     apiMock.getBoardAnalyticsEntities.mockResolvedValue({ total: 0, offset: 0, limit: 50, items: [] });
   });
 
-  it('places every governed analytics surface in the exact product order after Validation Gates', async () => {
-    render(
-      <BoardDashboard
-        boardId="board-1"
-        from="2026-07-01"
-        to="2026-07-31"
-        onSelectEntity={vi.fn()}
-      />,
-    );
+  it('keeps the board metrics and removes the five panels and their requests', async () => {
+    render(<BoardDashboard boardId="board-1" from="2026-07-01" to="2026-07-31" onSelectEntity={vi.fn()} />);
 
-    await screen.findByRole('heading', { name: 'Validation Gates' });
-    const expectedOrder = [
-      'Validation Gates',
-      'Board KG Analytics',
-      'Canonical Coverage & Traceability',
-      'Flow Health',
-      'Spec & Policy Readiness',
-      'Delivery Intelligence',
-    ];
-    const relevantHeadings = screen.getAllByRole('heading')
-      .map((heading) => heading.textContent?.trim())
-      .filter((heading): heading is string => expectedOrder.includes(heading ?? ''));
-
-    expect(relevantHeadings).toEqual(expectedOrder);
-  });
-
-  it('passes each Open full view action to the corresponding A3-A6 callback', async () => {
-    const onOpenCanonicalCoverage = vi.fn();
-    const onOpenFlowHealth = vi.fn();
-    const onOpenDeliveryIntelligence = vi.fn();
-    const onOpenKgEffectiveness = vi.fn();
-    render(
-      <BoardDashboard
-        boardId="board-1"
-        from="2026-07-01"
-        to="2026-07-31"
-        onSelectEntity={vi.fn()}
-        onOpenCanonicalCoverage={onOpenCanonicalCoverage}
-        onOpenFlowHealth={onOpenFlowHealth}
-        onOpenDeliveryIntelligence={onOpenDeliveryIntelligence}
-        onOpenKgEffectiveness={onOpenKgEffectiveness}
-      />,
-    );
-
-    await waitFor(() => expect(screen.getByTestId('canonical-summary')).toBeInTheDocument());
-    fireEvent.click(within(screen.getByTestId('canonical-summary')).getByRole('button', { name: 'Open full view' }));
-    fireEvent.click(within(screen.getByTestId('flow-summary')).getByRole('button', { name: 'Open full view' }));
-    expect(apiMock.getBoardDeliveryForecast).not.toHaveBeenCalled();
-    expect(apiMock.getBoardAnalyticsSprints).not.toHaveBeenCalled();
-    expect(screen.queryByTestId('delivery-forecast-panel')).not.toBeInTheDocument();
-    fireEvent.click(within(screen.getByTestId('delivery-summary')).getByRole('button', { name: 'Open full view' }));
-    fireEvent.click(within(screen.getByTestId('kg-summary')).getByRole('button', { name: 'Open full view' }));
-
-    expect(onOpenCanonicalCoverage).toHaveBeenCalledWith({
-      from: '2026-07-01',
-      to: '2026-07-31',
-      lifecycle: 'all',
-      outcome: 'all',
-      search: '',
-    });
-    expect(onOpenFlowHealth).toHaveBeenCalledTimes(1);
-    expect(onOpenDeliveryIntelligence).toHaveBeenCalledTimes(1);
-    expect(onOpenKgEffectiveness).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole('heading', { name: 'Validation Gates' })).toBeInTheDocument();
+    expect(screen.getByText('Recorded scope progress', { exact: true })).toBeInTheDocument();
+    for (const name of ['Board KG Analytics', 'Canonical Coverage & Traceability', 'Flow Health', 'Spec & Policy Readiness', 'Delivery Intelligence']) {
+      expect(screen.queryByRole('heading', { name })).not.toBeInTheDocument();
+    }
+    for (const read of [apiMock.getBoardKgAnalytics, apiMock.getCanonicalBoardCoverage, apiMock.getBoardFlowHealth,
+      apiMock.getSpecReadiness, apiMock.getPolicyResourceReadiness, apiMock.getBoardDeliveryForecast]) {
+      expect(read).not.toHaveBeenCalled();
+    }
+    expect(apiMock.getBoardAnalyticsEntities).toHaveBeenCalledTimes(1);
   });
 });
