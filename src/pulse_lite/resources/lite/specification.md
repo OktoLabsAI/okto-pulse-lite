@@ -33,7 +33,10 @@ with `action=start`. Verify Done with `pulse_next` before reporting the Spec fin
 Call `pulse_next` with `board_id`, `target_type: "spec"` and `target_id`.
 Read `validation_report.remaining_work`, the same pending work shown by
 **Check pending work** in the dashboard. Follow each entry's `instruction`,
-`source_ref`, `tool` and `fields` when present. To refresh just the report, call
+`source_ref`, `tool` and `fields` when present. Copy `arguments` when the report
+provides them and add the requested fields and a new `request_id`. For Spec
+planning, use this report to decide what to fix, then inspect `next_actions`
+to see if start is offered. To refresh just the report, call
 `pulse_transition` with `board_id`, `entity_ref: {"type":"spec","id":"<spec_id>"}`
 and `action: "validate"`. Omit `validation`, `expected_revision` and `request_id`
 for this read-only preview.
@@ -44,7 +47,7 @@ Edit the current Spec with `pulse_decision_save` if the decision needs a
 correction. Refresh the report after editing. Otherwise submit the resolution
 in the same `pulse_transition` call with `action: "validate"`:
 
-```json
+```json knowledge_resolutions
 {
   "knowledge_resolutions": [
     {"finding_id": "<id-from-knowledge-review>", "action": "supersede", "rationale": "Explain which prior decision this replaces and why."}
@@ -96,12 +99,13 @@ Read planning context with `pulse_read`, `target_type: "spec"` and
    `validation_report.spec_revision`. Inspect scope, requirements, rules,
    decisions, criteria, scenarios and applicable contracts. Read any relevant
    prior clarification via `profile: "questions"`.
-2. Verify that each material obligation has an implementing Task and a way
-   to show the expected result. Use the Spec detail's `cards` IDs and read
-   relevant Cards with `pulse_read`, `target_type: "card"`, `profile: "detail"`.
-   `result.spec_links` shows saved links. Check actual Task scope, shared
-   responsibilities and prerequisites that affect sequencing. Use the report's
-   `pending` and `remaining_work` for plan gaps. Trace verification through the
+2. Use `validation_report.review_scope` to trace obligations to responsible
+   Tasks and criteria to verification scenarios. Cross-check against Spec
+   detail. When a responsibility is split, unassigned, or requires checking
+   sequencing or Task scope, read that Card with `pulse_read`,
+   `target_type: "card"`, `profile: "detail"`. `result.spec_links` shows saved
+   links. If `review_scope.truncated` is true, use the Spec details and its
+   Card IDs to inspect the rest. Use `remaining_work` for plan gaps. Trace verification through the
    Spec's criteria and scenarios, including failure paths and boundaries where
    material. A link confirms a relationship. Read both ends to check what it
    covers. Tests are planned here. Execution evidence is recorded during delivery.
@@ -160,7 +164,8 @@ verification gap under Completeness.
 
 ### Submit and act on the findings
 
-Use `pulse_transition` with `action: "validate"`. Copy the latest
+Use `pulse_transition` with `action: "validate"`. Start from the report's
+`submission.arguments` when available. For a manual call, copy the latest
 `validation_report.transition_revision` into `expected_revision` and the
 entire `validation_report.planning_manifest` into
 `validation.expected_planning_manifest`. Use a new `request_id` for each new
@@ -183,7 +188,7 @@ Example `pulse_transition` submission for a Spec with a missing latency test.
 Replace the IDs, revision and entire manifest with values from your Spec and
 report. Use scores and justifications from your own review.
 
-```json
+```json pulse_transition
 {
   "board_id": "board-1",
   "entity_ref": {"type": "spec", "id": "spec-1"},
@@ -225,5 +230,4 @@ with just the current manifest inside `validation`.
 
 Confirm that `pulse_next` allows start. Call `pulse_transition` with
 `action: "start"`, the latest `transition_revision` as `expected_revision` and
-a new `request_id`. Then use `pulse_next` for `next_work`. Historical
-decomposition evaluations are readable with `pulse_read`, `profile: "evaluations"`.
+a new `request_id`. Then use `pulse_next` for `next_work`.

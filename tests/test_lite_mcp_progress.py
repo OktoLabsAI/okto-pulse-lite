@@ -147,13 +147,17 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert planning["metrics"]["validation"]["total"] == 1
             assert {
                 (item["source_ref"]["type"], item["source_ref"]["id"])
-                for item in planning["pending"] if item["kind"] != "transition_blocked"
+                for item in planning["validation_report"]["remaining_work"]
+                if item["action"] in {"link_business_rule_to_requirement", "link_task_to_requirement"}
             } == {
                 ("technical_requirement", "tr-second"), ("task", "unlinked"), ("functional_requirement", "fr-second"),
             }
-            assert planning["next_actions"][:2] == [
-                "link_business_rule_to_requirement", "link_task_to_requirement",
-            ]
+            assert "validate_spec" in planning["next_actions"]
+            assert all(item["kind"] == "transition_blocked" or item["next_action"] == "validate_spec"
+                       for item in planning["pending"])
+            technical = next(item for item in planning["validation_report"]["remaining_work"]
+                             if item["source_ref"]["id"] == "tr-second")
+            assert technical["arguments"]["target"] == {"type": "technical_requirement", "id": "tr-second"}
             assert "report_scenario_result" not in planning["next_actions"]
             orphan = (await guide("task", "unlinked")).structuredContent
             assert orphan["pending"][0]["kind"] == "task_requirement_link_required"
@@ -172,9 +176,9 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                     "id": "br-second", "title": "Save without losing state", "linked_requirements": ["fr-second"],
                 }]
                 await uow.commit()
-            still_missing = (await guide("spec", "second")).structuredContent["pending"]
+            still_missing = (await guide("spec", "second")).structuredContent["validation_report"]["remaining_work"]
             assert any(item["source_ref"] == {"type": "business_rule", "id": "br-second"}
-                       and item["next_action"] == "link_task_to_requirement" for item in still_missing)
+                       and item["action"] == "link_task_to_requirement" for item in still_missing)
             assert all(item["source_ref"]["type"] != "functional_requirement" for item in still_missing)
             version = snapshot["revision"]
             spec_revision = snapshot["spec_revision"]

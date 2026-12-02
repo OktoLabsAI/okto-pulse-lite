@@ -12,9 +12,9 @@ when a decision needs clarification. The Discovery guide contains an example.
 
 Example: call `pulse_next` with
 `{"board_id":"board-1","target_type":"spec","target_id":"spec-1","limit":10}`.
-Use the returned policy and blockers to choose the next change. Carry the
-current revision into an update. For an executable Task, use its
-`work.reporting` for the exact progress arguments and `work.resume` on
-resumption. Record checkpoints and Spec scenario evidence with
-`pulse_report_progress`. Before reporting the work finished, call
-`pulse_next` for your target and verify `completion.state` is `confirmed`.
+For a planning Spec, follow `validation_report.remaining_work`. For a started
+Spec, take `next_work` and follow the Execution guide. For a Task or Bug, use
+`work.reporting` and check `completion.state` with `pulse_next` before reporting
+completion. Read a guide when its workflow is relevant. A client without
+resource support can call `pulse_read` with `board_id`, `target_type: "resource"`
+and the guide URI as `target_id`.

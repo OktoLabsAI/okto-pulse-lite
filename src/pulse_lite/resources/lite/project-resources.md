@@ -1,5 +1,23 @@
 # Project resources
 
+Project resources are optional. When a diagram helps explain the design, save
+its editable Mermaid source with `pulse_resource_save`.
+
+```json pulse_resource_save
+{
+  "board_id": "board-1",
+  "scope_ref": {"type":"spec","id":"spec-1"},
+  "resource_type": "diagram",
+  "request_id": "architecture-1",
+  "patch": {"title":"Architecture","global_description":"The API writes to the data store."},
+  "content": [{"id":"services","title":"Service topology","format":"mermaid","adapter_payload":"architecture-beta\n  service api(server)[API]\n  service db(database)[Database]\n  api:R -- L:db"}]
+}
+```
+
+Preview the diagram in Architecture. To edit, copy the returned resource ID
+and revision into `resource_id` and `expected_revision`, and use a new request ID.
+Use `pulse_resource_save` for Knowledge Base content, HTML mockups and attachments.
+
 Use `pulse_read` with `target_type: context` for effective guidelines and the
 design system pin. Read linked catalog content with `target_type: design_system`
 and the Design System ID as `target_id`. Check `pinned_version` and
@@ -14,15 +32,10 @@ request ID. The `project` profile returns the edit revision. Adopt guidelines
 with the impact receipt and digest. A null design system link restores the
 snapshotted default.
 
-Use `pulse_resource_save` for KB, diagrams, HTML mockups and Card attachments.
-These resources are optional. Attach them when they clarify the work.
-Link new architecture diagrams to their parent with `format: "mermaid"` and
-Mermaid text as `adapter_payload`. Record decisions in the description and
-use the Architecture tab to preview Mermaid. The scoped `native` profile returns the revision
-and content reference, including for read-only architecture and mockup snapshots
-on Cards. Refresh Card snapshots through the native copy operations.
+## Additional REST operations
 
-Read the native architecture contract at
+The scoped `native` resource profile returns revisions and content references.
+For REST authoring, read the architecture contract at
 `GET /api/v1/boards/{board_id}/architecture/schema`. Validate a draft with
 `POST /api/v1/architecture/validate` before saving.
 

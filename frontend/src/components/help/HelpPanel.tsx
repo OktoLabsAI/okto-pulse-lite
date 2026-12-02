@@ -340,7 +340,7 @@ key, grant it board access and copy the **MCP config** for your AI tool.
 
 Go to **Ideations** and describe your idea. An agent can use \`pulse_discovery_save\`
 to capture it, \`pulse_spec_save\` to write a specification and \`pulse_card_save\`
-to create implementation and test work.
+for Tasks and \`pulse_scenario_save\` for tests in the Spec.
 
 #### Step 4 — Follow the active gates
 
@@ -477,7 +477,7 @@ Pulse Lite MCP Server (default port ${MCP_PORT})
     ↓ API key authentication
 Agent identity resolved → board access checked
     ↓
-19 tools for reading, authoring and progressing work
+20 tools for reading, authoring and progressing work
 \`\`\`
 
 ### Local setup
@@ -572,7 +572,7 @@ Click **"+ New Ideation"** in the Ideations tab and fill in:
 
 ### Ideation lifecycle
 
-**Draft ? Evaluate ? Done**
+**Draft → Evaluate → Done**
 
 - **Draft** is where you write and revise the idea.
 - **Evaluate** is where you assess ambiguity, complexity and feasibility.
@@ -754,16 +754,7 @@ Specs are derived from "done" ideations (small) or "done" refinements (medium/la
 
 ### Spec lifecycle
 
-\`draft\` → \`review\` → \`validated\` → \`in_progress\` → \`done\`
-
-- **Draft** — Write and iterate on the spec freely
-- **Review** — Submitted for review by the team or AI agent
-- **Approved** — Optional review outcome that also allows planning validation
-- **Validated** — Passes the Spec Validation Gate (see Validation Gates section)
-- **In Progress** — Tasks are being worked on
-- **Done** — All tasks complete + coverage checks pass
-
-Additional status: \`cancelled\`
+Draft → In Progress → Done. While in Draft, use **Validation → Check pending work** and resolve anything blocking start. When validation passes, start the Spec. A Spec may also be cancelled.
 
 ### Spec tabs
 
@@ -871,7 +862,7 @@ Tasks are created within a spec context. Each task links back to its parent spec
 
 If a governed completion decision fails for a normal Task or Bug, Pulse moves it from \`validation\` to **\`rejected\`**. Rejected means **rework is required**, not that the card is waiting for another evaluator. Its only manual exit is \`rejected\` → \`in_progress\`; after rework, a new execution report and Current technical traceability are required before returning to \`validation\`.
 
-Rejected is consequence-only: cards cannot be created, manually moved, or dragged into it. Test Cards keep their existing lifecycle and never receive Rejected.
+Rejected is consequence-only: cards cannot be created, manually moved, or dragged into it.
 
 Additional statuses: \`on_hold\`, \`cancelled\`
 
@@ -982,12 +973,9 @@ The \`spec_id\` is auto-resolved from the origin task.
 ### Bug workflow
 
 1. **Create** the Bug card and define its acceptance criteria for the correction.
-2. Link the original work with \`corrects\` and use or add a scenario that covers the failure case. A Test Card can coordinate separate test work.
+2. Link the original work with \`corrects\` and use or add a scenario that covers the failure case.
 3. Check the board's requirements and dependencies, then **move to \`in_progress\`**.
 4. Record the implementation and scenario results. Follow the board's validation and completion checks to **move to \`done\`**.
-
-For cross-Spec regression coverage, the **Amendment** tab still uses a bound
-Test Card and scenario with re-executable evidence.
 
 ### Severity levels
 
@@ -1025,7 +1013,7 @@ Click any board or entity in the overview to drill down. Breadcrumb navigation l
 - **Bug severity distribution** — Critical / Major / Minor breakdown
 - **Test coverage** — Acceptance criteria with linked test scenarios
 - **Rules coverage** — Functional requirements with linked business rules
-- **Triage time** — How quickly bugs get their first test task linked
+- **Triage time** — Time spent triaging a Bug
 - **Velocity** — Throughput and cycle time
 - **Validation gate metrics** — Spec and task validation pass/fail rates
 - **Agent performance** — Which agents are most active and effective
@@ -1076,7 +1064,7 @@ revision never silently changes a board or a Global Default.
 - Onboarding documentation
 - Decision records
 
-For board adoption and legacy metric history, see **Policy Governance**.
+See **Policy Governance** to adopt a guideline revision on a board.
 `,
     },
     {
@@ -1086,8 +1074,7 @@ For board adoption and legacy metric history, see **Policy Governance**.
       content: `
 ## Policy Governance — Semantic guidelines with auditable board behavior
 
-Guidelines provide context to people and agents. Published revisions can
-contain read-only legacy metric definitions and archived results.
+Guidelines provide context to people and agents through the revision selected for the board. Read effective guidelines from the Board context with \`pulse_read\`.
 
 ### Revisions and semantic versions
 
@@ -1102,13 +1089,9 @@ The current head is fenced against concurrent edits, and the server rejects a
 selected bump below the minimum required by the change. Use **Retire** or
 **Supersede** instead of deleting governed history.
 
-### Context and semantic metrics
+### Context
 
-A guideline can contain prose only. This **context-only** form is valid and
-helps people and agents without creating a scored policy gate. In Pulse Lite,
-the revision editor updates guideline text and displays existing custom metric
-definitions as read-only records. New text revisions carry forward existing
-definitions.
+Use guideline text to describe the desired practices and constraints. Configure assessment thresholds for Specs in Board Settings.
 
 ### Add to board, review impact and adopt
 
@@ -1121,10 +1104,7 @@ update, but is never adopted automatically.
 3. Generate a fresh preview if the revision or binding changed, then confirm.
 
 **Remove from board** stops future application while preserving revision, binding,
-Activity and KG lineage. Import accepts context-only v3 guideline packages and
-checks them before commit. A text import into an existing guideline carries
-forward its legacy metric definitions. Export includes those definitions for
-audit.
+Activity and KG lineage. The import preview shows which guideline revisions will be added.
 
 ### Archived assessments
 
@@ -1138,47 +1118,9 @@ Current evaluations use the entity's native assessment and validation checks.
       title: 'Semantic guideline metrics',
       icon: <ListChecks size={16} />,
       content: `
-## Semantic guideline metrics — History and board configuration
+## Assessment criteria and guidelines
 
-Review the definitions and results stored with historical revisions when a
-guideline already uses semantic metrics.
-
-### Historical assessment confidence
-
-Older assessments recorded a system-owned **Confidence** score from 0 to 100.
-It expresses how strongly the evidence supported the assessment.
-
-### Reading a historical metric
-
-Each custom metric contains:
-
-| Field | Purpose |
-|-------|---------|
-| **Title** | Human-readable quality being assessed |
-| **Description** | What the score communicates |
-| **Evaluation rubric** | Concrete meaning of low, medium, and high scores, including expected evidence |
-| **Evaluated entities** | One or more target entity types |
-| **Passing direction** | **Higher is better** (minimum) or **Lower is better** (maximum) |
-| **Default threshold** | Guideline-wide passing value from 0 to 100 |
-
-Metric order is preserved in every revision. The technical Metric ID and
-stable key support history, findings, and board overrides. The revision editor
-displays both alongside the rubric, targets and threshold.
-
-Good rubrics identify observable evidence and anchor score ranges. For example:
-"0–39: no user outcome is stated; 40–69: outcome exists but is not measurable;
-70–89: measurable outcome and acceptance evidence are present; 90–100:
-evidence also covers trade-offs and failure cases."
-
-### Context-only revisions
-
-A revision with no custom metrics remains available as context to all entities.
-It produces no scored metric result and creates no blocking behavior.
-
-### Revision and board history
-
-Legacy metric definitions and thresholds remain readable in their revision
-and board binding history. New guidelines provide prose, scope and tags.
+Guidelines supply practice and design context. Configure Spec thresholds in **Board Settings → Spec Validation**. Use **Check pending work** to inspect findings and scores for the current Spec.
 
 `,
     },
@@ -1215,13 +1157,13 @@ When \`require_task_validation\` is enabled in board settings, tasks must pass t
 | **Completeness** | How complete is the implementation | ≥ 80% |
 | **Drift** | How much did it deviate from the plan | ≤ 50% |
 
-Pass → task moves to \`done\`. An admitted failed validation or governed completion blocker → normal Task/Bug moves to \`rejected\` with one current causal feedback record. Rejected cards are executor work: move only to \`in_progress\`, address the feedback, record a new execution report and Current traceability, then submit a fresh handoff to \`validation\`. Test Cards are unchanged and never enter Rejected.
+Pass → task moves to \`done\`. An admitted failed validation or governed completion blocker → normal Task/Bug moves to \`rejected\` with one current causal feedback record. Rejected cards are executor work: move only to \`in_progress\`, address the feedback, record a new execution report and Current traceability, then submit a fresh handoff to \`validation\`.
 
 ### Task → In Progress gates
 
 | Rule | What it checks |
 |------|---------------|
-| **Test scenario coverage** | Every test scenario has at least one linked task card |
+| **Test scenario coverage** | Applicable acceptance criteria have verification scenarios in the Spec |
 | **Business rules coverage** | Every functional requirement has at least one linked business rule |
 | **TR coverage** | Every technical requirement links to a task card |
 
@@ -1234,8 +1176,7 @@ Pass → task moves to \`done\`. An admitted failed validation or governed compl
 ### Bug → In Progress gates
 
 Bug starts follow the applicable board settings and work dependencies. Record
-the Bug's own criteria and link the original work with \`corrects\`. Test Cards
-remain available for separate test work and cross-Spec regression coverage.
+the Bug's own criteria and link the original work with \`corrects\`. Save regression scenarios in the Spec and record their results during delivery.
 
 ### Test Evidence Gate (NC-9)
 
@@ -1376,17 +1317,6 @@ A schema incompatibility makes the affected graph operation unavailable. Health 
 
 The public KG maintenance CLI has been removed. Project knowledge queries and semantic consolidation retain their existing authorization.
 
-### Cognitive consolidation (KG-03)
-
-Structural nodes (Decision, Requirement, TestScenario…) are re-derivable mechanically from the board. **Cognitive knowledge is not** — judgement relations between decisions (\`supersedes\` / \`depends_on\` / \`contradicts\`), learnings, and alternatives need an agent (or human) to re-derive them. The KG tracks this as a per-generation **ledger of cognitive consolidation items**:
-
-- After a rebuild, every consolidable artifact (spec, decision, refinement, task, test, bug) gets a \`pending\` item
-- Historical consolidation records are available in KG Health. Review current decisions and conflicts during Spec validation.
-- The **KG Health → Cognitive Pending** panel shows per-status counts and the item list for the current generation
-- Promising insights can become **candidate decisions**, reviewed and promoted to formal spec decisions (or dismissed) from the candidate-decisions panel
-
-The zero-orphan **connectivity guard** validates every commit: new nodes must arrive connected (provenance \`belongs_to\` for deterministic writers; strict judgement-edge pairs for cognitive writers), so the graph never accumulates orphans.
-
 ### Authored Learning capture
 
 Learning content is authored explicitly when closing a Bug. The capture records its source and provenance, follows the Board's closeout policy, and remains subject to delivery evidence, permissions and review gates. Recording a capture does not grant authority to approve the Bug.
@@ -1397,13 +1327,11 @@ These workflows do not require a server-side LLM configuration. Health reports a
 
 ### AI agent integration
 
-Use \`pulse_knowledge_search\` for canonical graph knowledge and effective entity resources in the Lite MCP catalog. Use \`pulse_knowledge_propose\` to submit a knowledge proposal with its source and scope.
+Use \`pulse_knowledge_search\` for canonical graph knowledge and effective entity resources in the Lite MCP catalog. Use \`pulse_knowledge_cypher\` for read-only graph queries within one board and \`pulse_knowledge_propose\` to submit a proposal with its source and scope.
 
 **Native queries.** Discovery provides the interactive search. Assigned agents can use \`POST /api/v1/kg/query/global\` for native cross-Board digest search with a graph layer. The Board KG REST API retains decision history, contradictions, similar decisions, constraint context, supersedence, Bug learnings, alternatives, related context, read-only Cypher, natural and reflective queries, and grounding checks.
 
-**Consolidation.** Start with \`POST /api/v1/kg/boards/{board_id}/consolidation/sessions\`. Use the session routes to add node or edge candidates, find similar nodes, propose reconciliation, and commit or abort.
-
-**Cognitive ledger.** List items with \`GET /api/v1/kg/boards/{board_id}/cognitive-pending/items\`. Update status through the generation-specific item route using the same ledger rules shown above.
+**Review decisions during Spec validation.** Compare the current decision with the cited source. Edit the Spec or record a reasoned resolution in the same validation report. Pulse projects the accepted relation into the graph.
 
 **Observe.** KG Health and \`GET /api/v1/kg/health/profile\` report component availability and limitations.
 `,
@@ -1436,15 +1364,13 @@ These flags bypass specific coverage checks for the entire board:
 | Setting | Default | Description |
 |---------|---------|-------------|
 | \`require_task_validation\` | true | Enable the validation column on the Kanban board |
-| \`min_confidence\` | 70 | Minimum confidence score to pass (0–100) |
-| \`min_completeness\` | 80 | Minimum completeness score to pass (0–100) |
-| \`max_drift\` | 50 | Maximum drift score allowed (0–100) |
+| \`min_confidence\` | 90 | Minimum confidence score to pass (0–100) |
+| \`min_completeness\` | 90 | Minimum completeness score to pass (0–100) |
+| \`max_drift\` | 7 | Maximum drift score allowed (0–100) |
 
-### Other settings
+### Spec Validation thresholds
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| \`max_scenarios_per_card\` | 3 | Maximum test scenarios linked to a Test Card. Board Config offers 1–10. |
+Open **Board Settings → Board Config → Spec Validation** for the current board or **Global Default** for future boards. The installation defaults are minimum Confidence 90, Clarity 85, Assertiveness 90, Decidability 90 and Planning Completeness 95, plus maximum Ambiguity 7. Each dimension meets its own threshold.
 
 ### Per-spec overrides
 
@@ -1458,25 +1384,11 @@ Individual specs can override board-level settings. Toggle the skip flags direct
       content: `
 ## Requirement lint — Edition-based advisory findings
 
-Requirement lint is evaluated when a Spec enters Validation. It is available in **Spec → Validation → Requirement lint** and is read-only in the UI: an external agent evaluates the current edition and submits the result to Pulse. Pulse stores and verifies the submitted evidence; Community does not perform repository investigation or run cognition on the user's machine.
-
-### Reading the result
-
-The headline is a **finding count**, not a percentage or approval score:
-
-- **Findings** — issues reported by the configured ruleset.
-- **Evaluated rules** — rules that applied to the current Spec input.
-- **Lower is better** — zero means the ruleset found no issue in that run.
-
-Findings carry severity, category, a precise anchor and suggested remediation. Expand **Pinpoint findings** to locate the affected field or structured child. Expand **Previous results** to review earlier evaluations.
-
-### Current and Previous
-
-The result submitted for the active validation edition appears as **Current**. When the Spec returns to Draft, Current clears and that result moves to **Previous**. The next entry into Validation requires a new result. Editing technical fields within an edition does not change that Current/Previous placement.
+Pulse runs requirement lint automatically when you check or submit Spec validation. Open **Spec → Validation → Requirement lint** to see the findings and which requirements or criteria they reference.
 
 ### Advisory authority
 
-An accepted requirement-lint result for the current edition is required to continue. The finding count and severity remain advisory: **zero findings does not authorize a transition**, and one or more findings do not block by count or severity. **Checklist** and **Spec Validation** remain independent controls in the Validation workspace.
+Finding count and severity are advisory. Check **Validation → Check pending work** for items that block start under the current Board policy.
 
 Use lint findings to improve the Spec before formal validation; use the authoritative controls to determine whether the Spec may advance.
 `,
@@ -1543,7 +1455,7 @@ Use the Checklist panel to inspect or execute checklist items. Pulse Lite applie
 
 ### Defaults
 
-When a new Global Default version omits this field, it inherits the active template's mode. If no value exists — including historical templates — the forward default is **Advisory**. New boards snapshot the selected mode from the active Global Default; existing boards are never changed retroactively. Legacy boards that predate checklist governance keep their effective **Off** compatibility behavior until explicitly configured.
+New boards use the active Global Default's checklist mode. When no mode is configured, they use **Advisory**. Set the mode for a specific board in **Board Config**.
 `,
     },
   ];

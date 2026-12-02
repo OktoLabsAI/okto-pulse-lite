@@ -95,20 +95,17 @@
       "properties": {
         "schema_version": {
           "type": "string",
-          "const": "verification-report/v1",
-          "title": "Schema Version"
+          "const": "verification-report/v1"
         },
         "report_id": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Report Id"
+          "pattern": "\\S"
         },
         "observed_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Observed At"
+          "format": "date-time"
         },
         "sources": {
           "items": {
@@ -116,8 +113,7 @@
           },
           "type": "array",
           "maxItems": 20,
-          "minItems": 1,
-          "title": "Sources"
+          "minItems": 1
         },
         "observations": {
           "items": {
@@ -125,15 +121,13 @@
           },
           "type": "array",
           "maxItems": 100,
-          "minItems": 1,
-          "title": "Observations"
+          "minItems": 1
         },
         "conclusion": {
           "type": "string",
           "maxLength": 8192,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Conclusion"
+          "pattern": "\\S"
         },
         "result": {
           "type": "string",
@@ -143,13 +137,11 @@
             "inconclusive",
             "aborted",
             "unavailable"
-          ],
-          "title": "Result"
+          ]
         },
         "method": {
           "type": "string",
-          "const": "demonstration",
-          "title": "Method"
+          "const": "demonstration"
         },
         "procedure": {
           "$ref": "#/$defs/VersionedVerificationObject"
@@ -171,27 +163,23 @@
         "method",
         "procedure",
         "environment"
-      ],
-      "title": "DemonstrationReport"
+      ]
     },
     "InspectionReport": {
       "properties": {
         "schema_version": {
           "type": "string",
-          "const": "verification-report/v1",
-          "title": "Schema Version"
+          "const": "verification-report/v1"
         },
         "report_id": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Report Id"
+          "pattern": "\\S"
         },
         "observed_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Observed At"
+          "format": "date-time"
         },
         "sources": {
           "items": {
@@ -199,8 +187,7 @@
           },
           "type": "array",
           "maxItems": 20,
-          "minItems": 1,
-          "title": "Sources"
+          "minItems": 1
         },
         "observations": {
           "items": {
@@ -208,15 +195,13 @@
           },
           "type": "array",
           "maxItems": 100,
-          "minItems": 1,
-          "title": "Observations"
+          "minItems": 1
         },
         "conclusion": {
           "type": "string",
           "maxLength": 8192,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Conclusion"
+          "pattern": "\\S"
         },
         "result": {
           "type": "string",
@@ -226,13 +211,11 @@
             "inconclusive",
             "aborted",
             "unavailable"
-          ],
-          "title": "Result"
+          ]
         },
         "method": {
           "type": "string",
-          "const": "inspection",
-          "title": "Method"
+          "const": "inspection"
         },
         "inspection_procedure": {
           "$ref": "#/$defs/VersionedVerificationObject"
@@ -250,8 +233,7 @@
         "result",
         "method",
         "inspection_procedure"
-      ],
-      "title": "InspectionReport"
+      ]
     },
     "LiteError": {
       "type": "object",
@@ -290,20 +272,17 @@
       "properties": {
         "schema_version": {
           "type": "string",
-          "const": "verification-report/v1",
-          "title": "Schema Version"
+          "const": "verification-report/v1"
         },
         "report_id": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Report Id"
+          "pattern": "\\S"
         },
         "observed_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Observed At"
+          "format": "date-time"
         },
         "sources": {
           "items": {
@@ -311,8 +290,7 @@
           },
           "type": "array",
           "maxItems": 20,
-          "minItems": 1,
-          "title": "Sources"
+          "minItems": 1
         },
         "observations": {
           "items": {
@@ -320,15 +298,13 @@
           },
           "type": "array",
           "maxItems": 100,
-          "minItems": 1,
-          "title": "Observations"
+          "minItems": 1
         },
         "conclusion": {
           "type": "string",
           "maxLength": 8192,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Conclusion"
+          "pattern": "\\S"
         },
         "result": {
           "type": "string",
@@ -338,27 +314,23 @@
             "inconclusive",
             "aborted",
             "unavailable"
-          ],
-          "title": "Result"
+          ]
         },
         "method": {
           "type": "string",
-          "const": "static_analysis",
-          "title": "Method"
+          "const": "static_analysis"
         },
         "tool_name": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Tool Name"
+          "pattern": "\\S"
         },
         "tool_version": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Tool Version"
+          "pattern": "\\S"
         },
         "rules": {
           "items": {
@@ -366,8 +338,7 @@
           },
           "type": "array",
           "maxItems": 100,
-          "minItems": 1,
-          "title": "Rules"
+          "minItems": 1
         },
         "configuration": {
           "$ref": "#/$defs/VersionedVerificationObject"
@@ -381,16 +352,14 @@
           },
           "type": "array",
           "maxItems": 100,
-          "minItems": 1,
-          "title": "Analyzed Scope"
+          "minItems": 1
         },
         "findings": {
           "items": {
             "$ref": "#/$defs/VerificationFinding"
           },
           "type": "array",
-          "maxItems": 100,
-          "title": "Findings"
+          "maxItems": 100
         }
       },
       "additionalProperties": false,
@@ -410,8 +379,7 @@
         "configuration",
         "analyzed_scope",
         "findings"
-      ],
-      "title": "StaticAnalysisReport"
+      ]
     },
     "TestCompanionSourceRevision": {
       "properties": {
@@ -420,18 +388,15 @@
           "enum": [
             "core",
             "community"
-          ],
-          "title": "Role"
+          ]
         },
         "source_ref": {
           "type": "string",
-          "minLength": 1,
-          "title": "Source Ref"
+          "minLength": 1
         },
         "revision": {
           "type": "string",
-          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
-          "title": "Revision"
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
         }
       },
       "additionalProperties": false,
@@ -441,29 +406,22 @@
         "source_ref",
         "revision"
       ],
-      "title": "TestCompanionSourceRevision",
       "description": "A second immutable checkout exercised by a locally authorized runner."
     },
     "TestEvidenceAssertionV2": {
       "properties": {
         "name": {
           "type": "string",
-          "minLength": 1,
-          "title": "Name"
+          "minLength": 1
         },
-        "expected": {
-          "title": "Expected"
-        },
-        "observed": {
-          "title": "Observed"
-        },
+        "expected": {},
+        "observed": {},
         "status": {
           "type": "string",
           "enum": [
             "passed",
             "failed"
-          ],
-          "title": "Status"
+          ]
         },
         "message": {
           "anyOf": [
@@ -473,8 +431,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Message"
+          ]
         }
       },
       "additionalProperties": false,
@@ -485,30 +442,25 @@
         "observed",
         "status"
       ],
-      "title": "TestEvidenceAssertionV2",
       "description": "One machine-checkable assertion observed during a product execution."
     },
     "TestEvidenceProvenanceV2": {
       "properties": {
         "producer": {
           "type": "string",
-          "minLength": 1,
-          "title": "Producer"
+          "minLength": 1
         },
         "producer_version": {
           "type": "string",
-          "minLength": 1,
-          "title": "Producer Version"
+          "minLength": 1
         },
         "adapter": {
           "type": "string",
-          "minLength": 1,
-          "title": "Adapter"
+          "minLength": 1
         },
         "environment": {
           "type": "string",
-          "minLength": 1,
-          "title": "Environment"
+          "minLength": 1
         }
       },
       "additionalProperties": false,
@@ -519,7 +471,6 @@
         "adapter",
         "environment"
       ],
-      "title": "TestEvidenceProvenanceV2",
       "description": "Identity of the Community adapter that produced an attestation."
     },
     "TestExecutionAttestationV2": {
@@ -527,53 +478,44 @@
         "schema_version": {
           "type": "integer",
           "const": 2,
-          "title": "Schema Version",
           "default": 2
         },
         "run_id": {
           "type": "string",
-          "minLength": 1,
-          "title": "Run Id"
+          "minLength": 1
         },
         "executed_at": {
           "type": "string",
-          "minLength": 1,
-          "title": "Executed At"
+          "minLength": 1
         },
         "scenario_id": {
           "type": "string",
-          "minLength": 1,
-          "title": "Scenario Id"
+          "minLength": 1
         },
         "scenario_sha256": {
           "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$",
-          "title": "Scenario Sha256"
+          "pattern": "^sha256:[0-9a-f]{64}$"
         },
         "outcome": {
           "type": "string",
           "enum": [
             "passed",
             "failed"
-          ],
-          "title": "Outcome"
+          ]
         },
         "product_runtime_exercised": {
-          "type": "boolean",
-          "title": "Product Runtime Exercised"
+          "type": "boolean"
         },
         "manifest_sha256": {
           "type": "string",
-          "minLength": 1,
-          "title": "Manifest Sha256"
+          "minLength": 1
         },
         "assertions": {
           "items": {
             "$ref": "#/$defs/TestEvidenceAssertionV2"
           },
           "type": "array",
-          "minItems": 1,
-          "title": "Assertions"
+          "minItems": 1
         },
         "provenance": {
           "$ref": "#/$defs/TestEvidenceProvenanceV2"
@@ -590,8 +532,7 @@
         },
         "attestation_sha256": {
           "type": "string",
-          "minLength": 1,
-          "title": "Attestation Sha256"
+          "minLength": 1
         }
       },
       "additionalProperties": false,
@@ -608,25 +549,21 @@
         "provenance",
         "attestation_sha256"
       ],
-      "title": "TestExecutionAttestationV2",
       "description": "Evidence V2 result emitted after exercising the real product runtime.\n\nThe CORE owns this transport-neutral contract and its pure verification\nrules.  Reading/running the manifest belongs to a concrete Community\nadapter; the adapter binds that execution to this payload with the manifest\ndigest and the deterministic ``attestation_sha256``."
     },
     "TestExecutionBasis": {
       "properties": {
         "source_ref": {
           "type": "string",
-          "minLength": 1,
-          "title": "Source Ref"
+          "minLength": 1
         },
         "revision": {
           "type": "string",
-          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
-          "title": "Revision"
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
         },
         "runner_ref": {
           "type": "string",
-          "minLength": 1,
-          "title": "Runner Ref"
+          "minLength": 1
         },
         "test_ids": {
           "items": {
@@ -634,8 +571,7 @@
           },
           "type": "array",
           "maxItems": 100,
-          "minItems": 1,
-          "title": "Test Ids"
+          "minItems": 1
         },
         "companion_sources": {
           "anyOf": [
@@ -650,8 +586,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Companion Sources"
+          ]
         }
       },
       "additionalProperties": false,
@@ -662,18 +597,15 @@
         "runner_ref",
         "test_ids"
       ],
-      "title": "TestExecutionBasis",
       "description": "Observed immutable source used by an authenticated external test run."
     },
     "TestScenario": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "linked_criteria": {
           "anyOf": [
@@ -686,8 +618,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Criteria"
+          ]
         },
         "scenario_type": {
           "type": "string",
@@ -698,7 +629,6 @@
             "manual",
             "negative"
           ],
-          "title": "Scenario Type",
           "description": "Scenario kind: unit, integration, e2e, manual, or negative. Use negative for invalid, forbidden, or denial paths that the product is expected to reject.",
           "default": "integration"
         },
@@ -716,22 +646,18 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Verification Method"
+          ]
         },
         "given": {
           "type": "string",
-          "title": "Given",
           "default": ""
         },
         "when": {
           "type": "string",
-          "title": "When",
           "default": ""
         },
         "then": {
           "type": "string",
-          "title": "Then",
           "default": ""
         },
         "notes": {
@@ -742,8 +668,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Notes"
+          ]
         },
         "status": {
           "$ref": "#/$defs/TestScenarioStatus",
@@ -760,8 +685,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Task Ids"
+          ]
         },
         "evidence": {
           "anyOf": [
@@ -780,7 +704,6 @@
         "id",
         "title"
       ],
-      "title": "TestScenario",
       "description": "Current scenario projection and authored payload vocabulary."
     },
     "TestScenarioEvidence": {
@@ -811,8 +734,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Verification Report"
+          ]
         },
         "verification_context": {
           "anyOf": [
@@ -832,8 +754,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Report Author Id"
+          ]
         },
         "scenario_sha256": {
           "anyOf": [
@@ -843,8 +764,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Scenario Sha256"
+          ]
         },
         "test_file_path": {
           "anyOf": [
@@ -854,8 +774,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Test File Path"
+          ]
         },
         "test_function": {
           "anyOf": [
@@ -865,8 +784,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Test Function"
+          ]
         },
         "last_run_at": {
           "anyOf": [
@@ -876,8 +794,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Last Run At"
+          ]
         },
         "test_run_id": {
           "anyOf": [
@@ -887,8 +804,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Test Run Id"
+          ]
         },
         "output_snippet": {
           "anyOf": [
@@ -898,8 +814,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Output Snippet"
+          ]
         },
         "evidence_class": {
           "anyOf": [
@@ -909,8 +824,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Evidence Class"
+          ]
         },
         "replay_command": {
           "anyOf": [
@@ -920,8 +834,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Replay Command"
+          ]
         },
         "manifest_ref": {
           "anyOf": [
@@ -931,8 +844,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Manifest Ref"
+          ]
         },
         "execution_attestation": {
           "anyOf": [
@@ -952,8 +864,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Execution Receipt"
+          ]
         },
         "manual_checklist_ref": {
           "anyOf": [
@@ -963,8 +874,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Manual Checklist Ref"
+          ]
         },
         "expected_output_snapshot": {
           "anyOf": [
@@ -974,8 +884,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Expected Output Snapshot"
+          ]
         },
         "replay_should_exist": {
           "anyOf": [
@@ -985,8 +894,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Replay Should Exist"
+          ]
         },
         "non_replayable_justification": {
           "anyOf": [
@@ -996,13 +904,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Non Replayable Justification"
+          ]
         }
       },
       "additionalProperties": false,
       "type": "object",
-      "title": "TestScenarioEvidence",
       "description": "Current execution or observation evidence; admission remains governed."
     },
     "TestScenarioStatus": {
@@ -1014,7 +920,6 @@
         "passed",
         "failed"
       ],
-      "title": "TestScenarioStatus",
       "description": "Operational lifecycle status of one executable test scenario."
     },
     "VerificationContext": {
@@ -1023,46 +928,39 @@
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Board Id"
+          "pattern": "\\S"
         },
         "spec_id": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Spec Id"
+          "pattern": "\\S"
         },
         "spec_edition": {
           "type": "integer",
           "maximum": 9.223372036854776e+18,
-          "minimum": 1.0,
-          "title": "Spec Edition"
+          "minimum": 1.0
         },
         "scenario_id": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Scenario Id"
+          "pattern": "\\S"
         },
         "contract_version": {
           "type": "string",
           "const": "verification-context/v1",
-          "title": "Contract Version",
           "default": "verification-context/v1"
         },
         "reservation_id": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Reservation Id"
+          "pattern": "\\S"
         },
         "scenario_sha256": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "title": "Scenario Sha256"
+          "pattern": "^[0-9a-f]{64}$"
         },
         "verification_method": {
           "type": "string",
@@ -1071,20 +969,17 @@
             "static_analysis",
             "inspection",
             "demonstration"
-          ],
-          "title": "Verification Method"
+          ]
         },
         "generation": {
           "type": "integer",
           "maximum": 9.223372036854776e+18,
-          "minimum": 1.0,
-          "title": "Generation"
+          "minimum": 1.0
         },
         "ordinal": {
           "type": "integer",
           "maximum": 9.223372036854776e+18,
-          "minimum": 1.0,
-          "title": "Ordinal"
+          "minimum": 1.0
         }
       },
       "additionalProperties": false,
@@ -1100,7 +995,6 @@
         "generation",
         "ordinal"
       ],
-      "title": "VerificationContext",
       "description": "Server reservation identity included in the authenticated evidence hash."
     },
     "VerificationFinding": {
@@ -1109,29 +1003,25 @@
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Finding Id"
+          "pattern": "\\S"
         },
         "rule_id": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Rule Id"
+          "pattern": "\\S"
         },
         "location": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Location"
+          "pattern": "\\S"
         },
         "description": {
           "type": "string",
           "maxLength": 8192,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Description"
+          "pattern": "\\S"
         },
         "severity": {
           "type": "string",
@@ -1139,8 +1029,7 @@
             "info",
             "warning",
             "error"
-          ],
-          "title": "Severity"
+          ]
         }
       },
       "additionalProperties": false,
@@ -1151,8 +1040,7 @@
         "location",
         "description",
         "severity"
-      ],
-      "title": "VerificationFinding"
+      ]
     },
     "VerificationObservation": {
       "properties": {
@@ -1160,36 +1048,31 @@
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Observation Id"
+          "pattern": "\\S"
         },
         "criterion_id": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Criterion Id"
+          "pattern": "\\S"
         },
         "observation_ref": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Observation Ref"
+          "pattern": "\\S"
         },
         "expected": {
           "type": "string",
           "maxLength": 8192,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Expected"
+          "pattern": "\\S"
         },
         "observed": {
           "type": "string",
           "maxLength": 8192,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Observed"
+          "pattern": "\\S"
         },
         "outcome": {
           "type": "string",
@@ -1199,8 +1082,7 @@
             "inconclusive",
             "aborted",
             "unavailable"
-          ],
-          "title": "Outcome"
+          ]
         }
       },
       "additionalProperties": false,
@@ -1212,8 +1094,7 @@
         "expected",
         "observed",
         "outcome"
-      ],
-      "title": "VerificationObservation"
+      ]
     },
     "VersionedVerificationObject": {
       "properties": {
@@ -1221,20 +1102,17 @@
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Reference"
+          "pattern": "\\S"
         },
         "revision": {
           "type": "string",
           "maxLength": 2048,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Revision"
+          "pattern": "\\S"
         },
         "sha256": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "title": "Sha256"
+          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "additionalProperties": false,
@@ -1243,8 +1121,7 @@
         "reference",
         "revision",
         "sha256"
-      ],
-      "title": "VersionedVerificationObject"
+      ]
     }
   }
 }

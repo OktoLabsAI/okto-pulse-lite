@@ -78,16 +78,13 @@
     "ChoiceOption": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "label": {
-          "type": "string",
-          "title": "Label"
+          "type": "string"
         },
         "recommended": {
           "type": "boolean",
-          "title": "Recommended",
           "default": false
         },
         "tradeoff": {
@@ -98,8 +95,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Tradeoff"
+          ]
         }
       },
       "type": "object",
@@ -107,25 +103,21 @@
         "id",
         "label"
       ],
-      "title": "ChoiceOption",
       "description": "A single option in a choice board."
     },
     "ChoiceResponse": {
       "properties": {
         "responder_id": {
-          "type": "string",
-          "title": "Responder Id"
+          "type": "string"
         },
         "responder_name": {
-          "type": "string",
-          "title": "Responder Name"
+          "type": "string"
         },
         "selected": {
           "items": {
             "type": "string"
           },
           "type": "array",
-          "title": "Selected",
           "default": []
         },
         "free_text": {
@@ -136,8 +128,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Free Text"
+          ]
         }
       },
       "type": "object",
@@ -145,30 +136,24 @@
         "responder_id",
         "responder_name"
       ],
-      "title": "ChoiceResponse",
       "description": "A response to a choice board."
     },
     "CommentResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "card_id": {
-          "type": "string",
-          "title": "Card Id"
+          "type": "string"
         },
         "content": {
-          "type": "string",
-          "title": "Content"
+          "type": "string"
         },
         "author_id": {
-          "type": "string",
-          "title": "Author Id"
+          "type": "string"
         },
         "comment_type": {
           "type": "string",
-          "title": "Comment Type",
           "default": "text"
         },
         "choices": {
@@ -182,8 +167,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Choices"
+          ]
         },
         "responses": {
           "anyOf": [
@@ -196,23 +180,19 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Responses"
+          ]
         },
         "allow_free_text": {
           "type": "boolean",
-          "title": "Allow Free Text",
           "default": false
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         }
       },
       "type": "object",
@@ -224,22 +204,18 @@
         "created_at",
         "updated_at"
       ],
-      "title": "CommentResponse",
       "description": "Schema for comment response."
     },
     "IdeationQAChoiceOption": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "label": {
-          "type": "string",
-          "title": "Label"
+          "type": "string"
         },
         "recommended": {
           "type": "boolean",
-          "title": "Recommended",
           "default": false
         },
         "tradeoff": {
@@ -250,8 +226,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Tradeoff"
+          ]
         }
       },
       "type": "object",
@@ -259,26 +234,21 @@
         "id",
         "label"
       ],
-      "title": "IdeationQAChoiceOption",
       "description": "A single option in an ideation Q&A choice question."
     },
     "IdeationQAResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "ideation_id": {
-          "type": "string",
-          "title": "Ideation Id"
+          "type": "string"
         },
         "question": {
-          "type": "string",
-          "title": "Question"
+          "type": "string"
         },
         "question_type": {
           "type": "string",
-          "title": "Question Type",
           "default": "text"
         },
         "choices": {
@@ -292,12 +262,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Choices"
+          ]
         },
         "allow_free_text": {
           "type": "boolean",
-          "title": "Allow Free Text",
           "default": false
         },
         "answer": {
@@ -308,8 +276,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answer"
+          ]
         },
         "selected": {
           "anyOf": [
@@ -322,12 +289,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Selected"
+          ]
         },
         "asked_by": {
-          "type": "string",
-          "title": "Asked By"
+          "type": "string"
         },
         "answered_by": {
           "anyOf": [
@@ -337,13 +302,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered By"
+          ]
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "answered_at": {
           "anyOf": [
@@ -354,8 +317,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered At"
+          ]
         }
       },
       "type": "object",
@@ -369,7 +331,6 @@
         "created_at",
         "answered_at"
       ],
-      "title": "IdeationQAResponse",
       "description": "Schema for ideation Q&A response."
     },
     "LiteError": {
@@ -408,16 +369,13 @@
     "QAResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "card_id": {
-          "type": "string",
-          "title": "Card Id"
+          "type": "string"
         },
         "question": {
-          "type": "string",
-          "title": "Question"
+          "type": "string"
         },
         "answer": {
           "anyOf": [
@@ -427,12 +385,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answer"
+          ]
         },
         "asked_by": {
-          "type": "string",
-          "title": "Asked By"
+          "type": "string"
         },
         "answered_by": {
           "anyOf": [
@@ -442,13 +398,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered By"
+          ]
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "answered_at": {
           "anyOf": [
@@ -459,8 +413,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered At"
+          ]
         }
       },
       "type": "object",
@@ -474,22 +427,18 @@
         "created_at",
         "answered_at"
       ],
-      "title": "QAResponse",
       "description": "Schema for Q&A response."
     },
     "RefinementQAChoiceOption": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "label": {
-          "type": "string",
-          "title": "Label"
+          "type": "string"
         },
         "recommended": {
           "type": "boolean",
-          "title": "Recommended",
           "default": false
         },
         "tradeoff": {
@@ -500,8 +449,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Tradeoff"
+          ]
         }
       },
       "type": "object",
@@ -509,26 +457,21 @@
         "id",
         "label"
       ],
-      "title": "RefinementQAChoiceOption",
       "description": "A single option in a refinement Q&A choice question."
     },
     "RefinementQAResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "refinement_id": {
-          "type": "string",
-          "title": "Refinement Id"
+          "type": "string"
         },
         "question": {
-          "type": "string",
-          "title": "Question"
+          "type": "string"
         },
         "question_type": {
           "type": "string",
-          "title": "Question Type",
           "default": "text"
         },
         "choices": {
@@ -542,12 +485,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Choices"
+          ]
         },
         "allow_free_text": {
           "type": "boolean",
-          "title": "Allow Free Text",
           "default": false
         },
         "answer": {
@@ -558,8 +499,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answer"
+          ]
         },
         "selected": {
           "anyOf": [
@@ -572,12 +512,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Selected"
+          ]
         },
         "asked_by": {
-          "type": "string",
-          "title": "Asked By"
+          "type": "string"
         },
         "answered_by": {
           "anyOf": [
@@ -587,13 +525,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered By"
+          ]
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "answered_at": {
           "anyOf": [
@@ -604,8 +540,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered At"
+          ]
         }
       },
       "type": "object",
@@ -619,22 +554,18 @@
         "created_at",
         "answered_at"
       ],
-      "title": "RefinementQAResponse",
       "description": "Schema for refinement Q&A response."
     },
     "SpecQAChoiceOption": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "label": {
-          "type": "string",
-          "title": "Label"
+          "type": "string"
         },
         "recommended": {
           "type": "boolean",
-          "title": "Recommended",
           "default": false
         },
         "tradeoff": {
@@ -645,8 +576,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Tradeoff"
+          ]
         }
       },
       "type": "object",
@@ -654,26 +584,21 @@
         "id",
         "label"
       ],
-      "title": "SpecQAChoiceOption",
       "description": "A single option in a spec Q&A choice question."
     },
     "SpecQAResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "spec_id": {
-          "type": "string",
-          "title": "Spec Id"
+          "type": "string"
         },
         "question": {
-          "type": "string",
-          "title": "Question"
+          "type": "string"
         },
         "question_type": {
           "type": "string",
-          "title": "Question Type",
           "default": "text"
         },
         "choices": {
@@ -687,12 +612,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Choices"
+          ]
         },
         "allow_free_text": {
           "type": "boolean",
-          "title": "Allow Free Text",
           "default": false
         },
         "answer": {
@@ -703,8 +626,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answer"
+          ]
         },
         "selected": {
           "anyOf": [
@@ -717,12 +639,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Selected"
+          ]
         },
         "asked_by": {
-          "type": "string",
-          "title": "Asked By"
+          "type": "string"
         },
         "answered_by": {
           "anyOf": [
@@ -732,13 +652,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered By"
+          ]
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "answered_at": {
           "anyOf": [
@@ -749,8 +667,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered At"
+          ]
         }
       },
       "type": "object",
@@ -764,7 +681,6 @@
         "created_at",
         "answered_at"
       ],
-      "title": "SpecQAResponse",
       "description": "Schema for spec Q&A response."
     }
   }

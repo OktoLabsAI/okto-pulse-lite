@@ -1,11 +1,8 @@
 # Progress
 
-Call `pulse_next` for the Spec to pick executable work. Call it for the
-Task or Bug before starting or resuming. `work` contains prerequisites,
-requirements, decisions, criteria and Spec scenarios. `work.resume` shows the
-latest checkpoint, outstanding work, recovery information and accumulated
-file impact. Check that the workspace or revision is accessible before
-continuing. After every report, use `next` to see the current pending items.
+Use the current Task or Bug's `work.reporting`. On resumption, verify the
+workspace or revision identified by `work.resume`. Each progress write
+returns `next` with the updated revisions and pending items.
 
 ## Save work you can resume
 
@@ -19,7 +16,7 @@ Copy `work.reporting.arguments` from the latest `pulse_next`. Add a unique
 `request_id`. Reuse it only to retry the same payload. In both examples below,
 replace IDs and revisions with the actual values from the current response.
 
-```json
+```json pulse_report_progress
 {
   "board_id": "board-a",
   "card_id": "task-a",
@@ -75,7 +72,7 @@ Here is a complete example for an `inspection` scenario. Replace the sample
 timestamps, hashes, references and observations with real findings from the
 current implementation.
 
-```json
+```json pulse_report_progress
 {
   "board_id": "board-a",
   "card_id": "task-a",
@@ -125,7 +122,7 @@ Use concrete deviations from the plan to explain the score, including
 why there was no deviation if you use 0. Use the actual results rather
 than copying the sample scores below.
 
-```json
+```json pulse_transition
 {
   "board_id": "board-a",
   "entity_ref": {"type": "task", "id": "task-a"},
@@ -156,7 +153,7 @@ For a Task-to-requirement link, read the Task with `pulse_read`,
 `result.spec_links`. Set a new request ID, and substitute the Task and
 requirement IDs. A complete `pulse_relation_save` example is below.
 
-```json
+```json pulse_relation_save
 {
   "board_id": "board-a",
   "spec_id": "spec-a",

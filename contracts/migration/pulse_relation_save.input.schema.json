@@ -21,12 +21,12 @@
       "maxLength": 255
     },
     "operation": {
-      "description": "For relation_type=link_task use add.",
       "type": "string",
       "enum": [
         "add",
         "remove"
-      ]
+      ],
+      "description": "Use add to create a link and remove to delete it."
     },
     "request_id": {
       "type": "string",
@@ -35,14 +35,14 @@
       "pattern": "\\S"
     },
     "expected_revision": {
-      "description": "For link_task use result.spec_links.spec_revision from pulse_read on the Card with profile=detail.",
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "For link_task, copy result.spec_links.spec_revision from the Task detail."
     },
     "expected_edition": {
-      "description": "For link_task use result.spec_links.spec_edition from the same Card read.",
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "description": "For link_task, copy result.spec_links.spec_edition from the same Task detail."
     },
     "spec_id": {
       "type": "string",
@@ -50,9 +50,9 @@
       "maxLength": 255
     },
     "expected_card_revision": {
-      "description": "For link_task use result.spec_links.card_revision from the same Card read.",
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "description": "For link_task, copy result.spec_links.card_revision from the same Task detail."
     },
     "reason": {
       "type": "string",

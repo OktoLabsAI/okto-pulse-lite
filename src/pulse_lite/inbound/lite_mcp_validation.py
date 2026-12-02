@@ -27,7 +27,9 @@ from core.ports.spec_planning_manifest import SpecPlanningManifest, SpecPlanning
 from core.services.checklist import ChecklistError
 from core.services.spec_planning_readiness import _COVERAGE_READ_PERMISSIONS
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
-from pulse_lite.inbound.lite_mcp_planning import _PLAN_READ_PERMISSIONS, _source_labels, read_execution_planning, validation_work
+from pulse_lite.inbound.lite_mcp_planning import (
+    _PLAN_READ_PERMISSIONS, _source_labels, read_execution_planning, repair_arguments, validation_work,
+)
 from pulse_lite.inbound.lite_mcp_progress import _can_read_spec_planning, transition_revision
 from pulse_lite.inbound.lite_spec_knowledge_review import can_read_knowledge_source, inspect_knowledge
 
@@ -98,11 +100,7 @@ async def _record_checklist(spec, items, actor, uow):
     )
 
 
-_NOT_READ = object()
-
-
-async def validate_spec(target, arguments, actor, uow, *, submit_validation=None, apply_move=None,
-                        execution_plan=_NOT_READ):
+async def validate_spec(target, arguments, actor, uow, *, submit_validation=None, apply_move=None):
     spec, board = target.entity, target.board
     payload = arguments.get("validation")
     legacy = arguments.get("spec_validation")
@@ -188,13 +186,13 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         checks["knowledge_review"] = _check("knowledge_review", "ready", None, "Knowledge comparison complete.")
     plan = None
     if cards_visible:
-        plan = await read_execution_planning(spec, uow.services.specs, can_read=can) if execution_plan is _NOT_READ else execution_plan
-    gaps = plan[3] if plan is not None else []
+        plan = await read_execution_planning(spec, uow.services.specs, can_read=can)
+    gaps = plan.gaps if plan is not None else []
     checks["execution_plan"] = _check(
-        "execution_plan", "unavailable" if plan is None else "ready" if plan[0] else "blocked",
-        "execution_plan_read_access_required" if plan is None else None if plan[0] else "spec_execution_plan_incomplete",
+        "execution_plan", "unavailable" if plan is None else "ready" if plan.complete else "blocked",
+        "execution_plan_read_access_required" if plan is None else None if plan.complete else "spec_execution_plan_incomplete",
         "Read access to the execution plan is required." if plan is None
-        else "The execution plan is complete." if plan[0] else f"The execution plan has {len(gaps)} item(s) to repair before work can start.",
+        else "The execution plan is complete." if plan.complete else f"The execution plan has {len(gaps)} item(s) to repair before work can start.",
     )
 
     lint = None
@@ -340,7 +338,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         except ValueError as exc:
             raise LiteToolError("VALIDATION_ERROR", "qualitative_assessment_invalid",
                                 "Provide a score from 0 to 100 and a justification for all six dimensions.") from exc
-        review["assessment_plan_basis"] = plan[4]
+        review["assessment_plan_basis"] = plan.basis
     qualitative = None
     if legacy is None:
         thresholds = spec_qualitative_thresholds(
@@ -348,7 +346,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         )
         ratings = review.get("qualitative_assessment") if review else None
         assessment_current = bool(ratings and (not editable or (
-            review["spec_revision"] == spec.version and plan is not None and review.get("assessment_plan_basis") == plan[4]
+            review["spec_revision"] == spec.version and plan is not None and review.get("assessment_plan_basis") == plan.basis
         )))
         failed = failing_spec_dimensions(ratings, thresholds) if assessment_current else []
         if can("spec.validation.read"):
@@ -454,12 +452,17 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         })
     updated = target if spec is target.entity else replace(target, entity=spec, spec=spec)
     current_revision = await transition_revision(updated, uow)
+    manifest_data = current_manifest.model_dump(mode="json") if current_manifest is not None else None
+    for item in work:
+        suggested_arguments = repair_arguments(spec, item)
+        if suggested_arguments is not None:
+            item["arguments"] = suggested_arguments
     report = {
         "status": status, "next_action": next_action, "edition": spec.edition, "spec_revision": spec.version,
         "transition_revision": current_revision,
-        "planning_manifest": current_manifest.model_dump(mode="json") if current_manifest is not None else None,
-        "checks": list(checks.values()), "pending": gaps[:100], "total_pending": len(gaps),
-        "remaining_work": sorted(work, key=lambda item: item["kind"] == "repair")[:100],
+        "planning_manifest": manifest_data,
+        "checks": list(checks.values()),
+        "remaining_work": sorted(work, key=lambda item: item["kind"] != "repair")[:100],
         "remaining_work_count": len(work),
         "assessment_required": needs_assessment, "decomposition_required": needs_decomposition,
         "review_required": needs_review, "review_findings": current_findings,
@@ -473,6 +476,13 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         report["requirement_lint"] = lint_attached
     if qualitative is not None:
         report["qualitative_review"] = qualitative
+    if plan is not None:
+        report["review_scope"] = plan.review_scope
+    if legacy is None and updated.status in SPEC_VALIDATION_SOURCE_STATES and manifest_data is not None and can("spec.validation.submit"):
+        report["submission"] = {"tool": "pulse_transition", "arguments": {
+            "board_id": board.id, "entity_ref": {"type": "spec", "id": spec.id}, "action": "validate",
+            "expected_revision": current_revision, "validation": {"expected_planning_manifest": manifest_data},
+        }}
     state = updated.status
     response = {"state": state, "revision": current_revision, "gates": [], "validation_report": report}
     if conclusion is not None:

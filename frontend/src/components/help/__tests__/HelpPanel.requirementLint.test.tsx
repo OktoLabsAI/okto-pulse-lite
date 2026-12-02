@@ -22,26 +22,8 @@ describe('HelpPanel Requirement lint guide', () => {
       name: 'Requirement lint — Edition-based advisory findings',
     });
     expect(heading).toBeInTheDocument();
-    expect(heading.parentElement).toHaveTextContent(
-      /finding count, not a percentage or approval score/i,
-    );
-    expect(heading.parentElement).toHaveTextContent(
-      /lower is better/i,
-    );
-    expect(heading.parentElement).toHaveTextContent(
-      /accepted requirement-lint result for the current edition is required/i,
-    );
-    expect(heading.parentElement).toHaveTextContent(
-      /findings do not block by count or severity/i,
-    );
-    expect(heading.parentElement).toHaveTextContent(
-      /external agent evaluates the current edition/i,
-    );
-    expect(heading.parentElement).toHaveTextContent(
-      /result moves to Previous/i,
-    );
-    expect(heading.parentElement).not.toHaveTextContent(
-      /stale receipt|receipt history/i,
-    );
+    expect(heading.parentElement).toHaveTextContent(/Pulse runs requirement lint automatically/i);
+    expect(heading.parentElement).toHaveTextContent(/Finding count and severity are advisory/i);
+    expect(heading.parentElement).toHaveTextContent(/Check pending work/i);
   });
 });

@@ -22,13 +22,16 @@ function agentWorkflow({
   const scope = JSON.stringify({
     board_id: boardId, target_type: subjectType === 'refinement' ? 'refinement' : 'task', target_id: subjectId,
   });
+  const detailScope = JSON.stringify(subjectType === 'refinement'
+    ? { board_id: boardId, target_type: 'refinement', target_id: subjectId, profile: 'context', context: { profile: 'summary' } }
+    : { board_id: boardId, target_type: 'card', target_id: subjectId, profile: 'detail' });
   const guide = subjectType === 'refinement' ? 'discovery' : 'execution';
   const traceabilitySteps = resultSteps(subjectType);
 
   return [
     `Pulse Lite workflow for ${subjectReference}`,
     '',
-    `1. Read pulse-lite://guides/${guide}. Call pulse_read(${scope}) and pulse_next(${scope}) to check the current revision, Board policy and blockers.`,
+    `1. Call pulse_next(${scope}) for current work and blockers. Use pulse_read(${detailScope}) to inspect the subject and read pulse-lite://guides/${guide} when relevant.`,
     '2. Check what source and deterministic tests are available in your own environment. Pulse Lite stores and projects the records you submit.',
     '3. For optional native Code Traceability records, use the local OpenAPI documentation at /docs. The REST paths below are relative to /api/v1/boards/{board_id}. Use your assigned agent key where the operation admits an agent.',
     ...traceabilitySteps.map((step) => step.body),

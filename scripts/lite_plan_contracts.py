@@ -4174,6 +4174,129 @@ def kg_native_query_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> None:
+    """Compose the Lite workflow contract over the baseline field mappings."""
+    from core.domain.delivery_progress import DeliveryProgress
+    from core.domain.spec_qualitative_assessment import SpecQualitativeAssessment
+    from core.models.quality_assessment import QualityFindingInput
+
+    operational = read_json(CONTRACTS / "lite-operational-projections.json")
+    for model in (DeliveryProgress, SpecQualitativeAssessment, QualityFindingInput):
+        schema = model.model_json_schema()
+        models.update(schema.pop("$defs", {}))
+        models[model.__name__] = schema
+    models.update(operational["definitions"])
+    models["RefinementStatus"]["enum"] = [status.value for status in RefinementStatus]
+    models["LitePending"]["properties"]["repair"] = ref("LitePendingRepair")
+    models["CardResponse"]["properties"]["spec_links"] = ref("LiteSpecLinks")
+
+    card = inputs["pulse_card_save"]
+    card["oneOf"] = [item for item in card["oneOf"] if item["properties"]["card_type"].get("const") != "test"]
+    for variant in card["oneOf"]:
+        variant["properties"]["patch"]["properties"].pop("linked_test_task_ids", None)
+    relation = inputs["pulse_relation_save"]["properties"]
+    for key, description in {
+        "operation": "Use add to create a link and remove to delete it.",
+        "expected_revision": "For link_task, copy result.spec_links.spec_revision from the Task detail.",
+        "expected_edition": "For link_task, copy result.spec_links.spec_edition from the same Task detail.",
+        "expected_card_revision": "For link_task, copy result.spec_links.card_revision from the same Task detail.",
+    }.items():
+        relation[key] = relation[key] | {"description": description}
+
+    progress = inputs["pulse_report_progress"]
+    progress["properties"].update({
+        "checkpoint": ref("DeliveryProgress") | {"description": "Save recovery details, changed files and remaining work with summary."},
+        "summary": TEXT | {"description": "Summarize what changed and why."},
+        "expected_revision": {"type": "integer", "minimum": 1, "description": "Copy work.reporting.arguments.expected_revision from pulse_next."},
+        "expected_spec_revision": {"type": "integer", "minimum": 1, "description": "Copy work.reporting.arguments.expected_spec_revision from pulse_next."},
+    })
+    progress["dependentRequired"] = {"checkpoint": ["summary"]}
+    scenario = models["LiteScenarioResult"]
+    scenario["properties"].update({
+        "verification": operational["scenario_proof_input"],
+        "validated_revision": REVISION | {"description": "Copy expected_spec_revision from this request."},
+    })
+    scenario["allOf"] = [
+        {"not": {"required": ["evidence", "verification"]}},
+        {"if": {"anyOf": [{"required": ["evidence"]}, {"required": ["verification"]}]},
+         "then": {"properties": {"status": {"enum": ["passed", "failed"]}}}},
+    ]
+    models["LiteCommittedScenario"] = {**scenario, "properties": {
+        **{key: value for key, value in scenario["properties"].items() if key != "verification"},
+        "verification_id": IDENTIFIER,
+    }, "allOf": [rule for rule in scenario["allOf"] if "not" not in rule]}
+
+    transitions = inputs["pulse_transition"]["oneOf"]
+    spec = next(item for item in transitions if "spec_validation" in item["properties"])
+    spec["properties"]["validation"] = operational["validation_input"]
+    spec["required"] = [key for key in spec["required"] if key not in {"expected_revision", "request_id"}]
+    for rule in spec["allOf"]:
+        if rule["if"].get("required") == ["spec_validation"]:
+            rule["then"]["required"] = ["expected_revision", "request_id"]
+    spec["allOf"].extend((
+        {"if": {"required": ["validation"]}, "then": {
+            "properties": {"action": constant("validate")}, "not": {"required": ["spec_validation"]},
+            "required": ["expected_revision", "request_id"],
+        }},
+        {"if": {"properties": {"action": {"not": constant("validate")}}},
+         "then": {"required": ["expected_revision", "request_id"]}},
+    ))
+    ambiguity = closed({
+        "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+        "entity_ref": closed({"type": choices("ideation", "refinement"), "id": IDENTIFIER}, "type", "id"),
+        "request_id": IDENTIFIER | {"pattern": r"\S"}, "expected_revision": THREAD_REVISION,
+        "action": constant("record_ambiguity"), "ambiguity_assessment": operational["ambiguity_input"],
+    }, "board_id", "entity_ref", "request_id", "expected_revision", "action", "ambiguity_assessment", allOf=[{
+        "if": {"properties": {"entity_ref": {"properties": {"type": constant("ideation")}}}},
+        "then": {"properties": {"ambiguity_assessment": {"required": ["scope"]}}},
+        "else": {"properties": {"ambiguity_assessment": {"not": {"required": ["scope"]}}}},
+    }])
+    transitions.append(ambiguity)
+
+    next_fields = {
+        "spec_id": IDENTIFIER, "spec_edition": {"type": "integer", "minimum": 1},
+        "phase": choices("planning", "execution", "closed"),
+        "completion": closed({"state": choices("pending", "ready", "confirmed", "cancelled")}, "state"),
+        "work": ref("LiteWork"),
+    }
+    next_guide = outputs["pulse_next"]["oneOf"][0]["properties"]
+    next_guide.update({
+        **next_fields, "validation_report": ref("SpecValidationReport"),
+        "next_work": {"allOf": [ref("LiteWork"), {"required": ["target", "action", "revision", "transition_revision"]}]},
+        "work_blockers": array(ref("LitePending"), maxItems=10),
+    })
+    recorded = outputs["pulse_report_progress"]["oneOf"][0]["properties"]
+    recorded["next"]["properties"].update(next_fields)
+    for properties in (next_guide, recorded["next"]["properties"]):
+        properties["metrics"]["properties"]["verified"] = ref("LiteMetric")
+    recorded["committed_results"]["properties"].update({
+        "checkpoint_id": IDENTIFIER, "scenarios": array(ref("LiteCommittedScenario")),
+    })
+    outputs["pulse_transition"]["oneOf"][0]["oneOf"][0]["properties"].update({
+        "validation_report": ref("SpecValidationReport"),
+        "ambiguity_assessment": closed({"result_id": {"type": "string", "minLength": 1},
+                                        "subject_edition": {"type": "integer", "minimum": 1},
+                                        "status": constant("accepted")}, "result_id", "subject_edition", "status"),
+    })
+
+
+def compact_output_schema(schema):
+    """Omit display titles without changing keys or validation constraints."""
+    if not isinstance(schema, dict):
+        return schema
+    result = {key: value for key, value in schema.items() if key != "title"}
+    for key in ("properties", "$defs", "patternProperties", "dependentSchemas"):
+        if key in result:
+            result[key] = {name: compact_output_schema(value) for name, value in result[key].items()}
+    for key in ("items", "if", "then", "else", "not", "contains", "additionalProperties", "propertyNames"):
+        if key in result:
+            result[key] = compact_output_schema(result[key])
+    for key in ("oneOf", "anyOf", "allOf", "prefixItems"):
+        if key in result:
+            result[key] = [compact_output_schema(value) for value in result[key]]
+    return result
+
+
 def generate(folder: Path) -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -4223,10 +4346,12 @@ def generate(folder: Path) -> None:
         "error": {"code": "NOT_FOUND", "message": "Entity not found", "details": {}, "retryable": False},
     }
     cases = {}
-    for name, schema in inputs.items():
+    wire_inputs = deepcopy(inputs)
+    apply_operational_contracts(wire_inputs, outputs, models)
+    for name, schema in wire_inputs.items():
         published_input = bundle(name + ":input", schema, models)
         output_models = models | {"SpecResponse": read_spec_response} if name == "pulse_read" else models
-        published_output = bundle(name + ":output", outputs[name], output_models)
+        published_output = compact_output_schema(bundle(name + ":output", outputs[name], output_models))
         Draft202012Validator.check_schema(published_input)
         Draft202012Validator.check_schema(published_output)
         valid = examples[name]

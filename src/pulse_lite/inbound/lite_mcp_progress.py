@@ -42,7 +42,7 @@ from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
 from pulse_lite.inbound.lite_mcp_errors import AMBIGUITY_ASSESSMENT_GUIDANCE, LiteToolError, public_transition_blocker
 from pulse_lite.inbound.lite_mcp_planning import (
-    _PLAN_READ_PERMISSIONS, planning_item, project_unified_validation_actions, read_execution_planning,
+    _PLAN_READ_PERMISSIONS, planning_item, project_unified_validation_actions,
 )
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
 
@@ -392,7 +392,7 @@ async def _guide(
             "resources": [
                 {"uri": guide.uri, "revision": guide.version, "sha256": guide.sha256}
                 for guide in operational_resources()
-                if guide.name in {"discovery", "progress", "project-resources"}
+                if guide.name == "bootstrap"
             ],
         }
     card_id = entity_id if target.native_kind == "card" else None
@@ -403,43 +403,25 @@ async def _guide(
         or (target.native_kind == "card" and target.status in _CARD_PLANNING_STATES)
     )
     blockers = set(completion.blockers if completion else progress.pending)
-    planning_links = await _planning_links(target, actor, uow, completion) if planning else []
+    spec_report_visible = planning and target.native_kind == "spec" and include_execution_planning
+    planning_links = await _planning_links(target, actor, uow, completion) if planning and not spec_report_visible else []
     pending = list(planning_links)
     gates, recommended = [], []
     validation_report = None
     projected_quality = False
-    if planning and target.native_kind == "spec" and include_execution_planning:
-        def can(flag: str) -> bool:
-            return _can_read_spec_planning(actor, target.status, flag)
-
-        execution = await read_execution_planning(target.entity, uow.services.specs, can_read=can)
+    if spec_report_visible:
         from pulse_lite.inbound.lite_mcp_validation import validate_spec
 
-        validated = await validate_spec(target, {}, actor, uow, execution_plan=execution)
+        validated = await validate_spec(target, {}, actor, uow)
         validation_report = validated["validation_report"]
-        if execution is not None:
-            ready, allocated, total, execution_gaps, _ = execution
-            pending.extend(execution_gaps)
-            gates.append({
-                "id": "spec.in_progress.execution_plan",
-                "enabled": True, "severity": "blocking", "scope": reference, "revision": revision,
-                "evaluation_reason": (
-                    f"{allocated} of {total} planned scenarios define a verification method and expected result. "
-                    + ("The execution plan is complete." if ready else
-                       "Resolve the remaining execution-plan gaps before submitting Spec Validation.")
-                ),
-                "result": "pass" if ready else "fail",
-            })
-        if not pending and validation_report["next_action"] != "read_start_readiness":
+        if validation_report["next_action"] != "read_start_readiness":
             projected_quality = True
             pending.append(planning_item(
                 "spec", entity_id, "validate_spec",
                 "Review and resolve the items in validation_report.remaining_work.",
                 kind="spec_validation",
             ))
-    structural_pending = bool(planning_links) or any(
-        item["kind"] == "execution_plan_gap" for item in pending
-    )
+    structural_pending = bool(planning_links) or projected_quality
     if not planning and (not closed or target.status == "done"):
         pending = [_pending(item, reference, blocking=item in blockers)
                    for item in (completion.pending if completion else progress.pending)]
@@ -540,9 +522,9 @@ async def _guide(
                 if needs_assessment:
                     recommended.append("transition:record_ambiguity")
 
-    guide_names = {"progress", "project-resources"}
-    guide_names.add("execution" if target.native_kind == "card" else
-                    "specification" if target.native_kind == "spec" else "discovery")
+    guide_names = {"execution", "progress"} if target.native_kind == "card" else {
+        "specification" if target.native_kind == "spec" else "discovery",
+    }
     next_actions = [item["next_action"] for item in pending] + recommended
     if "transition:record_ambiguity" in recommended:
         next_actions.insert(0, "transition:record_ambiguity")

@@ -62,6 +62,9 @@ async def _replace_dependencies(
 async def save_card(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_write()
     board_id, spec_id, kind = (arguments[field] for field in ("board_id", "spec_id", "card_type"))
+    if kind == "test":
+        raise LiteToolError("VALIDATION_ERROR", "test_card_write_unsupported",
+                            "Use pulse_scenario_save to author tests in the Spec.")
     board = await _accessible_board(board_id, actor, uow)
     key = {
         "actor": actor, "board_id": board_id, "operation": "pulse_card_save",
@@ -93,9 +96,6 @@ async def save_card(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
 
     await _target(board_id, "spec", spec_id, actor, uow, board=board)
     card_id = arguments.get("card_id")
-    if card_id is None and kind == "test":
-        raise LiteToolError("VALIDATION_ERROR", "test_card_creation_retired",
-                            "Create the scenario in the Spec using pulse_scenario_save.")
     patch = dict(arguments["patch"])
     prerequisites = patch.pop("depends_on", None)
     knowledge_propagation = None

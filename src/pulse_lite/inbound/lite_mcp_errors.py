@@ -16,8 +16,9 @@ if TYPE_CHECKING:
 
 
 _SPEC_VALIDATION_REMEDIATION = (
-    "Call pulse_transition with action=validate to run the unified Spec validation report. "
-    "Use pulse_next to obtain transition_revision for expected_revision and supply a request_id."
+    "Call pulse_next for this Spec and follow validation_report.remaining_work. "
+    "To preview with pulse_transition action=validate, send only board_id, entity_ref and action. "
+    "For a submission use validation_report.submission.arguments and add the requested evidence and a new request_id."
 )
 _SPEC_GATE_REMEDIATION = {
     SPEC_EVIDENCE_DISPOSITION_REQUIRED: SPEC_EVIDENCE_GUIDANCE,
@@ -99,7 +100,7 @@ def spec_checklist_rejection(exc: GateContractError, *, board_id: str) -> LiteTo
 def card_policy_rejection(exc: CardOperationError) -> LiteToolError:
     details = None
     if exc.code == "max_scenarios_per_card_exceeded":
-        details = {"facts": exc.facts, "remediation": exc.remediation}
+        details = {"facts": exc.facts, "remediation": "Define verification as scenarios in the Spec with pulse_scenario_save. Link each scenario to the acceptance criteria it verifies."}
     return LiteToolError("POLICY_BLOCKED", exc.code, exc.message, details=details)
 
 

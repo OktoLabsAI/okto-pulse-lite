@@ -33,7 +33,7 @@ describe('HelpPanel after maintenance CLI retirement', () => {
     expect(dialog).toHaveTextContent(/health offers no rebuild or quarantine restore control/i);
     expect(dialog).not.toHaveTextContent(/ceremonial rebuild|single-use, TTL-bound confirmation|explicit recovery flow below/i);
     expect(screen.queryByRole('heading', { name: 'Recovery & deterministic rebuild' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Cognitive consolidation (KG-03)' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Cognitive consolidation (KG-03)' })).not.toBeInTheDocument();
   });
 
   it('describes authored Learning and its authority boundaries without retired inference setup', () => {
@@ -55,8 +55,9 @@ describe('HelpPanel after maintenance CLI retirement', () => {
     expect(dialog).toHaveTextContent('pulse_knowledge_search');
     expect(dialog).toHaveTextContent('pulse_knowledge_propose');
     expect(dialog).toHaveTextContent('POST /api/v1/kg/query/global');
-    expect(dialog).toHaveTextContent('POST /api/v1/kg/boards/{board_id}/consolidation/sessions');
-    expect(dialog).toHaveTextContent('GET /api/v1/kg/boards/{board_id}/cognitive-pending/items');
+    expect(dialog).toHaveTextContent('pulse_knowledge_cypher');
+    expect(dialog).toHaveTextContent('Review decisions during Spec validation.');
+    expect(dialog).not.toHaveTextContent('cognitive-pending/items');
     expect(dialog).not.toHaveTextContent(/25\+ tools|kg_query_global|kg_commit_consolidation|kg_update_cognitive_pending_item/);
   });
 

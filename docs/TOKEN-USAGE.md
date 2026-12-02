@@ -1,59 +1,28 @@
-# Token Usage — MCP context cost
+# MCP context cost
 
-Measured context cost of connecting an agent to Okto Pulse over MCP.
+Pulse Lite advertises 20 tools and eight guides. Guides are available on demand. Use the resource URI or the board-scoped `pulse_read` fallback.
 
+## Catalog size
 
-Estimated context cost for an agent connected to the Pulse MCP server
-(measured with tiktoken `cl100k_base` against the live surface).
+The table counts UTF-8 bytes in compact JSON for the schemas served by `tools/list`. It excludes the JSON-RPC envelope, tool descriptions and tool results. Bytes measure transport size. Model context depends on what the client loads and on its tokenizer.
 
-### Fixed cost per connection
+| Payload | Before this cleanup | Current |
+| --- | ---: | ---: |
+| Input schemas | 212,178 B | 205,626 B |
+| Output schemas | 625,060 B | 528,651 B |
+| Total schemas | 837,238 B | 734,277 B |
+| Body of all eight guides | 37,327 B | 39,268 B |
 
-| Component | Tokens |
-| --- | --- |
-| Server `instructions` (agent operating instructions) | ~2.3K |
-| `tools/list` — 338 tools (name + description + JSON schema) | ~48.5K |
-| **Total at connect** | **~50.8K** |
+The largest output schemas are `pulse_read` and `pulse_list`. Guides can be fetched individually instead of loading the whole collection. The extra guide content includes tested Q&A and Mermaid requests and scoring anchors for Discovery.
 
-With prompt caching this block is paid in full only on the first turn of a
-session. Clients that load tool schemas lazily (e.g. Claude Code's deferred
-tools) skip most of the `tools/list` cost upfront.
+## Keep a session focused
 
-### On-demand resources
+- Start with `pulse_next` on the relevant Spec, Task or Bug. Consult the matching guide when you need an example or rubric.
+- In planning, use `validation_report.remaining_work` and `review_scope`. Read the details of the affected entities when those details determine a score or repair.
+- In execution, use `next_work` and `work.reporting`. A progress write returns `next` with updated revisions and pending work.
+- Use narrow filters and page sizes for discovery. Fetch complete entity details when reviewing the actual work or evidence.
+- Reuse a guide already loaded at the same revision and checksum.
 
-Agents fetch `okto-pulse://` resources per the mandatory protocol — only what
-the current flow needs:
+Measure token cost and call counts with the actual client and model when comparing workflows.
 
-| Typical flow | Resources read | Tokens |
-| --- | --- | --- |
-| Session start (mandatory preflight) | `workflows/preflight` | ~1.1K |
-| Working a card | preflight + cards + transitions + card_types | ~7.7K |
-| Authoring a spec | preflight + specs + spec_gates | ~4.6K |
-| Operating the KG | preflight + kg + kg-health | ~7.5K |
-
-(Full corpus, which the protocol never requires reading at once: workflows
-~20K + reference ~20K + tool-docs ~40K ≈ 80K.)
-
-### Variable cost: tool responses
-
-Response payloads dominate real sessions. Typical calls cost hundreds of
-tokens to a few K; the outliers matter: `list_by_board(entity_type=spec)`
-returns full entity bodies (tens of K on large boards — prefer a low
-`limit`), `get_*_context(profile="full")` on a large spec reaches several K,
-and `get_refinement` embeds the full parent-ideation context.
-
-### Session profiles (ballpark)
-
-| Session | Estimate |
-| --- | --- |
-| Short triage (few reads) | ~45–60K tokens |
-| Full card execution (pre-flights + validation) | ~60–100K |
-| Heavy SDLC session (spec authoring + saturation) | 100–200K+ |
-
-The dominant remaining lever is lazy tool loading by role (would cut most of
-the ~48.5K `tools/list` cost per session) and summary-first projections on
-large listing payloads.
-
----
-
-[← Back to README](../README.md)
-
+[Back to README](../README.md)

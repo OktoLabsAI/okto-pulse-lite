@@ -84,8 +84,7 @@
     "ApiContract": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "contract_type": {
           "type": "string",
@@ -95,7 +94,6 @@
             "grpc",
             "event"
           ],
-          "title": "Contract Type",
           "default": "http"
         },
         "method": {
@@ -106,8 +104,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Method"
+          ]
         },
         "path": {
           "anyOf": [
@@ -117,12 +114,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Path"
+          ]
         },
         "description": {
           "type": "string",
-          "title": "Description",
           "default": ""
         },
         "request_body": {
@@ -134,8 +129,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Request Body"
+          ]
         },
         "response_success": {
           "anyOf": [
@@ -146,8 +140,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Response Success"
+          ]
         },
         "response_errors": {
           "anyOf": [
@@ -161,8 +154,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Response Errors"
+          ]
         },
         "linked_requirements": {
           "anyOf": [
@@ -175,8 +167,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Requirements"
+          ]
         },
         "linked_rules": {
           "anyOf": [
@@ -189,8 +180,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Rules"
+          ]
         },
         "linked_task_ids": {
           "anyOf": [
@@ -203,8 +193,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Task Ids"
+          ]
         },
         "status": {
           "type": "string",
@@ -214,7 +203,6 @@
             "revoked",
             "not_applicable"
           ],
-          "title": "Status",
           "default": "active"
         },
         "notes": {
@@ -225,15 +213,13 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Notes"
+          ]
         }
       },
       "type": "object",
       "required": [
         "id"
       ],
-      "title": "ApiContract",
       "description": "Current API interaction contract, validated equally on read and write.\n\nNon-HTTP interactions select their contract_type explicitly. HTTP requires\na real verb and path. Request/success are objects; errors are a list."
     },
     "BusinessRule": {
@@ -259,24 +245,19 @@
           ]
         },
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "rule": {
-          "type": "string",
-          "title": "Rule"
+          "type": "string"
         },
         "when": {
-          "type": "string",
-          "title": "When"
+          "type": "string"
         },
         "then": {
-          "type": "string",
-          "title": "Then"
+          "type": "string"
         },
         "linked_requirements": {
           "anyOf": [
@@ -289,8 +270,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Requirements"
+          ]
         },
         "linked_task_ids": {
           "anyOf": [
@@ -303,8 +283,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Task Ids"
+          ]
         },
         "status": {
           "type": "string",
@@ -313,7 +292,6 @@
             "superseded",
             "revoked"
           ],
-          "title": "Status",
           "default": "active"
         },
         "notes": {
@@ -324,8 +302,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Notes"
+          ]
         }
       },
       "type": "object",
@@ -336,7 +313,6 @@
         "when",
         "then"
       ],
-      "title": "BusinessRule",
       "description": "A business rule that governs system behavior."
     },
     "ImplementationContribution": {
@@ -344,16 +320,14 @@
         "card_id": {
           "type": "string",
           "maxLength": 255,
-          "minLength": 1,
-          "title": "Card Id"
+          "minLength": 1
         },
         "scope": {
           "type": "string",
           "enum": [
             "whole_requirement",
             "selected_criteria"
-          ],
-          "title": "Scope"
+          ]
         },
         "criterion_ids": {
           "items": {
@@ -362,8 +336,7 @@
             "minLength": 1
           },
           "type": "array",
-          "maxItems": 100,
-          "title": "Criterion Ids"
+          "maxItems": 100
         },
         "summary": {
           "anyOf": [
@@ -375,8 +348,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Summary"
+          ]
         }
       },
       "additionalProperties": false,
@@ -384,8 +356,7 @@
       "required": [
         "card_id",
         "scope"
-      ],
-      "title": "ImplementationContribution"
+      ]
     },
     "IntegrationRequirement": {
       "properties": {
@@ -410,12 +381,10 @@
           ]
         },
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "integration_type": {
           "type": "string",
@@ -430,12 +399,10 @@
             "mcp_tool",
             "other"
           ],
-          "title": "Integration Type",
           "default": "api"
         },
         "description": {
           "type": "string",
-          "title": "Description",
           "default": ""
         },
         "provider": {
@@ -446,8 +413,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Provider"
+          ]
         },
         "consumer": {
           "anyOf": [
@@ -457,8 +423,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Consumer"
+          ]
         },
         "contract_ref": {
           "anyOf": [
@@ -468,8 +433,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Contract Ref"
+          ]
         },
         "endpoint": {
           "anyOf": [
@@ -479,8 +443,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Endpoint"
+          ]
         },
         "method": {
           "anyOf": [
@@ -490,8 +453,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Method"
+          ]
         },
         "data_contract": {
           "anyOf": [
@@ -502,8 +464,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Data Contract"
+          ]
         },
         "linked_requirements": {
           "anyOf": [
@@ -516,8 +477,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Requirements"
+          ]
         },
         "linked_api_contracts": {
           "anyOf": [
@@ -530,8 +490,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Api Contracts"
+          ]
         },
         "linked_task_ids": {
           "anyOf": [
@@ -544,8 +503,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Task Ids"
+          ]
         },
         "status": {
           "type": "string",
@@ -555,7 +513,6 @@
             "revoked",
             "not_applicable"
           ],
-          "title": "Status",
           "default": "active"
         },
         "notes": {
@@ -566,8 +523,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Notes"
+          ]
         }
       },
       "type": "object",
@@ -575,7 +531,6 @@
         "id",
         "title"
       ],
-      "title": "IntegrationRequirement",
       "description": "An integration requirement for APIs, queues, SPs, MCP tools, events, or data contracts."
     },
     "LiteError": {
@@ -637,11 +592,9 @@
           "default": null
         },
         "id": {
-          "title": "Id",
           "type": "string"
         },
         "text": {
-          "title": "Text",
           "type": "string"
         },
         "title": {
@@ -653,8 +606,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Title"
+          "default": null
         },
         "locale": {
           "anyOf": [
@@ -665,8 +617,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Locale"
+          "default": null
         },
         "status": {
           "anyOf": [
@@ -677,8 +628,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Status"
+          "default": null
         },
         "notes": {
           "anyOf": [
@@ -689,8 +639,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Notes"
+          "default": null
         },
         "linked_task_ids": {
           "anyOf": [
@@ -704,15 +653,13 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Linked Task Ids"
+          "default": null
         }
       },
       "required": [
         "id",
         "text"
       ],
-      "title": "LiteTextRequirement",
       "type": "object"
     },
     "ObservabilityRequirement": {
@@ -738,12 +685,10 @@
           ]
         },
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "signal_type": {
           "type": "string",
@@ -756,12 +701,10 @@
             "slo",
             "other"
           ],
-          "title": "Signal Type",
           "default": "metric"
         },
         "description": {
           "type": "string",
-          "title": "Description",
           "default": ""
         },
         "target": {
@@ -772,8 +715,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Target"
+          ]
         },
         "metric_name": {
           "anyOf": [
@@ -783,8 +725,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Metric Name"
+          ]
         },
         "threshold": {
           "anyOf": [
@@ -794,8 +735,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Threshold"
+          ]
         },
         "severity": {
           "anyOf": [
@@ -805,8 +745,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Severity"
+          ]
         },
         "owner": {
           "anyOf": [
@@ -816,8 +755,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Owner"
+          ]
         },
         "linked_requirements": {
           "anyOf": [
@@ -830,8 +768,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Requirements"
+          ]
         },
         "linked_integration_requirements": {
           "anyOf": [
@@ -844,8 +781,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Integration Requirements"
+          ]
         },
         "linked_task_ids": {
           "anyOf": [
@@ -858,8 +794,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Task Ids"
+          ]
         },
         "status": {
           "type": "string",
@@ -869,7 +804,6 @@
             "revoked",
             "not_applicable"
           ],
-          "title": "Status",
           "default": "active"
         },
         "notes": {
@@ -880,8 +814,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Notes"
+          ]
         }
       },
       "type": "object",
@@ -889,7 +822,6 @@
         "id",
         "title"
       ],
-      "title": "ObservabilityRequirement",
       "description": "An observability requirement for dashboards, metrics, alerts, and thresholds."
     },
     "RequirementImplementationPlan": {
@@ -897,7 +829,6 @@
         "contract_version": {
           "type": "string",
           "const": "implementation-plan/v1",
-          "title": "Contract Version",
           "default": "implementation-plan/v1"
         },
         "contributions": {
@@ -906,16 +837,14 @@
           },
           "type": "array",
           "maxItems": 50,
-          "minItems": 1,
-          "title": "Contributions"
+          "minItems": 1
         }
       },
       "additionalProperties": false,
       "type": "object",
       "required": [
         "contributions"
-      ],
-      "title": "RequirementImplementationPlan"
+      ]
     },
     "RequirementVerification": {
       "properties": {
@@ -924,8 +853,7 @@
           "enum": [
             "explicit",
             "inherited"
-          ],
-          "title": "Mode"
+          ]
         },
         "required_profiles": {
           "items": {
@@ -939,8 +867,7 @@
           },
           "type": "array",
           "maxItems": 4,
-          "minItems": 1,
-          "title": "Required Profiles"
+          "minItems": 1
         },
         "inheritance": {
           "items": {
@@ -948,13 +875,11 @@
           },
           "type": "array",
           "maxItems": 20,
-          "title": "Inheritance",
           "default": []
         },
         "evidence_policy_ref": {
           "type": "string",
           "const": "pulse-verification/v1",
-          "title": "Evidence Policy Ref",
           "default": "pulse-verification/v1"
         }
       },
@@ -963,8 +888,7 @@
       "required": [
         "mode",
         "required_profiles"
-      ],
-      "title": "RequirementVerification"
+      ]
     },
     "VerificationInheritanceSelection": {
       "properties": {
@@ -973,8 +897,7 @@
         },
         "source_digest": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "title": "Source Digest"
+          "pattern": "^[0-9a-f]{64}$"
         },
         "criterion_ids": {
           "items": {
@@ -985,15 +908,13 @@
           },
           "type": "array",
           "maxItems": 100,
-          "minItems": 1,
-          "title": "Criterion Ids"
+          "minItems": 1
         },
         "covered_aspect": {
           "type": "string",
           "maxLength": 2000,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Covered Aspect"
+          "pattern": "\\S"
         }
       },
       "additionalProperties": false,
@@ -1003,8 +924,7 @@
         "source_digest",
         "criterion_ids",
         "covered_aspect"
-      ],
-      "title": "VerificationInheritanceSelection"
+      ]
     },
     "VerificationRequirementRef": {
       "properties": {
@@ -1016,15 +936,13 @@
             "integration_requirement",
             "observability_requirement",
             "business_rule"
-          ],
-          "title": "Requirement Type"
+          ]
         },
         "requirement_id": {
           "type": "string",
           "maxLength": 255,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Requirement Id"
+          "pattern": "\\S"
         }
       },
       "additionalProperties": false,
@@ -1032,8 +950,7 @@
       "required": [
         "requirement_type",
         "requirement_id"
-      ],
-      "title": "VerificationRequirementRef"
+      ]
     }
   }
 }

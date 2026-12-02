@@ -1,5 +1,7 @@
 """Project native execution admission and its repairs into the Lite guide."""
 
+from typing import NamedTuple
+
 from core.domain.delivery_inventory import delivery_digest
 
 _PLAN_READ_PERMISSIONS = (
@@ -12,16 +14,6 @@ _OBLIGATION_TYPES = {
     "or": "observability_requirement", "decision": "decision", "card": "task", "spec": "spec",
 }
 _REPAIR_GUIDANCE = {
-    "link_test_card_to_scenario": (
-        "Assign a Test Card to the scenario",
-        "Open the Test Card for this scenario and add the scenario to its linked scenarios. Keep any other scenarios already assigned to the card.",
-        "pulse_card_save", ("patch.test_scenario_ids",),
-    ),
-    "repair_test_card_scenarios": (
-        "Correct the Test Card’s scenario links",
-        "Remove invalid or duplicate scenario links from this Test Card and link the scenarios it actually verifies in this Spec.",
-        "pulse_card_save", ("patch.test_scenario_ids",),
-    ),
     "configure_test_scenario": (
         "Complete the test scenario",
         "Set a verification method and link the acceptance criteria this scenario actually verifies.",
@@ -29,7 +21,7 @@ _REPAIR_GUIDANCE = {
     ),
     "link_criterion_to_scenario": (
         "Verify the criterion in a scenario",
-        "Find or create a scenario that exercises this criterion. Add the criterion ID to that scenario’s linked criteria, set its verification method and assign a Test Card when required.",
+        "Find or create a Spec scenario that exercises this criterion. Add the criterion ID to the scenario's linked criteria and set its verification method and expected result.",
         "pulse_scenario_save", ("patch.linked_criteria", "patch.verification_method"),
     ),
     "configure_criterion_verification": (
@@ -90,6 +82,42 @@ _SPEC_PLAN_FIELDS = {
     "decision": "decisions", "scenario": "test_scenarios",
 }
 
+_REVIEW_SCOPE_LIMIT = 100
+
+
+class ExecutionPlanning(NamedTuple):
+    complete: bool
+    gaps: list[dict]
+    basis: str
+    review_scope: dict
+
+
+def _review_scope(plan, scenarios):
+    obligations = []
+    for row in plan.inventory.rows:
+        kind, identity = row.binding.obligation_ref.split(":", 1)
+        if kind not in _OBLIGATION_TYPES or row.not_required:
+            continue
+        contributions = row.required_contributions
+        obligations.append({
+            "source_ref": {"type": _OBLIGATION_TYPES[kind], "id": identity},
+            "task_ids": sorted({fact.card_id for fact in contributions})[:_REVIEW_SCOPE_LIMIT],
+            "criterion_ids": sorted({cid for fact in contributions for cid in fact.criterion_ids})[:_REVIEW_SCOPE_LIMIT],
+        })
+    scenario_rows = [{
+        "id": scenario["scenario_id"], "method": scenario["method"],
+        "criterion_ids": scenario["criterion_ids"][:_REVIEW_SCOPE_LIMIT],
+        "task_ids": scenario["task_ids"][:_REVIEW_SCOPE_LIMIT],
+    } for scenario in scenarios[:_REVIEW_SCOPE_LIMIT]]
+    return {
+        "obligations": obligations[:_REVIEW_SCOPE_LIMIT], "scenarios": scenario_rows,
+        "truncated": (not plan.inventory.population_complete
+                      or not plan.qualification.get("planning_population_complete")
+                      or len(obligations) > _REVIEW_SCOPE_LIMIT or len(scenarios) > _REVIEW_SCOPE_LIMIT
+                      or any(len(row[key]) >= _REVIEW_SCOPE_LIMIT for row in (*obligations, *scenario_rows)
+                             for key in ("task_ids", "criterion_ids"))),
+    }
+
 
 def _source_labels(spec):
     return {
@@ -128,9 +156,8 @@ async def read_execution_planning(spec, specs, *, can_read):
 
     for issue in qualification["planning_issues"]:
         code = issue["code"]
-        if card_id := issue.get("card_id"):
-            action = "repair_test_card_scenarios" if code.startswith("verification_card_scenario") else "inspect_execution_plan"
-            add("test", card_id, action, code)
+        if issue.get("card_id"):
+            add("spec", spec.id, "inspect_execution_plan", code)
         elif scenario_id := issue.get("scenario_id"):
             add("scenario", scenario_id, "configure_test_scenario", code)
         else:
@@ -138,8 +165,6 @@ async def read_execution_planning(spec, specs, *, can_read):
 
     scenarios = qualification["scenario_plans"]
     for scenario in scenarios:
-        for code in scenario["work_blockers"]:
-            add("scenario", scenario["scenario_id"], "link_test_card_to_scenario", code)
         for code in scenario["blockers"]:
             add("scenario", scenario["scenario_id"], "configure_test_scenario", code)
 
@@ -206,9 +231,8 @@ async def read_execution_planning(spec, specs, *, can_read):
             "tool": tool, "fields": list(fields),
         }
         pending.append(entry)
-    allocated = sum(scenario["method_plan_complete"] for scenario in scenarios)
     basis = delivery_digest([plan.inventory.snapshot_sha256, qualification])
-    return plan.complete, allocated, len(scenarios), pending, basis
+    return ExecutionPlanning(plan.complete, pending, basis, _review_scope(plan, scenarios))
 
 
 _CHECK_NAMES = {
@@ -287,7 +311,7 @@ def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=(), review_
         for source_id in sorted(set(gap.source_ids)):
             business_rule_link = gap.source_type == "functional_requirement"
             action = {
-                "acceptance_coverage": "link_criterion_to_scenario", "test_card_coverage": "link_test_card_to_scenario",
+                "acceptance_coverage": "link_criterion_to_scenario",
                 "decision_verification": "configure_decision_verification",
             }.get(check_key, "link_business_rule_to_requirement" if business_rule_link else "link_task_to_requirement")
             if (action, gap.source_type, source_id) in queued:
@@ -337,6 +361,43 @@ def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=(), review_
         work.append(item(identity=key, kind=kind, check=key, action=action, title=_CHECK_NAMES[key],
                          instruction=instruction, reasons=reasons, tool=tool, fields=fields))
     return work
+
+
+_REQUIREMENT_KINDS = {
+    "functional_requirement": "functional", "technical_requirement": "technical",
+    "business_rule": "business_rule", "api_contract": "api_contract",
+    "integration_requirement": "integration", "observability_requirement": "observability",
+}
+
+
+def repair_arguments(spec, item):
+    """Provide only selectors and fences we know. The agent supplies the edit."""
+    tool, source = item["tool"], item["source_ref"]
+    base = {"board_id": spec.board_id, "spec_id": spec.id, "expected_revision": spec.version}
+    match tool, source["type"]:
+        case "pulse_relation_save", kind if kind in _REQUIREMENT_KINDS:
+            # Both revisions must come from the same Task's spec_links snapshot.
+            return {"board_id": spec.board_id, "spec_id": spec.id, "target": source,
+                    "relation_type": "link_task", "operation": "add"}
+        case "pulse_relation_save", "task":
+            return {"board_id": spec.board_id, "spec_id": spec.id, "source": source,
+                    "relation_type": "link_task", "operation": "add"}
+        case "pulse_requirement_save", kind if kind in _REQUIREMENT_KINDS:
+            if item["action"] != "link_business_rule_to_requirement":
+                return {**base, "kind": _REQUIREMENT_KINDS[kind], "requirement_id": source["id"]}
+            return {**base, "kind": "business_rule"}
+        case "pulse_criterion_save", "acceptance_criterion":
+            return {**base, "criterion_id": source["id"]}
+        case "pulse_scenario_save", "scenario":
+            return {**base, "scenario_id": source["id"]}
+        case "pulse_scenario_save", "acceptance_criterion":
+            return base
+        case "pulse_decision_save", "decision":
+            return {"board_id": spec.board_id, "scope_ref": {"type": "spec", "id": spec.id},
+                    "expected_revision": spec.version, "decision_id": source["id"]}
+        case "pulse_spec_save", "spec":
+            return base
+    return None
 
 
 VALIDATION_ACTIONS = frozenset({

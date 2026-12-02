@@ -593,13 +593,6 @@
           "title": "Min Spec Decidability",
           "default": 80
         },
-        "min_spec_planning_completeness": {
-          "default": 70,
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Min Spec Planning Completeness",
-          "type": "integer"
-        },
         "max_spec_ambiguity": {
           "type": "integer",
           "maximum": 100.0,
@@ -658,6 +651,13 @@
           "type": "boolean",
           "title": "Skip Test Evidence Global",
           "default": false
+        },
+        "min_spec_planning_completeness": {
+          "default": 70,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Min Spec Planning Completeness",
+          "type": "integer"
         }
       },
       "additionalProperties": false,

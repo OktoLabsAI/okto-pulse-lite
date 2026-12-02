@@ -166,7 +166,8 @@ def _public_transition_input(accepted: dict) -> dict:
         rule for rule in spec["allOf"] if rule["if"].get("required") != ["spec_validation"]
     ]
     next(rule for rule in spec["allOf"] if rule["if"].get("required") == ["validation"])["then"].pop("not")
-    del schema["$defs"]["SpecValidationSubmit"]
+    for name in ("SpecValidationSubmit", "SpecEvaluationInput", "SpecValidationPinpoint", "UnifiedSpecAssessment"):
+        schema["$defs"].pop(name, None)
     return schema
 
 
@@ -274,9 +275,9 @@ class _LiteTool(Tool):
     _finish_project_create: Callable[[str, ActorContext], Awaitable[None]] | None = PrivateAttr(default=None)
 
     async def run(self, arguments: dict) -> _OutcomeToolResult:
-        if self.name == "pulse_card_save" and arguments.get("card_type") == "test" and not arguments.get("card_id"):
-            return _error("VALIDATION_ERROR", "Create the scenario in the Spec using pulse_scenario_save.",
-                          reason="test_card_creation_retired")
+        if self.name == "pulse_card_save" and arguments.get("card_type") == "test":
+            return _error("VALIDATION_ERROR", "Use pulse_scenario_save to author tests in the Spec.",
+                          reason="test_card_write_unsupported")
         invalid = best_match(self._input_validator.iter_errors(arguments))
         if invalid is not None:
             issues = _schema_issues(invalid)
@@ -385,8 +386,9 @@ def build_lite_mcp_host(
     host = FastMCP(
         "Pulse Lite", version=__version__,
         instructions=(
-            "Start with pulse-lite://guides/bootstrap. Use pulse_next to start or resume a Task, then follow work.reporting. "
-            "Save checkpoints and verify Spec scenarios with pulse_report_progress. Call pulse_next again to confirm completion."
+            "Use pulse_next for the target's current work. For planning, follow validation_report.remaining_work. "
+            "For execution, follow next_work and work.reporting. Check completion with pulse_next. "
+            "Read workflow guides as needed, beginning with pulse-lite://guides/bootstrap for setup."
         ),
         mask_error_details=True, strict_input_validation=False,
     )

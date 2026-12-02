@@ -53,13 +53,11 @@
             "observability_requirement",
             "business_rule"
           ],
-          "title": "Requirement Type",
           "type": "string"
         },
         "requirement_id": {
           "maxLength": 255,
           "minLength": 1,
-          "title": "Requirement Id",
           "type": "string"
         },
         "aspect": {
@@ -73,15 +71,13 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Aspect"
+          "default": null
         }
       },
       "required": [
         "requirement_type",
         "requirement_id"
       ],
-      "title": "CriterionRequirementLink",
       "type": "object"
     },
     "LiteCriterion": {
@@ -102,8 +98,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Verification Profile"
+          "default": null
         },
         "requirement_links": {
           "anyOf": [
@@ -118,15 +113,12 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Requirement Links"
+          "default": null
         },
         "id": {
-          "title": "Id",
           "type": "string"
         },
         "text": {
-          "title": "Text",
           "type": "string"
         },
         "title": {
@@ -138,8 +130,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Title"
+          "default": null
         },
         "locale": {
           "anyOf": [
@@ -150,8 +141,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Locale"
+          "default": null
         },
         "status": {
           "anyOf": [
@@ -162,8 +152,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Status"
+          "default": null
         },
         "notes": {
           "anyOf": [
@@ -174,8 +163,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Notes"
+          "default": null
         },
         "linked_task_ids": {
           "anyOf": [
@@ -189,15 +177,13 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Linked Task Ids"
+          "default": null
         }
       },
       "required": [
         "id",
         "text"
       ],
-      "title": "LiteCriterion",
       "type": "object"
     },
     "LiteEntityReference": {

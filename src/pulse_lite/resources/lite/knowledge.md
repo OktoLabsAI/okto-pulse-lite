@@ -9,10 +9,12 @@ the returned cursor.
 ## Explore graph relationships
 
 Use `pulse_knowledge_cypher` after finding a source or when you need an explicit
-join, property filter or count. Copy `board_id` and a graph node ID from your
-search results. The query runs against the canonical graph of that board.
+join, property filter or count. Copy `board_id` and `source_ref.id` from a hit
+whose `source_ref.type` is `kg_node`. Use board-scoped search without an entity
+`scope` to find these IDs. A scoped resource ID is for `pulse_read` and does
+not identify a graph node. The example uses a Decision hit.
 
-```json
+```json pulse_knowledge_cypher
 {
   "board_id": "<board-id>",
   "cypher": "MATCH (d:Decision)-[r]-(n) WHERE d.id = $id RETURN type(r) AS relation, labels(n) AS labels, n.id AS id, n.title AS title",
@@ -25,7 +27,7 @@ Use labels such as `Decision`, `Requirement` and `Entity`, or inspect an
 existing node's neighbors with the example. Give each node an alias and write
 each hop explicitly. Return the columns you need. The default is 25 rows,
 with a maximum of 100. If `truncated` is true, narrow the query or page with
-a stable key such as `n.id`. `sanitized_fields` counts removed embedding values.
+a stable key such as `n.id` and order by that key. `sanitized_fields` counts removed embedding values.
 
 List Knowledge metadata with `pulse_list`, `entity_type: "resource"` and
 `projection: "native"`. Set `filter.parent_type` and `filter.parent_id`.

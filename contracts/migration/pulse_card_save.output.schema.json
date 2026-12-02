@@ -52,12 +52,10 @@
     "ArchitectureDesignSummary": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "parent_type": {
           "type": "string",
@@ -66,20 +64,16 @@
             "refinement",
             "spec",
             "card"
-          ],
-          "title": "Parent Type"
+          ]
         },
         "parent_id": {
-          "type": "string",
-          "title": "Parent Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "version": {
-          "type": "integer",
-          "title": "Version"
+          "type": "integer"
         },
         "source_ref": {
           "anyOf": [
@@ -89,8 +83,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Ref"
+          ]
         },
         "source_design_id": {
           "anyOf": [
@@ -100,8 +93,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Design Id"
+          ]
         },
         "source_version": {
           "anyOf": [
@@ -111,45 +103,37 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Version"
+          ]
         },
         "stale": {
           "type": "boolean",
-          "title": "Stale",
           "default": false
         },
         "breaking_change_flag": {
           "type": "boolean",
-          "title": "Breaking Change Flag",
           "default": false
         },
         "requires_arch_review": {
           "type": "boolean",
-          "title": "Requires Arch Review",
           "default": false
         },
         "diagrams_count": {
           "type": "integer",
-          "title": "Diagrams Count",
           "default": 0
         },
         "adapter_payload_refs": {
           "items": {
             "type": "string"
           },
-          "type": "array",
-          "title": "Adapter Payload Refs"
+          "type": "array"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         }
       },
       "type": "object",
@@ -163,43 +147,34 @@
         "created_at",
         "updated_at"
       ],
-      "title": "ArchitectureDesignSummary",
       "description": "Lightweight architecture design summary without heavy diagram payloads."
     },
     "AttachmentResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "card_id": {
-          "type": "string",
-          "title": "Card Id"
+          "type": "string"
         },
         "filename": {
-          "type": "string",
-          "title": "Filename"
+          "type": "string"
         },
         "original_filename": {
-          "type": "string",
-          "title": "Original Filename"
+          "type": "string"
         },
         "mime_type": {
-          "type": "string",
-          "title": "Mime Type"
+          "type": "string"
         },
         "size": {
-          "type": "integer",
-          "title": "Size"
+          "type": "integer"
         },
         "uploaded_by": {
-          "type": "string",
-          "title": "Uploaded By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         }
       },
       "type": "object",
@@ -213,7 +188,6 @@
         "uploaded_by",
         "created_at"
       ],
-      "title": "AttachmentResponse",
       "description": "Schema for attachment response."
     },
     "CardPriority": {
@@ -226,108 +200,10 @@
         "low",
         "none"
       ],
-      "title": "CardPriority",
       "description": "Card priority levels."
     },
     "CardResponse": {
       "properties": {
-        "spec_links": {
-          "type": "object",
-          "description": "Saved Spec backlinks and version fences for link_task. Protected collections are omitted.",
-          "properties": {
-            "board_id": {
-              "type": "string",
-              "minLength": 1
-            },
-            "spec_id": {
-              "type": "string",
-              "minLength": 1
-            },
-            "spec_revision": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "spec_edition": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "card_revision": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "functional_requirement_ids": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "technical_requirement_ids": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "business_rule_ids": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "criterion_ids": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "test_scenario_ids": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "decision_ids": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "api_contract_ids": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "integration_requirement_ids": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "observability_requirement_ids": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            }
-          },
-          "required": [
-            "board_id",
-            "spec_id",
-            "spec_revision",
-            "spec_edition",
-            "card_revision"
-          ],
-          "additionalProperties": false
-        },
         "missing_link_context": {
           "anyOf": [
             {
@@ -340,12 +216,10 @@
           "readOnly": true
         },
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "spec_id": {
           "anyOf": [
@@ -355,8 +229,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Spec Id"
+          ]
         },
         "scenario_reference_context": {
           "anyOf": [
@@ -383,8 +256,7 @@
           "readOnly": true
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -394,8 +266,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "details": {
           "anyOf": [
@@ -405,8 +276,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Details"
+          ]
         },
         "status": {
           "type": "string",
@@ -418,21 +288,18 @@
             "on_hold",
             "done",
             "cancelled"
-          ],
-          "title": "Status"
+          ]
         },
         "subject_version": {
           "type": "integer",
           "minimum": 1.0,
-          "title": "Subject Version",
           "description": "Current card policy-subject revision; pass this value as expected_subject_version when recording an assessment."
         },
         "priority": {
           "$ref": "#/$defs/CardPriority"
         },
         "position": {
-          "type": "integer",
-          "title": "Position"
+          "type": "integer"
         },
         "assignee_id": {
           "anyOf": [
@@ -442,22 +309,18 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Assignee Id"
+          ]
         },
         "created_by": {
-          "type": "string",
-          "title": "Created By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         },
         "due_date": {
           "anyOf": [
@@ -468,8 +331,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Due Date"
+          ]
         },
         "labels": {
           "anyOf": [
@@ -482,8 +344,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Labels"
+          ]
         },
         "test_scenario_ids": {
           "anyOf": [
@@ -496,8 +357,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Test Scenario Ids"
+          ]
         },
         "screen_mockups": {
           "anyOf": [
@@ -510,8 +370,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Screen Mockups"
+          ]
         },
         "knowledge_bases": {
           "anyOf": [
@@ -525,8 +384,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Knowledge Bases"
+          ]
         },
         "conclusions": {
           "anyOf": [
@@ -539,15 +397,13 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Conclusions"
+          ]
         },
         "architecture_designs": {
           "items": {
             "$ref": "#/$defs/ArchitectureDesignSummary"
           },
           "type": "array",
-          "title": "Architecture Designs",
           "default": []
         },
         "attachments": {
@@ -555,7 +411,6 @@
             "$ref": "#/$defs/AttachmentResponse"
           },
           "type": "array",
-          "title": "Attachments",
           "default": []
         },
         "qa_items": {
@@ -563,7 +418,6 @@
             "$ref": "#/$defs/QAResponse"
           },
           "type": "array",
-          "title": "Qa Items",
           "default": []
         },
         "comments": {
@@ -571,12 +425,10 @@
             "$ref": "#/$defs/CommentResponse"
           },
           "type": "array",
-          "title": "Comments",
           "default": []
         },
         "card_type": {
           "type": "string",
-          "title": "Card Type",
           "default": "normal"
         },
         "origin_task_id": {
@@ -587,8 +439,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Origin Task Id"
+          ]
         },
         "severity": {
           "anyOf": [
@@ -598,8 +449,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Severity"
+          ]
         },
         "expected_behavior": {
           "anyOf": [
@@ -609,8 +459,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Expected Behavior"
+          ]
         },
         "observed_behavior": {
           "anyOf": [
@@ -620,8 +469,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Observed Behavior"
+          ]
         },
         "steps_to_reproduce": {
           "anyOf": [
@@ -631,8 +479,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Steps To Reproduce"
+          ]
         },
         "action_plan": {
           "anyOf": [
@@ -642,8 +489,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Action Plan"
+          ]
         },
         "linked_test_task_ids": {
           "anyOf": [
@@ -656,12 +502,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Test Task Ids"
+          ]
         },
         "skip_task_requirement_link_gate": {
           "type": "boolean",
-          "title": "Skip Task Requirement Link Gate",
           "default": false
         },
         "validations": {
@@ -676,16 +520,14 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Validations"
+          ]
         },
         "rejection_records": {
           "items": {
             "additionalProperties": true,
             "type": "object"
           },
-          "type": "array",
-          "title": "Rejection Records"
+          "type": "array"
         },
         "current_rejection_kind": {
           "anyOf": [
@@ -695,8 +537,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Current Rejection Kind"
+          ]
         },
         "current_rejection_id": {
           "anyOf": [
@@ -707,8 +548,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Current Rejection Id"
+          ]
         },
         "current_rejection_code": {
           "anyOf": [
@@ -719,8 +559,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Current Rejection Code"
+          ]
         },
         "current_rejection_summary": {
           "anyOf": [
@@ -731,12 +570,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Current Rejection Summary"
+          ]
         },
         "archived": {
           "type": "boolean",
-          "title": "Archived",
           "default": false
         },
         "pre_archive_status": {
@@ -747,8 +584,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Pre Archive Status"
+          ]
         },
         "cancellation_reason": {
           "anyOf": [
@@ -758,8 +594,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Cancellation Reason"
+          ]
         },
         "cancelled_at": {
           "anyOf": [
@@ -770,8 +605,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Cancelled At"
+          ]
         },
         "cancelled_by": {
           "anyOf": [
@@ -781,8 +615,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Cancelled By"
+          ]
+        },
+        "spec_links": {
+          "$ref": "#/$defs/LiteSpecLinks"
         }
       },
       "type": "object",
@@ -803,7 +639,6 @@
         "due_date",
         "labels"
       ],
-      "title": "CardResponse",
       "description": "Schema for card response."
     },
     "CardScenarioReferenceContext": {
@@ -811,7 +646,6 @@
         "contract_version": {
           "type": "string",
           "const": "card-scenario-reference-context/v1",
-          "title": "Contract Version",
           "default": "card-scenario-reference-context/v1"
         },
         "status": {
@@ -820,8 +654,7 @@
             "available",
             "not_authorized",
             "unavailable"
-          ],
-          "title": "Status"
+          ]
         },
         "source_fingerprint": {
           "anyOf": [
@@ -831,8 +664,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Fingerprint"
+          ]
         },
         "finding_count": {
           "anyOf": [
@@ -843,20 +675,17 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Finding Count"
+          ]
         },
         "findings": {
           "items": {
             "$ref": "#/$defs/ScenarioReferenceFindingView"
           },
           "type": "array",
-          "maxItems": 20,
-          "title": "Findings"
+          "maxItems": 20
         },
         "truncated": {
           "type": "boolean",
-          "title": "Truncated",
           "default": false
         }
       },
@@ -864,22 +693,18 @@
       "type": "object",
       "required": [
         "status"
-      ],
-      "title": "CardScenarioReferenceContext"
+      ]
     },
     "ChoiceOption": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "label": {
-          "type": "string",
-          "title": "Label"
+          "type": "string"
         },
         "recommended": {
           "type": "boolean",
-          "title": "Recommended",
           "default": false
         },
         "tradeoff": {
@@ -890,8 +715,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Tradeoff"
+          ]
         }
       },
       "type": "object",
@@ -899,25 +723,21 @@
         "id",
         "label"
       ],
-      "title": "ChoiceOption",
       "description": "A single option in a choice board."
     },
     "ChoiceResponse": {
       "properties": {
         "responder_id": {
-          "type": "string",
-          "title": "Responder Id"
+          "type": "string"
         },
         "responder_name": {
-          "type": "string",
-          "title": "Responder Name"
+          "type": "string"
         },
         "selected": {
           "items": {
             "type": "string"
           },
           "type": "array",
-          "title": "Selected",
           "default": []
         },
         "free_text": {
@@ -928,8 +748,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Free Text"
+          ]
         }
       },
       "type": "object",
@@ -937,30 +756,24 @@
         "responder_id",
         "responder_name"
       ],
-      "title": "ChoiceResponse",
       "description": "A response to a choice board."
     },
     "CommentResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "card_id": {
-          "type": "string",
-          "title": "Card Id"
+          "type": "string"
         },
         "content": {
-          "type": "string",
-          "title": "Content"
+          "type": "string"
         },
         "author_id": {
-          "type": "string",
-          "title": "Author Id"
+          "type": "string"
         },
         "comment_type": {
           "type": "string",
-          "title": "Comment Type",
           "default": "text"
         },
         "choices": {
@@ -974,8 +787,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Choices"
+          ]
         },
         "responses": {
           "anyOf": [
@@ -988,23 +800,19 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Responses"
+          ]
         },
         "allow_free_text": {
           "type": "boolean",
-          "title": "Allow Free Text",
           "default": false
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         }
       },
       "type": "object",
@@ -1016,51 +824,42 @@
         "created_at",
         "updated_at"
       ],
-      "title": "CommentResponse",
       "description": "Schema for comment response."
     },
     "ConclusionEntry": {
       "properties": {
         "text": {
-          "type": "string",
-          "title": "Text"
+          "type": "string"
         },
         "author_id": {
-          "type": "string",
-          "title": "Author Id"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "completeness": {
           "type": "integer",
           "maximum": 100.0,
-          "minimum": 0.0,
-          "title": "Completeness"
+          "minimum": 0.0
         },
         "completeness_justification": {
-          "type": "string",
-          "title": "Completeness Justification"
+          "type": "string"
         },
         "drift": {
           "type": "integer",
           "maximum": 100.0,
-          "minimum": 0.0,
-          "title": "Drift"
+          "minimum": 0.0
         },
         "drift_justification": {
-          "type": "string",
-          "title": "Drift Justification"
+          "type": "string"
         },
         "source": {
           "type": "string",
           "enum": [
             "move_to_validation",
             "move_to_done"
-          ],
-          "title": "Source"
+          ]
         },
         "impact_evidence": {
           "anyOf": [
@@ -1094,7 +893,6 @@
         "drift_justification",
         "source"
       ],
-      "title": "ConclusionEntry",
       "description": "A single conclusion entry (full projection).\n\nRead-tolerant for ``impact_evidence`` (FR-3): a malformed or\nunknown-version stored block normalizes to ``None`` instead of failing\nthe card read. Write strictness lives in ``CardMove``/MCP input parsing,\nnever here."
     },
     "DeliveryImpactBasis": {
@@ -1103,30 +901,25 @@
           "type": "string",
           "maxLength": 512,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Source Ref"
+          "pattern": "\\S"
         },
         "source_identity_sha256": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "title": "Source Identity Sha256"
+          "pattern": "^[0-9a-f]{64}$"
         },
         "base_revision": {
           "type": "string",
-          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
-          "title": "Base Revision"
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
         },
         "result_revision": {
           "type": "string",
-          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
-          "title": "Result Revision"
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
         },
         "observation_receipt_id": {
           "type": "string",
           "maxLength": 512,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Observation Receipt Id"
+          "pattern": "\\S"
         },
         "record_ids": {
           "items": {
@@ -1137,8 +930,7 @@
           },
           "type": "array",
           "maxItems": 200,
-          "minItems": 1,
-          "title": "Record Ids"
+          "minItems": 1
         }
       },
       "additionalProperties": false,
@@ -1150,8 +942,7 @@
         "result_revision",
         "observation_receipt_id",
         "record_ids"
-      ],
-      "title": "DeliveryImpactBasis"
+      ]
     },
     "DeliverySelectedRecord": {
       "properties": {
@@ -1159,8 +950,7 @@
           "type": "string",
           "maxLength": 512,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Id"
+          "pattern": "\\S"
         },
         "kind": {
           "type": "string",
@@ -1168,13 +958,11 @@
             "implementation",
             "test",
             "progress"
-          ],
-          "title": "Kind"
+          ]
         },
         "sha256": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "title": "Sha256"
+          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "additionalProperties": false,
@@ -1183,69 +971,58 @@
         "id",
         "kind",
         "sha256"
-      ],
-      "title": "DeliverySelectedRecord"
+      ]
     },
     "DeliverySelectionManifest": {
       "properties": {
         "contract_version": {
           "type": "string",
-          "const": "card-delivery-selection/v2",
-          "title": "Contract Version"
+          "const": "card-delivery-selection/v2"
         },
         "board_id": {
           "type": "string",
           "maxLength": 512,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Board Id"
+          "pattern": "\\S"
         },
         "card_id": {
           "type": "string",
           "maxLength": 512,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Card Id"
+          "pattern": "\\S"
         },
         "spec_id": {
           "type": "string",
           "maxLength": 512,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Spec Id"
+          "pattern": "\\S"
         },
         "spec_edition": {
           "type": "integer",
-          "minimum": 1.0,
-          "title": "Spec Edition"
+          "minimum": 1.0
         },
         "card_version": {
           "type": "integer",
-          "minimum": 1.0,
-          "title": "Card Version"
+          "minimum": 1.0
         },
         "delivery_revision": {
           "type": "integer",
-          "minimum": 0.0,
-          "title": "Delivery Revision"
+          "minimum": 0.0
         },
         "scope_sha256": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "title": "Scope Sha256"
+          "pattern": "^[0-9a-f]{64}$"
         },
         "impact_sha256": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "title": "Impact Sha256"
+          "pattern": "^[0-9a-f]{64}$"
         },
         "records": {
           "items": {
             "$ref": "#/$defs/DeliverySelectedRecord"
           },
           "type": "array",
-          "maxItems": 200,
-          "title": "Records"
+          "maxItems": 200
         },
         "impact_basis": {
           "anyOf": [
@@ -1260,13 +1037,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Impact Basis"
+          ]
         },
         "sha256": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "title": "Sha256"
+          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "additionalProperties": false,
@@ -1284,115 +1059,116 @@
         "records",
         "impact_basis",
         "sha256"
-      ],
-      "title": "DeliverySelectionManifest"
+      ]
     },
     "ImpactEvidence": {
+      "additionalProperties": false,
       "properties": {
         "schema_version": {
-          "type": "integer",
           "const": 1,
-          "default": 1
+          "default": 1,
+          "type": "integer"
         },
         "files": {
           "items": {
             "$ref": "#/$defs/ImpactEvidenceFile"
           },
-          "type": "array",
-          "maxItems": 200
+          "maxItems": 200,
+          "type": "array"
         },
         "symbols": {
           "items": {
             "$ref": "#/$defs/ImpactEvidenceSymbol"
           },
-          "type": "array",
-          "maxItems": 200
+          "maxItems": 200,
+          "type": "array"
         },
         "surfaces": {
           "items": {
             "$ref": "#/$defs/ImpactEvidenceSurface"
           },
-          "type": "array",
-          "maxItems": 50
+          "maxItems": 50,
+          "type": "array"
         },
         "tests": {
           "items": {
             "$ref": "#/$defs/ImpactEvidenceTest"
           },
-          "type": "array",
-          "maxItems": 100
+          "maxItems": 100,
+          "type": "array"
         },
         "evidence_refs": {
           "items": {
             "type": "string"
           },
-          "type": "array",
-          "maxItems": 50
+          "maxItems": 50,
+          "type": "array"
         }
       },
-      "additionalProperties": false,
       "type": "object"
     },
     "ImpactEvidenceFile": {
+      "additionalProperties": false,
       "properties": {
         "repo": {
-          "type": "string",
           "enum": [
             "core",
             "community"
-          ]
+          ],
+          "type": "string"
         },
         "path": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         },
         "change_kind": {
-          "type": "string",
           "enum": [
             "created",
             "modified",
             "deleted",
             "renamed"
-          ]
+          ],
+          "type": "string"
         },
         "previous_path": {
           "anyOf": [
             {
-              "type": "string",
               "maxLength": 500,
-              "minLength": 1
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": null
         },
         "note": {
           "anyOf": [
             {
-              "type": "string",
               "maxLength": 2000,
-              "minLength": 1
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": null
         }
       },
-      "additionalProperties": false,
-      "type": "object",
       "required": [
         "repo",
         "path",
         "change_kind"
-      ]
+      ],
+      "type": "object"
     },
     "ImpactEvidenceSurface": {
+      "additionalProperties": false,
       "properties": {
         "kind": {
-          "type": "string",
           "enum": [
             "rest_route",
             "mcp_tool",
@@ -1403,30 +1179,30 @@
             "event",
             "migration",
             "other"
-          ]
+          ],
+          "type": "string"
         },
         "identifier": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties": false,
-      "type": "object",
       "required": [
         "kind",
         "identifier"
-      ]
+      ],
+      "type": "object"
     },
     "ImpactEvidenceSymbol": {
+      "additionalProperties": false,
       "properties": {
         "name": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         },
         "kind": {
-          "type": "string",
           "enum": [
             "function",
             "class",
@@ -1434,92 +1210,94 @@
             "component",
             "port",
             "other"
-          ]
+          ],
+          "type": "string"
         },
         "action": {
-          "type": "string",
           "enum": [
             "created",
             "modified",
             "deleted"
-          ]
+          ],
+          "type": "string"
         },
         "repo": {
-          "type": "string",
           "enum": [
             "core",
             "community"
-          ]
+          ],
+          "type": "string"
         },
         "file": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties": false,
-      "type": "object",
       "required": [
         "name",
         "kind",
         "action",
         "repo",
         "file"
-      ]
+      ],
+      "type": "object"
     },
     "ImpactEvidenceTest": {
+      "additionalProperties": false,
       "properties": {
         "action": {
-          "type": "string",
           "enum": [
             "added",
             "updated"
-          ]
+          ],
+          "type": "string"
         },
         "repo": {
-          "type": "string",
           "enum": [
             "core",
             "community"
-          ]
+          ],
+          "type": "string"
         },
         "test_file_path": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         },
         "test_function": {
           "anyOf": [
             {
-              "type": "string",
               "maxLength": 500,
-              "minLength": 1
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": null
         },
         "scenario_id": {
           "anyOf": [
             {
-              "type": "string",
               "maxLength": 500,
-              "minLength": 1
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": null
         }
       },
-      "additionalProperties": false,
-      "type": "object",
       "required": [
         "action",
         "repo",
         "test_file_path"
-      ]
+      ],
+      "type": "object"
     },
     "KnowledgeAssignmentState": {
       "type": "string",
@@ -1529,18 +1307,15 @@
         "source_deleted",
         "dropped",
         "inactive"
-      ],
-      "title": "KnowledgeAssignmentState"
+      ]
     },
     "KnowledgeMutationAssignmentResponse": {
       "properties": {
         "root_knowledge_id": {
-          "type": "string",
-          "title": "Root Knowledge Id"
+          "type": "string"
         },
         "source_knowledge_id": {
-          "type": "string",
-          "title": "Source Knowledge Id"
+          "type": "string"
         },
         "mode": {
           "$ref": "#/$defs/KnowledgePropagationMode"
@@ -1549,8 +1324,7 @@
           "$ref": "#/$defs/KnowledgeAssignmentState"
         },
         "stale": {
-          "type": "boolean",
-          "title": "Stale"
+          "type": "boolean"
         }
       },
       "additionalProperties": false,
@@ -1562,7 +1336,6 @@
         "state",
         "stale"
       ],
-      "title": "KnowledgeMutationAssignmentResponse",
       "description": "Stable flat assignment projection shared by REST and MCP."
     },
     "KnowledgeMutationResponse": {
@@ -1570,7 +1343,6 @@
         "contract_version": {
           "type": "integer",
           "const": 2,
-          "title": "Contract Version",
           "default": 2
         },
         "target_type": {
@@ -1578,24 +1350,19 @@
           "enum": [
             "spec",
             "card"
-          ],
-          "title": "Target Type"
+          ]
         },
         "target_id": {
-          "type": "string",
-          "title": "Target Id"
+          "type": "string"
         },
         "operation_id": {
-          "type": "string",
-          "title": "Operation Id"
+          "type": "string"
         },
         "revision": {
-          "type": "integer",
-          "title": "Revision"
+          "type": "integer"
         },
         "replayed": {
-          "type": "boolean",
-          "title": "Replayed"
+          "type": "boolean"
         },
         "selection_state": {
           "$ref": "#/$defs/KnowledgeSelectionState"
@@ -1604,8 +1371,7 @@
           "items": {
             "$ref": "#/$defs/KnowledgeMutationAssignmentResponse"
           },
-          "type": "array",
-          "title": "Assignments"
+          "type": "array"
         }
       },
       "additionalProperties": false,
@@ -1618,7 +1384,6 @@
         "replayed",
         "selection_state"
       ],
-      "title": "KnowledgeMutationResponse",
       "description": "Canonical mutation projection stored with, and rebuilt from, the receipt."
     },
     "KnowledgePropagationMode": {
@@ -1627,8 +1392,7 @@
         "reference",
         "snapshot",
         "drop"
-      ],
-      "title": "KnowledgePropagationMode"
+      ]
     },
     "KnowledgeSelectionState": {
       "type": "string",
@@ -1636,8 +1400,7 @@
         "omitted",
         "explicit_empty",
         "explicit_ids"
-      ],
-      "title": "KnowledgeSelectionState"
+      ]
     },
     "LiteEntityReference": {
       "type": "object",
@@ -1719,6 +1482,9 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 255
+        },
+        "repair": {
+          "$ref": "#/$defs/LitePendingRepair"
         }
       },
       "additionalProperties": false,
@@ -1731,6 +1497,147 @@
         "next_action"
       ]
     },
+    "LitePendingRepair": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "source_label": {
+          "type": "string"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "source_label",
+        "reason_codes",
+        "required_profiles",
+        "tool",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "LiteSpecLinks": {
+      "type": "object",
+      "description": "Saved Spec backlinks and version fences for link_task. Protected collections are omitted.",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spec_edition": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "card_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "functional_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "technical_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "business_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "criterion_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "test_scenario_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "api_contract_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "integration_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "observability_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "board_id",
+        "spec_id",
+        "spec_revision",
+        "spec_edition",
+        "card_revision"
+      ],
+      "additionalProperties": false
+    },
     "MissingLinkContext": {
       "properties": {
         "status": {
@@ -1739,8 +1646,7 @@
             "available",
             "not_authorized",
             "unavailable"
-          ],
-          "title": "Status"
+          ]
         },
         "mode": {
           "anyOf": [
@@ -1754,13 +1660,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Mode"
+          ]
         },
         "authority": {
           "type": "string",
           "const": "relational_source",
-          "title": "Authority",
           "default": "relational_source"
         },
         "would_block_done": {
@@ -1771,8 +1675,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Would Block Done"
+          ]
         },
         "finding_count": {
           "anyOf": [
@@ -1783,20 +1686,17 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Finding Count"
+          ]
         },
         "findings": {
           "items": {
             "$ref": "#/$defs/MissingLinkFindingView"
           },
           "type": "array",
-          "maxItems": 20,
-          "title": "Findings"
+          "maxItems": 20
         },
         "truncated": {
           "type": "boolean",
-          "title": "Truncated",
           "default": false
         }
       },
@@ -1805,22 +1705,18 @@
       "required": [
         "status"
       ],
-      "title": "MissingLinkContext",
       "description": "An authorized observation, never an input to a later transition."
     },
     "MissingLinkFindingView": {
       "properties": {
         "source_ref": {
-          "type": "string",
-          "title": "Source Ref"
+          "type": "string"
         },
         "field": {
-          "type": "string",
-          "title": "Field"
+          "type": "string"
         },
         "target_ref": {
-          "type": "string",
-          "title": "Target Ref"
+          "type": "string"
         },
         "reason": {
           "type": "string",
@@ -1828,12 +1724,10 @@
             "target_absent",
             "target_ambiguous",
             "target_out_of_scope"
-          ],
-          "title": "Reason"
+          ]
         },
         "correction_operation": {
-          "type": "string",
-          "title": "Correction Operation"
+          "type": "string"
         }
       },
       "additionalProperties": false,
@@ -1844,18 +1738,15 @@
         "target_ref",
         "reason",
         "correction_operation"
-      ],
-      "title": "MissingLinkFindingView"
+      ]
     },
     "MockupAnnotation": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "text": {
-          "type": "string",
-          "title": "Text"
+          "type": "string"
         },
         "author_id": {
           "anyOf": [
@@ -1865,8 +1756,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Author Id"
+          ]
         }
       },
       "type": "object",
@@ -1874,22 +1764,18 @@
         "id",
         "text"
       ],
-      "title": "MockupAnnotation",
       "description": "A design note attached to a screen."
     },
     "QAResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "card_id": {
-          "type": "string",
-          "title": "Card Id"
+          "type": "string"
         },
         "question": {
-          "type": "string",
-          "title": "Question"
+          "type": "string"
         },
         "answer": {
           "anyOf": [
@@ -1899,12 +1785,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answer"
+          ]
         },
         "asked_by": {
-          "type": "string",
-          "title": "Asked By"
+          "type": "string"
         },
         "answered_by": {
           "anyOf": [
@@ -1914,13 +1798,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered By"
+          ]
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "answered_at": {
           "anyOf": [
@@ -1931,8 +1813,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered At"
+          ]
         }
       },
       "type": "object",
@@ -1946,26 +1827,21 @@
         "created_at",
         "answered_at"
       ],
-      "title": "QAResponse",
       "description": "Schema for Q&A response."
     },
     "ResolvedTaskValidationConfig": {
       "properties": {
         "required": {
-          "type": "boolean",
-          "title": "Required"
+          "type": "boolean"
         },
         "min_confidence": {
-          "type": "integer",
-          "title": "Min Confidence"
+          "type": "integer"
         },
         "min_completeness": {
-          "type": "integer",
-          "title": "Min Completeness"
+          "type": "integer"
         },
         "max_drift": {
-          "type": "integer",
-          "title": "Max Drift"
+          "type": "integer"
         },
         "resolved_from": {
           "type": "string",
@@ -1973,8 +1849,7 @@
             "spec",
             "board",
             "default"
-          ],
-          "title": "Resolved From"
+          ]
         },
         "resolved_sources": {
           "$ref": "#/$defs/ResolvedTaskValidationSources"
@@ -1990,7 +1865,6 @@
         "resolved_from",
         "resolved_sources"
       ],
-      "title": "ResolvedTaskValidationConfig",
       "description": "Read projection of the Core policy; never an editable Card override."
     },
     "ResolvedTaskValidationSources": {
@@ -2001,8 +1875,7 @@
             "spec",
             "board",
             "default"
-          ],
-          "title": "Required"
+          ]
         },
         "min_confidence": {
           "type": "string",
@@ -2010,8 +1883,7 @@
             "spec",
             "board",
             "default"
-          ],
-          "title": "Min Confidence"
+          ]
         },
         "min_completeness": {
           "type": "string",
@@ -2019,8 +1891,7 @@
             "spec",
             "board",
             "default"
-          ],
-          "title": "Min Completeness"
+          ]
         },
         "max_drift": {
           "type": "string",
@@ -2028,8 +1899,7 @@
             "spec",
             "board",
             "default"
-          ],
-          "title": "Max Drift"
+          ]
         }
       },
       "additionalProperties": false,
@@ -2039,18 +1909,15 @@
         "min_confidence",
         "min_completeness",
         "max_drift"
-      ],
-      "title": "ResolvedTaskValidationSources"
+      ]
     },
     "ScenarioReferenceFindingView": {
       "properties": {
         "finding_id": {
-          "type": "string",
-          "title": "Finding Id"
+          "type": "string"
         },
         "source_selector": {
-          "type": "string",
-          "title": "Source Selector"
+          "type": "string"
         },
         "target_ref": {
           "anyOf": [
@@ -2060,8 +1927,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Target Ref"
+          ]
         },
         "reason_code": {
           "type": "string",
@@ -2070,8 +1936,7 @@
             "target_absent",
             "target_ambiguous",
             "source_disagreement"
-          ],
-          "title": "Reason Code"
+          ]
         },
         "correction_surface": {
           "type": "string",
@@ -2079,8 +1944,7 @@
             "card_scenario_links",
             "spec_test_scenarios",
             "card_and_spec_scenario_links"
-          ],
-          "title": "Correction Surface"
+          ]
         }
       },
       "additionalProperties": false,
@@ -2091,18 +1955,15 @@
         "target_ref",
         "reason_code",
         "correction_surface"
-      ],
-      "title": "ScenarioReferenceFindingView"
+      ]
     },
     "ScreenMockup": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -2112,17 +1973,14 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "screen_type": {
           "type": "string",
-          "title": "Screen Type",
           "default": "page"
         },
         "html_content": {
           "type": "string",
-          "title": "Html Content",
           "default": ""
         },
         "annotations": {
@@ -2136,12 +1994,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Annotations"
+          ]
         },
         "order": {
           "type": "integer",
-          "title": "Order",
           "default": 0
         },
         "design_system_ref": {
@@ -2153,8 +2009,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Design System Ref"
+          ]
         },
         "design_system_evidence": {
           "anyOf": [
@@ -2162,8 +2017,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Design System Evidence"
+          ]
         }
       },
       "type": "object",
@@ -2171,7 +2025,6 @@
         "id",
         "title"
       ],
-      "title": "ScreenMockup",
       "description": "A single screen/view in the mockup set. Contains HTML+Tailwind content."
     }
   }

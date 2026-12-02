@@ -272,9 +272,7 @@
           "pattern": "\\S"
         },
         "spec_validation": {
-          "$ref": "#/$defs/SpecValidationSubmit",
-          "deprecated": true,
-          "description": "Compatibility input. A missing lint receipt routes this request through unified validation. Use validation.assessment, validation.decomposition and validation.checklist for new requests."
+          "$ref": "#/$defs/SpecValidationSubmit"
         },
         "action": {
           "type": "string",
@@ -442,23 +440,6 @@
           "if": {
             "properties": {
               "action": {
-                "not": {
-                  "const": "validate"
-                }
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "expected_revision",
-              "request_id"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "action": {
                 "const": "cancel"
               }
             }
@@ -511,6 +492,23 @@
                 "spec_validation"
               ]
             },
+            "required": [
+              "expected_revision",
+              "request_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "not": {
+                  "const": "validate"
+                }
+              }
+            }
+          },
+          "then": {
             "required": [
               "expected_revision",
               "request_id"
@@ -573,8 +571,7 @@
             "conclusion": {
               "anyOf": [
                 {
-                  "type": "string",
-                  "pattern": "\\S"
+                  "type": "string"
                 },
                 {
                   "type": "null"
@@ -586,9 +583,7 @@
             "completeness": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -600,8 +595,7 @@
             "completeness_justification": {
               "anyOf": [
                 {
-                  "type": "string",
-                  "pattern": "\\S"
+                  "type": "string"
                 },
                 {
                   "type": "null"
@@ -613,9 +607,7 @@
             "drift": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100
+                  "type": "integer"
                 },
                 {
                   "type": "null"
@@ -627,8 +619,7 @@
             "drift_justification": {
               "anyOf": [
                 {
-                  "type": "string",
-                  "pattern": "\\S"
+                  "type": "string"
                 },
                 {
                   "type": "null"
@@ -677,8 +668,7 @@
             "completeness_justification",
             "drift",
             "drift_justification"
-          ],
-          "description": "Required for an agent completing a Spec Task or Bug, including submission for validation when applicable. See pulse_next work.reporting.finalization."
+          ]
         },
         "action": {
           "type": "string",
@@ -856,7 +846,6 @@
     },
     {
       "type": "object",
-      "description": "Submit the Ideation evaluation in Evaluate (Domains, Dependencies and Ambiguity) or assess Refinement ambiguity in Evaluate.",
       "properties": {
         "board_id": {
           "type": "string",
@@ -867,6 +856,7 @@
           "type": "object",
           "properties": {
             "type": {
+              "type": "string",
               "enum": [
                 "ideation",
                 "refinement"
@@ -982,6 +972,7 @@
           ]
         }
       },
+      "additionalProperties": false,
       "required": [
         "board_id",
         "entity_ref",
@@ -990,7 +981,6 @@
         "action",
         "ambiguity_assessment"
       ],
-      "additionalProperties": false,
       "allOf": [
         {
           "if": {
@@ -998,13 +988,22 @@
               "entity_ref": {
                 "properties": {
                   "type": {
-                    "const": "refinement"
+                    "const": "ideation"
                   }
                 }
               }
             }
           },
           "then": {
+            "properties": {
+              "ambiguity_assessment": {
+                "required": [
+                  "scope"
+                ]
+              }
+            }
+          },
+          "else": {
             "properties": {
               "ambiguity_assessment": {
                 "not": {
@@ -1064,112 +1063,135 @@
       ],
       "title": "DeliverySelectionInput"
     },
+    "FindingAnchorType": {
+      "enum": [
+        "whole_artifact",
+        "field",
+        "structured_child",
+        "qa"
+      ],
+      "title": "FindingAnchorType",
+      "type": "string"
+    },
+    "FindingSeverity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "FindingSeverity",
+      "type": "string"
+    },
     "ImpactEvidence": {
+      "additionalProperties": false,
       "properties": {
         "schema_version": {
-          "type": "integer",
           "const": 1,
-          "default": 1
+          "default": 1,
+          "type": "integer"
         },
         "files": {
           "items": {
             "$ref": "#/$defs/ImpactEvidenceFile"
           },
-          "type": "array",
-          "maxItems": 200
+          "maxItems": 200,
+          "type": "array"
         },
         "symbols": {
           "items": {
             "$ref": "#/$defs/ImpactEvidenceSymbol"
           },
-          "type": "array",
-          "maxItems": 200
+          "maxItems": 200,
+          "type": "array"
         },
         "surfaces": {
           "items": {
             "$ref": "#/$defs/ImpactEvidenceSurface"
           },
-          "type": "array",
-          "maxItems": 50
+          "maxItems": 50,
+          "type": "array"
         },
         "tests": {
           "items": {
             "$ref": "#/$defs/ImpactEvidenceTest"
           },
-          "type": "array",
-          "maxItems": 100
+          "maxItems": 100,
+          "type": "array"
         },
         "evidence_refs": {
           "items": {
             "type": "string"
           },
-          "type": "array",
-          "maxItems": 50
+          "maxItems": 50,
+          "type": "array"
         }
       },
-      "additionalProperties": false,
       "type": "object"
     },
     "ImpactEvidenceFile": {
+      "additionalProperties": false,
       "properties": {
         "repo": {
-          "type": "string",
           "enum": [
             "core",
             "community"
-          ]
+          ],
+          "type": "string"
         },
         "path": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         },
         "change_kind": {
-          "type": "string",
           "enum": [
             "created",
             "modified",
             "deleted",
             "renamed"
-          ]
+          ],
+          "type": "string"
         },
         "previous_path": {
           "anyOf": [
             {
-              "type": "string",
               "maxLength": 500,
-              "minLength": 1
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": null
         },
         "note": {
           "anyOf": [
             {
-              "type": "string",
               "maxLength": 2000,
-              "minLength": 1
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": null
         }
       },
-      "additionalProperties": false,
-      "type": "object",
       "required": [
         "repo",
         "path",
         "change_kind"
-      ]
+      ],
+      "type": "object"
     },
     "ImpactEvidenceSurface": {
+      "additionalProperties": false,
       "properties": {
         "kind": {
-          "type": "string",
           "enum": [
             "rest_route",
             "mcp_tool",
@@ -1180,30 +1202,30 @@
             "event",
             "migration",
             "other"
-          ]
+          ],
+          "type": "string"
         },
         "identifier": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties": false,
-      "type": "object",
       "required": [
         "kind",
         "identifier"
-      ]
+      ],
+      "type": "object"
     },
     "ImpactEvidenceSymbol": {
+      "additionalProperties": false,
       "properties": {
         "name": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         },
         "kind": {
-          "type": "string",
           "enum": [
             "function",
             "class",
@@ -1211,92 +1233,94 @@
             "component",
             "port",
             "other"
-          ]
+          ],
+          "type": "string"
         },
         "action": {
-          "type": "string",
           "enum": [
             "created",
             "modified",
             "deleted"
-          ]
+          ],
+          "type": "string"
         },
         "repo": {
-          "type": "string",
           "enum": [
             "core",
             "community"
-          ]
+          ],
+          "type": "string"
         },
         "file": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         }
       },
-      "additionalProperties": false,
-      "type": "object",
       "required": [
         "name",
         "kind",
         "action",
         "repo",
         "file"
-      ]
+      ],
+      "type": "object"
     },
     "ImpactEvidenceTest": {
+      "additionalProperties": false,
       "properties": {
         "action": {
-          "type": "string",
           "enum": [
             "added",
             "updated"
-          ]
+          ],
+          "type": "string"
         },
         "repo": {
-          "type": "string",
           "enum": [
             "core",
             "community"
-          ]
+          ],
+          "type": "string"
         },
         "test_file_path": {
-          "type": "string",
           "maxLength": 500,
-          "minLength": 1
+          "minLength": 1,
+          "type": "string"
         },
         "test_function": {
           "anyOf": [
             {
-              "type": "string",
               "maxLength": 500,
-              "minLength": 1
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": null
         },
         "scenario_id": {
           "anyOf": [
             {
-              "type": "string",
               "maxLength": 500,
-              "minLength": 1
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": null
         }
       },
-      "additionalProperties": false,
-      "type": "object",
       "required": [
         "action",
         "repo",
         "test_file_path"
-      ]
+      ],
+      "type": "object"
     },
     "LearningCreateIntent": {
       "properties": {
@@ -1489,6 +1513,197 @@
       ],
       "title": "LearningSupersedeIntent"
     },
+    "LiteAmbiguityFinding": {
+      "additionalProperties": false,
+      "description": "Caller-owned finding content; identity and blocking flags are absent.",
+      "properties": {
+        "finding_key": {
+          "minLength": 1,
+          "title": "Finding Key",
+          "type": "string"
+        },
+        "category_code": {
+          "minLength": 1,
+          "title": "Category Code",
+          "type": "string",
+          "enum": [
+            "acceptance_measurability",
+            "constraints_tradeoffs",
+            "domain_data_model",
+            "edge_failure_handling",
+            "functional_scope_behavior",
+            "integration_dependencies",
+            "interaction_ux_flow",
+            "nonfunctional_quality",
+            "terminology_consistency",
+            "traceability_coverage"
+          ]
+        },
+        "severity": {
+          "$ref": "#/$defs/FindingSeverity"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "deterministic": {
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "anchor": {
+          "$ref": "#/$defs/QualityFindingAnchorInput"
+        },
+        "remediation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remediation"
+        },
+        "rule_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Code"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/QualityEvidenceRefInput"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding_key",
+        "category_code",
+        "severity",
+        "confidence",
+        "deterministic",
+        "title",
+        "detail",
+        "anchor"
+      ],
+      "title": "QualityFindingInput",
+      "type": "object"
+    },
+    "QualityEvidenceRefInput": {
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "minLength": 1,
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_version": {
+          "minimum": 1,
+          "title": "Source Version",
+          "type": "integer"
+        },
+        "content_hash": {
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id",
+        "source_version",
+        "content_hash"
+      ],
+      "title": "QualityEvidenceRefInput",
+      "type": "object"
+    },
+    "QualityFindingAnchorInput": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_type": {
+          "$ref": "#/$defs/FindingAnchorType"
+        },
+        "anchor_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Ref"
+        },
+        "excerpt_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-fA-F]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt Hash"
+        }
+      },
+      "required": [
+        "anchor_type"
+      ],
+      "title": "QualityFindingAnchorInput",
+      "type": "object"
+    },
+    "SpecDimensionJudgment": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "justification": {
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Justification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "justification"
+      ],
+      "title": "SpecDimensionJudgment",
+      "type": "object"
+    },
     "SpecEvaluationInput": {
       "additionalProperties": false,
       "description": "One authored decomposition review, shared by REST, MCP and composition.",
@@ -1631,6 +1846,39 @@
         "authority_revision"
       ],
       "title": "SpecPlanningManifest",
+      "type": "object"
+    },
+    "SpecQualitativeAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "clarity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "assertiveness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "decidability": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "completeness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "ambiguity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        }
+      },
+      "required": [
+        "confidence",
+        "clarity",
+        "assertiveness",
+        "decidability",
+        "completeness",
+        "ambiguity"
+      ],
+      "title": "SpecQualitativeAssessment",
       "type": "object"
     },
     "SpecValidationPinpoint": {
@@ -1878,350 +2126,6 @@
         "recommendation"
       ],
       "title": "SpecValidationSubmit",
-      "type": "object"
-    },
-    "FindingAnchorType": {
-      "enum": [
-        "whole_artifact",
-        "field",
-        "structured_child",
-        "qa"
-      ],
-      "title": "FindingAnchorType",
-      "type": "string"
-    },
-    "FindingSeverity": {
-      "enum": [
-        "info",
-        "low",
-        "medium",
-        "high",
-        "critical"
-      ],
-      "title": "FindingSeverity",
-      "type": "string"
-    },
-    "QualityEvidenceRefInput": {
-      "additionalProperties": false,
-      "properties": {
-        "source_type": {
-          "minLength": 1,
-          "title": "Source Type",
-          "type": "string"
-        },
-        "source_id": {
-          "minLength": 1,
-          "title": "Source Id",
-          "type": "string"
-        },
-        "source_version": {
-          "minimum": 1,
-          "title": "Source Version",
-          "type": "integer"
-        },
-        "content_hash": {
-          "pattern": "^[0-9a-fA-F]{64}$",
-          "title": "Content Hash",
-          "type": "string"
-        }
-      },
-      "required": [
-        "source_type",
-        "source_id",
-        "source_version",
-        "content_hash"
-      ],
-      "title": "QualityEvidenceRefInput",
-      "type": "object"
-    },
-    "QualityFindingAnchorInput": {
-      "additionalProperties": false,
-      "properties": {
-        "anchor_type": {
-          "$ref": "#/$defs/FindingAnchorType"
-        },
-        "anchor_ref": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Anchor Ref"
-        },
-        "excerpt_hash": {
-          "anyOf": [
-            {
-              "pattern": "^[0-9a-fA-F]{64}$",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Excerpt Hash"
-        }
-      },
-      "required": [
-        "anchor_type"
-      ],
-      "title": "QualityFindingAnchorInput",
-      "type": "object"
-    },
-    "LiteAmbiguityFinding": {
-      "additionalProperties": false,
-      "description": "Caller-owned finding content; identity and blocking flags are absent.",
-      "properties": {
-        "finding_key": {
-          "minLength": 1,
-          "title": "Finding Key",
-          "type": "string"
-        },
-        "category_code": {
-          "minLength": 1,
-          "title": "Category Code",
-          "type": "string",
-          "enum": [
-            "acceptance_measurability",
-            "constraints_tradeoffs",
-            "domain_data_model",
-            "edge_failure_handling",
-            "functional_scope_behavior",
-            "integration_dependencies",
-            "interaction_ux_flow",
-            "nonfunctional_quality",
-            "terminology_consistency",
-            "traceability_coverage"
-          ]
-        },
-        "severity": {
-          "$ref": "#/$defs/FindingSeverity"
-        },
-        "confidence": {
-          "maximum": 1.0,
-          "minimum": 0.0,
-          "title": "Confidence",
-          "type": "number"
-        },
-        "deterministic": {
-          "title": "Deterministic",
-          "type": "boolean"
-        },
-        "title": {
-          "minLength": 1,
-          "title": "Title",
-          "type": "string"
-        },
-        "detail": {
-          "minLength": 1,
-          "title": "Detail",
-          "type": "string"
-        },
-        "anchor": {
-          "$ref": "#/$defs/QualityFindingAnchorInput"
-        },
-        "remediation": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Remediation"
-        },
-        "rule_code": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Rule Code"
-        },
-        "evidence_refs": {
-          "items": {
-            "$ref": "#/$defs/QualityEvidenceRefInput"
-          },
-          "title": "Evidence Refs",
-          "type": "array"
-        }
-      },
-      "required": [
-        "finding_key",
-        "category_code",
-        "severity",
-        "confidence",
-        "deterministic",
-        "title",
-        "detail",
-        "anchor"
-      ],
-      "title": "QualityFindingInput",
-      "type": "object"
-    },
-    "UnifiedSpecAssessment": {
-      "additionalProperties": false,
-      "description": "Canonical five-dimensional Spec Validation submission.",
-      "properties": {
-        "confidence": {
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Confidence",
-          "type": "integer"
-        },
-        "confidence_justification": {
-          "minLength": 10,
-          "title": "Confidence Justification",
-          "type": "string"
-        },
-        "clarity": {
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Clarity",
-          "type": "integer"
-        },
-        "clarity_justification": {
-          "minLength": 10,
-          "title": "Clarity Justification",
-          "type": "string"
-        },
-        "assertiveness": {
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Assertiveness",
-          "type": "integer"
-        },
-        "assertiveness_justification": {
-          "minLength": 10,
-          "title": "Assertiveness Justification",
-          "type": "string"
-        },
-        "decidability": {
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Decidability",
-          "type": "integer"
-        },
-        "decidability_justification": {
-          "minLength": 10,
-          "title": "Decidability Justification",
-          "type": "string"
-        },
-        "ambiguity": {
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Ambiguity",
-          "type": "integer"
-        },
-        "ambiguity_justification": {
-          "minLength": 10,
-          "title": "Ambiguity Justification",
-          "type": "string"
-        },
-        "recommendation": {
-          "enum": [
-            "approve",
-            "reject"
-          ],
-          "title": "Recommendation",
-          "type": "string"
-        },
-        "pinpoints": {
-          "anyOf": [
-            {
-              "items": {
-                "$ref": "#/$defs/SpecValidationPinpoint"
-              },
-              "type": "array"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Pinpoints"
-        }
-      },
-      "required": [
-        "confidence",
-        "confidence_justification",
-        "clarity",
-        "clarity_justification",
-        "assertiveness",
-        "assertiveness_justification",
-        "decidability",
-        "decidability_justification",
-        "ambiguity",
-        "ambiguity_justification",
-        "recommendation"
-      ],
-      "title": "Spec assessment",
-      "type": "object"
-    },
-    "SpecDimensionJudgment": {
-      "additionalProperties": false,
-      "properties": {
-        "score": {
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Score",
-          "type": "integer"
-        },
-        "justification": {
-          "maxLength": 600,
-          "minLength": 10,
-          "title": "Justification",
-          "type": "string"
-        }
-      },
-      "required": [
-        "score",
-        "justification"
-      ],
-      "title": "SpecDimensionJudgment",
-      "type": "object"
-    },
-    "SpecQualitativeAssessment": {
-      "additionalProperties": false,
-      "properties": {
-        "confidence": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "clarity": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "assertiveness": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "decidability": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "completeness": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "ambiguity": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        }
-      },
-      "required": [
-        "confidence",
-        "clarity",
-        "assertiveness",
-        "decidability",
-        "completeness",
-        "ambiguity"
-      ],
-      "title": "SpecQualitativeAssessment",
       "type": "object"
     }
   }

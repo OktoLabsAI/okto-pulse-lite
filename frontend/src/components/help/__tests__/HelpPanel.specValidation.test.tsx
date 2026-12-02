@@ -11,11 +11,11 @@ describe('Spec validation user guide', () => {
       'Spec not yet validated', 'Validation could not be confirmed', 'Validation not required']) {
       expect(content).toHaveTextContent(title);
     }
-    expect(content).toHaveTextContent('quality can pass while task decomposition still needs attention');
+    expect(content).toHaveTextContent('Check pending work');
     expect(content).toHaveTextContent('Opening the screen or refreshing it never approves the Spec');
-    expect(content).toHaveTextContent('Collapsing Details preserves drafts');
+    expect(content).toHaveTextContent('Open Details for validation history');
     expect(content).toHaveTextContent('earlier approvals remain in history');
-    expect(content).toHaveTextContent('according to your permissions');
+    expect(content).toHaveTextContent('Actions depend on your permissions');
     expect(content).not.toHaveTextContent('validation-summary/v1');
   });
 

@@ -23,7 +23,7 @@ ${Object.values(validationVerdicts).map(([title, description]) => `| **${title}*
 
 ### Your next step
 
-- **Pending:** use **Check pending work**. Review the planned work and tests. For any gap, record the problem and the correction.
+- **Pending:** use **Check pending work**. Review obligations, responsible Tasks and planned scenarios. Score Confidence, Clarity, Assertiveness, Decidability, Planning Completeness and Ambiguity from the current evidence. Each score must meet its Board threshold, and Ambiguity has a maximum. For a finding, record the affected item, its impact and the correction.
 - **Ready:** an authorized reviewer can use **Conclude planning validation**. Opening the screen or refreshing it never approves the Spec.
 - **Unavailable:** refresh or ask for access. A missing result, a failed read or limited access cannot confirm approval.
 - **Validated with exceptions:** open **Details** to review the effective human decisions and their scope. A dispensed requirement does not become a passing technical test.

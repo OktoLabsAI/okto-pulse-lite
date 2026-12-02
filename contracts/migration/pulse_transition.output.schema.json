@@ -26,6 +26,9 @@
             "spec_validation": {
               "$ref": "#/$defs/SpecValidationConclusionResponse"
             },
+            "validation_report": {
+              "$ref": "#/$defs/SpecValidationReport"
+            },
             "ambiguity_assessment": {
               "type": "object",
               "properties": {
@@ -41,15 +44,12 @@
                   "const": "accepted"
                 }
               },
+              "additionalProperties": false,
               "required": [
                 "result_id",
                 "subject_edition",
                 "status"
-              ],
-              "additionalProperties": false
-            },
-            "validation_report": {
-              "$ref": "#/$defs/SpecValidationReport"
+              ]
             }
           },
           "additionalProperties": false,
@@ -359,6 +359,692 @@
     }
   ],
   "$defs": {
+    "LiteEntityReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "LiteGateResult": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evaluation_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "skipped"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "lite_scope_progress",
+            "core_sdlc_registry_v1",
+            "relational_source",
+            "core_ambiguity_gate_v1"
+          ]
+        },
+        "configuration": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "enabled",
+        "scope",
+        "revision",
+        "evaluation_reason",
+        "result"
+      ],
+      "dependentRequired": {
+        "origin": [
+          "configuration"
+        ],
+        "configuration": [
+          "origin"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "lite_scope_progress"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "implementation_results_required": {
+                    "type": "boolean"
+                  },
+                  "criterion_links_required": {
+                    "type": "boolean"
+                  },
+                  "scenario_results_required": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "implementation_results_required",
+                  "criterion_links_required",
+                  "scenario_results_required"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "core_sdlc_registry_v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "registry_gate": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "preconditions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "policy_compliance": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "registry_gate",
+                  "preconditions",
+                  "policy_compliance"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "relational_source"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "advisory",
+                      "blocking"
+                    ]
+                  }
+                },
+                "required": [
+                  "mode"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "core_ambiguity_gate_v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "maximum_score": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "reason_code": {
+                    "type": "string",
+                    "enum": [
+                      "ambiguity_gate_disabled",
+                      "ambiguity_gate_skipped",
+                      "ambiguity_assessment_missing",
+                      "ambiguity_assessment_stale",
+                      "ambiguity_score_exceeds_threshold",
+                      "ambiguity_gate_ready"
+                    ]
+                  }
+                },
+                "required": [
+                  "maximum_score",
+                  "reason_code"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiteReviewScope": {
+      "type": "object",
+      "properties": {
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_ref": {
+                "$ref": "#/$defs/LiteEntityReference"
+              },
+              "task_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 100
+              },
+              "criterion_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "source_ref",
+              "task_ids",
+              "criterion_ids"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "task_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 100
+              },
+              "criterion_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "id",
+              "method",
+              "task_ids",
+              "criterion_ids"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "obligations",
+        "scenarios",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "LiteValidationSubmission": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "pulse_transition"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "board_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entity_ref": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "spec"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "action": {
+              "const": "validate"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "validation": {
+              "type": "object",
+              "properties": {
+                "expected_planning_manifest": {
+                  "$ref": "#/$defs/SpecPlanningManifest"
+                }
+              },
+              "required": [
+                "expected_planning_manifest"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "board_id",
+            "entity_ref",
+            "action",
+            "expected_revision",
+            "validation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "SpecDimensionJudgment": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "justification": {
+          "maxLength": 600,
+          "minLength": 10,
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "justification"
+      ],
+      "type": "object"
+    },
+    "SpecPlanningComponentResponse": {
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "blocked",
+            "unavailable"
+          ]
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "off",
+                "advisory",
+                "blocking"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applicable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "native_result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "next_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "key",
+        "state",
+        "mode",
+        "applicable",
+        "native_result",
+        "result_ids",
+        "reason_codes",
+        "message",
+        "next_action"
+      ]
+    },
+    "SpecPlanningManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "board_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        },
+        "spec_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        },
+        "edition": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "spec_version": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "subject_incarnation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "subject_revision": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "authority_incarnation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "authority_revision": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "board_id",
+        "spec_id",
+        "edition",
+        "spec_version",
+        "subject_incarnation",
+        "subject_revision",
+        "authority_incarnation",
+        "authority_revision"
+      ],
+      "type": "object"
+    },
+    "SpecQualitativeAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "clarity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "assertiveness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "decidability": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "completeness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "ambiguity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        }
+      },
+      "required": [
+        "confidence",
+        "clarity",
+        "assertiveness",
+        "decidability",
+        "completeness",
+        "ambiguity"
+      ],
+      "type": "object"
+    },
+    "SpecValidationConclusionResponse": {
+      "additionalProperties": false,
+      "description": "Operation receipt fields; native assessments retain their own histories.",
+      "properties": {
+        "validation_id": {
+          "type": "string"
+        },
+        "validation_edition": {
+          "type": "integer"
+        },
+        "is_current": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "failed"
+          ],
+          "type": "string"
+        },
+        "spec_status": {
+          "enum": [
+            "draft",
+            "review",
+            "approved",
+            "validated"
+          ],
+          "type": "string"
+        },
+        "planning_result": {
+          "enum": [
+            "ready",
+            "blocked"
+          ],
+          "type": "string"
+        },
+        "decomposition_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "planning_blockers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "validation_id",
+        "validation_edition",
+        "is_current",
+        "outcome",
+        "spec_status",
+        "planning_result",
+        "decomposition_ids",
+        "planning_blockers"
+      ],
+      "type": "object"
+    },
     "SpecValidationReport": {
       "type": "object",
       "additionalProperties": false,
@@ -368,8 +1054,6 @@
         "spec_revision",
         "planning_manifest",
         "checks",
-        "pending",
-        "total_pending",
         "assessment_required",
         "decomposition_required",
         "checklist_items"
@@ -419,16 +1103,6 @@
           "items": {
             "$ref": "#/$defs/SpecPlanningComponentResponse"
           }
-        },
-        "pending": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/LitePending"
-          }
-        },
-        "total_pending": {
-          "type": "integer",
-          "minimum": 0
         },
         "assessment_required": {
           "type": "boolean"
@@ -583,6 +1257,9 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "arguments": {
+                "type": "object"
               }
             },
             "required": [
@@ -877,653 +1554,14 @@
               "uniqueItems": true
             }
           }
+        },
+        "review_scope": {
+          "$ref": "#/$defs/LiteReviewScope"
+        },
+        "submission": {
+          "$ref": "#/$defs/LiteValidationSubmission"
         }
       }
-    },
-    "LiteEntityReference": {
-      "type": "object",
-      "properties": {
-        "type": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
-        "id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "type",
-        "id"
-      ]
-    },
-    "LiteError": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "string",
-          "enum": [
-            "VALIDATION_ERROR",
-            "CONFLICT",
-            "POLICY_BLOCKED",
-            "NOT_FOUND",
-            "UNSUPPORTED_ACTION",
-            "STORE_INCOMPATIBLE"
-          ]
-        },
-        "message": {
-          "type": "string",
-          "minLength": 1
-        },
-        "details": {
-          "type": "object"
-        },
-        "retryable": {
-          "type": "boolean"
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "code",
-        "message",
-        "details",
-        "retryable"
-      ]
-    },
-    "LiteGateResult": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
-        "enabled": {
-          "type": "boolean"
-        },
-        "severity": {
-          "type": "string",
-          "enum": [
-            "advisory",
-            "blocking"
-          ]
-        },
-        "scope": {
-          "$ref": "#/$defs/LiteEntityReference"
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "evaluation_reason": {
-          "type": "string",
-          "minLength": 1
-        },
-        "result": {
-          "type": "string",
-          "enum": [
-            "pass",
-            "fail",
-            "skipped"
-          ]
-        },
-        "origin": {
-          "type": "string",
-          "enum": [
-            "lite_scope_progress",
-            "core_sdlc_registry_v1",
-            "relational_source",
-            "core_ambiguity_gate_v1"
-          ]
-        },
-        "configuration": {
-          "type": "object"
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "enabled",
-        "scope",
-        "revision",
-        "evaluation_reason",
-        "result"
-      ],
-      "dependentRequired": {
-        "origin": [
-          "configuration"
-        ],
-        "configuration": [
-          "origin"
-        ]
-      },
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "origin"
-            ],
-            "properties": {
-              "origin": {
-                "const": "lite_scope_progress"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "configuration": {
-                "type": "object",
-                "properties": {
-                  "implementation_results_required": {
-                    "type": "boolean"
-                  },
-                  "criterion_links_required": {
-                    "type": "boolean"
-                  },
-                  "scenario_results_required": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "implementation_results_required",
-                  "criterion_links_required",
-                  "scenario_results_required"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "origin"
-            ],
-            "properties": {
-              "origin": {
-                "const": "core_sdlc_registry_v1"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "configuration": {
-                "type": "object",
-                "properties": {
-                  "registry_gate": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "preconditions": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "policy_compliance": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "registry_gate",
-                  "preconditions",
-                  "policy_compliance"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "origin"
-            ],
-            "properties": {
-              "origin": {
-                "const": "relational_source"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "configuration": {
-                "type": "object",
-                "properties": {
-                  "mode": {
-                    "enum": [
-                      "advisory",
-                      "blocking"
-                    ]
-                  }
-                },
-                "required": [
-                  "mode"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "origin"
-            ],
-            "properties": {
-              "origin": {
-                "const": "core_ambiguity_gate_v1"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "configuration": {
-                "type": "object",
-                "properties": {
-                  "maximum_score": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 5
-                  },
-                  "reason_code": {
-                    "type": "string",
-                    "enum": [
-                      "ambiguity_gate_disabled",
-                      "ambiguity_gate_skipped",
-                      "ambiguity_assessment_missing",
-                      "ambiguity_assessment_stale",
-                      "ambiguity_score_exceeds_threshold",
-                      "ambiguity_gate_ready"
-                    ]
-                  }
-                },
-                "required": [
-                  "maximum_score",
-                  "reason_code"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        }
-      ]
-    },
-    "SpecValidationConclusionResponse": {
-      "additionalProperties": false,
-      "description": "Operation receipt fields; native assessments retain their own histories.",
-      "properties": {
-        "validation_id": {
-          "title": "Validation Id",
-          "type": "string"
-        },
-        "validation_edition": {
-          "title": "Validation Edition",
-          "type": "integer"
-        },
-        "is_current": {
-          "title": "Is Current",
-          "type": "boolean"
-        },
-        "outcome": {
-          "enum": [
-            "success",
-            "failed"
-          ],
-          "title": "Outcome",
-          "type": "string"
-        },
-        "spec_status": {
-          "enum": [
-            "draft",
-            "review",
-            "approved",
-            "validated"
-          ],
-          "title": "Spec Status",
-          "type": "string"
-        },
-        "planning_result": {
-          "enum": [
-            "ready",
-            "blocked"
-          ],
-          "title": "Planning Result",
-          "type": "string"
-        },
-        "decomposition_ids": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Decomposition Ids",
-          "type": "array"
-        },
-        "planning_blockers": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Planning Blockers",
-          "type": "array"
-        }
-      },
-      "required": [
-        "validation_id",
-        "validation_edition",
-        "is_current",
-        "outcome",
-        "spec_status",
-        "planning_result",
-        "decomposition_ids",
-        "planning_blockers"
-      ],
-      "title": "SpecValidationConclusionResponse",
-      "type": "object"
-    },
-    "SpecPlanningComponentResponse": {
-      "properties": {
-        "key": {
-          "type": "string",
-          "title": "Key"
-        },
-        "state": {
-          "type": "string",
-          "enum": [
-            "ready",
-            "blocked",
-            "unavailable"
-          ],
-          "title": "State"
-        },
-        "mode": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "off",
-                "advisory",
-                "blocking"
-              ]
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Mode"
-        },
-        "applicable": {
-          "anyOf": [
-            {
-              "type": "boolean"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Applicable"
-        },
-        "native_result": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Native Result"
-        },
-        "result_ids": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array",
-          "title": "Result Ids"
-        },
-        "reason_codes": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array",
-          "title": "Reason Codes"
-        },
-        "message": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Message"
-        },
-        "next_action": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Next Action"
-        }
-      },
-      "additionalProperties": false,
-      "type": "object",
-      "required": [
-        "key",
-        "state",
-        "mode",
-        "applicable",
-        "native_result",
-        "result_ids",
-        "reason_codes",
-        "message",
-        "next_action"
-      ],
-      "title": "SpecPlanningComponentResponse"
-    },
-    "SpecPlanningManifest": {
-      "additionalProperties": false,
-      "properties": {
-        "board_id": {
-          "maxLength": 255,
-          "minLength": 1,
-          "title": "Board Id",
-          "type": "string"
-        },
-        "spec_id": {
-          "maxLength": 255,
-          "minLength": 1,
-          "title": "Spec Id",
-          "type": "string"
-        },
-        "edition": {
-          "minimum": 1,
-          "title": "Edition",
-          "type": "integer"
-        },
-        "spec_version": {
-          "minimum": 1,
-          "title": "Spec Version",
-          "type": "integer"
-        },
-        "subject_incarnation": {
-          "pattern": "^[0-9a-f]{32}$",
-          "title": "Subject Incarnation",
-          "type": "string"
-        },
-        "subject_revision": {
-          "minimum": 1,
-          "title": "Subject Revision",
-          "type": "integer"
-        },
-        "authority_incarnation": {
-          "pattern": "^[0-9a-f]{32}$",
-          "title": "Authority Incarnation",
-          "type": "string"
-        },
-        "authority_revision": {
-          "minimum": 1,
-          "title": "Authority Revision",
-          "type": "integer"
-        }
-      },
-      "required": [
-        "board_id",
-        "spec_id",
-        "edition",
-        "spec_version",
-        "subject_incarnation",
-        "subject_revision",
-        "authority_incarnation",
-        "authority_revision"
-      ],
-      "title": "SpecPlanningManifest",
-      "type": "object"
-    },
-    "LitePending": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
-        "source_ref": {
-          "$ref": "#/$defs/LiteEntityReference"
-        },
-        "blocking": {
-          "type": "boolean"
-        },
-        "reason": {
-          "type": "string",
-          "minLength": 1
-        },
-        "next_action": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
-        "repair": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string"
-            },
-            "source_label": {
-              "type": "string"
-            },
-            "reason_codes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "required_profiles": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "tool": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "fields": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          "required": [
-            "title",
-            "source_label",
-            "reason_codes",
-            "required_profiles",
-            "tool",
-            "fields"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "kind",
-        "source_ref",
-        "blocking",
-        "reason",
-        "next_action"
-      ]
-    },
-    "SpecDimensionJudgment": {
-      "additionalProperties": false,
-      "properties": {
-        "score": {
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Score",
-          "type": "integer"
-        },
-        "justification": {
-          "maxLength": 600,
-          "minLength": 10,
-          "title": "Justification",
-          "type": "string"
-        }
-      },
-      "required": [
-        "score",
-        "justification"
-      ],
-      "title": "SpecDimensionJudgment",
-      "type": "object"
-    },
-    "SpecQualitativeAssessment": {
-      "additionalProperties": false,
-      "properties": {
-        "confidence": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "clarity": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "assertiveness": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "decidability": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "completeness": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "ambiguity": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        }
-      },
-      "required": [
-        "confidence",
-        "clarity",
-        "assertiveness",
-        "decidability",
-        "completeness",
-        "ambiguity"
-      ],
-      "title": "SpecQualitativeAssessment",
-      "type": "object"
     }
   }
 }

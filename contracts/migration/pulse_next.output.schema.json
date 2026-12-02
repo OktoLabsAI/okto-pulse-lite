@@ -18,30 +18,6 @@
           "minLength": 1,
           "maxLength": 255
         },
-        "phase": {
-          "enum": [
-            "planning",
-            "execution",
-            "closed"
-          ]
-        },
-        "completion": {
-          "type": "object",
-          "properties": {
-            "state": {
-              "enum": [
-                "pending",
-                "ready",
-                "confirmed",
-                "cancelled"
-              ]
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "state"
-          ]
-        },
         "policy": {
           "$ref": "#/$defs/BoardSettings"
         },
@@ -55,14 +31,6 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 255
-        },
-        "spec_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "spec_edition": {
-          "type": "integer",
-          "minimum": 1
         },
         "spec_revision": {
           "type": "integer",
@@ -156,670 +124,74 @@
         "board_blockers": {
           "$ref": "#/$defs/LiteBoardBlockers"
         },
-        "validation_report": {
-          "$ref": "#/$defs/SpecValidationReport"
-        },
         "validation_cycle": {
           "$ref": "#/$defs/SpecValidationCycleResponse"
         },
         "task_validation": {
           "$ref": "#/$defs/TaskValidationResponse"
         },
-        "work": {
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "spec_edition": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "planning",
+            "execution",
+            "closed"
+          ]
+        },
+        "completion": {
           "type": "object",
           "properties": {
-            "title": {
-              "type": "string"
-            },
-            "description": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "details": {},
-            "prerequisites": {
-              "type": "array",
-              "items": {
-                "type": "object"
-              }
-            },
-            "requirements": {
-              "type": "array",
-              "items": {
-                "type": "object"
-              }
-            },
-            "decisions": {
-              "type": "array",
-              "items": {
-                "type": "object"
-              }
-            },
-            "criteria": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "status": {
-                    "type": "string",
-                    "description": "Current implementation outcome for this criterion."
-                  },
-                  "reported_status": {
-                    "type": "string",
-                    "description": "Latest reported criterion outcome."
-                  }
-                }
-              }
-            },
-            "scenarios": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "status": {
-                    "type": "string",
-                    "description": "Current scenario outcome."
-                  },
-                  "reported_status": {
-                    "type": "string",
-                    "description": "Most recent declared scenario outcome."
-                  },
-                  "verification_method": {
-                    "type": "string"
-                  },
-                  "verification_status": {
-                    "type": "string",
-                    "description": "Status of accepted evidence for the current work, when available."
-                  },
-                  "verification_id": {
-                    "type": "string"
-                  },
-                  "external_runners": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "runner_ref": {
-                          "type": "string"
-                        },
-                        "source_ref": {
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "runner_ref",
-                        "source_ref"
-                      ]
-                    },
-                    "maxItems": 10
-                  },
-                  "external_runners_truncated": {
-                    "type": "boolean"
-                  }
-                }
-              }
-            },
-            "action": {
+            "state": {
+              "type": "string",
               "enum": [
-                "start",
-                "resume",
-                "reopen",
-                "continue",
-                "complete"
-              ]
-            },
-            "target": {
-              "$ref": "#/$defs/LiteEntityReference"
-            },
-            "revision": {
-              "type": "integer"
-            },
-            "transition_revision": {
-              "type": "integer"
-            },
-            "pending": {
-              "type": "array"
-            },
-            "context_accessible": {
-              "type": "boolean"
-            },
-            "reporting": {
-              "type": "object",
-              "properties": {
-                "tool": {
-                  "const": "pulse_report_progress"
-                },
-                "arguments": {
-                  "type": "object",
-                  "properties": {
-                    "board_id": {
-                      "type": "string"
-                    },
-                    "card_id": {
-                      "type": "string"
-                    },
-                    "expected_revision": {
-                      "type": "integer"
-                    },
-                    "expected_spec_revision": {
-                      "type": "integer"
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": [
-                    "board_id",
-                    "card_id",
-                    "expected_revision",
-                    "expected_spec_revision"
-                  ]
-                },
-                "request_id": {
-                  "type": "string"
-                },
-                "checkpoint": {
-                  "type": "string"
-                },
-                "verification": {
-                  "type": "string"
-                },
-                "finish": {
-                  "type": "string"
-                },
-                "finalization": {
-                  "type": "object",
-                  "properties": {
-                    "tool": {
-                      "const": "pulse_transition"
-                    },
-                    "arguments": {
-                      "type": "object",
-                      "properties": {
-                        "board_id": {
-                          "type": "string"
-                        },
-                        "entity_ref": {
-                          "$ref": "#/$defs/LiteEntityReference"
-                        },
-                        "action": {
-                          "enum": [
-                            "complete",
-                            "validate"
-                          ]
-                        },
-                        "expected_revision": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "board_id",
-                        "entity_ref",
-                        "action",
-                        "expected_revision"
-                      ]
-                    },
-                    "report_fields": {
-                      "type": "object",
-                      "properties": {
-                        "conclusion": {
-                          "type": "string"
-                        },
-                        "completeness": {
-                          "type": "string"
-                        },
-                        "completeness_justification": {
-                          "type": "string"
-                        },
-                        "drift": {
-                          "type": "string"
-                        },
-                        "drift_justification": {
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "conclusion",
-                        "completeness",
-                        "completeness_justification",
-                        "drift",
-                        "drift_justification"
-                      ]
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": [
-                    "tool",
-                    "arguments",
-                    "report_fields"
-                  ]
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "tool",
-                "arguments",
-                "request_id",
-                "checkpoint",
-                "verification",
-                "finish"
-              ]
-            },
-            "resume": {
-              "type": "object",
-              "properties": {
-                "latest_checkpoint": {
-                  "type": "object",
-                  "properties": {
-                    "progress": {
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "summary",
-                    "remaining",
-                    "progress"
-                  ]
-                },
-                "accumulated_impact": {
-                  "type": "object"
-                },
-                "recovery": {
-                  "type": "object"
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "latest_checkpoint",
-                "accumulated_impact",
-                "recovery"
-              ]
-            },
-            "completion_report": {
-              "anyOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "enum": [
-                        "move_to_done",
-                        "move_to_validation"
-                      ]
-                    },
-                    "author_id": {
-                      "type": "string"
-                    },
-                    "created_at": {
-                      "type": "string"
-                    },
-                    "completeness": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 100
-                    },
-                    "completeness_justification": {
-                      "type": "string"
-                    },
-                    "drift": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 100
-                    },
-                    "drift_justification": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": [
-                    "source",
-                    "completeness",
-                    "completeness_justification",
-                    "drift",
-                    "drift_justification"
-                  ]
-                },
-                {
-                  "type": "null"
-                }
+                "pending",
+                "ready",
+                "confirmed",
+                "cancelled"
               ]
             }
           },
-          "description": "Prerequisites, requirements, decisions and expected results for this Task."
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ]
+        },
+        "work": {
+          "$ref": "#/$defs/LiteWork"
+        },
+        "validation_report": {
+          "$ref": "#/$defs/SpecValidationReport"
         },
         "next_work": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string"
+          "allOf": [
+            {
+              "$ref": "#/$defs/LiteWork"
             },
-            "description": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "details": {},
-            "prerequisites": {
-              "type": "array",
-              "items": {
-                "type": "object"
-              }
-            },
-            "requirements": {
-              "type": "array",
-              "items": {
-                "type": "object"
-              }
-            },
-            "decisions": {
-              "type": "array",
-              "items": {
-                "type": "object"
-              }
-            },
-            "criteria": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "status": {
-                    "type": "string",
-                    "description": "Current implementation outcome for this criterion."
-                  },
-                  "reported_status": {
-                    "type": "string",
-                    "description": "Latest reported criterion outcome."
-                  }
-                }
-              }
-            },
-            "scenarios": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "status": {
-                    "type": "string",
-                    "description": "Current scenario outcome."
-                  },
-                  "reported_status": {
-                    "type": "string",
-                    "description": "Most recent declared scenario outcome."
-                  },
-                  "verification_method": {
-                    "type": "string"
-                  },
-                  "verification_status": {
-                    "type": "string",
-                    "description": "Status of accepted evidence for the current work, when available."
-                  },
-                  "verification_id": {
-                    "type": "string"
-                  },
-                  "external_runners": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "runner_ref": {
-                          "type": "string"
-                        },
-                        "source_ref": {
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "runner_ref",
-                        "source_ref"
-                      ]
-                    },
-                    "maxItems": 10
-                  },
-                  "external_runners_truncated": {
-                    "type": "boolean"
-                  }
-                }
-              }
-            },
-            "action": {
-              "enum": [
-                "start",
-                "resume",
-                "reopen",
-                "continue",
-                "complete"
-              ]
-            },
-            "target": {
-              "$ref": "#/$defs/LiteEntityReference"
-            },
-            "revision": {
-              "type": "integer"
-            },
-            "transition_revision": {
-              "type": "integer"
-            },
-            "pending": {
-              "type": "array"
-            },
-            "context_accessible": {
-              "type": "boolean"
-            },
-            "reporting": {
-              "type": "object",
-              "properties": {
-                "tool": {
-                  "const": "pulse_report_progress"
-                },
-                "arguments": {
-                  "type": "object",
-                  "properties": {
-                    "board_id": {
-                      "type": "string"
-                    },
-                    "card_id": {
-                      "type": "string"
-                    },
-                    "expected_revision": {
-                      "type": "integer"
-                    },
-                    "expected_spec_revision": {
-                      "type": "integer"
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": [
-                    "board_id",
-                    "card_id",
-                    "expected_revision",
-                    "expected_spec_revision"
-                  ]
-                },
-                "request_id": {
-                  "type": "string"
-                },
-                "checkpoint": {
-                  "type": "string"
-                },
-                "verification": {
-                  "type": "string"
-                },
-                "finish": {
-                  "type": "string"
-                },
-                "finalization": {
-                  "type": "object",
-                  "properties": {
-                    "tool": {
-                      "const": "pulse_transition"
-                    },
-                    "arguments": {
-                      "type": "object",
-                      "properties": {
-                        "board_id": {
-                          "type": "string"
-                        },
-                        "entity_ref": {
-                          "$ref": "#/$defs/LiteEntityReference"
-                        },
-                        "action": {
-                          "enum": [
-                            "complete",
-                            "validate"
-                          ]
-                        },
-                        "expected_revision": {
-                          "type": "integer"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "board_id",
-                        "entity_ref",
-                        "action",
-                        "expected_revision"
-                      ]
-                    },
-                    "report_fields": {
-                      "type": "object",
-                      "properties": {
-                        "conclusion": {
-                          "type": "string"
-                        },
-                        "completeness": {
-                          "type": "string"
-                        },
-                        "completeness_justification": {
-                          "type": "string"
-                        },
-                        "drift": {
-                          "type": "string"
-                        },
-                        "drift_justification": {
-                          "type": "string"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "required": [
-                        "conclusion",
-                        "completeness",
-                        "completeness_justification",
-                        "drift",
-                        "drift_justification"
-                      ]
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": [
-                    "tool",
-                    "arguments",
-                    "report_fields"
-                  ]
-                }
-              },
-              "additionalProperties": false,
+            {
               "required": [
-                "tool",
-                "arguments",
-                "request_id",
-                "checkpoint",
-                "verification",
-                "finish"
-              ]
-            },
-            "resume": {
-              "type": "object",
-              "properties": {
-                "latest_checkpoint": {
-                  "type": "object",
-                  "properties": {
-                    "progress": {
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "summary",
-                    "remaining",
-                    "progress"
-                  ]
-                },
-                "accumulated_impact": {
-                  "type": "object"
-                },
-                "recovery": {
-                  "type": "object"
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "latest_checkpoint",
-                "accumulated_impact",
-                "recovery"
-              ]
-            },
-            "completion_report": {
-              "anyOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "enum": [
-                        "move_to_done",
-                        "move_to_validation"
-                      ]
-                    },
-                    "author_id": {
-                      "type": "string"
-                    },
-                    "created_at": {
-                      "type": "string"
-                    },
-                    "completeness": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 100
-                    },
-                    "completeness_justification": {
-                      "type": "string"
-                    },
-                    "drift": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 100
-                    },
-                    "drift_justification": {
-                      "type": "string"
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": [
-                    "source",
-                    "completeness",
-                    "completeness_justification",
-                    "drift",
-                    "drift_justification"
-                  ]
-                },
-                {
-                  "type": "null"
-                }
+                "target",
+                "action",
+                "revision",
+                "transition_revision"
               ]
             }
-          },
-          "description": "The current or next startable Task in an in-progress Spec, with the action and context needed to execute it."
+          ]
         },
         "work_blockers": {
           "type": "array",
-          "maxItems": 10,
           "items": {
-            "type": "object"
+            "$ref": "#/$defs/LitePending"
           },
-          "description": "Why candidate Tasks cannot start when there is no executable work in the current search."
+          "maxItems": 10
         }
       },
       "additionalProperties": false,
@@ -852,533 +224,11 @@
     }
   ],
   "$defs": {
-    "SpecValidationReport": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "status",
-        "edition",
-        "spec_revision",
-        "planning_manifest",
-        "checks",
-        "pending",
-        "total_pending",
-        "assessment_required",
-        "decomposition_required",
-        "checklist_items"
-      ],
-      "properties": {
-        "status": {
-          "enum": [
-            "ready",
-            "needs_input",
-            "blocked"
-          ]
-        },
-        "next_action": {
-          "enum": [
-            "read_start_readiness",
-            "conclude_validation",
-            "repair_execution_plan",
-            "configure_board_checklist",
-            "provide_validation_evidence",
-            "inspect_validation_checks"
-          ]
-        },
-        "edition": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "spec_revision": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "transition_revision": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "planning_manifest": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/SpecPlanningManifest"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "checks": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/SpecPlanningComponentResponse"
-          }
-        },
-        "pending": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/LitePending"
-          }
-        },
-        "total_pending": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "assessment_required": {
-          "type": "boolean"
-        },
-        "decomposition_required": {
-          "type": "boolean"
-        },
-        "checklist_items": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "item_id",
-              "title",
-              "description",
-              "allow_na"
-            ],
-            "properties": {
-              "item_id": {
-                "type": "string"
-              },
-              "title": {
-                "type": "string"
-              },
-              "description": {
-                "type": "string"
-              },
-              "allow_na": {
-                "type": "boolean"
-              }
-            }
-          }
-        },
-        "requirement_lint": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "ruleset_digest",
-            "evaluated_rule_count",
-            "finding_count",
-            "findings"
-          ],
-          "properties": {
-            "ruleset_digest": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            "evaluated_rule_count": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "finding_count": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "findings": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "source_id",
-                  "rule",
-                  "message",
-                  "remediation"
-                ],
-                "properties": {
-                  "source_id": {
-                    "type": "string"
-                  },
-                  "rule": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "message": {
-                    "type": "string"
-                  },
-                  "remediation": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  }
-                }
-              }
-            }
-          }
-        },
-        "remaining_work": {
-          "type": "array",
-          "maxItems": 100,
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "kind": {
-                "enum": [
-                  "repair",
-                  "evidence",
-                  "configuration",
-                  "decision",
-                  "access",
-                  "unavailable"
-                ]
-              },
-              "check": {
-                "type": "string"
-              },
-              "action": {
-                "type": "string"
-              },
-              "title": {
-                "type": "string"
-              },
-              "instruction": {
-                "type": "string"
-              },
-              "reason_codes": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "source_ref": {
-                "$ref": "#/$defs/LiteEntityReference"
-              },
-              "source_label": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "tool": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "fields": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "required_profiles": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "required": [
-              "id",
-              "kind",
-              "check",
-              "action",
-              "title",
-              "instruction",
-              "reason_codes",
-              "source_ref",
-              "source_label",
-              "tool",
-              "fields",
-              "required_profiles"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "remaining_work_count": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "review_required": {
-          "type": "boolean"
-        },
-        "review_findings": {
-          "type": "array",
-          "maxItems": 25,
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "detail",
-              "remediation",
-              "severity"
-            ],
-            "properties": {
-              "detail": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 500,
-                "pattern": "\\S"
-              },
-              "remediation": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 1000,
-                "pattern": "\\S"
-              },
-              "severity": {
-                "enum": [
-                  "blocking",
-                  "advisory"
-                ]
-              },
-              "source_ref": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "type",
-                  "id"
-                ],
-                "properties": {
-                  "type": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 64,
-                    "pattern": "\\S"
-                  },
-                  "id": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 255,
-                    "pattern": "\\S"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "knowledge_review": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "state": {
-              "enum": [
-                "not_applicable",
-                "unavailable",
-                "restricted",
-                "review_required",
-                "checked",
-                "recorded"
-              ]
-            },
-            "limited": {
-              "type": "boolean"
-            },
-            "findings": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "type": "string"
-                  },
-                  "kind": {
-                    "enum": [
-                      "contradiction",
-                      "possible_supersession"
-                    ]
-                  },
-                  "decision_id": {
-                    "type": "string"
-                  },
-                  "decision_title": {
-                    "type": "string"
-                  },
-                  "decision_revision": {
-                    "type": "string"
-                  },
-                  "prior": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                      "spec_id": {
-                        "type": "string"
-                      },
-                      "decision_id": {
-                        "type": "string"
-                      },
-                      "source_ref": {
-                        "type": "string"
-                      },
-                      "revision": {
-                        "type": "string"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "excerpt": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "spec_id",
-                      "decision_id",
-                      "source_ref",
-                      "revision",
-                      "title",
-                      "excerpt"
-                    ]
-                  },
-                  "resolution": {
-                    "anyOf": [
-                      {
-                        "type": "null"
-                      },
-                      {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "properties": {
-                          "action": {
-                            "enum": [
-                              "supersede",
-                              "coexist"
-                            ]
-                          },
-                          "rationale": {
-                            "type": "string",
-                            "minLength": 1,
-                            "maxLength": 2000,
-                            "pattern": "\\S"
-                          },
-                          "actor_id": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "action",
-                          "rationale",
-                          "actor_id"
-                        ]
-                      }
-                    ]
-                  },
-                  "decision_excerpt": {
-                    "type": "string"
-                  },
-                  "decision_source_ref": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id",
-                  "kind",
-                  "decision_id",
-                  "decision_title",
-                  "decision_revision",
-                  "prior",
-                  "resolution"
-                ]
-              }
-            }
-          },
-          "required": [
-            "state",
-            "limited",
-            "findings"
-          ]
-        },
-        "qualitative_review": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "dimensions",
-            "thresholds",
-            "current",
-            "failing_dimensions"
-          ],
-          "properties": {
-            "dimensions": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/SpecQualitativeAssessment"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "thresholds": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "confidence",
-                "clarity",
-                "assertiveness",
-                "decidability",
-                "completeness",
-                "ambiguity"
-              ],
-              "properties": {
-                "confidence": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "clarity": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "assertiveness": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "decidability": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "completeness": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "ambiguity": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 100
-                }
-              }
-            },
-            "current": {
-              "type": "boolean"
-            },
-            "failing_dimensions": {
-              "type": "array",
-              "items": {
-                "enum": [
-                  "confidence",
-                  "clarity",
-                  "assertiveness",
-                  "decidability",
-                  "completeness",
-                  "ambiguity"
-                ]
-              },
-              "uniqueItems": true
-            }
-          }
-        }
-      }
-    },
     "AnalyticsSettings": {
       "properties": {
         "version": {
           "type": "integer",
           "const": 1,
-          "title": "Version",
           "default": 1
         },
         "flow_health": {
@@ -1387,7 +237,6 @@
       },
       "additionalProperties": false,
       "type": "object",
-      "title": "AnalyticsSettings",
       "description": "Closed board-level Analytics policy envelope (schema version 1)."
     },
     "BoardSettings": {
@@ -1397,57 +246,46 @@
         },
         "max_scenarios_per_card": {
           "type": "integer",
-          "title": "Max Scenarios Per Card",
           "default": 3
         },
         "skip_test_coverage_global": {
           "type": "boolean",
-          "title": "Skip Test Coverage Global",
           "default": false
         },
         "skip_rules_coverage_global": {
           "type": "boolean",
-          "title": "Skip Rules Coverage Global",
           "default": false
         },
         "skip_trs_coverage_global": {
           "type": "boolean",
-          "title": "Skip Trs Coverage Global",
           "default": false
         },
         "skip_code_evidence_coverage_global": {
           "type": "boolean",
-          "title": "Skip Code Evidence Coverage Global",
           "default": false
         },
         "skip_contract_coverage_global": {
           "type": "boolean",
-          "title": "Skip Contract Coverage Global",
           "default": false
         },
         "skip_ir_coverage_global": {
           "type": "boolean",
-          "title": "Skip Ir Coverage Global",
           "default": false
         },
         "skip_or_coverage_global": {
           "type": "boolean",
-          "title": "Skip Or Coverage Global",
           "default": false
         },
         "skip_task_requirement_link_gate_global": {
           "type": "boolean",
-          "title": "Skip Task Requirement Link Gate Global",
           "default": false
         },
         "skip_decisions_coverage_global": {
           "type": "boolean",
-          "title": "Skip Decisions Coverage Global",
           "default": false
         },
         "skip_cognitive_consolidation": {
           "type": "boolean",
-          "title": "Skip Cognitive Consolidation",
           "default": false
         },
         "bug_learning_closeout": {
@@ -1456,7 +294,6 @@
             "advisory",
             "blocking"
           ],
-          "title": "Bug Learning Closeout",
           "default": "advisory"
         },
         "missing_link_gate": {
@@ -1465,24 +302,20 @@
             "advisory",
             "blocking"
           ],
-          "title": "Missing Link Gate",
           "default": "advisory"
         },
         "kg_query_timeout_ms": {
           "type": "integer",
           "maximum": 30000.0,
           "minimum": 1.0,
-          "title": "Kg Query Timeout Ms",
           "default": 15000
         },
         "allow_agent_self_answering": {
           "type": "boolean",
-          "title": "Allow Agent Self Answering",
           "default": false
         },
         "require_full_context_for_critical_actions": {
           "type": "boolean",
-          "title": "Require Full Context For Critical Actions",
           "default": true
         },
         "reviewer_separation_mode": {
@@ -1492,7 +325,6 @@
             "warn",
             "enforce"
           ],
-          "title": "Reviewer Separation Mode",
           "default": "enforce"
         },
         "lint_languages": {
@@ -1506,8 +338,7 @@
               "fr-FR"
             ]
           },
-          "type": "array",
-          "title": "Lint Languages"
+          "type": "array"
         },
         "impact_evidence_mode": {
           "type": "string",
@@ -1516,7 +347,6 @@
             "advisory",
             "require"
           ],
-          "title": "Impact Evidence Mode",
           "default": "off"
         },
         "design_system_gate_mode": {
@@ -1526,7 +356,6 @@
             "advisory",
             "blocking"
           ],
-          "title": "Design System Gate Mode",
           "default": "off"
         },
         "code_traceability": {
@@ -1538,156 +367,129 @@
             "advisory",
             "blocking"
           ],
-          "title": "Delivery Evidence Gate",
           "default": "blocking"
         },
         "require_task_validation": {
           "type": "boolean",
-          "title": "Require Task Validation",
           "default": true
         },
         "min_confidence": {
           "type": "integer",
-          "title": "Min Confidence",
           "default": 70
         },
         "min_completeness": {
           "type": "integer",
-          "title": "Min Completeness",
           "default": 80
         },
         "max_drift": {
           "type": "integer",
-          "title": "Max Drift",
           "default": 50
         },
         "require_spec_validation": {
           "type": "boolean",
-          "title": "Require Spec Validation",
           "default": true
         },
         "min_spec_confidence": {
           "type": "integer",
           "maximum": 100.0,
           "minimum": 0.0,
-          "title": "Min Spec Confidence",
           "default": 70
         },
         "min_spec_clarity": {
           "type": "integer",
           "maximum": 100.0,
           "minimum": 0.0,
-          "title": "Min Spec Clarity",
           "default": 80
         },
         "min_spec_assertiveness": {
           "type": "integer",
           "maximum": 100.0,
           "minimum": 0.0,
-          "title": "Min Spec Assertiveness",
           "default": 80
         },
         "min_spec_decidability": {
           "type": "integer",
           "maximum": 100.0,
           "minimum": 0.0,
-          "title": "Min Spec Decidability",
           "default": 80
-        },
-        "min_spec_planning_completeness": {
-          "default": 70,
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Min Spec Planning Completeness",
-          "type": "integer"
         },
         "max_spec_ambiguity": {
           "type": "integer",
           "maximum": 100.0,
           "minimum": 0.0,
-          "title": "Max Spec Ambiguity",
           "default": 30
         },
         "require_ideation_ambiguity_gate": {
           "type": "boolean",
-          "title": "Require Ideation Ambiguity Gate",
           "default": false
         },
         "max_ideation_ambiguity": {
           "type": "integer",
-          "title": "Max Ideation Ambiguity",
           "default": 3
         },
         "require_refinement_ambiguity_gate": {
           "type": "boolean",
-          "title": "Require Refinement Ambiguity Gate",
           "default": false
         },
         "max_refinement_ambiguity": {
           "type": "integer",
-          "title": "Max Refinement Ambiguity",
           "default": 3
         },
         "require_spec_resource_task_coverage": {
           "type": "boolean",
-          "title": "Require Spec Resource Task Coverage",
           "default": true
         },
         "auto_derive_spec_resources_enabled": {
           "type": "boolean",
-          "title": "Auto Derive Spec Resources Enabled",
           "default": false
         },
         "auto_derive_spec_resource_types": {
           "items": {
             "$ref": "#/$defs/SpecResourceType"
           },
-          "type": "array",
-          "title": "Auto Derive Spec Resource Types"
+          "type": "array"
         },
         "require_test_task_for_bug": {
           "type": "boolean",
-          "title": "Require Test Task For Bug",
           "default": true
         },
         "bug_test_gate_min_severity": {
           "type": "string",
-          "title": "Bug Test Gate Min Severity",
           "default": "minor"
         },
         "skip_test_evidence_global": {
           "type": "boolean",
-          "title": "Skip Test Evidence Global",
           "default": false
+        },
+        "min_spec_planning_completeness": {
+          "default": 70,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object",
-      "title": "BoardSettings",
       "description": "Board-level settings for governance rules."
     },
     "CardRejectionCauseResponse": {
       "properties": {
         "kind": {
-          "type": "string",
-          "title": "Kind"
+          "type": "string"
         },
         "id": {
           "type": "string",
           "maxLength": 128,
-          "minLength": 1,
-          "title": "Id"
+          "minLength": 1
         },
         "code": {
           "type": "string",
           "maxLength": 128,
-          "minLength": 1,
-          "title": "Code"
+          "minLength": 1
         },
         "summary": {
           "type": "string",
           "maxLength": 1024,
-          "minLength": 1,
-          "title": "Summary"
+          "minLength": 1
         }
       },
       "type": "object",
@@ -1697,7 +499,6 @@
         "code",
         "summary"
       ],
-      "title": "CardRejectionCauseResponse",
       "description": "Bounded human-facing cause for a card currently awaiting rework."
     },
     "CodeTraceabilityEnforcement": {
@@ -1706,7 +507,6 @@
         "advisory",
         "blocking"
       ],
-      "title": "CodeTraceabilityEnforcement",
       "description": "Closed board-level enforcement for agent-mediated traceability.\n\nCode Traceability is always evaluated.  ``ADVISORY`` records actionable\nfindings without rejecting a lifecycle transition, while ``BLOCKING``\nturns the same findings into gate blockers.  Historical ``off`` values\nare a persistence compatibility concern and are deliberately not part of\nthis authored domain contract."
     },
     "CodeTraceabilitySettings": {
@@ -1722,7 +522,6 @@
             "preferred",
             "required"
           ],
-          "title": "Evidence Attestation",
           "default": "preferred"
         },
         "target_resolution": {
@@ -1732,7 +531,6 @@
             "required",
             "required_current_receipt"
           ],
-          "title": "Target Resolution",
           "default": "advisory"
         },
         "accepted_attestor_policy": {
@@ -1741,7 +539,6 @@
             "granular_permission",
             "granular_permission_and_board_allowlist"
           ],
-          "title": "Accepted Attestor Policy",
           "default": "granular_permission"
         },
         "minimum_trust": {
@@ -1750,14 +547,12 @@
             "single_attestation",
             "corroborated"
           ],
-          "title": "Minimum Trust",
           "default": "single_attestation"
         },
         "preflight_freshness_seconds": {
           "type": "integer",
           "maximum": 86400.0,
           "minimum": 60.0,
-          "title": "Preflight Freshness Seconds",
           "default": 1800
         },
         "overlap_policy": {
@@ -1767,7 +562,6 @@
             "warn",
             "block_parallel"
           ],
-          "title": "Overlap Policy",
           "default": "warn"
         },
         "observed_state_policy": {
@@ -1776,7 +570,6 @@
             "allow_dirty_attestation",
             "require_committed_attestation"
           ],
-          "title": "Observed State Policy",
           "default": "allow_dirty_attestation"
         },
         "receipt_content": {
@@ -1785,13 +578,11 @@
             "metadata_only",
             "safe_excerpt"
           ],
-          "title": "Receipt Content",
           "default": "safe_excerpt"
         }
       },
       "additionalProperties": false,
       "type": "object",
-      "title": "CodeTraceabilitySettings",
       "description": "Board policy for agent-attested code traceability.\n\nThis policy never grants Pulse permission to inspect a repository.  It\nonly governs bounded attestations submitted by an authenticated external\nagent and the projections derived from accepted receipts."
     },
     "FlowHealthSettings": {
@@ -1799,19 +590,16 @@
         "version": {
           "type": "integer",
           "minimum": 1.0,
-          "title": "Version",
           "default": 1
         },
         "general_stale_hours": {
           "type": "integer",
           "minimum": 1.0,
-          "title": "General Stale Hours",
           "default": 72
         },
         "rejected_stale_hours": {
           "type": "integer",
           "minimum": 1.0,
-          "title": "Rejected Stale Hours",
           "default": 96
         },
         "overrides": {
@@ -1827,13 +615,11 @@
               "done"
             ]
           },
-          "type": "object",
-          "title": "Overrides"
+          "type": "object"
         }
       },
       "additionalProperties": false,
       "type": "object",
-      "title": "FlowHealthSettings",
       "description": "Closed, revisioned board policy for Flow Health analytics.\n\n``version`` is the policy revision used by the governed settings write\ncontract.  It is deliberately distinct from the fixed Analytics settings\nschema version.  Thresholds are whole hours and match the canonical Flow\nHealth defaults published by Core."
     },
     "LiteBoardBlockers": {
@@ -2771,48 +1557,7 @@
           "maxLength": 255
         },
         "repair": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string"
-            },
-            "source_label": {
-              "type": "string"
-            },
-            "reason_codes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "required_profiles": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "tool": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "fields": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          "required": [
-            "title",
-            "source_label",
-            "reason_codes",
-            "required_profiles",
-            "tool",
-            "fields"
-          ],
-          "additionalProperties": false
+          "$ref": "#/$defs/LitePendingRepair"
         }
       },
       "additionalProperties": false,
@@ -2825,11 +1570,554 @@
         "next_action"
       ]
     },
+    "LitePendingRepair": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "source_label": {
+          "type": "string"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "source_label",
+        "reason_codes",
+        "required_profiles",
+        "tool",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "LiteReviewScope": {
+      "type": "object",
+      "properties": {
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_ref": {
+                "$ref": "#/$defs/LiteEntityReference"
+              },
+              "task_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 100
+              },
+              "criterion_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "source_ref",
+              "task_ids",
+              "criterion_ids"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "task_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 100
+              },
+              "criterion_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "id",
+              "method",
+              "task_ids",
+              "criterion_ids"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "obligations",
+        "scenarios",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "LiteValidationSubmission": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "pulse_transition"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "board_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entity_ref": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "spec"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "action": {
+              "const": "validate"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "validation": {
+              "type": "object",
+              "properties": {
+                "expected_planning_manifest": {
+                  "$ref": "#/$defs/SpecPlanningManifest"
+                }
+              },
+              "required": [
+                "expected_planning_manifest"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "board_id",
+            "entity_ref",
+            "action",
+            "expected_revision",
+            "validation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "LiteWork": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "details": {},
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "description": "Current implementation outcome for this criterion."
+              },
+              "reported_status": {
+                "type": "string",
+                "description": "Latest reported criterion outcome."
+              }
+            }
+          }
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "description": "Current scenario outcome."
+              },
+              "reported_status": {
+                "type": "string",
+                "description": "Most recent declared scenario outcome."
+              },
+              "verification_method": {
+                "type": "string"
+              },
+              "verification_status": {
+                "type": "string",
+                "description": "Status of accepted evidence for the current work, when available."
+              },
+              "verification_id": {
+                "type": "string"
+              },
+              "external_runners": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "runner_ref": {
+                      "type": "string"
+                    },
+                    "source_ref": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "runner_ref",
+                    "source_ref"
+                  ]
+                },
+                "maxItems": 10
+              },
+              "external_runners_truncated": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "action": {
+          "enum": [
+            "start",
+            "resume",
+            "reopen",
+            "continue",
+            "complete"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "transition_revision": {
+          "type": "integer"
+        },
+        "pending": {
+          "type": "array"
+        },
+        "context_accessible": {
+          "type": "boolean"
+        },
+        "reporting": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "pulse_report_progress"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "board_id": {
+                  "type": "string"
+                },
+                "card_id": {
+                  "type": "string"
+                },
+                "expected_revision": {
+                  "type": "integer"
+                },
+                "expected_spec_revision": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "board_id",
+                "card_id",
+                "expected_revision",
+                "expected_spec_revision"
+              ]
+            },
+            "request_id": {
+              "type": "string"
+            },
+            "checkpoint": {
+              "type": "string"
+            },
+            "verification": {
+              "type": "string"
+            },
+            "finish": {
+              "type": "string"
+            },
+            "finalization": {
+              "type": "object",
+              "properties": {
+                "tool": {
+                  "const": "pulse_transition"
+                },
+                "arguments": {
+                  "type": "object",
+                  "properties": {
+                    "board_id": {
+                      "type": "string"
+                    },
+                    "entity_ref": {
+                      "$ref": "#/$defs/LiteEntityReference"
+                    },
+                    "action": {
+                      "enum": [
+                        "complete",
+                        "validate"
+                      ]
+                    },
+                    "expected_revision": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "board_id",
+                    "entity_ref",
+                    "action",
+                    "expected_revision"
+                  ]
+                },
+                "report_fields": {
+                  "type": "object",
+                  "properties": {
+                    "conclusion": {
+                      "type": "string"
+                    },
+                    "completeness": {
+                      "type": "string"
+                    },
+                    "completeness_justification": {
+                      "type": "string"
+                    },
+                    "drift": {
+                      "type": "string"
+                    },
+                    "drift_justification": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "conclusion",
+                    "completeness",
+                    "completeness_justification",
+                    "drift",
+                    "drift_justification"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "tool",
+                "arguments",
+                "report_fields"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "tool",
+            "arguments",
+            "request_id",
+            "checkpoint",
+            "verification",
+            "finish"
+          ]
+        },
+        "resume": {
+          "type": "object",
+          "properties": {
+            "latest_checkpoint": {
+              "type": "object",
+              "properties": {
+                "progress": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "summary",
+                "remaining",
+                "progress"
+              ]
+            },
+            "accumulated_impact": {
+              "type": "object"
+            },
+            "recovery": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "latest_checkpoint",
+            "accumulated_impact",
+            "recovery"
+          ]
+        },
+        "completion_report": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "enum": [
+                    "move_to_done",
+                    "move_to_validation"
+                  ]
+                },
+                "author_id": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "completeness": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "completeness_justification": {
+                  "type": "string"
+                },
+                "drift": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "drift_justification": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "completeness",
+                "completeness_justification",
+                "drift",
+                "drift_justification"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "description": "Prerequisites, requirements, decisions and expected results for this Task."
+    },
+    "SpecDimensionJudgment": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "justification": {
+          "maxLength": 600,
+          "minLength": 10,
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "justification"
+      ],
+      "type": "object"
+    },
     "SpecPlanningComponentResponse": {
       "properties": {
         "key": {
-          "type": "string",
-          "title": "Key"
+          "type": "string"
         },
         "state": {
           "type": "string",
@@ -2837,8 +2125,7 @@
             "ready",
             "blocked",
             "unavailable"
-          ],
-          "title": "State"
+          ]
         },
         "mode": {
           "anyOf": [
@@ -2853,8 +2140,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Mode"
+          ]
         },
         "applicable": {
           "anyOf": [
@@ -2864,8 +2150,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Applicable"
+          ]
         },
         "native_result": {
           "anyOf": [
@@ -2875,22 +2160,19 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Native Result"
+          ]
         },
         "result_ids": {
           "items": {
             "type": "string"
           },
-          "type": "array",
-          "title": "Result Ids"
+          "type": "array"
         },
         "reason_codes": {
           "items": {
             "type": "string"
           },
-          "type": "array",
-          "title": "Reason Codes"
+          "type": "array"
         },
         "message": {
           "anyOf": [
@@ -2900,8 +2182,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Message"
+          ]
         },
         "next_action": {
           "anyOf": [
@@ -2911,8 +2192,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Next Action"
+          ]
         }
       },
       "additionalProperties": false,
@@ -2927,8 +2207,7 @@
         "reason_codes",
         "message",
         "next_action"
-      ],
-      "title": "SpecPlanningComponentResponse"
+      ]
     },
     "SpecPlanningManifest": {
       "additionalProperties": false,
@@ -2936,43 +2215,35 @@
         "board_id": {
           "maxLength": 255,
           "minLength": 1,
-          "title": "Board Id",
           "type": "string"
         },
         "spec_id": {
           "maxLength": 255,
           "minLength": 1,
-          "title": "Spec Id",
           "type": "string"
         },
         "edition": {
           "minimum": 1,
-          "title": "Edition",
           "type": "integer"
         },
         "spec_version": {
           "minimum": 1,
-          "title": "Spec Version",
           "type": "integer"
         },
         "subject_incarnation": {
           "pattern": "^[0-9a-f]{32}$",
-          "title": "Subject Incarnation",
           "type": "string"
         },
         "subject_revision": {
           "minimum": 1,
-          "title": "Subject Revision",
           "type": "integer"
         },
         "authority_incarnation": {
           "pattern": "^[0-9a-f]{32}$",
-          "title": "Authority Incarnation",
           "type": "string"
         },
         "authority_revision": {
           "minimum": 1,
-          "title": "Authority Revision",
           "type": "integer"
         }
       },
@@ -2986,7 +2257,6 @@
         "authority_incarnation",
         "authority_revision"
       ],
-      "title": "SpecPlanningManifest",
       "type": "object"
     },
     "SpecPlanningReadinessResponse": {
@@ -2997,22 +2267,19 @@
             "ready",
             "blocked",
             "unavailable"
-          ],
-          "title": "State"
+          ]
         },
         "blocked_actions": {
           "items": {
             "type": "string"
           },
-          "type": "array",
-          "title": "Blocked Actions"
+          "type": "array"
         },
         "components": {
           "items": {
             "$ref": "#/$defs/SpecPlanningComponentResponse"
           },
-          "type": "array",
-          "title": "Components"
+          "type": "array"
         }
       },
       "additionalProperties": false,
@@ -3021,8 +2288,39 @@
         "state",
         "blocked_actions",
         "components"
+      ]
+    },
+    "SpecQualitativeAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "clarity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "assertiveness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "decidability": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "completeness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "ambiguity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        }
+      },
+      "required": [
+        "confidence",
+        "clarity",
+        "assertiveness",
+        "decidability",
+        "completeness",
+        "ambiguity"
       ],
-      "title": "SpecPlanningReadinessResponse"
+      "type": "object"
     },
     "SpecResourceType": {
       "type": "string",
@@ -3031,35 +2329,29 @@
         "architecture",
         "mockup"
       ],
-      "title": "SpecResourceType",
       "description": "Resource types supported by Spec-to-card auto propagation."
     },
     "SpecValidationCycleResponse": {
       "properties": {
         "subject_type": {
           "type": "string",
-          "const": "spec",
-          "title": "Subject Type"
+          "const": "spec"
         },
         "subject_id": {
-          "type": "string",
-          "title": "Subject Id"
+          "type": "string"
         },
         "edition": {
           "type": "integer",
-          "minimum": 1.0,
-          "title": "Edition"
+          "minimum": 1.0
         },
         "subject_status": {
-          "type": "string",
-          "title": "Subject Status"
+          "type": "string"
         },
         "visible_sections": {
           "items": {
             "$ref": "#/$defs/ValidationCycleResultType"
           },
-          "type": "array",
-          "title": "Visible Sections"
+          "type": "array"
         },
         "cycle_state": {
           "anyOf": [
@@ -3090,8 +2382,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Previous Result Count"
+          ]
         },
         "previous_results": {
           "anyOf": [
@@ -3104,8 +2395,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Previous Results"
+          ]
         },
         "submission_fence": {
           "anyOf": [
@@ -3151,15 +2441,13 @@
           "items": {
             "$ref": "#/$defs/ValidationCycleCheckResponse"
           },
-          "type": "array",
-          "title": "Checks"
+          "type": "array"
         },
         "remaining_actions": {
           "items": {
             "type": "string"
           },
-          "type": "array",
-          "title": "Remaining Actions"
+          "type": "array"
         }
       },
       "additionalProperties": false,
@@ -3172,20 +2460,535 @@
         "visible_sections",
         "checks",
         "remaining_actions"
+      ]
+    },
+    "SpecValidationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "edition",
+        "spec_revision",
+        "planning_manifest",
+        "checks",
+        "assessment_required",
+        "decomposition_required",
+        "checklist_items"
       ],
-      "title": "SpecValidationCycleResponse"
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "needs_input",
+            "blocked"
+          ]
+        },
+        "next_action": {
+          "enum": [
+            "read_start_readiness",
+            "conclude_validation",
+            "repair_execution_plan",
+            "configure_board_checklist",
+            "provide_validation_evidence",
+            "inspect_validation_checks"
+          ]
+        },
+        "edition": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spec_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "transition_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "planning_manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpecPlanningManifest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpecPlanningComponentResponse"
+          }
+        },
+        "assessment_required": {
+          "type": "boolean"
+        },
+        "decomposition_required": {
+          "type": "boolean"
+        },
+        "checklist_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "title",
+              "description",
+              "allow_na"
+            ],
+            "properties": {
+              "item_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "allow_na": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "requirement_lint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ruleset_digest",
+            "evaluated_rule_count",
+            "finding_count",
+            "findings"
+          ],
+          "properties": {
+            "ruleset_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "evaluated_rule_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "finding_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_id",
+                  "rule",
+                  "message",
+                  "remediation"
+                ],
+                "properties": {
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "rule": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "remediation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "remaining_work": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "repair",
+                  "evidence",
+                  "configuration",
+                  "decision",
+                  "access",
+                  "unavailable"
+                ]
+              },
+              "check": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "instruction": {
+                "type": "string"
+              },
+              "reason_codes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "source_ref": {
+                "$ref": "#/$defs/LiteEntityReference"
+              },
+              "source_label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tool": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "required_profiles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "arguments": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "check",
+              "action",
+              "title",
+              "instruction",
+              "reason_codes",
+              "source_ref",
+              "source_label",
+              "tool",
+              "fields",
+              "required_profiles"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "remaining_work_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "review_findings": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "detail",
+              "remediation",
+              "severity"
+            ],
+            "properties": {
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S"
+              },
+              "remediation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "pattern": "\\S"
+              },
+              "severity": {
+                "enum": [
+                  "blocking",
+                  "advisory"
+                ]
+              },
+              "source_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "\\S"
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "knowledge_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "not_applicable",
+                "unavailable",
+                "restricted",
+                "review_required",
+                "checked",
+                "recorded"
+              ]
+            },
+            "limited": {
+              "type": "boolean"
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "contradiction",
+                      "possible_supersession"
+                    ]
+                  },
+                  "decision_id": {
+                    "type": "string"
+                  },
+                  "decision_title": {
+                    "type": "string"
+                  },
+                  "decision_revision": {
+                    "type": "string"
+                  },
+                  "prior": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "spec_id": {
+                        "type": "string"
+                      },
+                      "decision_id": {
+                        "type": "string"
+                      },
+                      "source_ref": {
+                        "type": "string"
+                      },
+                      "revision": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "excerpt": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "spec_id",
+                      "decision_id",
+                      "source_ref",
+                      "revision",
+                      "title",
+                      "excerpt"
+                    ]
+                  },
+                  "resolution": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "action": {
+                            "enum": [
+                              "supersede",
+                              "coexist"
+                            ]
+                          },
+                          "rationale": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 2000,
+                            "pattern": "\\S"
+                          },
+                          "actor_id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "rationale",
+                          "actor_id"
+                        ]
+                      }
+                    ]
+                  },
+                  "decision_excerpt": {
+                    "type": "string"
+                  },
+                  "decision_source_ref": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "decision_id",
+                  "decision_title",
+                  "decision_revision",
+                  "prior",
+                  "resolution"
+                ]
+              }
+            }
+          },
+          "required": [
+            "state",
+            "limited",
+            "findings"
+          ]
+        },
+        "qualitative_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dimensions",
+            "thresholds",
+            "current",
+            "failing_dimensions"
+          ],
+          "properties": {
+            "dimensions": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SpecQualitativeAssessment"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "thresholds": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "confidence",
+                "clarity",
+                "assertiveness",
+                "decidability",
+                "completeness",
+                "ambiguity"
+              ],
+              "properties": {
+                "confidence": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "clarity": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "assertiveness": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "decidability": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "completeness": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "ambiguity": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            },
+            "current": {
+              "type": "boolean"
+            },
+            "failing_dimensions": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "confidence",
+                  "clarity",
+                  "assertiveness",
+                  "decidability",
+                  "completeness",
+                  "ambiguity"
+                ]
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "review_scope": {
+          "$ref": "#/$defs/LiteReviewScope"
+        },
+        "submission": {
+          "$ref": "#/$defs/LiteValidationSubmission"
+        }
+      }
     },
     "SpecValidationSummaryResponse": {
       "properties": {
         "contract_version": {
           "type": "string",
-          "const": "validation-summary/v1",
-          "title": "Contract Version"
+          "const": "validation-summary/v1"
         },
         "edition": {
           "type": "integer",
-          "minimum": 1.0,
-          "title": "Edition"
+          "minimum": 1.0
         },
         "verdict": {
           "type": "string",
@@ -3196,8 +2999,7 @@
             "not_validated",
             "unavailable",
             "not_required"
-          ],
-          "title": "Verdict"
+          ]
         },
         "planning_state": {
           "type": "string",
@@ -3205,12 +3007,10 @@
             "ready",
             "blocked",
             "unavailable"
-          ],
-          "title": "Planning State"
+          ]
         },
         "reason_code": {
-          "type": "string",
-          "title": "Reason Code"
+          "type": "string"
         },
         "blockers_count": {
           "anyOf": [
@@ -3221,8 +3021,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Blockers Count"
+          ]
         },
         "exception_count": {
           "anyOf": [
@@ -3233,8 +3032,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Exception Count"
+          ]
         },
         "next_action": {
           "anyOf": [
@@ -3244,8 +3042,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Next Action"
+          ]
         }
       },
       "additionalProperties": false,
@@ -3259,139 +3056,115 @@
         "blockers_count",
         "exception_count",
         "next_action"
-      ],
-      "title": "SpecValidationSummaryResponse"
+      ]
     },
     "TaskValidationResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "card_id": {
-          "type": "string",
-          "title": "Card Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "reviewer_id": {
-          "type": "string",
-          "title": "Reviewer Id"
+          "type": "string"
         },
         "reviewer_name": {
           "type": "string",
-          "maxLength": 255,
-          "title": "Reviewer Name"
+          "maxLength": 255
         },
         "confidence": {
           "type": "integer",
           "maximum": 100.0,
-          "minimum": 0.0,
-          "title": "Confidence"
+          "minimum": 0.0
         },
         "confidence_justification": {
-          "type": "string",
-          "title": "Confidence Justification"
+          "type": "string"
         },
         "estimated_completeness": {
           "type": "integer",
           "maximum": 100.0,
-          "minimum": 0.0,
-          "title": "Estimated Completeness"
+          "minimum": 0.0
         },
         "completeness_justification": {
-          "type": "string",
-          "title": "Completeness Justification"
+          "type": "string"
         },
         "estimated_drift": {
           "type": "integer",
           "maximum": 100.0,
-          "minimum": 0.0,
-          "title": "Estimated Drift"
+          "minimum": 0.0
         },
         "drift_justification": {
-          "type": "string",
-          "title": "Drift Justification"
+          "type": "string"
         },
         "general_justification": {
-          "type": "string",
-          "title": "General Justification"
+          "type": "string"
         },
         "recommendation": {
           "type": "string",
           "enum": [
             "approve",
             "reject"
-          ],
-          "title": "Recommendation"
+          ]
         },
         "outcome": {
           "type": "string",
           "enum": [
             "success",
             "failed"
-          ],
-          "title": "Outcome"
+          ]
         },
         "validation_outcome": {
           "type": "string",
           "enum": [
             "success",
             "failed"
-          ],
-          "title": "Validation Outcome"
+          ]
         },
         "completion_outcome": {
           "type": "string",
           "enum": [
             "completed",
             "rejected"
-          ],
-          "title": "Completion Outcome"
+          ]
         },
         "threshold_violations": {
           "items": {
             "type": "string"
           },
-          "type": "array",
-          "title": "Threshold Violations"
+          "type": "array"
         },
         "created_at": {
-          "type": "string",
-          "title": "Created At"
+          "type": "string"
         },
         "card_status": {
           "type": "string",
           "enum": [
             "done",
             "rejected"
-          ],
-          "title": "Card Status"
+          ]
         },
         "resolved_thresholds": {
           "additionalProperties": true,
-          "type": "object",
-          "title": "Resolved Thresholds"
+          "type": "object"
         },
         "reviewer_separation": {
           "additionalProperties": true,
-          "type": "object",
-          "title": "Reviewer Separation"
+          "type": "object"
         },
         "expected_subject_version": {
           "type": "integer",
-          "minimum": 1.0,
-          "title": "Expected Subject Version"
+          "minimum": 1.0
         },
         "completion_gate_failures": {
           "items": {
             "additionalProperties": true,
             "type": "object"
           },
-          "type": "array",
-          "title": "Completion Gate Failures"
+          "type": "array"
         },
         "rejection_cause": {
           "anyOf": [
@@ -3405,12 +3178,10 @@
         },
         "subject_version": {
           "type": "integer",
-          "minimum": 1.0,
-          "title": "Subject Version"
+          "minimum": 1.0
         },
         "replayed": {
           "type": "boolean",
-          "title": "Replayed",
           "default": false
         }
       },
@@ -3442,7 +3213,6 @@
         "completion_gate_failures",
         "subject_version"
       ],
-      "title": "TaskValidationResponse",
       "description": "Response for a task validation."
     },
     "ValidationCycleCheckResponse": {
@@ -3451,17 +3221,14 @@
           "$ref": "#/$defs/ValidationCycleResultType"
         },
         "status": {
-          "type": "string",
-          "title": "Status"
+          "type": "string"
         },
         "summary": {
-          "type": "string",
-          "title": "Summary"
+          "type": "string"
         },
         "details": {
           "additionalProperties": true,
-          "type": "object",
-          "title": "Details"
+          "type": "object"
         }
       },
       "additionalProperties": false,
@@ -3470,14 +3237,12 @@
         "result_type",
         "status",
         "summary"
-      ],
-      "title": "ValidationCycleCheckResponse"
+      ]
     },
     "ValidationCycleResultResponse": {
       "properties": {
         "result_id": {
-          "type": "string",
-          "title": "Result Id"
+          "type": "string"
         },
         "result_type": {
           "$ref": "#/$defs/ValidationCycleResultType"
@@ -3491,17 +3256,14 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Subject Edition"
+          ]
         },
         "status": {
-          "type": "string",
-          "title": "Status"
+          "type": "string"
         },
         "summary": {
           "additionalProperties": true,
-          "type": "object",
-          "title": "Summary"
+          "type": "object"
         }
       },
       "additionalProperties": false,
@@ -3512,8 +3274,7 @@
         "subject_edition",
         "status",
         "summary"
-      ],
-      "title": "ValidationCycleResultResponse"
+      ]
     },
     "ValidationCycleResultType": {
       "type": "string",
@@ -3523,8 +3284,7 @@
         "requirement_lint",
         "curated_checklist",
         "policy_compliance"
-      ],
-      "title": "ValidationCycleResultType"
+      ]
     },
     "ValidationCycleState": {
       "type": "string",
@@ -3533,25 +3293,21 @@
         "pending",
         "in_progress",
         "completed"
-      ],
-      "title": "ValidationCycleState"
+      ]
     },
     "ValidationSubmissionFenceResponse": {
       "properties": {
         "expected_validation_edition": {
           "type": "integer",
-          "minimum": 1.0,
-          "title": "Expected Validation Edition"
+          "minimum": 1.0
         },
         "expected_subject_version": {
           "type": "integer",
-          "minimum": 1.0,
-          "title": "Expected Subject Version"
+          "minimum": 1.0
         },
         "expected_head_revision": {
           "type": "integer",
-          "minimum": 0.0,
-          "title": "Expected Head Revision"
+          "minimum": 0.0
         }
       },
       "additionalProperties": false,
@@ -3560,64 +3316,7 @@
         "expected_validation_edition",
         "expected_subject_version",
         "expected_head_revision"
-      ],
-      "title": "ValidationSubmissionFenceResponse"
-    },
-    "SpecDimensionJudgment": {
-      "additionalProperties": false,
-      "properties": {
-        "score": {
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Score",
-          "type": "integer"
-        },
-        "justification": {
-          "maxLength": 600,
-          "minLength": 10,
-          "title": "Justification",
-          "type": "string"
-        }
-      },
-      "required": [
-        "score",
-        "justification"
-      ],
-      "title": "SpecDimensionJudgment",
-      "type": "object"
-    },
-    "SpecQualitativeAssessment": {
-      "additionalProperties": false,
-      "properties": {
-        "confidence": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "clarity": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "assertiveness": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "decidability": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "completeness": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        },
-        "ambiguity": {
-          "$ref": "#/$defs/SpecDimensionJudgment"
-        }
-      },
-      "required": [
-        "confidence",
-        "clarity",
-        "assertiveness",
-        "decidability",
-        "completeness",
-        "ambiguity"
-      ],
-      "title": "SpecQualitativeAssessment",
-      "type": "object"
+      ]
     }
   }
 }

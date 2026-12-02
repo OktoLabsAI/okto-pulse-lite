@@ -37,7 +37,7 @@ describe('HelpPanel Curated Spec Checklist guide', () => {
       /stale|current passing receipt|receipt history/i,
     );
     expect(guideHeading.parentElement).toHaveTextContent(
-      /Turning off the score-based gate does not turn off this checklist/i,
+      /Required checklist items and review findings appear in the same validation report/i,
     );
     expect(guideHeading.parentElement).toHaveTextContent(
       /does not alter existing boards/i,

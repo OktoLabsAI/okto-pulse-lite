@@ -50,77 +50,19 @@ describe('HelpPanel Policy Governance guide', () => {
     });
 
     expect(heading).toBeInTheDocument();
-    expect(dialog).toHaveTextContent(
-      /legacy custom metrics with scoring rubrics/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /This context-only form is valid/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /Choose Advisory or Blocking/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /displays existing custom metric definitions as read-only records/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /new text revisions carry forward existing definitions/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /current head is fenced against concurrent edits/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /server rejects a selected bump below the minimum required/i,
-    );
-    expect(dialog).toHaveTextContent(/Ready with waivers/i);
-    expect(dialog).toHaveTextContent(
-      /earlier results remain available for review and never authorize the new edition/i,
-    );
-    expect(dialog).toHaveTextContent(/Advisory findings never block/i);
-    expect(dialog).toHaveTextContent(
-      /checks the local operator's access to the board and applies its configured guideline policy/i,
-    );
-    expect(dialog).not.toHaveTextContent(/guidelines\.metrics\.author/i);
-    expect(dialog).toHaveTextContent(/guidelines\.assessments\.read/i);
-    expect(dialog).toHaveTextContent(
-      /Agents cannot create it through MCP/i,
-    );
-    expect(
-      screen.getByText('pulse-lite://guides/project-resources'),
-    ).toBeInTheDocument();
-    expect(dialog).toHaveTextContent(/OpenAPI documentation at \/docs/i);
-    expect(dialog).not.toHaveTextContent('okto-pulse://reference/policy-compliance');
+    expect(dialog).toHaveTextContent(/Guidelines provide context to people and agents/i);
+    expect(dialog).toHaveTextContent(/Boards and Global Defaults pin an exact revision/i);
+    expect(dialog).toHaveTextContent(/Review the pinned revision and the impact preview/i);
+    expect(dialog).toHaveTextContent(/current head is fenced against concurrent edits/i);
+    expect(dialog).not.toHaveTextContent(/legacy custom metrics|Ready with waivers/i);
   });
 
-  it('opens semantic metric history and board-configuration guidance', () => {
-    render(
-      <HelpPanel
-        initialSectionId="semantic-guideline-metrics"
-        onClose={vi.fn()}
-      />,
-    );
-
+  it('directs authors to current Spec assessment thresholds and findings', () => {
+    render(<HelpPanel initialSectionId="semantic-guideline-metrics" onClose={vi.fn()} />);
     const dialog = screen.getByRole('dialog', { name: 'Help Guide' });
-    expect(screen.getByRole('heading', {
-      name: 'Semantic guideline metrics — History and board configuration',
-    })).toBeInTheDocument();
-    expect(dialog).toHaveTextContent(
-      /Confidence is fixed and system-owned/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /cannot be renamed, removed, targeted, or added to the metric override map/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /Evaluation rubric/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /Context-only revisions/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /Existing board overrides carry forward by metric key/i,
-    );
-    expect(dialog).toHaveTextContent(
-      /stale preview or binding-head conflict requires a new preview/i,
-    );
+    expect(screen.getByRole('heading', { name: 'Assessment criteria and guidelines' })).toBeInTheDocument();
+    expect(dialog).toHaveTextContent(/Configure Spec thresholds in Board Settings/i);
+    expect(dialog).toHaveTextContent(/Check pending work/i);
   });
 
   it('stacks above an opener dialog and restores accessibility, focus, and Escape ownership', () => {

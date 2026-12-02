@@ -292,12 +292,10 @@
     "ArchitectureDesignSummary": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "parent_type": {
           "type": "string",
@@ -306,20 +304,16 @@
             "refinement",
             "spec",
             "card"
-          ],
-          "title": "Parent Type"
+          ]
         },
         "parent_id": {
-          "type": "string",
-          "title": "Parent Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "version": {
-          "type": "integer",
-          "title": "Version"
+          "type": "integer"
         },
         "source_ref": {
           "anyOf": [
@@ -329,8 +323,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Ref"
+          ]
         },
         "source_design_id": {
           "anyOf": [
@@ -340,8 +333,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Design Id"
+          ]
         },
         "source_version": {
           "anyOf": [
@@ -351,45 +343,37 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Version"
+          ]
         },
         "stale": {
           "type": "boolean",
-          "title": "Stale",
           "default": false
         },
         "breaking_change_flag": {
           "type": "boolean",
-          "title": "Breaking Change Flag",
           "default": false
         },
         "requires_arch_review": {
           "type": "boolean",
-          "title": "Requires Arch Review",
           "default": false
         },
         "diagrams_count": {
           "type": "integer",
-          "title": "Diagrams Count",
           "default": 0
         },
         "adapter_payload_refs": {
           "items": {
             "type": "string"
           },
-          "type": "array",
-          "title": "Adapter Payload Refs"
+          "type": "array"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         }
       },
       "type": "object",
@@ -403,7 +387,6 @@
         "created_at",
         "updated_at"
       ],
-      "title": "ArchitectureDesignSummary",
       "description": "Lightweight architecture design summary without heavy diagram payloads."
     },
     "DeliveryContext": {
@@ -413,7 +396,6 @@
         "greenfield",
         "hybrid"
       ],
-      "title": "DeliveryContext",
       "description": "Implementation context inherited by a Spec from its Refinement."
     },
     "DirectSpecDeliveryContextProvenance": {
@@ -422,12 +404,10 @@
           "$ref": "#/$defs/DeliveryContext"
         },
         "source_spec_id": {
-          "type": "string",
-          "title": "Source Spec Id"
+          "type": "string"
         },
         "source_spec_version": {
-          "type": "integer",
-          "title": "Source Spec Version"
+          "type": "integer"
         }
       },
       "type": "object",
@@ -436,7 +416,6 @@
         "source_spec_id",
         "source_spec_version"
       ],
-      "title": "DirectSpecDeliveryContextProvenance",
       "description": "Context explicitly authored on a Spec with no Refinement source."
     },
     "IdeationComplexity": {
@@ -446,7 +425,6 @@
         "medium",
         "large"
       ],
-      "title": "IdeationComplexity",
       "description": "Ideation complexity level — determines whether refinements are needed."
     },
     "IdeationKnowledgeSummary": {
@@ -457,20 +435,16 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Governance Metadata"
+          ]
         },
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "ideation_id": {
-          "type": "string",
-          "title": "Ideation Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -480,12 +454,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "mime_type": {
-          "type": "string",
-          "title": "Mime Type"
+          "type": "string"
         },
         "source_type": {
           "anyOf": [
@@ -495,8 +467,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Type"
+          ]
         },
         "source_id": {
           "anyOf": [
@@ -506,8 +477,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Id"
+          ]
         },
         "source_title": {
           "anyOf": [
@@ -517,8 +487,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Title"
+          ]
         },
         "source_version": {
           "anyOf": [
@@ -528,8 +497,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Version"
+          ]
         },
         "source_kb_id": {
           "anyOf": [
@@ -539,8 +507,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Kb Id"
+          ]
         },
         "root_source_kb_id": {
           "anyOf": [
@@ -550,8 +517,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Root Source Kb Id"
+          ]
         },
         "immediate_parent_kb_id": {
           "anyOf": [
@@ -561,8 +527,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Immediate Parent Kb Id"
+          ]
         },
         "content_hash": {
           "anyOf": [
@@ -572,18 +537,15 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Content Hash"
+          ]
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "governance": {
           "additionalProperties": true,
           "type": "object",
-          "title": "Governance",
           "readOnly": true
         }
       },
@@ -597,22 +559,18 @@
         "created_at",
         "governance"
       ],
-      "title": "IdeationKnowledgeSummary",
       "description": "Lightweight ideation KB summary (without content)."
     },
     "IdeationQAChoiceOption": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "label": {
-          "type": "string",
-          "title": "Label"
+          "type": "string"
         },
         "recommended": {
           "type": "boolean",
-          "title": "Recommended",
           "default": false
         },
         "tradeoff": {
@@ -623,8 +581,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Tradeoff"
+          ]
         }
       },
       "type": "object",
@@ -632,26 +589,21 @@
         "id",
         "label"
       ],
-      "title": "IdeationQAChoiceOption",
       "description": "A single option in an ideation Q&A choice question."
     },
     "IdeationQAResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "ideation_id": {
-          "type": "string",
-          "title": "Ideation Id"
+          "type": "string"
         },
         "question": {
-          "type": "string",
-          "title": "Question"
+          "type": "string"
         },
         "question_type": {
           "type": "string",
-          "title": "Question Type",
           "default": "text"
         },
         "choices": {
@@ -665,12 +617,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Choices"
+          ]
         },
         "allow_free_text": {
           "type": "boolean",
-          "title": "Allow Free Text",
           "default": false
         },
         "answer": {
@@ -681,8 +631,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answer"
+          ]
         },
         "selected": {
           "anyOf": [
@@ -695,12 +644,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Selected"
+          ]
         },
         "asked_by": {
-          "type": "string",
-          "title": "Asked By"
+          "type": "string"
         },
         "answered_by": {
           "anyOf": [
@@ -710,13 +657,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered By"
+          ]
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "answered_at": {
           "anyOf": [
@@ -727,8 +672,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered At"
+          ]
         }
       },
       "type": "object",
@@ -742,22 +686,18 @@
         "created_at",
         "answered_at"
       ],
-      "title": "IdeationQAResponse",
       "description": "Schema for ideation Q&A response."
     },
     "IdeationResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -767,8 +707,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "problem_statement": {
           "anyOf": [
@@ -778,8 +717,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Problem Statement"
+          ]
         },
         "proposed_approach": {
           "anyOf": [
@@ -789,8 +727,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Proposed Approach"
+          ]
         },
         "scope_assessment": {
           "anyOf": [
@@ -801,8 +738,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Scope Assessment"
+          ]
         },
         "complexity": {
           "anyOf": [
@@ -825,8 +761,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Screen Mockups"
+          ]
         },
         "status": {
           "$ref": "#/$defs/IdeationStatus"
@@ -834,12 +769,10 @@
         "edition": {
           "type": "integer",
           "minimum": 1.0,
-          "title": "Edition",
           "default": 1
         },
         "version": {
-          "type": "integer",
-          "title": "Version"
+          "type": "integer"
         },
         "assignee_id": {
           "anyOf": [
@@ -849,22 +782,18 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Assignee Id"
+          ]
         },
         "created_by": {
-          "type": "string",
-          "title": "Created By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         },
         "labels": {
           "anyOf": [
@@ -877,12 +806,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Labels"
+          ]
         },
         "archived": {
           "type": "boolean",
-          "title": "Archived",
           "default": false
         },
         "pre_archive_status": {
@@ -893,12 +820,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Pre Archive Status"
+          ]
         },
         "skip_ambiguity_gate": {
           "type": "boolean",
-          "title": "Skip Ambiguity Gate",
           "default": false
         },
         "skip_ambiguity_gate_edition": {
@@ -910,8 +835,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Skip Ambiguity Gate Edition"
+          ]
         },
         "cancellation_reason": {
           "anyOf": [
@@ -921,8 +845,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Cancellation Reason"
+          ]
         },
         "cancelled_at": {
           "anyOf": [
@@ -933,8 +856,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Cancelled At"
+          ]
         },
         "cancelled_by": {
           "anyOf": [
@@ -944,15 +866,13 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Cancelled By"
+          ]
         },
         "refinements": {
           "items": {
             "$ref": "#/$defs/RefinementSummary"
           },
           "type": "array",
-          "title": "Refinements",
           "default": []
         },
         "stories": {
@@ -960,7 +880,6 @@
             "$ref": "#/$defs/StorySummary"
           },
           "type": "array",
-          "title": "Stories",
           "default": []
         },
         "specs": {
@@ -968,7 +887,6 @@
             "$ref": "#/$defs/SpecSummary"
           },
           "type": "array",
-          "title": "Specs",
           "default": []
         },
         "knowledge_bases": {
@@ -976,7 +894,6 @@
             "$ref": "#/$defs/IdeationKnowledgeSummary"
           },
           "type": "array",
-          "title": "Knowledge Bases",
           "default": []
         },
         "architecture_designs": {
@@ -984,7 +901,6 @@
             "$ref": "#/$defs/ArchitectureDesignSummary"
           },
           "type": "array",
-          "title": "Architecture Designs",
           "default": []
         },
         "qa_items": {
@@ -992,7 +908,6 @@
             "$ref": "#/$defs/IdeationQAResponse"
           },
           "type": "array",
-          "title": "Qa Items",
           "default": []
         },
         "qa_readiness": {
@@ -1004,8 +919,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Qa Readiness"
+          ]
         }
       },
       "type": "object",
@@ -1026,7 +940,6 @@
         "updated_at",
         "labels"
       ],
-      "title": "IdeationResponse",
       "description": "Schema for full ideation response."
     },
     "IdeationStatus": {
@@ -1039,7 +952,6 @@
         "done",
         "cancelled"
       ],
-      "title": "IdeationStatus",
       "description": "Ideation lifecycle status."
     },
     "LiteError": {
@@ -1078,12 +990,10 @@
     "MockupAnnotation": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "text": {
-          "type": "string",
-          "title": "Text"
+          "type": "string"
         },
         "author_id": {
           "anyOf": [
@@ -1093,8 +1003,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Author Id"
+          ]
         }
       },
       "type": "object",
@@ -1102,7 +1011,6 @@
         "id",
         "text"
       ],
-      "title": "MockupAnnotation",
       "description": "A design note attached to a screen."
     },
     "RefinementKnowledgeSummary": {
@@ -1113,20 +1021,16 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Governance Metadata"
+          ]
         },
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "refinement_id": {
-          "type": "string",
-          "title": "Refinement Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -1136,12 +1040,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "mime_type": {
-          "type": "string",
-          "title": "Mime Type"
+          "type": "string"
         },
         "source_type": {
           "anyOf": [
@@ -1151,8 +1053,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Type"
+          ]
         },
         "source_id": {
           "anyOf": [
@@ -1162,8 +1063,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Id"
+          ]
         },
         "source_title": {
           "anyOf": [
@@ -1173,8 +1073,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Title"
+          ]
         },
         "source_version": {
           "anyOf": [
@@ -1184,8 +1083,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Version"
+          ]
         },
         "source_kb_id": {
           "anyOf": [
@@ -1195,8 +1093,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Kb Id"
+          ]
         },
         "root_source_kb_id": {
           "anyOf": [
@@ -1206,8 +1103,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Root Source Kb Id"
+          ]
         },
         "immediate_parent_kb_id": {
           "anyOf": [
@@ -1217,8 +1113,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Immediate Parent Kb Id"
+          ]
         },
         "content_hash": {
           "anyOf": [
@@ -1228,18 +1123,15 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Content Hash"
+          ]
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "governance": {
           "additionalProperties": true,
           "type": "object",
-          "title": "Governance",
           "readOnly": true
         }
       },
@@ -1253,22 +1145,18 @@
         "created_at",
         "governance"
       ],
-      "title": "RefinementKnowledgeSummary",
       "description": "Lightweight refinement KB summary (without content)."
     },
     "RefinementQAChoiceOption": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "label": {
-          "type": "string",
-          "title": "Label"
+          "type": "string"
         },
         "recommended": {
           "type": "boolean",
-          "title": "Recommended",
           "default": false
         },
         "tradeoff": {
@@ -1279,8 +1167,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Tradeoff"
+          ]
         }
       },
       "type": "object",
@@ -1288,26 +1175,21 @@
         "id",
         "label"
       ],
-      "title": "RefinementQAChoiceOption",
       "description": "A single option in a refinement Q&A choice question."
     },
     "RefinementQAResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "refinement_id": {
-          "type": "string",
-          "title": "Refinement Id"
+          "type": "string"
         },
         "question": {
-          "type": "string",
-          "title": "Question"
+          "type": "string"
         },
         "question_type": {
           "type": "string",
-          "title": "Question Type",
           "default": "text"
         },
         "choices": {
@@ -1321,12 +1203,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Choices"
+          ]
         },
         "allow_free_text": {
           "type": "boolean",
-          "title": "Allow Free Text",
           "default": false
         },
         "answer": {
@@ -1337,8 +1217,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answer"
+          ]
         },
         "selected": {
           "anyOf": [
@@ -1351,12 +1230,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Selected"
+          ]
         },
         "asked_by": {
-          "type": "string",
-          "title": "Asked By"
+          "type": "string"
         },
         "answered_by": {
           "anyOf": [
@@ -1366,13 +1243,11 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered By"
+          ]
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "answered_at": {
           "anyOf": [
@@ -1383,8 +1258,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Answered At"
+          ]
         }
       },
       "type": "object",
@@ -1398,26 +1272,21 @@
         "created_at",
         "answered_at"
       ],
-      "title": "RefinementQAResponse",
       "description": "Schema for refinement Q&A response."
     },
     "RefinementResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "ideation_id": {
-          "type": "string",
-          "title": "Ideation Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -1427,8 +1296,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "in_scope": {
           "anyOf": [
@@ -1441,8 +1309,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "In Scope"
+          ]
         },
         "out_of_scope": {
           "anyOf": [
@@ -1455,8 +1322,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Out Of Scope"
+          ]
         },
         "analysis": {
           "anyOf": [
@@ -1466,8 +1332,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Analysis"
+          ]
         },
         "decisions": {
           "anyOf": [
@@ -1480,8 +1345,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Decisions"
+          ]
         },
         "screen_mockups": {
           "anyOf": [
@@ -1494,8 +1358,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Screen Mockups"
+          ]
         },
         "status": {
           "$ref": "#/$defs/RefinementStatus"
@@ -1503,12 +1366,10 @@
         "edition": {
           "type": "integer",
           "minimum": 1.0,
-          "title": "Edition",
           "default": 1
         },
         "version": {
-          "type": "integer",
-          "title": "Version"
+          "type": "integer"
         },
         "delivery_context": {
           "anyOf": [
@@ -1528,22 +1389,18 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Assignee Id"
+          ]
         },
         "created_by": {
-          "type": "string",
-          "title": "Created By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         },
         "labels": {
           "anyOf": [
@@ -1556,12 +1413,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Labels"
+          ]
         },
         "archived": {
           "type": "boolean",
-          "title": "Archived",
           "default": false
         },
         "pre_archive_status": {
@@ -1572,12 +1427,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Pre Archive Status"
+          ]
         },
         "skip_ambiguity_gate": {
           "type": "boolean",
-          "title": "Skip Ambiguity Gate",
           "default": false
         },
         "skip_ambiguity_gate_edition": {
@@ -1589,8 +1442,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Skip Ambiguity Gate Edition"
+          ]
         },
         "cancellation_reason": {
           "anyOf": [
@@ -1600,8 +1452,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Cancellation Reason"
+          ]
         },
         "cancelled_at": {
           "anyOf": [
@@ -1612,8 +1463,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Cancelled At"
+          ]
         },
         "cancelled_by": {
           "anyOf": [
@@ -1623,15 +1473,13 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Cancelled By"
+          ]
         },
         "specs": {
           "items": {
             "$ref": "#/$defs/SpecSummary"
           },
           "type": "array",
-          "title": "Specs",
           "default": []
         },
         "knowledge_bases": {
@@ -1639,7 +1487,6 @@
             "$ref": "#/$defs/RefinementKnowledgeSummary"
           },
           "type": "array",
-          "title": "Knowledge Bases",
           "default": []
         },
         "architecture_designs": {
@@ -1647,7 +1494,6 @@
             "$ref": "#/$defs/ArchitectureDesignSummary"
           },
           "type": "array",
-          "title": "Architecture Designs",
           "default": []
         },
         "qa_items": {
@@ -1655,7 +1501,6 @@
             "$ref": "#/$defs/RefinementQAResponse"
           },
           "type": "array",
-          "title": "Qa Items",
           "default": []
         },
         "qa_readiness": {
@@ -1667,8 +1512,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Qa Readiness"
+          ]
         }
       },
       "type": "object",
@@ -1690,7 +1534,6 @@
         "updated_at",
         "labels"
       ],
-      "title": "RefinementResponse",
       "description": "Schema for full refinement response."
     },
     "RefinementStatus": {
@@ -1703,7 +1546,6 @@
         "done",
         "cancelled"
       ],
-      "title": "RefinementStatus",
       "description": "Refinement lifecycle status."
     },
     "RefinementSummary": {
@@ -1717,29 +1559,23 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Open Qa Count"
+          ]
         },
         "active_spec_count": {
           "type": "integer",
-          "title": "Active Spec Count",
           "default": 0
         },
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "ideation_id": {
-          "type": "string",
-          "title": "Ideation Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -1749,8 +1585,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "status": {
           "$ref": "#/$defs/RefinementStatus"
@@ -1758,12 +1593,10 @@
         "edition": {
           "type": "integer",
           "minimum": 1.0,
-          "title": "Edition",
           "default": 1
         },
         "version": {
-          "type": "integer",
-          "title": "Version"
+          "type": "integer"
         },
         "delivery_context": {
           "anyOf": [
@@ -1783,22 +1616,18 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Assignee Id"
+          ]
         },
         "created_by": {
-          "type": "string",
-          "title": "Created By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         },
         "labels": {
           "anyOf": [
@@ -1811,12 +1640,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Labels"
+          ]
         },
         "archived": {
           "type": "boolean",
-          "title": "Archived",
           "default": false
         },
         "pre_archive_status": {
@@ -1827,12 +1654,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Pre Archive Status"
+          ]
         },
         "skip_ambiguity_gate": {
           "type": "boolean",
-          "title": "Skip Ambiguity Gate",
           "default": false
         },
         "skip_ambiguity_gate_edition": {
@@ -1844,8 +1669,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Skip Ambiguity Gate Edition"
+          ]
         }
       },
       "type": "object",
@@ -1863,18 +1687,15 @@
         "updated_at",
         "labels"
       ],
-      "title": "RefinementSummary",
       "description": "Schema for refinement summary."
     },
     "ScreenMockup": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -1884,17 +1705,14 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "screen_type": {
           "type": "string",
-          "title": "Screen Type",
           "default": "page"
         },
         "html_content": {
           "type": "string",
-          "title": "Html Content",
           "default": ""
         },
         "annotations": {
@@ -1908,12 +1726,10 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Annotations"
+          ]
         },
         "order": {
           "type": "integer",
-          "title": "Order",
           "default": 0
         },
         "design_system_ref": {
@@ -1925,8 +1741,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Design System Ref"
+          ]
         },
         "design_system_evidence": {
           "anyOf": [
@@ -1934,8 +1749,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Design System Evidence"
+          ]
         }
       },
       "type": "object",
@@ -1943,7 +1757,6 @@
         "id",
         "title"
       ],
-      "title": "ScreenMockup",
       "description": "A single screen/view in the mockup set. Contains HTML+Tailwind content."
     },
     "SpecDeliveryContextProvenance": {
@@ -1955,12 +1768,10 @@
           "$ref": "#/$defs/DeliveryContext"
         },
         "source_refinement_id": {
-          "type": "string",
-          "title": "Source Refinement Id"
+          "type": "string"
         },
         "source_refinement_version": {
-          "type": "integer",
-          "title": "Source Refinement Version"
+          "type": "integer"
         },
         "override_reason": {
           "anyOf": [
@@ -1970,8 +1781,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Override Reason"
+          ]
         }
       },
       "type": "object",
@@ -1981,7 +1791,6 @@
         "source_refinement_id",
         "source_refinement_version"
       ],
-      "title": "SpecDeliveryContextProvenance",
       "description": "Versioned provenance for the delivery context materialized on a Spec."
     },
     "SpecStatus": {
@@ -1995,7 +1804,6 @@
         "done",
         "cancelled"
       ],
-      "title": "SpecStatus",
       "description": "Spec lifecycle status."
     },
     "SpecSummary": {
@@ -2009,20 +1817,16 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Open Qa Count"
+          ]
         },
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -2032,8 +1836,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "status": {
           "$ref": "#/$defs/SpecStatus"
@@ -2041,7 +1844,6 @@
         "edition": {
           "type": "integer",
           "minimum": 1.0,
-          "title": "Edition",
           "description": "Human-facing Spec edition; advances only when re-entering draft.",
           "default": 1
         },
@@ -2055,12 +1857,10 @@
               "type": "null"
             }
           ],
-          "title": "Last Started Edition",
           "description": "Most recent human lifecycle edition that began execution."
         },
         "version": {
           "type": "integer",
-          "title": "Version",
           "description": "Technical revision used for concurrency and currentness."
         },
         "assignee_id": {
@@ -2071,22 +1871,18 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Assignee Id"
+          ]
         },
         "created_by": {
-          "type": "string",
-          "title": "Created By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         },
         "labels": {
           "anyOf": [
@@ -2099,8 +1895,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Labels"
+          ]
         },
         "ideation_id": {
           "anyOf": [
@@ -2110,8 +1905,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Ideation Id"
+          ]
         },
         "refinement_id": {
           "anyOf": [
@@ -2121,8 +1915,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Refinement Id"
+          ]
         },
         "source_refinement_snapshot_id": {
           "anyOf": [
@@ -2132,8 +1925,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Refinement Snapshot Id"
+          ]
         },
         "source_refinement_version": {
           "anyOf": [
@@ -2144,8 +1936,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Refinement Version"
+          ]
         },
         "delivery_context": {
           "anyOf": [
@@ -2168,8 +1959,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Delivery Context Provenance"
+          ]
         },
         "source_context_manifest": {
           "anyOf": [
@@ -2180,8 +1970,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Context Manifest"
+          ]
         },
         "source_context_sha256": {
           "anyOf": [
@@ -2192,20 +1981,17 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Source Context Sha256"
+          ]
         },
         "architecture_designs": {
           "items": {
             "$ref": "#/$defs/ArchitectureDesignSummary"
           },
           "type": "array",
-          "title": "Architecture Designs",
           "default": []
         },
         "archived": {
           "type": "boolean",
-          "title": "Archived",
           "default": false
         },
         "pre_archive_status": {
@@ -2216,8 +2002,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Pre Archive Status"
+          ]
         }
       },
       "type": "object",
@@ -2234,35 +2019,28 @@
         "updated_at",
         "labels"
       ],
-      "title": "SpecSummary",
       "description": "Schema for spec summary (without nested cards)."
     },
     "StoryIdeationLinkResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "story_id": {
-          "type": "string",
-          "title": "Story Id"
+          "type": "string"
         },
         "ideation_id": {
-          "type": "string",
-          "title": "Ideation Id"
+          "type": "string"
         },
         "created_by": {
-          "type": "string",
-          "title": "Created By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         }
       },
       "type": "object",
@@ -2274,30 +2052,24 @@
         "created_by",
         "created_at"
       ],
-      "title": "StoryIdeationLinkResponse",
       "description": "Schema for the simple Story-Ideation link."
     },
     "StoryResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "topic_id": {
-          "type": "string",
-          "title": "Topic Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
-          "type": "string",
-          "title": "Description"
+          "type": "string"
         },
         "actor": {
           "anyOf": [
@@ -2307,8 +2079,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Actor"
+          ]
         },
         "goal": {
           "anyOf": [
@@ -2318,8 +2089,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Goal"
+          ]
         },
         "benefit": {
           "anyOf": [
@@ -2329,8 +2099,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Benefit"
+          ]
         },
         "labels": {
           "anyOf": [
@@ -2343,8 +2112,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Labels"
+          ]
         },
         "status": {
           "$ref": "#/$defs/StoryStatus"
@@ -2357,26 +2125,21 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Assignee Id"
+          ]
         },
         "created_by": {
-          "type": "string",
-          "title": "Created By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         },
         "archived": {
           "type": "boolean",
-          "title": "Archived",
           "default": false
         },
         "pre_archive_status": {
@@ -2387,8 +2150,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Pre Archive Status"
+          ]
         },
         "screen_mockups": {
           "anyOf": [
@@ -2401,15 +2163,13 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Screen Mockups"
+          ]
         },
         "ideation_links": {
           "items": {
             "$ref": "#/$defs/StoryIdeationLinkResponse"
           },
           "type": "array",
-          "title": "Ideation Links",
           "default": []
         },
         "topic": {
@@ -2440,7 +2200,6 @@
         "created_at",
         "updated_at"
       ],
-      "title": "StoryResponse",
       "description": "Full Story response."
     },
     "StoryStatus": {
@@ -2451,30 +2210,24 @@
         "ready",
         "converted"
       ],
-      "title": "StoryStatus",
       "description": "Story lifecycle status."
     },
     "StorySummary": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "topic_id": {
-          "type": "string",
-          "title": "Topic Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "description": {
-          "type": "string",
-          "title": "Description"
+          "type": "string"
         },
         "actor": {
           "anyOf": [
@@ -2484,8 +2237,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Actor"
+          ]
         },
         "goal": {
           "anyOf": [
@@ -2495,8 +2247,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Goal"
+          ]
         },
         "benefit": {
           "anyOf": [
@@ -2506,8 +2257,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Benefit"
+          ]
         },
         "labels": {
           "anyOf": [
@@ -2520,8 +2270,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Labels"
+          ]
         },
         "status": {
           "$ref": "#/$defs/StoryStatus"
@@ -2534,26 +2283,21 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Assignee Id"
+          ]
         },
         "created_by": {
-          "type": "string",
-          "title": "Created By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         },
         "archived": {
           "type": "boolean",
-          "title": "Archived",
           "default": false
         },
         "pre_archive_status": {
@@ -2564,8 +2308,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Pre Archive Status"
+          ]
         },
         "screen_mockups": {
           "anyOf": [
@@ -2578,15 +2321,13 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Screen Mockups"
+          ]
         },
         "ideation_links": {
           "items": {
             "$ref": "#/$defs/StoryIdeationLinkResponse"
           },
           "type": "array",
-          "title": "Ideation Links",
           "default": []
         }
       },
@@ -2607,22 +2348,18 @@
         "created_at",
         "updated_at"
       ],
-      "title": "StorySummary",
       "description": "Schema for Story list responses."
     },
     "TopicResponse": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "board_id": {
-          "type": "string",
-          "title": "Board Id"
+          "type": "string"
         },
         "name": {
-          "type": "string",
-          "title": "Name"
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -2632,27 +2369,22 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Description"
+          ]
         },
         "archived": {
           "type": "boolean",
-          "title": "Archived",
           "default": false
         },
         "created_by": {
-          "type": "string",
-          "title": "Created By"
+          "type": "string"
         },
         "created_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Created At"
+          "format": "date-time"
         },
         "updated_at": {
           "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
+          "format": "date-time"
         }
       },
       "type": "object",
@@ -2665,7 +2397,6 @@
         "created_at",
         "updated_at"
       ],
-      "title": "TopicResponse",
       "description": "Schema for Topic responses."
     }
   }

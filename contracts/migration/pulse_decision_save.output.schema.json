@@ -54,16 +54,13 @@
     "Decision": {
       "properties": {
         "id": {
-          "type": "string",
-          "title": "Id"
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "title": "Title"
+          "type": "string"
         },
         "rationale": {
-          "type": "string",
-          "title": "Rationale"
+          "type": "string"
         },
         "context": {
           "anyOf": [
@@ -73,8 +70,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Context"
+          ]
         },
         "alternatives_considered": {
           "anyOf": [
@@ -87,8 +83,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Alternatives Considered"
+          ]
         },
         "supersedes_decision_id": {
           "anyOf": [
@@ -98,8 +93,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Supersedes Decision Id"
+          ]
         },
         "linked_requirements": {
           "anyOf": [
@@ -112,8 +106,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Requirements"
+          ]
         },
         "linked_task_ids": {
           "anyOf": [
@@ -126,8 +119,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Linked Task Ids"
+          ]
         },
         "status": {
           "type": "string",
@@ -136,7 +128,6 @@
             "superseded",
             "revoked"
           ],
-          "title": "Status",
           "default": "active"
         },
         "notes": {
@@ -147,8 +138,7 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Notes"
+          ]
         },
         "verification": {
           "anyOf": [
@@ -167,7 +157,6 @@
         "title",
         "rationale"
       ],
-      "title": "Decision",
       "description": "A decision formalized on a spec — causal/contextual choice.\n\nDifferent from BusinessRule (which is prescriptive, \"system DEVE do X\"):\na Decision records *why* a choice was made, with alternatives and\nsupersedence. Formalized so the spec carries full traceability and the\nvalidation gate can optionally require linked tasks."
     },
     "DecisionInspection": {
@@ -176,8 +165,7 @@
           "type": "string",
           "maxLength": 2000,
           "minLength": 1,
-          "pattern": "\\S",
-          "title": "Condition"
+          "pattern": "\\S"
         },
         "scope_refs": {
           "items": {
@@ -185,8 +173,7 @@
           },
           "type": "array",
           "maxItems": 20,
-          "minItems": 1,
-          "title": "Scope Refs"
+          "minItems": 1
         }
       },
       "additionalProperties": false,
@@ -194,8 +181,7 @@
       "required": [
         "condition",
         "scope_refs"
-      ],
-      "title": "DecisionInspection"
+      ]
     },
     "DecisionInspectionScope": {
       "properties": {
@@ -204,15 +190,13 @@
           "enum": [
             "spec",
             "obligation"
-          ],
-          "title": "Kind"
+          ]
         },
         "id": {
           "type": "string",
           "maxLength": 255,
           "minLength": 1,
-          "pattern": "^\\S+$",
-          "title": "Id"
+          "pattern": "^\\S+$"
         }
       },
       "additionalProperties": false,
@@ -220,8 +204,7 @@
       "required": [
         "kind",
         "id"
-      ],
-      "title": "DecisionInspectionScope"
+      ]
     },
     "DecisionVerification": {
       "properties": {
@@ -232,8 +215,7 @@
             "pattern": "^(fr|tr|br|ir|or|ac|api):[^:\\s]+$"
           },
           "type": "array",
-          "maxItems": 100,
-          "title": "Obligation Refs"
+          "maxItems": 100
         },
         "inspection": {
           "anyOf": [
@@ -247,8 +229,7 @@
         }
       },
       "additionalProperties": false,
-      "type": "object",
-      "title": "DecisionVerification"
+      "type": "object"
     },
     "LiteError": {
       "type": "object",

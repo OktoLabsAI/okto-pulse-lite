@@ -1064,7 +1064,7 @@ describe('Code Traceability passive Community surfaces', () => {
     const refinementWorkflow = clipboardWriteText.mock.calls[0][0];
     const refinementScope = '{"board_id":"board-1","target_type":"refinement","target_id":"ref-1"}';
     expect(refinementWorkflow).toContain('pulse-lite://guides/discovery');
-    expect(refinementWorkflow).toContain(`pulse_read(${refinementScope})`);
+    expect(refinementWorkflow).toContain('pulse_read({"board_id":"board-1","target_type":"refinement","target_id":"ref-1","profile":"context","context":{"profile":"summary"}})');
     expect(refinementWorkflow).toContain(`pulse_next(${refinementScope})`);
     expect(refinementWorkflow).toContain('POST /code-investigations/{request_id}/receipts');
     expect(refinementWorkflow).toContain('POST /specs/{spec_id}/code-evidence-links');
@@ -1083,7 +1083,7 @@ describe('Code Traceability passive Community surfaces', () => {
     const taskWorkflow = clipboardWriteText.mock.calls[1][0];
     const taskScope = '{"board_id":"board-1","target_type":"task","target_id":"card-1"}';
     expect(taskWorkflow).toContain('pulse-lite://guides/execution');
-    expect(taskWorkflow).toContain(`pulse_read(${taskScope})`);
+    expect(taskWorkflow).toContain('pulse_read({"board_id":"board-1","target_type":"card","target_id":"card-1","profile":"detail"})');
     expect(taskWorkflow).toContain(`pulse_next(${taskScope})`);
     expect(taskWorkflow).toContain('GET /cards/{card_id}/implementation-overlaps');
     expect(taskWorkflow).toContain('pulse-lite://guides/progress');

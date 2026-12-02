@@ -177,41 +177,16 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                 assert spec.business_rules[0]["linked_task_ids"] == [task]
                 assert spec.test_scenarios[0]["linked_task_ids"] == [task]
             await save("foreign", {"title": "No leak", "depends_on": ["foreign-card"]}, error="NOT_FOUND")
-            await save("bad-test", {"title": "Missing scenario"}, kind="test", error="VALIDATION_ERROR")
-            retired = await save("new-test", {"title": "Verify it", "test_scenario_ids": ["scenario"]},
-                                 kind="test", error="VALIDATION_ERROR")
-            assert retired["reason"] == "test_card_creation_retired"
-            test = "legacy-test"
-            async with factory.begin() as session:
-                session.add(Card(id=test, board_id="work", spec_id="spec", title="Verify it", created_by="owner",
-                                 card_type=CardType.TEST, test_scenario_ids=["scenario"]))
-            tested = await save("link-historical-test", {"depends_on": [task]}, kind="test", card_id=test,
-                                expected_revision=(await guide(test, "test"))["revision"])
-            assert tested["card"]["test_scenario_ids"] == ["scenario"]
-            assert tested["blockers"] == [item for item in (await guide(test, "test"))["pending"] if item["blocking"]]
-            before_limit_edit = (await rest.get(f"/cards/{test}")).json()
-            over_limit = {"test_scenario_ids": ["scenario", "additional"]}
-            await save(
-                "above-board-limit", {"title": "Over-limit Test", **over_limit}, kind="test", error="VALIDATION_ERROR",
-            )
-            rejected_edit = await save(
-                "edit-above-board-limit", over_limit, kind="test", card_id=test,
-                expected_revision=tested["revision"], error="POLICY_BLOCKED",
-            )
-            assert rejected_edit == {
-                "reason": "max_scenarios_per_card_exceeded",
-                "facts": {"provided_count": 2, "max_scenarios_per_card": 1},
-                "remediation": "Create separate test cards and keep each one within the board limit.",
-            }
-            assert (await rest.get(f"/cards/{test}")).json() == before_limit_edit
-            async with factory() as session:
-                stored = await session.get(Spec, "spec")
-                assert not stored.test_scenarios[1].get("linked_task_ids")
-                assert await session.scalar(select(Card.id).where(Card.title == "Over-limit Test")) is None
-                for request_id in ("above-board-limit", "edit-above-board-limit"):
-                    assert await session.get(LiteMutationReceiptRow, (
-                        "work", "agent", "owner", "pulse_card_save", request_id,
-                    )) is None
+            for card_id in (None, "retired-test"):
+                rejected_test = await save(
+                    "test-write", {"title": "Verify it", "test_scenario_ids": ["scenario"]},
+                    kind="test", card_id=card_id, expected_revision=1 if card_id else None,
+                    error="VALIDATION_ERROR",
+                )
+                assert rejected_test["reason"] == "test_card_write_unsupported"
+
+            dependent_card = await save("dependent-task", {"title": "Dependent work", "depends_on": [task]})
+            dependent = dependent_card["card"]["id"]
             bug = await save("bug", {
                 "title": "Fix it", "origin_task_id": task, "severity": "major",
                 "expected_behavior": "Status persists", "observed_behavior": "Status reset",
@@ -229,7 +204,7 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                 "priority": "critical", "assignee_id": "owner", "labels": ["repair"],
                 "test_scenario_ids": ["scenario"], "severity": "minor", "expected_behavior": "Status stays saved",
                 "observed_behavior": "Status was cleared", "steps_to_reproduce": "Reopen the saved record",
-                "action_plan": "Restore the persisted value", "linked_test_task_ids": [test],
+                "action_plan": "Restore the persisted value",
             }
             edited_bug = await save(
                 "bug-edit", bug_patch, kind="bug", card_id=bug["card"]["id"], expected_revision=bug["revision"],
@@ -248,28 +223,28 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             current_actor = owner
 
             before_cycle = (await guide(task))["revision"]
-            assert (await save("cycle", {"title": "Rollback", "depends_on": [test]}, card_id=task,
+            assert (await save("cycle", {"title": "Rollback", "depends_on": [dependent]}, card_id=task,
                                expected_revision=before_cycle, error="POLICY_BLOCKED"))["reason"] == "dependency_cycle_detected"
             persisted = await rest.get(f"/cards/{task}")
             assert persisted.status_code == 200, persisted.text
             assert persisted.json()["title"] == "Build it"
             assert (await guide(task))["revision"] == before_cycle
 
-            dependencies = await rest.get(f"/cards/{test}/dependencies")
+            dependencies = await rest.get(f"/cards/{dependent}/dependencies")
             assert dependencies.status_code == 200, dependencies.text
             assert [card["id"] for card in dependencies.json()] == [task]
-            removed = await rest.delete(f"/cards/{test}/dependencies/{task}")
+            removed = await rest.delete(f"/cards/{dependent}/dependencies/{task}")
             assert removed.is_success, removed.text
-            assert (await save("stale", {"title": "Stale edit"}, kind="test", card_id=test,
-                               expected_revision=tested["revision"], error="CONFLICT"))["reason"] == "card_revision_changed"
+            assert (await save("stale", {"title": "Stale edit"}, card_id=dependent,
+                               expected_revision=dependent_card["revision"], error="CONFLICT"))["reason"] == "card_revision_changed"
 
-            added_back = await save("restore", {"depends_on": [task]}, kind="test", card_id=test,
-                                    expected_revision=(await guide(test, "test"))["revision"])
+            added_back = await save("restore", {"depends_on": [task]}, card_id=dependent,
+                                    expected_revision=(await guide(dependent))["revision"])
             edits = [
-                {"board_id": "work", "spec_id": "spec", "card_type": "test", "card_id": test,
+                {"board_id": "work", "spec_id": "spec", "card_type": "task", "card_id": dependent,
                  "expected_revision": added_back["revision"], "request_id": request_id,
                  "patch": {"title": title}}
-                for request_id, title in (("test-edit", "Edited test"), ("other-test-edit", "Updated test"))
+                for request_id, title in (("task-edit", "Edited task"), ("other-task-edit", "Updated task"))
             ]
             results = await asyncio.gather(*(mcp.call_tool_mcp("pulse_card_save", edit) for edit in edits))
             winner, = (i for i, result in enumerate(results) if not result.isError)
@@ -284,18 +259,18 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             again = await mcp.call_tool_mcp("pulse_card_save", edits[winner])
             assert not again.isError and again.structuredContent == edited
             assert edited["card"]["title"] == edits[winner]["patch"]["title"]
-            persisted = await rest.get(f"/cards/{test}")
+            persisted = await rest.get(f"/cards/{dependent}")
             assert persisted.json()["title"] == edited["card"]["title"]
-            assert [card["id"] for card in (await rest.get(f"/cards/{test}/dependencies")).json()] == [task]
-            cleared = await save("clear", {"depends_on": []}, kind="test", card_id=test,
+            assert [card["id"] for card in (await rest.get(f"/cards/{dependent}/dependencies")).json()] == [task]
+            cleared = await save("clear", {"depends_on": []}, card_id=dependent,
                                  expected_revision=edited["revision"])
             assert cleared["revision"] > edited["revision"]
-            assert (await rest.get(f"/cards/{test}/dependencies")).json() == []
+            assert (await rest.get(f"/cards/{dependent}/dependencies")).json() == []
             historical = await mcp.call_tool_mcp("pulse_card_save", edits[winner])
             assert not historical.isError and historical.structuredContent == edited
 
             edge = {
-                "board_id": "work", "source": {"type": "task", "id": task}, "target": {"type": "test", "id": test},
+                "board_id": "work", "source": {"type": "task", "id": task}, "target": {"type": "task", "id": dependent},
                 "relation_type": "precedes", "operation": "add", "request_id": "edge", "expected_revision": cleared["revision"],
             }
             added = await mcp.call_tool_mcp("pulse_relation_save", edge)
@@ -372,11 +347,11 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             assert (await mcp.call_tool_mcp("pulse_relation_save", legacy_remove)).structuredContent == legacy_removed.structuredContent
             assert (await mcp.call_tool_mcp("pulse_relation_save", edge)).structuredContent == added.structuredContent
             graph = await mcp.call_tool_mcp("pulse_read", {
-                "board_id": "work", "target_type": "lineage", "target_id": f"card:{test}", "profile": "dependencies",
+                "board_id": "work", "target_type": "lineage", "target_id": f"card:{dependent}", "profile": "dependencies",
             })
             assert not graph.isError, graph.content
             relation, = graph.structuredContent["result"]["edges"]
-            assert (relation["source"], relation["target"], relation["relationship"]) == (f"task:{task}", f"test:{test}", "precedes")
+            assert (relation["source"], relation["target"], relation["relationship"]) == (f"task:{task}", f"task:{dependent}", "precedes")
             removal = {
                 **edge, "operation": "remove", "request_id": "edge-remove",
                 "expected_revision": added.structuredContent["revision"],
@@ -391,7 +366,7 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             )
             removal = removals[winner]
             assert removed.structuredContent["revision"] > added.structuredContent["revision"]
-            assert (await rest.get(f"/cards/{test}/dependencies")).json() == []
+            assert (await rest.get(f"/cards/{dependent}/dependencies")).json() == []
             assert (await mcp.call_tool_mcp("pulse_relation_save", removal)).structuredContent == removed.structuredContent
             missing = await mcp.call_tool_mcp("pulse_relation_save", {
                 **removal, "request_id": "edge-missing", "expected_revision": removed.structuredContent["revision"],
@@ -408,7 +383,7 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             assert conflict["code"] == "CONFLICT" and conflict["details"]["reason"] == "request_id_reused"
             replay = await mcp.call_tool_mcp("pulse_relation_save", race[winner])
             assert replay.structuredContent == attempts[winner].structuredContent
-            dependencies = (await rest.get(f"/cards/{test}/dependencies")).json()
+            dependencies = (await rest.get(f"/cards/{dependent}/dependencies")).json()
             assert [card["id"] for card in dependencies] == ([task] if winner == 0 else [])
 
             original = lite_mcp_cards.read_entity

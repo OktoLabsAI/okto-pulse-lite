@@ -3556,8 +3556,8 @@ export interface SpecValidationReportResult {
     planning_manifest: SpecPlanningManifest | null;
     transition_revision?: number;
     checks: SpecPlanningReadiness['components'];
-    pending: { id: string; reason: string; source_ref: { type: string; id: string } }[];
-    total_pending: number;
+    pending?: { id: string; reason: string; source_ref: { type: string; id: string } }[];
+    total_pending?: number;
     remaining_work?: SpecValidationWorkItem[];
     remaining_work_count?: number;
     assessment_required: boolean;

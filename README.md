@@ -78,7 +78,7 @@ Every stage has structured artifacts, lineage, status transitions and validation
 
 | Surface | Count |
 | --- | ---: |
-| MCP tools exposed by `pulse-lite serve` | 19 |
+| MCP tools exposed by `pulse-lite serve` | 20 |
 | MCP resources exposed by `pulse-lite serve` | 8 |
 | Internal Core MCP command entries | 290 |
 
@@ -131,12 +131,7 @@ Go to `http://localhost:8100`, select the default board and start with either:
 
 Most agent tools can discover the generated `.mcp.json` automatically when they run from the same directory.
 
-Community keeps its local REST identity deliberately human-only. Authenticated
-agent submissions use the Core MCP surface locally; a SaaS edition may inject
-an agent-aware `AuthenticationPort` into the same edition-neutral REST
-contract. Neither path makes Community acquire, clone, browse, probe or inspect
-source code: the external agent checks access and capabilities in its own
-environment and submits only the bounded result.
+Agents use the Lite MCP catalog and their assigned board access. Start with the relevant workflow guide or call `pulse_next` for the target. Clients can retrieve a guide by URI or with `pulse_read`.
 
 | Agent or tool | Setup |
 | --- | --- |
@@ -194,33 +189,20 @@ Okto Pulse is intentionally workflow-first. Each stage answers a different quest
 | **Refinement** | Investigate code, constraints, prior decisions, mockups, architecture and knowledge entries. |
 | **Spec** | Define acceptance criteria, functional requirements, business rules, API contracts, tests and decisions. |
 | **Sprint** | Slice approved specs into reviewable implementation batches when the work is large. |
-| **Tasks / Tests / Bugs** | Execute implementation with linked tests, bug evidence, validation and conclusions. |
+| **Tasks / Bugs** | Execute implementation with linked tests, bug evidence, validation and conclusions. |
 
-The lineage graph keeps these relationships inspectable, including story-to-ideation and task-to-test/bug relationships.
+The lineage graph keeps these relationships inspectable, including story-to-ideation and Task-to-scenario and Bug-to-Task relationships.
 
 ## Governance Gates
 
 Okto Pulse protects the workflow with checks that run on status transitions.
 
-The platform currently has **17 named governance gates**:
+- Check and submit Spec planning through a single validation. The report shows actionable links, qualitative dimensions, findings and any blocking board checklist. Requirement lint runs automatically and supplies advisory findings.
+- Define tests as Spec scenarios. Tasks see the scenarios for their criteria and record real verification evidence during execution.
+- Tasks use checkpoints for resumable progress and a completion report with completeness, drift and justifications. Use `pulse_next` to confirm the current state.
+- Project resources are optional. Resolve contradictions and supersessions surfaced during Spec validation.
 
-| Gate family | Gates |
-| --- | --- |
-| Resource readiness | Resource readiness; resource-to-task coverage |
-| Spec coverage | Scenario/test coverage; functional requirement/business rule coverage; technical requirement/task coverage; API contract/task coverage; active decision/task coverage |
-| Validation and evaluation | Spec validation; spec qualitative evaluation; task validation |
-| Execution quality | Task start/spec readiness; task conclusion; cognitive closeout; architecture-findings done; test evidence; bug test-first/traceability |
-| Sprint health | Sprint closure/evaluation |
-
-- Specs require coverage across acceptance criteria, functional requirements, business rules, API contracts, decisions and test scenarios.
-- Tasks cannot start until the parent spec has the required scenario coverage.
-- Tasks moving to `done` require a structured conclusion with completeness and drift assessment.
-- Done transitions are also held while unresolved cognitive-consolidation items remain (cognitive closeout), and active architecture warnings block a spec or card from reaching `done` (architecture-findings gate). Both moved from defined to enforced in 0.2.3.
-- Test cards require evidence before they can be marked as automated, passed or failed.
-- Bug cards follow a test-first workflow and must remain traceable to the task and related test work.
-- Validation gates can require independent review before specs or tasks are considered complete.
-
-Board settings let teams tune thresholds without removing the traceability model.
+Board settings configure applicable checks and thresholds.
 
 ## Knowledge Graph
 
@@ -232,12 +214,11 @@ Agents use the graph to:
 - detect contradictions and superseded context
 - reuse lessons from previous bugs
 - query global discovery context across boards
-- consolidate specs, bugs and implementation conclusions into searchable knowledge
+- review conflicts and possible supersessions when validating a Spec
 
 Operational health is visible through:
 
 - the in-product KG view
-- MCP health tools
 - dead-letter and queue metrics
 - graph database runtime settings in the board settings panel
 

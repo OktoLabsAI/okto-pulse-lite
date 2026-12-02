@@ -325,6 +325,15 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert combined == (await guide("spec", "ready-to-start"))["validation_report"]
             assert combined["review_required"]
             assert combined["assessment_required"]
+            assert combined["submission"]["arguments"] == {
+                "board_id": "work", "entity_ref": {"type": "spec", "id": "ready-to-start"},
+                "action": "validate", "expected_revision": combined["transition_revision"],
+                "validation": {"expected_planning_manifest": combined["planning_manifest"]},
+            }
+            assert {row["id"] for row in combined["review_scope"]["scenarios"]} == {"scenario-plan"}
+            assert any(row["source_ref"]["type"] == "acceptance_criterion" and row["task_ids"]
+                       for row in combined["review_scope"]["obligations"])
+            assert "pending" not in combined
             assert {(item["kind"], tuple(item["fields"])) for item in combined["remaining_work"]} == {
                 ("evidence", ("validation.findings",)), ("evidence", ("validation.qualitative_assessment",)),
             }

@@ -15,24 +15,22 @@ describe('Pulse Lite Help', () => {
     expect(guide).toHaveTextContent('pulse_report_progress');
 
     fireEvent.click(screen.getByRole('button', { name: 'Agents & MCP' }));
-    expect(guide).toHaveTextContent('19 tools');
+    expect(guide).toHaveTextContent('20 tools');
     expect(guide).toHaveTextContent('pulse-lite://guides/bootstrap');
     expect(guide).toHaveTextContent('pulse_read');
     expect(guide).toHaveTextContent('board access checked');
   });
 
-  it('describes the optional review and Test Card paths alongside the remaining gates', () => {
+  it('describes unified Spec validation and Bug scenarios', () => {
     render(<HelpPanel onClose={vi.fn()} />);
     const guide = screen.getByRole('dialog', { name: 'Help Guide' });
     fireEvent.click(screen.getByRole('button', { name: /^Specs$/ }));
-    expect(guide).toHaveTextContent(/Approved.*optional review outcome/i);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Governance & rules' }));
-    expect(guide).toHaveTextContent(/The author can submit\s+it/);
+    expect(guide).toHaveTextContent(/Draft → In Progress → Done/i);
+    expect(guide).toHaveTextContent('Check pending work');
 
     fireEvent.click(screen.getByRole('button', { name: 'Bug tracking' }));
-    expect(guide).toHaveTextContent(/A Test Card can coordinate separate test work/);
-    expect(guide).toHaveTextContent(/Amendment.*still uses a bound Test Card and scenario/);
+    expect(guide).toHaveTextContent(/add a scenario that covers the failure case/i);
+    expect(guide).not.toHaveTextContent(/Test Card/i);
   });
 
   it('wraps keyboard focus using the visible mobile topic selector', () => {
@@ -52,9 +50,9 @@ describe('Pulse Lite Help', () => {
     expect(topic).toHaveFocus();
   });
 
-  it('documents the native default of three scenarios per Test Card', () => {
+  it('documents the thresholds from the installation defaults', () => {
     render(<HelpPanel initialSectionId="board-settings" onClose={vi.fn()} />);
-    const limit = screen.getByRole('row', { name: /max_scenarios_per_card/ });
-    expect(within(limit).getByRole('cell', { name: '3' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toHaveTextContent('Planning Completeness 95');
+    expect(screen.getByRole('dialog')).toHaveTextContent('maximum Ambiguity 7');
   });
 });

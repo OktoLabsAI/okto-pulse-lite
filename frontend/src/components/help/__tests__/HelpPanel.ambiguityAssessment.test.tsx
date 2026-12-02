@@ -16,13 +16,13 @@ describe('HelpPanel ambiguity assessment lifecycle guidance', () => {
     );
 
     let heading = screen.getByRole('heading', {
-      name: 'Ambiguity assessment lifecycle',
+      name: 'Ideation evaluation',
     });
     expect(heading.parentElement).toHaveTextContent(
-      /available only while the Ideation is Evaluating/i,
+      /In Evaluate, record Domains, Dependencies, and Ambiguity together/i,
     );
     expect(heading.parentElement).toHaveTextContent(
-      /review the current and previous results, but cannot record a new manual result/i,
+      /Other lifecycle states show the recorded results/i,
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Refinements' }));
@@ -31,10 +31,10 @@ describe('HelpPanel ambiguity assessment lifecycle guidance', () => {
       name: 'Ambiguity assessment lifecycle',
     });
     expect(heading.parentElement).toHaveTextContent(
-      /while the Refinement is in Review or Approved/i,
+      /Record an ambiguity assessment in Evaluate/i,
     );
     expect(heading.parentElement).toHaveTextContent(
-      /previously recorded results remain available as history/i,
+      /findings remain available regardless of the gate setting/i,
     );
   });
 });

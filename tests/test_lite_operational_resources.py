@@ -1,6 +1,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 
 from jsonschema import Draft202012Validator
 import pytest
@@ -46,13 +47,38 @@ def test_specification_guide_example_matches_unified_validation_contract():
 
     guide = resources.read_operational_resource("pulse-lite://guides/specification")["content"]
     example = guide.split("Example `pulse_transition` submission", 1)[1]
-    request = json.loads(example.split("```json\n", 1)[1].split("\n```", 1)[0])
+    request = json.loads(example.split("```json pulse_transition\n", 1)[1].split("\n```", 1)[0])
     Draft202012Validator(_public_transition_input(_schema("pulse_transition", "input"))).validate(request)
     validation = request["validation"]
     SpecPlanningManifest.model_validate(validation["expected_planning_manifest"])
     SpecQualitativeAssessment.model_validate(validation["qualitative_assessment"])
     for field in SpecQualitativeAssessment.model_fields:
         assert f"| `{field}` |" in guide
+
+
+def test_all_guide_requests_match_public_tool_schemas():
+    from pulse_lite.adapters.lite_mcp_host import _public_transition_input, _schema
+
+    transition = _public_transition_input(_schema("pulse_transition", "input"))
+    transition_validator = Draft202012Validator(transition)
+    for guide in resources.operational_resources():
+        content = resources.read_operational_resource(guide.uri)["content"]
+        examples = re.findall(r"^```json (\w+)\n(.*?)\n```", content, re.M | re.S)
+        assert len(examples) == len(re.findall(r"^```json\b", content, re.M)), guide.name
+        requests = [(name, json.loads(body)) for name, body in examples]
+        for name, payload in requests:
+            if name == "pulse_transition":
+                transition_validator.validate(payload)
+            elif name.startswith("pulse_"):
+                Draft202012Validator(_schema(name, "input")).validate(payload)
+            else:
+                base = next(value for tool, value in requests if tool == "pulse_transition")
+                if name == "finding":
+                    evidence = {**base["ambiguity_assessment"], "score": 3, "findings": [payload]}
+                    transition_validator.validate({**base, "ambiguity_assessment": evidence})
+                else:
+                    assert name == "knowledge_resolutions"
+                    transition_validator.validate({**base, "validation": {**base["validation"], **payload}})
 
 
 @pytest.mark.asyncio
