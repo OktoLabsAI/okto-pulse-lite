@@ -112,7 +112,7 @@ DEFAULT_DISCOVERY_INTENTS: tuple[dict[str, Any], ...] = (
         "name": "decisions_by_topic",
         "label": "Find decisions about a topic",
         "description": (
-            "Semantic search across decisions on this board for a given "
+            "Search decisions on this board for a given "
             "topic or phrase — useful when onboarding or revisiting a "
             "corner of the product."
         ),

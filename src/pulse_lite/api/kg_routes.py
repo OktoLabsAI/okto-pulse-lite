@@ -1747,6 +1747,8 @@ async def global_search(
         }
     except KGToolError as e:
         return _handle_kg_error(e)
+    except GraphError as exc:
+        return _graph_problem(exc)
     except (PermissionDeniedError, EntityNotFoundError) as exc:
         raise RESTAdapterContract.http_error(exc, not_found_detail="Board not found")
 

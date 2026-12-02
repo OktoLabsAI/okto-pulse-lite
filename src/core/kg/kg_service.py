@@ -35,6 +35,8 @@ from typing import Any
 
 from core.kg import cypher_templates as tpl
 from core.kg.cursor_codec import decode_cursor
+from core.kg.discovery_text import TEXT_MATCH_ORDER, text_match_clause, text_search_params
+from core.kg.interfaces.embedding import describe_embedding_provider
 from core.kg.interfaces.graph_store import QueryFilters
 from core.kg.query_contract import (
     GRAPH_LAYER_CANONICAL,
@@ -1299,6 +1301,43 @@ class KGService:
     # 5. find_similar_decisions (FR-13) — HNSW + ranking
     # ------------------------------------------------------------------
 
+    def find_decisions_by_topic(self, board_id: str, topic: str, *, top_k: int = 10) -> list[dict]:
+        """Find active canonical decisions by text, with semantic backfill."""
+        from core.kg.interfaces.registry import get_kg_registry
+
+        params = text_search_params(topic)
+        if not params["terms"]:
+            return []
+        result = _get_cypher_executor().execute_read_only(
+            board_id,
+            "MATCH (d:Decision) "
+            f"WHERE {tpl.layer_filter_clause('d')} "
+            "AND d.revocation_reason IS NULL AND d.superseded_by IS NULL "
+            f"{text_match_clause('content')}"
+            f"RETURN d.id, d.title, d.content, d.source_artifact_ref, {TEXT_MATCH_ORDER} AS text_rank "
+            "ORDER BY text_rank DESC, d.id ASC",
+            {**params, "graph_layer": GRAPH_LAYER_CANONICAL},
+            max_rows=top_k,
+        )
+        matches = [
+            {
+                "id": node_id,
+                "title": title,
+                "content": content,
+                "source_artifact_ref": source,
+                "similarity": None,
+            }
+            for node_id, title, content, source, _ in result["rows"]
+        ]
+        embedder = get_kg_registry().embedding_provider
+        if len(matches) < top_k and not describe_embedding_provider(embedder)["is_stub"]:
+            text_ids = {match["id"] for match in matches}
+            matches.extend(
+                row for row in self.find_similar_decisions(board_id, topic, top_k=top_k)
+                if row["id"] not in text_ids
+            )
+        return matches[:top_k]
+
     def find_similar_decisions(
         self,
         board_id: str,
@@ -1529,32 +1568,62 @@ class KGService:
         min_similarity: float = 0.3,
         graph_layer: str = GRAPH_LAYER_CANONICAL,
     ) -> list[dict]:
-        """Cross-board discovery via the global discovery meta-graph.
-
-        Queries ~/.okto-pulse/global/discovery.graph directly — HNSW over
-        DecisionDigest.embedding, scoped to the caller's boards via the
-        CONTAINS_DECISION edge. Falls back to manual cosine when the HNSW
-        index is empty (same failure mode as per-board search).
-        """
+        """Search authorized Global Discovery digests by text and semantics."""
         from core.kg.interfaces.registry import get_kg_registry
 
-        if not user_boards:
+        params = text_search_params(nl_query)
+        if not user_boards or not params["terms"]:
             return []
 
         layer = normalize_graph_layer(graph_layer)
         registry = get_kg_registry()
-        embedder = registry.require_embedding_provider()
         global_runtime = registry.require_global_discovery_runtime()
-        query_vec = embedder.encode(nl_query)
-        scope = list(user_boards)
+        scope = tuple(sorted(set(user_boards)))
+        search_k = max(top_k, min(top_k * 5, 500))
+        result = global_runtime.execute(
+            "MATCH (b:Board)-[:CONTAINS_DECISION]->(d:DecisionDigest) "
+            "WHERE b.board_id IN $boards AND b.board_id = d.board_id "
+            "AND (d.source_revoked IS NULL OR d.source_revoked = false) "
+            f"AND {tpl.layer_filter_clause('d')} "
+            f"{text_match_clause('one_line_summary')}"
+            "RETURN d.board_id, d.id, d.original_node_id, d.title, d.one_line_summary, d.node_type, "
+            f"{tpl.layer_label_projection('d')}, {TEXT_MATCH_ORDER} AS text_rank "
+            "ORDER BY text_rank DESC, d.board_id ASC, d.id ASC LIMIT $limit",
+            {**params, "boards": list(scope), "graph_layer": layer, "limit": search_k},
+        )
+        matches = self._filter_global_results_to_existing_nodes([
+            {
+                "board_id": board_id,
+                "digest_id": digest_id,
+                "id": node_id,
+                "title": title,
+                "summary": summary,
+                "node_type": node_type,
+                "graph_layer": hit_layer,
+                "similarity": None,
+            }
+            for board_id, digest_id, node_id, title, summary, node_type, hit_layer, _ in result.rows
+        ])
+        embedder = registry.embedding_provider
+        if len(matches) < top_k and not describe_embedding_provider(embedder)["is_stub"]:
+            matches.extend(self._query_global_vectors(
+                embedder.encode(nl_query), global_runtime, scope,
+                layer=layer, top_k=top_k, search_k=search_k, min_similarity=min_similarity,
+            ))
+        unique = {}
+        for row in matches:
+            unique.setdefault((row["board_id"], row["id"]), row)
+        return list(unique.values())[:top_k]
+
+    def _query_global_vectors(
+        self, query_vec, global_runtime, scope, *, layer, top_k, search_k, min_similarity,
+    ) -> list[dict]:
         # R6-IMP3 rework: widen the HNSW window for EVERY layer (including `all`).
         # the indexed similarity adapter returns the GLOBAL top-k BEFORE the board/layer filter,
         # so with many same-embedding digests across boards a narrow window can crowd
         # out the current board's rows (e.g. drop a board's `working` digest under
         # `graph_layer=all`). A wider window + the linear fallback below keep the
         # board-scoped result complete.
-        search_k = max(top_k, min(top_k * 5, 500))
-
         try:
             from core.kg.global_discovery_writer import (
                 global_discovery_writer_scope,

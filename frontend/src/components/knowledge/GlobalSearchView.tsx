@@ -6,7 +6,7 @@
  *     GET /api/v1/discovery/intents. Clicking a card surfaces the canned
  *     query (v1 shows the tool binding + params schema as guidance; actual
  *     execution lives on the result views those tools already drive).
- *   - Bottom: the existing free-text semantic search box, kept fully
+ *   - Bottom: the free-text search box, kept fully
  *     functional as the fallback when the user's question does not match
  *     an intent.
  *
@@ -47,7 +47,7 @@ interface SearchResult {
   summary?: string;
   node_type?: string;
   graph_layer?: 'canonical' | 'working';
-  similarity: number;
+  similarity: number | null;
 }
 
 const GRAPH_LAYER_OPTIONS: Array<{ value: GraphLayerMode; label: string }> = [
@@ -538,7 +538,7 @@ function BoardDiscoveryView({ boardId }: Props) {
     setIntentError(null);
     setLoading(true);
     setSearched(true);
-    setResults([]); // Clear any prior semantic-search results.
+    setResults([]); // Clear any prior free-text search results.
     setIntentResult(null);
     try {
       const cleanedParams: Record<string, unknown> = {};
@@ -629,12 +629,12 @@ function BoardDiscoveryView({ boardId }: Props) {
           Global Discovery
         </h2>
         <p className="text-xs text-gray-500 dark:text-gray-400">
-          Type a semantic query above or expand the catalog below for
+          Search by keyword or phrase above, or expand the catalog below for
           pre-built questions.
         </p>
       </div>
 
-      {/* 1. Semantic search bar at the top */}
+      {/* 1. Search bar at the top */}
       <section className="mb-4" data-tour-id="kg.discovery.search">
         <form onSubmit={handleSearch} className="flex gap-2">
           <input
@@ -1481,7 +1481,7 @@ function BoardDiscoveryView({ boardId }: Props) {
                                   )}
                                 </td>
                                 <td className="px-3 py-2 align-top whitespace-nowrap text-right text-xs text-gray-500 dark:text-gray-400">
-                                  {Math.round(r.similarity * 100)}%
+                                  {r.similarity === null ? 'Text match' : `${Math.round(r.similarity * 100)}%`}
                                 </td>
                               </tr>
                             );

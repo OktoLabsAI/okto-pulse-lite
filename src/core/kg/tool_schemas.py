@@ -102,7 +102,7 @@ class GlobalResult(BaseModel):
     board_id: str
     id: str
     title: str
-    similarity: float = Field(0.0, ge=0.0, le=1.0)
+    similarity: float | None = Field(0.0, ge=0.0, le=1.0, description="Null for text matches.")
     graph_layer: str | None = None
 
 

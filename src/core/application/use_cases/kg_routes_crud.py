@@ -188,6 +188,7 @@ class GlobalSearchUseCase:
     async def execute(
         self, command: GlobalSearchCommand, *, actor: ActorContext, uow: PulseUnitOfWork
     ) -> GlobalSearchResult:
+        from core.kg.blocking_io import run_blocking_graph_io
         from core.services.application_kg import (
             normalize_graph_layer,
             query_global,
@@ -202,12 +203,15 @@ class GlobalSearchUseCase:
         )
         user_board_ids = await _authorized_global_query_board_ids(uow, actor)
         layer = normalize_graph_layer(command.graph_layer)
-        results = query_global(
-            command.q,
-            user_boards=user_board_ids,
-            top_k=command.limit,
-            min_similarity=command.min_similarity,
-            graph_layer=layer,
+        results = await run_blocking_graph_io(
+            lambda: query_global(
+                command.q,
+                user_boards=user_board_ids,
+                top_k=command.limit,
+                min_similarity=command.min_similarity,
+                graph_layer=layer,
+            ),
+            task_name="kg.discovery.global_search",
         )
         return GlobalSearchResult(results, layer)
 

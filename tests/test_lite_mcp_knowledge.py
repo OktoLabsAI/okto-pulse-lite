@@ -12,6 +12,7 @@ from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 from core.kg.interfaces.registry import get_kg_registry
 from core.ports.coordination import register_coordination_providers
 from core.ports.relational_application import register_relational_application_adapter
+from core.services.discovery_executor import _exec_similar_decisions
 from pulse_lite.adapters.composition import configure_community_kg_registry
 from pulse_lite.adapters.coordination import build_root_bound_community_write_lock_port, register_community_coordination_providers
 from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
@@ -186,6 +187,17 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
             assert [row["source_ref"]["id"] for row in native["hits"]] == ["knowledge-visible"]
             assert "after checking the durable state" in native["hits"][0]["excerpt"]
             assert native["hits"][0]["revision"].startswith("sha256:")
+            with monkeypatch.context() as stub:
+                stub.setattr(configured_registry, "embedding_provider", SimpleNamespace(
+                    embedding_metadata=lambda: {"is_stub": True},
+                ))
+                topic = await _exec_similar_decisions(BOARD_ID, {"topic": "DURABLE state"})
+                assert [row["id"] for row in topic["rows"]] == ["knowledge-visible"]
+                assert "durable state" in topic["rows"][0]["summary"]
+                text = await search({"query": "KNOWLEDGE-visible"})
+                assert {row["board_id"] for row in text["hits"]} == {BOARD_ID, "restricted"}
+                assert {row["source_ref"]["id"] for row in text["hits"]} == {"knowledge-visible"}
+                assert (await search({"query": "nonexistentterm"}))["hits"] == []
             await search({"board_id": "foreign", "query": "Delivery"}, error="NOT_FOUND")
             await search({**request, "query": " "}, error="VALIDATION_ERROR")
             await search({**request, "query": "v" * 2001}, error="VALIDATION_ERROR")

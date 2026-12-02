@@ -981,13 +981,17 @@ async def _exec_contradictions(board_id: str) -> dict:
 
 
 async def _exec_similar_decisions(board_id: str, params: dict) -> dict:
+    from core.kg.blocking_io import run_blocking_graph_io
     from core.kg.kg_service import get_kg_service
 
     svc = get_kg_service()
     topic = params.get("topic", "").strip()
     if not topic:
         raise ValueError("topic is required")
-    rows_raw = svc.find_similar_decisions(board_id, topic, top_k=10, min_similarity=0.3)
+    rows_raw = await run_blocking_graph_io(
+        lambda: svc.find_decisions_by_topic(board_id, topic),
+        task_name="discovery.decisions_by_topic",
+    )
     rows = []
     for r in rows_raw:
         rows.append(
@@ -995,7 +999,11 @@ async def _exec_similar_decisions(board_id: str, params: dict) -> dict:
                 "id": r["id"],
                 "type": "Decision",
                 "title": r["title"],
-                "summary": f"similarity {r.get('similarity', 0):.2f} · combined {r.get('combined_score', 0):.2f}",
+                "summary": (
+                    (r.get("content") or "Text match")
+                    if r["similarity"] is None
+                    else f"similarity {r['similarity']:.2f} · combined {r['combined_score']:.2f}"
+                ),
                 "meta": {
                     "entity_type": "kg_node",
                     "entity_id": r.get("id"),
@@ -1006,7 +1014,7 @@ async def _exec_similar_decisions(board_id: str, params: dict) -> dict:
         )
     return _ok(
         rows,
-        columns=["Decision", "Score"],
+        columns=["Decision", "Match"],
         tool_binding="okto_pulse_kg_find_similar_decisions",
         params_echo={"topic": topic},
     )

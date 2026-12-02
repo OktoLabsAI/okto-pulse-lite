@@ -192,7 +192,7 @@ export async function globalSearch(
       summary?: string;
       node_type?: string;
       graph_layer?: 'canonical' | 'working';
-      similarity: number;
+      similarity: number | null;
     }>;
     total: number;
     graph_layer?: GraphLayerMode;
