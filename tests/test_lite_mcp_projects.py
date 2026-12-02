@@ -13,7 +13,8 @@ from core.application.use_cases.policy_governance import PreviewGuidelineImpactC
 from core.domain.guideline_policy import GuidelineEnforcement
 from core.kg.interfaces.graph_errors import GraphLockContention
 from core.kg.interfaces.graph_runtime_store import GraphRuntimeObservationState
-from core.models.schemas import BoardUpdate, GuidelineCreate
+from core.domain.spec_qualitative_assessment import spec_qualitative_thresholds
+from core.models.schemas import BoardSettings, BoardUpdate, GuidelineCreate
 from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
 from core.services.application_kg import get_current_provider_registry
@@ -115,7 +116,7 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
 
             creation = {"request_id": "create", "patch": {
                 "name": "Project", "description": "Retained description",
-                "gate_policy": {"require_task_validation": False},
+                "gate_policy": {"require_task_validation": False, "min_spec_planning_completeness": 86},
                 "design_system": design.id,
                 "guidelines": [{
                     "action": "bind", "guideline_id": guideline_id, "revision_id": head.revision_id,
@@ -133,6 +134,7 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             assert attempts == [board_id]
             assert created["board"]["owner_id"] == owner.actor_id
             assert not created["effective_policy"]["require_task_validation"]
+            assert created["effective_policy"]["min_spec_planning_completeness"] == 86
             assert "guidelines" in created["changed_fields"]
             assert (await call(**{**creation, "patch": {"name": "Reused"}}, error="CONFLICT"))["reason"] == "request_id_reused"
 
@@ -192,9 +194,14 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
 
             async with uows(actor=owner) as uow:
                 await UpdateBoardUseCase().execute(
-                    UpdateBoardCommand(board_id, BoardUpdate(description="Direct native edit")),
+                    UpdateBoardCommand(board_id, BoardUpdate(
+                        description="Direct native edit",
+                        settings=BoardSettings(min_spec_confidence=78, min_spec_planning_completeness=91),
+                    )),
                     actor=owner, uow=uow,
                 )
+            thresholds = spec_qualitative_thresholds((await read())["result"]["effective_policy"], planning_threshold=None)
+            assert (thresholds["confidence"], thresholds["completeness"]) == (78, 91)
             stale = await call(**{**edit, "request_id": "stale"}, error="CONFLICT")
             assert stale["reason"] == "project_revision_changed"
             live = await read()

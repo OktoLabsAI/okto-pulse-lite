@@ -4180,13 +4180,15 @@ def generate(folder: Path) -> None:
     from core.domain.spec_evaluation import SpecEvaluationInput
     from core.models.knowledge_propagation import KnowledgeRelevanceLinkRequest
     from core.models.lineage_query import LineagePathStep
-    from core.models.schemas import IdeationSummary, SpecValidationConclusionResponse, SpecValidationSubmit
+    from core.models.schemas import BoardSettings, IdeationSummary, SpecValidationConclusionResponse, SpecValidationSubmit
     from pulse_lite.inbound.lite_mcp_context import LiteBoardContext
     from pulse_lite.inbound.lite_mcp_list import LiteWorkListItem
     from pulse_lite.inbound.lite_mcp_spec_children import LiteCriterion, LiteTextRequirement
 
     baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     models = convert_refs(baseline) | lite_models()
+    completeness_key = "min_spec_planning_completeness"
+    models["BoardSettings"]["properties"][completeness_key] = BoardSettings.model_json_schema()["properties"][completeness_key]
     spec_response = models["SpecResponse"]
     spec_properties = spec_response["properties"]
     read_spec_response = {

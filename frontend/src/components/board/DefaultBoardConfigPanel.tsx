@@ -161,6 +161,7 @@ function toBoardSettings(raw: Record<string, unknown>): BoardSettings {
     min_spec_clarity: num('min_spec_clarity', 80),
     min_spec_assertiveness: num('min_spec_assertiveness', 80),
     min_spec_decidability: num('min_spec_decidability', 80),
+    min_spec_planning_completeness: num('min_spec_planning_completeness', num('validation_threshold_global', 70)),
     max_spec_ambiguity: num('max_spec_ambiguity', 30),
     require_ideation_ambiguity_gate: bool('require_ideation_ambiguity_gate', false),
     max_ideation_ambiguity: num('max_ideation_ambiguity', 3),

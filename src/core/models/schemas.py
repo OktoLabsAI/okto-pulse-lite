@@ -4539,6 +4539,10 @@ class BoardSettings(BaseModel):
     min_spec_clarity: int = Field(default=80, ge=0, le=100)
     min_spec_assertiveness: int = Field(default=80, ge=0, le=100)
     min_spec_decidability: int = Field(default=80, ge=0, le=100)
+    min_spec_planning_completeness: int = Field(
+        default=70, ge=0, le=100,
+        validation_alias=AliasChoices("min_spec_planning_completeness", "validation_threshold_global"),
+    )
     max_spec_ambiguity: int = Field(default=30, ge=0, le=100)
     # Max ambiguity gate for ideation completion — opt-in (spec 2485780b).
     # When enabled, blocks ONLY the evaluating→done transition if the ideation

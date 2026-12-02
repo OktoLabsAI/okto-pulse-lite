@@ -206,15 +206,45 @@ export function normalizeDesignSystemGateMode(value: unknown): DesignSystemGateM
     : 'off';
 }
 
-type NumericSettingKey =
-  | 'min_confidence'
-  | 'min_completeness'
-  | 'max_drift'
-  | 'min_spec_confidence'
-  | 'min_spec_clarity'
-  | 'min_spec_assertiveness'
-  | 'min_spec_decidability'
-  | 'max_spec_ambiguity';
+type NumericSettingKey = 'min_confidence' | 'min_completeness' | 'max_drift';
+
+const SPEC_SCORE_THRESHOLDS = [
+  { key: 'min_spec_confidence', label: 'Minimum confidence', defaultValue: 70 },
+  { key: 'min_spec_clarity', label: 'Minimum clarity', defaultValue: 80 },
+  { key: 'min_spec_assertiveness', label: 'Minimum assertiveness', defaultValue: 80 },
+  { key: 'min_spec_decidability', label: 'Minimum decidability', defaultValue: 80 },
+  { key: 'min_spec_planning_completeness', label: 'Minimum planning completeness', defaultValue: 70 },
+  { key: 'max_spec_ambiguity', label: 'Maximum ambiguity', defaultValue: 30 },
+] as const;
+
+function SpecScoreThreshold({
+  field, value, onChange,
+}: {
+  field: (typeof SPEC_SCORE_THRESHOLDS)[number];
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => setDraft(String(value)), [value]);
+  return <label data-testid={`bsf-row-${field.key}`} className="grid content-start gap-1 text-xs">
+    {field.label}
+    <input
+      className="w-20 rounded border border-gray-300 bg-transparent px-2 py-1 text-xs dark:border-gray-600"
+      data-testid={`bsf-num-${field.key}`}
+      type="number" min={0} max={100} step={1} value={draft}
+      onChange={event => setDraft(event.target.value)}
+      onBlur={() => {
+        const parsed = Number(draft);
+        if (!draft.trim() || !Number.isInteger(parsed) || parsed < 0 || parsed > 100) {
+          setDraft(String(value));
+        } else if (parsed !== value) {
+          onChange(parsed);
+        }
+      }}
+      onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }}
+    />
+  </label>;
+}
 
 export interface BoardSettingsFormProps {
   settings: BoardSettings;
@@ -875,6 +905,19 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
             </div>
           </div>
         )}
+      </SettingsSection>
+
+      <SettingsSection
+        title="Spec Validation"
+        description="All six scores must meet these limits to validate a Spec. Scores range from 0 to 100."
+        icon={<Shield size={12} />}
+      >
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="spec-validation-thresholds">
+          {SPEC_SCORE_THRESHOLDS.map(field => <SpecScoreThreshold
+            key={field.key} field={field} value={settings[field.key] ?? field.defaultValue}
+            onChange={value => onChange({ [field.key]: value })}
+          />)}
+        </div>
       </SettingsSection>
 
       <SettingsSection

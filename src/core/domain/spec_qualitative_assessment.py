@@ -24,12 +24,13 @@ class SpecQualitativeAssessment(BaseModel):
 
 
 def spec_qualitative_thresholds(settings: dict, *, planning_threshold: int | None) -> dict[str, int]:
+    board_completeness = settings.get("min_spec_planning_completeness", settings.get("validation_threshold_global", 70))
     return {
         "confidence": int(settings.get("min_spec_confidence", 70)),
         "clarity": int(settings.get("min_spec_clarity", 80)),
         "assertiveness": int(settings.get("min_spec_assertiveness", 80)),
         "decidability": int(settings.get("min_spec_decidability", 80)),
-        "completeness": int(planning_threshold if planning_threshold is not None else settings.get("validation_threshold_global", 70)),
+        "completeness": int(planning_threshold if planning_threshold is not None else board_completeness),
         "ambiguity": int(settings.get("max_spec_ambiguity", 30)),
     }
 

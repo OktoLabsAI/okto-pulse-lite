@@ -235,10 +235,10 @@ describe('BoardSettingsForm — requirement lint languages', () => {
 });
 
 describe('BoardSettingsForm — spec validation metric gates', () => {
-  it('renders the five canonical thresholds without the legacy completeness threshold', () => {
+  it('renders all six thresholds even when task validation or the former Spec gate is disabled', () => {
     render(
       <BoardSettingsForm
-        settings={{ ...baseSettings, require_spec_validation: true }}
+        settings={{ ...baseSettings, require_task_validation: false, require_spec_validation: false }}
         onChange={vi.fn()}
       />,
     );
@@ -248,15 +248,16 @@ describe('BoardSettingsForm — spec validation metric gates', () => {
     expect(screen.getByTestId('bsf-num-min_spec_assertiveness')).toHaveValue(80);
     expect(screen.getByTestId('bsf-num-min_spec_decidability')).toHaveValue(80);
     expect(screen.getByTestId('bsf-num-max_spec_ambiguity')).toHaveValue(30);
-    expect(screen.queryByTestId('bsf-num-min_spec_completeness')).not.toBeInTheDocument();
+    expect(screen.getByTestId('bsf-num-min_spec_planning_completeness')).toHaveValue(70);
 
     const thresholds = screen.getByTestId('spec-validation-thresholds');
-    expect(thresholds.children).toHaveLength(5);
+    expect(thresholds.children).toHaveLength(6);
     for (const metric of [
       'min_spec_confidence',
       'min_spec_clarity',
       'min_spec_assertiveness',
       'min_spec_decidability',
+      'min_spec_planning_completeness',
       'max_spec_ambiguity',
     ]) {
       expect(screen.getByTestId(`bsf-row-${metric}`)).toContainElement(
@@ -270,6 +271,7 @@ describe('BoardSettingsForm — spec validation metric gates', () => {
     ['bsf-num-min_spec_clarity', 'min_spec_clarity', 81],
     ['bsf-num-min_spec_assertiveness', 'min_spec_assertiveness', 82],
     ['bsf-num-min_spec_decidability', 'min_spec_decidability', 83],
+    ['bsf-num-min_spec_planning_completeness', 'min_spec_planning_completeness', 92],
     ['bsf-num-max_spec_ambiguity', 'max_spec_ambiguity', 24],
   ] as const)('commits %s on blur', (testId, key, value) => {
     const onChange = vi.fn();

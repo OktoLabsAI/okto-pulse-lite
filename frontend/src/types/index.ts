@@ -3315,8 +3315,8 @@ export interface BoardSettings {
   min_spec_confidence?: number;
   min_spec_clarity?: number;
   min_spec_decidability?: number;
-  /** Legacy setting retained for reading older board snapshots. */
   min_spec_assertiveness?: number;
+  min_spec_planning_completeness?: number;
   max_spec_ambiguity?: number;
   // Max ambiguity gate for ideation completion (spec 2485780b) — opt-in, default off.
   // Blocks evaluating→done when ideation ambiguity is missing or exceeds the threshold.

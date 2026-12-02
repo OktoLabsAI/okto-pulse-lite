@@ -683,6 +683,12 @@ describe('DefaultBoardConfigPanel', () => {
     // create a version per change — it stages a draft; Save commits one version.
     render(<DefaultBoardConfigPanel boardId="b1" />);
     fireEvent.click(await screen.findByRole('switch', { name: 'Require task validation' }));
+    const confidence = screen.getByRole('spinbutton', { name: 'Minimum confidence' });
+    const completeness = screen.getByRole('spinbutton', { name: 'Minimum planning completeness' });
+    fireEvent.change(confidence, { target: { value: '76' } });
+    fireEvent.blur(confidence);
+    fireEvent.change(completeness, { target: { value: '88' } });
+    fireEvent.blur(completeness);
 
     // No version yet — the change is only staged locally.
     expect(apiMock.createDefaultBoardConfigVersion).not.toHaveBeenCalled();
@@ -698,6 +704,8 @@ describe('DefaultBoardConfigPanel', () => {
       settings_payload: expect.objectContaining({
         require_task_validation: false,
         min_confidence: 70,
+        min_spec_confidence: 76,
+        min_spec_planning_completeness: 88,
         design_system_gate_mode: 'advisory',
       }),
     }));
