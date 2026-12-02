@@ -18,8 +18,11 @@ work. Call `pulse_next` for the Spec to get `next_work` with the Task, prerequis
 requirements, decisions, criteria and scenarios, including inherited assignments. Call it for the Task to refresh
 its context and confirm the transition. Start only when
 `next_actions` includes `transition:in_progress`. Resolve any blocking links
-listed under `pending`. After implementing and testing, follow the Progress
-guide to confirm the Card is Done with `pulse_next`.
+listed under `pending`. On resumption, read `work.resume` first. Use
+`work.reporting.arguments` and the Progress guide to save checkpoints and
+verify the Spec's scenarios with `pulse_report_progress`. Save the checkpoint
+before pausing or handing off. Follow pending items and confirm completion
+with `pulse_next`.
 Pass its `transition_revision` as `expected_revision` to `pulse_transition`
 when starting, blocking, resuming or completing a Card.
 

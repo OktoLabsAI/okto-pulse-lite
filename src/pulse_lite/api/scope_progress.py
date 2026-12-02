@@ -32,6 +32,12 @@ class ScopeProgressItemView(BaseModel):
     status: ProgressItemStatus
     blocking: bool
     reason: str | None
+    reported_status: ProgressItemStatus | None = None
+    reported_by: str | None = None
+    reported_at: str | None = None
+    summary: str | None = None
+    verification_status: str | None = None
+    verification_id: str | None = None
 
 
 class ScopeProgressGateScope(BaseModel):
@@ -60,10 +66,12 @@ class ScopeProgressResponse(BaseModel):
     lifecycle: str
     implementation: ScopeProgressMetric
     validation: ScopeProgressMetric
+    verified: ScopeProgressMetric
     blocking_count: int
     completion_gate: ScopeProgressGateView | None
     snapshot_id: str
     items: list[ScopeProgressItemView]
+    latest_checkpoint: dict | None = None
     next_cursor: str | None
 
 

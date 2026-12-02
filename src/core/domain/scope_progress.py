@@ -67,6 +67,12 @@ class ScopeProgressItem:
     kind: Literal["criterion", "scenario"]
     id: str
     status: ProgressItemStatus
+    reported_status: str | None = None
+    reported_by: str | None = None
+    reported_at: str | None = None
+    summary: str | None = None
+    verification_status: str | None = None
+    verification_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,6 +81,7 @@ class ScopeProgress:
     validation: ProgressMetric
     pending: tuple[ScopePending, ...]
     items: tuple[ScopeProgressItem, ...] = ()
+    verified: ProgressMetric | None = None
 
 
 def _unique_criteria(entries: Iterable[CriterionProgress]) -> tuple[CriterionProgress, ...]:

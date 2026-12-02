@@ -9,23 +9,31 @@ from typing import Any
 from core.application.lite_scope_progress import AuthoredProgressScope, LiteCompletion, evaluate_completion
 from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
 from core.application.use_cases.analytics_helpers import BoardBlockersCommand, BoardBlockersUseCase
-from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all
+from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all, resolve_actor_permissions
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.card_crud import GetTaskValidationCommand, GetTaskValidationUseCase
 from core.application.use_cases.missing_link_context import GetMissingLinkContextUseCase, MISSING_LINK_CONTEXT_PERMISSIONS
 from core.application.use_cases.mutation_permissions import entity_state
+from core.application.use_cases.spec_crud import (
+    AdmitTestVerificationReportCommand, AdmitTestVerificationReportUseCase,
+    ExecuteTestScenarioEvidenceCommand, ExecuteTestScenarioEvidenceUseCase,
+    SetTestScenarioStatusCommand, SetTestScenarioStatusUseCase,
+)
 from core.domain.delivery_inventory import COLLECTIONS, delivery_digest
 from core.domain.human_validation_cycle import is_current_edition
 from core.domain.quality_assessment import AssessmentKind, AssessmentSubjectType
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
 from core.domain.spec_validation import SPEC_PLANNING_STATES
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand
 from core.models.schemas import project_task_validation_public
 from core.models.validation_cycle import project_validation_cycle
+from core.ports.test_evidence import resolve_test_evidence_execution_issuer
 from core.ports.validation_cycle import ValidationCycleReadAccessDenied
 from core.services.ambiguity_assessment import AmbiguityGateError, AmbiguityGateReason, AmbiguityGateService
 from core.services.card_errors import CardOperationError
 from core.services.spec_planning_readiness import read_planning_link_gaps
+from pulse_lite.adapters.delivery_progress_reader import progress_item
 from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -51,6 +59,8 @@ _PENDING_REASONS = {
     "scenario_blocked": "The latest scenario result is blocked.",
     "scenario_not_run": "The current scenario has no recorded result.",
     "scenario_stale": "The last result does not cover the current scenario.",
+    "scenario_evidence_required": "The pass lacks current accepted proof. Run the scenario against the latest work and submit scenario_results with verification in pulse_report_progress.",
+    "card_checkpoint_required": "Record a checkpoint for this execution in pulse_report_progress before handing off or completing the Task.",
 }
 _NEXT_STATES = frozenset({"evaluating", "review", "validated", "in_progress", "validation", "done"})
 _CARD_PLANNING_STATES = frozenset({"not_started", "on_hold", "rejected"})
@@ -428,10 +438,15 @@ async def _guide(
     structural_pending = bool(planning_links) or any(
         item["kind"] == "execution_plan_gap" for item in pending
     )
-    if not closed and not planning:
+    if not planning and (not closed or target.status == "done"):
         pending = [_pending(item, reference, blocking=item in blockers)
                    for item in (completion.pending if completion else progress.pending)]
-    if include_delivery_gates or (not closed and not planning):
+        if target.status == "done":
+            pending = [{
+                **item, "next_action": "review_completed_scope",
+                "reason": item["reason"] + " This scope is already Done. Review the affected Task before reopening it or creating a corrective Bug.",
+            } for item in pending if item["blocking"]]
+    if include_delivery_gates or (not planning and target.status != "cancelled"):
         if completion is not None:
             gates.append(_scope_progress_gate(target, completion, revision))
         if target.native_kind in {"spec", "card"}:
@@ -477,6 +492,8 @@ async def _guide(
                         "spec_validation_gate_required": "validate_spec",
                         "spec_validation_required": "validate_spec",
                         "spec_evaluation_required": "validate_spec",
+                        "card_checkpoint_required": "record_checkpoint",
+                        "scope_progress_incomplete": "read_progress_blockers",
                     }.get(reason_code, "resolve_gate"),
                 })
             elif not blocked_reason and not link_blocked and destination in _NEXT_STATES and (
@@ -531,7 +548,7 @@ async def _guide(
         # An admitted Done edge takes priority over advice about optional work or other edges.
         next_actions.insert(0, "transition:done")
     completion_state = {
-        "done": "confirmed",
+        "done": "pending" if done_blocked else "confirmed",
         "cancelled": "cancelled",
     }.get(target.status, "ready" if "transition:done" in recommended else "pending")
     payload = {
@@ -540,7 +557,10 @@ async def _guide(
         "phase": "closed" if closed else "planning" if planning else "execution",
         "completion": {"state": completion_state},
         "policy": policy, "policy_revision": delivery_digest(policy), "gates": gates,
-        "metrics": {"implementation": _metric(progress.implementation), "validation": _metric(progress.validation)},
+        "metrics": {
+            "implementation": _metric(progress.implementation), "validation": _metric(progress.validation),
+            "verified": _metric(progress.verified or ProgressMetric(0, 0)),
+        },
         "total_pending": len(pending),
         "next_actions": list(dict.fromkeys(next_actions))[:3],
         "resources": [
@@ -549,6 +569,8 @@ async def _guide(
         ],
     }
     if target.spec is not None:
+        payload["spec_id"] = target.spec.id
+        payload["spec_edition"] = target.spec.edition
         payload["spec_revision"] = target.spec.version
         if validation_report is not None:
             payload["validation_report"] = validation_report
@@ -564,7 +586,7 @@ async def _guide(
                 payload["related_bug"] = {"type": "bug", "id": bug_id}
                 break
     if include_work and card_id is not None and target.kind != "test":
-        payload["work"] = await _card_work(target, actor, uow, scope=scope)
+        payload["work"] = await _card_work(target, actor, uow, scope=scope, progress=progress)
     if target.native_kind != "board":
         payload["transition_revision"] = await transition_revision(target, uow, revision=revision)
     identity = delivery_digest({"board": board_id, "guide": payload, "pending": pending})
@@ -703,13 +725,22 @@ async def read_scope_progress(
         ("scenario", item["id"]): item.get("title") for item in spec.test_scenarios or []
     })
 
+    permissions = await resolve_actor_permissions(actor, uow, board_id)
+    scenario_details_allowed = decide_authorization(
+        actor, PermissionRequirement("spec.tests.read", entity="spec", state=entity_state(spec)),
+        permissions=permissions,
+    ).allowed
     items = []
     selected_subjects = {(item.kind, item.id) for item in progress.items}
     for item in progress.items:
         key = (item.kind, item.id)
         issue = by_subject.get(key)
+        public_item = asdict(item)
+        if item.kind == "scenario" and not scenario_details_allowed:
+            for field in ("reported_by", "reported_at", "summary", "verification_id"):
+                public_item[field] = None
         items.append({
-            **asdict(item), "label": labels.get(key) or item.id,
+            **public_item, "label": labels.get(key) or item.id,
             "blocking": issue in blockers,
             "reason": _PENDING_REASONS[issue.kind] if issue else None,
         })
@@ -726,9 +757,18 @@ async def read_scope_progress(
         "board_id": board_id, "spec_id": spec_id, "card_id": card_id,
         "revision": target.revision, "spec_revision": spec.version, "lifecycle": target.status,
         "implementation": _metric(progress.implementation), "validation": _metric(progress.validation),
+        "verified": _metric(progress.verified or ProgressMetric(0, 0)),
         "blocking_count": len(blockers),
         "completion_gate": _scope_progress_gate(target, completion, target.revision) if completion is not None else None,
     }
+    if card_id and decide_authorization(
+        actor, PermissionRequirement("code_traceability.evidence.read"), permissions=permissions,
+    ).allowed:
+        checkpoints = await uow.lite_progress.current_checkpoints(
+            board_id=board_id, spec_ids=[spec_id], card_id=card_id,
+        )
+        if card_id in checkpoints:
+            payload["latest_checkpoint"] = progress_item(checkpoints[card_id], set(), detail=True)
     snapshot_id = delivery_digest({"scope": payload, "items": items})
     page, next_cursor = _page(items, snapshot_id, cursor, limit)
     return {**payload, "snapshot_id": snapshot_id, "items": page, "next_cursor": next_cursor}
@@ -822,13 +862,10 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
             break
         if "next_work" not in details and work_blockers:
             details["work_blockers"] = work_blockers[:10]
-    if target.spec is not None:
-        details["spec_id"] = target.spec.id
-        details["spec_edition"] = target.spec.edition
     return {**guide, **details}
 
 
-async def _card_work(target, actor, uow, *, scope=None):
+async def _card_work(target, actor, uow, *, scope=None, progress=None):
     card, spec = target.entity, target.spec
     dependencies = await uow.services.cards.get_dependencies(card.id)
     prerequisites = []
@@ -852,12 +889,49 @@ async def _card_work(target, actor, uow, *, scope=None):
         "card.entity.read", entity="card", state=state.value,
     )).allowed for state in card_states):
         return result
+    result["reporting"] = {
+        "tool": "pulse_report_progress",
+        "arguments": {"board_id": target.board.id, "card_id": card.id,
+                      "expected_revision": target.revision, "expected_spec_revision": spec.version},
+        "request_id": "Choose a unique ID for each write. Reuse it only when retrying the same payload.",
+        "checkpoint": (
+            "While in progress, send summary and checkpoint after a meaningful change and before pausing, handing off or completing. "
+            "Include checkpoint.remaining with the blocker or next step, source_state with recovery details, "
+            "and impact_delta.files with repo-relative paths and what changed in each. "
+            "When no source is registered, use external_workspace or unknown and state how to find the work in remaining."
+        ),
+        "verification": (
+            "Report each linked Spec scenario in scenario_results. Use expected_spec_revision for validated_revision. "
+            "Save material changes before verifying. Use verification for proof: an automated_test takes inline_replay or manifest_ref; inspection, "
+            "demonstration and static_analysis take a report. Use blocked or not_run when you cannot verify. "
+            "See pulse-lite://guides/progress for examples."
+        ),
+        "finish": (
+            "Inspect next.pending after each write. When ready, call pulse_transition with action complete "
+            "and next.transition_revision as expected_revision. Call pulse_next again to confirm completion."
+        ),
+    }
+    if decide_authorization(actor, PermissionRequirement("code_traceability.evidence.read")).allowed:
+        checkpoints = await uow.lite_progress.current_checkpoints(
+            board_id=target.board.id, spec_ids=[spec.id], card_id=card.id,
+        )
+        if card.id in checkpoints:
+            result["resume"] = {
+                "latest_checkpoint": progress_item(checkpoints[card.id], set(), detail=True),
+                "accumulated_impact": await uow.lite_progress.checkpoint_file_history(
+                    board_id=target.board.id, spec_id=spec.id, card_id=card.id,
+                ),
+                "recovery": {"verified": False, "workspace_access": "unknown"},
+            }
     plan = await uow.services.specs.read_execution_plan(spec)
     if scope is None:
         scope = await uow.lite_progress.authored_scope(board_id=target.board.id, spec_id=spec.id)
     if scope is None:
         return result
     result["context_accessible"] = True
+    if progress is None:
+        progress = await uow.lite_progress.project(scope, board_id=target.board.id, spec_id=spec.id, card_id=card.id)
+    status_by_item = {(item.kind, item.id): item for item in progress.items}
     refs = ({row.binding.obligation_ref for row in plan.inventory.card_obligations(card.id)}
             if plan.inventory.population_complete else set())
     for prefix, field in COLLECTIONS:
@@ -877,8 +951,35 @@ async def _card_work(target, actor, uow, *, scope=None):
         ("criteria", spec.acceptance_criteria, scope.criteria, ("id", "text")),
         ("scenarios", spec.test_scenarios, scope.scenarios, ("id", "title", "given", "when", "then", "verification_method", "linked_criteria")),
     ):
-        result[field] = [{key: row[key] for key in keys if key in row} for row in rows or ()
-                         if (subject := subjects.get(row["id"])) and card.id in subject.card_ids]
+        item_kind = "criterion" if field == "criteria" else "scenario"
+        for row in rows or ():
+            subject = subjects.get(row["id"])
+            if subject is None or card.id not in subject.card_ids:
+                continue
+            entry = {key: row[key] for key in keys if key in row}
+            if item_kind == "scenario":
+                entry["verification_method"] = row.get("verification_method") or "automated_test"
+            status = status_by_item.get((item_kind, row["id"]))
+            if status:
+                entry["status"] = status.status
+                if status.reported_status is not None:
+                    entry["reported_status"] = status.reported_status
+                if status.verification_status is not None:
+                    entry["verification_status"] = status.verification_status
+                if status.verification_id is not None:
+                    entry["verification_id"] = status.verification_id
+            result[field].append(entry)
+
+    automated = {item["id"] for item in result["scenarios"] if item["verification_method"] == "automated_test"}
+    issuer = resolve_test_evidence_execution_issuer() if automated else None
+    runner_refs = getattr(issuer, "scoped_runner_refs", None)
+    if runner_refs and decide_authorization(actor, PermissionRequirement("spec.tests.execute")).allowed:
+        runners, truncated = await runner_refs(board_id=target.board.id, spec_id=spec.id, scenario_ids=automated)
+        for item in result["scenarios"]:
+            if item["id"] in automated:
+                scoped = sorted(runners.get(item["id"], []), key=lambda row: row["runner_ref"])
+                item["external_runners"] = scoped[:10]
+                item["external_runners_truncated"] = truncated or len(scoped) > 10
     return result
 
 
@@ -908,8 +1009,7 @@ async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revi
     return int(digest[:13], 16) + 1
 
 
-async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
-    await uow.begin_write()
+async def _load_progress_report(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork):
     board_id, card_id = arguments["board_id"], arguments["card_id"]
     target = await _target(board_id, "card", card_id, actor, uow, include_archived=True)
     criteria = arguments.get("criterion_results", [])
@@ -940,6 +1040,11 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
         await require_gate_replay_access(target, response["next"]["gates"], actor, uow)
         saved_work = response["next"].get("work")
         if saved_work:
+            if any(item.get("external_runners") for item in saved_work.get("scenarios", [])):
+                await require_all(actor, PermissionRequirement("spec.tests.execute"), uow=uow, board_id=board_id)
+            if saved_work.get("resume"):
+                await require_all(actor, PermissionRequirement("code_traceability.evidence.read"),
+                                  uow=uow, board_id=board_id)
             if saved_work.get("context_accessible") and not all(
                 _can_read_spec_planning(actor, entity_state(original_spec), permission)
                 for permission in _PLAN_READ_PERMISSIONS
@@ -947,7 +1052,7 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
                 raise PermissionDeniedError("spec_work_context_read")
             for dep in saved_work["prerequisites"]:
                 await _target(board_id, "card", dep["id"], actor, uow, board=target.board, include_archived=True)
-        return response
+        return response, None
     if target.spec is None:
         raise LiteToolError("POLICY_BLOCKED", "progress_spec_required", "Link the Card to a Spec before reporting progress.")
     spec_id = target.spec.id
@@ -970,6 +1075,10 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
     scope = await store.authored_scope(board_id=board_id, spec_id=spec_id)
     if scope is None or card_id not in scope.card_ids:
         raise EntityNotFoundError("card", card_id)
+    checkpoint = arguments.get("checkpoint")
+    if checkpoint is not None and target.status != "in_progress":
+        raise LiteToolError("POLICY_BLOCKED", "checkpoint_requires_active_task",
+                            "Start the Task before saving a checkpoint. Save it before blocking or completing the Task.")
     done = target.status == "done"
     if done and (criteria or not scenarios):
         raise LiteToolError("POLICY_BLOCKED", "progress_reopen_required", "Reopen the Card or report its implementation through a corrective Bug.")
@@ -998,23 +1107,108 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
                 related_ids.update(subject.card_ids)
             updates.append((kind, item_id, subject.digest, patch))
 
-    revision = await store.advance_card_revision(
-        board_id=board_id, spec_id=spec_id, card_id=card_id, expected_revision=expected_revision,
+    return None, (target, key, updates, related_ids)
+
+
+async def _issue_progress_proof(target, patch, actor, uow):
+    if patch["status"] not in {"passed", "failed"}:
+        raise LiteToolError("VALIDATION_ERROR", "scenario_verification_status",
+                            "Use passed or failed with proof. Record blocked and not_run without verification.")
+    try:
+        verification = patch["verification"]
+        if "report" in verification:
+            command = AdmitTestVerificationReportCommand(target.spec.id, patch["scenario_id"], verification["report"])
+            issued = await AdmitTestVerificationReportUseCase().execute(command, actor=actor, uow=uow)
+        else:
+            command = ExecuteTestScenarioEvidenceCommand(
+                target.spec.id, patch["scenario_id"], patch["status"],
+                manifest_ref=verification.get("manifest_ref", ""),
+                inline_replay=verification.get("inline_replay"),
+            )
+            issued = await ExecuteTestScenarioEvidenceUseCase().execute(command, actor=actor, uow=uow)
+        return issued.evidence
+    except ValueError as exc:
+        raise LiteToolError("VALIDATION_ERROR", "scenario_verification_rejected",
+                            f"Scenario {patch['scenario_id']}: {exc}") from exc
+
+
+async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    proofs = {}
+    scenario_results = arguments.get("scenario_results", [])
+    checkpoint = arguments.get("checkpoint")
+    if (checkpoint and checkpoint["material_change"] != "none"
+            and any("verification" in patch or "evidence" in patch for patch in scenario_results)):
+        raise LiteToolError("VALIDATION_ERROR", "save_checkpoint_before_verification",
+                            "Save this material checkpoint first. Then verify the saved work using the returned revisions.")
+    if any("verification" in patch for patch in scenario_results):
+        # The trusted issuer reserves scenario authority in a separate transaction.
+        # Check scope before invoking it, then reacquire and validate all write fences.
+        replay, report = await _load_progress_report(arguments, actor, uow)
+        if replay is not None:
+            return replay
+        target, _, updates, _ = report
+        for kind, item_id, _, patch in updates:
+            if kind == "scenario" and "verification" in patch:
+                proofs[item_id] = await _issue_progress_proof(target, patch, actor, uow)
+        await uow.rollback()
+
+    await uow.begin_write()
+    replay, report = await _load_progress_report(arguments, actor, uow)
+    if replay is not None:
+        return replay
+    target, key, updates, related_ids = report
+    board_id, card_id, spec_id = target.board.id, target.entity.id, target.spec.id
+    store = uow.lite_progress
+    checkpoint_id = None
+    if (checkpoint := arguments.get("checkpoint")) is not None:
+        try:
+            command = CardDeliveryEvidenceCommand(
+                board_id=board_id, card_id=card_id, spec_id=spec_id,
+                expected_card_version=target.entity.policy_version, expected_spec_edition=target.spec.edition,
+                idempotency_key="lite-progress:" + delivery_digest({"actor": actor.actor_id, "request": arguments["request_id"]}),
+                kind="progress", justification=arguments["summary"], progress=checkpoint,
+            )
+            recorded = await uow.services.delivery_evidence.record_card(
+                command, actor_id=actor.actor_id, actor_kind=actor.actor_kind,
+            )
+            checkpoint_id = recorded["id"]
+        except ValueError as exc:
+            raise LiteToolError("VALIDATION_ERROR", "checkpoint_rejected", str(exc)) from exc
+
+    await store.advance_card_revision(
+        board_id=board_id, spec_id=spec_id, card_id=card_id, expected_revision=target.revision,
     )
     await store.advance_related_card_revisions(
         board_id=board_id, spec_id=spec_id, card_ids=frozenset(related_ids - {card_id}),
     )
+    committed = {"criteria": [], "scenarios": []}
     for kind, item_id, digest, patch in updates:
+        public_patch = {key: value for key, value in patch.items() if key not in {"verification", "evidence"}}
+        if kind == "scenario" and (proof := proofs.get(item_id, patch.get("evidence"))) is not None:
+            try:
+                result = await SetTestScenarioStatusUseCase().execute(
+                    SetTestScenarioStatusCommand(spec_id, item_id, patch["status"], proof),
+                    actor=actor, uow=uow, commit_changes=False,
+                )
+            except ValueError as exc:
+                raise LiteToolError("VALIDATION_ERROR", "scenario_verification_rejected",
+                                    f"Scenario {item_id}: {exc}") from exc
+            if result.result.get("verification_current"):
+                public_patch["verification_id"] = result.result["accepted_result_id"]
         await store.record_result(
             actor=actor, board_id=board_id, spec_id=spec_id, card_id=card_id,
-            kind=kind, item_id=item_id, subject_digest=digest, result=patch,
+            kind=kind, item_id=item_id, subject_digest=digest, result=public_patch,
         )
-    committed = {"criteria": criteria, "scenarios": scenarios}
+        committed["criteria" if kind == "criterion" else "scenarios"].append(public_patch)
     if "summary" in arguments:
         committed["summary"] = arguments["summary"]
+    if checkpoint_id:
+        committed["checkpoint_id"] = checkpoint_id
+    await uow.prepare_mutation_result()
+    target = await _target(board_id, "card", card_id, actor, uow, include_archived=True)
     response = {
-        "card_revision": revision, "committed_results": committed,
-        "next": await _guide(target, actor=actor, uow=uow, scope=scope, revision=revision),
+        "card_revision": target.revision, "committed_results": committed,
+        "next": await _guide(target, actor=actor, uow=uow),
     }
     store.remember(**key, response=response)
     return response

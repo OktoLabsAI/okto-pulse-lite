@@ -24,7 +24,7 @@ from core.events.types import (
     RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated,
 )
 from pulse_lite.adapters.sqlalchemy_models import (
-    ActivityLog, AppSetting, Board, Card, Comment, DomainEventRow, Ideation, IdeationQAItem,
+    ActivityLog, AppSetting, Board, Card, CardDeliveryEvidenceRecordRow, Comment, DomainEventRow, Ideation, IdeationQAItem,
     LiteCardProgressRevisionRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow,
     LiteProgressResultRow, QAItem, Refinement, RefinementQAItem, Spec, SpecDependencyOperation, SpecQAItem,
     ValidationSourceRevisionRow, VerificationScenarioStateRow,
@@ -277,7 +277,7 @@ class CommunityLiteProgressStore:
         ).correlate(result, Spec))
         return select(
             result.spec_id, result.kind, result.item_id, result.card_id, result.subject_digest,
-            result.result, result.reported_at, state.scenario_sha256,
+            result.result, result.reported_by, result.reported_at, state.scenario_sha256,
             state.spec_edition, state.generation,
             case((state.generation == 1, previous_edition), else_=False).label("previous_edition"),
         ).select_from(result).join(
@@ -285,6 +285,70 @@ class CommunityLiteProgressStore:
         ).outerjoin(
             state, and_(_current_scenario_authority(), result.kind == "scenario", state.scenario_id == result.item_id),
         ).where(result.board_id == board_id, result.spec_id.in_(spec_ids))
+
+    @staticmethod
+    def _checkpoint_query(board_id: str, spec_ids: list[str]):
+        """Non-revoked progress records from the current edition and execution."""
+        record = CardDeliveryEvidenceRecordRow
+        revoked = aliased(record)
+        event = DomainEventRow
+        started = select(func.max(event.occurred_at)).where(
+            event.board_id == record.board_id, event.event_type == CardMoved.event_type,
+            event.payload_json["card_id"].as_string() == record.card_id,
+            event.payload_json["to_status"].as_string() == CardStatus.IN_PROGRESS.value,
+            event.payload_json["from_status"].as_string() != CardStatus.ON_HOLD.value,
+        ).correlate(record).scalar_subquery()
+        return select(record).join(
+            Spec, and_(Spec.board_id == record.board_id, Spec.id == record.spec_id,
+                       Spec.edition == record.spec_edition),
+        ).where(
+            record.board_id == board_id, record.spec_id.in_(spec_ids),
+            record.kind == "progress", record.payload["progress"].as_string().is_not(None),
+            or_(started.is_(None), record.created_at >= started),
+            ~exists(select(revoked.id).where(
+                revoked.board_id == record.board_id, revoked.card_id == record.card_id,
+                revoked.spec_id == record.spec_id, revoked.spec_edition == record.spec_edition,
+                revoked.kind == "revoke", revoked.actor_kind.in_(("human", "user")),
+                revoked.payload["record_id"].as_string() == record.id,
+            ).correlate(record)),
+        )
+    async def current_checkpoints(
+        self, *, board_id: str, spec_ids: list[str], card_id: str | None = None, material_only: bool = False,
+    ):
+        record = CardDeliveryEvidenceRecordRow
+        query = self._checkpoint_query(board_id, spec_ids)
+        if material_only:
+            query = query.where(record.payload["progress"]["material_change"].as_string() != "none")
+        by_recency = (record.created_at.desc(), record.id.desc())
+        if card_id is not None:
+            query = query.where(record.card_id == card_id).order_by(*by_recency).limit(1)
+        else:
+            ranked = query.with_only_columns(
+                record.id, func.row_number().over(partition_by=record.card_id, order_by=by_recency).label("rank"),
+            ).subquery()
+            query = select(record).join(ranked, ranked.c.id == record.id).where(ranked.c.rank == 1)
+        return {row.card_id: row for row in await self.session.scalars(query)}
+
+    @staticmethod
+    def _checkpoint_source(record) -> tuple[datetime, str | None, str | None]:
+        source = record.payload["progress"]["source_state"]
+        return record.created_at, source.get("source_ref"), source.get("declared_revision")
+
+    async def checkpoint_file_history(self, *, board_id: str, spec_id: str, card_id: str) -> dict:
+        """Latest declared change per path, including work without a registered source."""
+        record = CardDeliveryEvidenceRecordRow
+        rows = list(await self.session.scalars(
+            self._checkpoint_query(board_id, [spec_id]).where(
+                record.card_id == card_id,
+                func.json_array_length(record.payload["progress"]["impact_delta"]["files"]) > 0,
+            ).order_by(record.created_at.desc(), record.id.desc()).limit(21)
+        ))
+        files = {}
+        for row in rows[:20]:
+            for change in row.payload["progress"]["impact_delta"]["files"]:
+                files.setdefault((change["repo"], change["path"]), {**change, "checkpoint_id": row.id})
+        return {"files": list(files.values())[:100], "truncated": len(rows) > 20 or len(files) > 100,
+                "claim_only": True}
 
     async def authored_scope(
         self, *, board_id: str, spec_id: str, include_corrections: bool = True,
@@ -303,7 +367,11 @@ class CommunityLiteProgressStore:
             select(Card.id, Card.test_scenario_ids, Card.card_type, Card.status).where(*self._active_cards(board_id, spec_id))
         )).all()
         corrections = await self.corrective_links(board_id=board_id, spec_id=spec_id) if include_corrections else []
-        return self._build_scope(board_id, spec_id, spec, cards, corrections)
+        scope = self._build_scope(board_id, spec_id, spec, cards, corrections)
+        checkpoints = await self.current_checkpoints(board_id=board_id, spec_ids=[spec_id])
+        material = await self.current_checkpoints(board_id=board_id, spec_ids=[spec_id], material_only=True)
+        return replace(scope, checkpoint_card_ids=frozenset(checkpoints),
+                       material_checkpoints={card_id: self._checkpoint_source(row) for card_id, row in material.items()})
 
     @staticmethod
     def _build_scope(board_id: str, spec_id: str, spec, cards, corrections) -> AuthoredProgressScope:
@@ -387,9 +455,17 @@ class CommunityLiteProgressStore:
             native = await CommunityVerificationCurrentnessStore(self.session).read_operational_results(
                 board_id=board_id, spec_ids=spec_ids,
             )
+            checkpoint_ids = defaultdict(set)
+            for card_id, row in (await self.current_checkpoints(board_id=board_id, spec_ids=spec_ids)).items():
+                checkpoint_ids[row.spec_id].add(card_id)
+            material_checkpoints = defaultdict(dict)
+            for row in (await self.current_checkpoints(board_id=board_id, spec_ids=spec_ids, material_only=True)).values():
+                material_checkpoints[row.spec_id][row.card_id] = self._checkpoint_source(row)
             for spec in batch:
                 spec_cards = cards[spec.id]
                 scope = self._build_scope(board_id, spec.id, spec, spec_cards, corrections[spec.id])
+                scope = replace(scope, checkpoint_card_ids=frozenset(checkpoint_ids[spec.id]),
+                                material_checkpoints=material_checkpoints[spec.id])
                 yield SpecProgressSource(
                     spec.id, spec.title, spec.version, spec.status, spec.skip_delivery_evidence,
                     frozenset(row.status for row in spec_cards), scope,
@@ -566,12 +642,15 @@ class CommunityLiteProgressStore:
 
     @staticmethod
     def _observations(scope, declared, native):
-        observations = {
-            (row.kind, row.item_id): ProgressObservation(
-                row.card_id, row.subject_digest, CommunityLiteProgressStore._declared_status(row), row.reported_at,
+        observations = {}
+        for row in declared:
+            current = CommunityLiteProgressStore._declared_status(row)
+            observations[(row.kind, row.item_id)] = ProgressObservation(
+                row.card_id, row.subject_digest, current, row.reported_at,
+                reported_status=row.result["status"], reported_by=row.reported_by,
+                reported_at=row.reported_at.isoformat(),
+                summary=row.result.get("summary") or row.result.get("notes"),
             )
-            for row in declared
-        }
         for scenario_id, outcome in native.items():
             subject = scope.scenarios.get(scenario_id)
             digest = "sha256:" + outcome.scenario_sha256
@@ -581,7 +660,23 @@ class CommunityLiteProgressStore:
             observation = observations.get(key)
             if (observation is None or observation.digest != digest or observation.status == "stale"
                     or (outcome.recorded_at is not None and outcome.recorded_at > observation.observed_at)):
-                observations[key] = ProgressObservation(None, digest, outcome.status, outcome.observed_at)
+                observation = replace(observation, card_id=None, digest=digest, status=outcome.status,
+                                      observed_at=outcome.observed_at) if observation else ProgressObservation(
+                    None, digest, outcome.status, outcome.observed_at,
+                )
+            evidence_status = outcome.status
+            for card_id in subject.card_ids:
+                checkpoint = scope.material_checkpoints.get(card_id)
+                if checkpoint is None:
+                    continue
+                changed_at, source_ref, revision = checkpoint
+                changed_at = changed_at if changed_at.tzinfo else changed_at.replace(tzinfo=timezone.utc)
+                if (outcome.observed_at is None or changed_at >= outcome.observed_at
+                        or (source_ref and revision and (source_ref, revision) not in outcome.sources)):
+                    evidence_status = "stale"
+                    break
+            observations[key] = replace(observation, verification_status=evidence_status,
+                                        verification_id=outcome.accepted_result_id)
         return observations
 
     async def record_result(

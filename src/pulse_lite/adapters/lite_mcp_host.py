@@ -384,7 +384,10 @@ def build_lite_mcp_host(
     """Publish the Lite tool schemas and operational guides."""
     host = FastMCP(
         "Pulse Lite", version=__version__,
-        instructions="Start with pulse-lite://guides/bootstrap. Use pulse_next before starting work and again to confirm completion.",
+        instructions=(
+            "Start with pulse-lite://guides/bootstrap. Use pulse_next to start or resume a Task, then follow work.reporting. "
+            "Save checkpoints and verify Spec scenarios with pulse_report_progress. Call pulse_next again to confirm completion."
+        ),
         mask_error_details=True, strict_input_validation=False,
     )
     project_graph_locks: WeakValueDictionary[str, asyncio.Lock] = WeakValueDictionary()
@@ -423,8 +426,8 @@ def build_lite_mcp_host(
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
         ("pulse_read", "Read a board-scoped entity or guide. Card detail and context include spec_links with saved requirement and scenario IDs and the current revisions for link edits. Also supports history, allowed transitions, Spec evaluations, lineage, traceability, design system and Knowledge.", _read, True, False),
         ("pulse_list", "Discover boards granted to the credential or list work within a board in bounded pages.", _list, True, False),
-        ("pulse_next", "Get the next executable Task and its context, or resume or confirm work. For a planning Spec, follow validation_report.", next_progress, True, False),
-        ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
+        ("pulse_next", "Get executable work, work.resume and exact instructions in work.reporting. Check pending before completion and call again to confirm. For a planning Spec, follow validation_report.", next_progress, True, False),
+        ("pulse_report_progress", "Save a checkpoint, criterion results or Spec scenario proof. Copy the write revisions from pulse_next work.reporting. Read pulse-lite://guides/progress for examples.", report_progress, False, True),
         ("pulse_relation_save", "Manage precedence, Bug/Story relations and Task links. To attach a Task to a Spec child, use relation_type=link_task, operation=add, source=Task, target=child and spec_id. Read the Task with pulse_read profile=detail for spec_links.spec_revision, spec_edition and card_revision. Provide them as expected_revision, expected_edition and expected_card_revision, with a new request_id.", save_relation, False, True),
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),

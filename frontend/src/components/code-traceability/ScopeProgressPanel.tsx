@@ -65,6 +65,22 @@ function ProgressMetric({ label, unit, value }: { label: string; unit: string; v
   </div>;
 }
 
+function Checkpoint({ checkpoint }: { checkpoint: NonNullable<ScopeProgress['latest_checkpoint']> }) {
+  const source = checkpoint.source_state;
+  const files = checkpoint.progress.impact_delta?.files ?? [];
+  return <details className="rounded-lg border border-gray-200 p-3 dark:border-gray-700" open>
+    <summary className="cursor-pointer font-medium">Latest checkpoint</summary>
+    <p className="mt-1 text-xs">{checkpoint.actor_id} · {new Date(checkpoint.created_at).toLocaleString()}</p>
+    <p className="mt-2 whitespace-pre-wrap break-words">{checkpoint.summary}</p>
+    <p className="mt-2 whitespace-pre-wrap break-words"><strong>Remaining work</strong> · {checkpoint.remaining}</p>
+    <p className="mt-2 break-words"><strong>Recovery</strong> · {source.workspace_state} · {source.recoverability.replace(/_/g, ' ')}
+      {source.source_ref && ` · ${source.source_ref}`}{source.declared_revision && ` · ${source.declared_revision}`}</p>
+    {files.length > 0 && <ul className="mt-2 list-disc space-y-1 pl-4 break-words">
+      {files.map(file => <li key={`${file.repo}:${file.path}`}><code>{file.path}</code>{file.note && ` · ${file.note}`}</li>)}
+    </ul>}
+  </details>;
+}
+
 export function ScopeProgressPanel({ boardId, specId, cardId, revision, active = true }: {
   boardId: string; specId?: string; cardId?: string; revision?: number | string; active?: boolean;
 }) {
@@ -72,6 +88,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   const heading = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [refresh, setRefresh] = useState(0);
+  const [poll, setPoll] = useState(0);
   const scope = JSON.stringify([boardId, specId, cardId, revision, refresh]);
   const [page, setPage] = useState<{ scope: string; cursor: string; snapshot: string }>();
   const requestedPage = page?.scope === scope ? page : undefined;
@@ -86,6 +103,19 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
     if (active) window.addEventListener(READINESS_CHANGED, onChange);
     return () => window.removeEventListener(READINESS_CHANGED, onChange);
   }, [active]);
+
+  useEffect(() => {
+    if (!active || !specId || requestedPage) return;
+    const updateIfVisible = () => {
+      if (document.visibilityState === 'visible') setPoll(value => value + 1);
+    };
+    const timer = window.setInterval(updateIfVisible, 15000);
+    document.addEventListener('visibilitychange', updateIfVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', updateIfVisible);
+    };
+  }, [active, specId, requestedPage]);
 
   useEffect(() => {
     if (!active) return;
@@ -104,7 +134,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
       if (!controller.signal.aborted) setResult({ key, failed: true });
     });
     return () => controller.abort();
-  }, [active, api, boardId, cardId, key, requestedPage, specId]);
+  }, [active, api, boardId, cardId, key, poll, requestedPage, specId]);
 
   if (!active) return null;
   const board = value && 'specs' in value ? value : undefined;
@@ -129,10 +159,12 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
         {board && <p className="text-xs text-gray-600 dark:text-gray-400">
           Board revision {board.revision} · {board.total_specs} Specs in scope
         </p>}
-        <div className="grid gap-3 sm:grid-cols-2">
-          <ProgressMetric label="Implementation" unit="criteria completed" value={value.implementation} />
-          <ProgressMetric label="Validation" unit="scenarios passed" value={value.validation} />
+        <div className={`grid gap-3 ${subject?.verified ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+          <ProgressMetric label={subject ? 'Reported implementation' : 'Implementation'} unit="criteria completed" value={value.implementation} />
+          <ProgressMetric label={subject ? 'Scenario outcomes' : 'Validation'} unit="scenarios passed" value={value.validation} />
+          {subject?.verified && <ProgressMetric label="Accepted scenario evidence" unit="verified passes" value={subject.verified} />}
         </div>
+        {subject?.latest_checkpoint && <Checkpoint checkpoint={subject.latest_checkpoint} />}
         {value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
           Blocking items {value.blocking_count}
         </p>}
@@ -160,6 +192,15 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
               <p className="text-xs text-gray-600 dark:text-gray-400">
                 {kindLabels[item.kind]} · {statusLabels[item.status]}{item.blocking && ' · Blocks completion'}
               </p>
+              {item.reported_status && <p className="text-xs">
+                Reported {statusLabels[item.reported_status]}{item.reported_by && ` by ${item.reported_by}`}
+                {item.reported_at && ` · ${new Date(item.reported_at).toLocaleString()}`}
+              </p>}
+              {item.summary && <p className="whitespace-pre-wrap text-xs">{item.summary}</p>}
+              {item.kind === 'scenario' && <p className="text-xs">
+                {item.verification_status ? `Evidence ${item.verification_status}` : 'No accepted evidence'}
+                {item.verification_id && <code className="ml-2">{item.verification_id}</code>}
+              </p>}
               {item.reason && <p className="text-xs">{item.reason}</p>}
             </li>)}
           </ul>

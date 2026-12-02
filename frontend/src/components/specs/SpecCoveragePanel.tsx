@@ -260,10 +260,11 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       {canReadSummary && <Meter label="Planning coverage" value={planningValue}
         emptyLabel={state.loading ? 'Loading' : 'Unavailable'} description="Requirement, scenario and task links. This is not delivery proof." />}
       {canReadImplementation && <><Meter label="Implementation proof" value={persistedRatio(proof?.implementation)}
-        emptyLabel={proofEmpty} zeroLabel="Not applicable" description="Recorded implementation for applicable requirements." />
+        emptyLabel={proofEmpty} zeroLabel="Not applicable" description="Repository evidence bound to applicable requirements." />
       <Meter label="Verification proof" value={persistedRatio(proof?.verification)} emptyLabel={proofEmpty}
-        zeroLabel="Not applicable" description="Recorded verification for the delivered version." /></>}
+        zeroLabel="Not applicable" description="Accepted verification bound to the delivered implementation." /></>}
     </div>
+    {canReadImplementation && <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} />}
     {canReadSummary && <div aria-label="Planning freshness" className="text-xs">
       {state.loading && !data && <PulseLoader label="Loading coverage…" size="sm" />}
       {data && <p role="status">{state.previous ? 'Previous planning data' : 'Planning data is current'}{state.loading ? ' · Updating' : ''}</p>}
@@ -310,7 +311,6 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       <AccessibleTabList idBase={tabId} ariaLabel="Coverage details" variant="secondary"
         items={availableViews.map(([id, label]) => ({ id, label }))} value={activeView} onValueChange={setView} />
       {canReadImplementation && activeView === 'implementation' && <AccessibleTabPanel idBase={tabId} tabId="implementation" value={activeView}>
-        <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} />
         <DeliveryEvidenceDetails boardId={boardId} specId={specId} revision={readRevision} canManageTaskRequirements={canManageTaskRequirements}
           externalRead={{ projection: projection && freshness ? { ...projection, projection: { ...projection.projection, freshness } } : undefined,
             loading: readiness.loading, error: readiness.error || pageError?.message, onChanged: () => setLocalRevision(value => value + 1) }}

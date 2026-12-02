@@ -22,6 +22,8 @@ from core.domain.realm import RealmScope
 from core.ports.authentication import Principal
 from core.ports.permission_policy import registered_permission_flags
 from core.ports.relational_application import register_relational_application_adapter
+from core.ports.test_evidence import register_test_evidence_write_verifier, register_test_verification_report_issuer
+from core.ports.verification_currentness import register_verification_reservation_port
 from core.services.checklist import ChecklistService
 from pulse_lite.adapters.composition import configure_community_kg_registry
 from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
@@ -37,6 +39,10 @@ from pulse_lite.adapters.sqlalchemy_models import (
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationReservationPort
+from pulse_lite.adapters.test_evidence import (
+    CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier, CommunityTestVerificationReportIssuer,
+)
 from pulse_lite.api import allowed_transitions as transitions_api
 from pulse_lite.api import boards as boards_api
 from pulse_lite.api import cards as cards_api, ideations as ideations_api, refinements as refinements_api, specs as specs_api
@@ -46,6 +52,7 @@ from pulse_lite.inbound import lite_mcp_transition
 
 from test_lite_mcp_spec_children import _draft_spec
 from test_spec_planning_lint_parity import _record_lint, _validation_payload, decomposition_payload
+from verification_report_fixtures import report as verification_report
 
 
 async def _record_subject(session, *, board, kind, identity, change):
@@ -70,7 +77,12 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
     register_relational_application_adapter(
         CommunityRelationalApplicationAdapter(enable_lite_progress_completion=True),
     )
+    ledger = CommunityEvidenceLedger(evidence_root=tmp_path / "test-evidence")
+    register_verification_reservation_port(CommunityVerificationReservationPort(factory))
+    register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=ledger))
+    register_test_verification_report_issuer(CommunityTestVerificationReportIssuer(ledger=ledger))
     permissions = [
+        "test_scenario.interact_in.draft", "test_scenario.interact_in.ready", "test_scenario.interact_in.passed",
         "board.read", "card.entity.read", "spec.entity.read", "card.entity.manage_dependencies",
         "card.entity.context_read", "card.tests.read", "spec.tests.read", "spec.rules.read",
         "spec.contracts.read", "spec.integration_requirements.read", "spec.observability_requirements.read",
@@ -100,7 +112,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "auto_validate": True, "require_spec_validation": False,
     }
     scenario = {"id": "scenario", "title": "Verify behavior", "given": "An item",
-                "when": "It changes", "then": "It is saved", "linked_criteria": ["result"], "linked_task_ids": ["task"]}
+                "when": "It changes", "then": "It is saved", "linked_criteria": ["result"], "linked_task_ids": ["task"],
+                "verification_method": "inspection"}
     app = FastAPI()
 
     async def resolve_actor(board_id):
@@ -293,7 +306,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                               if edge["to_status"] == "in_progress")
             assert start_edge["blocked_reason"].startswith("spec_validation_gate_required:")
             assert "validate_spec" in review_guide["next_actions"]
-            assert planned_task["work"]["criteria"] == [{"id": "ac-plan", "text": "The result is visible"}]
+            assert planned_task["work"]["criteria"] == [{"id": "ac-plan", "text": "The result is visible", "status": "pending"}]
             assert [item["id"] for item in planned_task["work"]["scenarios"]] == ["scenario-plan"]
 
             missing_review = await transition("spec", "ready-to-start", "start", "start-without-review", revision)
@@ -591,6 +604,21 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                        for item in before["pending"])
             blocked = await transition("task", "task", "complete", "incomplete", before["transition_revision"])
             assert blocked.structuredContent["error"]["details"]["reason"] == "scope_progress_incomplete"
+            pause_blocked = await transition("task", "task", "block", "missing-checkpoint", before["transition_revision"])
+            assert pause_blocked.isError
+            assert pause_blocked.structuredContent["error"]["details"]["reason"] == "card_checkpoint_required"
+            assert before["work"]["reporting"]["arguments"]["expected_revision"] == before["revision"]
+            checkpoint = {
+                "material_change": "unknown",
+                "source_state": {"workspace_state": "dirty", "recoverability": "external_workspace"},
+                "impact_delta": {"files": [{"repo": "community", "path": "src/save.py",
+                                            "change_kind": "modified", "note": "Implement save"}]},
+                "remaining": "Resume in save-worktree and run the inspection.",
+            }
+            saved = await report("task", "task", "first-checkpoint", summary="Added save validation.", checkpoint=checkpoint)
+            checkpoint_id = saved["committed_results"]["checkpoint_id"]
+            assert saved["next"]["work"]["resume"]["latest_checkpoint"]["id"] == checkpoint_id
+            before = saved["next"]
             held, concurrent_replay = await asyncio.gather(
                 transition("task", "task", "block", "hold", before["transition_revision"]),
                 transition("task", "task", "block", "hold", before["transition_revision"]),
@@ -604,6 +632,11 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert not resumed.isError, resumed.content
             assert resumed.structuredContent["state"] == "in_progress"
             assert resumed.structuredContent["revision"] != before["transition_revision"]
+            resumed_work = (await guide("task", "task"))["work"]
+            assert resumed_work["resume"]["latest_checkpoint"]["remaining"] == checkpoint["remaining"]
+            assert resumed_work["resume"]["accumulated_impact"]["files"][0]["path"] == "src/save.py"
+            checkpoint_view = await rest.get("/boards/work/specs/spec/scope-progress", params={"card_id": "task"})
+            assert checkpoint_view.json()["latest_checkpoint"]["id"] == checkpoint_id
             assert (await transition("task", "task", "block", "hold", before["transition_revision"])).structuredContent == held.structuredContent
             agents["work"] = ActorContext(
                 "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local", permissions=["board.read"],
@@ -764,6 +797,34 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             await move("card", "task", failure="scenario_stale")
             await report("bug", "bug", "current-pass",
                          scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 2}])
+            await move("card", "task", failure="scenario_evidence_required")
+            without_proof = await rest.get("/boards/work/specs/spec/scope-progress", params={"card_id": "task"})
+            assert without_proof.json()["validation"]["completed"] == 1
+            assert without_proof.json()["verified"]["completed"] == 0
+            await report("bug", "bug", "repair-checkpoint", summary="Corrected save behavior.", checkpoint=checkpoint)
+            proof = verification_report()
+            proof["observed_at"] = datetime.now(timezone.utc).isoformat()
+            proof["observations"][0]["criterion_id"] = "result"
+            verified = await report("bug", "bug", "verify-current-pass",
+                scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 2,
+                                   "verification": {"report": proof}}])
+            evidence_id = verified["committed_results"]["scenarios"][0]["verification_id"]
+            assert verified["next"]["metrics"]["verified"]["completed"] == 1
+            assert verified["next"]["work"]["scenarios"][0]["verification_id"] == evidence_id
+            with_proof = await rest.get("/boards/work/specs/spec/scope-progress", params={"card_id": "task"})
+            assert with_proof.json()["verified"]["completed"] == 1
+            assert next(item for item in with_proof.json()["items"] if item["id"] == "scenario")["verification_id"] == evidence_id
+            await report("task", "task", "later-change", summary="Adjusted validation message.", checkpoint=checkpoint)
+            await move("card", "task", failure="scenario_evidence_required")
+            later = await guide("task", "task")
+            assert later["metrics"]["verified"]["completed"] == 0
+            assert later["work"]["scenarios"][0]["verification_status"] == "stale"
+            proof["report_id"] = "report-after-change"
+            proof["observed_at"] = datetime.now(timezone.utc).isoformat()
+            reread = await report("bug", "bug", "reverify-current-pass",
+                scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 2,
+                                   "verification": {"report": proof}}])
+            assert reread["next"]["metrics"]["verified"]["completed"] == 1
             await move("card", "task")
             await move("card", "test")
             assert (await bug_completion_preview())["blocked_reason"] is None
@@ -805,7 +866,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert done_spec.structuredContent["revision"] == (await guide("spec", "spec"))["transition_revision"]
 
         async with factory() as session:
-            assert await session.scalar(select(CardDeliveryEvidenceRecordRow.id)) is None
+            assert set(await session.scalars(select(CardDeliveryEvidenceRecordRow.id))) >= {checkpoint_id}
             for identity in ("task", "test", "bug", "unplanned"):
                 card = await session.get(Card, identity)
                 assert card.status == CardStatus.DONE and not card.conclusions

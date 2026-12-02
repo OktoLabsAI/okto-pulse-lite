@@ -4,6 +4,7 @@ from datetime import timezone
 
 from core.application.lite_scope_progress import LiteCompletion as LiteCompletion
 from core.application.lite_scope_progress import evaluate_completion as evaluate_completion
+from core.domain.delivery_assessment import resolve_delivery_gate_policy
 from core.ports.relational_application import (
     RelationalApplicationAdapterMissing,
     require_relational_application_adapter,
@@ -30,6 +31,23 @@ async def require_lite_completion(store, *, spec, board, card=None) -> None:
     blockers = evaluate_completion(progress, scope, spec=spec, board=board, card=card).blockers
     if blockers:
         raise _completion_error(spec, card, "scope_progress_incomplete", blockers)
+
+
+async def require_lite_pause_checkpoint(store, *, board, card) -> None:
+    if (store is None or not card.spec_id
+            or getattr(card.card_type, "value", card.card_type) not in {"normal", "bug"}
+            or resolve_delivery_gate_policy(getattr(board, "settings", None)) != "blocking"):
+        return
+    scope = await store.authored_scope(board_id=card.board_id, spec_id=card.spec_id)
+    if scope is not None and card.id not in scope.checkpoint_card_ids:
+        raise GateContractError(
+            code="card_checkpoint_required",
+            message="Save a progress checkpoint before moving this Task to On Hold.",
+            gate_type="scope_progress", entity_type="card", entity_id=card.id,
+            blocked_transition="on_hold", required_tool="pulse_report_progress",
+            next_action={"tool": "pulse_report_progress", "card_id": card.id},
+            enforcement_mode="blocking", enforcement_active=True, would_block_done=True,
+        )
 
 
 async def lite_bug_regression_ready(store, *, bug, spec, origin, require_passed: bool) -> bool:

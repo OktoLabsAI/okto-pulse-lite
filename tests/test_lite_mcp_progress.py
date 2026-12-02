@@ -237,7 +237,10 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert view["spec_revision"] == spec.structuredContent["spec_revision"]
             assert [(item["id"], item["status"]) for item in view["items"]] == [
                 ("criterion", "done"), ("unowned", "unassigned"), ("shared", "passed"),
+                ("card:task:checkpoint", "pending"),
             ]
+            assert view["verified"]["completed"] == 0
+            assert next(item for item in view["items"] if item["id"] == "shared")["blocking"]
             first = (await rest_client.get(scope_path, params={"limit": 1})).json()
             second_page = (await rest_client.get(scope_path, params={
                 "cursor": first["next_cursor"], "limit": 1,

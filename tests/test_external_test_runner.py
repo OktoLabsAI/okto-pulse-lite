@@ -72,6 +72,10 @@ def verify(ledger, request, evidence):
 @pytest.mark.asyncio
 async def test_real_external_run_receipt_and_typed_roundtrip(tmp_path, project):
     ledger, issuer, request = setup(tmp_path, project)
+    refs, truncated = await issuer.scoped_runner_refs(board_id="board", spec_id="spec", scenario_ids={"scenario", "other"})
+    assert refs == {"scenario": [{"runner_ref": "example", "source_ref": "source-example"}]}
+    assert not truncated
+    assert await issuer.scoped_runner_refs(board_id="foreign", spec_id="spec", scenario_ids={"scenario"}) == ({}, False)
     # Uncommitted local failures are not mixed into an immutable revision.
     (project[0] / "test_example.py").write_text("raise RuntimeError('dirty workspace')")
     result = await issuer.execute(request)

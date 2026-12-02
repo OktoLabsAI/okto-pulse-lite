@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import ctypes
 import errno
+import asyncio
 import hashlib
 import hmac
 import inspect
@@ -1922,6 +1923,13 @@ class CommunityTestEvidenceExecutionIssuer:
         self._ledger = ledger
         self._executor = executor
         self._environment = environment
+
+    async def scoped_runner_refs(self, *, board_id, spec_id, scenario_ids):
+        from .external_test_runner import scoped_runner_refs
+
+        return await asyncio.to_thread(
+            scoped_runner_refs, self._ledger, board_id=board_id, spec_id=spec_id, scenario_ids=scenario_ids,
+        )
 
     async def execute(
         self, request: TestEvidenceExecutionRequest

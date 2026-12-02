@@ -48,6 +48,8 @@ class OperationalVerificationOutcome:
     status: str
     recorded_at: datetime | None
     observed_at: datetime | None
+    accepted_result_id: str | None = None
+    sources: tuple[tuple[str, str], ...] = ()
 
 
 def _where(model, scope):
@@ -457,7 +459,8 @@ class CommunityVerificationCurrentnessStore:
                 status = accepted.result.outcome
                 summaries.setdefault(state.spec_id, {})[state.scenario_id] = OperationalVerificationOutcome(
                     context.scenario_sha256, status if status in {"passed", "failed"} else "blocked",
-                    recorded_at, observed_at,
+                    recorded_at, observed_at, accepted.accepted_result_id,
+                    tuple((item.source_ref, item.revision) for item in accepted.result.basis.sources),
                 )
         finally:
             await rows.close()

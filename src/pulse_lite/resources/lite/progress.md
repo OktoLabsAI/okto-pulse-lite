@@ -1,21 +1,128 @@
 # Progress
 
-Report implementation and validation independently. A completed criterion
-counts toward implementation. A current passed scenario counts toward
-validation. Failed, blocked, stale and unrun scenarios stay pending. A
-shared scenario counts once in the Spec, even when several Cards link to it.
-A scope change can change either denominator while preserving prior results.
+Call `pulse_next` for the Spec to pick executable work. Call it for the
+Task or Bug before starting or resuming. `work` contains prerequisites,
+requirements, decisions, criteria and Spec scenarios. `work.resume` shows the
+latest checkpoint, outstanding work, recovery information and accumulated
+file impact. Check that the workspace or revision is accessible before
+continuing. After every report, use `next` to see the current pending items.
 
-Use `pulse_report_progress` with the expected revision, request ID and
-explicit criterion or scenario results. Reuse the request ID for retries of
-the same payload.
+## Save work you can resume
 
-Call `pulse_next` for the specific Card or Spec before starting work. In
-planning, address the reported missing links and admission gates. Use the
-`source_ref` IDs to open the affected items. On an in-progress Spec,
-`next_work` identifies a Task you can start or continue with its context. For Task links, use
-`pulse_relation_save` with `relation_type=link_task`, `operation=add`, and select the requirement
-the Task implements. Run scenarios and record results during execution.
+Use `pulse_report_progress` while the Task is in progress. Save a checkpoint
+after a meaningful change and before pausing, handing off or completing.
+Use `summary` for what changed and why. Use `checkpoint.remaining` for what
+remains, blockers and the next action. Use `impact_delta.files` for the
+repository-relative path, change and purpose of each affected file.
+
+Copy `work.reporting.arguments` from the latest `pulse_next`. Add a unique
+`request_id`. Reuse it only to retry the same payload. In both examples below,
+replace IDs and revisions with the actual values from the current response.
+
+```json
+{
+  "board_id": "board-a",
+  "card_id": "task-a",
+  "expected_revision": 7,
+  "expected_spec_revision": 12,
+  "request_id": "task-a-checkpoint-1",
+  "summary": "Implemented the item save handler and its validation.",
+  "checkpoint": {
+    "material_change": "unknown",
+    "source_state": {"workspace_state": "dirty", "recoverability": "external_workspace"},
+    "impact_delta": {
+      "files": [{"repo": "community", "path": "src/items/save.py", "change_kind": "modified", "note": "Rejects an empty item name before saving."}]
+    },
+    "remaining": "Continue in the items-save worktree. Run the empty-name scenario and check the success response."
+  },
+  "criterion_results": [{"criterion_id": "criterion-a", "status": "done", "summary": "Input validation is implemented."}]
+}
+```
+
+Use `material_change: "none"` if you only report remaining work and made no
+code or target changes. Use `"targets"` with the affected registered
+`target_ids`, or `"source"` with a registered `source_ref`. If the change
+scope is unknown or no source is registered, use `"unknown"` and list known
+files. For a clean commit with a registered source, supply `source_ref`,
+`declared_revision`, `workspace_state: "clean"` and
+`recoverability: "declared_commit"`. Otherwise, state where to recover the
+workspace, patch or branch in `remaining`. If there is no remaining work,
+say so explicitly. For criterion results, use `done`, `pending` or `blocked`.
+
+## Verify scenarios on the Spec
+
+Save material changes first. Run verification on the saved work, since a
+new material checkpoint makes earlier evidence stale. Use the scenario ID, linked criteria and `verification_method` shown in
+`work.scenarios`. Use the reporting call again with fresh revisions.
+`validated_revision` is the same as `expected_spec_revision`.
+Only report `passed` or `failed` with actual observations. If you cannot
+run the verification, send `blocked` or `not_run` with `notes` stating
+what is needed. A declared outcome is tracked separately from accepted
+evidence. A blocking delivery policy requires current passing evidence.
+
+For `automated_test`, use `verification.manifest_ref` if you have a
+registered manifest, or `verification.inline_replay`. For a product outside
+Pulse, the latter takes `{"runner_ref":"installed-runner","revision":"full-commit-sha"}`
+using a runner from the scenario's `external_runners`. Use its `runner_ref`
+and the current product commit. Commands are configured on the installation. When the runner is missing, report the scenario as blocked
+and name the runner or environment needed. For the local Pulse API, the
+inline replay accepts `description` and `steps`. Each step takes `name`,
+a local API `path`, `expected_status`, and `assertions` with `name`,
+`kind` (`json_equals` with a JSON field `path`, or `body_contains`) and
+`expected`.
+
+Here is a complete example for an `inspection` scenario. Replace the sample
+timestamps, hashes, references and observations with real findings from the
+current implementation.
+
+```json
+{
+  "board_id": "board-a",
+  "card_id": "task-a",
+  "expected_revision": 8,
+  "expected_spec_revision": 12,
+  "request_id": "task-a-inspection-1",
+  "scenario_results": [{
+    "scenario_id": "scenario-a",
+    "status": "passed",
+    "validated_revision": 12,
+    "notes": "Inspected validation on the committed revision.",
+    "verification": {"report": {
+      "schema_version": "verification-report/v1",
+      "method": "inspection",
+      "report_id": "task-a-inspection-1",
+      "observed_at": "2026-01-20T10:00:00Z",
+      "sources": [{"reference": "src/items/save.py", "revision": "actual-commit", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],
+      "inspection_procedure": {"reference": "docs/item-save-review.md", "revision": "actual-commit", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+      "observations": [{"observation_id": "empty-name", "criterion_id": "criterion-a", "observation_ref": "src/items/save.py#validate_name", "expected": "Reject an empty item name.", "observed": "Validation returns an error before the write.", "outcome": "passed"}],
+      "conclusion": "The handler rejects the invalid item.",
+      "result": "passed"
+    }}
+  }]
+}
+```
+
+For `demonstration`, supply versioned `procedure` and `environment`
+in place of `inspection_procedure`. For `static_analysis`, supply
+`tool_name`, `tool_version`, versioned `rules` and `configuration`,
+`analyzed_scope` and `findings`. The tool input schema lists the exact
+fields. Each report must cover all criteria linked to the scenario.
+Use `committed_results.scenarios[].verification_id` to identify accepted
+evidence. Check `next.pending` for the exact item and any remaining reason.
+
+## Confirm completion
+
+When `completion.state` is `ready` and `next_actions` includes
+`transition:done`, call `pulse_transition` with `action: "complete"`,
+the Task's `entity_ref`, the returned `transition_revision` as
+`expected_revision` and a new `request_id`. Follow any separate review
+transition shown by the board. Then call `pulse_next` for the Task again.
+Report the work as finished only when `lifecycle` is `done` and
+`completion.state` is `confirmed`. A historical Done record can still show
+missing proof. Use the pending items to explain what is missing before
+reopening it or adding a corrective Bug.
+
+## Repair a missing link
 
 For a Task-to-requirement link, read the Task with `pulse_read`,
 `target_type: "card"`, `profile: "detail"`. Use these values from
@@ -49,12 +156,3 @@ For `link_business_rule_to_requirement`, follow the
 [Specification guide](pulse-lite://guides/specification) to edit the rule with
 `pulse_requirement_save`. Read the Task again after a link conflict. Rerun
 `pulse_next` for the Spec after repairing a reported link.
-
-After implementation and tests, call `pulse_next` again. Follow the blocking
-items and recheck after resolving them. When `completion.state` is `ready` and
-`next_actions` includes `transition:done`, call `pulse_transition` with
-`action=complete` and the current `transition_revision` as `expected_revision`.
-If the workflow uses separate validation, follow the indicated transition
-and wait for validation. Then call `pulse_next` again. Report the work as
-finished only when `lifecycle` is `done` and `completion.state` is `confirmed`.
-A cancelled target is closed without completion.

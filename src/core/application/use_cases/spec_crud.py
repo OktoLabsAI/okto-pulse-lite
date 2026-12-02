@@ -1098,12 +1098,7 @@ class SetTestScenarioStatusResult:
 
 
 class SetTestScenarioStatusUseCase:
-    """Scoped operational status mutation for ONE test scenario (write). Delegates
-    to ``SpecService.set_test_scenario_status`` (SQL inline + narrow
-    persist+commit live there) and does NOT commit through the UoW — the service
-    commits its narrow update itself, exactly as the legacy endpoint relied on.
-    ``StatusNotMutableError`` (→ 409) and ``ValueError``
-    (``scenario_not_found`` → 404, otherwise → 422) propagate for the adapter."""
+    """Authorize and publish a single scenario observation."""
 
     async def execute(
         self,
@@ -1111,6 +1106,7 @@ class SetTestScenarioStatusUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> SetTestScenarioStatusResult:
         from core.services.test_scenario_lifecycle import (
             VALID_SCENARIO_STATUSES,
@@ -1173,6 +1169,7 @@ class SetTestScenarioStatusUseCase:
             command.status,
             command.evidence,
             actor_kind=actor.actor_kind,
+            **({} if commit_changes else {"commit_changes": False}),
         )
         return SetTestScenarioStatusResult(result)
 

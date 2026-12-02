@@ -13,5 +13,8 @@ when a decision needs clarification. The Discovery guide contains an example.
 Example: call `pulse_next` with
 `{"board_id":"board-1","target_type":"spec","target_id":"spec-1","limit":10}`.
 Use the returned policy and blockers to choose the next change. Carry the
-current revision into an update. Before reporting the work finished, call
+current revision into an update. For an executable Task, use its
+`work.reporting` for the exact progress arguments and `work.resume` on
+resumption. Record checkpoints and Spec scenario evidence with
+`pulse_report_progress`. Before reporting the work finished, call
 `pulse_next` for your target and verify `completion.state` is `confirmed`.

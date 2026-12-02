@@ -11,6 +11,12 @@ export interface ScopeProgressItem {
   status: 'done' | 'pending' | 'blocked' | 'unassigned' | 'ambiguous' | 'passed' | 'failed' | 'not_run' | 'stale';
   blocking: boolean;
   reason: string | null;
+  reported_status?: ScopeProgressItem['status'] | null;
+  reported_by?: string | null;
+  reported_at?: string | null;
+  summary?: string | null;
+  verification_status?: 'passed' | 'failed' | 'stale' | null;
+  verification_id?: string | null;
 }
 
 export interface ScopeProgressGate {
@@ -40,6 +46,15 @@ export interface ScopeProgress {
   validation: ScopeProgressMetric;
   blocking_count: number;
   completion_gate?: ScopeProgressGate | null;
+  verified?: ScopeProgressMetric;
+  latest_checkpoint?: {
+    summary: string;
+    remaining: string;
+    created_at: string;
+    actor_id: string;
+    source_state: { workspace_state: string; recoverability: string; source_ref?: string; declared_revision?: string };
+    progress: { impact_delta?: { files?: { repo: string; path: string; note?: string }[] } | null };
+  } | null;
   snapshot_id: string;
   items: ScopeProgressItem[];
   next_cursor: string | null;

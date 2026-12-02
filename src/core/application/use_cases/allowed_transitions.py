@@ -1188,9 +1188,9 @@ class ListAllowedTransitionsUseCase:
             )
             dependency_blockers_truncated = dependency_readiness.blockers_truncated
         pending_scenarios: list[PendingScenario] = []
-        from core.services.lite_completion import completion_store, require_lite_completion
+        from core.services.lite_completion import completion_store, require_lite_completion, require_lite_pause_checkpoint
 
-        lite = completion_store(services.cards.db) if target == CardStatus.DONE and spec is not None else None
+        lite = completion_store(services.cards.db) if spec is not None else None
         if (
             target == CardStatus.DONE
             and card_type == CardType.TEST
@@ -1343,6 +1343,11 @@ class ListAllowedTransitionsUseCase:
                     "dependencies_incomplete: complete blocking dependencies "
                     f"first ({', '.join(blocking)})."
                 )
+        if old_status == CardStatus.IN_PROGRESS and target == CardStatus.ON_HOLD:
+            try:
+                await require_lite_pause_checkpoint(lite, board=board, card=card)
+            except ValueError as exc:
+                return self._exception_reason(exc)
         if target == CardStatus.DONE:
             try:
                 await services.cards._validate_cognitive_done(

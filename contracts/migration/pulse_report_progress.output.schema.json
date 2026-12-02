@@ -24,6 +24,9 @@
             "summary": {
               "type": "string",
               "minLength": 1
+            },
+            "checkpoint_id": {
+              "type": "string"
             }
           },
           "additionalProperties": false,
@@ -133,6 +136,9 @@
                 },
                 "validation": {
                   "$ref": "#/$defs/LiteMetric"
+                },
+                "verified": {
+                  "$ref": "#/$defs/LiteMetric"
                 }
               },
               "additionalProperties": false,
@@ -209,17 +215,161 @@
                 "criteria": {
                   "type": "array",
                   "items": {
-                    "type": "object"
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "description": "Current implementation outcome for this criterion."
+                      },
+                      "reported_status": {
+                        "type": "string",
+                        "description": "Latest reported criterion outcome."
+                      }
+                    }
                   }
                 },
                 "scenarios": {
                   "type": "array",
                   "items": {
-                    "type": "object"
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "description": "Current scenario outcome."
+                      },
+                      "reported_status": {
+                        "type": "string",
+                        "description": "Most recent declared scenario outcome."
+                      },
+                      "verification_method": {
+                        "type": "string"
+                      },
+                      "verification_status": {
+                        "type": "string",
+                        "description": "Status of accepted evidence for the current work, when available."
+                      },
+                      "verification_id": {
+                        "type": "string"
+                      },
+                      "external_runners": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "runner_ref": {
+                              "type": "string"
+                            },
+                            "source_ref": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "runner_ref",
+                            "source_ref"
+                          ]
+                        },
+                        "maxItems": 10
+                      },
+                      "external_runners_truncated": {
+                        "type": "boolean"
+                      }
+                    }
                   }
+                },
+                "reporting": {
+                  "type": "object",
+                  "properties": {
+                    "tool": {
+                      "const": "pulse_report_progress"
+                    },
+                    "arguments": {
+                      "type": "object",
+                      "properties": {
+                        "board_id": {
+                          "type": "string"
+                        },
+                        "card_id": {
+                          "type": "string"
+                        },
+                        "expected_revision": {
+                          "type": "integer"
+                        },
+                        "expected_spec_revision": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "board_id",
+                        "card_id",
+                        "expected_revision",
+                        "expected_spec_revision"
+                      ]
+                    },
+                    "request_id": {
+                      "type": "string"
+                    },
+                    "checkpoint": {
+                      "type": "string"
+                    },
+                    "verification": {
+                      "type": "string"
+                    },
+                    "finish": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "tool",
+                    "arguments",
+                    "request_id",
+                    "checkpoint",
+                    "verification",
+                    "finish"
+                  ]
+                },
+                "resume": {
+                  "type": "object",
+                  "properties": {
+                    "latest_checkpoint": {
+                      "type": "object",
+                      "properties": {
+                        "progress": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "summary",
+                        "remaining",
+                        "progress"
+                      ]
+                    },
+                    "accumulated_impact": {
+                      "type": "object"
+                    },
+                    "recovery": {
+                      "type": "object"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "latest_checkpoint",
+                    "accumulated_impact",
+                    "recovery"
+                  ]
                 }
               },
               "description": "Prerequisites, requirements, decisions and expected results for this Task."
+            },
+            "spec_id": {
+              "type": "string"
+            },
+            "spec_edition": {
+              "type": "integer",
+              "minimum": 1
             }
           },
           "additionalProperties": false,
@@ -1240,6 +1390,9 @@
         },
         "evidence": {
           "$ref": "#/$defs/TestScenarioEvidence"
+        },
+        "verification_id": {
+          "type": "string"
         }
       },
       "additionalProperties": false,

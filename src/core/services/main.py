@@ -6444,10 +6444,12 @@ class CardService:
         if not card:
             return None
 
-        from core.services.lite_completion import completion_store
+        from core.services.lite_completion import completion_store, require_lite_pause_checkpoint
 
-        lite_delivery = bool(card.spec_id and completion_store(self.db) is not None)
-        if data.status == CardStatus.DONE and card.spec_id and (
+        lite = completion_store(self.db) if card.spec_id else None
+        lite_delivery = lite is not None
+        pausing_execution = data.status == CardStatus.ON_HOLD and card.status == CardStatus.IN_PROGRESS
+        if (data.status == CardStatus.DONE or (lite_delivery and pausing_execution)) and card.spec_id and (
             lite_delivery or str(getattr(card.card_type, "value", card.card_type or "normal")) in {"normal", "bug"}
         ):
             # Serialize completion with delivery/source mutations before reading
@@ -6564,6 +6566,9 @@ class CardService:
         # Load board settings for governance
         board = await _application_get(self.db, "board", card.board_id)
         board_settings = board.settings or {} if board else {}
+
+        if old_status == CardStatus.IN_PROGRESS and data.status == CardStatus.ON_HOLD:
+            await require_lite_pause_checkpoint(lite, board=board, card=card)
 
         if data.status is CardStatus.DONE:
             await self.validate_completion_references(card, board)
@@ -10064,6 +10069,7 @@ class SpecService:
         evidence: dict | None = None,
         *,
         actor_kind: str = "unknown",
+        commit_changes: bool = True,
     ) -> dict:
         """Scoped operational status mutation for ONE test scenario (spec
         6f1e75bf, FR4/FR6) â€” the single helper shared by the MCP status tool and
@@ -10211,7 +10217,8 @@ class SpecService:
                 if publication.replayed:
                     # Release the fence and incidental policy bookkeeping.
                     # An exact replay changes no authority or audit.
-                    await get_application_persistence_port().rollback(self.db)
+                    if commit_changes:
+                        await get_application_persistence_port().rollback(self.db)
                     return {"scenario_id": scenario_id, "old_status": existing_status, "new_status": existing_status,
                         "evidence_provided": True, "evidence_gate_skipped": skip,
                         "evidence_verification_status": evidence_verification_status,
@@ -10250,9 +10257,11 @@ class SpecService:
             await _application_add(self.db, _new_application_record("activity_log", board_id=spec.board_id,
                 action="test_scenario_result_accepted" if publication else "test_scenario_status_changed",
                 actor_type=actor_kind, actor_id=user_id, actor_name=user_id, details=details))
-            await _application_commit(self.db)
+            if commit_changes:
+                await _application_commit(self.db)
         except BaseException:
-            await get_application_persistence_port().rollback(self.db)
+            if commit_changes:
+                await get_application_persistence_port().rollback(self.db)
             raise
 
         logger = logging.getLogger("okto_pulse.spec.test_scenario")

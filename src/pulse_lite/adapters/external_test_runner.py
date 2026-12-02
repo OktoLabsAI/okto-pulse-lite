@@ -9,6 +9,7 @@ Git snapshot provides reproducibility, not an OS security sandbox.
 import asyncio
 from datetime import datetime, timezone
 import io
+from itertools import islice
 import hashlib
 import json
 import os
@@ -279,6 +280,35 @@ def _observe(profile, revision):
                          observed={**result, "exit_code": code}, status="passed" if passed else "failed")
         return ProductExecutionObservation(secrets.token_hex(16), "passed" if passed else "failed",
                                            (assertion,), datetime.now(timezone.utc).isoformat())
+
+
+def scoped_runner_refs(ledger, *, board_id, spec_id, scenario_ids):
+    """Publish runner names only for the authorized board, Spec and scenarios."""
+    root = profile_root(ledger)
+    refs = {}
+    try:
+        _assert_no_reparse_chain(root, allow_missing=True)
+        if not root.is_dir():
+            return refs, False
+        paths = list(islice(root.glob("*.json"), 257))
+    except (ValueError, OSError):
+        return refs, True
+    for path in paths[:256]:
+        try:
+            canonical = _profile_path(root, path.stem)
+            raw = _read_regular_file_secure(canonical, max_bytes=16384,
+                missing_code="external_test.runner_not_registered", invalid_code="external_test.profile_invalid")
+            profile = _decode_manifest_json(raw, source="local runner profile")
+            if not isinstance(profile, dict) or profile.get("board_id") != board_id or profile.get("spec_id") != spec_id:
+                continue
+            scenario_id = profile.get("scenario_id")
+            if not isinstance(scenario_id, str) or scenario_id not in scenario_ids:
+                continue
+            _validate_profile(profile)
+        except (ValueError, OSError):
+            continue
+        refs.setdefault(scenario_id, []).append({"runner_ref": canonical.stem, "source_ref": profile["source_ref"]})
+    return refs, len(paths) > 256
 
 
 async def execute_external_request(request, *, ledger, scope, status, actor_id, environment,

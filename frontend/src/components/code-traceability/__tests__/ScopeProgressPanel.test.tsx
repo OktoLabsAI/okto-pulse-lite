@@ -66,3 +66,30 @@ it('keeps focus in the panel when navigating between progress pages', async () =
   await screen.findByRole('button', { name: 'Next items' });
   expect(heading).toHaveFocus();
 });
+
+it('shows recoverable work and distinguishes a reported pass from accepted evidence', async () => {
+  const passed = { completed: 1, total: 1, percent: 100 } as const;
+  const response: ScopeProgress = {
+    board_id: 'b', spec_id: 's', card_id: 'c', revision: 5, spec_revision: 2, lifecycle: 'in_progress',
+    implementation: passed, validation: passed, verified: { completed: 0, total: 1, percent: 0 },
+    blocking_count: 1, snapshot_id: 'current', next_cursor: null,
+    items: [{ kind: 'scenario', id: 'scenario', label: 'Save the item', status: 'passed',
+      reported_status: 'passed', reported_by: 'agent', blocking: true, reason: 'Run the scenario with proof.' }],
+    latest_checkpoint: {
+      summary: 'Added server-side validation', remaining: 'Run the save scenario', actor_id: 'agent',
+      created_at: '2026-01-20T10:00:00Z',
+      source_state: { workspace_state: 'dirty', recoverability: 'external_workspace' },
+      progress: { impact_delta: { files: [{ repo: 'community', path: 'src/save.py', note: 'Validate the name' }] } },
+    },
+  };
+  api.getScopeProgress.mockResolvedValue(response);
+  render(<ScopeProgressPanel boardId="b" specId="s" cardId="c" />);
+
+  expect(await screen.findByText('Added server-side validation')).toBeVisible();
+  expect(screen.getByText('src/save.py')).toBeVisible();
+  expect(screen.getByRole('progressbar', { name: 'Accepted scenario evidence' })).toHaveValue(0);
+  fireEvent.click(screen.getByText('Criteria and scenarios'));
+  expect(screen.getByText('Reported Passed by agent')).toBeVisible();
+  expect(screen.getByText('No accepted evidence')).toBeVisible();
+  expect(screen.getByText('Run the scenario with proof.')).toBeVisible();
+});

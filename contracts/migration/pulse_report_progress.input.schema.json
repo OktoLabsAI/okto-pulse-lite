@@ -22,15 +22,18 @@
     },
     "expected_revision": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "description": "Copy work.reporting.arguments.expected_revision from the latest pulse_next response."
     },
     "summary": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "What changed and why. Required when saving a checkpoint."
     },
     "expected_spec_revision": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "description": "Copy work.reporting.arguments.expected_spec_revision from the latest pulse_next response."
     },
     "criterion_results": {
       "type": "array",
@@ -47,6 +50,10 @@
       },
       "minItems": 1,
       "maxItems": 100
+    },
+    "checkpoint": {
+      "$ref": "#/$defs/DeliveryProgress",
+      "description": "While the Task is in progress, save source recovery, changed files and remaining work. Supply summary in the same call. See pulse-lite://guides/progress."
     }
   },
   "additionalProperties": false,
@@ -284,7 +291,8 @@
         },
         "validated_revision": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Copy expected_spec_revision from this request."
         },
         "notes": {
           "type": "string",
@@ -292,6 +300,60 @@
         },
         "evidence": {
           "$ref": "#/$defs/TestScenarioEvidence"
+        },
+        "verification": {
+          "description": "One proof input for passed or failed. Use the scenario's authored verification method.",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "report": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/InspectionReport"
+                    },
+                    {
+                      "$ref": "#/$defs/DemonstrationReport"
+                    },
+                    {
+                      "$ref": "#/$defs/StaticAnalysisReport"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "report"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "manifest_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "manifest_ref"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "inline_replay": {
+                  "type": "object",
+                  "description": "Use runner_ref and runner inputs for an installed external runner, or description and steps for Pulse HTTP replay. Examples in pulse-lite://guides/progress."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "inline_replay"
+              ]
+            }
+          ]
         }
       },
       "additionalProperties": false,
@@ -299,6 +361,42 @@
         "scenario_id",
         "status",
         "validated_revision"
+      ],
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "evidence",
+              "verification"
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "evidence"
+                ]
+              },
+              {
+                "required": [
+                  "verification"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "passed",
+                  "failed"
+                ]
+              }
+            }
+          }
+        }
       ]
     },
     "StaticAnalysisReport": {
@@ -1130,6 +1228,382 @@
         "sha256"
       ],
       "title": "VersionedVerificationObject"
+    },
+    "DeliveryProgressSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ref": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Ref"
+        },
+        "declared_revision": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared Revision"
+        },
+        "workspace_state": {
+          "enum": [
+            "unknown",
+            "dirty",
+            "clean"
+          ],
+          "title": "Workspace State",
+          "type": "string"
+        },
+        "recoverability": {
+          "enum": [
+            "unknown",
+            "external_workspace",
+            "declared_commit"
+          ],
+          "title": "Recoverability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace_state",
+        "recoverability"
+      ],
+      "title": "DeliveryProgressSource",
+      "type": "object"
+    },
+    "ImpactEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceFile"
+          },
+          "maxItems": 200,
+          "type": "array"
+        },
+        "symbols": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceSymbol"
+          },
+          "maxItems": 200,
+          "type": "array"
+        },
+        "surfaces": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceSurface"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "tests": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceTest"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ImpactEvidenceFile": {
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "enum": [
+            "core",
+            "community"
+          ],
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "change_kind": {
+          "enum": [
+            "created",
+            "modified",
+            "deleted",
+            "renamed"
+          ],
+          "type": "string"
+        },
+        "previous_path": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "repo",
+        "path",
+        "change_kind"
+      ],
+      "type": "object"
+    },
+    "ImpactEvidenceSurface": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "rest_route",
+            "mcp_tool",
+            "mcp_resource",
+            "ui_component",
+            "table",
+            "cli_command",
+            "event",
+            "migration",
+            "other"
+          ],
+          "type": "string"
+        },
+        "identifier": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "identifier"
+      ],
+      "type": "object"
+    },
+    "ImpactEvidenceSymbol": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "class",
+            "method",
+            "component",
+            "port",
+            "other"
+          ],
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "created",
+            "modified",
+            "deleted"
+          ],
+          "type": "string"
+        },
+        "repo": {
+          "enum": [
+            "core",
+            "community"
+          ],
+          "type": "string"
+        },
+        "file": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "action",
+        "repo",
+        "file"
+      ],
+      "type": "object"
+    },
+    "ImpactEvidenceTest": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "added",
+            "updated"
+          ],
+          "type": "string"
+        },
+        "repo": {
+          "enum": [
+            "core",
+            "community"
+          ],
+          "type": "string"
+        },
+        "test_file_path": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "test_function": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "action",
+        "repo",
+        "test_file_path"
+      ],
+      "type": "object"
+    },
+    "DeliveryProgress": {
+      "additionalProperties": false,
+      "description": "One checkpoint, reusing the existing summary and impact vocabulary.\n\nNo field declares completion, approval, receipt validity or recovery by a\ndifferent actor. An external workspace may be inaccessible on resumption.",
+      "properties": {
+        "contract_version": {
+          "const": "delivery-progress/v2",
+          "default": "delivery-progress/v2",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "material_change": {
+          "enum": [
+            "none",
+            "targets",
+            "source",
+            "unknown"
+          ],
+          "title": "Material Change",
+          "type": "string"
+        },
+        "source_state": {
+          "$ref": "#/$defs/DeliveryProgressSource"
+        },
+        "target_ids": {
+          "items": {
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_:.@-]+$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Target Ids",
+          "type": "array"
+        },
+        "impact_delta": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImpactEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "impact_base_revision": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Impact Base Revision"
+        },
+        "remaining": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Remaining",
+          "type": "string"
+        }
+      },
+      "required": [
+        "material_change",
+        "source_state",
+        "remaining"
+      ],
+      "title": "DeliveryProgress",
+      "type": "object"
     }
+  },
+  "dependentRequired": {
+    "checkpoint": [
+      "summary"
+    ]
   }
 }

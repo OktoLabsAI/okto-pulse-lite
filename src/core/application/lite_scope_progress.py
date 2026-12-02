@@ -1,13 +1,13 @@
 """Resolve progress against authored Spec scope and explicit result heads."""
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 
 from core.domain.delivery_assessment import resolve_delivery_gate_policy
 from core.domain.delivery_inventory import acceptance_criterion_obligations
 from core.domain.enums import CardType
-from core.domain.scope_progress import CriterionProgress, ScenarioProgress, ScopePending, ScopeProgress, project_scope_progress
+from core.domain.scope_progress import CriterionProgress, ProgressMetric, ScenarioProgress, ScopePending, ScopeProgress, project_scope_progress
 from core.domain.task_validation_policy import resolve_task_validation_config
 from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 
@@ -24,6 +24,12 @@ class ProgressObservation:
     digest: str
     status: str
     observed_at: datetime | None = None
+    reported_status: str | None = None
+    reported_by: str | None = None
+    reported_at: str | None = None
+    summary: str | None = None
+    verification_status: str | None = None
+    verification_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,6 +38,8 @@ class AuthoredProgressScope:
     criteria: Mapping[str, ProgressSubject]
     scenarios: Mapping[str, ProgressSubject]
     implementation_card_ids: frozenset[str] | None = None
+    checkpoint_card_ids: frozenset[str] = frozenset()
+    material_checkpoints: Mapping[str, tuple[datetime, str | None, str | None]] = field(default_factory=dict)
 
     def project(
         self, observations: Mapping[tuple[str, str], ProgressObservation], *, card_id: str | None = None,
@@ -55,10 +63,26 @@ class AuthoredProgressScope:
                 item.digest, observation.digest if observation else None,
             ))
 
-        return project_scope_progress(
+        projected = project_scope_progress(
             criteria=criteria, scenarios=scenarios, active_card_ids=self.card_ids, card_id=card_id,
             implementation_card_ids=self.implementation_card_ids,
         )
+        items = []
+        for item in projected.items:
+            observed = observations.get((item.kind, item.id))
+            if observed is None:
+                items.append(item)
+                continue
+            items.append(replace(
+                item, reported_status=observed.reported_status, reported_by=observed.reported_by,
+                reported_at=observed.reported_at, summary=observed.summary,
+                verification_status=observed.verification_status, verification_id=observed.verification_id,
+            ))
+        verified = sum(
+            item.kind == "scenario" and item.status == "passed" and item.verification_status == "passed"
+            for item in items
+        )
+        return replace(projected, items=tuple(items), verified=ProgressMetric(verified, projected.validation.total))
 
 
 _STRUCTURAL_PENDING = frozenset({
@@ -119,6 +143,20 @@ def evaluate_completion(
             requirements.implementation_results_required
         )
     ]
+    if delivery:
+        for item in progress.items:
+            if item.kind == "scenario" and item.status == "passed" and item.verification_status != "passed":
+                blockers.append(ScopePending(
+                    f"scenario:{item.id}:evidence", "scenario_evidence_required",
+                    "scenario", item.id, "record_verification_evidence",
+                ))
+        implementation_cards = scope.implementation_card_ids or frozenset()
+        if card is not None:
+            implementation_cards = implementation_cards.intersection({card.id})
+        for identity in sorted(implementation_cards - scope.checkpoint_card_ids):
+            blockers.append(ScopePending(
+                f"card:{identity}:checkpoint", "card_checkpoint_required", "card", identity, "record_checkpoint",
+            ))
     if card is None and delivery and not progress.implementation.total and not any(
         item.kind == "card_without_criteria" for item in blockers
     ):
