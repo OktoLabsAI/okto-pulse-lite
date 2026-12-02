@@ -14,6 +14,7 @@ from core.services.application_agents import credential_marker, hash_api_key
 
 PrimaryCommitSink = Callable[[SimpleNamespace, SimpleNamespace, str], None]
 _PENDING_GRAPH_KEY = "lite.seed.pending_board_graph"
+_INITIALIZED_KEY = "lite.seed.initialized"
 
 
 async def seed_community_defaults(
@@ -30,10 +31,31 @@ async def seed_community_defaults(
     commit, before returning to the caller.  This lets CLI callers publish or reveal
     the plaintext exactly once without retaining it in durable storage.
     """
-    # Check if already seeded
-    result = await db.execute(sa_text("SELECT id FROM boards LIMIT 1"))
-    if result.first() is not None:
-        return None  # Already seeded
+    result = await db.execute(
+        sa_text(
+            "SELECT EXISTS(SELECT 1 FROM app_settings WHERE key = :key), "
+            "EXISTS(SELECT 1 FROM boards) OR EXISTS(SELECT 1 FROM agents)"
+        ),
+        {"key": _INITIALIZED_KEY},
+    )
+    initialized, has_existing_data = result.one()
+    if initialized:
+        return None
+
+    # Persist completion of relational setup even if the user later deletes
+    # every board. Recognize older installations with an existing board or agent.
+    claim = await db.execute(
+        sa_text(
+            "INSERT INTO app_settings (key, value) VALUES (:key, '1') "
+            "ON CONFLICT (key) DO NOTHING RETURNING key"
+        ),
+        {"key": _INITIALIZED_KEY},
+    )
+    if claim.scalar_one_or_none() is None:
+        return None
+    if has_existing_data:
+        await db.commit()
+        return None
 
     # Create default board
     board_id = str(uuid4())

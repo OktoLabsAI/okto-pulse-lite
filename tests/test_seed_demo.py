@@ -68,6 +68,37 @@ async def test_seed_only_my_board_and_agent_is_idempotent(tmp_path, monkeypatch,
 
 
 @pytest.mark.asyncio
+async def test_existing_installation_stays_empty_after_deleting_last_board(tmp_path):
+    from pulse_lite import seed
+
+    engine, factory = await _seed_factory(tmp_path, "empty-installation.db")
+    try:
+        async with factory() as db:
+            first = await seed.seed_community_defaults(db)
+            await seed.complete_seed_board_graph(db, first[0].id)
+            await db.execute(sa_text("DELETE FROM agent_boards"))
+            await db.execute(sa_text("DELETE FROM boards"))
+            # Simulate an older installation where only the agent survived.
+            await db.execute(
+                sa_text("DELETE FROM app_settings WHERE key = :key"), {"key": seed._INITIALIZED_KEY}
+            )
+            await db.commit()
+
+        async with factory() as db:
+            assert await seed.seed_community_defaults(db) is None
+            assert (await db.execute(sa_text("SELECT id FROM agents"))).scalars().all() == [first[1].id]
+            await db.execute(sa_text("DELETE FROM agents"))
+            await db.commit()
+
+        async with factory() as db:
+            assert await seed.seed_community_defaults(db) is None
+            assert (await db.execute(sa_text("SELECT COUNT(*) FROM boards"))).scalar_one() == 0
+            assert (await db.execute(sa_text("SELECT COUNT(*) FROM agents"))).scalar_one() == 0
+    finally:
+        await engine.dispose()
+
+
+@pytest.mark.asyncio
 async def test_primary_commit_delivers_key_despite_cancellation(
     tmp_path, monkeypatch, caplog
 ):
