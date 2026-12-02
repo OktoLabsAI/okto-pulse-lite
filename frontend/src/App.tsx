@@ -44,6 +44,7 @@ interface GuidedHelpRootProps {
   metricsPromptOpen: boolean;
   modalOpen: boolean;
   boardSettingsActive: boolean;
+  hasCurrentBoard: boolean;
   analyticsOpen: boolean;
   kgHealthOpen: boolean;
 }
@@ -56,6 +57,7 @@ function GuidedHelpRoot({
   metricsPromptOpen,
   modalOpen,
   boardSettingsActive,
+  hasCurrentBoard,
   analyticsOpen,
   kgHealthOpen,
 }: GuidedHelpRootProps) {
@@ -64,12 +66,13 @@ function GuidedHelpRoot({
   const suppressForModalStack = (modalStack?.stack.length ?? 0) > 0 && surface !== 'specs';
   const suppressForAnalytics = analyticsOpen && surface !== 'metrics';
   const suppressForKgHealth = kgHealthOpen && surface !== 'kg';
+  const boardSurface = surface === 'board' || surface === 'specs' || surface === 'tasks';
 
   return (
     <GuidedHelpProvider
       registry={guidedHelpRegistry}
       surface={surface}
-      paused={boardSettingsActive}
+      paused={boardSettingsActive || (boardSurface && !hasCurrentBoard)}
       suppressWhen={{
         termsOpen,
         onboardingOpen,
@@ -541,6 +544,7 @@ function App() {
       metricsPromptOpen={metricsPromptOpen}
       modalOpen={createBoardOpen || agentsModalOpen || shareModalOpen || knowledgeGraphOpen}
       boardSettingsActive={boardSettingsOpen && !helpPanelOpen}
+      hasCurrentBoard={Boolean(currentBoard)}
       analyticsOpen={showAnalytics}
       kgHealthOpen={showKGHealth}
     >
