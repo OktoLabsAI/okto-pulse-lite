@@ -549,9 +549,7 @@ async def _guide(
         ],
     }
     if target.spec is not None:
-        payload["spec_id"] = target.spec.id
         payload["spec_revision"] = target.spec.version
-        payload["spec_edition"] = target.spec.edition
         if validation_report is not None:
             payload["validation_report"] = validation_report
         if card_id is not None and scope is not None and card_id in scope.card_ids:
@@ -824,6 +822,9 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
             break
         if "next_work" not in details and work_blockers:
             details["work_blockers"] = work_blockers[:10]
+    if target.spec is not None:
+        details["spec_id"] = target.spec.id
+        details["spec_edition"] = target.spec.edition
     return {**guide, **details}
 
 
