@@ -261,6 +261,7 @@ function App() {
   };
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isDeletingBoard, setIsDeletingBoard] = useState(false);
+  const boardDeletionDialogRef = useRef<HTMLDialogElement>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [skipEvidenceActive, setSkipEvidenceActive] = useState(false);
   const [activeTab, setActiveTab] = useState<StageTabId>('stories');
@@ -406,6 +407,13 @@ function App() {
   useEscapeToClose(closeCognitiveActionCenter, { enabled: showCognitiveActionCenter });
 
   useEffect(() => {
+    const dialog = boardDeletionDialogRef.current;
+    if (!isDeletingBoard || !dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [isDeletingBoard]);
+
+  useEffect(() => {
     if (isLoaded && isSignedIn) {
       loadBoards();
     }
@@ -519,6 +527,19 @@ function App() {
       analyticsOpen={showAnalytics}
       kgHealthOpen={showKGHealth}
     >
+    {isDeletingBoard && (
+      <dialog
+        ref={boardDeletionDialogRef}
+        aria-label="Board deletion in progress"
+        className="m-auto w-[min(90vw,28rem)] overflow-hidden rounded-2xl bg-surface-50 px-6 shadow-xl backdrop:bg-black/60 dark:bg-surface-900"
+        onCancel={(event) => event.preventDefault()}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') event.stopPropagation();
+        }}
+      >
+        <PulseLoader label="Deleting board…" />
+      </dialog>
+    )}
     {terms.needsAcceptance && (
       <TermsAcceptanceModal onAccept={terms.accept} />
     )}
