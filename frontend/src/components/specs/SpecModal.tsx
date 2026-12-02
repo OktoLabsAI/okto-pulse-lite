@@ -1283,7 +1283,8 @@ export function SpecModal({
   const canReadChecklist = perms.has('spec.checklist.read');
   const canExecuteChecklist = perms.has('spec.checklist.execute');
   const canReadSpecValidation = perms.has('spec.validation.read');
-  const canReadDecomposition = perms.has('spec.evaluations.read');
+  const canReadDecomposition = ['card.entity.read', 'spec.tests.read', 'spec.rules.read', 'spec.contracts.read',
+    'spec.integration_requirements.read', 'spec.observability_requirements.read'].every(flag => perms.has(flag));
   const canReadDependencies = perms.has('spec.entity.read');
   const canReadCoverage = ['board.read', 'spec.entity.read', 'card.entity.read', 'spec.tests.read',
     'spec.integration_requirements.read', 'spec.observability_requirements.read'].every(flag => perms.has(flag));
@@ -2967,6 +2968,7 @@ export function SpecModal({
                 if (destination) setActiveTab(destination);
               }}
               anchorTexts={specAnchorTexts}
+              taskTitles={Object.fromEntries((spec.cards ?? []).map(card => [card.id, card.title]))}
               boardId={spec.board_id}
               specId={specId}
               specVersion={spec.version}
@@ -2976,7 +2978,6 @@ export function SpecModal({
               canExecuteChecklist={canExecuteChecklist}
               canReadValidation={canReadSpecValidation}
               canReadDecomposition={canReadDecomposition}
-              canSubmitDecomposition={hasPermissionWithState(perms.has, 'spec.evaluations.submit', 'spec', spec.status)}
               canReadQuality={canReadQuality}
               specArchived={spec.archived ?? false}
               validationHistoryRefreshKey={

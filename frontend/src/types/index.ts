@@ -3565,6 +3565,15 @@ export interface SpecValidationReportResult {
     review_required?: boolean;
     review_findings?: SpecReviewFinding[];
     qualitative_review?: SpecQualitativeReview;
+    review_scope?: {
+      obligations: {
+        source_ref: { type: string; id: string };
+        task_ids: string[];
+        criterion_ids: string[];
+      }[];
+      scenarios: { id: string; method: string | null; criterion_ids: string[]; task_ids: string[] }[];
+      truncated: boolean;
+    };
     knowledge_review?: {
       state: 'not_applicable' | 'unavailable' | 'restricted' | 'review_required' | 'checked' | 'recorded';
       limited: boolean;

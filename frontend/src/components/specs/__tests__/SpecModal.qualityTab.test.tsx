@@ -7,31 +7,15 @@ import { SpecModal } from '../SpecModal';
 
 vi.mock('@/hooks/useWorkspaceRevisions', () => ({ useWorkspaceRevisions: () => 'current' }));
 
-type QualityPanelProps = {
-  subjectType: string;
-  subjectId: string;
-  subjectVersion: number;
-  subjectEdition: number;
-  subjectStatus: string;
-  subjectArchived: boolean;
-  canRead: boolean;
-  canAssess: boolean;
-  canProposeQuestions: boolean;
-  onAssessmentRecorded?: () => void;
-};
-
 const apiMock = vi.hoisted(() => ({
   getSpec: vi.fn(),
   getAllowedTransitions: vi.fn(),
-  getCurrentSpecValidation: vi.fn(),
-  getValidationCycle: vi.fn(),
-  getValidationTechnicalAudit: vi.fn(),
+  runSpecValidation: vi.fn(),
   listSprints: vi.fn(),
 }));
 const permissionMock = vi.hoisted(() => ({
   allowed: new Set<string>(),
 }));
-const qualityPanelSpy = vi.hoisted(() => vi.fn());
 const coveragePanelSpy = vi.hoisted(() => vi.fn());
 vi.mock('../SpecCoveragePanel', () => ({
   SpecCoveragePanel: (props: { canCorrect: string[] }) => {
@@ -66,21 +50,6 @@ vi.mock('@/hooks/usePermissions', async (importOriginal) => {
     }),
   };
 });
-
-vi.mock('@/components/quality', () => ({
-  QualityPanel: (props: QualityPanelProps) => {
-    qualityPanelSpy(props);
-    return (
-      <button
-        type="button"
-        data-testid="spec-quality-panel"
-        onClick={props.onAssessmentRecorded}
-      >
-        Spec quality panel
-      </button>
-    );
-  },
-}));
 
 vi.mock('@/components/traceability', () => ({
   openLineageGraph: vi.fn(),
@@ -198,31 +167,17 @@ describe('SpecModal Requirement lint in Validation', () => {
     apiMock.getAllowedTransitions.mockResolvedValue({
       allowed_transitions: [],
     });
-    apiMock.getValidationCycle.mockResolvedValue({
-      subject_type: 'spec',
-      subject_id: baseSpec.id,
-      edition: 1,
-      subject_status: 'review',
-      visible_sections: ['spec_validation', 'requirement_lint'],
-      cycle_state: 'pending',
-      current_result: null,
-      previous_result_count: 0,
-      previous_results: [],
-      submission_fence: {
-        expected_validation_edition: 1,
-        expected_subject_version: 9,
-        expected_head_revision: 0,
-      },
-      checks: [
-        { result_type: 'requirement_lint', status: 'not_started', summary: 'Not started' },
-      ],
-      remaining_actions: [],
-    });
-    apiMock.getValidationTechnicalAudit.mockResolvedValue(null);
-    apiMock.getCurrentSpecValidation.mockResolvedValue({
-      spec_id: baseSpec.id,
-      edition: 1,
-      result: null,
+    apiMock.runSpecValidation.mockImplementation(async () => {
+      const spec = await apiMock.getSpec();
+      return {
+        state: spec.status,
+        validation_report: {
+          status: 'ready', edition: spec.edition, spec_revision: spec.version, checks: [],
+          requirement_lint: permissionMock.allowed.has('spec.quality.read') ? {
+            evaluated_rule_count: 16, finding_count: 0, findings: [],
+          } : undefined,
+        },
+      };
     });
     apiMock.listSprints.mockResolvedValue([]);
   });
@@ -263,7 +218,7 @@ describe('SpecModal Requirement lint in Validation', () => {
       if (!validationVisible) {
         expect(validationTab).not.toBeInTheDocument();
         expect(
-          screen.queryByTestId('spec-quality-panel'),
+          screen.queryByTestId('spec-validation-lint-summary'),
         ).not.toBeInTheDocument();
         return;
       }
@@ -277,7 +232,7 @@ describe('SpecModal Requirement lint in Validation', () => {
           screen.queryByRole('tab', { name: /Requirement lint/ }),
         ).not.toBeInTheDocument();
         expect(
-          screen.queryByTestId('spec-quality-panel'),
+          screen.queryByTestId('spec-validation-lint-summary'),
         ).not.toBeInTheDocument();
         return;
       }
@@ -285,8 +240,8 @@ describe('SpecModal Requirement lint in Validation', () => {
         screen.getByRole('tab', { name: /Requirement lint/ }),
       );
       expect(
-        screen.getByTestId('spec-quality-panel'),
-      ).toBeInTheDocument();
+        await screen.findByText('16 checks run · 0 advisory findings'),
+      ).toBeVisible();
     },
   );
 
@@ -295,17 +250,15 @@ describe('SpecModal Requirement lint in Validation', () => {
       status: 'review' as const,
       version: 9,
       archived: undefined,
-      expectedArchived: false,
     },
     {
       status: 'done' as const,
       version: 12,
       archived: true,
-      expectedArchived: true,
     },
   ])(
-    'forwards the spec lifecycle in $status',
-    async ({ status, version, archived, expectedArchived }) => {
+    'keeps the automatic lint results readable in $status',
+    async ({ status, version, archived }) => {
       permissionMock.allowed = new Set(['spec.quality.read']);
       const onChanged = vi.fn();
       const { spec } = renderSpec(
@@ -322,23 +275,9 @@ describe('SpecModal Requirement lint in Validation', () => {
         screen.getByRole('tab', { name: /Requirement lint/ }),
       );
 
-      const props = qualityPanelSpy.mock.calls.at(-1)?.[0] as
-        | QualityPanelProps
-        | undefined;
-      expect(props).toMatchObject({
-        subjectType: 'spec',
-        subjectId: spec.id,
-        subjectVersion: version,
-        subjectEdition: 1,
-        subjectStatus: status,
-        subjectArchived: expectedArchived,
-        canRead: true,
-        canAssess: false,
-        canProposeQuestions: false,
-      });
-
-      fireEvent.click(screen.getByTestId('spec-quality-panel'));
-      expect(onChanged).toHaveBeenCalledTimes(1);
+      expect(await screen.findByText('Requirement lint completed automatically')).toBeVisible();
+      expect(apiMock.runSpecValidation).toHaveBeenCalledWith(spec.id, { request_id: expect.any(String) }, expect.any(AbortSignal));
+      expect(onChanged).not.toHaveBeenCalled();
     },
   );
 });

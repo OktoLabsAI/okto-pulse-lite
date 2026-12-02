@@ -270,8 +270,8 @@ const baseSpec: Spec = {
   qa_items: [],
 };
 
-function renderSpec(status: SpecStatus) {
-  apiMock.getSpec.mockResolvedValue({ ...baseSpec, status });
+function renderSpec(status: SpecStatus, overrides: Partial<Spec> = {}) {
+  apiMock.getSpec.mockResolvedValue({ ...baseSpec, status, ...overrides });
 
   return render(
     <SpecModal
@@ -991,12 +991,19 @@ describe('SpecModal validation navigation', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Details' }));
     await screen.findByTestId('spec-validation-current');
     expect(workspaceWatch.options?.boardId).toBe(baseSpec.board_id);
-    const before = apiMock.getValidationCycle.mock.calls.length;
+    const before = apiMock.runSpecValidation.mock.calls.length;
+    const result = await apiMock.runSpecValidation.getMockImplementation()!();
+    apiMock.runSpecValidation.mockResolvedValue({
+      ...result,
+      validation_report: { ...result.validation_report, spec_revision: baseSpec.version + 1 },
+    });
     apiMock.getSpec.mockResolvedValue({ ...baseSpec, status: 'approved', version: baseSpec.version + 1, title: 'Updated through MCP' });
     await act(async () => { await workspaceWatch.options!.onChange({ subjects: [{ subject_type: 'spec', subject_id: baseSpec.id }], authorityChanged: false, initial: false }); });
     await screen.findByText('Updated through MCP');
     expect(screen.getByRole('tab', { name: 'Validation' })).toHaveAttribute('aria-selected', 'true');
-    await waitFor(() => expect(apiMock.getValidationCycle.mock.calls.length).toBeGreaterThan(before));
+    await waitFor(() => expect(apiMock.runSpecValidation.mock.calls.length).toBeGreaterThan(before));
+    await screen.findByText('No qualitative assessment has been submitted for this Spec edition.');
+    expect(apiMock.getValidationCycle).not.toHaveBeenCalled();
     expect(apiMock.getAllowedTransitions).toHaveBeenLastCalledWith(baseSpec.board_id, { entity_type: 'spec', entity_id: baseSpec.id });
   });
 
@@ -1066,9 +1073,10 @@ describe('SpecModal validation navigation', () => {
     );
   });
 
-  it('offers decomposition within Validation to an evaluation-only reader without reading quality', async () => {
+  it('offers the execution plan to a reader with access to its inputs without exposing qualitative scores', async () => {
     permissionMock.allowAll = false;
-    permissionMock.allowed = new Set(['spec.entity.read', 'spec.evaluations.read']);
+    permissionMock.allowed = new Set(['spec.entity.read', 'card.entity.read', 'spec.tests.read', 'spec.rules.read',
+      'spec.contracts.read', 'spec.integration_requirements.read', 'spec.observability_requirements.read']);
     renderSpec('draft');
     await screen.findByText(baseSpec.title);
     expect(apiMock.listSpecEvaluations).not.toHaveBeenCalled();
@@ -1161,7 +1169,7 @@ describe('SpecModal validation navigation', () => {
     },
   );
 
-  it('presents validation history and supporting checks as ordered, lazy subtabs', async () => {
+  it('presents a single validation report with ordered supporting subtabs', async () => {
     renderSpec('approved');
 
     await screen.findByText(baseSpec.title);
@@ -1180,22 +1188,16 @@ describe('SpecModal validation navigation', () => {
       'Checklist',
       'Requirement lint',
     ]);
-    expect(screen.getByTestId('spec-validation-previous-toggle')).toBeInTheDocument();
+    expect(screen.queryByTestId('spec-validation-previous-toggle')).not.toBeInTheDocument();
     expect(screen.queryByTestId('checklist-panel')).not.toBeInTheDocument();
-    expect(await screen.findByText('No score-based validation for this edition.')).toBeVisible();
+    expect(await screen.findByText('No qualitative assessment has been submitted for this Spec edition.')).toBeVisible();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Checklist' }));
-    expect(await screen.findByTestId('checklist-panel')).toHaveAttribute(
-      'data-validation-stage-active',
-      'true',
-    );
-    expect(screen.getByTestId('checklist-panel')).toHaveAttribute(
-      'data-show-history',
-      'true',
-    );
+    expect(await screen.findByText('The Board makes this checklist optional. No checklist was submitted for this edition.')).toBeVisible();
+    expect(screen.queryByTestId('checklist-panel')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Spec Validation' }));
-    expect(screen.getByText('No score-based validation for this edition.')).toBeVisible();
+    expect(screen.getByText('No qualitative assessment has been submitted for this Spec edition.')).toBeVisible();
   });
 
   it('hides Validation when neither subtab can be read', async () => {
@@ -1392,7 +1394,7 @@ describe('SpecModal validation navigation', () => {
     })));
   });
 
-  it('shows a recorded agent review and lint after validation with no checklist binding', async () => {
+  it('shows the recorded agent review, execution plan and lint in Details after unified validation', async () => {
     const result = await apiMock.runSpecValidation.getMockImplementation()!();
     apiMock.runSpecValidation.mockResolvedValue({
       ...result, state: 'validated',
@@ -1415,7 +1417,13 @@ describe('SpecModal validation navigation', () => {
         checks: [
           { key: 'spec_review', state: 'ready', mode: 'blocking', native_result: 'review_recorded' },
           { key: 'curated_checklist', state: 'ready', mode: 'off', native_result: 'checklist_not_configured' },
+          { key: 'execution_plan', state: 'ready', mode: 'blocking', message: 'The execution plan is complete.' },
         ],
+        review_scope: {
+          obligations: [{ source_ref: { type: 'acceptance_criterion', id: 'ac-1' }, task_ids: ['task-1'], criterion_ids: ['ac-1'] }],
+          scenarios: [{ id: 'scenario-1', method: 'automated_test', task_ids: ['task-1'], criterion_ids: ['ac-1'] }],
+          truncated: false,
+        },
         requirement_lint: {
           evaluated_rule_count: 122, finding_count: 1,
           findings: [{ source_id: 'ac-1', rule: 'condition_missing', message: 'The criterion needs a condition.',
@@ -1424,7 +1432,9 @@ describe('SpecModal validation navigation', () => {
         remaining_work: [], remaining_work_count: 0,
       },
     });
-    renderSpec('validated');
+    renderSpec('validated', {
+      cards: [{ id: 'task-1', title: 'Implement rotation', status: 'todo', priority: 'medium', assignee_id: null }],
+    });
     await screen.findByText(baseSpec.title);
     fireEvent.click(screen.getByRole('tab', { name: 'Validation' }));
     const report = await screen.findByRole('region', { name: 'Validation report' });
@@ -1437,11 +1447,25 @@ describe('SpecModal validation navigation', () => {
     expect(within(report).getByText('Assert the position after trying to rotate it.')).toBeVisible();
 
     fireEvent.click(screen.getByRole('button', { name: 'Details' }));
+    const details = within(screen.getByRole('tabpanel', { name: 'Spec Validation' }));
+    expect(details.getByRole('img', { name: 'Planning completeness score 96 out of 100, Minimum 95' })).toBeVisible();
+    expect(details.getByText('Assert the position after trying to rotate it.')).toBeVisible();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Task decomposition' }));
+    const plan = within(screen.getByRole('region', { name: 'Execution plan' }));
+    expect(plan.getByText('The execution plan is complete.')).toBeVisible();
+    expect(plan.getByText('Linked Tasks').nextElementSibling).toHaveTextContent('1');
+    expect(plan.getByText('Obligations', { selector: 'dt' }).nextElementSibling).toHaveTextContent('1');
+    expect(plan.getByText('Test scenarios', { selector: 'dt' }).nextElementSibling).toHaveTextContent('1');
+    expect(plan.getByText('Implement rotation')).toBeVisible();
+    expect(apiMock.listSpecEvaluations).not.toHaveBeenCalled();
+
     fireEvent.click(screen.getByRole('tab', { name: 'Checklist' }));
     expect(await screen.findByText('Checklist is not required for this Spec edition.')).toBeVisible();
     expect(screen.queryByTestId('checklist-panel')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Requirement lint' }));
+    expect(await screen.findByText('Requirement lint completed automatically')).toBeVisible();
     expect(await screen.findByText('The criterion needs a condition.')).toBeVisible();
     expect(screen.getByText('122 checks run · 1 advisory finding')).toBeVisible();
   });
@@ -1516,7 +1540,7 @@ describe('SpecModal validation navigation', () => {
     ).toBeInTheDocument();
   });
 
-  it('keeps validation history readable in Draft for a validation-only preset', async () => {
+  it('shows unified review in Draft for a validation-only preset', async () => {
     permissionMock.allowAll = false;
     permissionMock.allowed = new Set(['spec.validation.read']);
     renderSpec('draft');
@@ -1531,16 +1555,11 @@ describe('SpecModal validation navigation', () => {
     expect(screen.queryByRole('tab', { name: 'Requirement lint' })).not.toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: 'Policy Compliance' })).not.toBeInTheDocument();
     expect(screen.getByTestId('spec-validation-current')).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId('spec-validation-previous-toggle'));
-    expect(screen.getAllByTestId('spec-validation-history').find(
-      (element) => element.getAttribute('data-view') === 'previous',
-    )).toHaveAttribute(
-      'data-view',
-      'previous',
-    );
+    expect(await screen.findByText('No qualitative assessment has been submitted for this Spec edition.')).toBeVisible();
+    expect(apiMock.getCurrentSpecValidation).not.toHaveBeenCalled();
   });
 
-  it('keeps checklist history readable in Draft without exposing validation results', async () => {
+  it('shows checklist policy in Draft without exposing validation results', async () => {
     permissionMock.allowAll = false;
     permissionMock.allowed = new Set(['spec.checklist.read']);
     renderSpec('draft');
@@ -1559,7 +1578,7 @@ describe('SpecModal validation navigation', () => {
     expect(screen.queryByTestId('spec-validation-previous-toggle')).not.toBeInTheDocument();
     expect(screen.queryByTestId('spec-validation-technical-audit-toggle'))
       .not.toBeInTheDocument();
-    expect(await screen.findByTestId('checklist-panel')).toBeInTheDocument();
+    expect(await screen.findByText('The Board makes this checklist optional. No checklist was submitted for this edition.')).toBeVisible();
   });
 
   it('shows only Requirement lint before Approved when quality can be read', async () => {
@@ -1581,7 +1600,16 @@ describe('SpecModal validation navigation', () => {
     expect(await screen.findByTestId('spec-validation-lint-summary')).toBeInTheDocument();
   });
 
-  it('keeps the checklist history read-only after Approved', async () => {
+  it('shows the current checklist result read-only after validation', async () => {
+    const result = await apiMock.runSpecValidation.getMockImplementation()!();
+    apiMock.runSpecValidation.mockResolvedValue({
+      ...result, state: 'validated',
+      validation_report: {
+        ...result.validation_report,
+        checks: [{ key: 'curated_checklist', state: 'ready', mode: 'blocking',
+          native_result: 'checklist_satisfied', result_ids: ['checklist-1'] }],
+      },
+    });
     renderSpec('validated');
 
     await screen.findByText(baseSpec.title);
@@ -1592,6 +1620,7 @@ describe('SpecModal validation navigation', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Checklist' }));
 
+    expect(await screen.findByText('The required checklist is complete.')).toBeVisible();
     expect(await screen.findByTestId('checklist-panel')).toHaveAttribute(
       'data-can-execute',
       'false',
@@ -1602,7 +1631,7 @@ describe('SpecModal validation navigation', () => {
     );
     expect(screen.getByTestId('checklist-panel')).toHaveAttribute(
       'data-show-history',
-      'true',
+      'false',
     );
   });
 });

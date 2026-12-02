@@ -37,8 +37,10 @@ import { SpecChecklistPanel } from './SpecChecklistPanel';
 import { SpecPlanningSummary, SpecValidationSummaryCard } from './SpecPlanningSummary';
 import { ContextualHelpLink } from '@/components/help/ContextualHelpLink';
 import { SpecDecompositionPanel } from './SpecDecompositionPanel';
+import { RecordedQualitativeAssessment } from './SpecQualitativeAssessment';
+import { SpecValidationExecutionPlan } from './SpecValidationExecutionPlan';
 import { SpecValidationHistoryPanel } from './SpecValidationHistoryPanel';
-import { SpecLintFindings, SpecValidationReport } from './SpecValidationReport';
+import { SpecLintFindings, SpecRecordedFindings, SpecValidationReport } from './SpecValidationReport';
 import { canSubmitFromSpecStatus } from './specValidationAvailability';
 
 type ValidationSubTab =
@@ -58,8 +60,9 @@ interface SpecValidationPanelProps {
   canExecuteChecklist: boolean;
   canReadValidation: boolean;
   canReadQuality: boolean;
-  /** Requirement text by stable child id, quoted inside lint findings. */
+  /** Spec item labels by stable child id. */
   anchorTexts?: Record<string, string>;
+  taskTitles?: Record<string, string>;
   specArchived: boolean;
   validationHistoryRefreshKey?: number;
   onAssessmentRecorded?: () => void;
@@ -79,7 +82,6 @@ interface CurrentValidationCardProps {
   headline: string;
   description: string;
   children: ReactNode;
-  historical?: boolean;
 }
 
 function CurrentValidationCard({
@@ -88,7 +90,6 @@ function CurrentValidationCard({
   headline,
   description,
   children,
-  historical = false,
 }: CurrentValidationCardProps) {
   return (
     <section
@@ -106,7 +107,7 @@ function CurrentValidationCard({
       <header className="flex w-full items-start justify-between gap-3 p-4 text-left">
         <span>
           <span className="block text-[11px] font-semibold uppercase tracking-wide text-surface-500 dark:text-surface-400">
-            {historical ? 'History' : 'Current validation'}
+            Current validation
           </span>
           <span className="mt-1 block text-sm font-semibold text-surface-900 dark:text-white">
             {headline}
@@ -115,9 +116,9 @@ function CurrentValidationCard({
             {description}
           </span>
         </span>
-        {(!historical || state !== 'not_started') && <span className="flex shrink-0 items-center">
+        <span className="flex shrink-0 items-center">
           <ValidationCycleStatusBadge state={state} />
-        </span>}
+        </span>
       </header>
       <div
         className="border-t border-surface-200 p-4 dark:border-surface-700"
@@ -209,6 +210,7 @@ export function SpecValidationPanel({
   canReadValidation,
   canReadQuality,
   anchorTexts,
+  taskTitles,
   specArchived,
   validationHistoryRefreshKey = 0,
   onAssessmentRecorded,
@@ -277,7 +279,7 @@ export function SpecValidationPanel({
 
 
   useEffect(() => {
-    if (!(
+    if (unified || !(
       canReadChecklist
       || canReadDecomposition
       || canReadValidation
@@ -329,6 +331,7 @@ export function SpecValidationPanel({
     cycleReloadKey,
     specEdition,
     specId,
+    unified,
     validationHistoryRefreshKey,
   ]);
 
@@ -360,6 +363,7 @@ export function SpecValidationPanel({
 
   const report = !reportLoading && !reportError ? reportResult?.validation_report : undefined;
   const reportChecklist = report?.checks.find(check => check.key === 'curated_checklist');
+  const checklistRecorded = Boolean(reportChecklist?.result_ids?.length);
   const reportLint = report?.checks.find(check => check.key === 'requirement_lint');
 
   const checksByType = useMemo(() => new Map(
@@ -505,7 +509,7 @@ export function SpecValidationPanel({
               aria-label="Refresh validation cycle"
               className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-surface-300 bg-white px-3 py-2 text-xs font-semibold text-surface-700 hover:bg-surface-50 disabled:opacity-50 dark:border-surface-600 dark:bg-surface-800 dark:text-surface-200"
             >
-              <RefreshCw size={14} className={cycleLoading ? 'animate-spin' : ''} aria-hidden="true" />
+              <RefreshCw size={14} className={(unified ? reportLoading : cycleLoading) ? 'animate-spin' : ''} aria-hidden="true" />
               Refresh
             </button>
           </span>
@@ -515,7 +519,7 @@ export function SpecValidationPanel({
       {unified && reportError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">
         {reportError}
       </p>}
-      {cycleError && (!unified || detailsExpanded) && (
+      {!unified && cycleError && (
         <p
           role="alert"
           className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:border-red-800 dark:bg-red-950/30 dark:text-red-300"
@@ -540,7 +544,7 @@ export function SpecValidationPanel({
       <ContextualHelpLink sectionId="spec-validation" className="ml-3 text-sm">How validation works</ContextualHelpLink>
       <div id={`${tabIdPrefix}-details`} ref={detailsRef} hidden={!detailsExpanded} className="space-y-4">
       {detailsVisited && <>
-      {!summary && canSubmitValidation && onSubmitValidation && <button type="button" onClick={onSubmitValidation}
+      {!unified && !summary && canSubmitValidation && onSubmitValidation && <button type="button" onClick={onSubmitValidation}
         className="btn btn-primary text-sm">Conclude planning validation</button>}
       {!unified && <SpecPlanningSummary readiness={cycleSummary?.planning_readiness} loading={cycleLoading}
         onReview={{
@@ -572,26 +576,31 @@ export function SpecValidationPanel({
           mount="lazy-keep"
           className="space-y-4"
         >
+          {unified ? <section data-testid="spec-validation-current" className="space-y-4 rounded-lg border border-surface-200 p-3 dark:border-surface-700">
+            {reportLoading ? <p role="status" className="text-xs">Loading the qualitative assessment…</p> :
+              report?.qualitative_review?.dimensions ? <RecordedQualitativeAssessment review={report.qualitative_review} /> :
+              <p className="text-xs">{report
+                ? 'No qualitative assessment has been submitted for this Spec edition.'
+                : 'The qualitative assessment could not be verified.'}</p>}
+            {report && <SpecRecordedFindings report={report} onOpenItem={onOpenWorkItem} includeBlocking />}
+          </section> : <>
           <CurrentValidationCard
             edition={specEdition}
-            state={unified && !currentResult ? 'not_started' : validationState}
-            historical={unified}
-            headline={unified ? 'Score-based validation history' : currentHeadline}
-            description={unified ? 'Results recorded with the previous validation format.' : currentDescription}
+            state={validationState}
+            headline={currentHeadline}
+            description={currentDescription}
           >
-            {unified && !currentResult ? <p className="text-xs text-surface-500 dark:text-surface-400">
-              No score-based validation for this edition.
-            </p> : <SpecValidationHistoryPanel
+            <SpecValidationHistoryPanel
               key={`current:${workspaceReloadKey}`}
               specId={specId}
               currentEdition={specEdition}
               refreshKey={validationHistoryRefreshKey}
               view="current"
               anchorTexts={anchorTexts}
-            />}
+            />
           </CurrentValidationCard>
 
-          {!unified && (cycleSummary?.remaining_actions.length ?? 0) > 0 && (
+          {(cycleSummary?.remaining_actions.length ?? 0) > 0 && (
             <section
               className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-800 dark:bg-amber-950/25"
               aria-labelledby="spec-validation-remaining-actions-title"
@@ -625,7 +634,7 @@ export function SpecValidationPanel({
             />
           </PreviousResultsSection>
 
-          {(!unified || currentResult) && <TechnicalAuditSection
+          <TechnicalAuditSection
             expanded={technicalAuditExpanded}
             onToggle={() => setTechnicalAuditExpanded((value) => !value)}
             testId="spec-validation-technical-audit"
@@ -661,33 +670,46 @@ export function SpecValidationPanel({
                 No technical record exists for the current edition.
               </p>
             )}
-          </TechnicalAuditSection>}
+          </TechnicalAuditSection>
+          </>}
         </AccessibleTabPanel>
       )}
 
       {canReadDecomposition && <AccessibleTabPanel idBase={tabIdPrefix} tabId="decomposition" value={activeTab} mount="lazy-keep" className="space-y-3">
-        {unified && <p className="text-xs text-surface-600 dark:text-surface-300">Historical scores from earlier decomposition reviews.</p>}
-        <SpecDecompositionPanel specId={specId} edition={specEdition}
-          canSubmit={!unified && canSubmitDecomposition && (canSubmitFromSpecStatus(specStatus) || specStatus === 'validated') && !specArchived}
+        {unified ? (
+          reportLoading ? <p role="status" className="text-xs">Loading the execution plan…</p> :
+            report ? <SpecValidationExecutionPlan report={report} anchorTexts={anchorTexts}
+              taskTitles={taskTitles} onOpenItem={onOpenWorkItem} /> :
+            <p className="text-xs">Execution plan status could not be verified.</p>
+        ) : <SpecDecompositionPanel specId={specId} edition={specEdition}
+          canSubmit={canSubmitDecomposition && (canSubmitFromSpecStatus(specStatus) || specStatus === 'validated') && !specArchived}
           refreshKey={validationHistoryRefreshKey + workspaceReloadKey + cycleReloadKey}
-          onRecorded={() => { refreshCycle(); onAssessmentRecorded?.(); }} />
+          onRecorded={() => { refreshCycle(); onAssessmentRecorded?.(); }} />}
       </AccessibleTabPanel>}
 
       {canReadChecklist && (
         <AccessibleTabPanel idBase={tabIdPrefix} tabId="checklist" value={activeTab} mount="lazy-keep" className="space-y-3">
           {unified ? <div data-testid="spec-validation-checklist-summary" className="rounded-lg border border-surface-200 p-3 text-xs dark:border-surface-700">
             {reportLoading ? <p role="status">Loading checklist status…</p> :
-              reportChecklist?.mode === 'off' ? <p>Checklist is not required for this Spec edition.</p> :
               reportChecklist?.state === 'unavailable' || !reportChecklist ? <p>{reportChecklist?.message ?? 'Checklist status could not be verified.'}</p> :
-              reportChecklist.state === 'blocked' ? <p>Complete the required items in the validation report.</p> :
-              <p>{reportChecklist.mode === 'advisory' ? 'This checklist is advisory.' : 'The required checklist is complete.'}</p>}
+              reportChecklist.mode === 'off' ? <p>Checklist is not required for this Spec edition.</p> :
+              reportChecklist.state === 'blocked' ? <div className="space-y-1">
+                <p>{reportChecklist.native_result === 'checklist_item_failed'
+                  ? 'A required checklist item failed.'
+                  : 'This Board requires a checklist for validation. No result is recorded for this edition.'}</p>
+                {onCheckPending && Boolean(report?.checklist_items.length) && <p>Use Check pending work to record the checklist result.</p>}
+              </div> :
+              reportChecklist.mode === 'advisory' ? <p>{checklistRecorded
+                ? 'An advisory checklist result is recorded for this edition.'
+                : 'The Board makes this checklist optional. No checklist was submitted for this edition.'}</p> :
+              <p>The required checklist is complete.</p>}
           </div> : <div className="flex items-center justify-between gap-3 rounded-lg border border-surface-200 bg-surface-50 px-3 py-2 dark:border-surface-700 dark:bg-surface-900/40" data-testid="spec-validation-checklist-summary">
             <p className="text-xs text-surface-600 dark:text-surface-300">
               {checklistNotRequired ? 'Checklist is disabled for this board.' : checklistCheck?.summary || 'Required checklist result for the current edition.'}
             </p>
             <ValidationCycleStatusBadge state={checklistState} label={checklistNotRequired ? 'Not required' : undefined} />
           </div>}
-          {(!unified || (reportChecklist && reportChecklist.mode !== 'off' && reportChecklist.state !== 'unavailable')) && <SpecChecklistPanel
+          {(!unified || (checklistRecorded && reportChecklist?.mode !== 'off' && reportChecklist?.state !== 'unavailable')) && <SpecChecklistPanel
             refreshKey={validationHistoryRefreshKey + workspaceReloadKey}
             active={detailsExpanded && activeTab === 'checklist'}
             boardId={boardId}
@@ -697,7 +719,7 @@ export function SpecValidationPanel({
             canRead={canReadChecklist}
             canExecute={!unified && canExecuteChecklist}
             validationStageActive={canSubmitFromSpecStatus(specStatus)}
-            showHistory
+            showHistory={!unified}
             embedded
             onStateChange={unified ? undefined : refreshCycle}
           />}
@@ -708,7 +730,11 @@ export function SpecValidationPanel({
         <AccessibleTabPanel idBase={tabIdPrefix} tabId="requirement-lint" value={activeTab} mount="lazy-keep" className="space-y-3">
           {unified ? <div data-testid="spec-validation-lint-summary" className="space-y-2">
             {reportLoading ? <p role="status" className="text-xs">Loading requirement lint…</p> :
-              report?.requirement_lint ? <SpecLintFindings lint={report.requirement_lint} /> :
+              report?.requirement_lint ? <>
+                <p className="text-xs font-semibold">Requirement lint completed automatically</p>
+                {reportLint?.message && <p className="text-xs">{reportLint.message}</p>}
+                <SpecLintFindings lint={report.requirement_lint} />
+              </> :
               <p className="text-xs">{reportLint?.message ?? 'Requirement lint could not be verified.'}</p>}
           </div> : <>
           <div className="flex items-center justify-between gap-3 rounded-lg border border-surface-200 bg-surface-50 px-3 py-2 dark:border-surface-700 dark:bg-surface-900/40" data-testid="spec-validation-lint-summary">

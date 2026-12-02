@@ -1,6 +1,9 @@
 import type { SpecValidationReportResult, SpecValidationWorkItem } from '@/types';
 import { RecordedQualitativeAssessment } from './SpecQualitativeAssessment';
 
+type ValidationReport = SpecValidationReportResult['validation_report'];
+type OpenWorkItem = (item: SpecValidationWorkItem) => (() => void) | undefined;
+
 const workGroups = [
   ['repair', 'Fix in the Spec'],
   ['configuration', 'Board administrator'],
@@ -28,11 +31,10 @@ export function SpecValidationReport({
   submitting: boolean;
   onRefresh?: () => void;
   showLint?: boolean;
-  onOpenItem?: (item: SpecValidationWorkItem) => (() => void) | undefined;
+  onOpenItem?: OpenWorkItem;
 }) {
   const report = result?.validation_report;
   const work = report?.remaining_work ?? [];
-  const reviewRecorded = report?.checks.some(check => check.key === 'spec_review' && check.native_result === 'review_recorded');
   return <section className="space-y-4 rounded-lg border border-gray-200 p-4 text-sm dark:border-gray-700" aria-label="Validation report">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
@@ -102,25 +104,7 @@ export function SpecValidationReport({
           </article>;
         })}
       </section>}
-      {(reviewRecorded || Boolean(report.review_findings?.length)) && <section className="space-y-2" aria-label="Recorded review">
-        <h3 className="font-semibold">Recorded review</h3>
-        {report.review_findings?.some(finding => finding.severity === 'advisory') ? <ul className="space-y-2">
-          {report.review_findings.filter(finding => finding.severity === 'advisory').map((finding, index) => {
-            const open = finding.source_ref && onOpenItem?.({
-              id: `review-${index}`, kind: 'repair', check: 'spec_review', action: 'resolve_finding',
-              title: finding.detail, instruction: finding.remediation, source_ref: finding.source_ref,
-              reason_codes: [], source_label: null, tool: null, fields: [], required_profiles: [],
-            });
-            return <li key={index} className="rounded-md border border-gray-200 p-3 dark:border-gray-700">
-              <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">Advisory finding</p>
-              <p className="mt-1">{finding.detail}</p>
-              <p className="mt-1 text-xs text-gray-600 dark:text-gray-300">{finding.remediation}</p>
-              {open && <button type="button" onClick={open} disabled={submitting}
-                className="mt-2 text-xs font-semibold text-violet-700 hover:underline dark:text-violet-300">Open affected item</button>}
-            </li>;
-          })}
-        </ul> : reviewRecorded && <p className="text-xs text-gray-600 dark:text-gray-300">No findings were recorded.</p>}
-      </section>}
+      <SpecRecordedFindings report={report} onOpenItem={onOpenItem} submitting={submitting} />
       {showLint && report.requirement_lint && <details className="text-xs">
         <summary className="cursor-pointer font-semibold">Requirement Lint · {report.requirement_lint.finding_count} advisory findings</summary>
         <SpecLintFindings lint={report.requirement_lint} />
@@ -138,6 +122,39 @@ export function SpecValidationReport({
         </ul>
       </details>
     </>}
+  </section>;
+}
+
+export function SpecRecordedFindings({ report, onOpenItem, submitting = false, includeBlocking = false }: {
+  report: ValidationReport;
+  onOpenItem?: OpenWorkItem;
+  submitting?: boolean;
+  includeBlocking?: boolean;
+}) {
+  const findings = (report.review_findings ?? []).filter(finding => includeBlocking || finding.severity === 'advisory');
+  const reviewed = report.checks.some(check => check.key === 'spec_review' && check.native_result === 'review_recorded');
+  if (findings.length === 0 && (!reviewed || report.review_findings?.length)) return null;
+
+  return <section className="space-y-2 text-sm" aria-label="Recorded review">
+    <h3 className="font-semibold">Recorded review</h3>
+    {findings.length > 0 ? <ul className="space-y-2">
+      {findings.map((finding, index) => {
+        const open = finding.source_ref && onOpenItem?.({
+          id: `review-${index}`, kind: 'repair', check: 'spec_review', action: 'resolve_finding',
+          title: finding.detail, instruction: finding.remediation, source_ref: finding.source_ref,
+          reason_codes: [], source_label: null, tool: null, fields: [], required_profiles: [],
+        });
+        return <li key={index} className="rounded-md border border-gray-200 p-3 dark:border-gray-700">
+          <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">
+            {finding.severity === 'advisory' ? 'Advisory finding' : 'Blocking finding'}
+          </p>
+          <p className="mt-1">{finding.detail}</p>
+          <p className="mt-1 text-xs text-gray-600 dark:text-gray-300">{finding.remediation}</p>
+          {open && <button type="button" onClick={open} disabled={submitting}
+            className="mt-2 text-xs font-semibold text-violet-700 hover:underline dark:text-violet-300">Open affected item</button>}
+        </li>;
+      })}
+    </ul> : <p className="text-xs text-gray-600 dark:text-gray-300">No findings were recorded.</p>}
   </section>;
 }
 
