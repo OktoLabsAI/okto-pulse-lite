@@ -80,8 +80,10 @@ graph is reported as such. Continue using `pulse_next` to check the outcome.
   `patch.linked_task_ids` to assign the Task that owns the criterion.
   Declare a split or override when several Tasks implement different parts.
 - Any mandatory checklist items appear in the same report. The Board controls
-  whether the checklist blocks. Requirement Lint runs automatically and its
-  findings are advisory.
+  whether the checklist blocks. Requirement Lint runs automatically. Review
+  `requirement_lint.actionable_findings` for concrete optional corrections, such
+  as empty statements or placeholders. Wording hints are diagnostic and do not
+  create pending work.
 
 Coverage percentages describe authored links. The active Board policy,
 applicability and validation results determine which items prevent conclusion.

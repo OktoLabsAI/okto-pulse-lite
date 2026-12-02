@@ -1,5 +1,5 @@
+import { CircleAlert, CircleCheck, CircleHelp, CircleMinus, CircleX, LoaderCircle } from 'lucide-react';
 import type { SpecValidationReportResult, SpecValidationWorkItem } from '@/types';
-import { RecordedQualitativeAssessment } from './SpecQualitativeAssessment';
 
 type ValidationReport = SpecValidationReportResult['validation_report'];
 type OpenWorkItem = (item: SpecValidationWorkItem) => (() => void) | undefined;
@@ -24,37 +24,62 @@ function checkLabel(check: SpecValidationReportResult['validation_report']['chec
 }
 
 export function SpecValidationReport({
-  result, loading, submitting, onRefresh, onOpenItem, showLint = true,
+  result, loading, submitting, onRefresh, onOpenItem,
 }: {
   result: SpecValidationReportResult | null;
   loading: boolean;
   submitting: boolean;
   onRefresh?: () => void;
-  showLint?: boolean;
   onOpenItem?: OpenWorkItem;
 }) {
   const report = result?.validation_report;
   const work = report?.remaining_work ?? [];
-  return <section className="space-y-4 rounded-lg border border-gray-200 p-4 text-sm dark:border-gray-700" aria-label="Validation report">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <p role="status" className="font-semibold text-gray-900 dark:text-white">
-          {loading ? 'Checking pending work…' : result?.state === 'validated' && report?.status === 'ready'
-            ? 'Spec validated' : report?.status === 'ready' ? 'Ready to validate'
-            : report?.status === 'needs_input' ? 'Validation needs evidence'
-            : report?.status === 'blocked' ? 'Validation blocked' : 'Validation report unavailable'}
-        </p>
-        {!loading && report?.remaining_work_count != null && <p className="mt-1 text-xs text-gray-600 dark:text-gray-300">
-          {report.remaining_work_count === 0 ? 'No pending validation items under the current policy.'
-            : `${report.remaining_work_count} pending validation item${report.remaining_work_count === 1 ? '' : 's'}`}
-        </p>}
+  const checks = report?.checks.filter(check => check.key !== 'requirement_lint' || check.mode === 'blocking') ?? [];
+  const validated = Boolean(result && ['validated', 'in_progress', 'done'].includes(result.state));
+  const cancelled = result?.state === 'cancelled';
+  const requiredWork = report?.status === 'blocked' || report?.status === 'needs_input';
+  const failedAssessment = !validated && checks.some(check =>
+    check.key === 'qualitative_assessment' && check.native_result === 'failed');
+  const passed = validated && report?.status === 'ready';
+  const StatusIcon = loading ? LoaderCircle : passed ? CircleCheck : cancelled ? CircleMinus
+    : failedAssessment ? CircleX : requiredWork ? CircleAlert : CircleHelp;
+  const title = loading ? 'Checking pending work…'
+    : cancelled ? 'Spec cancelled' : validated ? 'Spec validated'
+    : failedAssessment ? 'Spec validation failed'
+    : report?.status === 'ready' ? 'Ready to validate'
+    : report?.status === 'needs_input' ? 'Validation needs evidence'
+    : report?.status === 'blocked' ? 'Validation blocked' : 'Validation report unavailable';
+  const resultMessage = report?.remaining_work_count
+    ? `${report.remaining_work_count} pending validation item${report.remaining_work_count === 1 ? '' : 's'}`
+    : passed ? 'The required validation checks are satisfied.'
+    : report?.status === 'ready' && !cancelled ? 'The required checks are satisfied. Validation is ready to be recorded.'
+    : null;
+
+  return <section className="space-y-4 text-sm" aria-label="Validation report">
+    <div className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4 ${passed && !loading
+      ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/25'
+      : failedAssessment && !loading ? 'border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-950/25'
+        : requiredWork && !loading
+        ? 'border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/25'
+        : 'border-surface-200 bg-surface-50 dark:border-surface-700 dark:bg-surface-900/40'}`}>
+      <div className="flex items-start gap-3" role="status">
+        <StatusIcon size={24} aria-hidden="true" className={`mt-0.5 shrink-0 ${loading ? 'animate-spin text-surface-500'
+          : passed ? 'text-emerald-600 dark:text-emerald-400'
+          : failedAssessment ? 'text-red-700 dark:text-red-400'
+            : requiredWork ? 'text-amber-700 dark:text-amber-400' : 'text-surface-500'}`} />
+        <div>
+          <h3 className="text-base font-semibold text-surface-900 dark:text-white">{title}</h3>
+          {!loading && failedAssessment && <p className="mt-1 text-sm text-surface-700 dark:text-surface-300">
+            The assessment fell short of the Board’s score thresholds. See Spec Validation in Details.
+          </p>}
+          {!loading && resultMessage && <p className="mt-1 text-sm text-surface-700 dark:text-surface-300">{resultMessage}</p>}
+        </div>
       </div>
       {onRefresh && <button type="button" className="btn btn-secondary text-xs" disabled={loading || submitting} onClick={onRefresh}>
         Check again
       </button>}
     </div>
     {report && <>
-      {report.qualitative_review && <RecordedQualitativeAssessment review={report.qualitative_review} />}
       {workGroups.map(([kind, title]) => {
         const items = work.filter(item => item.kind === kind && item.check !== 'knowledge_review');
         return items.length > 0 && <section key={kind} aria-label={title} className="space-y-2">
@@ -104,15 +129,10 @@ export function SpecValidationReport({
           </article>;
         })}
       </section>}
-      <SpecRecordedFindings report={report} onOpenItem={onOpenItem} submitting={submitting} />
-      {showLint && report.requirement_lint && <details className="text-xs">
-        <summary className="cursor-pointer font-semibold">Requirement Lint · {report.requirement_lint.finding_count} advisory findings</summary>
-        <SpecLintFindings lint={report.requirement_lint} />
-      </details>}
-      <details open={report.remaining_work === undefined} className="text-xs">
+      {checks.length > 0 && requiredWork && <details open={report.remaining_work === undefined} className="text-xs">
         <summary className="cursor-pointer font-semibold">All validation checks and policy</summary>
         <ul className="mt-2 divide-y divide-gray-200 dark:divide-gray-700">
-          {report.checks.map(check => <li key={check.key} className="flex flex-wrap gap-x-2 gap-y-1 py-1.5">
+          {checks.map(check => <li key={check.key} className="flex flex-wrap gap-x-2 gap-y-1 py-1.5">
             <span className="font-medium capitalize">{check.key.replace(/_/g, ' ')}</span>
             <span className={check.state === 'ready' ? 'text-gray-600 dark:text-gray-300' : 'text-amber-800 dark:text-amber-300'}>
               {checkLabel(check)}
@@ -120,20 +140,18 @@ export function SpecValidationReport({
             {check.message && <span className="w-full text-gray-600 dark:text-gray-300">{check.message}</span>}
           </li>)}
         </ul>
-      </details>
+      </details>}
     </>}
   </section>;
 }
 
-export function SpecRecordedFindings({ report, onOpenItem, submitting = false, includeBlocking = false }: {
+export function SpecRecordedFindings({ report, onOpenItem }: {
   report: ValidationReport;
   onOpenItem?: OpenWorkItem;
-  submitting?: boolean;
-  includeBlocking?: boolean;
 }) {
-  const findings = (report.review_findings ?? []).filter(finding => includeBlocking || finding.severity === 'advisory');
+  const findings = report.review_findings ?? [];
   const reviewed = report.checks.some(check => check.key === 'spec_review' && check.native_result === 'review_recorded');
-  if (findings.length === 0 && (!reviewed || report.review_findings?.length)) return null;
+  if (findings.length === 0 && !reviewed) return null;
 
   return <section className="space-y-2 text-sm" aria-label="Recorded review">
     <h3 className="font-semibold">Recorded review</h3>
@@ -150,26 +168,10 @@ export function SpecRecordedFindings({ report, onOpenItem, submitting = false, i
           </p>
           <p className="mt-1">{finding.detail}</p>
           <p className="mt-1 text-xs text-gray-600 dark:text-gray-300">{finding.remediation}</p>
-          {open && <button type="button" onClick={open} disabled={submitting}
+          {open && <button type="button" onClick={open}
             className="mt-2 text-xs font-semibold text-violet-700 hover:underline dark:text-violet-300">Open affected item</button>}
         </li>;
       })}
     </ul> : <p className="text-xs text-gray-600 dark:text-gray-300">No findings were recorded.</p>}
   </section>;
-}
-
-export function SpecLintFindings({ lint }: {
-  lint: NonNullable<SpecValidationReportResult['validation_report']['requirement_lint']>;
-}) {
-  return <div className="space-y-2 text-xs">
-    <p>{lint.evaluated_rule_count} checks run · {lint.finding_count} advisory {lint.finding_count === 1 ? 'finding' : 'findings'}</p>
-    {lint.findings.length > 0 ? <ul className="space-y-2">
-      {lint.findings.map((finding, index) => <li key={finding.source_id + ':' + index} className="rounded border border-gray-200 p-2 dark:border-gray-700">
-        <p>{finding.message}</p>
-        {finding.remediation && <p className="text-gray-600 dark:text-gray-300">{finding.remediation}</p>}
-        <code className="break-all text-gray-500 dark:text-gray-400">{finding.source_id}</code>
-      </li>)}
-    </ul> : <p>No advisory findings.</p>}
-    {lint.finding_count > lint.findings.length && <p>Showing {lint.findings.length} of {lint.finding_count} findings.</p>}
-  </div>;
 }

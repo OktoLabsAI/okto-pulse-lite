@@ -1,6 +1,7 @@
 import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from types import SimpleNamespace
 
 from fastapi import FastAPI
 from fastmcp import Client
@@ -49,6 +50,7 @@ from pulse_lite.api import cards as cards_api, ideations as ideations_api, refin
 from pulse_lite.api import scope_progress as scope_progress_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_transition, lite_spec_knowledge_review
+from pulse_lite.inbound.lite_mcp_validation import _lint
 from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
 from core.application.processors.deterministic_kg import DeterministicWorker, _spec_child_ref
 
@@ -63,6 +65,24 @@ async def _record_subject(session, *, board, kind, identity, change):
         board_id=board, entity_type=kind, subject_id=identity, actor_id="owner", idempotency_key=key,
         request_digest=canonical_sha256({"fixture": key}), changed_at=datetime.now(timezone.utc),
     )
+
+
+def test_lite_lint_recommends_one_correction_per_concrete_requirement_defect():
+    spec = SimpleNamespace(
+        id="spec-lint", board_id="work", version=1,
+        functional_requirements=[{"id": "fr-marker", "text": "TODO: to be defined"}],
+        acceptance_criteria=[{"id": "ac-wording", "text": "Use the rotation controls"}],
+        technical_requirements=[{"id": "tr-empty", "text": ""}],
+    )
+    lint, actionable = _lint(spec, SimpleNamespace(settings={"lint_languages": ["en"]}))
+
+    assert any(finding.anchor.anchor_ref == "ac-wording" for finding in lint.findings)
+    assert any(finding.rule_code == "requirement_localized_placeholder" for finding in lint.findings)
+    assert [finding["source_ref"] for finding in actionable] == [
+        {"type": "technical_requirement", "id": "tr-empty"},
+        {"type": "functional_requirement", "id": "fr-marker"},
+    ]
+    assert all(finding["title"] and finding["remediation"] for finding in actionable)
 
 
 @pytest.mark.asyncio
@@ -341,6 +361,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert checks["curated_checklist"]["mode"] == "off"
             assert checks["execution_plan"]["state"] == "ready"
             assert combined["requirement_lint"]["evaluated_rule_count"] > 0
+            assert combined["requirement_lint"]["actionable_findings"] == []
 
             human = specs_api.RESTAdapterContract.actor("owner")
             quality = {

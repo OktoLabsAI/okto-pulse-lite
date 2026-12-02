@@ -1,7 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Spec } from '@/types';
+import type { Spec, SpecActionableLintFinding } from '@/types';
 
 import { SpecModal } from '../SpecModal';
 
@@ -135,6 +135,7 @@ function renderSpec(
 describe('SpecModal Requirement lint in Validation', () => {
   const coverageFlags = ['board.read', 'spec.entity.read', 'card.entity.read', 'spec.tests.read',
     'spec.integration_requirements.read', 'spec.observability_requirements.read'];
+  let actionableFindings: SpecActionableLintFinding[];
 
   it('mounts coverage only after selecting the contextual tab', async () => {
     permissionMock.allowed = new Set(coverageFlags);
@@ -164,6 +165,7 @@ describe('SpecModal Requirement lint in Validation', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     permissionMock.allowed = new Set();
+    actionableFindings = [];
     apiMock.getAllowedTransitions.mockResolvedValue({
       allowed_transitions: [],
     });
@@ -174,7 +176,9 @@ describe('SpecModal Requirement lint in Validation', () => {
         validation_report: {
           status: 'ready', edition: spec.edition, spec_revision: spec.version, checks: [],
           requirement_lint: permissionMock.allowed.has('spec.quality.read') ? {
-            evaluated_rule_count: 16, finding_count: 0, findings: [],
+            evaluated_rule_count: 140, finding_count: 1 + actionableFindings.length,
+            findings: [{ source_id: 'ac-1', rule: 'ac_condition_missing', message: 'Heuristic about wording', remediation: 'Name the trigger.' }],
+            actionable_findings: actionableFindings,
           } : undefined,
         },
       };
@@ -186,24 +190,21 @@ describe('SpecModal Requirement lint in Validation', () => {
     {
       permissions: [] as string[],
       validationVisible: false,
-      lintVisible: false,
       caseName: 'without quality read permission',
     },
     {
       permissions: ['spec.validation.read'],
       validationVisible: true,
-      lintVisible: false,
       caseName: 'with only the neighboring validation permission',
     },
     {
       permissions: ['spec.quality.read'],
       validationVisible: true,
-      lintVisible: true,
       caseName: 'with quality read permission',
     },
   ])(
-    'controls visibility $caseName',
-    async ({ permissions, validationVisible, lintVisible }) => {
+    'hides lint with only wording heuristics $caseName',
+    async ({ permissions, validationVisible }) => {
       permissionMock.allowed = new Set(permissions);
       renderSpec();
 
@@ -218,30 +219,18 @@ describe('SpecModal Requirement lint in Validation', () => {
       if (!validationVisible) {
         expect(validationTab).not.toBeInTheDocument();
         expect(
-          screen.queryByTestId('spec-validation-lint-summary'),
+          screen.queryByRole('region', { name: 'Requirement lint results' }),
         ).not.toBeInTheDocument();
         return;
       }
 
       expect(validationTab).toBeInTheDocument();
       fireEvent.click(validationTab!);
+      await screen.findByText('Ready to validate');
+      const details = screen.queryByRole('button', { name: 'Details' });
+      if (details) fireEvent.click(details);
       expect(screen.queryByRole('tab', { name: /Requirement lint/ })).not.toBeInTheDocument();
-      fireEvent.click(screen.getByRole('button', { name: 'Details' }));
-      if (!lintVisible) {
-        expect(
-          screen.queryByRole('tab', { name: /Requirement lint/ }),
-        ).not.toBeInTheDocument();
-        expect(
-          screen.queryByTestId('spec-validation-lint-summary'),
-        ).not.toBeInTheDocument();
-        return;
-      }
-      fireEvent.click(
-        screen.getByRole('tab', { name: /Requirement lint/ }),
-      );
-      expect(
-        await screen.findByText('16 checks run · 0 advisory findings'),
-      ).toBeVisible();
+      expect(screen.queryByText('Heuristic about wording')).not.toBeInTheDocument();
     },
   );
 
@@ -260,6 +249,11 @@ describe('SpecModal Requirement lint in Validation', () => {
     'keeps the automatic lint results readable in $status',
     async ({ status, version, archived }) => {
       permissionMock.allowed = new Set(['spec.quality.read']);
+      actionableFindings = [{
+        source_ref: { type: 'functional_requirement', id: 'fr-1' },
+        title: 'Placeholder marker remains',
+        remediation: 'Replace the marker with a concrete requirement.',
+      }];
       const onChanged = vi.fn();
       const { spec } = renderSpec(
         { status, version, archived },
@@ -270,14 +264,36 @@ describe('SpecModal Requirement lint in Validation', () => {
       fireEvent.click(
         screen.getByRole('tab', { name: 'Validation' }),
       );
-      fireEvent.click(screen.getByRole('button', { name: 'Details' }));
-      fireEvent.click(
-        screen.getByRole('tab', { name: /Requirement lint/ }),
-      );
-
-      expect(await screen.findByText('Requirement lint completed automatically')).toBeVisible();
+      fireEvent.click(await screen.findByRole('button', { name: 'Details' }));
+      expect(await screen.findByText('Review recommended')).toBeVisible();
+      expect(screen.getByText('Replace the marker with a concrete requirement.')).toBeVisible();
+      expect(screen.getByText('Review these suggested corrections. They are optional for validation.')).toBeVisible();
+      expect(screen.queryByText('Heuristic about wording')).not.toBeInTheDocument();
       expect(apiMock.runSpecValidation).toHaveBeenCalledWith(spec.id, { request_id: expect.any(String) }, expect.any(AbortSignal));
       expect(onChanged).not.toHaveBeenCalled();
     },
   );
+
+  it('paginates suggested fixes and opens the requirement on the second page', async () => {
+    permissionMock.allowed = new Set(['spec.quality.read']);
+    actionableFindings = Array.from({ length: 26 }, (_, index) => ({
+      source_ref: { type: 'functional_requirement', id: `fr-${index + 1}` },
+      title: `Placeholder in requirement ${index + 1}`,
+      remediation: 'Replace the marker with the expected behavior.',
+    }));
+    renderSpec({ status: 'draft' });
+    await screen.findByText(baseSpec.title);
+    fireEvent.click(screen.getByRole('tab', { name: 'Validation' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Details' }));
+
+    const results = within(await screen.findByRole('region', { name: 'Requirement lint results' }));
+    expect(results.getAllByRole('listitem')).toHaveLength(25);
+    expect(results.queryByText('Placeholder in requirement 26')).not.toBeInTheDocument();
+    fireEvent.click(results.getByRole('button', { name: 'Next page' }));
+    expect(results.getAllByRole('listitem')).toHaveLength(1);
+    expect(results.getByText('Placeholder in requirement 26')).toBeVisible();
+    expect(results.queryByText('Heuristic about wording')).not.toBeInTheDocument();
+    fireEvent.click(results.getByRole('button', { name: 'Open requirement' }));
+    expect(screen.getByRole('tab', { name: 'Functional' })).toHaveAttribute('aria-selected', 'true');
+  });
 });

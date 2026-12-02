@@ -28,10 +28,18 @@ from core.services.checklist import ChecklistError
 from core.services.spec_planning_readiness import _COVERAGE_READ_PERMISSIONS
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_planning import (
-    _PLAN_READ_PERMISSIONS, _source_labels, read_execution_planning, repair_arguments, validation_work,
+    _OBLIGATION_TYPES, _PLAN_READ_PERMISSIONS, _source_labels,
+    read_execution_planning, repair_arguments, validation_work,
 )
 from pulse_lite.inbound.lite_mcp_progress import _can_read_spec_planning, transition_revision
 from pulse_lite.inbound.lite_spec_knowledge_review import can_read_knowledge_source, inspect_knowledge
+
+
+# Missing prose signals can be supplied by a linked scenario or other Spec
+# evidence. Empty statements and placeholders merit review in their own right.
+_ACTIONABLE_LINT_RULES = frozenset({
+    "requirement_text_empty", "requirement_neutral_placeholder", "requirement_localized_placeholder",
+})
 
 
 def _check(key, state, reason, message, *, mode="blocking"):
@@ -48,11 +56,23 @@ def _lint(spec, board):
         for field, _ in REQUIREMENT_LINT_SPEC_FIELDS
     }
     locales = tuple(RequirementLocale(code.split("-", 1)[0]) for code in (board.settings or {}).get("lint_languages", ()))
-    return lint_requirements(
-        requirement_lint_children_from_spec_payload(rows),
+    children = requirement_lint_children_from_spec_payload(rows)
+    lint = lint_requirements(
+        children,
         context=RequirementLintContext(spec.board_id, spec.id, spec.version, delivery_digest(rows),
                                        RequirementLocale.UNKNOWN, locales),
     )
+    source_types = {child.child_id: _OBLIGATION_TYPES[child.entity_type.value] for child in children}
+    actionable = {}
+    for finding in lint.findings:
+        source_id = finding.anchor.anchor_ref
+        if finding.rule_code in _ACTIONABLE_LINT_RULES and source_id not in actionable:
+            actionable[source_id] = {
+                "source_ref": {"type": source_types[source_id], "id": source_id},
+                "title": finding.title,
+                "remediation": finding.remediation,
+            }
+    return lint, list(actionable.values())
 
 
 async def _record_lint(spec, lint, request_id, actor, uow):
@@ -199,7 +219,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
     lint_attached = None
     if (legacy is None or editable) and can("spec.quality.read"):
         try:
-            lint = _lint(spec, board)
+            lint, actionable_lint = _lint(spec, board)
         except (RequirementLintContractError, ValueError):
             checks["requirement_lint"] = _check(
                 "requirement_lint", "unavailable", "requirement_lint_inputs_invalid",
@@ -218,6 +238,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
                 "ruleset_digest": lint.ruleset_digest,
                 "evaluated_rule_count": lint.evaluated_rule_count,
                 "finding_count": len(lint.findings),
+                "actionable_findings": actionable_lint,
                 "findings": [
                     {"source_id": finding.anchor.anchor_ref, "rule": finding.rule_code,
                      "message": finding.detail, "remediation": finding.remediation}

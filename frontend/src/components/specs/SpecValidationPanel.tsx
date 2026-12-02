@@ -38,9 +38,10 @@ import { SpecPlanningSummary, SpecValidationSummaryCard } from './SpecPlanningSu
 import { ContextualHelpLink } from '@/components/help/ContextualHelpLink';
 import { SpecDecompositionPanel } from './SpecDecompositionPanel';
 import { RecordedQualitativeAssessment } from './SpecQualitativeAssessment';
+import { SpecRequirementLint } from './SpecRequirementLint';
 import { SpecValidationExecutionPlan } from './SpecValidationExecutionPlan';
 import { SpecValidationHistoryPanel } from './SpecValidationHistoryPanel';
-import { SpecLintFindings, SpecRecordedFindings, SpecValidationReport } from './SpecValidationReport';
+import { SpecRecordedFindings, SpecValidationReport } from './SpecValidationReport';
 import { canSubmitFromSpecStatus } from './specValidationAvailability';
 
 type ValidationSubTab =
@@ -227,6 +228,13 @@ export function SpecValidationPanel({
   const apiRef = useRef(api);
   apiRef.current = api;
   const tabIdPrefix = useId();
+  const [reportResult, setReportResult] = useState<SpecValidationReportResult | null>(null);
+  const [reportLoading, setReportLoading] = useState(unified);
+  const [reportError, setReportError] = useState<string | null>(null);
+  const latestReport = reportError ? undefined : reportResult?.validation_report;
+  const report = reportLoading ? undefined : latestReport;
+  const lintFindings = latestReport?.requirement_lint?.actionable_findings ?? [];
+  const showLint = canReadQuality && (!unified || lintFindings.length > 0);
   const tabs = useMemo(() => [
     ...(canReadValidation
       ? [{ id: 'spec-validation' as const, label: 'Spec Validation' }]
@@ -235,14 +243,14 @@ export function SpecValidationPanel({
     ...(canReadChecklist
       ? [{ id: 'checklist' as const, label: 'Checklist' }]
       : []),
-    ...(canReadQuality
+    ...(showLint
       ? [{ id: 'requirement-lint' as const, label: 'Requirement lint' }]
       : []),
   ], [
     canReadDecomposition,
     canReadChecklist,
-    canReadQuality,
     canReadValidation,
+    showLint,
   ]);
   const [activeTab, setActiveTab] = useState<ValidationSubTab>(
     () => tabs[0]?.id ?? 'spec-validation',
@@ -268,9 +276,6 @@ export function SpecValidationPanel({
   const [cycleLoading, setCycleLoading] = useState(true);
   const [cycleError, setCycleError] = useState<string | null>(null);
   const [cycleReloadKey, setCycleReloadKey] = useState(0);
-  const [reportResult, setReportResult] = useState<SpecValidationReportResult | null>(null);
-  const [reportLoading, setReportLoading] = useState(unified);
-  const [reportError, setReportError] = useState<string | null>(null);
   const [technicalAudit, setTechnicalAudit] =
     useState<ValidationTechnicalAudit | null>(null);
   const [technicalAuditLoading, setTechnicalAuditLoading] = useState(false);
@@ -361,10 +366,8 @@ export function SpecValidationPanel({
     return () => controller.abort();
   }, [unified, specId, specEdition, specVersion, cycleReloadKey, validationHistoryRefreshKey]);
 
-  const report = !reportLoading && !reportError ? reportResult?.validation_report : undefined;
   const reportChecklist = report?.checks.find(check => check.key === 'curated_checklist');
   const checklistRecorded = Boolean(reportChecklist?.result_ids?.length);
-  const reportLint = report?.checks.find(check => check.key === 'requirement_lint');
 
   const checksByType = useMemo(() => new Map(
     (cycleSummary?.checks ?? []).map((check) => [check.result_type, check]),
@@ -530,17 +533,17 @@ export function SpecValidationPanel({
 
       {unified ? <SpecValidationReport
         result={report ? reportResult : null} loading={reportLoading} submitting={false}
-        onOpenItem={onOpenWorkItem} showLint={false}
+        onOpenItem={onOpenWorkItem}
       /> : <SpecValidationSummaryCard summary={summary} edition={specEdition} loading={cycleLoading}
         actionLabel={canConclude ? 'Conclude planning validation' : 'Review pending check'}
         onAction={canConclude ? onSubmitValidation : canReviewPending ? reviewPending : undefined}
       />}
 
-      <button type="button" aria-expanded={detailsExpanded} aria-controls={`${tabIdPrefix}-details`}
+      {(!unified || tabs.length > 0) && <button type="button" aria-expanded={detailsExpanded} aria-controls={`${tabIdPrefix}-details`}
         className="btn btn-secondary text-sm" onClick={() => {
           setDetailsVisited(true);
           setDetailsExpanded(value => !value);
-        }}>Details</button>
+        }}>Details</button>}
       <ContextualHelpLink sectionId="spec-validation" className="ml-3 text-sm">How validation works</ContextualHelpLink>
       <div id={`${tabIdPrefix}-details`} ref={detailsRef} hidden={!detailsExpanded} className="space-y-4">
       {detailsVisited && <>
@@ -582,7 +585,7 @@ export function SpecValidationPanel({
               <p className="text-xs">{report
                 ? 'No qualitative assessment has been submitted for this Spec edition.'
                 : 'The qualitative assessment could not be verified.'}</p>}
-            {report && <SpecRecordedFindings report={report} onOpenItem={onOpenWorkItem} includeBlocking />}
+            {report && <SpecRecordedFindings report={report} onOpenItem={onOpenWorkItem} />}
           </section> : <>
           <CurrentValidationCard
             edition={specEdition}
@@ -726,17 +729,9 @@ export function SpecValidationPanel({
         </AccessibleTabPanel>
       )}
 
-      {canReadQuality && (
+      {showLint && (
         <AccessibleTabPanel idBase={tabIdPrefix} tabId="requirement-lint" value={activeTab} mount="lazy-keep" className="space-y-3">
-          {unified ? <div data-testid="spec-validation-lint-summary" className="space-y-2">
-            {reportLoading ? <p role="status" className="text-xs">Loading requirement lint…</p> :
-              report?.requirement_lint ? <>
-                <p className="text-xs font-semibold">Requirement lint completed automatically</p>
-                {reportLint?.message && <p className="text-xs">{reportLint.message}</p>}
-                <SpecLintFindings lint={report.requirement_lint} />
-              </> :
-              <p className="text-xs">{reportLint?.message ?? 'Requirement lint could not be verified.'}</p>}
-          </div> : <>
+          {unified ? <SpecRequirementLint findings={lintFindings} anchorTexts={anchorTexts} onOpenItem={onOpenWorkItem} /> : <>
           <div className="flex items-center justify-between gap-3 rounded-lg border border-surface-200 bg-surface-50 px-3 py-2 dark:border-surface-700 dark:bg-surface-900/40" data-testid="spec-validation-lint-summary">
             <p className="text-xs text-surface-600 dark:text-surface-300">{lintCheck?.summary || 'Advisory observations for requirements in this edition.'}</p>
             <ValidationCycleStatusBadge state={lintState} />

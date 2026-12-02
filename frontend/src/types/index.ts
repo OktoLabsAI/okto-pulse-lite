@@ -3544,6 +3544,12 @@ export interface SpecValidationWorkItem {
   required_profiles: string[];
 }
 
+export interface SpecActionableLintFinding {
+  source_ref: SpecValidationWorkItem['source_ref'];
+  title: string;
+  remediation: string;
+}
+
 export interface SpecValidationReportResult {
   state: string;
   revision: number;
@@ -3583,6 +3589,7 @@ export interface SpecValidationReportResult {
     requirement_lint?: {
       evaluated_rule_count: number;
       finding_count: number;
+      actionable_findings: SpecActionableLintFinding[];
       findings: { source_id: string; rule: string | null; message: string; remediation: string | null }[];
     };
   };
