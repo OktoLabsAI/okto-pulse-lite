@@ -30,11 +30,13 @@ with `action=start`. Verify Done with `pulse_next` before reporting the Spec fin
 
 ## Check and submit validation
 
-Read `pulse_next` for the Draft Spec. Its `validation_report.remaining_work`
-lists the same pending items as **Check pending work** in the dashboard.
-You can also refresh this report with `pulse_transition`, `action=validate`,
-the Board and Spec IDs, and no `validation` payload. A preview takes no revision
-or request ID.
+Call `pulse_next` with `board_id`, `target_type: "spec"` and `target_id`.
+Read `validation_report.remaining_work`, the same pending work shown by
+**Check pending work** in the dashboard. Follow each entry's `instruction`,
+`source_ref`, `tool` and `fields` when present. To refresh just the report, call
+`pulse_transition` with `board_id`, `entity_ref: {"type":"spec","id":"<spec_id>"}`
+and `action: "validate"`. Omit `validation`, `expected_revision` and `request_id`
+for this read-only preview.
 
 Read `validation_report.knowledge_review` before submitting. For each open
 finding, compare the current decision with the prior decision and its source.
@@ -51,8 +53,7 @@ in the same `pulse_transition` call with `action: "validate"`:
 ```
 
 Put this array inside `validation`, next to `expected_planning_manifest`
-and any other review inputs. Copy `expected_revision` from the report and
-supply a fresh `request_id`. Use `coexist` with the distinct contexts when
+and any other review inputs. Use `coexist` with the distinct contexts when
 both decisions apply. A possible supersession is a candidate for judgment.
 Validated resolutions are projected into the graph by Pulse. An unavailable
 graph is reported as such. Continue using `pulse_next` to check the outcome.
@@ -75,37 +76,154 @@ graph is reported as such. Continue using `pulse_next` to check the outcome.
   `link_criterion_to_task`, use `pulse_criterion_save` with
   `patch.linked_task_ids` to assign the Task that owns the criterion.
   Declare a split or override when several Tasks implement different parts.
-- Compare the promised behavior with the planned work and expected test results.
-  Submit `validation.qualitative_assessment` in the same call. Include
-  `confidence`, `clarity`, `assertiveness`, `decidability`, `completeness`
-  and `ambiguity`. Each dimension takes an integer `score` from 0 to 100 and
-  a `justification` grounded in the Spec or plan. Assess whether the Tasks
-  and scenarios cover the promised behavior for Completeness. Use lower
-  scores for lower ambiguity. Read the thresholds and failed dimensions
-  in `validation_report.qualitative_review`. Correct the underlying problem
-  and reassess when a dimension fails or the assessed plan changes.
-  Submit `validation.findings` through `pulse_transition` with `action=validate`.
-  Give each finding a problem, a concrete correction, severity and a source
-  reference when available. Use an empty list after a review that finds no gaps.
-  Recheck the actual work after resolving a blocking finding.
 - Any mandatory checklist items appear in the same report. The Board controls
   whether the checklist blocks. Requirement Lint runs automatically and its
   findings are advisory.
-- When submitting, use `transition_revision` as `expected_revision`, the
-  current `planning_manifest` as `validation.expected_planning_manifest`, and a
-  new `request_id`. After the Spec starts, call `pulse_next` on it for `next_work`.
 
 Coverage percentages describe authored links. The active Board policy,
 applicability and validation results determine which items prevent conclusion.
 Use the Spec version returned by a successful edit as the revision for the next
 Spec or child edit. On a conflict, review what changed before retrying.
 
-If the report requests `conclude_validation`, send the planning manifest with
-the same action to mark the Spec Validated. Before starting work, follow
-`pulse_next` and check that its next actions allow start.
-Historical decomposition evaluations remain readable with `pulse_read` and
-`profile: "evaluations"`.
-
 Read planning context with `pulse_read`, `target_type: "spec"` and
 `profile: "context"`. The default is `context.profile: "summary"`. Use
 `"detail"` or `"full"` for requirements, native references and gate readiness.
+
+### Inspect the current Spec and plan
+
+1. Read `pulse_read` for the Spec with `profile: "detail"`. Check that
+   `result.edition` and `result.version` match `validation_report.edition` and
+   `validation_report.spec_revision`. Inspect scope, requirements, rules,
+   decisions, criteria, scenarios and applicable contracts. Read any relevant
+   prior clarification via `profile: "questions"`.
+2. Verify that each material obligation has an implementing Task and a way
+   to show the expected result. Use the Spec detail's `cards` IDs and read
+   relevant Cards with `pulse_read`, `target_type: "card"`, `profile: "detail"`.
+   `result.spec_links` shows saved links. Check actual Task scope, shared
+   responsibilities and prerequisites that affect sequencing. Use the report's
+   `pending` and `remaining_work` for plan gaps. Trace verification through the
+   Spec's criteria and scenarios, including failure paths and boundaries where
+   material. A link confirms a relationship. Read both ends to check what it
+   covers. Tests are planned here. Execution evidence is recorded during delivery.
+3. Resolve missing context and material decisions that affect the outcome.
+   Use structured choice Q&A when a decision needs clarification. If you
+   cannot identify the current edition or the report says access is required,
+   resolve that first. If material evidence remains inaccessible and a review
+   is possible, disclose the specific gap and cap Confidence at 69.
+
+### Score each dimension independently
+
+Pick the score from the evidence, then compare it with
+`validation_report.qualitative_review.thresholds`. Each dimension must meet
+its own limit. Confidence, Clarity, Assertiveness, Decidability and
+Completeness must reach their minimum. Ambiguity must stay at or below its
+maximum. Use the current report even if you know the Board defaults.
+
+| Field | What to judge | Evidence to look for |
+| --- | --- | --- |
+| `confidence` | How reliable is this inspection of the current Spec and plan? | Cite which material sections you read and cross-checked, and any information you could not verify. High Confidence can support a rejection when evidence of a defect is conclusive. |
+| `clarity` | Can the intended behavior be understood from the Spec? | Check whether scope, actors, terms, states, flows and error behavior are understandable without unwritten context. |
+| `assertiveness` | Can a reviewer objectively tell whether the behavior passes? | Check the observable result, conditions, units, limits or tolerances where they matter. "Respond quickly" lacks a pass/fail condition. |
+| `decidability` | Can the implementer resolve consequential choices with the information provided? | Look for a selected option or explicit constraints and decision criteria for delegated choices. A Task can choose an implementation when the Spec defines the invariants it must preserve. |
+| `completeness` | Does the execution plan cover all behavior the Spec promises? | Trace material requirements, rules and decisions to responsible Tasks and applicable criteria and verification scenarios. Check whether the plan covers negative paths, boundaries and dependencies where relevant. |
+| `ambiguity` | Are multiple plausible readings of the same wording or decision possible? | Name each competing reading and the behavior, test, data or contract it would change. A missing detail increases this score when it permits competing readings. |
+
+For the five minimum-score dimensions, use these anchors:
+
+| Score | Select this band when |
+| --- | --- |
+| 0–19 | Evidence for this dimension is absent or unusable. |
+| 20–39 | Most material areas fail the dimension. |
+| 40–59 | The evidence is partial and several material gaps prevent reliable execution or review. |
+| 60–69 | Broad coverage exists and a blocker or important evidence gap remains. |
+| 70–79 | Most areas are adequate and a localized material weakness remains. |
+| 80–89 | All material areas satisfy the dimension and localized, non-blocking weaknesses remain. |
+| 90–99 | Evidence is strong across all applicable areas. Use the upper end when remaining weaknesses are negligible and the evidence is traceable. |
+| 100 | Every applicable area is fully supported and no weakness remains for this dimension. |
+
+Score Ambiguity separately. Use `0` when you found no plausible alternative
+reading. Use `1–10` for alternative readings with the same outcome, toward the
+upper end when several passages are affected. Use `11–30` for localized
+competing readings with minor effects on presentation or other non-material
+details. Use `31–40` when one unresolved alternative changes material
+behavior, security, data integrity or an external contract. Use `41–60` for
+several such alternatives, `61–80` for systemic contradictions or a contradiction
+in the central intent, and `81–100` when the core intent or expected behavior
+cannot be determined reliably.
+
+In each justification, cite an item ID or exact section, state what you
+observed, and explain why its impact supports the score. When one observation
+affects several dimensions, explain its distinct effect on each one. For
+example, an undefined latency limit prevents an objective pass/fail decision
+under Assertiveness. A missing scenario for a defined latency limit leaves a
+verification gap under Completeness.
+
+### Submit and act on the findings
+
+Use `pulse_transition` with `action: "validate"`. Copy the latest
+`validation_report.transition_revision` into `expected_revision` and the
+entire `validation_report.planning_manifest` into
+`validation.expected_planning_manifest`. Use a new `request_id` for each new
+submission. Include all six dimensions in `validation.qualitative_assessment`,
+each with an integer `score` from 0 to 100 and a `justification` of 10–600
+characters. Include the complete list of current `validation.findings`.
+If `planning_manifest` is absent or null, follow the report's permissions or
+availability guidance and refresh the preview before submitting.
+
+Use `blocking` when a gap prevents reliable implementation or verification.
+Use `advisory` for a concrete improvement that can wait. Use `detail` for the
+problem and impact, `remediation` for the correction, and `source_ref` with an
+existing Spec item ID when available. Use `{"type":"spec","id":"<spec_id>"}`
+for a finding about the Spec as a whole. Findings replace the previous list.
+Retain unresolved findings, remove them only after checking the correction,
+and send `[]` only when the review finds no remaining issues. A score failing
+its limit blocks validation independently of the finding's severity.
+
+Example `pulse_transition` submission for a Spec with a missing latency test.
+Replace the IDs, revision and entire manifest with values from your Spec and
+report. Use scores and justifications from your own review.
+
+```json
+{
+  "board_id": "board-1",
+  "entity_ref": {"type": "spec", "id": "spec-1"},
+  "action": "validate",
+  "expected_revision": 123456,
+  "request_id": "validate-spec-1-review-1",
+  "validation": {
+    "expected_planning_manifest": {
+      "board_id": "board-1", "spec_id": "spec-1", "edition": 1, "spec_version": 12,
+      "subject_incarnation": "11111111111111111111111111111111", "subject_revision": 3,
+      "authority_incarnation": "22222222222222222222222222222222", "authority_revision": 2
+    },
+    "qualitative_assessment": {
+      "confidence": {"score": 94, "justification": "Reviewed the full edition and compared FR-1, TR-2 and all criteria and scenarios with their Tasks."},
+      "clarity": {"score": 92, "justification": "FR-1 and AC-1 state who exports data, what is returned and how a denied export behaves."},
+      "assertiveness": {"score": 93, "justification": "AC-2 sets a p95 limit of two seconds for 10,000 rows with a defined measurement window."},
+      "decidability": {"score": 91, "justification": "Decision D-1 selects streaming and fixes the retry behavior and output contract."},
+      "completeness": {"score": 65, "justification": "Task TASK-2 implements AC-2. No scenario measures its p95 latency at the specified volume."},
+      "ambiguity": {"score": 0, "justification": "AC-2 defines latency as end to end, and TR-2 uses the same clock and row count."}
+    },
+    "findings": [{
+      "detail": "AC-2 has no latency scenario, so the plan cannot demonstrate its two-second p95 limit.",
+      "remediation": "Add a Spec scenario linked to AC-2 that measures p95 end-to-end export at 10,000 rows and expects at most two seconds.",
+      "severity": "blocking",
+      "source_ref": {"type": "acceptance_criterion", "id": "AC-2"}
+    }]
+  }
+}
+```
+
+After submitting, call `pulse_next` for the Spec. In `validation_report`, read
+`qualitative_review.current`, `qualitative_review.failing_dimensions` and
+`remaining_work`. Fix the underlying Spec or plan issues before scoring again.
+When the report marks the review stale or a conflict says the planning inputs
+changed, refresh the report and inspect the changed evidence before resubmitting
+with the new revision, manifest and request ID. If the report requests `conclude_validation`
+and the assessment and findings review are current, submit the same action
+with just the current manifest inside `validation`.
+
+Confirm that `pulse_next` allows start. Call `pulse_transition` with
+`action: "start"`, the latest `transition_revision` as `expected_revision` and
+a new `request_id`. Then use `pulse_next` for `next_work`. Historical
+decomposition evaluations are readable with `pulse_read`, `profile: "evaluations"`.

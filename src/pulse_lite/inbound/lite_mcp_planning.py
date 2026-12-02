@@ -234,8 +234,17 @@ _CHECK_NAMES = {
     "decomposition": "Decomposition",
 }
 _EVIDENCE_FIELDS = {
-    "spec_review": ("validation.findings", "Check whether the plan and tests cover the promised behavior. Submit concrete findings with the item and the correction, or an empty list when the review finds no gaps."),
-    "qualitative_assessment": ("validation.qualitative_assessment", "Rate confidence, clarity, assertiveness, decidability, completeness and ambiguity from 0 to 100 with a justification based on the Spec and plan. Lower ambiguity is better. When a dimension fails, correct the underlying gap before reassessing and record concrete findings."),
+    "spec_review": ("validation.findings", (
+        "Submit current findings with detail, remediation, severity (blocking or advisory) and the Spec item reference when available. "
+        "Use [] only after checking that no issues remain."
+    )),
+    "qualitative_assessment": ("validation.qualitative_assessment", (
+        "Score inspection reliability (confidence), understandable intent (clarity), objective pass/fail (assertiveness), "
+        "direction for material choices (decidability), Task and scenario coverage (completeness), and competing readings (ambiguity). "
+        "Use an integer 0 to 100 and cite evidence for each score. Compare each with validation_report.qualitative_review.thresholds, "
+        "using ambiguity as a maximum. Apply the rubric in pulse-lite://guides/specification. "
+        "Fix failed dimensions and refresh the report before reassessing changed evidence."
+    )),
     "spec_validation": ("validation.assessment", "Score the five dimensions from the Spec and justify each score. Set the recommendation to reflect the evidence."),
     "decomposition": ("validation.decomposition", "Assess the quality of the Task and Test breakdown and justify your recommendation."),
     "curated_checklist": ("validation.checklist", "Answer the configured checklist items and cite evidence for each result."),

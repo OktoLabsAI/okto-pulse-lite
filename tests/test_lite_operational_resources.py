@@ -39,6 +39,22 @@ def test_unknown_guide_is_not_resolved_as_a_file():
         resources.read_operational_resource("pulse-lite://guides/../bootstrap")
 
 
+def test_specification_guide_example_matches_unified_validation_contract():
+    from core.domain.spec_planning import SpecPlanningManifest
+    from core.domain.spec_qualitative_assessment import SpecQualitativeAssessment
+    from pulse_lite.adapters.lite_mcp_host import _public_transition_input, _schema
+
+    guide = resources.read_operational_resource("pulse-lite://guides/specification")["content"]
+    example = guide.split("Example `pulse_transition` submission", 1)[1]
+    request = json.loads(example.split("```json\n", 1)[1].split("\n```", 1)[0])
+    Draft202012Validator(_public_transition_input(_schema("pulse_transition", "input"))).validate(request)
+    validation = request["validation"]
+    SpecPlanningManifest.model_validate(validation["expected_planning_manifest"])
+    SpecQualitativeAssessment.model_validate(validation["qualitative_assessment"])
+    for field in SpecQualitativeAssessment.model_fields:
+        assert f"| `{field}` |" in guide
+
+
 @pytest.mark.asyncio
 async def test_mcp_resource_projection_matches_fallback_reads_without_eager_bodies(monkeypatch):
     from fastmcp import Client, FastMCP
