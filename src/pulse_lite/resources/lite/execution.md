@@ -21,8 +21,9 @@ its context and confirm the transition. Start only when
 listed under `pending`. On resumption, read `work.resume` first. Use
 `work.reporting.arguments` and the Progress guide to save checkpoints and
 verify the Spec's scenarios with `pulse_report_progress`. Save the checkpoint
-before pausing or handing off. Follow pending items and confirm completion
-with `pulse_next`.
+before pausing or handing off. Use `work.reporting.finalization` for the
+execution report, including completeness and drift with justifications.
+Follow pending items and confirm completion with `pulse_next`.
 Pass its `transition_revision` as `expected_revision` to `pulse_transition`
 when starting, blocking, resuming or completing a Card.
 

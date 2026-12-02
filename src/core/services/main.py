@@ -6415,7 +6415,8 @@ class CardService:
         ).return_to_planning_eligible(board_id=card.board_id, card_id=card.id)
 
     async def move_card(
-        self, card_id: str, user_id: str, data: CardMove, actor_name: str | None = None
+        self, card_id: str, user_id: str, data: CardMove, actor_name: str | None = None,
+        *, require_agent_completion_report: bool = False,
     ) -> ApplicationRecord | None:
         """Move a card to a different column/position. Blocks if dependencies not met.
 
@@ -6444,7 +6445,9 @@ class CardService:
         if not card:
             return None
 
-        from core.services.lite_completion import completion_store, require_lite_pause_checkpoint
+        from core.services.lite_completion import (
+            LITE_FINAL_REPORT_FIELDS, completion_store, require_lite_completion, require_lite_pause_checkpoint,
+        )
 
         lite = completion_store(self.db) if card.spec_id else None
         lite_delivery = lite is not None
@@ -7103,6 +7106,30 @@ class CardService:
         ):
             report_target = "Validation"
 
+        if lite_delivery and data.status == CardStatus.DONE:
+            delivery_spec = await _application_get(self.db, "spec", card.spec_id)
+            if delivery_spec is None:
+                raise ValueError("delivery_evidence_incomplete: delivery_spec_not_found")
+            await require_lite_completion(lite, spec=delivery_spec, board=board, card=card)
+
+        if (lite_delivery and report_target and old_status != data.status
+                and str(card_type_value) in {"normal", "bug"} and require_agent_completion_report):
+            missing = []
+            invalid = []
+            for field in LITE_FINAL_REPORT_FIELDS:
+                value = getattr(data, field, None)
+                if value is None or (isinstance(value, str) and not value.strip()):
+                    missing.append(field)
+                elif field in {"completeness", "drift"} and not 0 <= value <= 100:
+                    invalid.append(field)
+            if missing or invalid:
+                raise CardOperationError(
+                    "card_completion_report_required",
+                    "Submit the execution report with completeness, drift and both justifications.",
+                    remediation="Check pulse_next work.reporting.finalization, then send the report with pulse_transition.",
+                    facts={"missing_fields": missing, "invalid_fields": invalid},
+                )
+
         if lite_delivery and report_target:
             from core.services.impact_evidence import resolve_impact_evidence_mode
 
@@ -7261,7 +7288,7 @@ class CardService:
         if data.status == CardStatus.DONE:
             # FR-3 also applies when human task validation is disabled. Evaluate
             # the proposed selection before appending a report or lifecycle event.
-            if card.spec_id:
+            if card.spec_id and not lite_delivery:
                 from core.services.delivery_evidence import require_card_delivery
 
                 delivery_spec = await _application_get(self.db, "spec", card.spec_id)

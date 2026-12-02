@@ -75,6 +75,10 @@ it('shows recoverable work and distinguishes a reported pass from accepted evide
     blocking_count: 1, snapshot_id: 'current', next_cursor: null,
     items: [{ kind: 'scenario', id: 'scenario', label: 'Save the item', status: 'passed',
       reported_status: 'passed', reported_by: 'agent', blocking: true, reason: 'Run the scenario with proof.' }],
+    latest_completion_report: {
+      source: 'move_to_done', author_id: 'agent', completeness: 100, completeness_justification: 'All planned criteria met.',
+      drift: 0, drift_justification: 'The implementation followed the plan.',
+    },
     latest_checkpoint: {
       summary: 'Added server-side validation', remaining: 'Run the save scenario', actor_id: 'agent',
       created_at: '2026-01-20T10:00:00Z',
@@ -87,6 +91,8 @@ it('shows recoverable work and distinguishes a reported pass from accepted evide
 
   expect(await screen.findByText('Added server-side validation')).toBeVisible();
   expect(screen.getByText('src/save.py')).toBeVisible();
+  expect(screen.getByText('Completeness · 100%')).toBeVisible();
+  expect(screen.getByText('Drift · 0%')).toBeVisible();
   expect(screen.getByRole('progressbar', { name: 'Accepted scenario evidence' })).toHaveValue(0);
   fireEvent.click(screen.getByText('Criteria and scenarios'));
   expect(screen.getByText('Reported Passed by agent')).toBeVisible();

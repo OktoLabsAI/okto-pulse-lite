@@ -113,10 +113,37 @@ evidence. Check `next.pending` for the exact item and any remaining reason.
 ## Confirm completion
 
 When `completion.state` is `ready` and `next_actions` includes
-`transition:done`, call `pulse_transition` with `action: "complete"`,
-the Task's `entity_ref`, the returned `transition_revision` as
-`expected_revision` and a new `request_id`. Follow any separate review
-transition shown by the board. Then call `pulse_next` for the Task again.
+`transition:done`, copy `work.reporting.finalization.arguments` into
+`pulse_transition`. Add a new `request_id` and the required `report`.
+If the board sends the Task to Validation first, use its offered
+`action: "validate"` with the same report fields.
+
+Set `completeness` from 0 (none of the planned work delivered) to 100
+(all planned work delivered). Use the criteria to explain the score.
+Set `drift` from 0 (followed the plan) to 100 (work changed completely).
+Use concrete deviations from the plan to explain the score, including
+why there was no deviation if you use 0. Use the actual results rather
+than copying the sample scores below.
+
+```json
+{
+  "board_id": "board-a",
+  "entity_ref": {"type": "task", "id": "task-a"},
+  "action": "complete",
+  "expected_revision": 294001,
+  "request_id": "task-a-complete",
+  "report": {
+    "conclusion": "Added validation in src/items/save.py and verified the empty-name scenario.",
+    "completeness": 100,
+    "completeness_justification": "The save and input-error criteria were both delivered and verified.",
+    "drift": 0,
+    "drift_justification": "The planned save interface and validation behavior were preserved."
+  }
+}
+```
+
+Then call `pulse_next` for the Task again. The persisted
+`work.completion_report` shows the recorded scores and justifications.
 Report the work as finished only when `lifecycle` is `done` and
 `completion.state` is `confirmed`. A historical Done record can still show
 missing proof. Use the pending items to explain what is missing before

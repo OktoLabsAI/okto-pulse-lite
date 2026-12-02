@@ -72,6 +72,7 @@ class ScopeProgressResponse(BaseModel):
     snapshot_id: str
     items: list[ScopeProgressItemView]
     latest_checkpoint: dict | None = None
+    latest_completion_report: dict | None = None
     next_cursor: str | None
 
 

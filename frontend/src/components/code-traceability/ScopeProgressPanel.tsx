@@ -81,6 +81,21 @@ function Checkpoint({ checkpoint }: { checkpoint: NonNullable<ScopeProgress['lat
   </details>;
 }
 
+function CompletionReport({ report }: { report: NonNullable<ScopeProgress['latest_completion_report']> }) {
+  return <details className="rounded-lg border border-gray-200 p-3 dark:border-gray-700" open>
+    <summary className="cursor-pointer font-medium">{report.source === 'move_to_done' ? 'Latest completion report' : 'Latest execution report'}</summary>
+    <dl className="mt-2 grid gap-3 break-words sm:grid-cols-2">
+      <div><dt className="font-medium">Completeness · {report.completeness}%</dt>
+        <dd className="whitespace-pre-wrap">{report.completeness_justification}</dd></div>
+      <div><dt className="font-medium">Drift · {report.drift}%</dt>
+        <dd className="whitespace-pre-wrap">{report.drift_justification}</dd></div>
+    </dl>
+    {(report.author_id || report.created_at) && <p className="mt-2 text-xs">
+      {[report.author_id, report.created_at && new Date(report.created_at).toLocaleString()].filter(Boolean).join(' · ')}
+    </p>}
+  </details>;
+}
+
 export function ScopeProgressPanel({ boardId, specId, cardId, revision, active = true }: {
   boardId: string; specId?: string; cardId?: string; revision?: number | string; active?: boolean;
 }) {
@@ -165,6 +180,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
           {subject?.verified && <ProgressMetric label="Accepted scenario evidence" unit="verified passes" value={subject.verified} />}
         </div>
         {subject?.latest_checkpoint && <Checkpoint checkpoint={subject.latest_checkpoint} />}
+        {subject?.latest_completion_report && <CompletionReport report={subject.latest_completion_report} />}
         {value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
           Blocking items {value.blocking_count}
         </p>}

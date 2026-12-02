@@ -318,6 +318,75 @@
                     },
                     "finish": {
                       "type": "string"
+                    },
+                    "finalization": {
+                      "type": "object",
+                      "properties": {
+                        "tool": {
+                          "const": "pulse_transition"
+                        },
+                        "arguments": {
+                          "type": "object",
+                          "properties": {
+                            "board_id": {
+                              "type": "string"
+                            },
+                            "entity_ref": {
+                              "$ref": "#/$defs/LiteEntityReference"
+                            },
+                            "action": {
+                              "enum": [
+                                "complete",
+                                "validate"
+                              ]
+                            },
+                            "expected_revision": {
+                              "type": "integer"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "board_id",
+                            "entity_ref",
+                            "action",
+                            "expected_revision"
+                          ]
+                        },
+                        "report_fields": {
+                          "type": "object",
+                          "properties": {
+                            "conclusion": {
+                              "type": "string"
+                            },
+                            "completeness": {
+                              "type": "string"
+                            },
+                            "completeness_justification": {
+                              "type": "string"
+                            },
+                            "drift": {
+                              "type": "string"
+                            },
+                            "drift_justification": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "conclusion",
+                            "completeness",
+                            "completeness_justification",
+                            "drift",
+                            "drift_justification"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "tool",
+                        "arguments",
+                        "report_fields"
+                      ]
                     }
                   },
                   "additionalProperties": false,
@@ -359,6 +428,54 @@
                     "latest_checkpoint",
                     "accumulated_impact",
                     "recovery"
+                  ]
+                },
+                "completion_report": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "enum": [
+                            "move_to_done",
+                            "move_to_validation"
+                          ]
+                        },
+                        "author_id": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "completeness": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "completeness_justification": {
+                          "type": "string"
+                        },
+                        "drift": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "drift_justification": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "source",
+                        "completeness",
+                        "completeness_justification",
+                        "drift",
+                        "drift_justification"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
                   ]
                 }
               },

@@ -13,6 +13,15 @@ from core.services.gate_contracts import GateContractError
 from core.services.bug_regression_scenarios import BugRegressionScenarioEligibilityResolver
 
 
+LITE_FINAL_REPORT_FIELDS = {
+    "conclusion": "Summarize changes, affected files, decisions, verification and any follow-up.",
+    "completeness": "Integer from 0 to 100. 0 means no planned work delivered, 100 means all planned work delivered.",
+    "completeness_justification": "Explain the score using the delivered criteria and any unfinished work.",
+    "drift": "Integer from 0 to 100. 0 means the work followed the plan, 100 means the approach or result changed completely.",
+    "drift_justification": "Describe deviations from the plan or explain why there were none.",
+}
+
+
 def completion_store(session):
     try:
         adapter = require_relational_application_adapter()

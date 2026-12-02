@@ -537,7 +537,8 @@
             "conclusion": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "\\S"
                 },
                 {
                   "type": "null"
@@ -549,7 +550,9 @@
             "completeness": {
               "anyOf": [
                 {
-                  "type": "integer"
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
                 },
                 {
                   "type": "null"
@@ -561,7 +564,8 @@
             "completeness_justification": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "\\S"
                 },
                 {
                   "type": "null"
@@ -573,7 +577,9 @@
             "drift": {
               "anyOf": [
                 {
-                  "type": "integer"
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
                 },
                 {
                   "type": "null"
@@ -585,7 +591,8 @@
             "drift_justification": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "\\S"
                 },
                 {
                   "type": "null"
@@ -634,7 +641,8 @@
             "completeness_justification",
             "drift",
             "drift_justification"
-          ]
+          ],
+          "description": "Required for an agent completing a Spec Task or Bug, including submission for validation when applicable. See pulse_next work.reporting.finalization."
         },
         "action": {
           "type": "string",

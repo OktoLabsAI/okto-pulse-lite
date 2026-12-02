@@ -32,6 +32,7 @@ from core.ports.test_evidence import resolve_test_evidence_execution_issuer
 from core.ports.validation_cycle import ValidationCycleReadAccessDenied
 from core.services.ambiguity_assessment import AmbiguityGateError, AmbiguityGateReason, AmbiguityGateService
 from core.services.card_errors import CardOperationError
+from core.services.lite_completion import LITE_FINAL_REPORT_FIELDS
 from core.services.spec_planning_readiness import read_planning_link_gaps
 from pulse_lite.adapters.delivery_progress_reader import progress_item
 from pulse_lite.adapters.lite_operational_resources import operational_resources
@@ -585,10 +586,14 @@ async def _guide(
                     continue
                 payload["related_bug"] = {"type": "bug", "id": bug_id}
                 break
-    if include_work and card_id is not None and target.kind != "test":
-        payload["work"] = await _card_work(target, actor, uow, scope=scope, progress=progress)
     if target.native_kind != "board":
         payload["transition_revision"] = await transition_revision(target, uow, revision=revision)
+    if include_work and card_id is not None and target.kind != "test":
+        payload["work"] = await _card_work(
+            target, actor, uow, scope=scope, progress=progress,
+            transition_head=payload["transition_revision"],
+            final_action="validate" if "transition:validation" in recommended and "transition:done" not in recommended else "complete",
+        )
     identity = delivery_digest({"board": board_id, "guide": payload, "pending": pending})
     items, next_cursor = _page(pending, identity, cursor, limit)
     return {**payload, "pending": items, "next_cursor": next_cursor}
@@ -762,6 +767,10 @@ async def read_scope_progress(
         "completion_gate": _scope_progress_gate(target, completion, target.revision) if completion is not None else None,
     }
     if card_id and decide_authorization(
+        actor, PermissionRequirement("card.conclusion.read"), permissions=permissions,
+    ).allowed:
+        payload["latest_completion_report"] = _latest_completion_report(target.entity)
+    if card_id and decide_authorization(
         actor, PermissionRequirement("code_traceability.evidence.read"), permissions=permissions,
     ).allowed:
         checkpoints = await uow.lite_progress.current_checkpoints(
@@ -843,7 +852,10 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
                 if len(work_blockers) < 10:
                     work_blockers.extend(card_guide["pending"][:1])
                 continue
-            work = await _card_work(card, actor, uow)
+            work = await _card_work(
+                card, actor, uow, transition_head=card_guide["transition_revision"],
+                final_action="validate" if "transition:validation" in actions and "transition:done" not in actions else "complete",
+            )
             if not work["context_accessible"]:
                 continue
             if action == "continue":
@@ -865,7 +877,23 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
     return {**guide, **details}
 
 
-async def _card_work(target, actor, uow, *, scope=None, progress=None):
+def _latest_completion_report(card):
+    for report in reversed(card.conclusions or ()):
+        if not isinstance(report, dict) or report.get("source") not in {"move_to_done", "move_to_validation"}:
+            continue
+        scores = ("completeness", "drift")
+        if all(type(report.get(field)) is int and 0 <= report[field] <= 100
+               and isinstance(report.get(f"{field}_justification"), str) and report[f"{field}_justification"].strip()
+               for field in scores):
+            return {
+                "source": report["source"],
+                **{key: report[key] for field in scores for key in (field, f"{field}_justification")},
+                **{key: report[key] for key in ("author_id", "created_at") if isinstance(report.get(key), str)},
+            }
+    return None
+
+
+async def _card_work(target, actor, uow, *, transition_head, final_action, scope=None, progress=None):
     card, spec = target.entity, target.spec
     dependencies = await uow.services.cards.get_dependencies(card.id)
     prerequisites = []
@@ -907,10 +935,21 @@ async def _card_work(target, actor, uow, *, scope=None, progress=None):
             "See pulse-lite://guides/progress for examples."
         ),
         "finish": (
-            "Inspect next.pending after each write. When ready, call pulse_transition with action complete "
-            "and next.transition_revision as expected_revision. Call pulse_next again to confirm completion."
+            "Inspect next.pending after each write. When the corresponding transition is offered, "
+            "copy finalization.arguments and add a unique request_id and the five report fields. "
+            "Call pulse_next again to confirm completion."
         ),
+        "finalization": {
+            "tool": "pulse_transition",
+            "arguments": {
+                "board_id": target.board.id, "entity_ref": {"type": target.kind, "id": card.id},
+                "action": final_action, "expected_revision": transition_head,
+            },
+            "report_fields": LITE_FINAL_REPORT_FIELDS,
+        },
     }
+    if decide_authorization(actor, PermissionRequirement("card.conclusion.read")).allowed:
+        result["completion_report"] = _latest_completion_report(card)
     if decide_authorization(actor, PermissionRequirement("code_traceability.evidence.read")).allowed:
         checkpoints = await uow.lite_progress.current_checkpoints(
             board_id=target.board.id, spec_ids=[spec.id], card_id=card.id,
@@ -1040,6 +1079,8 @@ async def _load_progress_report(arguments: dict, actor: ActorContext, uow: Commu
         await require_gate_replay_access(target, response["next"]["gates"], actor, uow)
         saved_work = response["next"].get("work")
         if saved_work:
+            if saved_work.get("completion_report"):
+                await require_all(actor, PermissionRequirement("card.conclusion.read"), uow=uow, board_id=board_id)
             if any(item.get("external_runners") for item in saved_work.get("scenarios", [])):
                 await require_all(actor, PermissionRequirement("spec.tests.execute"), uow=uow, board_id=board_id)
             if saved_work.get("resume"):

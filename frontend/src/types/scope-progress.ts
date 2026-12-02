@@ -47,6 +47,15 @@ export interface ScopeProgress {
   blocking_count: number;
   completion_gate?: ScopeProgressGate | null;
   verified?: ScopeProgressMetric;
+  latest_completion_report?: {
+    source: 'move_to_done' | 'move_to_validation';
+    author_id?: string;
+    created_at?: string;
+    completeness: number;
+    completeness_justification: string;
+    drift: number;
+    drift_justification: string;
+  } | null;
   latest_checkpoint?: {
     summary: string;
     remaining: string;

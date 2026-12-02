@@ -36,6 +36,7 @@ from core.ports.spec_planning_manifest import SpecPlanningManifestConflict
 from core.ports.spec_validation_receipts import SpecValidationIdempotencyConflict, SpecValidationReceiptScope
 from core.services.ambiguity_assessment import AmbiguityGateError
 from core.services.critical_context_guard import FullContextGuardError
+from core.services.card_errors import CardOperationError
 from core.services.gate_contracts import GATE_SPEC_CHECKLIST, GateContractError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -272,6 +273,9 @@ async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: C
             raise spec_checklist_rejection(exc, board_id=board_id) from exc
         reason = getattr(exc, "code", None) or str(exc).split(":", 1)[0]
         reason = reason if isinstance(reason, str) and _ERROR_REASON.fullmatch(reason) else "transition_rejected"
+        if reason == "card_completion_report_required" and isinstance(exc, CardOperationError):
+            raise LiteToolError("VALIDATION_ERROR", reason, str(exc),
+                                details={**exc.facts, "remediation": exc.remediation}) from exc
         remediation = spec_gate_remediation(reason)
         details = {"remediation": spec_evidence_remediation()} if reason == SPEC_EVIDENCE_DISPOSITION_REQUIRED else None
         raise LiteToolError(

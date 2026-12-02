@@ -86,7 +86,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "board.read", "card.entity.read", "spec.entity.read", "card.entity.manage_dependencies",
         "card.entity.context_read", "card.tests.read", "spec.tests.read", "spec.rules.read",
         "spec.contracts.read", "spec.integration_requirements.read", "spec.observability_requirements.read",
-        "card.conclusion.write", "spec.tests.execute",
+        "card.conclusion.read", "card.conclusion.write", "spec.tests.execute",
         "card.move.in_progress_to_done", "spec.move.in_progress_to_done", "card.move.not_started_to_in_progress",
         "card.move.in_progress_to_on_hold", "card.move.on_hold_to_in_progress", "spec.move.review_to_in_progress",
         "spec.move.draft_to_in_progress", "spec.move.draft_to_validated", "spec.move.validated_to_in_progress",
@@ -831,14 +831,31 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             bug_before = await guide("bug", "bug")
             assert "transition:done" in bug_before["next_actions"]
             assert bug_before["completion"] == {"state": "ready"}
-            done_bug = await transition("bug", "bug", "complete", "done-bug", bug_before["transition_revision"])
+            final = bug_before["work"]["reporting"]["finalization"]
+            assert final["arguments"] == {"board_id": "work", "entity_ref": {"type": "bug", "id": "bug"},
+                                          "action": "complete", "expected_revision": bug_before["transition_revision"]}
+            incomplete_report = await transition("bug", "bug", "complete", "missing-final-report", bug_before["transition_revision"])
+            assert incomplete_report.isError
+            detail = incomplete_report.structuredContent["error"]["details"]
+            assert detail["reason"] == "card_completion_report_required"
+            assert set(detail["missing_fields"]) == set(final["report_fields"])
+            score_report = {"conclusion": "Adjusted save validation and reverified the saved item.",
+                            "completeness": 100, "completeness_justification": "Both save criteria are satisfied.",
+                            "drift": 0, "drift_justification": "The change stayed within the original save flow."}
+            done_bug = await transition("bug", "bug", "complete", "done-bug", bug_before["transition_revision"],
+                                        report=score_report)
             assert not done_bug.isError, done_bug.content
             assert done_bug.structuredContent["state"] == "done"
             bug_after = await guide("bug", "bug")
             assert bug_after["completion"] == {"state": "confirmed"}
             assert bug_after["phase"] == "closed"
+            assert bug_after["work"]["completion_report"]["completeness"] == 100
+            assert bug_after["work"]["completion_report"]["drift"] == 0
+            bug_progress = await rest.get("/boards/work/specs/spec/scope-progress", params={"card_id": "bug"})
+            assert bug_progress.json()["latest_completion_report"] == bug_after["work"]["completion_report"]
             assert bug_after["pending"] == bug_after["next_actions"] == []
-            assert (await transition("bug", "bug", "complete", "done-bug", bug_before["transition_revision"])).structuredContent == done_bug.structuredContent
+            assert (await transition("bug", "bug", "complete", "done-bug", bug_before["transition_revision"],
+                                     report=score_report)).structuredContent == done_bug.structuredContent
 
             spec_before = await guide("spec", "spec")
             original_guide = lite_mcp_transition._guide
@@ -869,7 +886,12 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert set(await session.scalars(select(CardDeliveryEvidenceRecordRow.id))) >= {checkpoint_id}
             for identity in ("task", "test", "bug", "unplanned"):
                 card = await session.get(Card, identity)
-                assert card.status == CardStatus.DONE and not card.conclusions
+                assert card.status == CardStatus.DONE
+                if identity == "bug":
+                    assert card.conclusions[-1]["completeness"] == 100
+                    assert card.conclusions[-1]["drift"] == 0
+                else:
+                    assert not card.conclusions
             assert (await session.get(Spec, "orphan")).status == SpecStatus.IN_PROGRESS
     finally:
         await runtime.engine.dispose()

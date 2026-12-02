@@ -442,7 +442,10 @@ class MoveCardUseCase:
                 board_id=existing.board_id,
             )
         try:
-            card = await service.move_card(command.card_id, actor.actor_id, command.data)
+            card = await service.move_card(
+                command.card_id, actor.actor_id, command.data,
+                **({"require_agent_completion_report": True} if actor.actor_kind == "agent" else {}),
+            )
             if not card:
                 raise EntityNotFoundError("card", command.card_id)
             if not commit_changes:
