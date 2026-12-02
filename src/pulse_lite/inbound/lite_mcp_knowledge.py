@@ -111,7 +111,7 @@ async def _require_graph_sources(uow: PulseUnitOfWork, actor: ActorContext, boar
     require_code_traceability_safe_arbitrary_query(access)
 
 
-async def _run_board_query(board, query, *, task_name: str):
+async def _run_board_query(board, query, *, task_name: str, existing_only: bool = True):
     policy = KGQueryPolicy.from_settings(board.settings)
     try:
         execution = resolve_graph_query_execution()
@@ -121,7 +121,7 @@ async def _run_board_query(board, query, *, task_name: str):
         ) from exc
 
     def retrieve():
-        with execution.scope(board.id, timeout_ms=policy.effective_timeout(None), existing_only=True):
+        with execution.scope(board.id, timeout_ms=policy.effective_timeout(None), existing_only=existing_only):
             return query()
 
     return await run_blocking_graph_io(retrieve, task_name=task_name)
@@ -134,6 +134,7 @@ async def _board_hits(uow: PulseUnitOfWork, actor: ActorContext, board, query: s
         board,
         lambda: search_canonical_knowledge_sources(board.id, query, limit=_GRAPH_WINDOW),
         task_name="lite.knowledge.board",
+        existing_only=False,
     )
     return [_graph_hit(board.id, hit, terms) for hit in result["nodes"]]
 
@@ -152,6 +153,7 @@ async def query_knowledge_cypher(arguments: dict, actor: ActorContext, uow: Puls
                     board.id, query, arguments.get("params"), max_rows=max_rows + 1,
                 ),
                 task_name="lite.knowledge.cypher",
+                existing_only=False,
             )
         except GraphInvalidQuery as exc:
             raise LiteToolError(

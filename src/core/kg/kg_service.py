@@ -1572,7 +1572,7 @@ class KGService:
         from core.kg.interfaces.registry import get_kg_registry
 
         params = text_search_params(nl_query)
-        if not user_boards or not params["terms"]:
+        if not user_boards:
             return []
 
         layer = normalize_graph_layer(graph_layer)
@@ -1580,6 +1580,15 @@ class KGService:
         global_runtime = registry.require_global_discovery_runtime()
         scope = tuple(sorted(set(user_boards)))
         search_k = max(top_k, min(top_k * 5, 500))
+        embedder = registry.embedding_provider
+        use_semantic = not describe_embedding_provider(embedder)["is_stub"]
+        if not params["terms"]:
+            if not use_semantic:
+                return []
+            return self._query_global_vectors(
+                embedder.encode(nl_query), global_runtime, scope,
+                layer=layer, top_k=top_k, search_k=search_k, min_similarity=min_similarity,
+            )
         result = global_runtime.execute(
             "MATCH (b:Board)-[:CONTAINS_DECISION]->(d:DecisionDigest) "
             "WHERE b.board_id IN $boards AND b.board_id = d.board_id "
@@ -1604,8 +1613,7 @@ class KGService:
             }
             for board_id, digest_id, node_id, title, summary, node_type, hit_layer, _ in result.rows
         ])
-        embedder = registry.embedding_provider
-        if len(matches) < top_k and not describe_embedding_provider(embedder)["is_stub"]:
+        if len(matches) < top_k and use_semantic:
             matches.extend(self._query_global_vectors(
                 embedder.encode(nl_query), global_runtime, scope,
                 layer=layer, top_k=top_k, search_k=search_k, min_similarity=min_similarity,
