@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from contextlib import AsyncExitStack
 
 from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
 
@@ -54,6 +55,8 @@ from core.models.schemas import (
     BoardResponse,
     redact_card_validation_projection,
 )
+from core.ports.board_erasure_control import BoardErasureLockContention
+from core.ports.global_discovery_recovery_control import GlobalDiscoveryWriterContention
 from core.services.board_governance import BoardGovernanceService
 
 logger = logging.getLogger(__name__)
@@ -532,10 +535,24 @@ class DeleteBoardUseCase:
         )
 
         async def _terminal_erasure() -> None:
-            async with uow.services.kg.board_erasure_scope(
-                command.board_id,
-                actor_id=actor.actor_id,
-            ) as erasure:
+            async with AsyncExitStack() as stack:
+                # Background graph writers often release their fences within a
+                # second. Retry only admission, before any erasure work starts.
+                retry_delays = iter((0.15, 0.35, 0.65, 1.0, 1.5, 2.0))
+                while True:
+                    try:
+                        erasure = await stack.enter_async_context(
+                            uow.services.kg.board_erasure_scope(
+                                command.board_id, actor_id=actor.actor_id
+                            )
+                        )
+                        break
+                    except (BoardErasureLockContention, GlobalDiscoveryWriterContention):
+                        delay = next(retry_delays, None)
+                        if delay is None:
+                            raise
+                        await asyncio.sleep(delay)
+
                 current_job = await uow.services.kg.get_board_erasure_job(
                     command.board_id
                 )

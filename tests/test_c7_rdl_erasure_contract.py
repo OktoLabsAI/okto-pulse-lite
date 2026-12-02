@@ -95,6 +95,8 @@ from core.application.use_cases.refinements_crud import (
     DeleteRefinementCommand,
     DeleteRefinementUseCase,
 )
+from core.ports.board_erasure_control import BoardErasureLockContention
+from core.ports.global_discovery_recovery_control import GlobalDiscoveryWriterContention
 from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
@@ -928,6 +930,8 @@ async def test_delete_board_use_case_purges_quality_before_source_flush(
         def ensure_owned(self) -> None:
             return None
 
+    contention = iter((BoardErasureLockContention('busy'), GlobalDiscoveryWriterContention(None)))
+
     @asynccontextmanager
     async def _board_erasure_scope(
         _operations,
@@ -937,6 +941,9 @@ async def test_delete_board_use_case_purges_quality_before_source_flush(
     ):
         assert board_id == target["board_id"]
         assert actor_id == "owner-use-case"
+        failure = next(contention, None)
+        if failure is not None:
+            raise failure
         yield _Lease()
 
     async def _physical_erasure(

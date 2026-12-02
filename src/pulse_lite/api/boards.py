@@ -384,6 +384,9 @@ async def delete_board(
     except PermissionDeniedError as exc:
         raise permission_denied_http_error(exc) from exc
     except (BoardErasureLockContention, GlobalDiscoveryWriterContention) as exc:
+        logging.getLogger(__name__).info(
+            "board.delete.erasure_busy board=%s reason=%s", board_id, type(exc).__name__
+        )
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail={

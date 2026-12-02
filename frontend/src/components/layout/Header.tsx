@@ -44,6 +44,7 @@ interface HeaderProps {
   onShareBoard?: () => void;
   onRefreshBoard?: () => void;
   onDeleteBoard?: () => void;
+  isDeletingBoard?: boolean;
   isRefreshing?: boolean;
   sidebarOpen?: boolean;
   onToggleSidebar?: () => void;
@@ -58,7 +59,7 @@ interface HeaderProps {
   onKnowledgeGraphOpenChange?: (open: boolean) => void;
 }
 
-export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoard, onDeleteBoard, isRefreshing, sidebarOpen, onToggleSidebar, onBoardUpdated, onOpenAnalytics, onOpenKGHealth, boardSettingsOpen, onBoardSettingsOpenChange, helpOpen, onHelpOpenChange, knowledgeGraphOpen, onKnowledgeGraphOpenChange }: HeaderProps) {
+export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoard, onDeleteBoard, isDeletingBoard, isRefreshing, sidebarOpen, onToggleSidebar, onBoardUpdated, onOpenAnalytics, onOpenKGHealth, boardSettingsOpen, onBoardSettingsOpenChange, helpOpen, onHelpOpenChange, knowledgeGraphOpen, onKnowledgeGraphOpenChange }: HeaderProps) {
   const { isSignedIn, isLoaded } = authAdapter.useAuth();
   const AdapterUserButton = authAdapter.UserButton;
   const currentBoard = useCurrentBoard();
@@ -703,13 +704,14 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                       <button
                         type="button"
                         onClick={() => {
-                          if (canDeleteBoard) onDeleteBoard?.();
+                          if (canDeleteBoard && !isDeletingBoard) onDeleteBoard?.();
                         }}
-                        disabled={!canDeleteBoard}
+                        disabled={!canDeleteBoard || isDeletingBoard}
+                        aria-busy={isDeletingBoard}
                         className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/30"
                       >
                         <Trash2 size={13} />
-                        Delete board
+                        {isDeletingBoard ? 'Deleting board…' : 'Delete board'}
                       </button>
                       <button
                         type="button"

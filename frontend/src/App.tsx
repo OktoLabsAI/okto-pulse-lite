@@ -260,6 +260,7 @@ function App() {
     setMetricsPromptOpen(false);
   };
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isDeletingBoard, setIsDeletingBoard] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [skipEvidenceActive, setSkipEvidenceActive] = useState(false);
   const [activeTab, setActiveTab] = useState<StageTabId>('stories');
@@ -421,7 +422,7 @@ function App() {
       setBoards(myBoards);
       setSharedBoards(shared);
       const allBoards = [...myBoards, ...shared];
-      if (allBoards.length > 0 && !currentBoard) {
+      if (allBoards.length > 0 && !useDashboardStore.getState().currentBoard) {
         await selectBoard(allBoards[0].id);
       }
     } catch (error) {
@@ -467,16 +468,23 @@ function App() {
   };
 
   const deleteBoard = async () => {
-    if (!currentBoard || !canDeleteBoard) return;
-    if (!confirm(`Delete board "${currentBoard.name}" and all its cards? This cannot be undone.`)) return;
+    if (!currentBoard || !canDeleteBoard || isDeletingBoard) return;
+    const { id: boardId, name } = currentBoard;
+    if (!confirm(`Delete board "${name}" and all its cards? This cannot be undone.`)) return;
+    setIsDeletingBoard(true);
     try {
-      await api.deleteBoard(currentBoard.id);
-      setCurrentBoard(null);
-      setColumns({} as any);
+      await api.deleteBoard(boardId);
+      if (useDashboardStore.getState().currentBoard?.id === boardId) {
+        setBoardSettingsOpen(false);
+        setCurrentBoard(null);
+        setColumns({} as any);
+      }
       await loadBoards();
       toast.success('Board deleted');
     } catch (error) {
       showErrorToast(error, 'Failed to delete board');
+    } finally {
+      setIsDeletingBoard(false);
     }
   };
 
@@ -542,6 +550,7 @@ function App() {
         onShareBoard={() => { if (canOpenBoardShares) setShareModalOpen(true); }}
         onRefreshBoard={refreshBoard}
         onDeleteBoard={deleteBoard}
+        isDeletingBoard={isDeletingBoard}
         onBoardUpdated={refreshBoard}
         onOpenAnalytics={openAnalytics}
         onOpenKGHealth={canReadKGHealth ? openKGHealth : undefined}
