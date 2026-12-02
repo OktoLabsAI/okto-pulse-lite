@@ -202,7 +202,8 @@ export function SubmitSpecValidationModal({
     outcome: SpecValidationChecklistInput['outcome'] | ''; anchor: string; rationale: string;
   }>>({});
   const [findingsDraft, setFindingsDraft] = useState<SpecReviewFinding[] | null>(null);
-  draftDirty.current ||= Object.keys(checklistDraft).length > 0 || findingsDraft !== null;
+  const [knowledgeDraft, setKnowledgeDraft] = useState<Record<string, { action: '' | 'supersede' | 'coexist'; rationale: string }>>({});
+  draftDirty.current ||= Object.keys(checklistDraft).length > 0 || findingsDraft !== null || Object.keys(knowledgeDraft).length > 0;
   const report = unifiedResult?.validation_report;
 
   const { dialogRef, onKeyDown } = useDialogFocusTrap(true, undefined, restoreFocusFallback);
@@ -370,9 +371,14 @@ export function SubmitSpecValidationModal({
     return draft?.outcome && draft.anchor.trim()
       && (draft.outcome !== 'not_applicable' || allow_na && draft.rationale.trim());
   });
+  const knowledgePending = report?.knowledge_review?.findings.filter(item => !item.resolution) ?? [];
+  const knowledgeResolutions = knowledgePending.flatMap(item => {
+    const entry = knowledgeDraft[item.id];
+    return entry?.action && entry.rationale.trim() ? [{ finding_id: item.id, action: entry.action, rationale: entry.rationale.trim() }] : [];
+  });
   const canSubmitUnified = (
     report?.planning_manifest
-    && (showReview ? findingsReady : report.next_action === 'conclude_validation' || checklistItems.length > 0 && unifiedChecklistReady)
+    && (showReview ? findingsReady : report.next_action === 'conclude_validation' || checklistItems.length > 0 && unifiedChecklistReady || knowledgeResolutions.length > 0)
     && !basisConflict
   );
   const canSubmitLegacy =
@@ -430,12 +436,14 @@ export function SubmitSpecValidationModal({
             expected_planning_manifest: report.planning_manifest,
             ...(showReview ? { findings: findings.map(f => ({ ...f, detail: f.detail.trim(), remediation: f.remediation.trim() })) } : {}),
             ...(unifiedChecklistReady && checklist.length ? { checklist } : {}),
+            ...(knowledgeResolutions.length ? { knowledge_resolutions: knowledgeResolutions } : {}),
           },
         };
         const result = await api.runSpecValidation(specId, { ...request, request_id: requestKey(request) });
         reportBasis.current = result;
         setUnifiedResult(result);
         setFindingsDraft(null);
+        setKnowledgeDraft({});
         onValidationChanged?.();
         return;
       }
@@ -509,6 +517,29 @@ export function SubmitSpecValidationModal({
             result={unifiedResult} loading={readinessLoading} submitting={submitting}
             onRefresh={() => setReadinessRefreshKey(value => value + 1)} onOpenItem={onOpenWorkItem}
           />}
+          {unified && knowledgePending.length > 0 && <section aria-label="Resolve knowledge findings" className="space-y-3">
+            <h3 className="font-semibold">Resolve knowledge findings</h3>
+            {knowledgePending.map(item => {
+              const draft = knowledgeDraft[item.id] ?? { action: '', rationale: '' };
+              const update = (value: typeof draft) => setKnowledgeDraft(old => ({ ...old, [item.id]: value }));
+              return <fieldset key={item.id} className="space-y-2 rounded border p-3">
+                <legend>{item.decision_title} / {item.prior.title}</legend>
+                <label className="block text-sm">Resolution
+                  <select className="input w-full" value={draft.action} onChange={event => update({
+                    ...draft, action: event.target.value as typeof draft.action,
+                  })}>
+                    <option value="">Choose after reviewing the sources</option>
+                    <option value="supersede">Supersede the prior decision</option>
+                    <option value="coexist">Keep both decisions in their respective contexts</option>
+                  </select>
+                </label>
+                <label className="block text-sm">Rationale
+                  <textarea className="input w-full" value={draft.rationale} maxLength={2000}
+                    onChange={event => update({ ...draft, rationale: event.target.value })} />
+                </label>
+              </fieldset>;
+            })}
+          </section>}
           {showReview && (
             <section className="space-y-3">
               <h3 className="font-semibold">Review the Spec</h3>

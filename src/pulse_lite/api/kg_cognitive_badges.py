@@ -151,6 +151,13 @@ async def get_cognitive_pending_badges(
             },
         )
 
+    from core.services.lite_completion import completion_store
+
+    if completion_store(uow.services.specs.db) is not None:
+        return CognitivePendingBadgesResponse(
+            board_id=board_id, selected_kg_generation_id=kg_generation_id, eligible_entity_types=[], badges={},
+        )
+
     try:
         store = CognitiveConsolidationItemStore(
             artifact_store=require_rebuild_audit_artifact_store()

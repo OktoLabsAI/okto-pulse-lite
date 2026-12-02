@@ -501,15 +501,6 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
             <option value="critical">Critical</option>
           </select>
         </SettingRow>
-        <SettingRow label="Skip cognitive closeout" description="Allow done transitions even when cognitive consolidation is pending. This does not waive the Bug Learning capture policy. Badges and KG Health pending lists remain visible.">
-          <SettingsToggle
-            checked={settings.skip_cognitive_consolidation ?? false}
-            onChange={() => onChange({ skip_cognitive_consolidation: !(settings.skip_cognitive_consolidation ?? false) })}
-            ariaLabel="Skip cognitive closeout"
-            activeColor="amber"
-            testId="toggle-skip-cognitive-closeout"
-          />
-        </SettingRow>
         <SettingRow label="Skip evidence requirement" description="Bypass evidence required to mark scenarios passed, automated or failed.">
           <SettingsToggle
             checked={settings.skip_test_evidence_global ?? false}

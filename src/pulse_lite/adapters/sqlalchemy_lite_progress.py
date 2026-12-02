@@ -495,19 +495,21 @@ class CommunityLiteProgressStore:
                 break
             offset += len(rows)
 
-    async def spec_review(self, *, board_id: str, spec_id: str, edition: int) -> dict | None:
+    async def spec_review(self, *, board_id: str, spec_id: str, edition: int,
+                          operation: str = "spec_review") -> dict | None:
         return await self.session.scalar(
             select(LiteMutationReceiptRow.response).where(
                 LiteMutationReceiptRow.board_id == board_id,
-                LiteMutationReceiptRow.operation == "spec_review",
+                LiteMutationReceiptRow.operation == operation,
                 LiteMutationReceiptRow.response["spec_id"].as_string() == spec_id,
                 LiteMutationReceiptRow.response["edition"].as_integer() == edition,
             ).order_by(LiteMutationReceiptRow.created_at.desc(), LiteMutationReceiptRow.request_id.desc()).limit(1)
         )
 
-    async def record_spec_review(self, *, actor: ActorContext, board_id: str, details: dict) -> None:
+    async def record_spec_review(self, *, actor: ActorContext, board_id: str, details: dict,
+                                 operation: str = "spec_review") -> None:
         review_id = str(uuid4())
-        self.remember(actor=actor, board_id=board_id, operation="spec_review", request_id=review_id,
+        self.remember(actor=actor, board_id=board_id, operation=operation, request_id=review_id,
                       request_digest=delivery_digest(details), response={**details, "review_id": review_id})
         revision = ValidationSourceRevisionRow
         await self.session.execute(update(revision).where(

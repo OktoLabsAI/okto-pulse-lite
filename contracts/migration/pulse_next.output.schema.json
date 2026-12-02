@@ -1156,6 +1156,137 @@
               }
             }
           }
+        },
+        "knowledge_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "not_applicable",
+                "unavailable",
+                "restricted",
+                "review_required",
+                "checked",
+                "recorded"
+              ]
+            },
+            "limited": {
+              "type": "boolean"
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "contradiction",
+                      "possible_supersession"
+                    ]
+                  },
+                  "decision_id": {
+                    "type": "string"
+                  },
+                  "decision_title": {
+                    "type": "string"
+                  },
+                  "decision_revision": {
+                    "type": "string"
+                  },
+                  "prior": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "spec_id": {
+                        "type": "string"
+                      },
+                      "decision_id": {
+                        "type": "string"
+                      },
+                      "source_ref": {
+                        "type": "string"
+                      },
+                      "revision": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "excerpt": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "spec_id",
+                      "decision_id",
+                      "source_ref",
+                      "revision",
+                      "title",
+                      "excerpt"
+                    ]
+                  },
+                  "resolution": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "action": {
+                            "enum": [
+                              "supersede",
+                              "coexist"
+                            ]
+                          },
+                          "rationale": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 2000,
+                            "pattern": "\\S"
+                          },
+                          "actor_id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "rationale",
+                          "actor_id"
+                        ]
+                      }
+                    ]
+                  },
+                  "decision_excerpt": {
+                    "type": "string"
+                  },
+                  "decision_source_ref": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "decision_id",
+                  "decision_title",
+                  "decision_revision",
+                  "prior",
+                  "resolution"
+                ]
+              }
+            }
+          },
+          "required": [
+            "state",
+            "limited",
+            "findings"
+          ]
         }
       }
     },

@@ -25,6 +25,7 @@ from core.domain.human_validation_cycle import is_current_edition
 from core.domain.quality_assessment import AssessmentKind, AssessmentSubjectType
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
 from core.domain.spec_validation import SPEC_PLANNING_STATES
+from core.domain.spec_knowledge_review import KNOWLEDGE_REVIEW_OPERATION
 from core.models.delivery_evidence import CardDeliveryEvidenceCommand
 from core.models.schemas import project_task_validation_public
 from core.models.validation_cycle import project_validation_cycle
@@ -1043,6 +1044,12 @@ async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revi
         )
         if review:
             basis["review_id"] = review["review_id"]
+        knowledge = await uow.lite_progress.spec_review(
+            board_id=target.board.id, spec_id=target.entity.id, edition=target.entity.edition,
+            operation=KNOWLEDGE_REVIEW_OPERATION,
+        )
+        if knowledge:
+            basis["knowledge_review_id"] = knowledge["review_id"]
     digest = delivery_digest(basis)
     # Thirteen hex digits keep the opaque revision exact in browser JSON.
     return int(digest[:13], 16) + 1

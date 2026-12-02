@@ -2113,6 +2113,7 @@ def _run_deterministic_worker(
         payload = _spec_to_dict(artifact)
         payload["quality_assessments"] = quality_assessments
         payload["spec_dependencies"] = spec_dependencies
+        payload["knowledge_relations"] = getattr(projection_inputs, "spec_knowledge_relations", ())
         return worker.process_spec(payload)
     if entry.artifact_type == "card":
         return worker.process_card(_card_to_dict(artifact))

@@ -1261,6 +1261,7 @@ class ConsolidationProjectionInputs:
     research_decisions: tuple[CurrentResearchDecisionSummary, ...] = ()
     spec_dependencies: tuple[CurrentSpecDependencyProjection, ...] = ()
     card_dependencies: tuple[CurrentCardDependencyProjection, ...] = ()
+    spec_knowledge_relations: tuple[tuple[str, str, str, str], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

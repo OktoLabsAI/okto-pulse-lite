@@ -1920,6 +1920,12 @@ async def _evaluate_entity_cognitive_done_or_raise(
     snapshots, status changes, histories, activities, or outbox writes.
     """
 
+    from core.services.lite_completion import completion_store
+
+    if completion_store(db) is not None:
+        # Lite reviews concrete knowledge conflicts during Spec validation.
+        return
+
     # Completion reads the authoritative cognitive snapshot without graph Health.
     _evaluate_cognitive_closeout_or_raise(
         gate_factory=gate_factory,

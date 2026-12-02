@@ -1135,6 +1135,7 @@ class CommunitySqlAlchemyConsolidationPersistence:
             return ConsolidationProjectionInputs(
                 quality_assessments=tuple(quality_assessments),
                 spec_dependencies=tuple(dependencies),
+                spec_knowledge_relations=await self._spec_knowledge_relations(context, board_id, artifact_id),
             )
 
         if artifact_type != "refinement":
@@ -1235,6 +1236,42 @@ class CommunitySqlAlchemyConsolidationPersistence:
             quality_assessments=tuple(quality_assessments),
             research_decisions=tuple(research_decisions),
         )
+
+    async def _spec_knowledge_relations(self, context, board_id, spec_id):
+        from core.domain.spec_knowledge_review import KNOWLEDGE_REVIEW_OPERATION, decision_knowledge_digest
+        from core.application.processors.deterministic_kg import _spec_child_ref
+        from .sqlalchemy_lite_progress import CommunityLiteProgressStore
+
+        def active_decisions(spec):
+            return {row["id"]: row for row in spec.decisions or [] if row.get("status", "active") == "active"}
+
+        owner = await context.get(Spec, spec_id)
+        if owner is None or owner.board_id != board_id or owner.archived or owner.status.value not in {
+            "validated", "approved", "in_progress", "done",
+        }:
+            return ()
+        review = await CommunityLiteProgressStore(context).spec_review(
+            board_id=board_id, spec_id=spec_id, edition=owner.edition, operation=KNOWLEDGE_REVIEW_OPERATION,
+        )
+        if review is None:
+            return ()
+        owners = {owner.id: active_decisions(owner)}
+        relations = []
+        for item in review["resolutions"]:
+            decision_id, prior = item["decision_id"], item["prior"]
+            decision = owners[owner.id].get(decision_id)
+            if decision is None or decision_knowledge_digest(decision) != item["decision_revision"]:
+                continue
+            if prior["spec_id"] not in owners:
+                source = await context.get(Spec, prior["spec_id"])
+                owners[prior["spec_id"]] = (active_decisions(source)
+                    if source is not None and source.board_id == board_id and not source.archived else {})
+            predecessor = owners[prior["spec_id"]].get(prior["decision_id"])
+            if predecessor is None or decision_knowledge_digest(predecessor) != prior["revision"]:
+                continue
+            relations.append((decision_id, _spec_child_ref(prior["spec_id"], "decision", predecessor),
+                              item["resolution"]["action"], item["resolution"]["rationale"]))
+        return tuple(relations)
 
     async def list_artifacts(
         self,

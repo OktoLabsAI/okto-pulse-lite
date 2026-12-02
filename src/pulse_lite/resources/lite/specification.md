@@ -36,6 +36,27 @@ You can also refresh this report with `pulse_transition`, `action=validate`,
 the Board and Spec IDs, and no `validation` payload. A preview takes no revision
 or request ID.
 
+Read `validation_report.knowledge_review` before submitting. For each open
+finding, compare the current decision with the prior decision and its source.
+Edit the current Spec with `pulse_decision_save` if the decision needs a
+correction. Refresh the report after editing. Otherwise submit the resolution
+in the same `pulse_transition` call with `action: "validate"`:
+
+```json
+{
+  "knowledge_resolutions": [
+    {"finding_id": "<id-from-knowledge-review>", "action": "supersede", "rationale": "Explain which prior decision this replaces and why."}
+  ]
+}
+```
+
+Put this array inside `validation`, next to `expected_planning_manifest`
+and any other review inputs. Copy `expected_revision` from the report and
+supply a fresh `request_id`. Use `coexist` with the distinct contexts when
+both decisions apply. A possible supersession is a candidate for judgment.
+Validated resolutions are projected into the graph by Pulse. An unavailable
+graph is reported as such. Continue using `pulse_next` to check the outcome.
+
 - For `link_task_to_requirement`, link the Task to the requirement once.
   The [Progress guide](pulse-lite://guides/progress) shows the complete
   `pulse_relation_save` call and where to read its revisions.

@@ -1251,11 +1251,9 @@ Marking a test scenario as \`automated\`, \`passed\`, or \`failed\` requires **p
 
 When evidence is present, an inline **EvidenceBadge** (✓ green) appears next to the status. Without evidence the badge is **? gray** and the gate blocks the transition unless \`skip_test_evidence_global\` is ON. When the skip flag is active, an app-wide amber banner reminds operators that the gate is bypassed.
 
-### Cognitive Closeout Gate
+### Knowledge review during Spec validation
 
-Specs and refinements cannot transition to \`done\` while they (or their decisions) have **active cognitive consolidation items** (\`pending\` / \`in_progress\` / \`failed\`) in the current KG generation — the knowledge debt must be worked or explicitly skipped first. The "Pending cognitive consolidation" badge on list cards shows exactly which entities hold the debt.
-
-Boards can set \`skip_cognitive_consolidation\` to allow \`done\` transitions anyway — badges and the KG Health pending list **remain visible** so the debt is never silently hidden.
+The validation report shows known contradictions and possible supersessions with references to the prior decisions. Edit the Spec or record a resolution and rationale in the same validation form. The application projects accepted relations to the board graph.
 
 ### Optional project resources
 
@@ -1383,8 +1381,7 @@ The public KG maintenance CLI has been removed. Project knowledge queries and se
 Structural nodes (Decision, Requirement, TestScenario…) are re-derivable mechanically from the board. **Cognitive knowledge is not** — judgement relations between decisions (\`supersedes\` / \`depends_on\` / \`contradicts\`), learnings, and alternatives need an agent (or human) to re-derive them. The KG tracks this as a per-generation **ledger of cognitive consolidation items**:
 
 - After a rebuild, every consolidable artifact (spec, decision, refinement, task, test, bug) gets a \`pending\` item
-- Eligible entities show a **"Pending cognitive consolidation" badge** on their list cards until the item reaches a terminal status
-- Assigned agents use the consolidation and cognitive-pending REST routes to open a session, add candidates, commit, and update the ledger item. \`consolidated\` **requires a committed session ID**. \`skipped\` and \`failed\` require a reason.
+- Historical consolidation records are available in KG Health. Review current decisions and conflicts during Spec validation.
 - The **KG Health → Cognitive Pending** panel shows per-status counts and the item list for the current generation
 - Promising insights can become **candidate decisions**, reviewed and promoted to formal spec decisions (or dismissed) from the candidate-decisions panel
 
@@ -1448,7 +1445,6 @@ These flags bypass specific coverage checks for the entire board:
 | Setting | Default | Description |
 |---------|---------|-------------|
 | \`max_scenarios_per_card\` | 3 | Maximum test scenarios linked to a Test Card. Board Config offers 1–10. |
-| \`skip_cognitive_consolidation\` | false | Allow \`done\` transitions even when cognitive consolidation is pending — badges and KG Health pending lists remain visible |
 
 ### Per-spec overrides
 

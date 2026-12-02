@@ -48,7 +48,9 @@ from pulse_lite.api import boards as boards_api
 from pulse_lite.api import cards as cards_api, ideations as ideations_api, refinements as refinements_api, specs as specs_api
 from pulse_lite.api import scope_progress as scope_progress_api
 from pulse_lite.config import CommunitySettings
-from pulse_lite.inbound import lite_mcp_transition
+from pulse_lite.inbound import lite_mcp_transition, lite_spec_knowledge_review
+from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
+from core.application.processors.deterministic_kg import DeterministicWorker, _spec_child_ref
 
 from test_lite_mcp_spec_children import _draft_spec
 from test_spec_planning_lint_parity import _record_lint, _validation_payload, decomposition_payload
@@ -84,7 +86,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
     permissions = [
         "test_scenario.interact_in.draft", "test_scenario.interact_in.ready", "test_scenario.interact_in.passed",
         "board.read", "card.entity.read", "spec.entity.read", "card.entity.manage_dependencies",
-        "card.entity.context_read", "card.tests.read", "spec.tests.read", "spec.rules.read",
+        "card.entity.context_read", "card.tests.read", "spec.tests.read", "spec.rules.read", "kg.power.natural",
         "spec.contracts.read", "spec.integration_requirements.read", "spec.observability_requirements.read",
         "card.conclusion.read", "card.conclusion.write", "spec.tests.execute",
         "card.move.in_progress_to_done", "spec.move.in_progress_to_done", "card.move.not_started_to_in_progress",
@@ -355,6 +357,68 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     subject=await session.get(Spec, "ready-to-start"), can=lambda _: True, include_planning=True,
                 )
                 assert cycle.validation_summary.verdict == "validated"
+                await uow.rollback()
+
+            async with factory() as session, CommunityUnitOfWork(session, actor=human) as uow:
+                await uow.begin_write()
+                prior = await session.get(Spec, "orphan")
+                prior_decision = {"id": "prior-choice", "title": "Prior approach", "rationale": "The older constraint applied."}
+                prior.decisions = [prior_decision]
+                current = await session.get(Spec, "ready-to-start")
+                current.decisions = [{
+                    "id": "new-choice", "title": "Current approach", "rationale": "Apply the current constraint.",
+                    "verification": {"obligation_refs": ["fr:fr-plan"]},
+                }]
+                prior_ref = _spec_child_ref(prior.id, "decision", prior_decision)
+                await uow.prepare_mutation_result()
+
+                async def graph_candidates(*args, **kwargs):
+                    spec = await session.get(Spec, "ready-to-start")
+                    return [(spec.decisions[0], "contradiction", ("old", "Prior approach", "", prior_ref))]
+
+                with monkeypatch.context() as sandbox:
+                    sandbox.setattr(lite_spec_knowledge_review, "_run_board_query", graph_candidates)
+                    sandbox.setattr(uow, "commit", uow.prepare_mutation_result)
+                    outcome = await specs_api.run_spec_validation(
+                        "ready-to-start", specs_api.SpecValidationReportRequest(request_id="knowledge-preview"),
+                        user_id="owner", uow=uow,
+                    )
+                    knowledge_report = outcome["validation_report"]
+                    finding, = knowledge_report["knowledge_review"]["findings"]
+                    assert finding["kind"] == "contradiction" and finding["prior"]["source_ref"] == prior_ref
+                    assert any(item["action"] == "resolve_knowledge_finding" for item in knowledge_report["remaining_work"])
+                    fixed = await specs_api.run_spec_validation(
+                        "ready-to-start", specs_api.SpecValidationReportRequest(
+                            request_id="guided-knowledge-resolution", expected_revision=outcome["revision"],
+                            validation={
+                                "expected_planning_manifest": knowledge_report["planning_manifest"], "findings": [],
+                                "knowledge_resolutions": [{"finding_id": finding["id"], "action": "supersede",
+                                                           "rationale": "The existing constraint was removed."}],
+                            },
+                        ), user_id="owner", uow=uow,
+                    )
+                    assert fixed["state"] == "validated"
+                    assert fixed["validation_report"]["knowledge_review"]["findings"][0]["resolution"]["action"] == "supersede"
+                    snapshot = await CommunitySqlAlchemyConsolidationPersistence().load_projection_inputs(
+                        session, board_id="work", artifact_type="spec", artifact_id="ready-to-start",
+                    )
+                    assert snapshot.spec_knowledge_relations == (
+                        (finding["decision_id"], prior_ref, "supersede", "The existing constraint was removed."),
+                    )
+                    artifact = await session.get(Spec, "ready-to-start")
+                    worker = DeterministicWorker().process_spec({
+                        "id": artifact.id, "title": artifact.title, "decisions": artifact.decisions,
+                        "knowledge_relations": snapshot.spec_knowledge_relations,
+                    })
+                    assert any(edge.edge_type == "supersedes" and edge.to_candidate_id == f"kgref:Decision:{prior_ref}"
+                               for edge in worker.edges)
+                    coexistence = DeterministicWorker().process_spec({
+                        "id": artifact.id, "title": artifact.title, "decisions": artifact.decisions,
+                        "knowledge_relations": [(finding["decision_id"], prior_ref, "coexist", "Different deployment contexts.")],
+                    })
+                    note, = [node for node in coexistence.nodes if node.title == "Decision coexistence"]
+                    related = [edge for edge in coexistence.edges if edge.to_candidate_id == note.candidate_id]
+                    assert len(related) == 2 and {edge.edge_type for edge in related} == {"relates_to"}
                 await uow.rollback()
 
             async with factory() as session, CommunityUnitOfWork(session, actor=human) as uow:
@@ -877,7 +941,14 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     DomainEventRow.event_type == "spec.moved",
                     DomainEventRow.payload_json["spec_id"].as_string() == "spec",
                 ))).all()
-            done_spec = await transition("spec", "spec", "complete", "final-spec", spec_before["transition_revision"])
+            def reject_legacy_cognitive_gate(*args, **kwargs):
+                raise AssertionError("Lite completion must not ask the agent to settle the old queue")
+
+            from core.services import main as native_services
+
+            with monkeypatch.context() as context:
+                context.setattr(native_services, "_evaluate_cognitive_closeout_or_raise", reject_legacy_cognitive_gate)
+                done_spec = await transition("spec", "spec", "complete", "final-spec", spec_before["transition_revision"])
             assert not done_spec.isError, done_spec.content
             assert done_spec.structuredContent["state"] == "done"
             assert done_spec.structuredContent["revision"] == (await guide("spec", "spec"))["transition_revision"]

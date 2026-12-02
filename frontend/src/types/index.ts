@@ -3487,6 +3487,24 @@ export interface SpecReviewFinding {
   source_ref?: { type: string; id: string };
 }
 
+export interface SpecKnowledgeResolution {
+  finding_id: string;
+  action: 'supersede' | 'coexist';
+  rationale: string;
+}
+
+export interface SpecKnowledgeFinding {
+  id: string;
+  kind: 'contradiction' | 'possible_supersession';
+  decision_id: string;
+  decision_title: string;
+  decision_revision: string;
+  decision_excerpt: string;
+  decision_source_ref: string;
+  prior: { spec_id: string; decision_id: string; title: string; excerpt: string; source_ref: string; revision: string };
+  resolution: (Omit<SpecKnowledgeResolution, 'finding_id'> & { actor_id: string }) | null;
+}
+
 export interface SpecValidationReportRequest {
   request_id: string;
   expected_revision?: number;
@@ -3496,6 +3514,7 @@ export interface SpecValidationReportRequest {
     assessment?: SpecValidationAssessmentInput;
     decomposition?: SpecDecompositionInput;
     checklist?: SpecValidationChecklistInput[];
+    knowledge_resolutions?: SpecKnowledgeResolution[];
   };
 }
 
@@ -3534,6 +3553,11 @@ export interface SpecValidationReportResult {
     decomposition_required: boolean;
     review_required?: boolean;
     review_findings?: SpecReviewFinding[];
+    knowledge_review?: {
+      state: 'not_applicable' | 'unavailable' | 'restricted' | 'review_required' | 'checked' | 'recorded';
+      limited: boolean;
+      findings: SpecKnowledgeFinding[];
+    };
     checklist_items: { item_id: string; title: string; description: string; allow_na: boolean }[];
     requirement_lint?: {
       evaluated_rule_count: number;

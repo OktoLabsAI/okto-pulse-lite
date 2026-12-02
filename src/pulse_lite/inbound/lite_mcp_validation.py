@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all
+from core.application.use_cases.base import PermissionDeniedError
 from core.application.use_cases.checklist import (
     StartChecklistExecutionCommand, StartChecklistExecutionUseCase,
     SubmitChecklistExecutionCommand, SubmitChecklistExecutionUseCase, _preflight as checklist_preflight,
@@ -18,12 +19,14 @@ from core.domain.requirement_lint import (
     RequirementLocale, lint_requirements, requirement_lint_children_from_spec_payload,
 )
 from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
+from core.domain.spec_knowledge_review import KNOWLEDGE_REVIEW_OPERATION
 from core.ports.spec_planning_manifest import SpecPlanningManifest, SpecPlanningManifestConflict, SpecPlanningManifestUnavailable
 from core.services.checklist import ChecklistError
 from core.services.spec_planning_readiness import _COVERAGE_READ_PERMISSIONS
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_planning import _PLAN_READ_PERMISSIONS, _source_labels, read_execution_planning, validation_work
 from pulse_lite.inbound.lite_mcp_progress import _can_read_spec_planning, transition_revision
+from pulse_lite.inbound.lite_spec_knowledge_review import can_read_knowledge_source, inspect_knowledge
 
 
 def _check(key, state, reason, message, *, mode="blocking"):
@@ -163,6 +166,23 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
             ) from exc
 
     checks = await readiness()
+    knowledge, knowledge_updates = await inspect_knowledge(
+        spec, board, actor, uow, editable=editable, payload=payload, can=can,
+    )
+    knowledge_pending = [item for item in knowledge["findings"] if not item["resolution"]]
+    if knowledge_pending:
+        checks["knowledge_review"] = _check(
+            "knowledge_review", "blocked", "spec_knowledge_findings_open",
+            "Review the decisions and prior knowledge shown in this report.",
+        )
+    elif knowledge["state"] in {"unavailable", "restricted"}:
+        checks["knowledge_review"] = _check(
+            "knowledge_review", "unavailable",
+            "spec_knowledge_read_access_required" if knowledge["state"] == "restricted" else "spec_knowledge_unavailable",
+            "The graph comparison could not be verified.", mode="advisory",
+        )
+    elif knowledge["state"] == "checked":
+        checks["knowledge_review"] = _check("knowledge_review", "ready", None, "Knowledge comparison complete.")
     plan = None
     if cards_visible:
         plan = await read_execution_planning(spec, uow.services.specs, can_read=can) if execution_plan is _NOT_READ else execution_plan
@@ -332,7 +352,15 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         await uow.lite_progress.record_spec_review(actor=actor, board_id=board.id, details=review)
         await uow.prepare_mutation_result()
         current_manifest = await manifest()
+    if knowledge_updates is not None:
+        await uow.lite_progress.record_spec_review(
+            actor=actor, board_id=board.id, operation=KNOWLEDGE_REVIEW_OPERATION,
+            details={"spec_id": spec.id, "edition": spec.edition, "resolutions": list(knowledge_updates.values())},
+        )
+        await uow.prepare_mutation_result()
+        current_manifest = await manifest()
     inputs = {
+        *({"knowledge_review"} if knowledge_pending and can("spec.validation.submit") else ()),
         *({"spec_review"} if needs_review and can("spec.validation.submit") else ()),
         *({"spec_validation"} if needs_assessment else ()),
         *({"decomposition"} if needs_decomposition else ()),
@@ -352,8 +380,21 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         next_action = "provide_validation_evidence"
     else:
         next_action = "inspect_validation_checks"
-    work = validation_work(spec, unresolved, gaps, inputs=inputs, coverage_gaps=coverage_gaps,
+    work = validation_work(spec, [item for item in unresolved if item["key"] != "knowledge_review"], gaps,
+                           inputs=inputs, coverage_gaps=coverage_gaps,
                            review_findings=blocking_findings if can("spec.validation.read") else ())
+    for item in knowledge_pending:
+        work.append({
+            "id": item["id"], "kind": "decision", "check": "knowledge_review",
+            "action": "resolve_knowledge_finding", "title": f"{item['decision_title']} / {item['prior']['title']}",
+            "instruction": (
+                "Compare the current decision and the cited source. Edit the Spec if needed, or submit "
+                "validation.knowledge_resolutions with this finding_id, action supersede or coexist, and rationale."
+            ),
+            "reason_codes": [item["kind"]], "source_ref": {"type": "decision", "id": item["decision_id"]},
+            "source_label": item["decision_title"], "tool": "pulse_transition",
+            "fields": ["validation.knowledge_resolutions"], "required_profiles": [],
+        })
     updated = target if spec is target.entity else replace(target, entity=spec, spec=spec)
     current_revision = await transition_revision(updated, uow)
     report = {
@@ -365,6 +406,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         "remaining_work_count": len(work),
         "assessment_required": needs_assessment, "decomposition_required": needs_decomposition,
         "review_required": needs_review, "review_findings": current_findings,
+        "knowledge_review": knowledge,
         "checklist_items": [
             {"item_id": item.item_id, "title": item.title_pt, "description": item.description_pt, "allow_na": item.allow_na}
             for item in SPECIFY_CHECKLIST_TEMPLATE_V1.items
@@ -383,6 +425,7 @@ _REPORT_READS = {
     **_COVERAGE_READ_PERMISSIONS,
     "spec_validation": ("spec.validation.read",),
     "spec_review": ("spec.validation.read",),
+    "knowledge_review": ("spec.validation.read", "kg.power.natural"),
     "decomposition": ("spec.evaluations.read",),
     "requirement_lint": ("spec.quality.read",),
     "curated_checklist": ("spec.checklist.read",),
@@ -403,6 +446,13 @@ async def require_validation_replay_access(target, replay, actor, uow):
     }
     if report.get("review_findings"):
         operations.add("spec.validation.read")
+    knowledge = (report.get("knowledge_review") or {}).get("findings", ())
+    if knowledge:
+        operations.update(("spec.validation.read", "kg.power.natural"))
+        for source_id in {item["prior"]["spec_id"] for item in knowledge}:
+            source = await uow.services.specs.get_spec(source_id)
+            if not can_read_knowledge_source(actor, source, board_id):
+                raise PermissionDeniedError("spec_knowledge_source_read")
     if "card.entity.read" in operations:
         states = await uow.lite_progress.active_card_states(board_id=board_id, spec_id=target.entity.id)
         await require_all(actor, *(

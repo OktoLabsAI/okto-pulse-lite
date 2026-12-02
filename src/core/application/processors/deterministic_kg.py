@@ -1663,6 +1663,34 @@ class DeterministicWorker:
             _spec_child_id(dec): f"{prefix}_fdec_{i}"
             for i, dec in enumerate(formal_decisions)
         }
+        for decision_id, previous_ref, action, rationale in spec.get("knowledge_relations") or ():
+            source = decision_candidates.get(decision_id)
+            if source is None:
+                continue
+            previous = f"kgref:Decision:{previous_ref}"
+            key = f"{source}_knowledge_{hashlib.sha256(previous_ref.encode()).hexdigest()[:20]}"
+            if action == "supersede":
+                result.edges.append(EmittedEdge(
+                    candidate_id=key, edge_type="supersedes", from_candidate_id=source,
+                    to_candidate_id=previous, confidence=1.0, rule_id="supersedes/spec_knowledge_review@v1",
+                ))
+                continue
+            # The native graph relates Decisions to context Entities. A shared
+            # context preserves coexistence and its rationale across both Specs.
+            result.nodes.append(EmittedNode(
+                candidate_id=key, node_type="Entity", title="Decision coexistence", content=rationale,
+                source_artifact_ref=f"{artifact_ref}:knowledge_review:{decision_id}:{key.rsplit('_', 1)[1]}",
+            ))
+            raw_parts.append(rationale)
+            for index, decision in enumerate((source, previous)):
+                result.edges.append(EmittedEdge(
+                    candidate_id=f"{key}_relates_{index}", edge_type="relates_to", from_candidate_id=decision,
+                    to_candidate_id=key, confidence=1.0, rule_id="relates_to/spec_knowledge_review@v1",
+                ))
+            result.edges.append(EmittedEdge(
+                candidate_id=f"{key}_belongs_to", edge_type="belongs_to", from_candidate_id=key,
+                to_candidate_id=spec_entity_id, confidence=1.0, rule_id="belongs_to/spec_knowledge_review@v1",
+            ))
         tech_whitelist_version = _load_tech_whitelist()[1]
         for i, dec in enumerate(formal_decisions):
             dec_title = dec["title"]

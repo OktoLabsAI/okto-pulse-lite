@@ -37,7 +37,7 @@ export function SpecValidationReport({
       <div>
         <p role="status" className="font-semibold text-gray-900 dark:text-white">
           {loading ? 'Checking pending work…' : result?.state === 'validated' && report?.status === 'ready'
-            ? 'Spec validated' : report?.status === 'ready' ? 'All validation checks passed'
+            ? 'Spec validated' : report?.status === 'ready' ? 'Ready to validate'
             : report?.status === 'needs_input' ? 'Validation needs evidence'
             : report?.status === 'blocked' ? 'Validation blocked' : 'Validation report unavailable'}
         </p>
@@ -52,7 +52,7 @@ export function SpecValidationReport({
     </div>
     {report && <>
       {workGroups.map(([kind, title]) => {
-        const items = work.filter(item => item.kind === kind);
+        const items = work.filter(item => item.kind === kind && item.check !== 'knowledge_review');
         return items.length > 0 && <section key={kind} aria-label={title} className="space-y-2">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white">{title}</h3>
           <ul className="space-y-2">
@@ -77,6 +77,29 @@ export function SpecValidationReport({
       {report.remaining_work_count != null && report.remaining_work_count > work.length && <p className="text-xs text-gray-600 dark:text-gray-300">
         Showing {work.length} items. Fix these and check again to see the remaining items.
       </p>}
+      {report.knowledge_review && (report.knowledge_review.findings.length > 0 || report.knowledge_review.limited ||
+        ['unavailable', 'restricted'].includes(report.knowledge_review.state)) && <section aria-label="Knowledge review" className="space-y-2">
+        <h3 className="font-semibold">Knowledge review</h3>
+        {report.knowledge_review.state === 'unavailable' && <p>The graph comparison is temporarily unavailable.</p>}
+        {report.knowledge_review.state === 'restricted' && <p>Graph comparison requires access to the board knowledge.</p>}
+        {report.knowledge_review.limited && <p>The comparison reached its decision limit.</p>}
+        {report.knowledge_review.findings.map(item => {
+          const task = work.find(row => row.id === item.id);
+          const open = task && onOpenItem?.(task);
+          return <article key={item.id} className="space-y-1 rounded-md border border-gray-200 p-3 dark:border-gray-700">
+            <h4 className="font-semibold">{item.kind === 'contradiction' ? 'Contradiction' : 'Possible supersession'}</h4>
+            <p><strong>Current decision</strong> · {item.decision_title}</p>
+            <p className="whitespace-pre-wrap break-words text-xs">{item.decision_excerpt}</p>
+            <p><strong>Prior decision</strong> · {item.prior.title}</p>
+            <p className="whitespace-pre-wrap break-words text-xs">{item.prior.excerpt}</p>
+            <code className="block break-all text-xs">{item.prior.source_ref}</code>
+            {item.resolution
+              ? <p className="break-words text-xs">{item.resolution.action === 'supersede' ? 'Supersedes prior decision' : 'Both decisions apply'} · {item.resolution.rationale}</p>
+              : <p className="text-xs">Edit the current decision or record how it relates to the prior decision.</p>}
+            {open && <button type="button" onClick={open} disabled={submitting} className="btn btn-secondary text-xs">Open current decision</button>}
+          </article>;
+        })}
+      </section>}
       {(reviewRecorded || Boolean(report.review_findings?.length)) && <section className="space-y-2" aria-label="Recorded review">
         <h3 className="font-semibold">Recorded review</h3>
         {report.review_findings?.some(finding => finding.severity === 'advisory') ? <ul className="space-y-2">

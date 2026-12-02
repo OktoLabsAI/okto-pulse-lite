@@ -323,3 +323,31 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
     finally:
         global_slot.close()
         await runtime.engine.dispose()
+
+def test_native_graph_supplies_known_conflicts_and_title_matches(real_store, monkeypatch):
+    from pulse_lite.inbound import lite_spec_knowledge_review as review
+    from test_grafx_graph_store import _edge_attrs
+
+    store, graph, _, _ = real_store
+    for identity, title, ref, layer in (
+        ("new", "Storage choice", "spec:current:decision:new", "canonical"),
+        ("old", "Prior storage", "spec:prior:decision:old", "canonical"),
+        ("similar", "Storage choice", "spec:previous:decision:similar", "canonical"),
+        ("private", "Storage choice", "spec:previous:decision:private", "working"),
+    ):
+        store.create_node(BOARD_ID, "Decision", identity, {
+            **_attrs(title, ref, "knowledge-validation-fixture"), "graph_layer": layer,
+        })
+    store.create_edge(BOARD_ID, "contradicts", "new", "old", _edge_attrs("review-edge", "test/contradiction"),
+                      from_type="Decision", to_type="Decision")
+    executor = CommunityGrafxCypherExecutor(lambda _: graph)
+    monkeypatch.setattr(review, "get_kg_registry", lambda: SimpleNamespace(cypher_executor=executor))
+    def contradictions(board, node, max_rows):
+        return [{"id_a": a, "id_b": b} for a, _, b, _, _ in store.find_contradictions(board, node, max_rows)]
+    monkeypatch.setattr(review, "get_kg_service", lambda: SimpleNamespace(
+        find_contradictions=contradictions, find_similar_decisions=lambda *args, **kwargs: [],
+    ))
+    results = review._graph_candidates(BOARD_ID, [{"id": "new", "title": "Storage choice"}], "current")
+    assert [(kind, row[0]) for _, kind, row in results] == [
+        ("contradiction", "old"), ("possible_supersession", "similar"),
+    ]

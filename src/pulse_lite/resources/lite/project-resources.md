@@ -47,12 +47,6 @@ Use `GET /api/v1/boards/{board_id}/activity` to read Board activity with optiona
 reuse it with the same Board and filters. `include_details=true` adds sanitized
 details and attribution.
 
-Use the Board-scoped Knowledge Graph consolidation session routes when you
-need to stage candidates, inspect similarity and reconciliation hints, then
-commit or abort. The session belongs to the authenticated agent.
-
-Use `POST /api/v1/kg/boards/{board_id}/query/reflective` for iterative retrieval
-with a critic, a Board deadline and a shared query budget. Use
-`PATCH /api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}`
-to record an agent outcome on one ledger item. Both routes require the agent's
-Bearer key and Board assignment. Protected Learning holds remain human actions.
+Submit the Spec through the unified validation flow. Follow any Knowledge
+findings in that report. The application projects the reviewed decisions into
+the graph. See the Specification guide for resolution commands.

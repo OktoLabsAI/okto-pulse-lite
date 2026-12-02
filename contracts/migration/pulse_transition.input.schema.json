@@ -391,6 +391,38 @@
                 }
               },
               "description": "Submit findings from the review. Use [] only after verifying that the plan covers the behavior and tests. A blocking finding needs a concrete correction."
+            },
+            "knowledge_resolutions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Resolve findings in validation_report.knowledge_review. Copy finding_id from that report and explain the reviewed decision.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "finding_id": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "enum": [
+                      "supersede",
+                      "coexist"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "finding_id",
+                  "action",
+                  "rationale"
+                ]
+              }
             }
           }
         }
