@@ -691,6 +691,36 @@
               "type": "integer",
               "minimum": 0
             },
+            "actionable_findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["source_ref", "title", "remediation"],
+                "properties": {
+                  "source_ref": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["type", "id"],
+                    "properties": {
+                      "type": {
+                        "enum": ["functional_requirement", "acceptance_criterion", "technical_requirement"]
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "remediation": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
             "findings": {
               "type": "array",
               "items": {

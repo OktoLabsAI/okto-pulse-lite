@@ -96,8 +96,8 @@ function CompletionReport({ report }: { report: NonNullable<ScopeProgress['lates
   </details>;
 }
 
-export function ScopeProgressPanel({ boardId, specId, cardId, revision, active = true }: {
-  boardId: string; specId?: string; cardId?: string; revision?: number | string; active?: boolean;
+export function ScopeProgressPanel({ boardId, specId, cardId, revision, active = true, compact = false }: {
+  boardId: string; specId?: string; cardId?: string; revision?: number | string; active?: boolean; compact?: boolean;
 }) {
   const api = useDashboardApi();
   const heading = useId();
@@ -136,7 +136,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
     if (!active) return;
     const controller = new AbortController();
     void Promise.resolve().then<ScopeProgress | BoardScopeProgress>(() => specId
-      ? api.getScopeProgress(boardId, specId, { cardId, cursor: requestedPage?.cursor }, controller.signal)
+      ? api.getScopeProgress(boardId, specId, { cardId, cursor: requestedPage?.cursor, ...(compact ? { limit: 1 } : {}) }, controller.signal)
       : api.getBoardScopeProgress(boardId, requestedPage?.cursor, controller.signal),
     ).then(response => {
       const wrongScope = 'spec_id' in response
@@ -149,11 +149,13 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
       if (!controller.signal.aborted) setResult({ key, failed: true });
     });
     return () => controller.abort();
-  }, [active, api, boardId, cardId, key, poll, requestedPage, specId]);
+  }, [active, api, boardId, cardId, compact, key, poll, requestedPage, specId]);
 
   if (!active) return null;
   const board = value && 'specs' in value ? value : undefined;
   const subject = value && 'items' in value ? value : undefined;
+  if (compact && subject && !subject.latest_checkpoint && !subject.latest_completion_report
+    && subject.implementation.completed === 0 && subject.validation.completed === 0) return null;
   const showPage = (nextPage: typeof page) => {
     headingRef.current?.focus();
     setPage(nextPage);
@@ -167,7 +169,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
     </div>
     {current?.failed ? <p role="status">Progress unavailable. Refresh to check the current scope.</p>
       : value ? <>
-        {subject && <p className="text-xs text-gray-600 dark:text-gray-400">
+        {subject && !compact && <p className="text-xs text-gray-600 dark:text-gray-400">
           Spec revision {subject.spec_revision}{cardId && ` · Card revision ${subject.revision}`}
           {' · '}{subject.lifecycle.replace(/_/g, ' ')}
         </p>}
@@ -181,10 +183,10 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
         </div>
         {subject?.latest_checkpoint && <Checkpoint checkpoint={subject.latest_checkpoint} />}
         {subject?.latest_completion_report && <CompletionReport report={subject.latest_completion_report} />}
-        {value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
+        {!compact && value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
           Blocking items {value.blocking_count}
         </p>}
-        {subject?.completion_gate && <CompletionGate gate={subject.completion_gate} />}
+        {!compact && subject?.completion_gate && <CompletionGate gate={subject.completion_gate} />}
         {board && board.specs.length > 0 && <ul aria-label="Spec progress" className="divide-y divide-gray-200 dark:divide-gray-700">
           {board.specs.map(spec => {
             const open = expandedSpec?.snapshot === board.snapshot_id && expandedSpec.id === spec.spec_id;
@@ -200,7 +202,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
             </li>;
           })}
         </ul>}
-        {(subject?.items.length ?? 0) > 0 && <details open={requestedPage ? true : undefined}>
+        {!compact && (subject?.items.length ?? 0) > 0 && <details open={requestedPage ? true : undefined}>
           <summary className="cursor-pointer text-sm font-medium">Criteria and scenarios</summary>
           <ul className="mt-2 divide-y divide-gray-200 dark:divide-gray-700">
             {subject?.items.map(item => <li key={`${item.kind}:${item.id}`} className="break-words py-2">
@@ -221,7 +223,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
             </li>)}
           </ul>
         </details>}
-        {(requestedPage || value.next_cursor) && <div className="flex flex-wrap gap-2">
+        {!compact && (requestedPage || value.next_cursor) && <div className="flex flex-wrap gap-2">
           {requestedPage && <button type="button" className="btn btn-secondary text-xs" onClick={() => showPage(undefined)}>
             {board ? 'First Specs' : 'First items'}
           </button>}

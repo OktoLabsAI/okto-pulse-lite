@@ -32,6 +32,7 @@ async function externalRevision() {
 
 const apiMock = vi.hoisted(() => ({
   getCard: vi.fn(),
+  getScopeProgress: vi.fn(),
   getDeliveryEvidence: vi.fn(),
   getPersistedReadinessProjection: vi.fn(),
   getDeliveryReadinessPage: vi.fn(),
@@ -376,6 +377,32 @@ function transitionEnvelope(
 }
 
 describe('CardModal', () => {
+  it('shows the agent checkpoint and reported implementation in the default Task view', async () => {
+    const card = { ...cardForType('normal'), status: 'in_progress' as const, spec_id: 'spec-1' };
+    storeMock.selectedCardId = card.id;
+    permissionsMock.has.mockImplementation(flag => flag !== 'code_traceability.overlap.read');
+    apiMock.getCard.mockResolvedValue(card);
+    apiMock.getScopeProgress.mockResolvedValue({
+      board_id: 'board-1', spec_id: 'spec-1', card_id: card.id, spec_revision: 4, revision: 2,
+      lifecycle: 'in_progress', implementation: { completed: 2, total: 3, percent: 66 },
+      validation: { completed: 0, total: 1, percent: 0 }, items: [], blocking_count: 1,
+      snapshot_id: 'current', next_cursor: null,
+      latest_checkpoint: {
+        summary: 'Implemented the level generator', remaining: 'Run the scenario', actor_id: 'agent',
+        created_at: '2026-11-04T23:00:00Z', source_state: { workspace_state: 'clean', recoverability: 'external_workspace' },
+        progress: { impact_delta: { files: [{ repo: 'community', path: 'index.html' }] } },
+      },
+    });
+    render(<CardModal boardId="board-1" />);
+
+    const details = within(await screen.findByRole('tabpanel', { name: 'Details' }));
+    expect(await details.findByText('Implemented the level generator')).toBeVisible();
+    expect(details.getByText('index.html')).toBeVisible();
+    expect(details.getByText(/Run the scenario/)).toBeVisible();
+    expect(details.getByRole('progressbar', { name: 'Reported implementation' })).toHaveValue(66);
+    expect(screen.queryByRole('tab', { name: /^Delivery$/ })).not.toBeInTheDocument();
+  });
+
   it('focuses the named card dialog on opening and returns focus on Escape', async () => {
     const showCard = (open: boolean) => (
       <>
@@ -447,6 +474,12 @@ describe('CardModal', () => {
     learningCaptureApi.create.mockReset();
     vi.clearAllMocks();
     workspace.options = null;
+    apiMock.getScopeProgress.mockReset().mockImplementation(async (_board, specId, options) => ({
+      board_id: 'board-1', spec_id: specId, card_id: options.cardId, spec_revision: 1, revision: 1,
+      lifecycle: 'in_progress', implementation: { completed: 0, total: 0, percent: 'unknown' },
+      validation: { completed: 0, total: 0, percent: 'unknown' }, items: [], blocking_count: 0,
+      snapshot_id: 'empty', next_cursor: null,
+    }));
     workspace.refreshPermissions.mockReset().mockResolvedValue({ board_id: 'board-1', flags: { card: { entity: { read: true } } } });
     permissionsMock.has.mockImplementation((_permission: string) => true);
     storeMock.selectedCardId = 'bug-1';

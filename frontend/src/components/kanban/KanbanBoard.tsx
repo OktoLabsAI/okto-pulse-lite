@@ -66,6 +66,7 @@ import {
 } from './kanbanDnd';
 import { KanbanColumnPage } from './KanbanColumnPage';
 import { useBoardDeliveryReadiness } from '@/components/code-traceability/useBoardDeliveryReadiness';
+import { useBoardReportedImplementation } from '@/components/code-traceability/useBoardReportedImplementation';
 
 interface KanbanBoardProps {
   boardId: string;
@@ -533,6 +534,9 @@ export function KanbanBoard({ boardId, refreshKey = 0 }: KanbanBoardProps) {
   const deliveryReadiness = useBoardDeliveryReadiness(boardId, deliveryCards,
     !accessLost && !authorizing && permissions.has('code_traceability.evidence.read'), `${refreshKey}:${liveRevision}`,
     isCardModalOpen || stackOwnsCard);
+  const reportedImplementation = useBoardReportedImplementation(boardId, deliveryCards,
+    !accessLost && !authorizing && permissions.has('spec.entity.read') && permissions.has('card.entity.read'),
+    `${refreshKey}:${liveRevision}`);
 
   const keyboardCoordinates = useCallback<KeyboardCoordinateGetter>((event, sensor) => {
     const step = event.code === 'ArrowRight' ? 1 : event.code === 'ArrowLeft' ? -1 : 0;
@@ -920,6 +924,7 @@ export function KanbanBoard({ boardId, refreshKey = 0 }: KanbanBoardProps) {
                 nameMap,
                 cognitiveBadges,
                 deliveryReadiness,
+                reportedImplementation,
               };
 
               if (activeViewAllStatus === status) {

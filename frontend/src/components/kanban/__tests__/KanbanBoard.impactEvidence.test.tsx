@@ -68,7 +68,8 @@ const mocks = vi.hoisted(() => {
     onDragStart?: (event: unknown) => void;
     onDragEnd?: (event: unknown) => void;
   } = {};
-  return { moveCard, emptyColumns, card, dashboardState, dashboardHook, dragHandlers, readiness: vi.fn(() => ({})) };
+  return { moveCard, emptyColumns, card, dashboardState, dashboardHook, dragHandlers,
+    readiness: vi.fn(() => ({})), getScopeProgress: vi.fn() };
 });
 
 vi.mock('@/components/code-traceability/useBoardDeliveryReadiness', () => ({
@@ -88,6 +89,7 @@ vi.mock('@/services/api', () => {
     lookupSpecs: vi.fn().mockResolvedValue([]),
     moveCard: mocks.moveCard,
     getDeliveryReadinessSummary: vi.fn().mockRejectedValue(new Error('Readiness unavailable in this DnD fixture')),
+    getScopeProgress: mocks.getScopeProgress,
   };
   return { useDashboardApi: () => api };
 });
@@ -193,6 +195,19 @@ describe('KanbanBoard DnD execution report — impact evidence (TS-16)', () => {
     mocks.dashboardState.isCardModalOpen = false;
     permissionState.denied = new Set();
     mocks.dragHandlers.onDragEnd = undefined;
+    mocks.getScopeProgress.mockReset();
+  });
+
+  it('shows reported criterion progress on the Task without requiring a technical readiness calculation', async () => {
+    mocks.card.spec_id = 'spec-1';
+    mocks.getScopeProgress.mockResolvedValue({
+      board_id: 'board-1', spec_id: 'spec-1', card_id: null,
+      card_implementation: { [mocks.card.id]: { completed: 2, total: 3, percent: 66 } },
+    });
+    render(<KanbanBoard boardId="board-1" />);
+    expect(await screen.findByText('Reported implementation · 66% (2/3 criteria)')).toBeVisible();
+    expect(mocks.getScopeProgress).toHaveBeenCalledWith('board-1', 'spec-1',
+      { includeCardImplementation: true, limit: 1 }, expect.any(AbortSignal));
   });
 
   it.each(['normal', 'bug', 'test'])('routes a Spec %s drop to the single human Delivery form', async (cardType) => {

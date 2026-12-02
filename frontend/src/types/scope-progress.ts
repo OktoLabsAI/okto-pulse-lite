@@ -67,6 +67,7 @@ export interface ScopeProgress {
   snapshot_id: string;
   items: ScopeProgressItem[];
   next_cursor: string | null;
+  card_implementation?: Record<string, ScopeProgressMetric> | null;
 }
 
 export interface BoardSpecProgress {

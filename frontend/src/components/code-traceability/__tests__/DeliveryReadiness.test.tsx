@@ -30,10 +30,10 @@ it.each(['normal', 'bug', 'test'] as const)('U01: %s cover and Delivery retain i
   await screen.findByText('Awaiting verification');
   await waitFor(() => expect(screen.getAllByRole('progressbar')).toHaveLength(4));
   const delivery = within(screen.getByRole('region', { name: 'Task delivery' }));
-  expect(delivery.getByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '100');
-  expect(delivery.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '75');
-  const implementation = screen.getAllByRole('progressbar', { name: 'Implementation' });
-  const verification = screen.getAllByRole('progressbar', { name: 'Verification' });
+  const implementation = screen.getAllByRole('progressbar', { name: /^Implementation(?: evidence)?$/ });
+  const verification = screen.getAllByRole('progressbar', { name: /^Verification(?: evidence)?$/ });
+  expect(delivery.getByRole('progressbar', { name: 'Implementation evidence' })).toHaveAttribute('aria-valuenow', '100');
+  expect(delivery.getByRole('progressbar', { name: 'Verification evidence' })).toHaveAttribute('aria-valuenow', '75');
   implementation.forEach((bar, i) => {
     expect(bar).toHaveAttribute('aria-valuenow', '100');
     expect(verification[i]).toHaveAttribute('aria-valuenow', '75');

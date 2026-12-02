@@ -523,6 +523,7 @@ export function CardModal({
   const canReadActivity = perms.has('card.activity_read');
   const { canReadProjection: canReadCodeTraceability } =
     useCodeTraceabilityAuthority(boardId);
+  const canReadReportedProgress = perms.has('spec.entity.read') && perms.has('card.entity.read');
   const normalContentFrozen = (card?.card_type ?? 'normal') === 'normal'
     && fullSpec?.id === card?.spec_id && fullSpec?.status === 'done';
   const canEditCardFields = !normalContentFrozen && canMutateCard('card.entity.edit_fields');
@@ -1707,6 +1708,11 @@ export function CardModal({
                 value={activeTab}
               >
                 <div className="space-y-4">
+                  {activeTab === 'details' && !syncAuthorizing && canReadReportedProgress && card.spec_id
+                    && card.status !== 'not_started' && card.status !== 'cancelled' && (
+                    <ScopeProgressPanel compact boardId={card.board_id} specId={card.spec_id} cardId={card.id}
+                      revision={`${liveRevision}:${deliveryRefreshRequest}`} />
+                  )}
                   {card.status === 'cancelled' && (
                     <div className="space-y-2">
                       <CancellationDetails
@@ -1956,7 +1962,7 @@ export function CardModal({
                   value={activeTab}
                   mount="lazy-keep"
                 >
-                  {activeTab === 'delivery' && !syncAuthorizing && (
+                  {activeTab === 'delivery' && !syncAuthorizing && canReadReportedProgress && (
                     <div className="mb-4">
                       <ScopeProgressPanel boardId={card.board_id} specId={card.spec_id} cardId={card.id}
                         revision={`${liveRevision}:${deliveryRefreshRequest}`} />

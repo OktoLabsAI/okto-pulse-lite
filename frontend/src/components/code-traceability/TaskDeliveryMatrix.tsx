@@ -60,9 +60,9 @@ export function TaskDeliveryMatrix({ value, cardId, spec, current, unavailable, 
     && spec?.edition === value?.scope.spec_edition ? spec : null;
   const units = value?.units || [];
   return <div className="space-y-4">
-    <dl aria-label="Delivery progress" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <Metric label="Implementation" metric={summary?.implementation} current={current} unavailable={unavailable} />
-      <Metric label="Verification" metric={summary?.verification} current={current} unavailable={unavailable} />
+    <dl aria-label="Delivery evidence" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <Metric label="Implementation evidence" metric={summary?.implementation} current={current} unavailable={unavailable} />
+      <Metric label="Verification evidence" metric={summary?.verification} current={current} unavailable={unavailable} />
     </dl>
     {units.length > 0 ? <>
       <div role="region" aria-label="Requirement delivery matrix" tabIndex={0}

@@ -237,6 +237,11 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert scope_view.status_code == 200, scope_view.text
             view = scope_view.json()
             assert view["implementation"] == spec.structuredContent["metrics"]["implementation"]
+            task_summaries = await rest_client.get(scope_path, params={"include_card_implementation": True, "limit": 1})
+            assert task_summaries.status_code == 200, task_summaries.text
+            assert task_summaries.json()["card_implementation"] == {
+                "task": payload["next"]["metrics"]["implementation"],
+            }
             assert view["validation"] == spec.structuredContent["metrics"]["validation"]
             assert view["spec_revision"] == spec.structuredContent["spec_revision"]
             assert [(item["id"], item["status"]) for item in view["items"]] == [

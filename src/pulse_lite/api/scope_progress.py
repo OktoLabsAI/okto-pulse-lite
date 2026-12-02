@@ -71,6 +71,7 @@ class ScopeProgressResponse(BaseModel):
     completion_gate: ScopeProgressGateView | None
     snapshot_id: str
     items: list[ScopeProgressItemView]
+    card_implementation: dict[str, ScopeProgressMetric] | None = None
     latest_checkpoint: dict | None = None
     latest_completion_report: dict | None = None
     next_cursor: str | None
@@ -135,13 +136,14 @@ async def get_scope_progress(
     card_id: Annotated[str | None, Query(min_length=1, max_length=512)] = None,
     cursor: Annotated[str | None, Query(max_length=96)] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 25,
+    include_card_implementation: bool = False,
 ) -> dict:
     """Project the active criteria and scenarios at the current revisions."""
     actor = RESTAdapterContract.actor_from_principal(principal, board_id=board_id)
     try:
         return await read_scope_progress(
             board_id=board_id, spec_id=spec_id, card_id=card_id, actor=actor,
-            uow=uow, cursor=cursor, limit=limit,
+            uow=uow, cursor=cursor, limit=limit, include_card_implementation=include_card_implementation,
         )
     except (EntityNotFoundError, PermissionDeniedError, LiteToolError) as exc:
         raise _progress_error(exc) from exc

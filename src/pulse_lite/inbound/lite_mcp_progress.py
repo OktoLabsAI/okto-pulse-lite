@@ -693,7 +693,7 @@ async def read_board_scope_progress(
 
 async def read_scope_progress(
     *, board_id: str, spec_id: str, card_id: str | None, actor: ActorContext,
-    uow: CommunityUnitOfWork, cursor: str | None, limit: int,
+    uow: CommunityUnitOfWork, cursor: str | None, limit: int, include_card_implementation: bool = False,
 ) -> dict:
     """Return the criterion and scenario facts used by the guide and completion."""
     await uow.begin_consistent_read()
@@ -701,7 +701,7 @@ async def read_scope_progress(
     spec = target.spec
     if spec is None or spec.id != spec_id:
         raise EntityNotFoundError("spec", spec_id)
-    progress, completion, _scope = await _scope_assessment(target, actor, uow)
+    progress, completion, scope = await _scope_assessment(target, actor, uow)
     pending = completion.pending if completion is not None else progress.pending
     blockers = set(completion.blockers if completion is not None else pending)
     by_subject = {(entry.source_type, entry.source_id): entry for entry in pending
@@ -749,6 +749,17 @@ async def read_scope_progress(
         "blocking_count": len(blockers),
         "completion_gate": _scope_progress_gate(target, completion, target.revision) if completion is not None else None,
     }
+    if include_card_implementation and card_id is None and scope is not None:
+        counts = {}
+        for item in progress.items:
+            if item.kind != "criterion":
+                continue
+            for owner in scope.criteria[item.id].card_ids:
+                completed, total = counts.get(owner, (0, 0))
+                counts[owner] = (completed + (item.status == "done"), total + 1)
+        payload["card_implementation"] = {
+            owner: _metric(ProgressMetric(completed, total)) for owner, (completed, total) in counts.items()
+        }
     if card_id and decide_authorization(
         actor, PermissionRequirement("card.conclusion.read"), permissions=permissions,
     ).allowed:

@@ -1,7 +1,7 @@
 export const deliveryProgressHelp = `
 ## Task progress — What changed and what remains
 
-Open a task's **Delivery** tab to see its current status, implementation and verification percentages, and the matrix of assigned requirements or objectives. Select **Show details** to read the latest update and remaining work. Choose **Record progress** or **Record an update**, describe what changed and optionally what remains, then **Save update**. The application creates the audit receipt automatically. You never need to obtain, select or enter a receipt, technical target, impact classification or assessment score.
+The board shows **Reported implementation** for active work with completed criteria. Open a task to read its latest checkpoint, the files it affected and what remains. **Delivery** shows the reported results and the separate implementation and verification evidence for the assigned requirements. Choose **Record progress** or **Record an update** in Delivery details, describe what changed and optionally what remains, then **Save update**. The application creates the audit receipt automatically. You never need to obtain, select or enter a receipt, technical target, impact classification or assessment score.
 
 ### Submit a delivery
 

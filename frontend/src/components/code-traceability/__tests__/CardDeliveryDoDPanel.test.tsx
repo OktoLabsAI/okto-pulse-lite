@@ -51,8 +51,8 @@ it('shows the verdict, canonical percentages and assigned matrix before the two 
     technical_requirements: [{ id: 'audit', text: 'Record access attempts' }] } as Spec;
   render(<CardDeliveryDoDPanel boardId="b" card={card} spec={spec} canProgress canWaiver />);
   await screen.findByText('Work remaining');
-  expect(screen.getByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '100');
-  expect(screen.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '75');
+  expect(screen.getByRole('progressbar', { name: 'Implementation evidence' })).toHaveAttribute('aria-valuenow', '100');
+  expect(screen.getByRole('progressbar', { name: 'Verification evidence' })).toHaveAttribute('aria-valuenow', '75');
   const table = screen.getByRole('table', { name: 'Implementation and verification by requirement' });
   expect(within(table).getAllByRole('row')).toHaveLength(4);
   expect(within(table).getByRole('row', { name: /Sign in with a valid account/ })).toHaveTextContent('ImplementedPending');
