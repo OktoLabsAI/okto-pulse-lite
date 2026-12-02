@@ -36,10 +36,24 @@ You can also refresh this report with `pulse_transition`, `action=validate`,
 the Board and Spec IDs, and no `validation` payload. A preview takes no revision
 or request ID.
 
-- Fix each reported item where it is authored. Link the responsible Task once
-  to the requirement. When the ownership is unique, its criteria inherit that
-  Task and the Task sees their Spec scenarios. Declare a split or override when
-  several Tasks implement different parts.
+- For `link_task_to_requirement`, link the Task to the requirement once.
+  The [Progress guide](pulse-lite://guides/progress) shows the complete
+  `pulse_relation_save` call and where to read its revisions.
+- For `link_business_rule_to_requirement`, `source_ref.id` is the functional
+  requirement ID. Find the rule that governs it with `pulse_list`,
+  `entity_type: "requirement"`, `projection: "full"` and
+  `filter: {"parent_id":"<spec_id>","kind":"business_rule"}`. Edit the rule with
+  `pulse_requirement_save`, `kind: "business_rule"` and the rule's ID as
+  `requirement_id`. Add the functional requirement ID to
+  `patch.linked_requirements` and keep the rule's existing IDs. Use the Spec's
+  current `spec_revision` from `pulse_next` as `expected_revision` and a new
+  `request_id`. A Task can already implement the requirement while the
+  Board still reports this coverage gap.
+- When a requirement has one responsible Task, its criteria inherit that Task
+  and the Task sees their Spec scenarios. If the report asks for
+  `link_criterion_to_task`, use `pulse_criterion_save` with
+  `patch.linked_task_ids` to assign the Task that owns the criterion.
+  Declare a split or override when several Tasks implement different parts.
 - Compare the promised behavior with the planned work and expected test results.
   Submit `validation.findings` through `pulse_transition` with `action=validate`.
   Give each finding a problem, a concrete correction, severity and a source

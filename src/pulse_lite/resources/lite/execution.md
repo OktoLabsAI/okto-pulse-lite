@@ -5,8 +5,10 @@ in the Spec with `pulse_scenario_save`. A Task shows the scenarios for its crite
 On edit pass the Card `revision` from `pulse_next`. After saving a Task,
 `card.spec_links` confirms the persisted links. For an existing Task, read the
 same data from `result.spec_links` in `pulse_read` with `target_type: "card"`
-and `profile: "detail"` or `"context"`. An empty list means there are no saved
-links of that type. Fields for collections you cannot read are omitted.
+and `profile: "detail"`. The `"context"` profile also shows these links
+with its default scope. An empty list means there are no saved links of
+that type. Fields for collections you cannot read are omitted. Use the
+[Progress guide](pulse-lite://guides/progress) for the exact link arguments.
 
 Use `patch.depends_on`
 to replace prerequisites or `precedes` to edit one edge.

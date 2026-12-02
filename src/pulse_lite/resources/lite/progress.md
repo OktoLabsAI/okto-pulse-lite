@@ -37,8 +37,17 @@ requirement IDs. A complete `pulse_relation_save` example is below.
 }
 ```
 
-Use `spec_revision`, `spec_edition` and `card_revision` for the three expected
-values, respectively. Read the Task again after a conflict. Rerun
+Copy the revision and edition from the same `result.spec_links` snapshot.
+
+| Read field | Write argument |
+| --- | --- |
+| `spec_revision` | `expected_revision` |
+| `spec_edition` | `expected_edition` |
+| `card_revision` | `expected_card_revision` |
+
+For `link_business_rule_to_requirement`, follow the
+[Specification guide](pulse-lite://guides/specification) to edit the rule with
+`pulse_requirement_save`. Read the Task again after a link conflict. Rerun
 `pulse_next` for the Spec after repairing a reported link.
 
 After implementation and tests, call `pulse_next` again. Follow the blocking
