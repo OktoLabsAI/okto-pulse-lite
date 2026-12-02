@@ -10,12 +10,13 @@ import { useDashboardApi } from '@/services/api';
 import { useDashboardStore } from '@/store/dashboard';
 import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
-import { usePermissions } from '@/hooks/usePermissions';
+import type { Board } from '@/types';
 
 interface CreateBoardModalProps {
   isOpen: boolean;
   onClose: () => void;
-  boardId?: string | null;
+  canCreateBoard: boolean;
+  onCreated?: (board: Board) => void;
 }
 
 function restoreBoardLauncher(opener: HTMLElement | null): HTMLElement | null {
@@ -23,11 +24,9 @@ function restoreBoardLauncher(opener: HTMLElement | null): HTMLElement | null {
   return document.querySelector<HTMLElement>('[data-board-create-trigger]:not([disabled])');
 }
 
-export function CreateBoardModal({ isOpen, onClose, boardId }: CreateBoardModalProps) {
+export function CreateBoardModal({ isOpen, onClose, canCreateBoard, onCreated }: CreateBoardModalProps) {
   const api = useDashboardApi();
   const { addBoard } = useDashboardStore();
-  const permissions = usePermissions(boardId);
-  const canCreateBoard = permissions.has('board.admin.create');
   const id = useId();
 
   const [name, setName] = useState('');
@@ -39,7 +38,7 @@ export function CreateBoardModal({ isOpen, onClose, boardId }: CreateBoardModalP
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canCreateBoard) return;
+    if (!canCreateBoard || isLoading) return;
 
     if (!name.trim()) {
       toast.error('Name is required');
@@ -55,6 +54,7 @@ export function CreateBoardModal({ isOpen, onClose, boardId }: CreateBoardModalP
       });
 
       addBoard(board);
+      onCreated?.(board);
       toast.success('Board created');
       setName('');
       setDescription('');

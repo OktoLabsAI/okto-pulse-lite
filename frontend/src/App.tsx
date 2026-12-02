@@ -168,7 +168,7 @@ function App() {
   );
   const canReadKGHealth = policyAuthorityReady && permissions.has('kg.operations.health.read');
   const canReadKGCognitive = policyAuthorityReady && permissions.has('kg.operations.cognitive.read');
-  const canCreateBoard = permissions.has('board.admin.create');
+  const [canCreateBoard, setCanCreateBoard] = useState(false);
   const canDeleteBoard = permissions.has('board.admin.delete');
   const canOpenAgents = [
     'agent.entity.read',
@@ -414,6 +414,23 @@ function App() {
   }, [isDeletingBoard]);
 
   useEffect(() => {
+    if (!isLoaded || !isSignedIn) {
+      setCanCreateBoard(false);
+      return;
+    }
+
+    let active = true;
+    api.canCreateBoard().then((allowed) => {
+      if (active) setCanCreateBoard(allowed);
+    }).catch((error) => {
+      if (!active) return;
+      setCanCreateBoard(false);
+      showErrorToast(error, 'Failed to check board creation permission');
+    });
+    return () => { active = false; };
+  }, [api, isLoaded, isSignedIn]);
+
+  useEffect(() => {
     if (isLoaded && isSignedIn) {
       loadBoards();
     }
@@ -566,6 +583,7 @@ function App() {
         onOpenBoardSettings={openBoardSettings}
       />
       <Header
+        canCreateBoard={canCreateBoard}
         onCreateBoard={() => { if (canCreateBoard) setCreateBoardOpen(true); }}
         onOpenAgents={() => { if (canOpenAgents) setAgentsModalOpen(true); }}
         onShareBoard={() => { if (canOpenBoardShares) setShareModalOpen(true); }}
@@ -667,7 +685,13 @@ function App() {
       <CreateBoardModal
         isOpen={createBoardOpen}
         onClose={() => setCreateBoardOpen(false)}
-        boardId={currentBoard?.id}
+        canCreateBoard={canCreateBoard}
+        onCreated={(board) => {
+          if (!useDashboardStore.getState().currentBoard) {
+            setCurrentBoard(board);
+            void activateBoardRuntime(board.id);
+          }
+        }}
       />
 
       <AgentsModal

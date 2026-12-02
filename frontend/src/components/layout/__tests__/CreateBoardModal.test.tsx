@@ -24,20 +24,9 @@ const apiMock = vi.hoisted(() => ({
 const storeMock = vi.hoisted(() => ({
   addBoard: vi.fn(),
 }));
-const permissionState = vi.hoisted(() => ({ allowed: true }));
 
 vi.mock('@/services/api', () => ({
   useDashboardApi: () => apiMock,
-}));
-
-vi.mock('@/hooks/usePermissions', () => ({
-  usePermissions: () => ({
-    preset: 'full_control',
-    isLoading: false,
-    error: null,
-    ownerReviewRequired: false,
-    has: (flag: string) => flag === 'board.admin.create' && permissionState.allowed,
-  }),
 }));
 
 vi.mock('@/store/dashboard', () => ({
@@ -51,14 +40,13 @@ vi.mock('react-hot-toast', () => ({
 describe('CreateBoardModal error surfacing (AC6)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    permissionState.allowed = true;
   });
 
   it('shows backend detail (not fallback) when createBoard rejects', async () => {
     const backendDetail = 'detail do backend';
     apiMock.createBoard.mockRejectedValue(new Error(backendDetail));
 
-    render(<CreateBoardModal isOpen={true} onClose={vi.fn()} />);
+    render(<CreateBoardModal isOpen canCreateBoard onClose={vi.fn()} />);
 
     // Fill in the required Name field
     fireEvent.change(screen.getByPlaceholderText('E.g.: Project X'), {
@@ -85,7 +73,6 @@ describe('CreateBoardModal error surfacing (AC6)', () => {
 describe('CreateBoardModal sidebar freshness (AC4)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    permissionState.allowed = true;
   });
 
   it('calls addBoard with the returned board on successful submit', async () => {
@@ -101,7 +88,8 @@ describe('CreateBoardModal sidebar freshness (AC4)', () => {
     apiMock.createBoard.mockResolvedValue(newBoard);
 
     const onClose = vi.fn();
-    render(<CreateBoardModal isOpen={true} onClose={onClose} />);
+    const onCreated = vi.fn();
+    render(<CreateBoardModal isOpen canCreateBoard onClose={onClose} onCreated={onCreated} />);
 
     fireEvent.change(screen.getByPlaceholderText('E.g.: Project X'), {
       target: { value: 'My Board' },
@@ -114,15 +102,15 @@ describe('CreateBoardModal sidebar freshness (AC4)', () => {
     });
 
     expect((toast as any).success).toHaveBeenCalledWith('Board created');
+    expect(onCreated).toHaveBeenCalledWith(newBoard);
     expect(onClose).toHaveBeenCalled();
   });
 });
 
 describe('CreateBoardModal authorization', () => {
-  it('requires the exact board.admin.create leaf before calling the API', () => {
+  it('requires board creation permission before calling the API', () => {
     vi.clearAllMocks();
-    permissionState.allowed = false;
-    render(<CreateBoardModal isOpen={true} onClose={vi.fn()} boardId="board-1" />);
+    render(<CreateBoardModal isOpen canCreateBoard={false} onClose={vi.fn()} />);
 
     const submit = screen.getByRole('button', { name: /create board/i });
     expect(submit).toBeDisabled();
@@ -134,20 +122,19 @@ describe('CreateBoardModal authorization', () => {
 describe('CreateBoardModal keyboard navigation', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    permissionState.allowed = true;
   });
 
   it('names the dialog and fields, wraps Tab and returns focus on Escape', async () => {
     const onClose = vi.fn();
     const { rerender } = render(<>
       <button>New board launcher</button>
-      <CreateBoardModal isOpen={false} onClose={onClose} />
+      <CreateBoardModal isOpen={false} canCreateBoard onClose={onClose} />
     </>);
     const opener = screen.getByRole('button', { name: 'New board launcher' });
     opener.focus();
     rerender(<>
       <button>New board launcher</button>
-      <CreateBoardModal isOpen onClose={onClose} />
+      <CreateBoardModal isOpen canCreateBoard onClose={onClose} />
     </>);
 
     const dialog = within(screen.getByRole('dialog', { name: 'New Board' }));
@@ -166,7 +153,7 @@ describe('CreateBoardModal keyboard navigation', () => {
     expect(onClose).toHaveBeenCalledOnce();
     rerender(<>
       <button>New board launcher</button>
-      <CreateBoardModal isOpen={false} onClose={onClose} />
+      <CreateBoardModal isOpen={false} canCreateBoard onClose={onClose} />
     </>);
     expect(opener).toHaveFocus();
   });
@@ -176,7 +163,7 @@ describe('CreateBoardModal keyboard navigation', () => {
     const view = (open: boolean, empty: boolean) => <>
       <button data-board-create-trigger>New board launcher</button>
       {empty && <button>Create first board</button>}
-      <CreateBoardModal isOpen={open} onClose={onClose} />
+      <CreateBoardModal isOpen={open} canCreateBoard onClose={onClose} />
     </>;
     const { rerender } = render(view(false, true));
     const opener = screen.getByRole('button', { name: 'Create first board' });

@@ -32,6 +32,9 @@ from core.services.board_governance import BoardGovernanceService
 from core.services.checklist import ChecklistService
 
 
+BOARD_CREATE_REQUIREMENT = PermissionRequirement("board.admin.create")
+
+
 class CreateBoardCommand:
     """Input for :class:`CreateBoardUseCase`."""
 
@@ -99,9 +102,7 @@ class CreateBoardUseCase:
         service = uow.services.boards
         await require_authorization(
             actor,
-            PermissionRequirement(
-                "board.admin.create",
-            ),
+            BOARD_CREATE_REQUIREMENT,
             uow=uow,
         )
         settings = command.data.settings

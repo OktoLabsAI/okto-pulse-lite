@@ -821,6 +821,11 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
 
     // ==================== BOARDS ====================
 
+    async canCreateBoard(): Promise<boolean> {
+      const permission = await apiClient.fetchJson<{ can_create_board: boolean }>('/boards/creation-permission');
+      return permission?.can_create_board === true;
+    },
+
     async createBoard(data: CreateBoardRequest): Promise<Board> {
       return apiClient.fetchJson<Board>('/boards', {
         method: 'POST',

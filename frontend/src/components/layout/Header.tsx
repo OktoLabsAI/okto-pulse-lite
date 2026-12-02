@@ -40,6 +40,7 @@ import type { BoardSettings } from '@/types';
 
 interface HeaderProps {
   onCreateBoard?: () => void;
+  canCreateBoard?: boolean;
   onOpenAgents?: () => void;
   onShareBoard?: () => void;
   onRefreshBoard?: () => void;
@@ -59,7 +60,7 @@ interface HeaderProps {
   onKnowledgeGraphOpenChange?: (open: boolean) => void;
 }
 
-export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoard, onDeleteBoard, isDeletingBoard, isRefreshing, sidebarOpen, onToggleSidebar, onBoardUpdated, onOpenAnalytics, onOpenKGHealth, boardSettingsOpen, onBoardSettingsOpenChange, helpOpen, onHelpOpenChange, knowledgeGraphOpen, onKnowledgeGraphOpenChange }: HeaderProps) {
+export function Header({ onCreateBoard, canCreateBoard = false, onOpenAgents, onShareBoard, onRefreshBoard, onDeleteBoard, isDeletingBoard, isRefreshing, sidebarOpen, onToggleSidebar, onBoardUpdated, onOpenAnalytics, onOpenKGHealth, boardSettingsOpen, onBoardSettingsOpenChange, helpOpen, onHelpOpenChange, knowledgeGraphOpen, onKnowledgeGraphOpenChange }: HeaderProps) {
   const { isSignedIn, isLoaded } = authAdapter.useAuth();
   const AdapterUserButton = authAdapter.UserButton;
   const currentBoard = useCurrentBoard();
@@ -94,7 +95,6 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
     policyAuthorityReady
     && permissions.has('kg.operations.health.read')
   );
-  const canCreateBoard = policyAuthorityReady && permissions.has('board.admin.create');
   const canEditBoard = policyAuthorityReady && permissions.has('board.admin.edit');
   const canDeleteBoard = policyAuthorityReady && permissions.has('board.admin.delete');
   const canOpenAgents = policyAuthorityReady && [

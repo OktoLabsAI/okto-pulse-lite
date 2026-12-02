@@ -69,6 +69,8 @@ from core.application.use_cases import (
     McpGetCardDependenciesUseCase,
     PermissionDeniedError,
 )
+from core.application.use_cases.authorization import require_authorization
+from core.application.use_cases.create_board import BOARD_CREATE_REQUIREMENT
 from core.application.use_cases.boards_crud import (
     ActivateBoardRuntimeCommand,
     ActivateBoardRuntimeUseCase,
@@ -167,6 +169,27 @@ def _project_card_list_visibility(
         ),
         can_read_qa=can_read_qa,
     )
+
+
+class BoardCreationPermissionResponse(BaseModel):
+    can_create_board: bool
+
+
+@router.get("/creation-permission", response_model=BoardCreationPermissionResponse)
+async def get_board_creation_permission(
+    principal: Principal = Depends(require_principal),
+    uow: PulseUnitOfWork = Depends(get_read_unit_of_work),
+) -> BoardCreationPermissionResponse:
+    """Check creation for the current operator without a board scope."""
+    try:
+        await require_authorization(
+            RESTAdapterContract.actor_from_principal(principal),
+            BOARD_CREATE_REQUIREMENT,
+            uow=uow,
+        )
+    except PermissionDeniedError:
+        return BoardCreationPermissionResponse(can_create_board=False)
+    return BoardCreationPermissionResponse(can_create_board=True)
 
 
 @router.post("", response_model=BoardResponse, status_code=status.HTTP_201_CREATED)
