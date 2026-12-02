@@ -11,6 +11,7 @@ from core.mcp.entity_context import (
 )
 from core.repositories import PulseUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_read import read_card_spec_links
 
 
 _READERS = {
@@ -40,6 +41,12 @@ async def read_entity_context(arguments: dict, actor: ActorContext, uow: PulseUn
         raise LiteToolError(
             "CONFLICT", "planning_context_unavailable", "The native context could not be resolved consistently.",
         )
+    if kind == "card" and options.get("context_scope", "all") == "all":
+        card = await uow.services.cards.get_card(identity)
+        if card is not None and card.board_id == board_id:
+            links = await read_card_spec_links(card, actor, uow)
+            if links is not None:
+                result["spec_links"] = links
     return {
         "result": result, "revision": delivery_digest(result), "provenance": [{"type": kind, "id": identity}],
     }

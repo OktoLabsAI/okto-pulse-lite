@@ -134,6 +134,15 @@ async def test_task_child_links_preserve_legacy_dispatch_and_coverage(validation
         if kind == "functional_requirement":
             assert "Business Rules" in detail["coverage_note"]
             assert "functional_requirements" in detail["saturation"]["blocking"]
+            read = await mcp.call_tool_mcp("pulse_read", {
+                "board_id": "work", "target_type": "card", "target_id": "lite-test", "profile": "detail",
+            })
+            assert not read.isError, read.content
+            links = read.structuredContent["result"]["spec_links"]
+            assert links["functional_requirement_ids"] == [f"{target_id}_lite"]
+            assert (links["spec_revision"], links["spec_edition"], links["card_revision"]) == (
+                revision, edition, card_revision,
+            )
         if not locked and kind in _REST_CHILD_PATH:
             response = await rest.post(f"/api/v1/specs/rest/{_REST_CHILD_PATH[kind]}/{target_id}_rest/link-task/rest-test")
             assert response.status_code == 200, response.text

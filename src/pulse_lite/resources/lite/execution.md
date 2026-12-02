@@ -2,12 +2,18 @@
 
 Use `pulse_card_save` to create or edit a Task or Bug. Define tests as scenarios
 in the Spec with `pulse_scenario_save`. A Task shows the scenarios for its criteria.
-On edit pass the Card `revision` from `pulse_next`. Use `patch.depends_on`
+On edit pass the Card `revision` from `pulse_next`. After saving a Task,
+`card.spec_links` confirms the persisted links. For an existing Task, read the
+same data from `result.spec_links` in `pulse_read` with `target_type: "card"`
+and `profile: "detail"` or `"context"`. An empty list means there are no saved
+links of that type. Fields for collections you cannot read are omitted.
+
+Use `patch.depends_on`
 to replace prerequisites or `precedes` to edit one edge.
 
 A corrective Bug has its own criteria. Use `corrects` to link the original
 work. Call `pulse_next` for the Spec to get `next_work` with the Task, prerequisites,
-requirements, decisions, criteria and scenarios. Call it for the Task to refresh
+requirements, decisions, criteria and scenarios, including inherited assignments. Call it for the Task to refresh
 its context and confirm the transition. Start only when
 `next_actions` includes `transition:in_progress`. Resolve any blocking links
 listed under `pending`. After implementing and testing, follow the Progress

@@ -56,6 +56,14 @@
           "minLength": 1,
           "maxLength": 255
         },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec_edition": {
+          "type": "integer",
+          "minimum": 1
+        },
         "spec_revision": {
           "type": "integer",
           "minimum": 0

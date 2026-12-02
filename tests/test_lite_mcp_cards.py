@@ -124,19 +124,53 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             current_actor = ActorContext(
                 "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
                 permissions=[*reader.permissions, "card.entity.context_read", "card.tests.read", "spec.tests.read",
-                             "card.validation.read", "guidelines.assessments.read"],
+                             "card.validation.read", "guidelines.assessments.read", "spec.rules.read"],
             )
             assert await save("task", task_patch) == first
             current_actor = owner
             task = first["card"]["id"]
             assert (await save("task", {"title": "Different"}, error="CONFLICT"))["reason"] == "request_id_reused"
             assert first["card"]["status"] == "not_started"
-            assert first["revision"] == (await guide(task))["revision"]
+            task_progress = await guide(task)
+            assert first["revision"] == task_progress["revision"]
             stored = await rest.get(f"/cards/{task}")
             assert stored.is_success, stored.text
             for field in ("title", "description", "details", "status", "priority", "assignee_id", "labels", "test_scenario_ids"):
                 assert stored.json()[field] == first["card"][field] == task_patch[field]
             assert first["card"]["card_type"] == "normal"
+            links = first["card"]["spec_links"]
+            assert links["functional_requirement_ids"] == ["fr_status"]
+            assert links["business_rule_ids"] == ["rule_status"]
+            assert links["test_scenario_ids"] == ["scenario"]
+            assert links["card_revision"] == task_progress["revision"]
+            assert links["spec_id"] == task_progress["spec_id"] == "spec"
+            assert links["spec_revision"] == task_progress["spec_revision"]
+            assert links["spec_edition"] == task_progress["spec_edition"]
+
+            for profile in ("detail", "context"):
+                reply = await mcp.call_tool_mcp("pulse_read", {
+                    "board_id": "work", "target_type": "card", "target_id": task, "profile": profile,
+                })
+                assert not reply.isError, reply.content
+                assert reply.structuredContent["result"]["spec_links"] == links
+
+            requirements = await mcp.call_tool_mcp("pulse_list", {
+                "board_id": "work", "entity_type": "requirement", "projection": "full",
+                "filter": {"parent_id": "spec", "kind": "functional"},
+            })
+            assert not requirements.isError, requirements.content
+            assert requirements.structuredContent["items"][0]["detail"]["linked_task_ids"] == [task]
+
+            current_actor = reader
+            public_card = await mcp.call_tool_mcp("pulse_read", {
+                "board_id": "work", "target_type": "card", "target_id": task, "profile": "detail",
+            })
+            assert not public_card.isError, public_card.content
+            public_links = public_card.structuredContent["result"]["spec_links"]
+            assert public_links["functional_requirement_ids"] == ["fr_status"]
+            assert "business_rule_ids" not in public_links and "test_scenario_ids" not in public_links
+            current_actor = owner
+
             async with factory() as session:
                 spec = await session.get(Spec, "spec")
                 assert spec.functional_requirements[0]["linked_task_ids"] == [task]

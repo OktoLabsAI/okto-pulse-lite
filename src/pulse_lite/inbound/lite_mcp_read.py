@@ -20,6 +20,7 @@ from core.application.use_cases.mcp_refinement_crud import (
     McpGetRefinementHistoryCommand, McpGetRefinementHistoryUseCase,
 )
 from core.application.use_cases.operational_rest import GetLineageGraphCommand, GetLineageGraphUseCase
+from core.application.use_cases.mutation_permissions import entity_state
 from core.application.use_cases.refinements_crud import GetRefinementCommand, GetRefinementUseCase
 from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase, ListSpecHistoryCommand, ListSpecHistoryUseCase
 from core.domain.delivery_inventory import delivery_digest
@@ -67,6 +68,63 @@ _ENTITY_MODELS = {
     "spec": (SpecSummary, LiteSpecResponse),
     "card": (CardSummary, CardResponse),
 }
+
+
+_CARD_SPEC_LINK_FIELDS = (
+    ("functional_requirement_ids", "functional_requirements", None),
+    ("technical_requirement_ids", "technical_requirements", None),
+    ("business_rule_ids", "business_rules", "spec.rules.read"),
+    ("criterion_ids", "acceptance_criteria", "spec.tests.read"),
+    ("test_scenario_ids", "test_scenarios", "spec.tests.read"),
+    ("decision_ids", "decisions", None),
+    ("api_contract_ids", "api_contracts", "spec.contracts.read"),
+    ("integration_requirement_ids", "integration_requirements", "spec.integration_requirements.read"),
+    ("observability_requirement_ids", "observability_requirements", "spec.observability_requirements.read"),
+)
+
+
+def card_spec_link_permissions(links: dict, spec) -> tuple[PermissionRequirement, ...]:
+    state = entity_state(spec)
+    return tuple(
+        PermissionRequirement(flag, entity="spec", state=state)
+        for flag in sorted({"spec.entity.read", *(
+            permission for key, _, permission in _CARD_SPEC_LINK_FIELDS if permission and links.get(key)
+        )})
+    )
+
+
+async def read_card_spec_links(card, actor: ActorContext, uow: CommunityUnitOfWork) -> dict | None:
+    if not card.spec_id or not decide_authorization(actor, PermissionRequirement(
+        "card.entity.read", entity="card", state=entity_state(card),
+    )).allowed:
+        return None
+    spec = await uow.services.specs.get_spec(card.spec_id)
+    if spec is None or spec.board_id != card.board_id:
+        return None
+    state = entity_state(spec)
+    if not decide_authorization(
+        actor, PermissionRequirement("spec.entity.read", entity="spec", state=state),
+    ).allowed:
+        return None
+
+    card_revision = await uow.lite_progress.card_revision(board_id=card.board_id, card_id=card.id)
+    if card_revision is None:
+        return None
+    links = {
+        "board_id": card.board_id, "spec_id": spec.id, "spec_revision": spec.version,
+        "spec_edition": spec.edition, "card_revision": card_revision,
+    }
+    for key, field, permission in _CARD_SPEC_LINK_FIELDS:
+        if permission and not decide_authorization(
+            actor, PermissionRequirement(permission, entity="spec", state=state),
+        ).allowed:
+            continue
+        links[key] = list(dict.fromkeys(
+            item["id"] for item in getattr(spec, field, None) or ()
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+            and card.id in (item.get("linked_task_ids") or ())
+        ))
+    return links
 
 
 async def read_entity(
@@ -119,8 +177,13 @@ async def read_entity(
         revision = row.subject_version
     else:
         revision = entity.version
+    payload = entity.model_dump(mode="json")
+    if entity_type == "card" and profile == "full":
+        links = await read_card_spec_links(row, actor, uow)
+        if links is not None:
+            payload["spec_links"] = links
     return {
-        "result": entity.model_dump(mode="json"),
+        "result": payload,
         "revision": revision,
         "provenance": [{"type": target_type, "id": target_id}],
     }
@@ -163,6 +226,9 @@ async def read_card_detail(arguments: dict, actor: ActorContext, uow: PulseUnitO
     )
     card = await McpGetCardUseCase().execute(McpGetCardCommand(card_id, board_id), actor=actor, uow=uow)
     result = json.loads(json.dumps(project_native_card_detail(card.card), default=str))
+    links = await read_card_spec_links(card.card, actor, uow)
+    if links is not None:
+        result["spec_links"] = links
     return {"result": result, "revision": delivery_digest(result), "provenance": [{"type": "card", "id": card_id}]}
 
 

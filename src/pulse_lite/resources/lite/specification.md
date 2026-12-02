@@ -10,9 +10,12 @@ Read the native Spec detail with `pulse_read`, `target_type: "spec"` and
 `profile: "detail"`. The response includes structure, derived Cards and
 the effective code-evidence coverage policy.
 
-Use `pulse_list` with `projection: "native"` and `filter.parent_id` for
-typed requirements and test scenarios. The scenario list includes authored
-coverage for the entire Spec.
+List the Spec's functional requirements and their saved Task IDs with
+`pulse_list` using `entity_type: "requirement"`, `projection: "full"` and
+`filter: {"parent_id":"<spec_id>","kind":"functional"}`. Each item's
+`detail.linked_task_ids` holds the saved backlinks. Use `kind: "technical"`
+for technical requirements. For test scenarios and their Spec-wide coverage use
+`entity_type: "scenario"`, `projection: "native"` and `filter.parent_id`.
 
 Record Spec clarification questions as structured choice Q&A with a
 recommended option and `allow_free_text: true`, as shown in the Discovery

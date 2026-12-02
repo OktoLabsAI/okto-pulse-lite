@@ -231,6 +231,103 @@
     },
     "CardResponse": {
       "properties": {
+        "spec_links": {
+          "type": "object",
+          "description": "Saved Spec backlinks and version fences for link_task. Protected collections are omitted.",
+          "properties": {
+            "board_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "spec_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "spec_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "spec_edition": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "card_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "functional_requirement_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "technical_requirement_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "business_rule_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "criterion_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "test_scenario_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "decision_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "api_contract_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "integration_requirement_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "observability_requirement_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "board_id",
+            "spec_id",
+            "spec_revision",
+            "spec_edition",
+            "card_revision"
+          ],
+          "additionalProperties": false
+        },
         "missing_link_context": {
           "anyOf": [
             {

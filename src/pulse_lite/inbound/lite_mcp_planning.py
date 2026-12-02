@@ -64,8 +64,12 @@ _REPAIR_GUIDANCE = {
     ),
     "link_task_to_requirement": (
         "Link an implementing Task",
-        "Link the same-Spec Task responsible for implementing this item.",
-        "pulse_relation_save", ("source", "target", "relation_type"),
+        "Call pulse_relation_save with relation_type=link_task and operation=add. Use the Task as "
+        "source and the requirement as target. Read the Task with pulse_read profile=detail. Map "
+        "result.spec_links.spec_revision to expected_revision, spec_edition to expected_edition, "
+        "and card_revision to expected_card_revision.",
+        "pulse_relation_save", ("board_id", "spec_id", "source", "target", "relation_type", "operation",
+                                "expected_revision", "expected_edition", "expected_card_revision", "request_id"),
     ),
     "define_execution_scope": (
         "Define the implementation and verification scope",
@@ -277,8 +281,9 @@ def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=(), review_
             if (action, gap.source_type, source_id) in queued:
                 continue
             title, instruction, tool, fields = (
-                (_CHECK_NAMES[check_key], "Link this requirement to the relevant business rule.",
-                 "pulse_requirement_save", ("patch.linked_requirements",))
+                (_CHECK_NAMES[check_key], "Add this functional requirement ID to the applicable business "
+                 "rule using pulse_requirement_save with kind=business_rule.",
+                 "pulse_requirement_save", ("kind", "patch.linked_requirements"))
                 if business_rule_link else _REPAIR_GUIDANCE[action]
             )
             work.append(item(

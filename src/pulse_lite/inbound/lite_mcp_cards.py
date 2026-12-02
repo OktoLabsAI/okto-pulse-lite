@@ -25,7 +25,7 @@ from pulse_lite.adapters.sqlalchemy_lite_progress import RELATION_RECEIPT, LiteM
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError, card_policy_rejection
 from pulse_lite.inbound.lite_mcp_progress import _Target, _accessible_board, _guide, _target
-from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET, read_entity
+from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET, card_spec_link_permissions, read_entity
 
 
 def _card_operation_error(exc: CardOperationError) -> LiteToolError | LiteMutationConflict:
@@ -71,8 +71,11 @@ async def save_card(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
     if replay is not None:
         saved_card = replay["card"]
         target = await _target(board_id, kind, saved_card["id"], actor, uow, board=board, include_archived=True)
-        if target.spec is None or target.spec.id != spec_id:
-            await _target(board_id, "spec", spec_id, actor, uow, board=board, include_archived=True)
+        spec = target.spec
+        if spec is None or spec.id != spec_id:
+            spec = (await _target(board_id, "spec", spec_id, actor, uow, board=board, include_archived=True)).entity
+        if links := saved_card.get("spec_links"):
+            await require_all(actor, *card_spec_link_permissions(links, spec), uow=uow, board_id=board_id)
         permissions = set()
         if (saved_card.get("missing_link_context") or {}).get("status") == "available":
             permissions.update(MISSING_LINK_CONTEXT_PERMISSIONS["card"])

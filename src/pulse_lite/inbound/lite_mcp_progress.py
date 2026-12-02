@@ -57,8 +57,10 @@ _CARD_PLANNING_STATES = frozenset({"not_started", "on_hold", "rejected"})
 _CLOSED_STATES = frozenset({"done", "cancelled"})
 _TEST_START_LINKS = frozenset({"card_without_scenarios", "scenario_link_missing"})
 _TASK_LINK_GUIDANCE = (
-    "Link the Task directly to the active requirement or business rule it implements "
-    "using pulse_relation_save with relation_type=link_task."
+    "Choose the active requirement or rule this Task implements. Call pulse_relation_save "
+    "with relation_type=link_task and operation=add, using the Task as source and that item as target. "
+    "Read the Task with pulse_read profile=detail for spec_links, including the Spec edition "
+    "and the exact Spec and Card revisions."
 )
 _CURSOR = re.compile(r"progress-v1:([0-9a-f]{64}):([1-9][0-9]{0,8})")
 _TARGET_BY_CARD_TYPE = {kind: target for target, kind in CARD_TYPE_BY_TARGET.items()}
@@ -311,11 +313,17 @@ async def _planning_links(
         kind = gap.source_type
         if kind == "functional_requirement":
             action = "link_business_rule_to_requirement"
-            reason = "Use pulse_requirement_save to add this requirement ID to the relevant business rule's linked_requirements."
+            reason = (
+                "This functional requirement is missing a business rule under the Board's coverage policy. "
+                "Use pulse_requirement_save with kind=business_rule, adding this requirement ID to "
+                "patch.linked_requirements."
+            )
         else:
             action = "link_task_to_requirement"
             reason = (
-                "Link the implementation Task responsible for this item using pulse_relation_save with relation_type=link_task."
+                "Link the responsible Task using pulse_relation_save with relation_type=link_task and "
+                "operation=add. The Task is the source, and this item is the target. "
+                "Read the Task with pulse_read profile=detail to obtain the Spec and Card revisions."
             )
             if kind == "business_rule":
                 reason = (
@@ -541,7 +549,9 @@ async def _guide(
         ],
     }
     if target.spec is not None:
+        payload["spec_id"] = target.spec.id
         payload["spec_revision"] = target.spec.version
+        payload["spec_edition"] = target.spec.edition
         if validation_report is not None:
             payload["validation_report"] = validation_report
         if card_id is not None and scope is not None and card_id in scope.card_ids:

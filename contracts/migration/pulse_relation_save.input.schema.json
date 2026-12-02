@@ -21,6 +21,7 @@
       "maxLength": 255
     },
     "operation": {
+      "description": "For relation_type=link_task use add.",
       "type": "string",
       "enum": [
         "add",
@@ -34,10 +35,12 @@
       "pattern": "\\S"
     },
     "expected_revision": {
+      "description": "For link_task use result.spec_links.spec_revision from pulse_read on the Card with profile=detail.",
       "type": "integer",
       "minimum": 0
     },
     "expected_edition": {
+      "description": "For link_task use result.spec_links.spec_edition from the same Card read.",
       "type": "integer",
       "minimum": 1
     },
@@ -47,6 +50,7 @@
       "maxLength": 255
     },
     "expected_card_revision": {
+      "description": "For link_task use result.spec_links.card_revision from the same Card read.",
       "type": "integer",
       "minimum": 1
     },
