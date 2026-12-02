@@ -6,6 +6,10 @@ from typing import Any
 
 from sqlalchemy import select
 
+from core.discovery_intent_catalog import (
+    DECISIONS_BY_TOPIC_DESCRIPTION,
+    LEGACY_DECISIONS_BY_TOPIC_DESCRIPTION,
+)
 from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     BoardShare,
@@ -21,11 +25,18 @@ from core.ports.discovery_catalog import (
 
 
 def _intent(row: DiscoveryIntent) -> DiscoveryIntentRecord:
+    description = row.description
+    if (
+        row.is_seed
+        and row.name == "decisions_by_topic"
+        and description == LEGACY_DECISIONS_BY_TOPIC_DESCRIPTION
+    ):
+        description = DECISIONS_BY_TOPIC_DESCRIPTION
     return DiscoveryIntentRecord(
         id=row.id,
         name=row.name,
         label=row.label,
-        description=row.description,
+        description=description,
         category=row.category,
         tool_binding=row.tool_binding,
         params_schema=row.params_schema,

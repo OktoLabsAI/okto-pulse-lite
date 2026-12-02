@@ -6,6 +6,13 @@ from typing import Any
 
 RETIRED_DISCOVERY_INTENT_NAMES = frozenset({"blockers_current_sprint"})
 
+DECISIONS_BY_TOPIC_DESCRIPTION = "Search canonical decisions on this board by keyword or phrase."
+LEGACY_DECISIONS_BY_TOPIC_DESCRIPTION = (
+    "Semantic search across decisions on this board for a given "
+    "topic or phrase — useful when onboarding or revisiting a "
+    "corner of the product."
+)
+
 
 DEFAULT_DISCOVERY_INTENTS: tuple[dict[str, Any], ...] = (
 
@@ -111,11 +118,7 @@ DEFAULT_DISCOVERY_INTENTS: tuple[dict[str, Any], ...] = (
     {
         "name": "decisions_by_topic",
         "label": "Find decisions about a topic",
-        "description": (
-            "Search decisions on this board for a given "
-            "topic or phrase — useful when onboarding or revisiting a "
-            "corner of the product."
-        ),
+        "description": DECISIONS_BY_TOPIC_DESCRIPTION,
         "category": "decisions_history",
         "tool_binding": "okto_pulse_kg_find_similar_decisions",
         "params_schema": {
