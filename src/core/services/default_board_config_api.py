@@ -14,6 +14,7 @@ from __future__ import annotations
 from typing import Any
 
 
+from core.application.board_policy import new_board_settings
 from core.application.history_pagination import HistoryWindow, history_page_metadata
 from core.application.scope import QueryScope
 from core.ports.application_persistence import PAGE_LIMIT_MAX
@@ -82,6 +83,7 @@ class DefaultBoardConfigApiService:
                 "baseline_available": projection.baseline_available,
                 "comparable": projection.comparable,
                 "active": None,
+                "built_in_settings": new_board_settings(),
             }
         raw_components = (
             template.settings_payload,

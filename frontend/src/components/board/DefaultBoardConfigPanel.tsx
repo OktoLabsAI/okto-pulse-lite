@@ -151,6 +151,7 @@ function toBoardSettings(raw: Record<string, unknown>): BoardSettings {
     allow_agent_self_answering: bool('allow_agent_self_answering', true),
     require_full_context_for_critical_actions: bool('require_full_context_for_critical_actions', true),
     reviewer_separation_mode: raw.reviewer_separation_mode as BoardSettings['reviewer_separation_mode'],
+    lint_languages: Array.isArray(raw.lint_languages) ? raw.lint_languages : undefined,
     skip_test_evidence_global: bool('skip_test_evidence_global', false),
     require_task_validation: bool('require_task_validation', true),
     min_confidence: num('min_confidence', 70),
@@ -366,7 +367,7 @@ export function DefaultBoardConfigPanel({
   const activeTemplate = active?.active ?? null;
   const mergedSettings = {
     ...DEFAULT_TEMPLATE_SETTINGS,
-    ...(activeTemplate?.settings_payload ?? {}),
+    ...(activeTemplate?.settings_payload ?? active?.built_in_settings ?? {}),
   };
   if (!resolveCodeTraceabilitySettings(mergedSettings.code_traceability)) {
     return <div role="alert">Code Traceability settings are incompatible. Template cannot be edited.</div>;
@@ -483,8 +484,7 @@ export function DefaultBoardConfigPanel({
     // Build ONE new active version from the accumulated drafts, mirroring the gate
     // mode into the Design System default ref so the two never drift apart.
     const nextSettings = omitUndefinedValues({
-      ...DEFAULT_TEMPLATE_SETTINGS,
-      ...(activeTemplate?.settings_payload ?? {}),
+      ...mergedSettings,
       ...settingsCurrent,
     });
     const nextDesignSystemRef = activeTemplate?.design_system_default_ref
@@ -633,7 +633,7 @@ export function DefaultBoardConfigPanel({
         </div>
       ) : !activeTemplate && (
         <div data-testid="dbc-no-active" className="rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-          No active default template. New boards are created with BoardSettings defaults until a template is activated.
+          New boards use the installation defaults shown here until a template is activated.
         </div>
       )}
 

@@ -479,10 +479,28 @@ describe('DefaultBoardConfigPanel', () => {
     expect(await screen.findByTestId('dbc-no-template-snapshot')).toBeInTheDocument();
   });
 
-  it('shows no-active-template state gracefully', async () => {
-    apiMock.getActiveDefaultBoardConfig.mockResolvedValue({ scope: 'global', active: null });
+  it('shows the built-in settings and carries them into the first saved template', async () => {
+    apiMock.getActiveDefaultBoardConfig.mockResolvedValue({
+      scope: 'global', active: null,
+      built_in_settings: {
+        min_spec_confidence: 90, min_spec_planning_completeness: 95,
+        max_spec_ambiguity: 7, lint_languages: ['pt-BR', 'en-US'], kg_query_timeout_ms: 15000,
+      },
+    });
     render(<DefaultBoardConfigPanel boardId="b1" />);
     expect(await screen.findByTestId('dbc-no-active')).toBeInTheDocument();
+    const confidence = screen.getByTestId('bsf-num-min_spec_confidence');
+    expect(confidence).toHaveValue(90);
+    expect(screen.getByTestId('bsf-num-min_spec_planning_completeness')).toHaveValue(95);
+    fireEvent.change(confidence, { target: { value: '92' } });
+    fireEvent.blur(confidence);
+    fireEvent.click(screen.getByTestId('dbc-save-template'));
+    await waitFor(() => expect(apiMock.createDefaultBoardConfigVersion).toHaveBeenCalledWith(expect.objectContaining({
+      settings_payload: expect.objectContaining({
+        min_spec_confidence: 92, min_spec_planning_completeness: 95,
+        max_spec_ambiguity: 7, lint_languages: ['pt-BR', 'en-US'], kg_query_timeout_ms: 15000,
+      }),
+    })));
   });
 
   it('stages guideline default changes and commits them in one version on Save', async () => {

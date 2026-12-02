@@ -9,6 +9,7 @@ from sqlalchemy import JSON as sa_JSON
 from sqlalchemy import bindparam, text as sa_text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from core.application.board_policy import new_board_settings
 from core.domain.realm import LOCAL_REALM_ID
 from core.services.application_agents import credential_marker, hash_api_key
 
@@ -71,9 +72,7 @@ async def seed_community_defaults(
             "description": "Default board for the community edition",
             "owner_id": "local-user",
             "realm_id": LOCAL_REALM_ID,
-            # Keep the native bootstrap policy explicit. Authored Boards use
-            # their own template/default policy; no stored Board is converted.
-            "settings": {"reviewer_separation_mode": "off", "skip_task_requirement_link_gate_global": True},
+            "settings": new_board_settings(),
         },
     )
 

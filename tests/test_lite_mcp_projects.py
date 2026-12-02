@@ -135,6 +135,8 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             assert created["board"]["owner_id"] == owner.actor_id
             assert not created["effective_policy"]["require_task_validation"]
             assert created["effective_policy"]["min_spec_planning_completeness"] == 86
+            assert created["effective_policy"]["min_spec_confidence"] == 90
+            assert created["effective_policy"]["max_spec_ambiguity"] == 7
             assert "guidelines" in created["changed_fields"]
             assert (await call(**{**creation, "patch": {"name": "Reused"}}, error="CONFLICT"))["reason"] == "request_id_reused"
 

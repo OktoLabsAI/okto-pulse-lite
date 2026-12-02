@@ -10,8 +10,8 @@ Design invariants:
   ``Board.settings``); future template changes never mutate existing boards (TR5);
 * ``BoardCreate.settings`` is a PARTIAL override merged over the template via
   ``BoardGovernanceService.merge_settings_patch`` (TR3);
-* no active template → effective settings fall back to the supplied override (or
-  forward-safe new-board defaults, including reviewer separation ``warn``),
+* no active template → effective settings use the installation defaults with
+  any supplied overrides,
   with NO snapshot and NO error (AC11);
 * there is at most ONE active template per scope, enforced inside the caller's
   transaction (AC-single-active);
@@ -30,6 +30,7 @@ import uuid
 
 from pydantic import ValidationError
 
+from core.application.board_policy import new_board_settings
 from core.application.scope import QueryScope
 from core.domain.configuration_presence import (
     CONFIGURATION_ABSENT,
@@ -313,24 +314,12 @@ class DefaultBoardConfigurationService:
 
         With an active template: effective = template payload + partial override;
         snapshot_meta records the applied template + override summary.
-        Without one: effective = normalized override (or the forward-safe new
-        board defaults) and snapshot_meta is ``None`` (graceful fallback,
-        AC11). New boards default reviewer separation to ``warn`` even when
-        no template has been configured. Explicit overrides are preserved.
+        Without one: effective = installation defaults + partial override,
+        and snapshot_meta is ``None`` (AC11).
         """
         template = await self.resolve_active(scope)
         if template is None:
-            if isinstance(settings_override, BoardSettings):
-                supplied_settings = settings_override.model_dump(
-                    mode="json", exclude_unset=True
-                )
-            else:
-                supplied_settings = dict(settings_override or {})
-            supplied_settings.setdefault(
-                "code_traceability",
-                {"mode": "advisory"},
-            )
-            return BoardGovernanceService.normalize_settings(supplied_settings), None
+            return new_board_settings(settings_override), None
 
         effective = BoardGovernanceService.merge_settings_patch(
             template.settings_payload, settings_override
@@ -769,7 +758,7 @@ class DefaultBoardConfigurationService:
             supplied.setdefault("missing_link_gate", previous.get("missing_link_gate", "advisory"))
             supplied.setdefault("kg_query_timeout_ms", previous.get("kg_query_timeout_ms", 15000))
         supplied.setdefault("code_traceability", {"mode": "advisory"})
-        validated = self._validate_settings(supplied)
+        validated = self._validate_settings(supplied, use_installation_defaults=active is None)
         if "cognitive_readiness_policy" in previous:
             validated["cognitive_readiness_policy"] = previous["cognitive_readiness_policy"]
         self._require_cognitive_policy_authority(actor_kind, previous, validated)
@@ -792,8 +781,7 @@ class DefaultBoardConfigurationService:
         ``activate=True`` immediately activates it (single-active enforced).
         All callers provide a closed complete immutable revision pin.
 
-        New template versions default reviewer separation to ``warn``.
-        Existing Boards retain their stored policy.
+        The first template uses the installation defaults for omitted fields.
         """
         validated_payload = await self.prepare_version_settings(
             settings_payload=settings_payload, actor_kind=actor_kind, scope=scope,
@@ -1238,9 +1226,12 @@ class DefaultBoardConfigurationService:
     # -- internals ---------------------------------------------------------
 
     def _validate_settings(
-        self, settings_payload: BoardSettings | dict[str, Any] | None
+        self, settings_payload: BoardSettings | dict[str, Any] | None,
+        *, use_installation_defaults: bool = False,
     ) -> dict[str, Any]:
         try:
+            if use_installation_defaults:
+                return new_board_settings(settings_payload)
             return BoardGovernanceService.normalize_settings(settings_payload)
         except ValidationError as exc:
             raise DefaultBoardConfigurationError(

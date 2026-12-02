@@ -4147,6 +4147,7 @@ export interface DefaultBoardConfigTemplate {
 export interface DefaultBoardConfigActiveResponse {
   scope: string;
   active: DefaultBoardConfigTemplate | null;
+  built_in_settings?: Record<string, unknown>;
 }
 
 export interface DefaultBoardConfigVersionsResponse {

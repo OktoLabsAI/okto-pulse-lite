@@ -2705,8 +2705,7 @@ class BoardService:
 
         # FR3: the single provider resolves the active default template (if any)
         # and produces the effective settings + snapshot metadata in THIS same
-        # transaction. No active template -> graceful forward-safe new-board
-        # defaults (including reviewer separation=enforce), no snapshot and no
+        # transaction. No active template -> installation defaults, no snapshot and no
         # error (AC11). Snapshot metadata is persisted on
         # Board.default_config_snapshot, OUTSIDE Board.settings (FR4).
         _config_service = DefaultBoardConfigurationService(self.db)

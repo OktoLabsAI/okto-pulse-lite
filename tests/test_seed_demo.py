@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import sys
 from pathlib import Path
 
@@ -50,6 +51,28 @@ async def test_seed_only_my_board_and_agent_is_idempotent(tmp_path, monkeypatch,
             assert first[1].name == "Local Agent"
             assert await seed_community_defaults(db) is None
             assert (await db.execute(sa_text("SELECT name FROM boards"))).scalars().all() == ["My Board"]
+            settings = json.loads((await db.execute(sa_text("SELECT settings FROM boards"))).scalar_one())
+            expected = {
+                "max_scenarios_per_card": 2,
+                "reviewer_separation_mode": "off",
+                "lint_languages": ["pt-BR", "en-US"],
+                "impact_evidence_mode": "require",
+                "min_confidence": 90,
+                "min_completeness": 90,
+                "max_drift": 7,
+                "min_spec_confidence": 90,
+                "min_spec_clarity": 85,
+                "min_spec_assertiveness": 90,
+                "min_spec_decidability": 90,
+                "min_spec_planning_completeness": 95,
+                "max_spec_ambiguity": 7,
+                "require_ideation_ambiguity_gate": True,
+                "max_ideation_ambiguity": 2,
+                "require_refinement_ambiguity_gate": True,
+                "max_refinement_ambiguity": 2,
+                "skip_task_requirement_link_gate_global": False,
+            }
+            assert {key: settings[key] for key in expected} == expected
             assert (await db.execute(sa_text("SELECT name FROM agents"))).scalars().all() == ["Local Agent"]
             for table in ("specs", "cards", "consolidation_audit"):
                 assert (await db.execute(sa_text(f"SELECT count(*) FROM {table}"))).scalar_one() == 0
