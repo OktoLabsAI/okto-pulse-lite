@@ -47,8 +47,8 @@ precedence to these dedicated reads.
 ## Start and complete work
 
 A corrective Bug has its own criteria. Use `corrects` to link the original work.
-Call `pulse_next` for the Spec to get `next_work`, then call it for that
-Task or Bug to refresh its context. **Before editing code or running work
+Call `pulse_next` for the Spec and follow `next_step` to the selected Task
+or Bug. Use the Task's `next_step` for the current command and fresh revision. **Before editing code or running work
 that changes the project, confirm the Card is In Progress.**
 
 For a Task in Not Started, first check that `next_actions` offers

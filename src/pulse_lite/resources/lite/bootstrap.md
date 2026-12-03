@@ -20,6 +20,20 @@ the same query. Attach project resources only when they help the work.
 Use structured choice Q&A with a recommended option and free-form observation
 when a decision needs clarification. The Discovery guide contains an example.
 
+## Use the next step
+
+Call `pulse_next` for the current artifact. Read `next_step.instruction`
+first. If it names a `tool`, copy `arguments` and fill `required_fields`
+using the current artifact and actual observations. Dotted names describe
+nested fields inside the request. After a write, use the refreshed `next`
+returned by `pulse_report_progress` or call `pulse_next` again.
+
+When blocked, use the instruction and the corresponding pending item to
+resolve the blocker. Follow `next_cursor` for more pending items. At Spec level,
+`next_work` identifies one executable Task, while `work_blockers` records why
+other work could not advance. An empty `next_work` alone does not confirm
+delivery. Check `completion.state` and the current lifecycle.
+
 ## Workflow from Story to delivery
 
 1. **Story → Ready.** Create the Story under an existing Board Topic. If

@@ -169,10 +169,14 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             assert story["entity"]["labels"] == ["incoming"]
             assert story["entity"]["description"] == "Accept orders"
             story_ref = {"type": "story", "id": story_id}
-            triage = await success("pulse_transition", entity_ref=story_ref, action="evaluate",
-                                   request_id="story-triage", expected_revision=story["revision"])
-            ready = await success("pulse_transition", entity_ref=story_ref, action="complete",
-                                  request_id="story-ready", expected_revision=triage["revision"])
+            step = (await success("pulse_next", target_type="story", target_id=story_id))["next_step"]
+            assert step["arguments"]["action"] == "evaluate" and step["required_fields"] == ["request_id"]
+            await success(step["tool"], **step["arguments"], request_id="story-triage")
+            step = (await success("pulse_next", target_type="story", target_id=story_id))["next_step"]
+            assert step["arguments"]["action"] == "complete"
+            ready = await success(step["tool"], **step["arguments"], request_id="story-ready")
+            step = (await success("pulse_next", target_type="story", target_id=story_id))["next_step"]
+            assert step["tool"] == "pulse_relation_save" and step["required_fields"] == ["request_id", "target"]
 
             idea = await save("ideation", "idea", {"title": "Publish order status", "description": "Public status"})
             idea_id = idea["entity"]["id"]

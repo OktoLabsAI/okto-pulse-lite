@@ -9,12 +9,14 @@ from typing import Any, Literal
 from core.application.lite_scope_progress import AuthoredProgressScope, LiteCompletion, evaluate_completion
 from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
 from core.application.use_cases.analytics_helpers import BoardBlockersCommand, BoardBlockersUseCase
-from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all, resolve_actor_permissions
+from core.application.use_cases.authorization import (
+    PermissionRequirement, decide_authorization, require_all, require_card_start_authorization, resolve_actor_permissions,
+)
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.card_crud import GetTaskValidationCommand, GetTaskValidationUseCase
 from core.application.use_cases.missing_link_context import GetMissingLinkContextUseCase, MISSING_LINK_CONTEXT_PERMISSIONS
-from core.application.use_cases.mutation_permissions import entity_state
+from core.application.use_cases.mutation_permissions import entity_state, transition_permission_requirement
 from core.application.use_cases.spec_crud import (
     AdmitTestVerificationReportCommand, AdmitTestVerificationReportUseCase,
     ExecuteTestScenarioEvidenceCommand, ExecuteTestScenarioEvidenceUseCase,
@@ -47,6 +49,7 @@ from pulse_lite.inbound.lite_mcp_errors import AMBIGUITY_ASSESSMENT_GUIDANCE, Li
 from pulse_lite.inbound.lite_mcp_planning import (
     _PLAN_READ_PERMISSIONS, planning_item, project_unified_validation_actions,
 )
+from pulse_lite.inbound.lite_mcp_next_step import card_next_step, primary_next_step
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
 from pulse_lite.inbound.lite_requirement_progress import project_requirement_progress
 from pulse_lite.inbound.lite_mcp_research_decisions import research_decision_guidance
@@ -69,7 +72,7 @@ _PENDING_REASONS = {
     "scenario_evidence_required": "Run the scenario on the latest work and report the actual result in pulse_report_progress. For a verification report, use the real observation time in observed_at with an explicit time zone.",
     "card_checkpoint_required": "Record a checkpoint for this execution in pulse_report_progress before handing off or completing the Task.",
 }
-_NEXT_STATES = frozenset({"evaluating", "review", "validated", "in_progress", "validation", "done"})
+_NEXT_STATES = frozenset({"triage", "ready", "evaluating", "review", "validated", "in_progress", "validation", "done"})
 _CARD_PLANNING_STATES = frozenset({"not_started", "on_hold", "rejected"})
 _CLOSED_STATES = frozenset({"done", "cancelled"})
 _TEST_START_LINKS = frozenset({"card_without_scenarios", "scenario_link_missing"})
@@ -391,7 +394,7 @@ async def _guide(
             target.board, actor, uow, cursor=cursor, limit=25 if limit is None else limit,
             purpose="guide",
         )
-        return {
+        payload = {
             "target": reference, "revision": progress["revision"], "lifecycle": target.status,
             "policy": policy, "policy_revision": delivery_digest(policy), "gates": [],
             "metrics": {phase: progress[phase] for phase in ("implementation", "validation")},
@@ -404,6 +407,7 @@ async def _guide(
                 if guide.name == "bootstrap"
             ],
         }
+        return {**payload, "next_step": primary_next_step(board_id, payload, payload["pending"])}
     card_id = entity_id if target.native_kind == "card" else None
     progress, completion, scope = await _scope_assessment(target, actor, uow, scope)
     closed = target.status in _CLOSED_STATES
@@ -486,6 +490,18 @@ async def _guide(
             gate_id = f"{target.native_kind}.{destination}.{transition.gate}"
             blocked_reason = public_transition_blocker(transition.blocked_reason) if transition.blocked_reason else None
             reason_code = transition.blocked_reason.partition(":")[0] if transition.blocked_reason else None
+            if not blocked_reason and destination in _NEXT_STATES and destination not in {"review", "validated"}:
+                try:
+                    if card_id and target.status == "not_started" and destination == "in_progress":
+                        await require_card_start_authorization(
+                            actor, card_type=target.entity.card_type.value, uow=uow, board_id=board_id,
+                        )
+                    else:
+                        await require_all(actor, transition_permission_requirement(target.native_kind, target.status, destination),
+                                          uow=uow, board_id=board_id)
+                except PermissionDeniedError:
+                    reason_code = "transition_permission_required"
+                    blocked_reason = f"This connection cannot move this item to {transition.label}. Ask an authorized board member to advance it."
             if reason_code == "task_validation_required":
                 if target.status == "validation":
                     if blockers or rework_scores:
@@ -527,6 +543,7 @@ async def _guide(
                         "spec_evaluation_required": "validate_spec",
                         "card_checkpoint_required": "record_checkpoint",
                         "refinement_scope_required": "define_refinement_scope",
+                        "transition_permission_required": "request_transition_access",
                         "scope_progress_incomplete": "read_progress_blockers",
                         "task_validation_required": (
                             "read_progress_blockers" if blockers or rework_scores else
@@ -680,6 +697,21 @@ async def _guide(
                 "reason": "The board requires impact evidence. Record it in a checkpoint or include report.impact_evidence in finalization.",
             })
             payload["total_pending"] = len(pending)
+    if include_work:
+        payload["next_step"] = primary_next_step(board_id, payload, pending)
+        if card_id is not None and target.status == "in_progress":
+            ready, _ = await uow.services.cards.check_dependencies_met(entity_id)
+            if not ready:
+                payload["next_step"] = {
+                    "state": "blocked",
+                    "instruction": "Finish the dependencies listed in work.prerequisites before continuing this Task.",
+                }
+        if reference["type"] == "story" and target.status == "ready" and not decide_authorization(
+            actor, PermissionRequirement("story.links.ideation", entity="story", state="ready"),
+        ).allowed:
+            payload["next_step"] = {
+                "state": "blocked", "instruction": "Ask a board member with permission to link this Ready Story to an Ideation.",
+            }
     identity = delivery_digest({"board": board_id, "guide": payload, "pending": pending})
     items, next_cursor = _page(pending, identity, cursor, limit)
     return {**payload, "pending": items, "next_cursor": next_cursor}
@@ -754,7 +786,7 @@ async def _board_assessment(
         spec_count += 1
         lifecycle = source.status.value
         planning = lifecycle in SPEC_PLANNING_STATES
-        if lifecycle not in _CLOSED_STATES and (planning or completion.pending):
+        if lifecycle not in _CLOSED_STATES and (planning or lifecycle == "in_progress" or completion.pending):
             if purpose == "guide" and offset <= pending_specs < offset + limit:
                 rows.append({
                     "id": f"spec:{source.id}:progress",
@@ -764,6 +796,8 @@ async def _board_assessment(
                     "reason": (
                         "Read the Spec to check planning links and start readiness." if planning else
                         f"{len(completion.pending)} pending progress items, {len(completion.blockers)} blocking."
+                        if completion.pending else
+                        "Check remaining Task transitions and complete this Spec when permitted."
                     ),
                     "next_action": "read_spec_progress",
                 })
@@ -976,6 +1010,12 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
                 final_action=_final_action(actions),
             )
             if not work["context_accessible"]:
+                if len(work_blockers) < 10:
+                    work_blockers.append(planning_item(
+                        card.kind, card.entity.id, "request_task_context",
+                        "This connection cannot read the Task context required to do this work. Ask a board administrator to check access.",
+                        kind="transition_blocked",
+                    ))
                 continue
             if action == "continue":
                 ready, _ = await uow.services.cards.check_dependencies_met(card.entity.id)
@@ -986,13 +1026,23 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
                             "Finish the Task's prerequisites before continuing.", kind="transition_blocked",
                         ))
                     continue
+            step = card_next_step(target.board.id, {**card_guide, "work": work}, card_guide["pending"], selected_action=action)
+            if step["state"] == "blocked":
+                if len(work_blockers) < 10:
+                    work_blockers.append(planning_item(
+                        card.kind, card.entity.id, "resolve_task_blocker", step["instruction"], kind="transition_blocked",
+                    ))
+                continue
             details["next_work"] = {
                 **work, "action": action, "target": card_guide["target"], "revision": card_guide["revision"],
                 "transition_revision": card_guide["transition_revision"], "pending": card_guide["pending"],
+                "next_step": step,
             }
             break
         if work_blockers:
             details["work_blockers"] = work_blockers[:10]
+        if details.get("next_work") or details.get("work_blockers") and "transition:done" not in guide["next_actions"]:
+            guide["next_step"] = primary_next_step(target.board.id, {**guide, **details}, guide["pending"])
     return {**guide, **details}
 
 

@@ -182,7 +182,14 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                     "id": "br-second", "title": "Save without losing state", "linked_requirements": ["fr-second"],
                 }]
                 await uow.commit()
-            still_missing = (await guide("spec", "second")).structuredContent["validation_report"]["remaining_work"]
+            revised_plan = await guide("spec", "second")
+            assert not revised_plan.isError, revised_plan.content
+            revised = revised_plan.structuredContent
+            still_missing = revised["validation_report"]["remaining_work"]
+            repair = revised["next_step"]
+            if repair.get("tool"):
+                assert len(repair["required_fields"]) == len(set(repair["required_fields"]))
+                assert set(repair["required_fields"]).isdisjoint(repair["arguments"])
             assert any(item["source_ref"] == {"type": "business_rule", "id": "br-second"}
                        and item["action"] == "link_task_to_requirement" for item in still_missing)
             assert all(item["source_ref"]["type"] != "functional_requirement" for item in still_missing)

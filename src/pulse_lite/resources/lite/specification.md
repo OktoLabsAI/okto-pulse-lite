@@ -162,7 +162,8 @@ Read `validation_report.remaining_work`, the same pending work shown by
 **Check pending work** in the dashboard. Follow each entry's `instruction`,
 `source_ref`, `tool` and `fields` when present. Copy `arguments` when the report
 provides them and add the requested fields and a new `request_id`. For Spec
-planning, use this report to decide what to fix, then inspect `next_actions`
+planning, use `next_step` to identify the first actionable instruction and
+`validation_report` for its supporting details. Inspect `next_actions`
 to see if start is offered. Copy `start_execution.arguments` and add a new
 `request_id` to start. A validated Spec stays in the planning phase until
 execution starts. To refresh just the report, call

@@ -734,6 +734,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             validated_guide = await guide("spec", "ready-to-start")
             assert validated_guide["lifecycle"] == "validated"
             assert validated_guide["phase"] == "planning"
+            assert validated_guide["next_step"]["arguments"]["action"] == "start"
             assert validated_guide["start_execution"]["arguments"] == {
                 "board_id": "work", "entity_ref": {"type": "spec", "id": "ready-to-start"},
                 "action": "start", "expected_revision": validated_guide["transition_revision"],
@@ -745,12 +746,16 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert planned.structuredContent["revision"] == next_spec["transition_revision"]
             assert next_spec["next_work"]["target"] == {"type": "task", "id": "planned-task"}
             assert next_spec["next_work"]["action"] == "start"
+            assert next_spec["next_step"]["tool"] == "pulse_next"
+            assert next_spec["next_step"]["arguments"]["target_id"] == "planned-task"
+            assert next_spec["next_work"]["next_step"]["arguments"]["action"] == "start"
             assert [scenario["id"] for scenario in next_spec["next_work"]["scenarios"]] == ["scenario-plan"]
             async with factory.begin() as session:
                 session.add(CardDependency(id="verify-order", card_id="planned-task", depends_on_id="task"))
             blocked_work = await guide("spec", "ready-to-start")
             assert "next_work" not in blocked_work
             assert blocked_work["work_blockers"]
+            assert blocked_work["next_step"]["state"] == "blocked"
             async with factory.begin() as session:
                 await session.delete(await session.get(CardDependency, "verify-order"))
             replay = await transition("spec", "ready-to-start", "validate", "recover-native-validation",
@@ -1124,6 +1129,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             in_review = await guide("task", "task")
             assert in_review["lifecycle"] == "validation"
             assert "transition:review_task" in in_review["next_actions"]
+            assert in_review["next_step"]["arguments"]["action"] == "review_task"
+            assert in_review["next_step"]["required_fields"] == ["request_id", "task_validation"]
             async with factory() as session:
                 card = await session.get(Card, "task")
                 assert changed_file in card.conclusions[-1]["impact_evidence"]["files"]

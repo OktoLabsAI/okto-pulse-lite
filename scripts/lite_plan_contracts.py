@@ -4332,6 +4332,14 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
     models.update(operational["definitions"])
     models["LiteWork"]["properties"]["requirement_progress"] = ref("LiteRequirementProgress")
     models["LiteWork"]["properties"]["reporting"]["properties"]["implementation"] = TEXT
+    models["LiteNextStep"] = closed({
+        "state": choices("actionable", "blocked", "confirmed", "no_action"),
+        "instruction": TEXT,
+        "tool": IDENTIFIER,
+        "arguments": {"type": "object"},
+        "required_fields": array(IDENTIFIER, uniqueItems=True),
+    }, "state", "instruction")
+    models["LiteWork"]["properties"]["next_step"] = ref("LiteNextStep")
     models["RefinementStatus"]["enum"] = [status.value for status in RefinementStatus]
     models["LitePending"]["properties"]["repair"] = ref("LitePendingRepair")
     models["CardResponse"]["properties"]["spec_links"] = ref("LiteSpecLinks")
@@ -4404,6 +4412,7 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
         "phase": choices("planning", "execution", "closed"),
         "completion": closed({"state": choices("pending", "ready", "confirmed", "cancelled")}, "state"),
         "work": ref("LiteWork"),
+        "next_step": ref("LiteNextStep"),
     }
     next_guide = outputs["pulse_next"]["oneOf"][0]["properties"]
     next_guide.update({

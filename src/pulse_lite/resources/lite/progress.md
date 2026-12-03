@@ -1,8 +1,9 @@
 # Progress
 
-Use the current Task or Bug's `work.reporting`. On resumption, verify the
-workspace or revision identified by `work.resume`. Each progress write
-returns `next` with the updated revisions and pending items.
+Start with the current Task or Bug's `next_step`, then use
+`work.reporting` for the checkpoint and proof formats. On resumption, verify
+the workspace or revision identified by `work.resume`. Each progress write
+returns `next.next_step` with the next instruction and fresh arguments.
 
 ## Save work you can resume
 

@@ -456,7 +456,9 @@ def build_lite_mcp_host(
          "In allowed_transitions, blocked_reason describes the current blocker and reason_codes lists possible failures. "
          "Use pulse_next for executable MCP arguments.", _read, True, False),
         ("pulse_list", "Call with entity_type=board to discover boards on this agent connection. Copy the selected items[].id to board_id to list work inside that board. Use each item's name for selection only.", _list, True, False),
-        ("pulse_next", "Get executable work, saved Task prerequisites in work.prerequisites, work.resume and instructions "
+        ("pulse_next", "Read next_step first. When it contains a tool, copy arguments and fill required_fields from real work. "
+         "After a write, use its next result or call pulse_next again. If blocked, follow the instruction before retrying. "
+         "Get executable work, saved Task prerequisites in work.prerequisites, work.resume and instructions "
          "in work.reporting. Before editing code, start or resume the Task through pulse_transition and confirm "
          "lifecycle=in_progress with pulse_next. Check pending and confirm completion with pulse_next. "
          "For Ideation and Refinement, copy next_transition.arguments and add its required_fields to call pulse_transition. "

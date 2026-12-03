@@ -365,6 +365,9 @@
             "required_fields"
           ]
         },
+        "next_step": {
+          "$ref": "#/$defs/LiteNextStep"
+        },
         "start_execution": {
           "type": "object",
           "properties": {
@@ -2158,9 +2161,49 @@
       ],
       "additionalProperties": false
     },
+    "LiteNextStep": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "actionable",
+            "blocked",
+            "confirmed",
+            "no_action"
+          ]
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "required_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "state",
+        "instruction"
+      ],
+      "additionalProperties": false
+    },
     "LiteWork": {
       "type": "object",
       "properties": {
+        "next_step": {
+          "$ref": "#/$defs/LiteNextStep"
+        },
         "title": {
           "type": "string"
         },
