@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDashboardApi } from '@/services/api';
 import { AuthenticatedFetchError } from '@/lib/authFetch';
+import { READINESS_CHANGED } from '@/lib/readinessEvents';
 import { AccessibleTabList, AccessibleTabPanel } from '@/components/shared/AccessibleTabs';
 import { PulseLoader } from '@/components/shared/PulseLoader';
 import { ContextualHelpLink } from '@/components/help/ContextualHelpLink';
@@ -9,8 +10,9 @@ import { ScopeProgressPanel } from '@/components/code-traceability/ScopeProgress
 import { taskDeliveryReasons } from '@/components/code-traceability/taskDeliveryDiagnosisCopy';
 import { isRetriableReadinessError, ReadinessContractError } from '@/components/code-traceability/readinessTransport';
 import type { ReadinessSpecLocation } from '@/components/code-traceability/readinessNavigation';
-import { isPersistedReadinessProjection, type ReadinessMetric, type PersistedReadinessProjection } from '@/types/delivery-readiness';
+import { isPersistedReadinessProjection, type PersistedReadinessProjection } from '@/types/delivery-readiness';
 import { isDeliverySummary } from '@/types/delivery-summary';
+import type { ScopeProgressMetric } from '@/types/scope-progress';
 import type { CoverageGraphMode, CoverageSection, SpecCoverageResponse } from './specCoverageTypes';
 
 const dimensions: [string, string, string, CoverageSection][] = [
@@ -28,7 +30,7 @@ const observations = { observed: 'Observed', observed_expected: 'Expected relati
   not_found_in_projection: 'Not found in the available projection' };
 const button = 'inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 text-xs font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700';
 const groupLabels = { delivered: 'Delivered', in_progress: 'In progress', pending: 'Pending', optional_or_waived: 'Optional / Waived' };
-type CoverageView = 'planning' | 'implementation';
+type CoverageView = 'planning' | 'implementation' | 'verification';
 type Snapshot<T> = { value?: T; loading: boolean; error?: string; previous?: boolean; denied?: boolean };
 
 /** One read per explicit revision; no timer, automatic retry or focus polling. */
@@ -62,11 +64,10 @@ function ratio(covered: unknown, total: unknown) {
     && Number.isFinite(covered) && Number.isFinite(total) && covered >= 0 && total >= covered
     ? { covered, total, percent: total ? Math.round(covered / total * 100) : null } : null;
 }
-function persistedRatio(metric?: ReadinessMetric) {
-  if (!metric) return null;
-  if (metric.status === 'not_applicable') return { covered: 0, total: 0, percent: null };
-  return metric.status === 'known' && metric.percent !== null && metric.applicable !== null
-    ? { covered: metric.satisfied, total: metric.applicable, percent: metric.percent } : null;
+function recordedRatio(metric?: ScopeProgressMetric) {
+  return metric ? {
+    covered: metric.completed, total: metric.total, percent: typeof metric.percent === 'number' ? metric.percent : null,
+  } : null;
 }
 function CoverageBar({ label, covered, total }: { label: string; covered: number; total: number }) {
   return <div role="progressbar" aria-label={label} aria-valuenow={covered} aria-valuemin={0} aria-valuemax={total}
@@ -74,15 +75,19 @@ function CoverageBar({ label, covered, total }: { label: string; covered: number
     <div className="h-full rounded-full bg-indigo-500" style={{ width: `${covered / total * 100}%` }} />
   </div>;
 }
-function Meter({ label, value, description, emptyLabel = 'Unavailable', zeroLabel = 'No items' }: {
-  label: string; value: ReturnType<typeof ratio>; description: string; emptyLabel?: string; zeroLabel?: string }) {
-  return <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+function Meter({ label, value, description, emptyLabel = 'Unavailable', zeroLabel = 'No items', detailsId, expanded, onOpen }: {
+  label: string; value: ReturnType<typeof ratio>; description: string; emptyLabel?: string; zeroLabel?: string;
+  detailsId: string; expanded: boolean; onOpen: () => void }) {
+  return <div className="relative rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
     <p className="text-sm font-medium text-gray-600 dark:text-gray-300">{label}</p>
     <p className="mt-2 text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">
       {!value ? emptyLabel : value.percent === null ? zeroLabel : `${value.percent}%`}</p>
     {value && value.total > 0 && <><CoverageBar label={label} covered={value.covered} total={value.total} />
       <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{value.covered} of {value.total}</p></>}
     <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">{description}</p>
+    <button type="button" aria-label={`View ${label} details`} aria-controls={detailsId} aria-expanded={expanded}
+      title={`View ${label} details`} onClick={onOpen}
+      className="absolute inset-0 rounded-xl hover:bg-gray-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500" />
   </div>;
 }
 function phaseLabel(state: string, verification = false) {
@@ -124,7 +129,10 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
   useEffect(() => { if (!initialReadPending) setStarted(true); }, [initialReadPending]);
   const [localRevision, setLocalRevision] = useState(0);
   const readRevision = `${revision}:${localRevision}`;
+  const [progressRefresh, setProgressRefresh] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(Boolean(focusExceptionId));
+  const detailsRef = useRef<HTMLDivElement>(null);
+  const [drilldown, setDrilldown] = useState(0);
   const [view, setView] = useState<CoverageView>(focusExceptionId || !canReadSummary ? 'implementation' : 'planning');
   const mode = useRef<CoverageGraphMode>(focusExceptionId ? 'detail' : 'summary');
   const [coverage, setCoverage] = useState<{ api: typeof api; state: Snapshot<SpecCoverageResponse>; mode: CoverageGraphMode }>();
@@ -181,10 +189,35 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
     return value;
   }, [api, boardId, specId, edition]);
   const delivery = useSnapshot(api, readRevision, canReadSummary && canReadImplementation && started, readStatus, 'Delivery status');
+  const readProgress = useCallback(async (signal: AbortSignal) => {
+    const value = await api.getScopeProgress(boardId, specId, { limit: 1 }, signal);
+    if (value.board_id !== boardId || value.spec_id !== specId || value.card_id !== null)
+      throw new ReadinessContractError('Recorded progress scope changed.');
+    return value;
+  }, [api, boardId, specId]);
+  const progress = useSnapshot(api, `${readRevision}:${progressRefresh}`, canReadImplementation && started, readProgress, 'Recorded progress');
+  useEffect(() => {
+    if (!canReadImplementation || !started) return;
+    const refresh = () => setProgressRefresh(value => value + 1);
+    const refreshVisible = () => { if (document.visibilityState === 'visible') refresh(); };
+    const timer = window.setInterval(refreshVisible, 15000);
+    window.addEventListener(READINESS_CHANGED, refresh);
+    document.addEventListener('visibilitychange', refreshVisible);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener(READINESS_CHANGED, refresh);
+      document.removeEventListener('visibilitychange', refreshVisible);
+    };
+  }, [canReadImplementation, started]);
   const openDetails = useCallback((nextView?: CoverageView) => {
     if (nextView) setView(nextView);
     if (!detailsOpen) { setDetailsOpen(true); mode.current = 'detail'; void load('detail'); }
   }, [detailsOpen, load]);
+  const openMeterDetails = (view: CoverageView) => {
+    openDetails(view);
+    setDrilldown(value => value + 1);
+  };
+  useEffect(() => { if (drilldown > 0) detailsRef.current?.focus(); }, [drilldown]);
   const handledFocus = useRef(focusExceptionId);
   useEffect(() => {
     if (focusExceptionId && focusExceptionId !== handledFocus.current && canReadImplementation) openDetails('implementation');
@@ -231,12 +264,12 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
   const applicable = planning.filter(row => row.value && row.value.total > 0);
   const planningValue = data?.structure.complete_for_scope && planning.every(row => row.value)
     ? ratio(applicable.filter(row => row.value!.covered === row.value!.total).length, applicable.length) : null;
-  const proofEmpty = readiness.loading || freshness === 'pending_initial' ? 'Waiting for calculation' : 'Unavailable';
+  const progressEmpty = progress.loading ? 'Loading' : 'Unavailable';
   const rows = (projection?.units.filter(row => row.card_id === null) ?? []).sort((left, right) =>
     Number(left.implementation_state === 'satisfied' && left.verification_state === 'satisfied')
     - Number(right.implementation_state === 'satisfied' && right.verification_state === 'satisfied'));
   const tabId = `spec-coverage-${specId}`;
-  const availableViews = ([['planning', 'Planning'], ['implementation', 'Implementation']] as const)
+  const availableViews = ([['planning', 'Planning'], ['implementation', 'Implementation'], ['verification', 'Verification']] as const)
     .filter(([id]) => id === 'planning' ? canReadSummary : canReadImplementation);
   const activeView = availableViews.some(([id]) => id === view) ? view : availableViews[0]?.[0] ?? 'planning';
   useEffect(() => {
@@ -256,11 +289,21 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
         <p key={group.id}>{groupLabels[group.id]}: <strong>{group.count ?? 'Unknown'}</strong></p>)}</div>
         {!deliveryStatus.complete && <p role="status" className="mt-2 text-xs">Delivery status {deliveryStatus.projection.freshness === 'updating' ? 'is updating' : 'is not yet confirmed'}.</p>}</>}
     </section>}
-    <div className={`grid gap-3 ${canReadSummary && canReadImplementation ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' : ''}`}>
+    <div className={`grid gap-3 ${canReadSummary && canReadImplementation ? 'sm:grid-cols-3' : canReadImplementation ? 'sm:grid-cols-2' : ''}`}>
       {canReadSummary && <Meter label="Planning coverage" value={planningValue}
-        emptyLabel={state.loading ? 'Loading' : 'Unavailable'} description="Requirement, scenario and task links." />}
-      {canReadImplementation && <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} coverageSummary />}
+        emptyLabel={state.loading ? 'Loading' : 'Unavailable'} description="Requirement, scenario and task links."
+        detailsId={`${tabId}-details`} expanded={detailsOpen && activeView === 'planning'} onOpen={() => openMeterDetails('planning')} />}
+      {canReadImplementation && <>
+        <Meter label="Implementation proof" value={recordedRatio(progress.value?.implementation)}
+          emptyLabel={progressEmpty} zeroLabel="No criteria" description="Criteria recorded as implemented."
+          detailsId={`${tabId}-details`} expanded={detailsOpen && activeView === 'implementation'} onOpen={() => openMeterDetails('implementation')} />
+        <Meter label="Verification proof" value={recordedRatio(progress.value?.verified)}
+          emptyLabel={progressEmpty} zeroLabel="No scenarios" description="Scenarios with current accepted evidence."
+          detailsId={`${tabId}-details`} expanded={detailsOpen && activeView === 'verification'} onOpen={() => openMeterDetails('verification')} />
+      </>}
     </div>
+    {progress.previous && <p role="status" className="text-xs">{progress.loading ? 'Updating recorded progress…' : 'Previous recorded progress'}</p>}
+    {progress.error && <p role="alert" className="text-xs">{progress.error}</p>}
     {canReadSummary && <div aria-label="Planning freshness" className="text-xs">
       {state.loading && !data && <PulseLoader label="Loading coverage…" size="sm" />}
       {data && <p role="status">{state.previous ? 'Previous planning data' : 'Planning data is current'}{state.loading ? ' · Updating' : ''}</p>}
@@ -277,7 +320,7 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       {pageError && <p role="alert">{pageError.message}</p>}
     </div>}
     {canReadImplementation && rows.length > 0 && <section aria-label="Requirement delivery matrix">
-      <h4 className="mb-2 font-semibold">Technical evidence by requirement</h4>
+      <h4 className="mb-2 font-semibold">Implementation and verification by requirement</h4>
       {freshness !== 'current' && <p className="mb-2 text-xs">Previous assessment · these rows do not confirm current delivery.</p>}
       <table className="w-full table-fixed text-left text-xs max-sm:block">
         <thead className="max-sm:sr-only"><tr>{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'].map(label =>
@@ -303,21 +346,19 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
         setCoverage(old => old && ({ ...old, state: { ...old.state, loading: false } })); }
       else openDetails();
     }}>{detailsOpen ? 'Hide details' : 'Show details'}</button>
-    {detailsOpen && <div id={`${tabId}-details`} className="space-y-4">
+    {detailsOpen && <div id={`${tabId}-details`} ref={detailsRef} tabIndex={-1} role="region" aria-label="Coverage details" className="space-y-4">
       <AccessibleTabList idBase={tabId} ariaLabel="Coverage details" variant="secondary"
         items={availableViews.map(([id, label]) => ({ id, label }))} value={activeView} onValueChange={setView} />
       {canReadImplementation && activeView === 'implementation' && <AccessibleTabPanel idBase={tabId} tabId="implementation" value={activeView}>
-        <div className="mb-4 grid gap-3 sm:grid-cols-2">
-          <Meter label="Implementation proof" value={persistedRatio(proof?.implementation)}
-            emptyLabel={proofEmpty} zeroLabel="Not applicable" description="Repository evidence bound to applicable requirements." />
-          <Meter label="Verification proof" value={persistedRatio(proof?.verification)} emptyLabel={proofEmpty}
-            zeroLabel="Not applicable" description="Accepted verification bound to the delivered implementation." />
-        </div>
+        <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} itemKind="criterion" />
         <DeliveryEvidenceDetails boardId={boardId} specId={specId} revision={readRevision} canManageTaskRequirements={canManageTaskRequirements}
           externalRead={{ projection: projection && freshness ? { ...projection, projection: { ...projection.projection, freshness } } : undefined,
             loading: readiness.loading, error: readiness.error || pageError?.message, onChanged: () => setLocalRevision(value => value + 1) }}
           focusExceptionId={focusExceptionId} onOpenReadinessSpec={onOpenReadinessSpec} onOpenDecisions={() => onOpenSection('decisions')}
           skipDeliveryEvidence={skipDeliveryEvidence} onSkipDeliveryEvidenceChange={onSkipDeliveryEvidenceChange} />
+      </AccessibleTabPanel>}
+      {canReadImplementation && activeView === 'verification' && <AccessibleTabPanel idBase={tabId} tabId="verification" value={activeView}>
+        <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} itemKind="scenario" />
       </AccessibleTabPanel>}
       {canReadSummary && activeView === 'planning' && <AccessibleTabPanel idBase={tabId} tabId="planning" value={activeView}>
         <section aria-label="Authoritative structural coverage" className="grid gap-3 sm:grid-cols-2">{planning.map(({ label, section, value }) =>

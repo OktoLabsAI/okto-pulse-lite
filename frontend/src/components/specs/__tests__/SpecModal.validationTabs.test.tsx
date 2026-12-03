@@ -31,6 +31,7 @@ vi.mock('@/hooks/useWorkspaceRevisions', () => ({
 const apiMock = vi.hoisted(() => ({
   getSpec: vi.fn(),
   getSpecCoverage: vi.fn(),
+  getScopeProgress: vi.fn(),
   getPersistedReadinessProjection: vi.fn(),
   getDeliverySummary: vi.fn(),
   getIdeation: vi.fn(),
@@ -362,6 +363,15 @@ describe('SpecModal validation navigation', () => {
     apiMock.getSpecCoverage.mockResolvedValue(coverage);
     apiMock.getPersistedReadinessProjection.mockResolvedValue(projection);
     apiMock.getDeliverySummary.mockResolvedValue(summary);
+    const progress = {
+      board_id: baseSpec.board_id, spec_id: baseSpec.id, card_id: null,
+      spec_revision: baseSpec.version, lifecycle: 'in_progress',
+      implementation: { completed: 1, total: 3, percent: 33 },
+      validation: { completed: 4, total: 4, percent: 100 },
+      verified: { completed: 3, total: 4, percent: 75 },
+      blocking_count: 0, items: [], next_cursor: null,
+    };
+    apiMock.getScopeProgress.mockResolvedValue(progress);
     render(<><Header /><SpecModal specId={baseSpec.id} boardId={baseSpec.board_id}
       onClose={vi.fn()} onChanged={vi.fn()} /></>);
 
@@ -369,7 +379,7 @@ describe('SpecModal validation navigation', () => {
     expect(await screen.findByRole('progressbar', { name: 'Planning coverage' }))
       .toHaveAttribute('aria-valuemax', '2');
     expect(screen.getByRole('progressbar', { name: 'Planning coverage' })).toHaveAttribute('aria-valuenow', '1');
-    expect(screen.getByText('75%')).toBeVisible();
+    expect(await screen.findByText('75%')).toBeVisible();
     expect(apiMock.getSpecCoverage).toHaveBeenCalledTimes(1);
     expect(apiMock.getSpecCoverage.mock.calls[0]).toEqual([baseSpec.board_id, baseSpec.id,
       { graph_mode: 'summary', limit: 200, cursor: undefined }, expect.any(AbortSignal)]);
@@ -379,11 +389,10 @@ describe('SpecModal validation navigation', () => {
 
     const nextCoverage = { ...coverage, structure: { ...coverage.structure,
       summary: { ...coverage.structure.summary!, fr_covered: 1 } } };
-    const nextProjection = structuredClone(projection);
-    nextProjection.summaries[0].verification.percent = 50;
-    nextProjection.summaries[0].verification.satisfied = 4;
     apiMock.getSpecCoverage.mockResolvedValue(nextCoverage);
-    apiMock.getPersistedReadinessProjection.mockResolvedValue(nextProjection);
+    apiMock.getScopeProgress.mockResolvedValue({
+      ...progress, verified: { completed: 2, total: 4, percent: 50 },
+    });
     const previousSpecReads = apiMock.getSpec.mock.calls.length;
     fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
     await screen.findByText('50%');
@@ -405,7 +414,7 @@ describe('SpecModal validation navigation', () => {
     const contextualHelp = await screen.findByRole('dialog', { name: 'Help Guide' });
     expect(within(contextualHelp).getByLabelText('Help topic')).toHaveValue('spec-coverage');
     const contextualContent = within(contextualHelp).getByRole('heading', { name: 'Spec coverage', level: 1 }).parentElement!;
-    for (const text of ['Coverage separates planning from delivery.', 'Show details', 'Hide details',
+    for (const text of ['Coverage separates planning from delivery.', 'Select a summary card to open its details.', 'Hide details',
       'The Refresh button in the Spec modal', 'pages from different modes, sources or assessment generations are never combined.',
       'The application creates the submission receipt automatically.']) expect(contextualContent).toHaveTextContent(text);
     const helpText = contextualContent.textContent;

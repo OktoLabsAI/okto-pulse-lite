@@ -143,6 +143,7 @@ async def get_scope_progress(
     limit: Annotated[int, Query(ge=1, le=100)] = 25,
     include_card_implementation: bool = False,
     include_requirements: bool = False,
+    item_kind: Literal["criterion", "scenario"] | None = None,
 ) -> dict:
     """Project the active criteria and scenarios at the current revisions."""
     actor = RESTAdapterContract.actor_from_principal(principal, board_id=board_id)
@@ -150,7 +151,7 @@ async def get_scope_progress(
         return await read_scope_progress(
             board_id=board_id, spec_id=spec_id, card_id=card_id, actor=actor,
             uow=uow, cursor=cursor, limit=limit, include_card_implementation=include_card_implementation,
-            include_requirements=include_requirements,
+            include_requirements=include_requirements, item_kind=item_kind,
         )
     except (EntityNotFoundError, PermissionDeniedError, LiteToolError) as exc:
         raise _progress_error(exc) from exc

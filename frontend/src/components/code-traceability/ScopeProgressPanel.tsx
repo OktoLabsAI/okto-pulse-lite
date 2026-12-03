@@ -98,17 +98,38 @@ function CompletionReport({ report }: { report: NonNullable<ScopeProgress['lates
   </details>;
 }
 
+function ProgressItems({ items }: { items: ScopeProgressItem[] }) {
+  return <ul className="mt-2 divide-y divide-gray-200 dark:divide-gray-700">
+    {items.map(item => <li key={`${item.kind}:${item.id}`} className="break-words py-2">
+      <p className="font-medium">{item.label}</p>
+      <p className="text-xs text-gray-600 dark:text-gray-400">
+        {kindLabels[item.kind]} · {statusLabels[item.status]}{item.blocking && ' · Blocks completion'}
+      </p>
+      {item.reported_status && <p className="text-xs">
+        Reported {statusLabels[item.reported_status]}{item.reported_by && ` by ${item.reported_by}`}
+        {item.reported_at && ` · ${new Date(item.reported_at).toLocaleString()}`}
+      </p>}
+      {item.summary && <p className="whitespace-pre-wrap text-xs">{item.summary}</p>}
+      {item.kind === 'scenario' && <p className="text-xs">
+        {item.verification_status ? `Evidence ${item.verification_status}` : 'No accepted evidence'}
+        {item.verification_id && <code className="ml-2">{item.verification_id}</code>}
+      </p>}
+      {item.reason && <p className="text-xs">{item.reason}</p>}
+    </li>)}
+  </ul>;
+}
+
 export function ScopeProgressPanel({ boardId, specId, cardId, revision, active = true, compact = false,
-  showRequirements = false, canRecord = false, coverageSummary = false }: {
+  showRequirements = false, canRecord = false, itemKind }: {
   boardId: string; specId?: string; cardId?: string; revision?: number | string; active?: boolean; compact?: boolean;
-  showRequirements?: boolean; canRecord?: boolean; coverageSummary?: boolean;
+  showRequirements?: boolean; canRecord?: boolean; itemKind?: 'criterion' | 'scenario';
 }) {
   const api = useDashboardApi();
   const heading = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [refresh, setRefresh] = useState(0);
   const [poll, setPoll] = useState(0);
-  const scope = JSON.stringify([boardId, specId, cardId, revision, refresh]);
+  const scope = JSON.stringify([boardId, specId, cardId, itemKind, revision, refresh]);
   const [page, setPage] = useState<{ scope: string; cursor: string; snapshot: string }>();
   const requestedPage = page?.scope === scope ? page : undefined;
   const key = JSON.stringify([scope, requestedPage?.cursor]);
@@ -143,6 +164,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
     void Promise.resolve().then<ScopeProgress | BoardScopeProgress>(() => specId
       ? api.getScopeProgress(boardId, specId, {
         cardId, cursor: requestedPage?.cursor,
+        ...(itemKind ? { itemKind } : {}),
         ...(compact ? { limit: 1 } : showRequirements ? { includeRequirements: true, limit: 100 } : {}),
       }, controller.signal)
       : api.getBoardScopeProgress(boardId, requestedPage?.cursor, controller.signal),
@@ -157,11 +179,13 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
       if (!controller.signal.aborted) setResult({ key, failed: true });
     });
     return () => controller.abort();
-  }, [active, api, boardId, cardId, compact, key, poll, requestedPage, showRequirements, specId]);
+  }, [active, api, boardId, cardId, compact, itemKind, key, poll, requestedPage, showRequirements, specId]);
 
   if (!active) return null;
   const board = value && 'specs' in value ? value : undefined;
   const subject = value && 'items' in value ? value : undefined;
+  const sectionTitle = itemKind === 'criterion' ? 'Implementation details'
+    : itemKind === 'scenario' ? 'Verification details' : specId ? 'Recorded progress' : 'Board progress';
   const editScope = draftScope?.board_id === boardId && draftScope.spec_id === specId && draftScope.card_id === cardId
     ? subject ?? draftScope : undefined;
   if (compact && subject && !subject.latest_checkpoint && !subject.latest_completion_report
@@ -172,7 +196,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   };
   return <section aria-labelledby={heading} className="space-y-3 rounded-xl border border-gray-200 p-4 text-sm dark:border-gray-700">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h4 id={heading} ref={headingRef} tabIndex={-1} className="font-semibold">{specId ? 'Recorded progress' : 'Board progress'}</h4>
+      <h4 id={heading} ref={headingRef} tabIndex={-1} className="font-semibold">{sectionTitle}</h4>
       <div className="flex flex-wrap gap-2">
         {showRequirements && canRecord && !editScope && subject?.lifecycle === 'in_progress' && <button type="button"
           className="btn btn-primary text-xs" onClick={() => setDraftScope(subject)}>Record progress</button>}
@@ -194,18 +218,17 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
         {board && <p className="text-xs text-gray-600 dark:text-gray-400">
           Board revision {board.revision} · {board.total_specs} Specs in scope
         </p>}
-        <div className={`grid gap-3 ${subject?.verified && !coverageSummary ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+        {!itemKind && <div className={`grid gap-3 ${subject?.verified ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
           <ProgressMetric label={subject ? 'Reported implementation' : 'Implementation'} unit="criteria completed" value={value.implementation} />
-          {!coverageSummary && <ProgressMetric label={subject ? 'Scenario outcomes' : 'Validation'} unit="scenarios passed" value={value.validation} />}
-          {subject?.verified && <ProgressMetric label={coverageSummary ? 'Verification' : 'Accepted scenario evidence'}
-            unit="scenarios with accepted proof" value={subject.verified} />}
-        </div>
+          <ProgressMetric label={subject ? 'Scenario outcomes' : 'Validation'} unit="scenarios passed" value={value.validation} />
+          {subject?.verified && <ProgressMetric label="Accepted scenario evidence" unit="scenarios with accepted proof" value={subject.verified} />}
+        </div>}
         {subject?.latest_checkpoint && <Checkpoint checkpoint={subject.latest_checkpoint} />}
         {subject?.latest_completion_report && <CompletionReport report={subject.latest_completion_report} />}
-        {!compact && value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
+        {!compact && !itemKind && value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
           Blocking items {value.blocking_count}
         </p>}
-        {!compact && subject?.completion_gate && <CompletionGate gate={subject.completion_gate} />}
+        {!compact && !itemKind && subject?.completion_gate && <CompletionGate gate={subject.completion_gate} />}
         {showRequirements && <section aria-label="Requirement progress" className="space-y-2">
           <h4 className="font-semibold">Requirement progress</h4>
           {subject?.requirement_progress
@@ -227,26 +250,13 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
             </li>;
           })}
         </ul>}
-        {!compact && (subject?.items.length ?? 0) > 0 && <details open={requestedPage ? true : undefined}>
+        {itemKind && subject && (subject.items.length ? <ProgressItems items={subject.items} />
+          : <p className="text-xs text-gray-500 dark:text-gray-400">
+            {itemKind === 'criterion' ? 'No criteria in this Spec.' : 'No scenarios in this Spec.'}
+          </p>)}
+        {!itemKind && !compact && subject && subject.items.length > 0 && <details open={requestedPage ? true : undefined}>
           <summary className="cursor-pointer text-sm font-medium">Criteria and scenarios</summary>
-          <ul className="mt-2 divide-y divide-gray-200 dark:divide-gray-700">
-            {subject?.items.map(item => <li key={`${item.kind}:${item.id}`} className="break-words py-2">
-              <p className="font-medium">{item.label}</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">
-                {kindLabels[item.kind]} · {statusLabels[item.status]}{item.blocking && ' · Blocks completion'}
-              </p>
-              {item.reported_status && <p className="text-xs">
-                Reported {statusLabels[item.reported_status]}{item.reported_by && ` by ${item.reported_by}`}
-                {item.reported_at && ` · ${new Date(item.reported_at).toLocaleString()}`}
-              </p>}
-              {item.summary && <p className="whitespace-pre-wrap text-xs">{item.summary}</p>}
-              {item.kind === 'scenario' && <p className="text-xs">
-                {item.verification_status ? `Evidence ${item.verification_status}` : 'No accepted evidence'}
-                {item.verification_id && <code className="ml-2">{item.verification_id}</code>}
-              </p>}
-              {item.reason && <p className="text-xs">{item.reason}</p>}
-            </li>)}
-          </ul>
+          <ProgressItems items={subject.items} />
         </details>}
         {!compact && (requestedPage || value.next_cursor) && <div className="flex flex-wrap gap-2">
           {requestedPage && <button type="button" className="btn btn-secondary text-xs" onClick={() => showPage(undefined)}>

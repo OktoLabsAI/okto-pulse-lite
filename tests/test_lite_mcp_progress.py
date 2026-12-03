@@ -260,6 +260,19 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             ]
             assert view["verified"]["completed"] == 0
             assert next(item for item in view["items"] if item["id"] == "shared")["blocking"]
+            criteria_details = await rest_client.get(scope_path, params={"item_kind": "criterion", "limit": 1})
+            assert criteria_details.status_code == 200, criteria_details.text
+            criteria_page = criteria_details.json()
+            assert criteria_page["implementation"] == view["implementation"]
+            assert [item["kind"] for item in criteria_page["items"]] == ["criterion"]
+            assert criteria_page["next_cursor"]
+            scenarios_details = await rest_client.get(scope_path, params={"item_kind": "scenario"})
+            assert scenarios_details.status_code == 200, scenarios_details.text
+            assert [item["id"] for item in scenarios_details.json()["items"]] == ["shared"]
+            crossed = await rest_client.get(scope_path, params={
+                "item_kind": "scenario", "cursor": criteria_page["next_cursor"],
+            })
+            assert crossed.status_code == 409, crossed.text
             task_progress_params = {"card_id": "task", "include_requirements": True}
             task_progress = await rest_client.get(scope_path, params=task_progress_params)
             assert task_progress.status_code == 200, task_progress.text

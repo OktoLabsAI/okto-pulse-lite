@@ -48,25 +48,25 @@ afterEach(() => { cleanup(); vi.useRealTimers(); });
 const show = () => fireEvent.click(screen.getByRole('button', { name: 'Show details' }));
 const hide = () => fireEvent.click(screen.getByRole('button', { name: 'Hide details' }));
 const planning = { name: 'Planning coverage' };
-const implementation = { name: 'Reported implementation' };
+const implementation = { name: 'Implementation proof' };
 
 it('renders planning and recorded progress while graph observations are unavailable', async () => {
   render(<SpecCoveragePanel {...props} />);
   expect(await screen.findByRole('progressbar', planning)).toHaveAttribute('aria-valuenow', '1');
-  expect(await screen.findByRole('progressbar', { name: 'Verification' })).toHaveValue(100);
-  expect(screen.getByRole('progressbar', { name: 'Reported implementation' })).toHaveValue(75);
+  expect(await screen.findByRole('progressbar', { name: 'Verification proof' })).toHaveAttribute('aria-valuenow', '4');
+  expect(screen.getByRole('progressbar', implementation)).toHaveAttribute('aria-valuenow', '3');
   expect(screen.queryByText('0%')).not.toBeInTheDocument();
   expect(screen.getByText(/Graph details are temporarily unavailable/)).toBeVisible();
   expect(screen.getByText(/does not approve a gate/)).toBeVisible();
   expect(screen.queryByRole('tab')).not.toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Refresh progress' })).toBeVisible();
+  expect(screen.getByRole('button', { name: 'View Implementation proof details' })).toBeVisible();
   expect(api.getSpecCoverage.mock.calls[0][2]).toEqual({ graph_mode: 'summary', limit: 200, cursor: undefined });
 });
 
 it('renders recorded progress before a slow planning query completes', async () => {
   api.getSpecCoverage.mockReturnValue(new Promise(() => {}));
   render(<SpecCoveragePanel {...props} />);
-  expect(await screen.findByRole('progressbar', implementation)).toHaveValue(75);
+  expect(await screen.findByRole('progressbar', implementation)).toHaveAttribute('aria-valuenow', '3');
   expect(screen.getByRole('status', { name: 'Loading coverage…' })).toBeVisible();
   expect(within(screen.getByRole('region', { name: 'Delivery status' })).getByText('Delivered:')).toBeVisible();
 });
@@ -99,7 +99,7 @@ it('retains scoped previous planning on refresh timeout without presenting it as
   expect(screen.getByRole('progressbar', planning)).toBeVisible();
   expect(screen.getByText('Previous planning data')).toBeVisible();
   expect(screen.queryByText('Planning data is current')).not.toBeInTheDocument();
-  expect(await screen.findByRole('progressbar', implementation)).toHaveValue(75);
+  expect(await screen.findByRole('progressbar', implementation)).toHaveAttribute('aria-valuenow', '3');
 });
 
 it.each([401, 403, 404, 409])('clears planning rather than retaining unauthorized/changed data on %s', async status => {
@@ -226,7 +226,7 @@ it('links the failed verification and next action to the precise requirement row
 
 it('keeps no-summary access scoped and opens implementation only on demand', async () => {
   render(<SpecCoveragePanel {...props} canReadSummary={false} />);
-  expect(await screen.findByRole('progressbar', implementation)).toHaveValue(75);
+  expect(await screen.findByRole('progressbar', implementation)).toHaveAttribute('aria-valuenow', '3');
   expect(api.getSpecCoverage).not.toHaveBeenCalled(); expect(api.getDeliverySummary).not.toHaveBeenCalled();
   show(); expect(screen.getByText('Unified implementation checks')).toBeVisible();
 });

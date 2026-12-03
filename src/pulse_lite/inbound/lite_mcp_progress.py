@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass
 from datetime import timezone
 from hashlib import sha256
 import re
-from typing import Any
+from typing import Any, Literal
 
 from core.application.lite_scope_progress import AuthoredProgressScope, LiteCompletion, evaluate_completion
 from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
@@ -702,7 +702,7 @@ async def read_board_scope_progress(
 async def read_scope_progress(
     *, board_id: str, spec_id: str, card_id: str | None, actor: ActorContext,
     uow: CommunityUnitOfWork, cursor: str | None, limit: int, include_card_implementation: bool = False,
-    include_requirements: bool = False,
+    include_requirements: bool = False, item_kind: Literal["criterion", "scenario"] | None = None,
 ) -> dict:
     """Return the criterion and scenario facts used by the guide and completion."""
     await uow.begin_consistent_read()
@@ -793,7 +793,11 @@ async def read_scope_progress(
         )
         if card_id in checkpoints:
             payload["latest_checkpoint"] = progress_item(checkpoints[card_id], set(), detail=True)
-    snapshot_id = delivery_digest({"scope": payload, "items": items})
+    if item_kind is not None:
+        items = [item for item in items if item["kind"] == item_kind]
+    snapshot_id = delivery_digest({
+        "scope": payload, "items": items, **({"item_kind": item_kind} if item_kind is not None else {}),
+    })
     page, next_cursor = _page(items, snapshot_id, cursor, limit)
     return {**payload, "snapshot_id": snapshot_id, "items": page, "next_cursor": next_cursor}
 

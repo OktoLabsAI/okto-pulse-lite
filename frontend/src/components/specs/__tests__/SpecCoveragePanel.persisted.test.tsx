@@ -41,7 +41,12 @@ function sourceCoverage(): SpecCoverageResponse {
 beforeEach(() => {
   vi.resetAllMocks();
   api.getSpecCoverage.mockResolvedValue(sourceCoverage());
-  api.getScopeProgress.mockResolvedValue(recordedProgress());
+  api.getScopeProgress.mockImplementation((_board, _spec, options) => Promise.resolve({
+    ...recordedProgress(),
+    items: options.itemKind === 'criterion' ? [{ kind: 'criterion', id: 'c', label: 'Implement settings', status: 'done' }]
+      : options.itemKind === 'scenario' ? [{ kind: 'scenario', id: 's1', label: 'Verify settings', status: 'passed',
+        verification_status: 'passed', verification_id: 'receipt-1' }] : [],
+  }));
   const value = persistedProjection();
   value.summaries[0].implementation.percent = 88;
   value.summaries[0].implementation.satisfied = 8;
@@ -61,28 +66,37 @@ function recordedProgress(completed = 2) {
   };
 }
 
-function openImplementationDetails() {
-  fireEvent.click(screen.getByRole('button', { name: 'Show details' }));
-  fireEvent.click(screen.getByRole('tab', { name: 'Implementation' }));
-}
-
-it('uses the current recorded progress in Overview and the persisted proof in Implementation details', async () => {
+it('uses the original meter styles with the current progress totals and refreshes them when work is recorded', async () => {
   render(<SpecCoveragePanel boardId="b" specId="s" revision="1" onOpenSection={() => {}} />);
-  const progress = await screen.findByRole('region', { name: 'Recorded progress' });
-  const reported = await within(progress).findByRole('progressbar', { name: 'Reported implementation' });
-  expect(reported).toHaveValue(66);
-  expect(within(progress).getByRole('progressbar', { name: 'Verification' })).toHaveValue(50);
-  expect(screen.queryByText('Implementation proof')).not.toBeInTheDocument();
+  const implementation = await screen.findByRole('progressbar', { name: 'Implementation proof' });
+  const verification = await screen.findByRole('progressbar', { name: 'Verification proof' });
+  expect(implementation).toHaveAttribute('aria-valuenow', '2');
+  expect(verification).toHaveAttribute('aria-valuenow', '1');
+  expect(implementation).toHaveClass('h-2');
+  expect(verification).toHaveClass('h-2');
+  const tile = implementation.parentElement!;
+  expect(within(tile).getByText('66%')).toHaveClass('text-3xl');
+  expect(within(tile).queryByText('88%')).not.toBeInTheDocument();
   api.getScopeProgress.mockResolvedValue(recordedProgress(3));
   fireEvent(window, new Event(READINESS_CHANGED));
-  await waitFor(() => expect(within(progress).getByRole('progressbar', { name: 'Reported implementation' })).toHaveValue(100));
+  await waitFor(() => expect(within(tile).getByText('100%')).toBeVisible());
+});
 
+it('opens the corresponding planning, implementation, and verification details from each meter', async () => {
+  render(<SpecCoveragePanel boardId="b" specId="s" revision="1" onOpenSection={() => {}} />);
   expect(screen.queryByText('Delivery generation: generation-1')).not.toBeInTheDocument();
-  openImplementationDetails();
-  const implementation = await screen.findByText('Implementation proof');
-  await waitFor(() => expect(within(implementation.closest('div')!).getByText('88%')).toBeVisible());
-  const verification = screen.getByText('Verification proof');
-  expect(within(verification.closest('div')!).getByText('50%')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'View Planning coverage details' }));
+  expect(screen.getByRole('tab', { name: 'Planning', selected: true })).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Authoritative structural coverage' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'View Implementation proof details' }));
+  const implemented = screen.getByRole('tabpanel', { name: 'Implementation' });
+  expect(await within(implemented).findByText('Implement settings')).toBeVisible();
+  expect(within(implemented).getByText('Persisted coverage table')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'View Verification proof details' }));
+  const verified = screen.getByRole('tabpanel', { name: 'Verification' });
+  expect(await within(verified).findByText('Verify settings')).toBeVisible();
+  expect(within(verified).getByText('receipt-1')).toBeVisible();
+  expect(screen.queryByText('Implement settings')).not.toBeInTheDocument();
   expect(screen.getByText('Delivery data is current')).toBeVisible();
   expect(screen.getByText(/Graph details are temporarily unavailable/)).toBeVisible();
   const generation = await screen.findByText('Delivery generation: generation-1');
@@ -112,22 +126,20 @@ it('shows waiting without inventing zero before the first generation', async () 
   value.projection.generation_id = null;
   value.summaries = [];
   api.getPersistedReadinessProjection.mockResolvedValue(value);
+  api.getScopeProgress.mockReturnValue(new Promise(() => {}));
   render(<SpecCoveragePanel boardId="b" specId="s" revision="1" onOpenSection={() => {}} />);
-  openImplementationDetails();
   const implementation = await screen.findByText('Implementation proof');
-  await waitFor(() => expect(within(implementation.closest('div')!).getByText('Waiting for calculation')).toBeVisible());
+  expect(within(implementation.closest('div')!).getByText('Loading')).toBeVisible();
   const verification = screen.getByText('Verification proof');
-  expect(within(verification.closest('div')!).getByText('Waiting for calculation')).toBeVisible();
+  expect(within(verification.closest('div')!).getByText('Loading')).toBeVisible();
   expect(within(implementation.closest('div')!).queryByText('0%')).not.toBeInTheDocument();
 });
 
-it('labels a nonapplicable persisted phase separately from missing proof', async () => {
-  const value = persistedProjection();
-  value.summaries[0].implementation.status = 'not_applicable';
-  value.summaries[0].implementation.percent = null;
-  api.getPersistedReadinessProjection.mockResolvedValue(value);
+it('shows when an implementation scope has no criteria', async () => {
+  api.getScopeProgress.mockResolvedValue({
+    ...recordedProgress(), implementation: { completed: 0, total: 0, percent: 'unknown' },
+  });
   render(<SpecCoveragePanel boardId="b" specId="s" revision="1" onOpenSection={() => {}} />);
-  openImplementationDetails();
   const implementation = await screen.findByText('Implementation proof');
-  await waitFor(() => expect(within(implementation.closest('div')!).getByText('Not applicable')).toBeVisible());
+  await waitFor(() => expect(within(implementation.closest('div')!).getByText('No criteria')).toBeVisible());
 });

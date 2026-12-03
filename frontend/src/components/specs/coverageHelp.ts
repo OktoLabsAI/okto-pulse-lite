@@ -7,9 +7,10 @@ between requirements, rules, scenarios and tasks. A linked task or scenario does
 not prove that work was delivered or a check passed.
 
 **Delivery status** shows the application's recorded task groups: Delivered,
-In progress, Pending and Optional / Waived. **Reported implementation** counts
-completed criteria and **Verification** counts scenarios with current accepted
-proof. Both use the same recorded progress as the board cards. Coverage is
+In progress, Pending and Optional / Waived. **Implementation proof** counts
+criteria recorded as implemented and **Verification proof** counts scenarios
+with current accepted evidence. Both use the same recorded progress as the
+board cards. Coverage is
 informational; it does not approve the Spec or authorize completion. Open
 **Validation** for the Spec validation result.
 
@@ -38,9 +39,10 @@ reads the current facts; it does not initialize or repair graph storage.
 
 ## Details and refresh
 
-Use **Show details** for planning links, graph observations and technical
-evidence. The **Implementation** detail shows the separate repository evidence
-assessment. Opening details requests graph observations once.
+Select a summary card to open its details. **Planning** shows link coverage,
+**Implementation** shows the recorded criteria and repository evidence, and
+**Verification** shows scenario results and their accepted evidence. Opening
+details also requests graph observations once.
 **Hide details** makes no request. The **Refresh** button in the Spec modal
 refreshes the active Coverage mode and delivery reads. The Coverage summary does
 not poll or automatically retry graph requests. Refresh restarts pagination;
