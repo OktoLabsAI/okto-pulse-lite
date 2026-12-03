@@ -75,6 +75,7 @@ class ScopeProgressResponse(BaseModel):
     snapshot_id: str
     items: list[ScopeProgressItemView]
     card_implementation: dict[str, ScopeProgressMetric] | None = None
+    card_verification: dict[str, ScopeProgressMetric] | None = None
     requirement_progress: LiteRequirementProgress | None = None
     latest_checkpoint: dict | None = None
     latest_completion_report: dict | None = None

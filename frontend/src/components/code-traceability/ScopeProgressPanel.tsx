@@ -99,9 +99,9 @@ function CompletionReport({ report }: { report: NonNullable<ScopeProgress['lates
 }
 
 export function ScopeProgressPanel({ boardId, specId, cardId, revision, active = true, compact = false,
-  showRequirements = false, canRecord = false }: {
+  showRequirements = false, canRecord = false, coverageSummary = false }: {
   boardId: string; specId?: string; cardId?: string; revision?: number | string; active?: boolean; compact?: boolean;
-  showRequirements?: boolean; canRecord?: boolean;
+  showRequirements?: boolean; canRecord?: boolean; coverageSummary?: boolean;
 }) {
   const api = useDashboardApi();
   const heading = useId();
@@ -165,7 +165,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   const editScope = draftScope?.board_id === boardId && draftScope.spec_id === specId && draftScope.card_id === cardId
     ? subject ?? draftScope : undefined;
   if (compact && subject && !subject.latest_checkpoint && !subject.latest_completion_report
-    && subject.implementation.completed === 0 && subject.validation.completed === 0) return null;
+    && subject.implementation.total === 0 && subject.validation.total === 0) return null;
   const showPage = (nextPage: typeof page) => {
     headingRef.current?.focus();
     setPage(nextPage);
@@ -194,10 +194,11 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
         {board && <p className="text-xs text-gray-600 dark:text-gray-400">
           Board revision {board.revision} · {board.total_specs} Specs in scope
         </p>}
-        <div className={`grid gap-3 ${subject?.verified ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+        <div className={`grid gap-3 ${subject?.verified && !coverageSummary ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
           <ProgressMetric label={subject ? 'Reported implementation' : 'Implementation'} unit="criteria completed" value={value.implementation} />
-          <ProgressMetric label={subject ? 'Scenario outcomes' : 'Validation'} unit="scenarios passed" value={value.validation} />
-          {subject?.verified && <ProgressMetric label="Accepted scenario evidence" unit="verified passes" value={subject.verified} />}
+          {!coverageSummary && <ProgressMetric label={subject ? 'Scenario outcomes' : 'Validation'} unit="scenarios passed" value={value.validation} />}
+          {subject?.verified && <ProgressMetric label={coverageSummary ? 'Verification' : 'Accepted scenario evidence'}
+            unit="scenarios with accepted proof" value={subject.verified} />}
         </div>
         {subject?.latest_checkpoint && <Checkpoint checkpoint={subject.latest_checkpoint} />}
         {subject?.latest_completion_report && <CompletionReport report={subject.latest_completion_report} />}

@@ -248,6 +248,10 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert task_summaries.json()["card_implementation"] == {
                 "task": payload["next"]["metrics"]["implementation"],
             }
+            assert task_summaries.json()["card_verification"] == {
+                "task": payload["next"]["metrics"]["verified"], "test": shared.structuredContent["metrics"]["verified"],
+            }
+            assert task_summaries.json()["card_verification"]["task"] == {"completed": 0, "total": 1, "percent": 0}
             assert view["validation"] == spec.structuredContent["metrics"]["validation"]
             assert view["spec_revision"] == spec.structuredContent["spec_revision"]
             assert [(item["id"], item["status"]) for item in view["items"]] == [

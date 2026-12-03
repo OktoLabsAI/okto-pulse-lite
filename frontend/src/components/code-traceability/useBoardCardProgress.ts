@@ -2,18 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { READINESS_CHANGED } from '@/lib/readinessEvents';
 import { useDashboardApi } from '@/services/api';
 import type { CardSummary } from '@/types';
-import type { ScopeProgressMetric } from '@/types/scope-progress';
+import type { CardScopeProgress } from '@/types/scope-progress';
 
-export function useBoardReportedImplementation(boardId: string, cards: CardSummary[], enabled: boolean, revision: string) {
+export function useBoardCardProgress(boardId: string, cards: CardSummary[], enabled: boolean, revision: string) {
   const api = useDashboardApi();
   const apiRef = useRef(api);
   apiRef.current = api;
   const specs = useMemo(() => [...new Set(cards
-    .filter(card => !card.archived && (card.status === 'in_progress' || card.status === 'validation'))
+    .filter(card => !card.archived && card.status !== 'cancelled')
     .flatMap(card => card.spec_id ? [card.spec_id] : []))].sort(), [cards]);
   const key = JSON.stringify([boardId, specs, revision]);
   const [result, setResult] = useState<{
-    key: string; metrics: Map<string, { specId: string; metric: ScopeProgressMetric }>;
+    key: string; metrics: Map<string, { specId: string; progress: CardScopeProgress }>;
   }>();
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export function useBoardReportedImplementation(boardId: string, cards: CardSumma
     async function refresh() {
       if (loading || controller.signal.aborted || document.visibilityState !== 'visible') return;
       loading = true;
-      const metrics = new Map<string, { specId: string; metric: ScopeProgressMetric }>();
+      const metrics = new Map<string, { specId: string; progress: CardScopeProgress }>();
       let index = 0;
       async function worker() {
         while (!controller.signal.aborted && index < specs.length) {
@@ -36,8 +36,10 @@ export function useBoardReportedImplementation(boardId: string, cards: CardSumma
             const value = await apiRef.current.getScopeProgress(boardId, specId,
               { includeCardImplementation: true, limit: 1 }, controller.signal);
             if (value.board_id === boardId && value.spec_id === specId && value.card_id === null) {
-              for (const [id, metric] of Object.entries(value.card_implementation ?? {})) {
-                metrics.set(id, { specId, metric });
+              const implementation = value.card_implementation ?? {};
+              const verification = value.card_verification ?? {};
+              for (const id of new Set([...Object.keys(implementation), ...Object.keys(verification)])) {
+                metrics.set(id, { specId, progress: { implementation: implementation[id], verification: verification[id] } });
               }
             }
           } catch {
@@ -65,6 +67,7 @@ export function useBoardReportedImplementation(boardId: string, cards: CardSumma
   if (!enabled || result?.key !== key) return {};
   return Object.fromEntries(cards.flatMap(card => {
     const current = result.metrics.get(card.id);
-    return current && current.specId === card.spec_id ? [[card.id, current.metric] as const] : [];
+    return current && current.specId === card.spec_id && !card.archived && card.status !== 'cancelled'
+      ? [[card.id, current.progress] as const] : [];
   }));
 }

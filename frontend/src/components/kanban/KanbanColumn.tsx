@@ -79,7 +79,7 @@ const CARD_TYPE_TOGGLES = [
 
 export interface KanbanColumnProps {
   deliveryReadiness?: Record<string, DeliveryReadinessState>;
-  reportedImplementation?: Record<string, import('@/types/scope-progress').ScopeProgressMetric>;
+  cardProgress?: Record<string, import('@/types/scope-progress').CardScopeProgress>;
   status: CardStatus;
   cards: CardSummary[];
   countCards?: CardSummary[];
@@ -126,7 +126,7 @@ export function KanbanColumn({
   footer,
   cognitiveBadges,
   deliveryReadiness,
-  reportedImplementation,
+  cardProgress,
 }: KanbanColumnProps) {
   const { setNodeRef, isOver } = useDroppable({
     id: status,
@@ -240,7 +240,7 @@ export function KanbanColumn({
                 onClick={onCardClick}
                 nameMap={nameMap}
                 deliveryReadiness={deliveryReadiness?.[card.id]}
-                reportedImplementation={reportedImplementation?.[card.id]}
+                progress={cardProgress?.[card.id]}
                 canDrag={canDragCard?.(card) ?? true}
                 cognitiveBadge={
                   sourceRef ? cognitiveBadges?.[sourceRef] : undefined

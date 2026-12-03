@@ -759,16 +759,20 @@ async def read_scope_progress(
         "completion_gate": _scope_progress_gate(target, completion, target.revision) if completion is not None else None,
     }
     if include_card_implementation and card_id is None and scope is not None:
-        counts = {}
+        implementation_counts: dict[str, tuple[int, int]] = {}
+        verification_counts: dict[str, tuple[int, int]] = {}
         for item in progress.items:
-            if item.kind != "criterion":
-                continue
-            for owner in scope.criteria[item.id].card_ids:
+            if item.kind == "criterion":
+                counts, subjects, satisfied = implementation_counts, scope.criteria, item.status == "done"
+            else:
+                counts, subjects, satisfied = verification_counts, scope.scenarios, item.verified
+            for owner in subjects[item.id].card_ids & scope.card_ids:
                 completed, total = counts.get(owner, (0, 0))
-                counts[owner] = (completed + (item.status == "done"), total + 1)
-        payload["card_implementation"] = {
-            owner: _metric(ProgressMetric(completed, total)) for owner, (completed, total) in counts.items()
-        }
+                counts[owner] = (completed + satisfied, total + 1)
+        for field, counts in (("card_implementation", implementation_counts), ("card_verification", verification_counts)):
+            payload[field] = {
+                owner: _metric(ProgressMetric(completed, total)) for owner, (completed, total) in counts.items()
+            }
     if include_requirements and card_id and scope is not None and all(
         decide_authorization(actor, PermissionRequirement(flag, entity="spec", state=entity_state(spec)),
                              permissions=permissions).allowed for flag in _PLAN_READ_PERMISSIONS

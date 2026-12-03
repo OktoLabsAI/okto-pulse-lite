@@ -256,15 +256,11 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
         <p key={group.id}>{groupLabels[group.id]}: <strong>{group.count ?? 'Unknown'}</strong></p>)}</div>
         {!deliveryStatus.complete && <p role="status" className="mt-2 text-xs">Delivery status {deliveryStatus.projection.freshness === 'updating' ? 'is updating' : 'is not yet confirmed'}.</p>}</>}
     </section>}
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className={`grid gap-3 ${canReadSummary && canReadImplementation ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' : ''}`}>
       {canReadSummary && <Meter label="Planning coverage" value={planningValue}
-        emptyLabel={state.loading ? 'Loading' : 'Unavailable'} description="Requirement, scenario and task links. This is not delivery proof." />}
-      {canReadImplementation && <><Meter label="Implementation proof" value={persistedRatio(proof?.implementation)}
-        emptyLabel={proofEmpty} zeroLabel="Not applicable" description="Repository evidence bound to applicable requirements." />
-      <Meter label="Verification proof" value={persistedRatio(proof?.verification)} emptyLabel={proofEmpty}
-        zeroLabel="Not applicable" description="Accepted verification bound to the delivered implementation." /></>}
+        emptyLabel={state.loading ? 'Loading' : 'Unavailable'} description="Requirement, scenario and task links." />}
+      {canReadImplementation && <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} coverageSummary />}
     </div>
-    {canReadImplementation && <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} />}
     {canReadSummary && <div aria-label="Planning freshness" className="text-xs">
       {state.loading && !data && <PulseLoader label="Loading coverage…" size="sm" />}
       {data && <p role="status">{state.previous ? 'Previous planning data' : 'Planning data is current'}{state.loading ? ' · Updating' : ''}</p>}
@@ -281,7 +277,7 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       {pageError && <p role="alert">{pageError.message}</p>}
     </div>}
     {canReadImplementation && rows.length > 0 && <section aria-label="Requirement delivery matrix">
-      <h4 className="mb-2 font-semibold">Implementation and verification by requirement</h4>
+      <h4 className="mb-2 font-semibold">Technical evidence by requirement</h4>
       {freshness !== 'current' && <p className="mb-2 text-xs">Previous assessment · these rows do not confirm current delivery.</p>}
       <table className="w-full table-fixed text-left text-xs max-sm:block">
         <thead className="max-sm:sr-only"><tr>{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'].map(label =>
@@ -311,6 +307,12 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       <AccessibleTabList idBase={tabId} ariaLabel="Coverage details" variant="secondary"
         items={availableViews.map(([id, label]) => ({ id, label }))} value={activeView} onValueChange={setView} />
       {canReadImplementation && activeView === 'implementation' && <AccessibleTabPanel idBase={tabId} tabId="implementation" value={activeView}>
+        <div className="mb-4 grid gap-3 sm:grid-cols-2">
+          <Meter label="Implementation proof" value={persistedRatio(proof?.implementation)}
+            emptyLabel={proofEmpty} zeroLabel="Not applicable" description="Repository evidence bound to applicable requirements." />
+          <Meter label="Verification proof" value={persistedRatio(proof?.verification)} emptyLabel={proofEmpty}
+            zeroLabel="Not applicable" description="Accepted verification bound to the delivered implementation." />
+        </div>
         <DeliveryEvidenceDetails boardId={boardId} specId={specId} revision={readRevision} canManageTaskRequirements={canManageTaskRequirements}
           externalRead={{ projection: projection && freshness ? { ...projection, projection: { ...projection.projection, freshness } } : undefined,
             loading: readiness.loading, error: readiness.error || pageError?.message, onChanged: () => setLocalRevision(value => value + 1) }}

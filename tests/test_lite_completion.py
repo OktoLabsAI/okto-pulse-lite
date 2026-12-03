@@ -1023,6 +1023,10 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert verified["next"]["work"]["scenarios"][0]["verification_id"] == evidence_id
             with_proof = await rest.get("/boards/work/specs/spec/scope-progress", params={"card_id": "task"})
             assert with_proof.json()["verified"]["completed"] == 1
+            board_progress = await rest.get("/boards/work/specs/spec/scope-progress",
+                                            params={"include_card_implementation": True, "limit": 1})
+            assert board_progress.status_code == 200, board_progress.text
+            assert board_progress.json()["card_verification"]["task"] == with_proof.json()["verified"]
             assert next(item for item in with_proof.json()["items"] if item["id"] == "scenario")["verification_id"] == evidence_id
             await report("task", "task", "later-change", summary="Adjusted validation message.", checkpoint=checkpoint)
             await move("card", "task", failure="scenario_evidence_required")

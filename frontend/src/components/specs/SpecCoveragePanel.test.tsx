@@ -6,7 +6,8 @@ import { persistedProjection } from '@/components/code-traceability/__tests__/re
 import { deliverySummary } from '@/components/code-traceability/__tests__/deliverySummaryFixture';
 import { coverageHelp } from './coverageHelp';
 import { HELP_SECTION_IDS, CONTEXTUAL_HELP_EVENT } from '@/components/help/contextualHelp';
-const api = vi.hoisted(() => ({ getSpecCoverage: vi.fn(), getPersistedReadinessProjection: vi.fn(), getDeliverySummary: vi.fn() }));
+const api = vi.hoisted(() => ({ getSpecCoverage: vi.fn(), getScopeProgress: vi.fn(),
+  getPersistedReadinessProjection: vi.fn(), getDeliverySummary: vi.fn() }));
 vi.mock('@/services/api', () => ({ useDashboardApi: () => api }));
 vi.mock('@/components/code-traceability/DeliveryEvidencePanel', () => ({
   DeliveryEvidenceDetails: ({ focusExceptionId }: { focusExceptionId?: string }) => <div>Unified implementation checks{focusExceptionId && <span>Exception: {focusExceptionId}</span>}</div>,
@@ -30,6 +31,12 @@ const props = { boardId: 'b', specId: 's', edition: 1, revision: '1', onOpenSect
 beforeEach(() => {
   vi.resetAllMocks();
   api.getSpecCoverage.mockImplementation((_board, spec) => Promise.resolve(source(spec)));
+  api.getScopeProgress.mockImplementation((board, spec) => Promise.resolve({
+    board_id: board, spec_id: spec, card_id: null, spec_revision: 1, lifecycle: 'in_progress',
+    implementation: { completed: 3, total: 4, percent: 75 },
+    validation: { completed: 4, total: 4, percent: 100 }, verified: { completed: 4, total: 4, percent: 100 },
+    blocking_count: 0, items: [], next_cursor: null,
+  }));
   api.getPersistedReadinessProjection.mockImplementation((board, spec) => {
     const p = persistedProjection(); p.scope.board_id = board; p.scope.spec_id = spec; return Promise.resolve(p);
   });
@@ -40,24 +47,26 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 const show = () => fireEvent.click(screen.getByRole('button', { name: 'Show details' }));
 const hide = () => fireEvent.click(screen.getByRole('button', { name: 'Hide details' }));
+const planning = { name: 'Planning coverage' };
+const implementation = { name: 'Reported implementation' };
 
-it('renders independent planning and persisted proof while optional graph observations are unavailable', async () => {
+it('renders planning and recorded progress while graph observations are unavailable', async () => {
   render(<SpecCoveragePanel {...props} />);
-  expect(await screen.findByText('67%')).toBeVisible();
-  expect(screen.getByText('100%')).toBeVisible();
-  expect(screen.getByText('75%')).toBeVisible();
+  expect(await screen.findByRole('progressbar', planning)).toHaveAttribute('aria-valuenow', '1');
+  expect(await screen.findByRole('progressbar', { name: 'Verification' })).toHaveValue(100);
+  expect(screen.getByRole('progressbar', { name: 'Reported implementation' })).toHaveValue(75);
   expect(screen.queryByText('0%')).not.toBeInTheDocument();
   expect(screen.getByText(/Graph details are temporarily unavailable/)).toBeVisible();
   expect(screen.getByText(/does not approve a gate/)).toBeVisible();
   expect(screen.queryByRole('tab')).not.toBeInTheDocument();
-  expect(screen.queryByRole('button', { name: /reload|refresh/i })).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Refresh progress' })).toBeVisible();
   expect(api.getSpecCoverage.mock.calls[0][2]).toEqual({ graph_mode: 'summary', limit: 200, cursor: undefined });
 });
 
-it('renders delivery proof before a slow planning query completes', async () => {
+it('renders recorded progress before a slow planning query completes', async () => {
   api.getSpecCoverage.mockReturnValue(new Promise(() => {}));
   render(<SpecCoveragePanel {...props} />);
-  expect(await screen.findByText('75%')).toBeVisible();
+  expect(await screen.findByRole('progressbar', implementation)).toHaveValue(75);
   expect(screen.getByRole('status', { name: 'Loading coverage…' })).toBeVisible();
   expect(within(screen.getByRole('region', { name: 'Delivery status' })).getByText('Delivered:')).toBeVisible();
 });
@@ -65,7 +74,7 @@ it('renders delivery proof before a slow planning query completes', async () => 
 it('loads one detail observation per opening, never on hide, and resets the cursor across modes', async () => {
   api.getSpecCoverage.mockResolvedValue(source('s', 1, 'first', 'opaque'));
   const view = render(<SpecCoveragePanel {...props} />);
-  await screen.findByText('67%'); show();
+  await screen.findByRole('progressbar', planning); show();
   await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
   expect(api.getSpecCoverage.mock.calls[1][2]).toEqual({ graph_mode: 'detail', limit: 200, cursor: undefined });
   hide(); expect(api.getSpecCoverage).toHaveBeenCalledTimes(2);
@@ -83,23 +92,23 @@ it('loads one detail observation per opening, never on hide, and resets the curs
 
 it('retains scoped previous planning on refresh timeout without presenting it as current', async () => {
   const view = render(<SpecCoveragePanel {...props} />);
-  await screen.findByText('67%');
+  await screen.findByRole('progressbar', planning);
   api.getSpecCoverage.mockRejectedValue(new AuthenticatedFetchError({ status: 504, message: 'timeout' }));
   view.rerender(<SpecCoveragePanel {...props} revision="2" />);
   expect(await screen.findByText(/Coverage took too long/)).toBeVisible();
-  expect(screen.getByText('67%')).toBeVisible();
+  expect(screen.getByRole('progressbar', planning)).toBeVisible();
   expect(screen.getByText('Previous planning data')).toBeVisible();
   expect(screen.queryByText('Planning data is current')).not.toBeInTheDocument();
-  expect(screen.getByText('75%')).toBeVisible();
+  expect(await screen.findByRole('progressbar', implementation)).toHaveValue(75);
 });
 
 it.each([401, 403, 404, 409])('clears planning rather than retaining unauthorized/changed data on %s', async status => {
   const view = render(<SpecCoveragePanel {...props} />);
-  await screen.findByText('67%');
+  await screen.findByRole('progressbar', planning);
   api.getSpecCoverage.mockRejectedValue(new AuthenticatedFetchError({ status, message: 'changed' }));
   view.rerender(<SpecCoveragePanel {...props} revision="2" />);
   await screen.findByRole('alert');
-  expect(screen.queryByText('67%')).not.toBeInTheDocument();
+  expect(screen.queryByRole('progressbar', planning)).not.toBeInTheDocument();
   expect(screen.queryByText('Previous planning data')).not.toBeInTheDocument();
 });
 
@@ -119,9 +128,9 @@ it.each(['board', 'spec', 'edition', 'permission'])('aborts and clears old respo
 });
 
 it('blocks and discards observations while Board access is being rechecked', async () => {
-  const view = render(<SpecCoveragePanel {...props} />); await screen.findByText('75%');
+  const view = render(<SpecCoveragePanel {...props} />); await screen.findByRole('progressbar', implementation);
   view.rerender(<SpecCoveragePanel {...props} accessPending />);
-  expect(screen.queryByText('75%')).not.toBeInTheDocument();
+  expect(screen.queryByRole('progressbar', implementation)).not.toBeInTheDocument();
   expect(screen.getByRole('status', { name: 'Checking Coverage access…' })).toBeVisible();
   expect((api.getPersistedReadinessProjection.mock.calls[0][3] as AbortSignal).aborted).toBe(true);
 });
@@ -133,7 +142,7 @@ it('waits for initial modal synchronization without resetting an active Details 
   expect(api.getPersistedReadinessProjection).not.toHaveBeenCalled();
   expect(api.getDeliverySummary).not.toHaveBeenCalled();
   view.rerender(<SpecCoveragePanel {...props} revision="2" />);
-  await screen.findByText('67%');
+  await screen.findByRole('progressbar', planning);
   expect(api.getSpecCoverage).toHaveBeenCalledOnce();
   show(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
   view.rerender(<SpecCoveragePanel {...props} revision="2" initialReadPending />);
@@ -168,7 +177,7 @@ it('puts unresolved requirements first and keeps full long requirement text avai
 it('paginates only the current detail observation and rejects a changed source page', async () => {
   api.getSpecCoverage.mockResolvedValueOnce(source()).mockResolvedValueOnce(source('s', 1, 'first', 'cursor'))
     .mockResolvedValueOnce({ ...source('s', 1, 'foreign'), projection_freshness: { ...source().projection_freshness, source_checkpoint: 'changed' } });
-  render(<SpecCoveragePanel {...props} />); await screen.findByText('67%'); show();
+  render(<SpecCoveragePanel {...props} />); await screen.findByRole('progressbar', planning); show();
   fireEvent.click(screen.getByText('Technical diagnostics'));
   fireEvent.click(await screen.findByRole('button', { name: 'Load more diagnostics' }));
   expect(await screen.findByText(/source or graph changed/)).toBeVisible();
@@ -192,13 +201,13 @@ it('does not poll or retry unavailable or updating summary facts', async () => {
 it('retains the detailed Implementation view and exact exception navigation only when authorized', async () => {
   const view = render(<SpecCoveragePanel {...props} focusExceptionId="waiver" />);
   expect(await screen.findByText('Exception: waiver')).toBeVisible();
-  await screen.findByText('67%');
+  await screen.findByRole('progressbar', planning);
   expect(api.getSpecCoverage.mock.calls[0][2].graph_mode).toBe('detail');
   hide(); expect(api.getSpecCoverage).toHaveBeenCalledOnce();
   expect(screen.queryByText('Exception: waiver')).not.toBeInTheDocument();
   await act(async () => view.rerender(<SpecCoveragePanel {...props} focusExceptionId="waiver" canReadImplementation={false} />));
   expect(screen.queryByText('Exception: waiver')).not.toBeInTheDocument();
-  expect(screen.queryByText('75%')).not.toBeInTheDocument();
+  expect(screen.queryByRole('progressbar', implementation)).not.toBeInTheDocument();
 });
 
 it('links the failed verification and next action to the precise requirement row', async () => {
@@ -217,7 +226,7 @@ it('links the failed verification and next action to the precise requirement row
 
 it('keeps no-summary access scoped and opens implementation only on demand', async () => {
   render(<SpecCoveragePanel {...props} canReadSummary={false} />);
-  expect(await screen.findByText('75%')).toBeVisible();
+  expect(await screen.findByRole('progressbar', implementation)).toHaveValue(75);
   expect(api.getSpecCoverage).not.toHaveBeenCalled(); expect(api.getDeliverySummary).not.toHaveBeenCalled();
   show(); expect(screen.getByText('Unified implementation checks')).toBeVisible();
 });
@@ -225,7 +234,7 @@ it('keeps no-summary access scoped and opens implementation only on demand', asy
 it('routes contextual help to the registered central English guide', async () => {
   const listener = vi.fn(); window.addEventListener(CONTEXTUAL_HELP_EVENT, listener);
   render(<SpecCoveragePanel {...props} />);
-  await screen.findByText('67%');
+  await screen.findByRole('progressbar', planning);
   fireEvent.click(screen.getByRole('button', { name: 'How Coverage works' }));
   expect(listener.mock.calls[0][0].detail.sectionId).toBe('spec-coverage');
   expect(HELP_SECTION_IDS).toContain('spec-coverage');

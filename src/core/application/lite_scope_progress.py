@@ -78,10 +78,7 @@ class AuthoredProgressScope:
                 reported_at=observed.reported_at, summary=observed.summary,
                 verification_status=observed.verification_status, verification_id=observed.verification_id,
             ))
-        verified = sum(
-            item.kind == "scenario" and item.status == "passed" and item.verification_status == "passed"
-            for item in items
-        )
+        verified = sum(item.verified for item in items)
         return replace(projected, items=tuple(items), verified=ProgressMetric(verified, projected.validation.total))
 
 

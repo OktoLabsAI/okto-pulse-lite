@@ -6,6 +6,7 @@
 import type { ReactNode } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { READINESS_CHANGED } from '@/lib/readinessEvents';
 import type { CardStatus, CardSummary } from '@/types';
 
 vi.mock('@/hooks/useWorkspaceRevisions', () => ({ useWorkspaceRevisions: () => 'current' }));
@@ -198,16 +199,26 @@ describe('KanbanBoard DnD execution report — impact evidence (TS-16)', () => {
     mocks.getScopeProgress.mockReset();
   });
 
-  it('shows reported criterion progress on the Task without requiring a technical readiness calculation', async () => {
+  it('shows both Task progress bars and refreshes accepted verification independently', async () => {
     mocks.card.spec_id = 'spec-1';
     mocks.getScopeProgress.mockResolvedValue({
       board_id: 'board-1', spec_id: 'spec-1', card_id: null,
       card_implementation: { [mocks.card.id]: { completed: 2, total: 3, percent: 66 } },
+      card_verification: { [mocks.card.id]: { completed: 0, total: 2, percent: 0 } },
     });
     render(<KanbanBoard boardId="board-1" />);
-    expect(await screen.findByText('Reported implementation · 66% (2/3 criteria)')).toBeVisible();
+    expect(await screen.findByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '66');
+    expect(screen.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '0');
     expect(mocks.getScopeProgress).toHaveBeenCalledWith('board-1', 'spec-1',
       { includeCardImplementation: true, limit: 1 }, expect.any(AbortSignal));
+    mocks.getScopeProgress.mockResolvedValue({
+      board_id: 'board-1', spec_id: 'spec-1', card_id: null,
+      card_implementation: { [mocks.card.id]: { completed: 2, total: 3, percent: 66 } },
+      card_verification: { [mocks.card.id]: { completed: 1, total: 2, percent: 50 } },
+    });
+    fireEvent(window, new Event(READINESS_CHANGED));
+    await waitFor(() => expect(screen.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '50'));
+    expect(screen.getByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '66');
   });
 
   it.each(['normal', 'bug', 'test'])('routes a Spec %s drop to the single human Delivery form', async (cardType) => {

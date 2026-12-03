@@ -1,7 +1,7 @@
 export const deliveryProgressHelp = `
 ## Task progress — What changed and what remains
 
-The board shows **Reported implementation** for active work with completed criteria. Open a task's **Delivery** tab to read its latest checkpoint, the files it affected and what remains. Choose **Record progress**, describe what changed and what remains, and update the affected criteria before choosing **Save progress**. The same criterion results drive the percentages and the implementation column of the requirement list. Verification shows accepted evidence from the linked scenarios. The application creates the audit receipt automatically. You never need to obtain, select or enter a receipt, technical target, impact classification or assessment score.
+The board cards and the Spec's **Coverage** tab use the same recorded progress. **Implementation** counts completed criteria. **Verification** counts linked scenarios with current accepted evidence. Open a task's **Delivery** tab to read its latest checkpoint, the files it affected and what remains. Choose **Record progress**, describe what changed and what remains, and update the affected criteria before choosing **Save progress**. The same criterion results drive the percentages and the implementation column of the requirement list. The application creates the audit receipt automatically. You never need to obtain, select or enter a receipt, technical target, impact classification or assessment score.
 
 ### Submit a delivery
 

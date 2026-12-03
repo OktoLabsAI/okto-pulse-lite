@@ -74,6 +74,10 @@ class ScopeProgressItem:
     verification_status: str | None = None
     verification_id: str | None = None
 
+    @property
+    def verified(self) -> bool:
+        return self.kind == "scenario" and self.status == "passed" and self.verification_status == "passed"
+
 
 @dataclass(frozen=True, slots=True)
 class ScopeProgress:

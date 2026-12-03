@@ -8,7 +8,7 @@ import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import { Bug, FlaskConical, Calendar, GripVertical, FileText, AlertCircle, Check, ShieldCheck, ShieldX } from 'lucide-react';
 import type { CardSummary } from '@/types';
-import type { ScopeProgressMetric } from '@/types/scope-progress';
+import type { CardScopeProgress, ScopeProgressMetric } from '@/types/scope-progress';
 import { PRIORITY_COLORS, PRIORITY_LABELS, BUG_SEVERITY_LABELS, BUG_SEVERITY_COLORS } from '@/types';
 import type { KGCognitivePendingBadgeView } from '@/services/kg-health-api';
 import { CognitivePendingBadge } from '@/components/knowledge/CognitivePendingBadge';
@@ -18,7 +18,7 @@ import { useDashboardStore } from '@/store/dashboard';
 
 interface KanbanCardProps {
   deliveryReadiness?: DeliveryReadinessState;
-  reportedImplementation?: ScopeProgressMetric;
+  progress?: CardScopeProgress;
   card: CardSummary;
   onClick: (cardId: string) => void;
   nameMap: Record<string, string>;
@@ -43,7 +43,25 @@ function validationPassed(validation: NonNullable<CardSummary['validations']>[nu
   return validation.outcome === 'success';
 }
 
-export function KanbanCard({ card, onClick, nameMap, canDrag = true, cognitiveBadge, deliveryReadiness, reportedImplementation }: KanbanCardProps) {
+function CardProgressBar({ phase, metric }: { phase: 'Implementation' | 'Verification'; metric?: ScopeProgressMetric }) {
+  const percent = metric?.percent;
+  const unit = phase === 'Implementation' ? 'criteria completed' : 'scenarios verified';
+  const explanation = metric?.total ? `${metric.completed} of ${metric.total} ${unit}` : undefined;
+  return <div className="min-w-0" title={explanation}>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-1 text-[10px] font-medium text-gray-600 dark:text-gray-300">
+      <span>{phase}</span>
+      <span className="font-semibold tabular-nums">{typeof percent === 'number' ? `${percent}%` : '—'}</span>
+    </div>
+    {typeof percent === 'number' && <div role="progressbar" aria-label={phase} aria-valuemin={0} aria-valuemax={100}
+      aria-valuenow={percent} aria-valuetext={explanation ? `${percent}%, ${explanation}` : `${percent}%`}
+      className="mt-1 h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
+      <div className={`h-full rounded-full ${phase === 'Implementation' ? 'bg-sky-500' : 'bg-emerald-500'}`}
+        style={{ width: `${percent}%` }} />
+    </div>}
+  </div>;
+}
+
+export function KanbanCard({ card, onClick, nameMap, canDrag = true, cognitiveBadge, deliveryReadiness, progress }: KanbanCardProps) {
   const openCardModal = useDashboardStore(state => state.openCardModal);
   const canMove = canDrag && !card.archived;
   const {
@@ -56,8 +74,6 @@ export function KanbanCard({ card, onClick, nameMap, canDrag = true, cognitiveBa
     isDragging,
   } = useSortable({ id: card.id, disabled: !canMove });
 
-  const showReportedImplementation = reportedImplementation && reportedImplementation.completed > 0
-    && typeof reportedImplementation.percent === 'number';
   const isBug = card.card_type === 'bug';
   const isTest = card.card_type === 'test';
   const isInValidation = card.status === 'validation';
@@ -209,15 +225,11 @@ export function KanbanCard({ card, onClick, nameMap, canDrag = true, cognitiveBa
             </div>
           ) : null}
 
-          {showReportedImplementation && (
-            <p className="mt-2 text-xs font-medium text-sky-800 dark:text-sky-300">
-              Reported implementation · {reportedImplementation.percent}% ({reportedImplementation.completed}/{reportedImplementation.total} criteria)
-            </p>
-          )}
-          {showReportedImplementation && deliveryReadiness && <p className="mt-2 text-[10px] font-semibold text-gray-600 dark:text-gray-300">
-            Delivery evidence
-          </p>}
-          {deliveryReadiness && <DeliveryReadinessView {...deliveryReadiness} compact onInspect={() => openCardModal(card.id, { tab: 'delivery', focusDiagnosis: true })} />}
+          {progress ? <section aria-label="Delivery progress" className={`mt-2 grid gap-2 ${isTest ? '' : 'grid-cols-2'}`}>
+            {!isTest && <CardProgressBar phase="Implementation" metric={progress.implementation} />}
+            <CardProgressBar phase="Verification" metric={progress.verification} />
+          </section> : deliveryReadiness && <DeliveryReadinessView {...deliveryReadiness} compact
+            onInspect={() => openCardModal(card.id, { tab: 'delivery', focusDiagnosis: true })} />}
           {/* Test card: scenario count */}
           {isTest && card.test_scenario_ids && card.test_scenario_ids.length > 0 && (
             <div className="flex gap-1 mt-1.5">

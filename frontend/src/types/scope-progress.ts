@@ -4,6 +4,11 @@ export interface ScopeProgressMetric {
   percent: number | 'unknown';
 }
 
+export interface CardScopeProgress {
+  implementation?: ScopeProgressMetric;
+  verification?: ScopeProgressMetric;
+}
+
 export interface ScopeProgressItem {
   kind: 'criterion' | 'scenario' | 'scope';
   id: string;
@@ -91,6 +96,7 @@ export interface ScopeProgress {
   items: ScopeProgressItem[];
   next_cursor: string | null;
   card_implementation?: Record<string, ScopeProgressMetric> | null;
+  card_verification?: Record<string, ScopeProgressMetric> | null;
   requirement_progress?: { items: ScopeRequirementProgressItem[]; truncated: boolean } | null;
 }
 
