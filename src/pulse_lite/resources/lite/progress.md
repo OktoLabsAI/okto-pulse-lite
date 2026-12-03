@@ -49,7 +49,11 @@ scope is unknown or no source is registered, use `"unknown"` and list known
 files. For a clean commit with a registered source, supply `source_ref`,
 `declared_revision`, `workspace_state: "clean"` and
 `recoverability: "declared_commit"`. Otherwise, state where to recover the
-workspace, patch or branch in `remaining`. If there is no remaining work,
+workspace, patch or branch in `remaining`. For a clean external repository
+without a registered source, use `material_change: "unknown"` and
+`source_state: {"workspace_state":"clean","recoverability":"external_workspace"}`.
+Put the repository path, branch and actual Git commit in `remaining` so the
+next agent can recover it. Omit `source_ref` and `declared_revision` in this case. If there is no remaining work,
 say so explicitly. For criterion results, use `done`, `pending` or `blocked`.
 
 ## Verify scenarios on the Spec
@@ -69,11 +73,40 @@ registered manifest, or `verification.inline_replay`. For a product outside
 Pulse, the latter takes `{"runner_ref":"installed-runner","revision":"full-commit-sha"}`
 using a runner from the scenario's `external_runners`. Use its `runner_ref`
 and the current product commit. Commands are configured on the installation. When the runner is missing, report the scenario as blocked
-and name the runner or environment needed. For the local Pulse API, the
+and name the runner or environment needed. For an external project, the
+installation operator registers a scoped runner with `pulse-lite test-runner`
+using the board, Spec, scenario, source and a tracked
+`file.py::TestCase.test_method` selector. The test must assert the scenario's
+expected outcomes and open files from the checked-out revision. A screenshot
+or a successful standalone script can support the checkpoint. To obtain a
+receipt, run the registered test through the reporting call. Use the full
+commit ID from `git rev-parse HEAD`. Consult `pulse_next` on the Spec for
+other eligible work while an external prerequisite is blocked. For the local Pulse API, the
 inline replay accepts `description` and `steps`. Each step takes `name`,
 a local API `path`, `expected_status`, and `assertions` with `name`,
 `kind` (`json_equals` with a JSON field `path`, or `body_contains`) and
 `expected`.
+
+Example for a registered external automated test. Replace the runner and
+commit with values from the current scenario and repository.
+
+```json pulse_report_progress
+{
+  "board_id": "board-a",
+  "card_id": "task-a",
+  "expected_revision": 8,
+  "expected_spec_revision": 12,
+  "request_id": "task-a-replay-1",
+  "scenario_results": [{
+    "scenario_id": "scenario-a",
+    "validated_revision": 12,
+    "status": "passed",
+    "verification": {"inline_replay": {
+      "runner_ref": "items-save", "revision": "0123456789abcdef0123456789abcdef01234567"
+    }}
+  }]
+}
+```
 
 Here is a complete example for an `inspection` scenario. Replace the sample
 timestamps, hashes, references and observations with real findings from the

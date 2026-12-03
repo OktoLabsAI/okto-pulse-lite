@@ -69,6 +69,11 @@ def test_all_guide_requests_match_public_tool_schemas():
         for name, payload in requests:
             if name == "pulse_transition":
                 transition_validator.validate(payload)
+            elif name == "checklist_item":
+                validation = next(branch["properties"]["validation"] for branch in transition["oneOf"]
+                                  if "validation" in branch["properties"])
+                checklist = validation["properties"]["checklist"]
+                transition_validator.evolve(schema=checklist["items"]).validate(payload)
             elif name.startswith("pulse_"):
                 Draft202012Validator(_schema(name, "input")).validate(payload)
             else:

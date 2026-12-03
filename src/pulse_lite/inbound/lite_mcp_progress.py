@@ -1011,7 +1011,7 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             "While in progress, send summary and checkpoint after a meaningful change and before pausing, handing off or completing. "
             "Include checkpoint.remaining with the blocker or next step, source_state with recovery details, "
             "and impact_delta.files with repo-relative paths and what changed in each. "
-            "When no source is registered, use external_workspace or unknown and state how to find the work in remaining."
+            "For an unregistered Git repository, use material_change=unknown and recoverability=external_workspace, with the actual clean/dirty workspace_state. Put the path, branch and commit in remaining. Omit source_ref and declared_revision."
         ),
         "implementation": (
             "Before editing code, use pulse_transition to start, resume or reopen the Task as allowed. "
@@ -1023,6 +1023,9 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             "Report each linked Spec scenario in scenario_results. Use expected_spec_revision for validated_revision. "
             "Save material changes before verifying. Use verification for proof: an automated_test takes inline_replay or manifest_ref; inspection, "
             "demonstration and static_analysis take a report. Use blocked or not_run when you cannot verify. "
+            "For an external automated test, use the scenario's external_runners[].runner_ref and the full Git commit. "
+            "If neither a scoped runner nor a registered manifest is available, record blocked with the test and runner needed, "
+            "then consult pulse_next on the Spec for eligible work. "
             "A verification_id confirms recording; verification_status must be passed for current proof. "
             "For a report, use the actual observed_at after the material checkpoint, with its time zone. "
             "See pulse-lite://guides/progress for examples."
@@ -1267,8 +1270,19 @@ async def _issue_progress_proof(target, patch, actor, uow):
     if patch["status"] not in {"passed", "failed"}:
         raise LiteToolError("VALIDATION_ERROR", "scenario_verification_status",
                             "Use passed or failed with proof. Record blocked and not_run without verification.")
+    verification = patch["verification"]
+    if "report" in verification:
+        scenario = next(row for row in target.spec.test_scenarios if row["id"] == patch["scenario_id"])
+        if (scenario.get("verification_method") or "automated_test") == "automated_test":
+            raise LiteToolError(
+                "VALIDATION_ERROR", "automated_test_replay_required",
+                "This automated_test needs verification.inline_replay or a registered verification.manifest_ref. "
+                "For an external project, copy runner_ref from this scenario's work.scenarios[].external_runners "
+                "and supply the full Git commit as revision. If no runner or manifest is available, record blocked "
+                "with notes identifying the scenario and the required test runner, then check pulse_next on the Spec.",
+                details={"scenario_id": patch["scenario_id"], "verification_method": "automated_test"},
+            )
     try:
-        verification = patch["verification"]
         if "report" in verification:
             command = AdmitTestVerificationReportCommand(target.spec.id, patch["scenario_id"], verification["report"])
             issued = await AdmitTestVerificationReportUseCase().execute(command, actor=actor, uow=uow)
@@ -1326,6 +1340,18 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
             )
             checkpoint_id = recorded["id"]
         except ValueError as exc:
+            if any(reason in str(exc) for reason in (
+                "delivery_progress_commit_claim_inconsistent", "delivery_progress_source_required",
+                "delivery_progress_changed_source_required", "delivery_progress_source_unavailable",
+            )):
+                raise LiteToolError(
+                    "VALIDATION_ERROR", "checkpoint_source_state_invalid",
+                    "For a registered clean commit, set checkpoint.source_state to workspace_state=clean, "
+                    "recoverability=declared_commit, source_ref and declared_revision. For an unregistered "
+                    "repository, use material_change=unknown, recoverability=external_workspace and its actual "
+                    "clean/dirty workspace_state. Omit source_ref and declared_revision and put the repository "
+                    "path, branch, commit and next step in checkpoint.remaining.",
+                ) from exc
             raise LiteToolError("VALIDATION_ERROR", "checkpoint_rejected", str(exc)) from exc
 
     await store.advance_card_revision(

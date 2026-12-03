@@ -202,6 +202,17 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             unauthorized = await report(**{**arguments, "criterion_results": [{"criterion_id": "unowned", "status": "done"}]})
             assert unauthorized.isError and unauthorized.structuredContent["error"]["code"] == "NOT_FOUND"
 
+            invalid_checkpoint = await report(
+                expected_revision=version, expected_spec_revision=spec_revision, request_id="invalid-commit",
+                summary="Committed work.", checkpoint={
+                    "material_change": "unknown", "remaining": "Run the test.",
+                    "source_state": {"workspace_state": "clean", "recoverability": "declared_commit"},
+                },
+            )
+            error = invalid_checkpoint.structuredContent["error"]
+            assert error["details"]["reason"] == "checkpoint_source_state_invalid"
+            assert "external_workspace" in error["message"]
+
             native_guide = lite_mcp_progress._guide
 
             async def malformed(*args, **kwargs):

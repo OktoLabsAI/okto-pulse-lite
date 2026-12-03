@@ -33,7 +33,7 @@ Read `result.version`, `result.project_structure_revision`, and node IDs
 from the Spec's `detail` profile. Use `pulse_spec_save` with a
 `project_structure_batch` when adding to or editing a saved tree.
 
-```json
+```json pulse_spec_save
 {
   "board_id": "<board_id>",
   "spec_id": "<spec_id>",
@@ -80,7 +80,7 @@ If the evidence applies, use `pulse_spec_save` with the latest matrix
 `revision` as `expected_revision` and this link. Choose the Spec item
 whose behavior or constraint the evidence actually explains.
 
-```json
+```json pulse_spec_save
 {
   "board_id": "<board_id>",
   "spec_id": "<spec_id>",
@@ -126,7 +126,7 @@ To add a Spec edge, call `pulse_next` on the dependent Spec. Use its
 `spec_revision` and `spec_edition` for the write. In `pulse_relation_save`,
 put the prerequisite in `source` and the dependent in `target`.
 
-```json
+```json pulse_relation_save
 {
   "board_id": "<board_id>",
   "source": {"type": "spec", "id": "<prerequisite_spec_id>"},
@@ -312,7 +312,7 @@ submission. It is an array containing one answer for each reported
 `item_id`, exactly once. For example, one entry for a Spec that records a
 decision may look like this:
 
-```json
+```json checklist_item
 {
   "item_id": "chk_decisions_rationale",
   "outcome": "pass",

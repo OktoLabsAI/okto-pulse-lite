@@ -23,7 +23,7 @@ saved prerequisites and use the Task's `revision` as `expected_revision`.
 Use `pulse_relation_save` to add one edge while preserving the others.
 The `source` is the prerequisite and the `target` is the dependent.
 
-```json
+```json pulse_relation_save
 {
   "board_id": "<board_id>",
   "source": {"type": "task", "id": "<prerequisite_task_id>"},
@@ -55,7 +55,7 @@ For a Task in Not Started, first check that `next_actions` offers
 `transition:in_progress`. If it is blocked, follow the instructions in
 `pending`. If it is available, call `pulse_transition` with these arguments:
 
-```json
+```json pulse_transition
 {
   "board_id": "<board_id>",
   "entity_ref": {"type": "task", "id": "<task_id>"},
