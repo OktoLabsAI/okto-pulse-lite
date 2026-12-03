@@ -86,6 +86,32 @@ def test_all_guide_requests_match_public_tool_schemas():
                     transition_validator.validate({**base, "validation": {**base["validation"], **payload}})
 
 
+def test_next_step_ambiguity_examples_match_each_advertised_branch():
+    from pulse_lite.adapters.lite_mcp_host import _public_transition_input, _schema
+    from pulse_lite.inbound.lite_mcp_next_step import primary_next_step
+
+    validator = Draft202012Validator(_public_transition_input(_schema("pulse_transition", "input")))
+    for kind in ("ideation", "refinement"):
+        entity_ref = {"type": kind, "id": "example"}
+        guide = {
+            "target": entity_ref, "lifecycle": "evaluating", "next_actions": ["transition:record_ambiguity"],
+            "next_transition": {
+                "tool": "pulse_transition",
+                "required_fields": ["request_id", "ambiguity_assessment"],
+                "arguments": {"board_id": "board", "entity_ref": entity_ref,
+                              "action": "record_ambiguity", "expected_revision": 123},
+            },
+        }
+        step = primary_next_step("board", guide, [])
+        assessment = step["example_fields"]["ambiguity_assessment"]
+        assert ("scope" in assessment) == (kind == "ideation")
+        assert assessment["findings"][0]["anchor"] == {"anchor_type": "whole_artifact"}
+        request = {**step["arguments"], "request_id": "assessment-example", **step["example_fields"]}
+        validator.validate(request)
+        incorrect = {**request, "entity_ref": {**entity_ref, "type": "refinement" if kind == "ideation" else "ideation"}}
+        assert not validator.is_valid(incorrect)
+
+
 @pytest.mark.asyncio
 async def test_mcp_resource_projection_matches_fallback_reads_without_eager_bodies(monkeypatch):
     from fastmcp import Client, FastMCP

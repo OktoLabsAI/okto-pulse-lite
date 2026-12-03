@@ -176,6 +176,40 @@ def card_next_step(board_id, guide, pending, *, selected_action=None):
     return _pending_step(board_id, guide, pending)
 
 
+def _ambiguity_step(kind, command):
+    assessment = {
+        "score": 1,
+        "summary": "One localized choice remains about how the user receives feedback.",
+        "findings": [{
+            "finding_key": "feedback-location",
+            "category_code": "interaction_ux_flow",
+            "severity": "low",
+            "confidence": 0.9,
+            "deterministic": False,
+            "title": "Feedback location is unspecified",
+            "detail": "The result could be shown beside the action or in the page header.",
+            "anchor": {"anchor_type": "whole_artifact"},
+            "remediation": "Specify where the result appears.",
+        }],
+    }
+    if kind == "ideation":
+        assessment["scope"] = {
+            "domains": 1, "domains_justification": "One existing interface owns the feedback.",
+            "dependencies": 1, "dependencies_justification": "The change uses the local interface only.",
+        }
+        shape = "Include ambiguity_assessment.scope with Domains, Dependencies and their justifications."
+    else:
+        shape = "Omit ambiguity_assessment.scope in a Refinement."
+    return {
+        **_step(
+            f"Review the current {kind} and its Q&A. {shape} Include at least one finding with "
+            "an anchor if the score is positive. Replace the example with your assessment and refresh pulse_next after submitting.",
+            tool=command["tool"], arguments=command["arguments"], fields=command["required_fields"],
+        ),
+        "example_fields": {"ambiguity_assessment": assessment},
+    }
+
+
 def primary_next_step(board_id, guide, pending):
     ref = guide["target"]
     kind, status = ref["type"], guide["lifecycle"]
@@ -217,6 +251,8 @@ def primary_next_step(board_id, guide, pending):
     if question := next((item for item in pending if item["next_action"] == "read_pending_questions"), None):
         return _pending_step(board_id, guide, [question])
     if command := guide.get("next_transition"):
+        if command["arguments"]["action"] == "record_ambiguity":
+            return _ambiguity_step(kind, command)
         return _step(_TRANSITION_INSTRUCTIONS[command["arguments"]["action"]], tool=command["tool"],
                      arguments=command["arguments"], fields=command["required_fields"])
     if work := guide.get("next_work"):

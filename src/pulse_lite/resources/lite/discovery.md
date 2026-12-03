@@ -75,7 +75,8 @@ to determine if Done is allowed.
 
 Use `pulse_transition` with `action: "record_ambiguity"`, the latest
 `pulse_next.transition_revision` as `expected_revision`, and a new request ID.
-A Refinement uses the same action in Evaluate and omits `scope`.
+For Refinement, use the separate example below. The `next_step.example_fields`
+from `pulse_next` shows the correct shape for the current artifact.
 
 ```json pulse_transition
 {"board_id":"board","entity_ref":{"type":"ideation","id":"ideation"},"request_id":"evaluation-1","expected_revision":123,"action":"record_ambiguity","ambiguity_assessment":{"scope":{"domains":1,"domains_justification":"The retry changes one service.","dependencies":1,"dependencies_justification":"It uses the existing queue."},"score":0,"summary":"The current Q&A settles timing, failure behavior and the user-visible result."}}
@@ -99,6 +100,38 @@ of attempts open, submit this item in `ambiguity_assessment.findings`:
 
 ```json finding
 {"finding_key":"retry-limit","category_code":"edge_failure_handling","severity":"medium","confidence":0.9,"deterministic":false,"title":"Retry budget is undefined","detail":"Actors could retry once or indefinitely, changing load and the final error behavior.","anchor":{"anchor_type":"whole_artifact"},"remediation":"Confirm the maximum attempts and the error returned when that limit is reached."}
+```
+
+### Evaluate a Refinement
+
+In Evaluating, use the current `next_step.arguments`. Supply
+`ambiguity_assessment.score`, `summary` and an anchored finding when the
+score is positive. Omit `ambiguity_assessment.scope`. Use the same scoring
+scale as Ideation. When the score is 0, an empty findings list is valid.
+
+```json pulse_transition
+{
+  "board_id": "board",
+  "entity_ref": {"type": "refinement", "id": "refinement"},
+  "action": "record_ambiguity",
+  "expected_revision": 123,
+  "request_id": "refinement-evaluation-1",
+  "ambiguity_assessment": {
+    "score": 1,
+    "summary": "One localized choice remains about where to place feedback.",
+    "findings": [{
+      "finding_key": "feedback-location",
+      "category_code": "interaction_ux_flow",
+      "title": "Feedback location is unspecified",
+      "detail": "The result could appear beside the action or in the page header.",
+      "severity": "low",
+      "confidence": 0.9,
+      "deterministic": false,
+      "anchor": {"anchor_type": "whole_artifact"},
+      "remediation": "Specify where the result appears."
+    }]
+  }
+}
 ```
 
 Use a field, child ID or Q&A anchor when one item identifies the gap precisely.

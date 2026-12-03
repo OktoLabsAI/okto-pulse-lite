@@ -983,11 +983,7 @@
           "type": "object",
           "properties": {
             "type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement"
-              ]
+              "const": "ideation"
             },
             "id": {
               "type": "string",
@@ -1070,6 +1066,111 @@
           },
           "required": [
             "score",
+            "summary",
+            "scope"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "score": {
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "score"
+                ]
+              },
+              "then": {
+                "required": [
+                  "findings"
+                ],
+                "properties": {
+                  "findings": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "description": "Ideation evaluation requires score, summary, and scope with Domains and Dependencies."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action",
+        "ambiguity_assessment"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "refinement"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "const": "record_ambiguity"
+        },
+        "ambiguity_assessment": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5,
+              "description": "Remaining ambiguity, from 0 (none) to 5. Lower is better."
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Explain the score based on the current artifact and answers to its Q&A."
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LiteAmbiguityFinding"
+              }
+            }
+          },
+          "required": [
+            "score",
             "summary"
           ],
           "additionalProperties": false,
@@ -1096,7 +1197,8 @@
                 }
               }
             }
-          ]
+          ],
+          "description": "Refinement evaluation uses score and summary, with findings required for a positive score. Omit scope."
         }
       },
       "additionalProperties": false,
@@ -1107,41 +1209,6 @@
         "expected_revision",
         "action",
         "ambiguity_assessment"
-      ],
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "entity_ref": {
-                "properties": {
-                  "type": {
-                    "const": "ideation"
-                  }
-                }
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "ambiguity_assessment": {
-                "required": [
-                  "scope"
-                ]
-              }
-            }
-          },
-          "else": {
-            "properties": {
-              "ambiguity_assessment": {
-                "not": {
-                  "required": [
-                    "scope"
-                  ]
-                }
-              }
-            }
-          }
-        }
       ]
     }
   ],

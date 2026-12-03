@@ -4338,6 +4338,7 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
         "tool": IDENTIFIER,
         "arguments": {"type": "object"},
         "required_fields": array(IDENTIFIER, uniqueItems=True),
+        "example_fields": {"type": "object", "description": "Illustrative values. Write the actual assessment before submitting."},
     }, "state", "instruction")
     models["LiteWork"]["properties"]["next_step"] = ref("LiteNextStep")
     models["RefinementStatus"]["enum"] = [status.value for status in RefinementStatus]
@@ -4395,17 +4396,20 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
         {"if": {"properties": {"action": {"not": constant("validate")}}},
          "then": {"required": ["expected_revision", "request_id"]}},
     ))
-    ambiguity = closed({
-        "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-        "entity_ref": closed({"type": choices("ideation", "refinement"), "id": IDENTIFIER}, "type", "id"),
-        "request_id": IDENTIFIER | {"pattern": r"\S"}, "expected_revision": THREAD_REVISION,
-        "action": constant("record_ambiguity"), "ambiguity_assessment": operational["ambiguity_input"],
-    }, "board_id", "entity_ref", "request_id", "expected_revision", "action", "ambiguity_assessment", allOf=[{
-        "if": {"properties": {"entity_ref": {"properties": {"type": constant("ideation")}}}},
-        "then": {"properties": {"ambiguity_assessment": {"required": ["scope"]}}},
-        "else": {"properties": {"ambiguity_assessment": {"not": {"required": ["scope"]}}}},
-    }])
-    transitions.append(ambiguity)
+    for kind in ("ideation", "refinement"):
+        assessment = deepcopy(operational["ambiguity_input"])
+        if kind == "ideation":
+            assessment["required"].append("scope")
+            assessment["description"] = "Ideation evaluation requires score, summary, and scope with Domains and Dependencies."
+        else:
+            assessment["properties"].pop("scope")
+            assessment["description"] = "Refinement evaluation uses score and summary, with findings required for a positive score. Omit scope."
+        transitions.append(closed({
+            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+            "entity_ref": closed({"type": constant(kind), "id": IDENTIFIER}, "type", "id"),
+            "request_id": IDENTIFIER | {"pattern": r"\S"}, "expected_revision": THREAD_REVISION,
+            "action": constant("record_ambiguity"), "ambiguity_assessment": assessment,
+        }, "board_id", "entity_ref", "request_id", "expected_revision", "action", "ambiguity_assessment"))
 
     next_fields = {
         "spec_id": IDENTIFIER, "spec_edition": {"type": "integer", "minimum": 1},

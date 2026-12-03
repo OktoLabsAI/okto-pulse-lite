@@ -286,6 +286,16 @@ class _LiteTool(Tool):
                           reason="test_card_write_unsupported")
         invalid = best_match(self._input_validator.iter_errors(arguments))
         if invalid is not None:
+            if self.name == "pulse_transition" and arguments.get("action") == "record_ambiguity":
+                ref = arguments.get("entity_ref")
+                assessment = arguments.get("ambiguity_assessment")
+                if isinstance(ref, dict) and ref.get("type") == "refinement" and isinstance(assessment, dict) and "scope" in assessment:
+                    return _error(
+                        "VALIDATION_ERROR", "Remove ambiguity_assessment.scope for a Refinement. "
+                        "Submit score, summary and anchored findings for a positive score. "
+                        "Use next_step.example_fields from pulse_next for the Refinement format.",
+                        reason="refinement_ambiguity_scope_unsupported", field="ambiguity_assessment.scope",
+                    )
             issues = _schema_issues(invalid)
             return _error("VALIDATION_ERROR", "Correct the reported fields and retry.", rule=str(invalid.validator), issues=issues)
         board_id = arguments.get("board_id")
@@ -480,7 +490,9 @@ def build_lite_mcp_host(
         ("pulse_transition", (
             "Apply a lifecycle action. For an Ideation or Refinement, use action=evaluate from Draft, "
             "then action=record_ambiguity in Evaluating, then action=complete when allowed. "
-            "Use entity_ref.type=ideation or refinement and copy pulse_next.next_transition.arguments. "
+            "For record_ambiguity, Ideation requires ambiguity_assessment.scope with Domains and Dependencies. "
+            "Refinement uses score, summary and findings, with scope omitted. A positive score requires an anchored finding. "
+            "Use pulse_next.next_step for the matching command and example. "
             "For a Spec, action=validate previews or submits the same validation as the dashboard. "
             "Omit validation, request_id and expected_revision to preview. Submit the six evidence-based scores and concrete "
             "findings together. See pulse-lite://guides/specification for scoring anchors and the full request. "

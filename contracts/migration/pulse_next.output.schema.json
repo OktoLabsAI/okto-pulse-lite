@@ -2190,6 +2190,10 @@
             "minLength": 1
           },
           "uniqueItems": true
+        },
+        "example_fields": {
+          "type": "object",
+          "description": "Illustrative values. Write the actual assessment before submitting."
         }
       },
       "required": [
