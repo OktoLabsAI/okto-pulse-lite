@@ -19,10 +19,10 @@
     {
       "name": "specification",
       "uri": "pulse-lite://guides/specification",
-      "version": 25,
-      "sha256": "3b724be8ed9ac21d061affd90870c1d9d132d8b123bdf9b152c3221431e9d7f9",
-      "content_bytes": 18116,
-      "token_budget": 18116
+      "version": 26,
+      "sha256": "28b4cf696795d4647d4c73c61bb966014404784b15f9c635e97fcca58b880174",
+      "content_bytes": 21580,
+      "token_budget": 21580
     },
     {
       "name": "execution",

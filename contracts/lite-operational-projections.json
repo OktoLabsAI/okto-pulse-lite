@@ -665,6 +665,14 @@
               },
               "allow_na": {
                 "type": "boolean"
+              },
+              "allowed_outcomes": {
+                "description": "Use one of these outcomes for this item in validation.checklist.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "uniqueItems": true,
+                "items": { "enum": ["pass", "fail", "not_applicable"] }
               }
             }
           }
@@ -1114,6 +1122,30 @@
                 ]
               },
               "uniqueItems": true
+            },
+            "outcome": {
+              "description": "Result of the qualitative score comparison for the current Spec and plan.",
+              "enum": ["pass", "fail", "pending", "stale"]
+            },
+            "dimension_results": {
+              "description": "Threshold comparison and remediation for each dimension in the current assessment.",
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["dimension", "outcome", "score", "threshold", "comparison", "reason", "justification", "remediation"],
+                "properties": {
+                  "dimension": { "enum": ["confidence", "clarity", "assertiveness", "decidability", "completeness", "ambiguity"] },
+                  "outcome": { "enum": ["pass", "fail"] },
+                  "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+                  "threshold": { "type": "integer", "minimum": 0, "maximum": 100 },
+                  "comparison": { "enum": ["minimum", "maximum"] },
+                  "reason": { "type": "string", "minLength": 1 },
+                  "justification": { "type": "string", "minLength": 10, "maxLength": 600 },
+                  "remediation": { "type": ["string", "null"] }
+                }
+              }
             }
           }
         },
@@ -1443,6 +1475,7 @@
         "$ref": "#/$defs/SpecPlanningManifest"
       },
       "checklist": {
+        "description": "One answer per validation_report.checklist_items entry. Copy its item_id, choose one of its allowed_outcomes, and cite the relevant Spec item or section in anchor. Include rationale for not_applicable.",
         "type": "array",
         "minItems": 10,
         "maxItems": 10,
@@ -1453,6 +1486,12 @@
             "item_id",
             "outcome",
             "anchor"
+          ],
+          "allOf": [
+            {
+              "if": { "properties": { "outcome": { "const": "not_applicable" } }, "required": ["outcome"] },
+              "then": { "required": ["rationale"] }
+            }
           ],
           "properties": {
             "item_id": {

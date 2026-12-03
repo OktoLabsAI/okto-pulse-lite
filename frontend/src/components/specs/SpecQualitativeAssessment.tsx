@@ -75,13 +75,16 @@ export function RecordedQualitativeAssessment({ review }: { review: SpecQualitat
         ))}
       </div>
       <dl className="mt-3 grid gap-x-6 gap-y-3 border-t border-surface-200 pt-3 text-xs text-surface-700 dark:border-surface-700 dark:text-surface-300 sm:grid-cols-2">
-        {qualitativeDimensions.map(key => (
-          <div key={key} className="min-w-0">
+        {qualitativeDimensions.map(key => {
+          const result = review.dimension_results?.find(entry => entry.dimension === key);
+          return <div key={key} className="min-w-0">
             <dt className="font-semibold">{dimensions[key].label}</dt>
             <dd className="mt-0.5 text-surface-600 dark:text-surface-400">{dimensions[key].prompt}</dd>
+            {result && <dd className="mt-1"><strong>{result.outcome.toUpperCase()}</strong> · {result.reason}</dd>}
             <dd className="mt-1 whitespace-pre-wrap break-words">{scores[key].justification}</dd>
-          </div>
-        ))}
+            {result?.remediation && <dd className="mt-1">{result.remediation}</dd>}
+          </div>;
+        })}
       </dl>
     </section>
   );

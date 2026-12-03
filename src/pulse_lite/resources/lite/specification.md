@@ -156,10 +156,26 @@ graph is reported as such. Continue using `pulse_next` to check the outcome.
 - When a requirement has one responsible Task, its criteria inherit that Task
   and the Task sees their Spec scenarios. If the report asks for
   `link_criterion_to_task`, use `pulse_criterion_save` with
-  `patch.linked_task_ids` to assign the Task that owns the criterion.
-  Declare a split or override when several Tasks implement different parts.
-- Any mandatory checklist items appear in the same report. The Board controls
-  whether the checklist blocks. Requirement Lint runs automatically. Review
+  `patch.linked_task_ids: ["<task_id>"]` to assign the Task that implements the
+  full observable outcome. `resolve_criterion_task_ownership` means the current
+  links resolve to multiple possible owners or to an unavailable Task. Choose
+  one active Task from the Spec. If the Tasks produce independent outcomes,
+  give each outcome its own criterion and preserve its requirement and scenario links.
+- A requirement can keep several Task links. If its report says
+  `sync_requirement_contributions`, compare the requirement's saved
+  `linked_task_ids` with its `implementation_plan.contributions[].card_id`.
+  Edit the plan with `pulse_requirement_save` using the report's
+  `arguments` and your `patch.implementation_plan`. Include one contribution
+  per linked Task. Use `scope: "selected_criteria"`, the criterion IDs that
+  Task owns, and a summary of the work. Together the contributions must
+  cover all criteria of the requirement. If one linked Task owns the whole
+  requirement, `patch.implementation_plan: null` derives that ownership
+  from the link. Task ownership describes implementation responsibility.
+  For example, one contribution element is
+  `{"card_id":"<task_id>","scope":"selected_criteria","criterion_ids":["<criterion_id>"],"summary":"Implement the section boundary and its input rules."}`.
+- Mandatory checklist items appear in `validation_report.checklist_items`.
+  Use the checklist instructions below when that list has entries.
+  Requirement Lint runs automatically. Review
   `requirement_lint.actionable_findings` for concrete optional corrections, such
   as empty statements or placeholders. Wording hints are diagnostic and do not
   create pending work.
@@ -202,7 +218,9 @@ Pick the score from the evidence, then compare it with
 `validation_report.qualitative_review.thresholds`. Each dimension must meet
 its own limit. Confidence, Clarity, Assertiveness, Decidability and
 Completeness must reach their minimum. Ambiguity must stay at or below its
-maximum. Use the current report even if you know the Board defaults.
+maximum. The maximum is a pass/fail boundary. Score Ambiguity based on the
+competing readings you find, even when the score exceeds the boundary. Use the
+current report for the Board's thresholds.
 
 | Field | What to judge | Evidence to look for |
 | --- | --- | --- |
@@ -243,6 +261,35 @@ example, an undefined latency limit prevents an objective pass/fail decision
 under Assertiveness. A missing scenario for a defined latency limit leaves a
 verification gap under Completeness.
 
+### Answer the Board checklist
+
+If the report asks for checklist evidence, read
+`validation_report.checklist_items`. Each row contains `item_id`, the
+question in `title` and `description`, and `allowed_outcomes`. Review the
+current Spec against every row. Use `pass` for a supported result and `fail`
+when the Spec does not satisfy the check. Use `not_applicable` when it is
+allowed and explain why in `rationale`.
+
+Add `validation.checklist` to the same `pulse_transition` validation
+submission. It is an array containing one answer for each reported
+`item_id`, exactly once. For example, one entry for a Spec that records a
+decision may look like this:
+
+```json
+{
+  "item_id": "chk_decisions_rationale",
+  "outcome": "pass",
+  "anchor": "<decision_id> — Rationale and rejected alternatives"
+}
+```
+
+Use a real Spec item ID or section in every `anchor`. Include `rationale`
+as a non-empty string for `not_applicable`. Start with the report's
+`submission.arguments` and add the full array next to
+`validation.expected_planning_manifest`. An empty `checklist_items` means
+there are no checklist answers to submit in the current call. After submitting,
+use the returned report or `pulse_next` to check what remains.
+
 ### Submit and act on the findings
 
 Use `pulse_transition` with `action: "validate"`. Start from the report's
@@ -264,6 +311,21 @@ for a finding about the Spec as a whole. Findings replace the previous list.
 Retain unresolved findings, remove them only after checking the correction,
 and send `[]` only when the review finds no remaining issues. A score failing
 its limit blocks validation independently of the finding's severity.
+
+Read `validation_report.qualitative_review.outcome` for the qualitative
+result. In `dimension_results`, each current dimension has a `pass` or
+`fail` result, its score, threshold, comparison, and the justification you
+submitted. The Pulse calculates the outcome by comparing each score to its
+Board limit. On failure, `remediation` gives the next action for that
+dimension. Use the cited Spec IDs and any related `review_findings` to locate
+the correction. After editing, refresh the report and reassess the current
+Spec and plan. A `stale` assessment refers to an earlier plan and a
+`pending` assessment has no scores yet.
+
+Passing the qualitative assessment satisfies the score thresholds. Check
+`validation_report.remaining_work` for blocking findings, missing ownership,
+coverage, or required checklist answers. Read the current Spec state and
+next action through `pulse_next` before starting implementation.
 
 Example `pulse_transition` submission for a Spec with a missing latency test.
 Replace the IDs, revision and entire manifest with values from your Spec and

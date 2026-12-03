@@ -1401,6 +1401,10 @@ describe('SpecModal validation navigation', () => {
         ...result.validation_report, status: 'ready', review_required: false,
         qualitative_review: {
           current: true, failing_dimensions: [],
+          outcome: 'pass',
+          dimension_results: [{ dimension: 'ambiguity', outcome: 'pass', score: 7, threshold: 7, comparison: 'maximum',
+            reason: 'The score of 7/100 meets the maximum of 7.',
+            justification: 'Only one expected rotation outcome is described.', remediation: null }],
           thresholds: { confidence: 90, clarity: 85, assertiveness: 90, decidability: 90, completeness: 95, ambiguity: 7 },
           dimensions: {
             confidence: { score: 95, justification: 'The reviewed scenarios and Tasks cover the requirements.' },
@@ -1448,6 +1452,7 @@ describe('SpecModal validation navigation', () => {
     expect(within(assessment).getAllByRole('img')).toHaveLength(6);
     expect(within(assessment).getByRole('img', { name: 'Planning completeness score 96 out of 100, Minimum 95' })).toBeVisible();
     expect(within(assessment).getByRole('img', { name: 'Ambiguity score 7 out of 100, Maximum 7' })).toHaveClass('border-emerald-400');
+    expect(within(assessment).getByText(/The score of 7\/100 meets the maximum of 7/)).toBeVisible();
     expect(within(assessment).getByText('Every requirement has an implementing Task and a scenario.')).toBeVisible();
     expect(details.getByText('Assert the position after trying to rotate it.')).toBeVisible();
     expect(screen.queryByRole('tab', { name: 'Requirement lint' })).not.toBeInTheDocument();

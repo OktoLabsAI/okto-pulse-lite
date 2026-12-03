@@ -16,6 +16,7 @@ from core.domain.code_traceability import (
 )
 from core.domain.delivery_inventory import COLLECTIONS
 from core.domain.enums import CardStatus, CardType, SpecStatus
+from core.domain.execution_plan import resolve_spec_execution_plan
 from core.models.schemas import SpecMove
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.quality_canonicalization import canonical_sha256
@@ -50,6 +51,7 @@ from pulse_lite.api import cards as cards_api, ideations as ideations_api, refin
 from pulse_lite.api import scope_progress as scope_progress_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_transition, lite_spec_knowledge_review
+from pulse_lite.inbound.lite_mcp_planning import read_execution_planning, repair_arguments, validation_work
 from pulse_lite.inbound.lite_mcp_validation import _lint
 from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
 from core.application.processors.deterministic_kg import DeterministicWorker, _spec_child_ref
@@ -65,6 +67,58 @@ async def _record_subject(session, *, board, kind, identity, change):
         board_id=board, entity_type=kind, subject_id=identity, actor_id="owner", idempotency_key=key,
         request_digest=canonical_sha256({"fixture": key}), changed_at=datetime.now(timezone.utc),
     )
+
+
+@pytest.mark.asyncio
+async def test_validation_distinguishes_criterion_ownership_from_stale_requirement_contributions():
+    tasks = ["task-engine", "task-interactions"]
+    requirement = {
+        "id": "tr-engine", "text": "Keep the engine sections independent.", "linked_task_ids": tasks,
+        "verification": {"mode": "explicit", "required_profiles": ["technical"]},
+        "implementation_plan": {"contributions": [{"card_id": tasks[0], "scope": "whole_requirement"}]},
+    }
+    criterion = {
+        "id": "ac-sections", "text": "The engine exposes the sections independently.", "linked_task_ids": tasks,
+        "verification_profile": "technical",
+        "requirement_links": [{"requirement_type": "technical_requirement", "requirement_id": requirement["id"]}],
+    }
+    spec = SimpleNamespace(id="spec", board_id="work", version=5, **{field: [] for _, field in COLLECTIONS})
+    spec.technical_requirements = [requirement]
+    spec.acceptance_criteria = [criterion]
+    spec.test_scenarios = []
+    cards = [
+        {"id": task, "board_id": "work", "spec_id": "spec", "card_type": "normal",
+         "status": "not_started", "archived": False, "test_scenario_ids": []}
+        for task in tasks
+    ]
+
+    async def read_plan(subject):
+        return resolve_spec_execution_plan(spec=subject, cards=cards, admitted_methods=frozenset({"automated_test"}))
+
+    async def work():
+        plan = await read_execution_planning(spec, SimpleNamespace(read_execution_plan=read_plan), can_read=lambda _: True)
+        return {item["action"]: item for item in validation_work(spec, [], plan.gaps, inputs=())}
+
+    report = await work()
+    owner = report["resolve_criterion_task_ownership"]
+    assert "delivery_inventory_allocation_unresolved" in owner["reason_codes"]
+    assert all(task in owner["instruction"] for task in tasks)
+    assert owner["fields"] == ["patch.linked_task_ids"]
+    assert repair_arguments(spec, owner)["criterion_id"] == criterion["id"]
+    assert "link_criterion_to_task" not in report
+    contribution = report["sync_requirement_contributions"]
+    assert "implementation_contribution_links_changed" in contribution["reason_codes"]
+    assert contribution["fields"] == ["patch.implementation_plan"]
+    assert repair_arguments(spec, contribution)["requirement_id"] == requirement["id"]
+
+    criterion["linked_task_ids"] = tasks[:1]
+    requirement["implementation_plan"]["contributions"].append({
+        "card_id": tasks[1], "scope": "selected_criteria", "criterion_ids": [criterion["id"]],
+        "summary": "Implement the interaction boundary for the engine sections.",
+    })
+    repaired = await work()
+    assert "resolve_criterion_task_ownership" not in repaired
+    assert "sync_requirement_contributions" not in repaired
 
 
 def test_lite_lint_recommends_one_correction_per_concrete_requirement_defect():
@@ -390,7 +444,17 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                         ), user_id="owner", uow=uow,
                     )
                     assert failed["state"] == "draft"
-                    assert failed["validation_report"]["qualitative_review"]["failing_dimensions"] == ["ambiguity"]
+                    qualitative_review = failed["validation_report"]["qualitative_review"]
+                    assert qualitative_review["outcome"] == "fail"
+                    assert qualitative_review["failing_dimensions"] == ["ambiguity"]
+                    dimensions = {row["dimension"]: row for row in qualitative_review["dimension_results"]}
+                    assert set(dimensions) == set(quality)
+                    assert dimensions["ambiguity"]["outcome"] == "fail"
+                    assert dimensions["ambiguity"]["comparison"] == "maximum"
+                    assert dimensions["ambiguity"]["justification"] == ambiguous["ambiguity"]["justification"]
+                    assert "competing readings" in dimensions["ambiguity"]["remediation"]
+                    assert dimensions["confidence"]["outcome"] == "pass"
+                    assert dimensions["confidence"]["remediation"] is None
                     unconfigured = await specs_api.run_spec_validation(
                         "ready-to-start", specs_api.SpecValidationReportRequest(
                             request_id="conclude-without-checklist", expected_revision=failed["revision"],
@@ -408,6 +472,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 assert checks["spec_review"]["native_result"] == "review_recorded"
                 assert checks["curated_checklist"]["mode"] == "off"
                 assert post_validation["qualitative_review"]["dimensions"] == quality
+                assert post_validation["qualitative_review"]["outcome"] == "pass"
+                assert {row["outcome"] for row in post_validation["qualitative_review"]["dimension_results"]} == {"pass"}
                 assert post_validation["requirement_lint"]["evaluated_rule_count"] > 0
                 cycle = await uow.spec_validation_cycle(
                     subject=await session.get(Spec, "ready-to-start"), can=lambda _: True, include_planning=True,
@@ -500,7 +566,13 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                         )
 
                 preview = await validate("pending-checklist")
-                assert {item["item_id"] for item in preview["validation_report"]["checklist_items"]} == set(SPECIFY_CHECKLIST_ITEM_IDS)
+                checklist_preview = preview["validation_report"]
+                assert {item["item_id"] for item in checklist_preview["checklist_items"]} == set(SPECIFY_CHECKLIST_ITEM_IDS)
+                for item in checklist_preview["checklist_items"]:
+                    assert item["allowed_outcomes"] == ["pass", "fail"] + (["not_applicable"] if item["allow_na"] else [])
+                action = next(row for row in checklist_preview["remaining_work"] if row["check"] == "curated_checklist")
+                assert action["fields"] == ["validation.checklist"]
+                assert "checklist_items" in action["instruction"] and "anchor" in action["instruction"]
                 finding = {
                     "detail": "The test never checks that the result is visible.",
                     "remediation": "Assert the visibility after opening the saved value.",
@@ -516,8 +588,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 assert not fresh["validation_report"]["review_required"]
 
                 checklist = [
-                    {"item_id": item_id, "outcome": "pass", "anchor": f"spec://ready-to-start/{item_id}"}
-                    for item_id in SPECIFY_CHECKLIST_ITEM_IDS
+                    {"item_id": item["item_id"], "outcome": item["allowed_outcomes"][0],
+                     "anchor": f"spec://ready-to-start/{item['item_id']}"}
+                    for item in fresh["validation_report"]["checklist_items"]
                 ]
                 cleared = await validate("complete-checklist", fresh, checklist=checklist)
                 assert cleared["state"] == "draft"

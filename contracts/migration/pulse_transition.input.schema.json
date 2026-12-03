@@ -299,6 +299,7 @@
               "$ref": "#/$defs/SpecPlanningManifest"
             },
             "checklist": {
+              "description": "One answer per validation_report.checklist_items entry. Copy its item_id, choose one of its allowed_outcomes, and cite the relevant Spec item or section in anchor. Include rationale for not_applicable.",
               "type": "array",
               "minItems": 10,
               "maxItems": 10,
@@ -309,6 +310,25 @@
                   "item_id",
                   "outcome",
                   "anchor"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "outcome": {
+                          "const": "not_applicable"
+                        }
+                      },
+                      "required": [
+                        "outcome"
+                      ]
+                    },
+                    "then": {
+                      "required": [
+                        "rationale"
+                      ]
+                    }
+                  }
                 ],
                 "properties": {
                   "item_id": {

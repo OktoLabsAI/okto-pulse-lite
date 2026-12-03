@@ -3495,6 +3495,17 @@ export interface SpecQualitativeReview {
   thresholds: Record<SpecQualitativeDimension, number>;
   current: boolean;
   failing_dimensions: SpecQualitativeDimension[];
+  outcome?: 'pass' | 'fail' | 'pending' | 'stale';
+  dimension_results?: {
+    dimension: SpecQualitativeDimension;
+    outcome: 'pass' | 'fail';
+    score: number;
+    threshold: number;
+    comparison: 'minimum' | 'maximum';
+    reason: string;
+    justification: string;
+    remediation: string | null;
+  }[];
 }
 
 export interface SpecKnowledgeResolution {

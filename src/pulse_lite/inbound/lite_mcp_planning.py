@@ -31,7 +31,14 @@ _REPAIR_GUIDANCE = {
     ),
     "link_criterion_to_task": (
         "Assign an implementing Task to the criterion",
-        "Link the existing Task that implements this criterion in the same Spec. Keep other valid links and make sure the Task owns the relevant requirement contribution.",
+        "Choose one active Task in this Spec that implements the full observable outcome. Save its ID alone in patch.linked_task_ids. "
+        "The owner is the Task that delivers the outcome.",
+        "pulse_criterion_save", ("patch.linked_task_ids",),
+    ),
+    "resolve_criterion_task_ownership": (
+        "Resolve the criterion’s Task ownership",
+        "Save exactly one responsible Task ID in patch.linked_task_ids. If the work has independent observable outcomes, "
+        "split them into distinct criteria, give each an owner and preserve the requirement and scenario links.",
         "pulse_criterion_save", ("patch.linked_task_ids",),
     ),
     "configure_requirement_verification": (
@@ -46,8 +53,17 @@ _REPAIR_GUIDANCE = {
     ),
     "configure_implementation_responsibility": (
         "Assign the requirement’s implementation",
-        "Record the contributing Tasks and keep the requirement’s Task links in sync. For selected criteria, include their IDs and a summary of what the Task implements. For whole-requirement ownership, omit the criterion IDs.",
-        "pulse_requirement_save", ("patch.implementation_plan.contributions", "patch.linked_task_ids"),
+        "Save one contribution for each linked Task in patch.implementation_plan.contributions. Use card_id, scope: selected_criteria, "
+        "criterion_ids from this requirement, and a summary of that Task’s work. Cover all criteria across the contributions. "
+        "For one Task that owns the whole requirement, set patch.implementation_plan to null to derive ownership from its saved link.",
+        "pulse_requirement_save", ("patch.implementation_plan",),
+    ),
+    "sync_requirement_contributions": (
+        "Align the implementation plan with the requirement’s Task links",
+        "Update patch.implementation_plan so its contribution card_ids match the saved Task IDs exactly. "
+        "Keep the valid contributions and define the scope of each added Task. "
+        "If one Task now implements the entire requirement, set patch.implementation_plan to null to derive ownership from its link.",
+        "pulse_requirement_save", ("patch.implementation_plan",),
     ),
     "configure_decision_verification": (
         "Set the decision’s verification path",
@@ -128,6 +144,26 @@ def _source_labels(spec):
     }
 
 
+def _allocation_instruction(action, row):
+    links = row.get("linked_task_ids") or []
+    if not isinstance(links, list) or any(not isinstance(identity, str) for identity in links):
+        return ""
+    if action == "resolve_criterion_task_ownership":
+        if len(links) > 1:
+            return f" This criterion already has {len(links)} Task links ({', '.join(links[:10])}) and needs one owner."
+        if links:
+            return f" The saved Task ({links[0]}) cannot own work in the current plan. Check its status and Spec before choosing an active Task."
+        return " The linked requirements point to several possible owners. Choose one for this criterion."
+    if action == "sync_requirement_contributions":
+        plan = row["implementation_plan"]
+        saved = ", ".join(links[:10]) or "none"
+        planned = ", ".join(entry["card_id"] for entry in plan["contributions"][:10]) or "none"
+        return f" Saved Task links ({len(links)}) — {saved}. Tasks in the current implementation plan — {planned}."
+    if action == "configure_implementation_responsibility" and links:
+        return f" Saved Task links ({len(links)}) — {', '.join(links[:10])}."
+    return ""
+
+
 def planning_item(source_type: str, identity: str, action: str, reason: str, *, kind: str) -> dict:
     return {
         "id": f"planning:{delivery_digest([source_type, identity, action])}",
@@ -147,6 +183,11 @@ async def read_execution_planning(spec, specs, *, can_read):
     gaps: dict[tuple[str, str, str], set[str]] = {}
     profiles: dict[tuple[str, str, str], set[str]] = {}
     labels = _source_labels(spec)
+    rows = {
+        (kind, row["id"]): row
+        for kind, field in _SPEC_PLAN_FIELDS.items()
+        for row in (getattr(spec, field, None) or ()) if isinstance(row, dict) and isinstance(row.get("id"), str)
+    }
 
     def add(kind, identity, action, code, *, profile=None):
         key = kind, identity, action
@@ -212,6 +253,10 @@ async def read_execution_planning(spec, specs, *, can_read):
             "card": "inspect_execution_plan",
             "spec": "inspect_execution_plan",
         }.get(family, "configure_implementation_responsibility")
+        if family == "ac" and "delivery_inventory_allocation_unresolved" in reasons:
+            action = "resolve_criterion_task_ownership"
+        elif action == "configure_implementation_responsibility" and "implementation_contribution_links_changed" in reasons:
+            action = "sync_requirement_contributions"
         for code in reasons:
             add(kind, identity, action, code)
 
@@ -221,6 +266,10 @@ async def read_execution_planning(spec, specs, *, can_read):
     pending = []
     for (kind, identity, action), reasons in sorted(gaps.items()):
         title, instruction, tool, fields = _REPAIR_GUIDANCE[action]
+        instruction += _allocation_instruction(action, rows.get((kind, identity), {}))
+        if action in {"configure_implementation_responsibility", "sync_requirement_contributions"} and not rows.get((kind, identity), {}).get("linked_task_ids"):
+            instruction = "First link an active implementing Task in this Spec. " + instruction
+            fields = ("patch.linked_task_ids", *fields)
         missing_profiles = sorted(profiles.get((kind, identity, action), ()))
         if missing_profiles:
             instruction += f" Required profiles: {', '.join(missing_profiles)}."
@@ -267,11 +316,17 @@ _EVIDENCE_FIELDS = {
         "direction for material choices (decidability), Task and scenario coverage (completeness), and competing readings (ambiguity). "
         "Use an integer 0 to 100 and cite evidence for each score. Compare each with validation_report.qualitative_review.thresholds, "
         "using ambiguity as a maximum. Apply the rubric in pulse-lite://guides/specification. "
-        "Fix failed dimensions and refresh the report before reassessing changed evidence."
+        "Read qualitative_review.dimension_results for the outcome and remediation per dimension. "
+        "Correct the cited evidence and refresh the report before reassessing."
     )),
     "spec_validation": ("validation.assessment", "Score the five dimensions from the Spec and justify each score. Set the recommendation to reflect the evidence."),
     "decomposition": ("validation.decomposition", "Assess the quality of the Task and Test breakdown and justify your recommendation."),
-    "curated_checklist": ("validation.checklist", "Answer the configured checklist items and cite evidence for each result."),
+    "curated_checklist": (
+        "validation.checklist",
+        "Answer every item in this report’s checklist_items. Copy each item_id and record pass, fail, or not_applicable "
+        "when allowed. Cite a Spec section or item ID in anchor. Give a rationale for not_applicable. "
+        "Submit the answers together in validation.checklist.",
+    ),
 }
 
 

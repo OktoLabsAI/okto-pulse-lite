@@ -21,7 +21,7 @@ from core.domain.requirement_lint import (
 )
 from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
 from core.domain.spec_qualitative_assessment import (
-    SpecQualitativeAssessment, failing_spec_dimensions, spec_qualitative_thresholds,
+    SpecQualitativeAssessment, describe_spec_qualitative_review, spec_qualitative_thresholds,
 )
 from core.domain.spec_knowledge_review import KNOWLEDGE_REVIEW_OPERATION
 from core.ports.spec_planning_manifest import SpecPlanningManifest, SpecPlanningManifestConflict, SpecPlanningManifestUnavailable
@@ -260,7 +260,9 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
             await _record_checklist(spec, payload["checklist"], actor, uow)
         except (ChecklistError, ValueError) as exc:
             raise LiteToolError("VALIDATION_ERROR", getattr(exc, "code", "checklist_items_invalid"),
-                                "The Board checklist rejected these item results.") from exc
+                                "Check the item IDs and allowed outcomes in validation_report.checklist_items, "
+                                "then provide an evidence anchor for every answer and a rationale for each not_applicable.",
+                                details=getattr(exc, "details", {})) from exc
         checks["curated_checklist"] = (await readiness())["curated_checklist"]
 
     conclusion = None
@@ -371,10 +373,10 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         assessment_current = bool(ratings and (not editable or (
             review["spec_revision"] == spec.version and plan is not None and review.get("assessment_plan_basis") == plan.basis
         )))
-        failed = failing_spec_dimensions(ratings, thresholds) if assessment_current else []
+        outcome = describe_spec_qualitative_review(ratings, thresholds, current=assessment_current)
+        failed = outcome["failing_dimensions"]
         if can("spec.validation.read"):
-            qualitative = {"dimensions": ratings, "thresholds": thresholds, "current": assessment_current,
-                           "failing_dimensions": failed}
+            qualitative = outcome
         if editable:
             reason, message = None, "The qualitative assessment meets all six thresholds."
             if not can("spec.validation.read"):
@@ -386,9 +388,10 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
                 message = "Assess the six dimensions using the current Spec and execution plan."
             elif failed:
                 reason = "qualitative_assessment_failed"
-                parts = [f"{key} {ratings[key]['score']}/100 ({'maximum' if key == 'ambiguity' else 'minimum'} {thresholds[key]})"
-                         for key in failed]
-                message = "Dimensions to address: " + ", ".join(parts) + "."
+                parts = [f"{row['dimension']} ({row['score']}/100, {row['comparison']} {row['threshold']})"
+                         for row in outcome["dimension_results"] if row["outcome"] == "fail"]
+                message = ("Correct the failed dimensions and reassess: " + ", ".join(parts)
+                           + ". The qualitative review contains the assessment justification and the next step for each dimension.")
             checks["qualitative_assessment"] = _check(
                 "qualitative_assessment", "blocked" if reason else "ready", reason, message,
             )
@@ -494,7 +497,11 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         "review_required": needs_review, "review_findings": current_findings,
         "knowledge_review": knowledge,
         "checklist_items": [
-            {"item_id": item.item_id, "title": item.title_pt, "description": item.description_pt, "allow_na": item.allow_na}
+            {
+                "item_id": item.item_id, "title": item.title_pt, "description": item.description_pt, "allow_na": item.allow_na,
+                "allowed_outcomes": [outcome.value for outcome in ChecklistItemOutcome
+                                     if item.allow_na or outcome is not ChecklistItemOutcome.NOT_APPLICABLE],
+            }
             for item in SPECIFY_CHECKLIST_TEMPLATE_V1.items
         ] if needs_checklist else [],
     }
