@@ -1098,6 +1098,23 @@ def code_evidence_matrix_result() -> dict:
     }, "spec_id", "coverage", "items", "next_cursor")
 
 
+def refinement_scope_fields():
+    return {
+        "delivery_context": {
+            "enum": ["brownfield", "greenfield", "hybrid", None],
+            "description": "Choose brownfield for existing code, greenfield for new code, or hybrid for both. Required on creation.",
+        },
+        "in_scope": {
+            "anyOf": [array({"type": "string", "pattern": r"\S"}, minItems=1), {"type": "null"}],
+            "description": "Items to deliver. Save at least one non-blank item before Evaluate.",
+        },
+        "out_of_scope": {
+            "anyOf": [array(TEXT), {"type": "null"}],
+            "description": "Items explicitly excluded from this refinement.",
+        },
+    }
+
+
 def input_for(models: dict, tools: dict) -> dict:
     from core.mcp.kg_query_safety import NATURAL_QUERY_MAX_CHARS
     from pulse_lite.inbound.lite_mcp_task_links import TASK_LINK_TARGETS
@@ -1135,8 +1152,10 @@ def input_for(models: dict, tools: dict) -> dict:
             "description": (
                 "A new Story requires title, description and topic_id. A new Ideation requires title. "
                 "A new Refinement requires ideation_id, title and delivery_context. "
+                "Give at least one non-blank in_scope item before Evaluate. "
                 "For edits, include only the entity fields being changed."
             ),
+            "properties": refinement_scope_fields(),
         },
     }
     discovery_edits = {
@@ -4389,6 +4408,13 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
     next_guide = outputs["pulse_next"]["oneOf"][0]["properties"]
     next_guide.update({
         **next_fields, "validation_report": ref("SpecValidationReport"),
+        "start_execution": closed({
+            "tool": constant("pulse_transition"),
+            "arguments": closed({
+                "board_id": IDENTIFIER, "entity_ref": ref("LiteEntityReference"),
+                "action": constant("start"), "expected_revision": THREAD_REVISION,
+            }, "board_id", "entity_ref", "action", "expected_revision"),
+        }, "tool", "arguments"),
         "next_work": {"allOf": [ref("LiteWork"), {"required": ["target", "action", "revision", "transition_revision"]}]},
         "work_blockers": array(ref("LitePending"), maxItems=10),
     })

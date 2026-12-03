@@ -1425,7 +1425,9 @@
             "resume",
             "reopen",
             "continue",
-            "complete"
+            "complete",
+            "validate",
+            "review"
           ]
         },
         "target": {
@@ -1544,6 +1546,9 @@
                     },
                     "drift_justification": {
                       "type": "string"
+                    },
+                    "impact_evidence": {
+                      "type": "string"
                     }
                   },
                   "additionalProperties": false,
@@ -1554,6 +1559,25 @@
                     "drift",
                     "drift_justification"
                   ]
+                },
+                "impact": {
+                  "type": "object",
+                  "properties": {
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "source": {
+                      "enum": [
+                        "checkpoint",
+                        "report"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "required",
+                    "source"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "additionalProperties": false,

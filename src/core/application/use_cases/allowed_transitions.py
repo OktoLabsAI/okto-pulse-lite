@@ -1250,7 +1250,7 @@ class ListAllowedTransitionsUseCase:
                         )
                     )
         validation_required = False
-        if target == CardStatus.DONE and (lite is None or old_status == CardStatus.VALIDATION):
+        if target == CardStatus.DONE and lite is None:
             config = await services.cards.validation_config_for_card(
                 card, spec=spec, board_settings=board_settings,
             )
@@ -1354,6 +1354,7 @@ class ListAllowedTransitionsUseCase:
                 )
                 if lite is not None:
                     await require_lite_completion(lite, spec=spec, board=board, card=card)
+                    await services.cards.validate_completion_admission(card, board)
                 await services.resource_gate.validate_or_raise_entity_completion(
                     card.board_id,
                     "card",

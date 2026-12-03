@@ -6302,9 +6302,6 @@ class CardService:
         from core.services.lite_completion import completion_store
 
         lite = card.spec_id and completion_store(self.db) is not None
-        if lite and card.status != CardStatus.VALIDATION:
-            # The same progress gate is evaluated with the other delivery gates.
-            return
         old_status = card.status
         board_settings = (board.settings or {}) if board else {}
         skip_global = board_settings.get("skip_test_coverage_global", False)
@@ -6694,7 +6691,7 @@ class CardService:
                 card, spec_for_requirement_gate, board
             )
 
-        if data.status == CardStatus.DONE:
+        if data.status == CardStatus.DONE and not lite_delivery:
             await self.validate_completion_admission(card, board)
 
         # --- Bug card: recheck regression evidence on execution advances ---
@@ -7150,6 +7147,8 @@ class CardService:
             if delivery_spec is None:
                 raise ValueError("delivery_evidence_incomplete: delivery_spec_not_found")
             await require_lite_completion(lite, spec=delivery_spec, board=board, card=card, transition=data.status.value)
+            if data.status == CardStatus.DONE:
+                await self.validate_completion_admission(card, board)
             issues = task_handoff_score_issues(spec=delivery_spec, board=board,
                 completeness=data.completeness, drift=data.drift)
             if issues:
@@ -7246,6 +7245,11 @@ class CardService:
 
             impact_mode, _impact_mode_source = resolve_impact_evidence_mode(board)
             impact_block = data.impact_evidence
+            if (impact_mode != "off" and lite is not None and impact_block is None
+                    and data.delivery_selection is None):
+                impact_block = await lite.checkpoint_impact(
+                    board_id=card.board_id, spec_id=card.spec_id, card_id=card.id,
+                )
             resolved_impact = None
             if data.delivery_selection is not None and data.delivery_selection.reuse_impact:
                 from core.models.schemas import ImpactEvidence
@@ -16733,8 +16737,7 @@ class RefinementService:
             in_scope_items = refinement.in_scope or []
             if not any(isinstance(s, str) and s.strip() for s in in_scope_items):
                 raise ValueError(
-                    "Refinement must have at least one in_scope item before "
-                    "moving to Evaluate.",
+                    "refinement_scope_required: Add at least one non-blank in_scope item before moving to Evaluate.",
                 )
 
         resolved_name = actor_name or await resolve_actor_name(

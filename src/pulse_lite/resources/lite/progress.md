@@ -46,7 +46,9 @@ Use `material_change: "none"` if you only report remaining work and made no
 code or target changes. Use `"targets"` with the affected registered
 `target_ids`, or `"source"` with a registered `source_ref`. If the change
 scope is unknown or no source is registered, use `"unknown"` and list known
-files. For a clean commit with a registered source, supply `source_ref`,
+files. For project repositories use `repo: "external:<repository-slug>"` in
+files, symbols and tests, with paths relative to that repository. Use the
+same identifier in later checkpoints. For a clean commit with a registered source, supply `source_ref`,
 `declared_revision`, `workspace_state: "clean"` and
 `recoverability: "declared_commit"`. Otherwise, state where to recover the
 workspace, patch or branch in `remaining`. For a clean external repository
@@ -158,7 +160,12 @@ only for an identical retry.
 Resolve blocking entries in `pending` first. When `work.reporting.finalization`
 is offered, copy its `arguments` into `pulse_transition` and include a new
 `request_id` and the required `report`. Use the supplied action. It is
-`complete` for Done or `validate` for review. When the response includes
+`complete` for Done or `validate` when the Board requires a Task review.
+Read `finalization.impact` when present. If its source is `checkpoint`, Pulse
+reuses the current checkpoint impact when the report omits `impact_evidence`.
+If its source is `report` and impact is required, save a checkpoint with
+impact or send a populated `report.impact_evidence` with your finalization.
+When the response includes
 `finalization.thresholds`, finish any remaining work or correct the drift
 before submitting a report whose real scores fall within those limits.
 

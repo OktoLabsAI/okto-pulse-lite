@@ -310,6 +310,44 @@
             "$ref": "#/$defs/LitePending"
           },
           "maxItems": 10
+        },
+        "start_execution": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "pulse_transition"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "board_id": {
+                  "type": "string"
+                },
+                "entity_ref": {
+                  "$ref": "#/$defs/LiteEntityReference"
+                },
+                "action": {
+                  "const": "start"
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "board_id",
+                "entity_ref",
+                "action",
+                "expected_revision"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
         }
       },
       "additionalProperties": false,
@@ -2169,7 +2207,8 @@
             "reopen",
             "continue",
             "review",
-            "complete"
+            "complete",
+            "validate"
           ]
         },
         "target": {
@@ -2288,6 +2327,9 @@
                     },
                     "drift_justification": {
                       "type": "string"
+                    },
+                    "impact_evidence": {
+                      "type": "string"
                     }
                   },
                   "additionalProperties": false,
@@ -2298,6 +2340,25 @@
                     "drift",
                     "drift_justification"
                   ]
+                },
+                "impact": {
+                  "type": "object",
+                  "properties": {
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "source": {
+                      "enum": [
+                        "checkpoint",
+                        "report"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "required",
+                    "source"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "additionalProperties": false,

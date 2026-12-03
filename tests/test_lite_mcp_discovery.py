@@ -267,6 +267,19 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             await success("pulse_transition", entity_ref=target, action="complete",
                           request_id="complete", expected_revision=evaluated["revision"])
 
+            draft_without_scope = await save("refinement", "without-scope", {
+                key: value for key, value in refinement_patch.items() if key != "in_scope"
+            })
+            draft_id = draft_without_scope["entity"]["id"]
+            blocked = await expect_error(
+                "POLICY_BLOCKED", "pulse_transition", action="evaluate", request_id="evaluate-without-scope",
+                entity_ref={"type": "refinement", "id": draft_id}, expected_revision=draft_without_scope["revision"],
+            )
+            assert blocked["reason"] == "refinement_scope_required"
+            assert blocked["field"] == "patch.in_scope"
+            assert blocked["remediation"]["arguments"]["entity_id"] == draft_id
+            draft_guide = await success("pulse_next", target_type="refinement", target_id=draft_id)
+            assert any(item.get("repair", {}).get("fields") == ["patch.in_scope"] for item in draft_guide["pending"])
             refinement = await save("refinement", "refinement", refinement_patch)
             assert refinement == await save("refinement", "refinement", refinement_patch)
             refinement_id = refinement["entity"]["id"]
@@ -334,7 +347,7 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                         assert detail["qa_items"] == native["qa_items"]
                         assert detail["specs"] == native["specs"]
                         if kind == "ideation":
-                            assert [item["id"] for item in native["refinements"]] == [refinement_id]
+                            assert {item["id"] for item in native["refinements"]} == {draft_id, refinement_id}
                             assert [item["id"] for item in detail["refinements"]] == [refinement_id]
                         else:
                             assert detail["ideation_id"] == idea_id

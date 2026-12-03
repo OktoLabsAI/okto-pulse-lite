@@ -308,6 +308,26 @@ async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: C
         if reason == "card_completion_report_required" and isinstance(exc, CardOperationError):
             raise LiteToolError("VALIDATION_ERROR", reason, str(exc),
                                 details={**exc.facts, "remediation": exc.remediation}) from exc
+        if reason == "refinement_scope_required":
+            raise LiteToolError(
+                "POLICY_BLOCKED", reason,
+                "Save one or more non-blank scope items in patch.in_scope with pulse_discovery_save, then retry evaluate.",
+                details={"field": "patch.in_scope", "remediation": {
+                    "tool": "pulse_discovery_save",
+                    "arguments": {"board_id": board_id, "kind": "refinement", "entity_id": identity,
+                                  "expected_revision": await transition_revision(target, uow)},
+                }},
+            ) from exc
+        if reason == "task_validation_required":
+            action = "review_task" if target.status == "validation" else "validate"
+            raise LiteToolError(
+                "POLICY_BLOCKED", reason,
+                f"This board requires Task review. Use pulse_transition action={action} when offered by pulse_next.",
+                details={"next_action": action},
+            ) from exc
+        if reason == "impact_evidence_required" and isinstance(exc, CardOperationError):
+            raise LiteToolError("POLICY_BLOCKED", reason, str(exc),
+                                details={"field": "report.impact_evidence", **exc.facts}) from exc
         remediation = spec_gate_remediation(reason)
         details = {"remediation": spec_evidence_remediation()} if reason == SPEC_EVIDENCE_DISPOSITION_REQUIRED else None
         raise LiteToolError(

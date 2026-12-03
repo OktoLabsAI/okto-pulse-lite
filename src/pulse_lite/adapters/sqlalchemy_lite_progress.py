@@ -19,6 +19,7 @@ from core.domain.requirement_verification_resolution import resolve_requirement_
 from core.domain.requirement_verification import VERIFICATION_REQUIREMENT_FIELDS
 from core.domain.enums import CardStatus, CardType, SpecStatus
 from core.domain.scope_progress import ScopeProgress
+from core.models.schemas import ImpactEvidence
 from core.events.types import (
     ArtifactArchiveChanged, CardMoved, IdeationMoved, QualityAssessmentRecorded, QualityClarificationChanged,
     RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated,
@@ -333,6 +334,33 @@ class CommunityLiteProgressStore:
     def _checkpoint_source(record) -> tuple[datetime, str | None, str | None]:
         source = record.payload["progress"]["source_state"]
         return record.created_at, source.get("source_ref"), source.get("declared_revision")
+
+    async def checkpoint_impact(self, *, board_id: str, spec_id: str, card_id: str) -> ImpactEvidence | None:
+        """Project declared impact from the current execution's non-revoked checkpoints."""
+        record = CardDeliveryEvidenceRecordRow
+        identities = {
+            "files": ("repo", "path"),
+            "symbols": ("repo", "file", "kind", "name"),
+            "surfaces": ("kind", "identifier"),
+            "tests": ("repo", "test_file_path", "test_function", "scenario_id"),
+        }
+        delta = record.payload["progress"]["impact_delta"]
+        query = self._checkpoint_query(board_id, [spec_id]).where(
+            record.card_id == card_id,
+            or_(*(func.json_array_length(delta[section]) > 0 for section in identities)),
+        ).order_by(record.created_at.desc(), record.id.desc())
+        impact = {section: {} for section in identities}
+        limits = {"files": 200, "symbols": 200, "surfaces": 50, "tests": 100}
+        async for checkpoint in await self.session.stream_scalars(query):
+            for section, keys in identities.items():
+                claims = impact[section]
+                for item in checkpoint.payload["progress"]["impact_delta"].get(section, ()):
+                    if len(claims) >= limits[section]:
+                        break
+                    claims.setdefault(tuple(item.get(key) for key in keys), item)
+        if not any(impact.values()):
+            return None
+        return ImpactEvidence.model_validate({section: list(claims.values()) for section, claims in impact.items()})
 
     async def checkpoint_file_history(self, *, board_id: str, spec_id: str, card_id: str) -> dict:
         """Latest declared change per path, including work without a registered source."""

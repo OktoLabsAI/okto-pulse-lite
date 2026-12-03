@@ -33,6 +33,7 @@ from core.ports.test_evidence import resolve_test_evidence_execution_issuer
 from core.ports.validation_cycle import ValidationCycleReadAccessDenied
 from core.services.ambiguity_assessment import AmbiguityGateError, AmbiguityGateReason, AmbiguityGateService
 from core.services.card_errors import CardOperationError
+from core.services.impact_evidence import resolve_impact_evidence_mode
 from core.services.lite_completion import LITE_FINAL_REPORT_FIELDS, task_handoff_score_issues
 from core.services.reviewer_separation import evaluate_task_reviewer_separation
 from core.domain.task_validation_policy import resolve_task_validation_config
@@ -525,6 +526,7 @@ async def _guide(
                         "spec_validation_required": "validate_spec",
                         "spec_evaluation_required": "validate_spec",
                         "card_checkpoint_required": "record_checkpoint",
+                        "refinement_scope_required": "define_refinement_scope",
                         "scope_progress_incomplete": "read_progress_blockers",
                         "task_validation_required": (
                             "read_progress_blockers" if blockers or rework_scores else
@@ -533,6 +535,12 @@ async def _guide(
                         ),
                     }.get(reason_code, "resolve_gate"),
                 })
+                if reason_code == "refinement_scope_required":
+                    pending[-1]["repair"] = {
+                        "title": "Define refinement scope", "source_label": target.entity.title,
+                        "reason_codes": [reason_code], "required_profiles": [],
+                        "tool": "pulse_discovery_save", "fields": ["patch.in_scope"],
+                    }
             elif not blocked_reason and not link_blocked and destination in _NEXT_STATES and (
                 target.native_kind != "spec" or destination != "validated"
             ) and (
@@ -598,7 +606,7 @@ async def _guide(
     }.get(target.status, "ready" if "transition:done" in recommended else "pending")
     payload = {
         "target": reference, "revision": revision,
-        "lifecycle": "draft" if target.native_kind == "spec" and planning else target.status,
+        "lifecycle": target.status,
         "phase": "closed" if closed else "planning" if planning else "execution",
         "completion": {"state": completion_state},
         "policy": policy, "policy_revision": delivery_digest(policy), "gates": gates,
@@ -632,6 +640,12 @@ async def _guide(
                 break
     if target.native_kind != "board":
         payload["transition_revision"] = await transition_revision(target, uow, revision=revision)
+    if target.native_kind == "spec" and "transition:in_progress" in recommended:
+        payload["start_execution"] = {
+            "tool": "pulse_transition",
+            "arguments": {"board_id": board_id, "entity_ref": reference, "action": "start",
+                          "expected_revision": payload["transition_revision"]},
+        }
     if research is not None:
         payload["research_decisions"] = research
     if include_work and card_id is not None and target.kind != "test":
@@ -640,6 +654,14 @@ async def _guide(
             transition_head=payload["transition_revision"],
             final_action=_final_action(recommended),
         )
+        impact = payload["work"].get("reporting", {}).get("finalization", {}).get("impact", {})
+        if impact.get("required") and impact.get("source") == "report":
+            pending.insert(0, {
+                "id": f"card:{card_id}:impact_evidence", "kind": "transition_blocked",
+                "source_ref": reference, "blocking": True, "next_action": "provide_impact_evidence",
+                "reason": "The board requires impact evidence. Record it in a checkpoint or include report.impact_evidence in finalization.",
+            })
+            payload["total_pending"] = len(pending)
     identity = delivery_digest({"board": board_id, "guide": payload, "pending": pending})
     items, next_cursor = _page(pending, identity, cursor, limit)
     return {**payload, "pending": items, "next_cursor": next_cursor}
@@ -920,6 +942,8 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
                 action = "complete"
             elif "transition:review_task" in actions:
                 action = "review"
+            elif "transition:validation" in actions:
+                action = "validate"
             elif "transition:in_progress" in actions:
                 action = {"not_started": "start", "on_hold": "resume", "rejected": "reopen",
                           "validation": "reopen"}.get(card.status, "continue")
@@ -1011,7 +1035,10 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             "While in progress, send summary and checkpoint after a meaningful change and before pausing, handing off or completing. "
             "Include checkpoint.remaining with the blocker or next step, source_state with recovery details, "
             "and impact_delta.files with repo-relative paths and what changed in each. "
-            "For an unregistered Git repository, use material_change=unknown and recoverability=external_workspace, with the actual clean/dirty workspace_state. Put the path, branch and commit in remaining. Omit source_ref and declared_revision."
+            "For a project repository use repo=external:<repository-slug>, for example external:my-game. "
+            "For an unregistered Git repository, use material_change=unknown and recoverability=external_workspace, "
+            "with the actual clean/dirty workspace_state. Put the path, branch and commit in remaining. "
+            "Omit source_ref and declared_revision."
         ),
         "implementation": (
             "Before editing code, use pulse_transition to start, resume or reopen the Task as allowed. "
@@ -1031,7 +1058,7 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             "See pulse-lite://guides/progress for examples."
         ),
         "finish": (
-            "Resolve blocking pending items before submitting finalization. Use the actual scores and include all five report fields. "
+            "Resolve execution blockers before submitting finalization. Use the actual scores and include all indicated report fields. "
             "After each transition, call pulse_next on the Task. "
             "Use action review_task when offered. Otherwise, request review only when pulse_next returns request_task_review. "
             "Call pulse_next on the Spec and continue its next_work until there is no eligible work. "
@@ -1045,8 +1072,22 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
                 "board_id": target.board.id, "entity_ref": {"type": target.kind, "id": card.id},
                 "action": final_action, "expected_revision": transition_head,
             },
-            "report_fields": LITE_FINAL_REPORT_FIELDS,
+            "report_fields": dict(LITE_FINAL_REPORT_FIELDS),
         }
+        impact_mode, _ = resolve_impact_evidence_mode(target.board)
+        if impact_mode != "off":
+            checkpoint_impact = await uow.lite_progress.checkpoint_impact(
+                board_id=target.board.id, spec_id=spec.id, card_id=card.id,
+            )
+            finalization["impact"] = {
+                "required": impact_mode == "require",
+                "source": "checkpoint" if checkpoint_impact is not None else "report",
+            }
+            if impact_mode == "require" and checkpoint_impact is None:
+                finalization["report_fields"]["impact_evidence"] = (
+                    "Include a populated files, symbols, surfaces or tests section. "
+                    "Use repo=external:<repository-slug> for files outside Pulse."
+                )
         result["reporting"]["finalization"] = finalization
         policy = resolve_task_validation_config(spec, target.board.settings or {})
         if policy["required"]:

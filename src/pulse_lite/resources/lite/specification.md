@@ -152,7 +152,9 @@ Read `validation_report.remaining_work`, the same pending work shown by
 `source_ref`, `tool` and `fields` when present. Copy `arguments` when the report
 provides them and add the requested fields and a new `request_id`. For Spec
 planning, use this report to decide what to fix, then inspect `next_actions`
-to see if start is offered. To refresh just the report, call
+to see if start is offered. Copy `start_execution.arguments` and add a new
+`request_id` to start. A validated Spec stays in the planning phase until
+execution starts. To refresh just the report, call
 `pulse_transition` with `board_id`, `entity_ref: {"type":"spec","id":"<spec_id>"}`
 and `action: "validate"`. Omit `validation`, `expected_revision` and `request_id`
 for this read-only preview.
@@ -191,7 +193,8 @@ graph is reported as such. Continue using `pulse_next` to check the outcome.
   `request_id`. A Task can already implement the requirement while the
   Board still reports this coverage gap.
 - When a requirement has one responsible Task, its criteria inherit that Task
-  and the Task sees their Spec scenarios. If the report asks for
+  and the Task sees their Spec scenarios. First configure any pending
+  requirement verification profiles, then refresh the report. If it still asks for
   `link_criterion_to_task`, use `pulse_criterion_save` with
   `patch.linked_task_ids: ["<task_id>"]` to assign the Task that implements the
   full observable outcome. `resolve_criterion_task_ownership` means the current

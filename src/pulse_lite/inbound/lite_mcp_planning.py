@@ -231,6 +231,12 @@ async def read_execution_planning(spec, specs, *, can_read):
             for code in path["planning_blockers"]:
                 add("acceptance_criterion", path["criterion_id"], "link_criterion_to_scenario", code)
 
+    declared_owners = {}
+    for obligation in plan.inventory.rows:
+        family, identity = obligation.binding.obligation_ref.split(":", 1)
+        if kind := _OBLIGATION_TYPES.get(family):
+            declared_owners[(kind, identity)] = obligation.declared_card_ids
+
     for obligation in plan.inventory.rows:
         if not obligation.blockers:
             continue
@@ -246,6 +252,16 @@ async def read_execution_planning(spec, specs, *, can_read):
             reasons = set(reasons) - {
                 "implementation_qualification_unresolved", "delivery_inventory_work_unassigned",
             }
+        if family == "ac" and set(reasons) == {"delivery_inventory_work_unassigned"}:
+            criterion = rows.get((kind, identity), {})
+            links = [(link.get("requirement_type"), link.get("requirement_id"))
+                     for link in criterion.get("requirement_links") or () if isinstance(link, dict)]
+            owners = [declared_owners.get(link, ()) for link in links]
+            if (not criterion.get("linked_task_ids") and unresolved.intersection(links)
+                    and owners and len(owners[0]) == 1 and all(owner == owners[0] for owner in owners)):
+                # Resolve the existing verification work first. With one shared Task
+                # the qualified requirements can derive the criterion owner.
+                continue
         action = {
             "ac": "link_criterion_to_task",
             "decision": "configure_decision_verification",

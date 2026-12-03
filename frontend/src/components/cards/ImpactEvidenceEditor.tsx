@@ -22,8 +22,6 @@ import {
   type ImpactEvidenceDraft,
 } from './impactEvidenceModel';
 
-const REPOS: ImpactEvidenceRepo[] = ['core', 'community'];
-
 const CHANGE_KINDS: ImpactEvidenceChangeKind[] = [
   'created',
   'modified',
@@ -62,6 +60,50 @@ const inputCls =
 const selectCls =
   'rounded border border-gray-300 px-1 py-1 text-[11px] '
   + 'dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100';
+
+function RepositoryField({
+  repo,
+  label,
+  onChange,
+}: {
+  repo: ImpactEvidenceRepo;
+  label: string;
+  onChange: (repo: ImpactEvidenceRepo) => void;
+}) {
+  const external = repo.startsWith('external:');
+  return (
+    <>
+      <select
+        className={selectCls}
+        value={external ? 'external' : repo}
+        aria-label={label}
+        onChange={(event) => {
+          const value = event.target.value;
+          onChange(value === 'community' ? 'community' : value === 'external' ? 'external:' : 'core');
+        }}
+      >
+        <option value="core">core</option>
+        <option value="community">community</option>
+        <option value="external">External project</option>
+      </select>
+      {external && (
+        <input
+          className={inputCls}
+          aria-label={`${label} slug`}
+          placeholder="project-repo"
+          value={repo.slice('external:'.length)}
+          maxLength={120}
+          onChange={(event) => {
+            const slug = event.target.value;
+            if (slug === '' || /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(slug)) {
+              onChange(`external:${slug}`);
+            }
+          }}
+        />
+      )}
+    </>
+  );
+}
 
 function SectionHeader({
   title,
@@ -179,23 +221,15 @@ export function ImpactEvidenceEditor({
               className="flex items-center gap-1.5"
               data-testid={`impact-file-row-${i}`}
             >
-              <select
-                className={selectCls}
-                value={row.repo}
-                aria-label={`file ${i} repo`}
-                onChange={(e) => {
+              <RepositoryField
+                repo={row.repo}
+                label={`file ${i} repo`}
+                onChange={(repo) => {
                   const files = [...draft.files];
-                  files[i] = {
-                    ...row,
-                    repo: e.target.value as ImpactEvidenceRepo,
-                  };
+                  files[i] = { ...row, repo };
                   patch({ files });
                 }}
-              >
-                {REPOS.map((r) => (
-                  <option key={r}>{r}</option>
-                ))}
-              </select>
+              />
               <select
                 className={selectCls}
                 value={row.change_kind}
@@ -331,23 +365,15 @@ export function ImpactEvidenceEditor({
                   <option key={a}>{a}</option>
                 ))}
               </select>
-              <select
-                className={selectCls}
-                value={row.repo}
-                aria-label={`symbol ${i} repo`}
-                onChange={(e) => {
+              <RepositoryField
+                repo={row.repo}
+                label={`symbol ${i} repo`}
+                onChange={(repo) => {
                   const symbols = [...draft.symbols];
-                  symbols[i] = {
-                    ...row,
-                    repo: e.target.value as ImpactEvidenceRepo,
-                  };
+                  symbols[i] = { ...row, repo };
                   patch({ symbols });
                 }}
-              >
-                {REPOS.map((r) => (
-                  <option key={r}>{r}</option>
-                ))}
-              </select>
+              />
               <input
                 className={inputCls}
                 placeholder="src/file.py"
@@ -476,23 +502,15 @@ export function ImpactEvidenceEditor({
                   <option key={a}>{a}</option>
                 ))}
               </select>
-              <select
-                className={selectCls}
-                value={row.repo}
-                aria-label={`test ${i} repo`}
-                onChange={(e) => {
+              <RepositoryField
+                repo={row.repo}
+                label={`test ${i} repo`}
+                onChange={(repo) => {
                   const tests = [...draft.tests];
-                  tests[i] = {
-                    ...row,
-                    repo: e.target.value as ImpactEvidenceRepo,
-                  };
+                  tests[i] = { ...row, repo };
                   patch({ tests });
                 }}
-              >
-                {REPOS.map((r) => (
-                  <option key={r}>{r}</option>
-                ))}
-              </select>
+              />
               <input
                 className={inputCls}
                 placeholder="tests/test_x.py"

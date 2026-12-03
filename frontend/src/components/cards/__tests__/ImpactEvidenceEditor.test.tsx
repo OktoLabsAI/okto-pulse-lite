@@ -111,6 +111,19 @@ describe('ImpactEvidenceEditor (SK-B2-S1 shared surface)', () => {
     );
   });
 
+  it('saves the slug for an external project repository', () => {
+    const onChange = vi.fn();
+    const draft: ImpactEvidenceDraft = {
+      ...emptyImpactEvidenceDraft(),
+      files: [{ repo: 'core', path: 'src/game.js', change_kind: 'created', previous_path: '', note: '' }],
+    };
+    const { rerender } = render(<ImpactEvidenceEditor draft={draft} onChange={onChange} />);
+    fireEvent.change(screen.getByLabelText('file 0 repo'), { target: { value: 'external' } });
+    rerender(<ImpactEvidenceEditor draft={onChange.mock.lastCall?.[0]} onChange={onChange} />);
+    fireEvent.change(screen.getByLabelText('file 0 repo slug'), { target: { value: 'pilot-game' } });
+    expect(buildImpactEvidencePayload(onChange.mock.lastCall?.[0])?.files[0].repo).toBe('external:pilot-game');
+  });
+
   it('a new row inherits the repo of the previous one', () => {
     const onChange = vi.fn();
     const draft: ImpactEvidenceDraft = {

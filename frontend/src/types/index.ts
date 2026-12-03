@@ -3898,7 +3898,7 @@ export interface UpdateCardRequest {
 
 // SK-B2-S1 — declared impact evidence (schema v1). A CLAIM, not authority:
 // validators keep diffing declared vs real. Mirrors the closed core shape.
-export type ImpactEvidenceRepo = 'core' | 'community';
+export type ImpactEvidenceRepo = 'core' | 'community' | `external:${string}`;
 export type ImpactEvidenceChangeKind =
   | 'created'
   | 'modified'

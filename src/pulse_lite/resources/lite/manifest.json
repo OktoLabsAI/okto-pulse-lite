@@ -11,18 +11,18 @@
     {
       "name": "discovery",
       "uri": "pulse-lite://guides/discovery",
-      "version": 14,
-      "sha256": "7ec898ae4906391aaf6705cb9d9c42439a7f18ec5dee973b3ddcbed9fc6e3f5b",
-      "content_bytes": 9529,
-      "token_budget": 9529
+      "version": 15,
+      "sha256": "1ad7324f6e46d9f105dc84950997a4225dbd7d47942d485e5fdfc51fbcb4c368",
+      "content_bytes": 10161,
+      "token_budget": 10161
     },
     {
       "name": "specification",
       "uri": "pulse-lite://guides/specification",
-      "version": 28,
-      "sha256": "73e113a0d51875e81288183b1dfd101525fdf6e6d83e53cee78e0851ad5030da",
-      "content_bytes": 23286,
-      "token_budget": 23286
+      "version": 29,
+      "sha256": "5897bf221f5e90a28c83ceec221622facf34ff131ffb4dcf5283df5bbd7ec51a",
+      "content_bytes": 23513,
+      "token_budget": 23513
     },
     {
       "name": "execution",
@@ -35,10 +35,10 @@
     {
       "name": "progress",
       "uri": "pulse-lite://guides/progress",
-      "version": 10,
-      "sha256": "80205780614bb40db95accbe54b0c7429a5acc4d23ab2ccfdec1921e9b30eeb8",
-      "content_bytes": 12192,
-      "token_budget": 12192
+      "version": 11,
+      "sha256": "956d7bdd6ecbb3c666705fe99bab14e645cf2e0fe9387d15787932ea41e07828",
+      "content_bytes": 12705,
+      "token_budget": 12705
     },
     {
       "name": "project-resources",

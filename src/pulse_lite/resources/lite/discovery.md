@@ -11,7 +11,19 @@ Put a Story's Topic ID or a Refinement's Ideation ID in `filter.parent_id`.
 {"board_id":"board","kind":"story","request_id":"req","patch":{"title":"Retries","description":"Show retries","topic_id":"topic"}}
 ```
 
-`pulse_discovery_save` also accepts `ideation` and `refinement`. Edits need `entity_id`. Get `expected_revision` from `pulse_next.transition_revision`. Stories can move from Draft to triage or ready.
+`pulse_discovery_save` also accepts `ideation` and `refinement`. Edits need
+`entity_id` and the current `pulse_next.transition_revision` as
+`expected_revision`. Stories can move from Draft to triage or ready.
+A Refinement requires `patch.ideation_id`, `patch.title` and
+`patch.delivery_context`. Choose `greenfield` for new code, `brownfield`
+for an existing codebase, or `hybrid` for both. Use `patch.in_scope` with
+at least one non-blank delivery item before Evaluate. Put exclusions in
+`patch.out_of_scope` and supporting detail in `patch.description`.
+
+```json pulse_discovery_save
+{"board_id":"board","kind":"refinement","request_id":"refine-1","patch":{"ideation_id":"ideation","title":"Offline game controls","delivery_context":"greenfield","in_scope":["Keyboard and pointer controls"],"out_of_scope":["Network play"]}}
+```
+
 
 An Ideation moves from Draft to Evaluate and then to Done. Use `evaluate`
 and `complete` in `pulse_transition`. Use `revise` to return to Draft for

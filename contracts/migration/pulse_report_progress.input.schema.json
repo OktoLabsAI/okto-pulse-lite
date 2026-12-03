@@ -353,10 +353,8 @@
       "additionalProperties": false,
       "properties": {
         "repo": {
-          "enum": [
-            "core",
-            "community"
-          ],
+          "description": "Use core or community for Pulse repositories, or external:<repository-slug> for a project repository.",
+          "pattern": "^(?:core|community|external:[a-zA-Z0-9][a-zA-Z0-9._-]{0,119})$",
           "type": "string"
         },
         "path": {
@@ -464,10 +462,8 @@
           "type": "string"
         },
         "repo": {
-          "enum": [
-            "core",
-            "community"
-          ],
+          "description": "Use core or community for Pulse repositories, or external:<repository-slug> for a project repository.",
+          "pattern": "^(?:core|community|external:[a-zA-Z0-9][a-zA-Z0-9._-]{0,119})$",
           "type": "string"
         },
         "file": {
@@ -496,10 +492,8 @@
           "type": "string"
         },
         "repo": {
-          "enum": [
-            "core",
-            "community"
-          ],
+          "description": "Use core or community for Pulse repositories, or external:<repository-slug> for a project repository.",
+          "pattern": "^(?:core|community|external:[a-zA-Z0-9][a-zA-Z0-9._-]{0,119})$",
           "type": "string"
         },
         "test_file_path": {

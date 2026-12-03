@@ -3227,8 +3227,15 @@ def _validate_impact_repo_path(path: str) -> str:
     return path
 
 
+ImpactEvidenceRepository = Annotated[
+    str,
+    Field(pattern=r"^(?:core|community|external:[a-zA-Z0-9][a-zA-Z0-9._-]{0,119})$",
+          description="Use core or community for Pulse repositories, or external:<repository-slug> for a project repository."),
+]
+
+
 class ImpactEvidenceFile(_ImpactEvidenceInput):
-    repo: Literal["core", "community"]
+    repo: ImpactEvidenceRepository
     path: str = Field(..., min_length=1, max_length=500)
     change_kind: Literal["created", "modified", "deleted", "renamed"]
     previous_path: str | None = Field(None, min_length=1, max_length=500)
@@ -3260,7 +3267,7 @@ class ImpactEvidenceSymbol(_ImpactEvidenceInput):
     name: str = Field(..., min_length=1, max_length=500)
     kind: Literal["function", "class", "method", "component", "port", "other"]
     action: Literal["created", "modified", "deleted"]
-    repo: Literal["core", "community"]
+    repo: ImpactEvidenceRepository
     # Mandatory: a symbol claim without its file is not verifiable.
     file: str = Field(..., min_length=1, max_length=500)
 
@@ -3287,7 +3294,7 @@ class ImpactEvidenceSurface(_ImpactEvidenceInput):
 
 class ImpactEvidenceTest(_ImpactEvidenceInput):
     action: Literal["added", "updated"]
-    repo: Literal["core", "community"]
+    repo: ImpactEvidenceRepository
     test_file_path: str = Field(..., min_length=1, max_length=500)
     test_function: str | None = Field(None, min_length=1, max_length=500)
     scenario_id: str | None = Field(None, min_length=1, max_length=500)

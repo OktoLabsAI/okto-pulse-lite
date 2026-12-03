@@ -120,6 +120,21 @@ async def test_validation_distinguishes_criterion_ownership_from_stale_requireme
     assert "resolve_criterion_task_ownership" not in repaired
     assert "sync_requirement_contributions" not in repaired
 
+    criterion.pop("linked_task_ids")
+    requirement["linked_task_ids"] = tasks[:1]
+    requirement.pop("implementation_plan")
+    verification = requirement.pop("verification")
+    spec.test_scenarios = [{
+        "id": "scenario-sections", "title": "Engine sections", "given": "The engine is loaded",
+        "when": "A section is requested", "then": "The section is independent",
+        "verification_method": "automated_test", "linked_criteria": [criterion["id"]],
+    }]
+    blocked = await work()
+    assert "configure_requirement_verification" in blocked
+    assert "link_criterion_to_task" not in blocked
+    requirement["verification"] = verification
+    assert "link_criterion_to_task" not in await work()
+
 
 def test_lite_lint_recommends_one_correction_per_concrete_requirement_defect():
     spec = SimpleNamespace(
@@ -716,6 +731,13 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert blocked_new.isError
             assert blocked_new.structuredContent["error"]["code"] == "POLICY_BLOCKED"
             assert blocked_new.structuredContent["error"]["details"]["reason"] == "spec_validation_gate_not_ready"
+            validated_guide = await guide("spec", "ready-to-start")
+            assert validated_guide["lifecycle"] == "validated"
+            assert validated_guide["phase"] == "planning"
+            assert validated_guide["start_execution"]["arguments"] == {
+                "board_id": "work", "entity_ref": {"type": "spec", "id": "ready-to-start"},
+                "action": "start", "expected_revision": validated_guide["transition_revision"],
+            }
             planned = await transition("spec", "ready-to-start", "start", "start-from-review")
             assert not planned.isError, planned.content
             assert planned.structuredContent["state"] == "in_progress"
@@ -1038,7 +1060,10 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert board_progress.status_code == 200, board_progress.text
             assert board_progress.json()["card_verification"]["task"] == with_proof.json()["verified"]
             assert next(item for item in with_proof.json()["items"] if item["id"] == "scenario")["verification_id"] == evidence_id
-            await report("task", "task", "later-change", summary="Adjusted validation message.", checkpoint=checkpoint)
+            changed_file = {"repo": "external:pilot-game", "path": "src/game.js", "change_kind": "modified"}
+            await report("task", "task", "later-change", summary="Adjusted validation message.", checkpoint={
+                **checkpoint, "impact_delta": {"files": [changed_file]},
+            })
             await move("card", "task", failure="scenario_evidence_required")
             later = await guide("task", "task")
             assert later["metrics"]["verified"]["completed"] == 0
@@ -1062,6 +1087,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 await uow.begin_write()
                 spec = await session.get(Spec, "spec")
                 original_required = spec.require_task_validation
+                board = await session.get(Board, "work")
+                original_settings = board.settings
+                board.settings = {**original_settings, "impact_evidence_mode": "require"}
                 spec.require_task_validation = True
                 spec.validation_min_completeness = 90
                 await uow.commit()
@@ -1070,8 +1098,19 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                               "drift": 0, "drift_justification": "Followed the plan."}
             handoff_guide = await guide("task", "task")
             assert "transition:validation" in handoff_guide["next_actions"]
+            assert "transition:done" not in handoff_guide["next_actions"]
             handoff = handoff_guide["work"]["reporting"]["finalization"]
+            assert handoff["arguments"]["action"] == "validate"
             assert handoff["thresholds"]["min_completeness"] == 90
+            assert handoff["impact"] == {"required": True, "source": "checkpoint"}
+            assert changed_file["repo"] in {
+                row["repo"] for row in handoff_guide["work"]["resume"]["accumulated_impact"]["files"]
+            }
+            direct_done = await transition("task", "task", "complete", "bypass-review", report={
+                **handoff_report, "completeness": 100, "completeness_justification": "All applicable work is complete.",
+            })
+            assert direct_done.isError
+            assert direct_done.structuredContent["error"]["details"]["reason"] == "task_validation_required"
             too_low = await transition("task", "task", "validate", "low-score", report=handoff_report)
             assert too_low.isError
             assert too_low.structuredContent["error"]["details"]["reason"] == "task_handoff_scores_outside_policy"
@@ -1082,6 +1121,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             in_review = await guide("task", "task")
             assert in_review["lifecycle"] == "validation"
             assert "transition:review_task" in in_review["next_actions"]
+            async with factory() as session:
+                card = await session.get(Card, "task")
+                assert changed_file in card.conclusions[-1]["impact_evidence"]["files"]
             assert "transition:in_progress" not in in_review["next_actions"]
             assert in_review["metrics"]["verified"]["completed"] == 1
             assessment = {
@@ -1103,6 +1145,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 spec = await session.get(Spec, "spec")
                 spec.require_task_validation = original_required
                 spec.validation_min_completeness = None
+                board = await session.get(Board, "work")
+                board.settings = original_settings
                 await uow.commit()
             await move("card", "test")
             assert (await bug_completion_preview())["blocked_reason"] is None

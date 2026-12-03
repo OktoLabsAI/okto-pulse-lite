@@ -27,7 +27,48 @@
     },
     "patch": {
       "type": "object",
-      "description": "A new Story requires title, description and topic_id. A new Ideation requires title. A new Refinement requires ideation_id, title and delivery_context. For edits, include only the entity fields being changed."
+      "description": "A new Story requires title, description and topic_id. A new Ideation requires title. A new Refinement requires ideation_id, title and delivery_context. Give at least one non-blank in_scope item before Evaluate. For edits, include only the entity fields being changed.",
+      "properties": {
+        "delivery_context": {
+          "enum": [
+            "brownfield",
+            "greenfield",
+            "hybrid",
+            null
+          ],
+          "description": "Choose brownfield for existing code, greenfield for new code, or hybrid for both. Required on creation."
+        },
+        "in_scope": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Items to deliver. Save at least one non-blank item before Evaluate."
+        },
+        "out_of_scope": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Items explicitly excluded from this refinement."
+        }
+      }
     },
     "entity_id": {
       "type": "string",
