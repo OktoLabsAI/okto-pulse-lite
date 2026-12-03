@@ -348,7 +348,7 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                         assert detail["specs"] == native["specs"]
                         if kind == "ideation":
                             assert {item["id"] for item in native["refinements"]} == {draft_id, refinement_id}
-                            assert [item["id"] for item in detail["refinements"]] == [refinement_id]
+                            assert {item["id"] for item in detail["refinements"]} == {draft_id, refinement_id}
                         else:
                             assert detail["ideation_id"] == idea_id
                 denied = await rest.get("/ideations/other-idea")

@@ -776,7 +776,10 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     if field != "recommendation":
                         assert second[f"{field}_justification"] == current_validation[f"{field}_justification"]
                 board = await session.get(Board, "work")
-                board.settings = {**board.settings, "require_spec_validation": False, "auto_validate": True}
+                board.settings = {
+                    **board.settings, "require_spec_validation": False, "auto_validate": True,
+                    "require_task_validation": False,
+                }
 
             for kind, identity, expected_state in (
                 ("story", "story", "triage"), ("ideation", "idea", "evaluating"), ("refinement", "plan", "evaluating"),

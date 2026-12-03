@@ -42,8 +42,10 @@
           "anyOf": [
             {
               "type": "array",
-              "minItems": 1,
               "items": {
+                "type": "string"
+              },
+              "contains": {
                 "type": "string",
                 "pattern": "\\S"
               }

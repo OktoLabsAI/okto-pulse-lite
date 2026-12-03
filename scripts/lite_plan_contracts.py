@@ -1105,7 +1105,7 @@ def refinement_scope_fields():
             "description": "Choose brownfield for existing code, greenfield for new code, or hybrid for both. Required on creation.",
         },
         "in_scope": {
-            "anyOf": [array({"type": "string", "pattern": r"\S"}, minItems=1), {"type": "null"}],
+            "anyOf": [array({"type": "string"}, contains={"type": "string", "pattern": r"\S"}), {"type": "null"}],
             "description": "Items to deliver. Save at least one non-blank item before Evaluate.",
         },
         "out_of_scope": {
