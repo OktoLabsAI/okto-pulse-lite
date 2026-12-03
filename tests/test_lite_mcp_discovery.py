@@ -428,5 +428,76 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                 assert linked_story.status_code == 200
                 assert linked_story.json()["status"] == old_relation["story"]["status"] == "converted"
                 assert linked_story.json()["ideation_links"][0]["id"] == new_relation["relation"]["id"]
+
+            async def refinement_next():
+                return await success("pulse_next", target_type="refinement", target_id=refinement_id)
+
+            guide = await refinement_next()
+            research = guide["research_decisions"]
+            assert research["open_count"] == 0
+            assert "transition:evaluating" in guide["next_actions"]
+            assert research["save"]["tool"] == "pulse_decision_save"
+            research_input = {
+                **research["save"]["arguments"], "request_id": "research-status-source",
+                "patch": {"unknown": "Which source owns the order status?", "status": "investigating",
+                          "rationale": "Read the status contract and compare the two sources.",
+                          "alternatives": ["Order record", "Status history"]},
+            }
+            opened = await success("pulse_decision_save", **research_input)
+            assert opened["research_decision"]["content"]["anchor"] == {
+                "anchor_type": "refinement", "anchor_ref": refinement_id,
+            }
+            guide = await refinement_next()
+            assert guide["research_decisions"]["open_count"] == 1
+            item, = [item for item in guide["pending"] if item["kind"] == "research_decision"]
+            assert item["blocking"] is False and "Read the status contract" in item["reason"]
+            assert item["command"]["arguments"]["decision_id"] == opened["research_decision"]["decision_id"]
+            assert "transition:evaluating" in guide["next_actions"]
+            current_actor = ActorContext(
+                executor.actor_id, "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=["board.read", "refinement.entity.read"],
+            )
+            assert "research_decisions" not in await refinement_next()
+            await expect_error("POLICY_BLOCKED", "pulse_read", **research["read"]["arguments"])
+            current_actor = executor
+
+            resolution = {
+                **item["command"]["arguments"], "request_id": "resolve-status-source",
+                "patch": {"status": "resolved", "decision": "Read the order record.",
+                          "rationale": "The status contract identifies the Order as the source.",
+                          "confidence": 0.9},
+            }
+            invalid = await expect_error("VALIDATION_ERROR", "pulse_decision_save", **resolution)
+            assert invalid["reason"] == "resolved_research_evidence_required"
+            resolution["patch"]["evidence_refs"] = ["docs/order-status.md"]
+            resolved = await success("pulse_decision_save", **resolution)
+            assert resolved["research_decision"]["head_revision"] == 2
+            assert await success("pulse_decision_save", **research_input) == opened
+            assert await success("pulse_decision_save", **resolution) == resolved
+            listed = await success("pulse_read", **research["read"]["arguments"], limit=1)
+            assert listed["result"]["items"] == [resolved["research_decision"]]
+            assert (await refinement_next())["research_decisions"]["open_count"] == 0
+            ledger = await rest.get(f"/refinements/{refinement_id}/research-decisions")
+            assert ledger.status_code == 200, ledger.text
+            entries = ledger.json()["items"]
+            assert {entry["id"] for entry in entries} == {
+                opened["research_decision"]["entry_id"], resolved["research_decision"]["entry_id"],
+            }
+            async with factory.begin() as session:
+                resources = CommunitySqlAlchemyResourceGateAdapter(session)
+                for resource in ("architecture", "mockup"):
+                    await resources.save_not_applicable("work", "refinement", refinement_id, resource, "owner",
+                                                        justification="Text change", source_channel="test")
+            for action in ("evaluate", "complete"):
+                await success("pulse_transition", entity_ref={"type": "refinement", "id": refinement_id},
+                              action=action, request_id=f"research-refinement-{action}",
+                              expected_revision=(await refinement_next())["transition_revision"])
+            spec = await success("pulse_spec_save", request_id="spec-from-research", patch={
+                "title": "Order status source", "description": "Read the status from the order.",
+                "delivery_context": "greenfield", "refinement_id": refinement_id,
+            })
+            derived = await success("pulse_read", target_type="spec", target_id=spec["spec"]["id"],
+                                    profile="research_decisions")
+            assert derived["result"]["items"] == [resolved["research_decision"]]
     finally:
         await runtime.engine.dispose()

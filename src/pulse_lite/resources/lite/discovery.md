@@ -87,3 +87,71 @@ Read an Ideation or Refinement's consolidated context with `pulse_read` and
 
 Use `pulse_read` with `profile: "history"` to see ordered changes.
 Page with integer `limit` and `offset`, and follow `next_offset`.
+
+## Research Decisions in a Refinement
+
+Record an investigation when its outcome could change the scope, architecture
+or execution plan. Use Q&A when a choice depends on user intent or approval.
+A Refinement can proceed with no Research Decisions.
+
+While the Refinement is in Draft, copy `research_decisions.save.arguments`
+from `pulse_next`. Add a unique `request_id` and the research `patch` to
+`pulse_decision_save`. Omit `anchor` to link the decision to the Refinement.
+When a question prompted the investigation, set
+`anchor: {"anchor_type":"qa","anchor_ref":"<question ID>"}` with the ID
+from `pulse_read` using `profile: "questions"` on this Refinement.
+
+- Put the question in `unknown`. List the alternatives actually considered.
+- List concrete observations in `evidence_refs`. In an existing project,
+  cite the relevant file, function, test or contract. For a new project,
+  cite a platform constraint, prototype result or other observation.
+- Use `resolved` when the outcome is supported. Send the chosen `decision`,
+  the `rationale`, and `confidence` from 0 to 1. Include evidence or explain
+  why it is unavailable in `evidence_absence_justification`.
+- Use `open` for a question awaiting investigation, `investigating` with
+  the next research action in `rationale`, or `deferred` with the reason.
+
+```json pulse_decision_save
+{
+  "board_id": "board-a",
+  "scope_ref": {"type": "refinement", "id": "refinement-a"},
+  "expected_revision": 4,
+  "request_id": "retry-strategy-research-1",
+  "patch": {
+    "unknown": "Where should repeated save requests be deduplicated?",
+    "status": "resolved",
+    "alternatives": ["Deduplicate in the request handler", "Reuse the persistence uniqueness constraint"],
+    "evidence_refs": ["src/orders/save.py::save_order", "tests/test_order_save.py::test_duplicate_request"],
+    "decision": "Reuse the persistence uniqueness constraint.",
+    "rationale": "The existing constraint covers concurrent requests from different handlers.",
+    "confidence": 0.9
+  }
+}
+```
+
+After saving, call `pulse_next` to see the open investigations. To update
+one of them, copy its `pending[].command.arguments` and add a fresh
+`request_id` and the changed fields in `patch`. To revise a resolved or deferred
+item, read the Refinement with `profile: "research_decisions"` and add the
+item's `decision_id` to the current save arguments. Each revision preserves
+the previous entry. Reuse the same request ID only for an exact retry.
+After a revision conflict, read the decision and `pulse_next` again.
+
+When drafting a Spec from the completed Refinement, read the resolved
+decisions and express applicable consequences as requirements or constraints.
+Use `pulse_read` with `target_type: "spec"` and `profile: "research_decisions"`
+to consult the exact decisions that informed that Spec.
+
+### Code Evidence
+
+Use Code Evidence for source observations that need verifiable provenance.
+Capture existing code, scaffolding or constraints at the inspected revision.
+Describe proposed files and functions in the Refinement or Spec.
+
+An authorized agent with source access can submit Code Evidence through the
+local REST API. Under `/api/v1/boards/{board_id}`, start the investigation with
+`POST /code-investigations`, submit the observed state at
+`POST /code-investigations/{request_id}/receipts`, then submit the observation
+with `POST /code-evidence` using the accepted receipt. Use the API schema in
+`/docs`. Cite the resulting Evidence ID in the Research Decision when it
+supports the choice. The Code Evidence tab shows the submitted observation.

@@ -67,7 +67,8 @@
         "allowed_transitions",
         "history",
         "overview",
-        "choice_responses"
+        "choice_responses",
+        "research_decisions"
       ]
     },
     "qa_filter": {
@@ -565,6 +566,32 @@
     "target_type"
   ],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "research_decisions"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "refinement",
+              "spec"
+            ]
+          }
+        },
+        "required": [
+          "target_id"
+        ]
+      }
+    },
     {
       "if": {
         "required": [
@@ -1550,7 +1577,8 @@
                 "evaluations",
                 "context",
                 "allowed_transitions",
-                "history"
+                "history",
+                "research_decisions"
               ]
             }
           },

@@ -131,6 +131,7 @@ class ResearchDecisionStatus(str, Enum):
 
 
 class ResearchDecisionAnchorType(str, Enum):
+    REFINEMENT = "refinement"
     FUNCTIONAL_REQUIREMENT = "functional_requirement"
     ACCEPTANCE_CRITERION = "acceptance_criterion"
     TECHNICAL_REQUIREMENT = "technical_requirement"
@@ -149,7 +150,7 @@ class ResearchDecisionEventType(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class ResearchDecisionAnchor:
-    """A typed reference to a stable FR, AC, TR, or Q&A identity."""
+    """A typed reference to the Refinement or a stable subject it investigates."""
 
     anchor_type: ResearchDecisionAnchorType
     anchor_ref: str

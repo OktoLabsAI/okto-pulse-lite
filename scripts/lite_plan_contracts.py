@@ -843,6 +843,33 @@ def versioned_spec_child(identity: str, create: dict, patch: dict, **scope: dict
     ]}
 
 
+def research_decision_fields() -> dict:
+    text = TEXT | {"pattern": r"\S"}
+    return {
+        "unknown": text,
+        "status": choices("open", "investigating", "resolved", "deferred"),
+        "anchor": closed({
+            "anchor_type": choices("refinement", "qa", "functional_requirement", "acceptance_criterion", "technical_requirement"),
+            "anchor_ref": IDENTIFIER,
+        }, "anchor_type", "anchor_ref"),
+        "evidence_refs": array(text),
+        "alternatives": array(text),
+        "decision": nullable(text),
+        "rationale": nullable(text),
+        "confidence": nullable({"type": "number", "minimum": 0, "maximum": 1}),
+        "evidence_absence_justification": nullable(text),
+    }
+
+
+def research_decision_arguments() -> dict:
+    fields = {
+        "board_id": IDENTIFIER,
+        "scope_ref": closed({"type": constant("refinement"), "id": IDENTIFIER}, "type", "id"),
+        "expected_revision": {"type": "integer", "minimum": 1},
+    }
+    return closed({**fields, "decision_id": IDENTIFIER}, *fields)
+
+
 def message_input() -> dict:
     card = closed({"type": choices(*CARD_SCOPE_TYPES), "id": IDENTIFIER}, "type", "id")
     target = closed({"type": choices(*QUESTION_SCOPE_TYPES), "id": IDENTIFIER}, "type", "id")
@@ -1544,7 +1571,7 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario", "traceability", "choice_comment"),
-            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "knowledge", "evaluations", "context", "allowed_transitions", "history", "overview", "choice_responses"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "knowledge", "evaluations", "context", "allowed_transitions", "history", "overview", "choice_responses", "research_decisions"),
             "qa_filter": closed({"asked_by": IDENTIFIER, "status": choices(*sorted(QA_STATUS_VALUES))}),
             "include": array(choices(*BOARD_OVERVIEW_COLLECTIONS), minItems=1, maxItems=4, uniqueItems=True),
             "limit": LIMIT | {"maximum": PAGE_LIMIT_MAX},
@@ -1565,6 +1592,10 @@ def input_for(models: dict, tools: dict) -> dict:
                 "then": {"properties": {"profile": constant("full")}, "required": ["profile"]},
             }]),
         }, "board_id", "target_type", allOf=[
+            {
+                "if": {"properties": {"profile": constant("research_decisions")}, "required": ["profile"]},
+                "then": {"properties": {"target_type": choices("refinement", "spec")}, "required": ["target_id"]},
+            },
             {
                 "if": {"required": ["qa_filter"]},
                 "then": {
@@ -1767,7 +1798,7 @@ def input_for(models: dict, tools: dict) -> dict:
                         "target_type": choices("story", "ideation", "refinement", "spec", "task", "test", "bug"),
                     },
                     "required": ["target_type"],
-                    "not": {"properties": {"profile": choices("evaluations", "context", "allowed_transitions", "history")}, "required": ["profile"]},
+                    "not": {"properties": {"profile": choices("evaluations", "context", "allowed_transitions", "history", "research_decisions")}, "required": ["profile"]},
                 },
                 "then": {
                     "required": ["target_id"],
@@ -1844,12 +1875,19 @@ def input_for(models: dict, tools: dict) -> dict:
             anyOf=[{"required": [field]} for field in ("criterion_results", "scenario_results", "summary")]),
         "pulse_resource_save": resource_save_input(models),
         "pulse_relation_save": relation,
-        "pulse_decision_save": versioned_spec_child(
-            "decision_id", closed(decision_fields, "title", "rationale"),
-            closed({key: value for key, value in decision_fields.items() if key != "supersedes_decision_id"},
-                   minProperties=1),
-            scope_ref=closed({"type": constant("spec"), "id": IDENTIFIER}, "type", "id"),
-        ),
+        "pulse_decision_save": {"oneOf": [
+            *versioned_spec_child(
+                "decision_id", closed(decision_fields, "title", "rationale"),
+                closed({key: value for key, value in decision_fields.items() if key != "supersedes_decision_id"},
+                       minProperties=1),
+                scope_ref=closed({"type": constant("spec"), "id": IDENTIFIER}, "type", "id"),
+            )["oneOf"],
+            *versioned_spec_child(
+                "decision_id", closed(research_decision_fields(), "unknown", "status"),
+                closed(research_decision_fields(), minProperties=1),
+                scope_ref=research_decision_arguments()["properties"]["scope_ref"],
+            )["oneOf"],
+        ]},
         "pulse_message_post": message_input(),
         "pulse_transition": {"type": "object", "oneOf": transition_variants},
         "pulse_retire": {"type": "object", "oneOf": retire_variants},
@@ -1919,6 +1957,11 @@ def lite_gate_result_schema() -> dict:
 
 
 def lite_models() -> dict:
+    pending_fields = {
+        "id": IDENTIFIER, "kind": IDENTIFIER, "source_ref": ref("LiteEntityReference"),
+        "blocking": BOOLEAN, "reason": TEXT, "next_action": IDENTIFIER,
+    }
+    research_fields = research_decision_fields()
     text_requirement = {
         "text": TEXT,
         "status": choices("active", "superseded", "revoked"),
@@ -2165,10 +2208,16 @@ def lite_models() -> dict:
             "total": {"type": "integer", "minimum": 0},
             "percent": {"oneOf": [{"type": "integer", "minimum": 0, "maximum": 100}, constant("unknown")]},
         }, "completed", "total", "percent"),
-        "LitePending": closed({
-            "id": IDENTIFIER, "kind": IDENTIFIER, "source_ref": ref("LiteEntityReference"),
-            "blocking": BOOLEAN, "reason": TEXT, "next_action": IDENTIFIER,
-        }, "id", "kind", "source_ref", "blocking", "reason", "next_action"),
+        "LitePending": closed(pending_fields, *pending_fields),
+        "LiteResearchPending": closed({
+            **pending_fields, "kind": constant("research_decision"), "blocking": constant(False),
+            "command": closed({"tool": constant("pulse_decision_save"), "arguments": research_decision_arguments()},
+                              "tool", "arguments"),
+        }, *pending_fields, "command"),
+        "LiteResearchDecision": closed({
+            "decision_id": IDENTIFIER, "entry_id": IDENTIFIER, "head_revision": REVISION,
+            "content": closed(research_fields, *research_fields),
+        }, "decision_id", "entry_id", "head_revision", "content"),
         "LiteGateResult": lite_gate_result_schema(),
         "LiteBoardBlockers": board_blockers_schema(),
     }
@@ -2558,6 +2607,10 @@ def output_for() -> dict:
                 *(closed({**history_page, f"{kind}_id": IDENTIFIER}, *history_page, f"{kind}_id")
                   for kind in PLANNING_HISTORY_TOOLS.values()),
                 closed({"evaluation": evaluation_history_item}, "evaluation"), closed(evaluation_page, *evaluation_page),
+                closed({
+                    "refinement_id": nullable(IDENTIFIER), "refinement_version": nullable(REVISION),
+                    "items": array(ref("LiteResearchDecision")), "next_cursor": nullable(CURSOR),
+                }, "refinement_id", "refinement_version", "items", "next_cursor"),
                 closed(resource_save_output(), "resource", "revision", "preview"),
                 closed({"board": ref("BoardSummary"), "effective_policy": ref("BoardSettings")}, "board", "effective_policy"),
                 *(ref(name) for name in (
@@ -2674,7 +2727,10 @@ def output_for() -> dict:
         **{"not": {"required": ["saturation", "updated_fields"]}},
     )
     decision_fields = fields["pulse_decision_save"]
-    success["pulse_decision_save"] = closed({**decision_fields, "decisions_total": REVISION}, *decision_fields)
+    success["pulse_decision_save"] = {"oneOf": [
+        closed({**decision_fields, "decisions_total": REVISION}, *decision_fields),
+        closed({"research_decision": ref("LiteResearchDecision"), "revision": REVISION}, "research_decision", "revision"),
+    ]}
 
     relation_fields = fields["pulse_relation_save"]
     task_link = closed({
@@ -2807,6 +2863,16 @@ def output_for() -> dict:
     }, "deleted_comment_id", "thread_revision")]}
     success["pulse_next"] = {**next_guide, "properties": {
         **next_guide["properties"],
+        "pending": array({"oneOf": [ref("LitePending"), ref("LiteResearchPending")]}),
+        "research_decisions": closed({
+            "open_count": REVISION,
+            "read": closed({"tool": constant("pulse_read"), "arguments": closed({
+                "board_id": IDENTIFIER, "target_type": constant("refinement"),
+                "target_id": IDENTIFIER, "profile": constant("research_decisions"),
+            }, "board_id", "target_type", "target_id", "profile")}, "tool", "arguments"),
+            "save": closed({"tool": constant("pulse_decision_save"), "arguments": research_decision_arguments()},
+                           "tool", "arguments"),
+        }, "open_count", "read"),
         "board_blockers": ref("LiteBoardBlockers"),
         "validation_cycle": ref("SpecValidationCycleResponse"),
         "task_validation": ref("TaskValidationResponse"),

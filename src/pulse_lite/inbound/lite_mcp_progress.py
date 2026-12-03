@@ -46,6 +46,7 @@ from pulse_lite.inbound.lite_mcp_planning import (
 )
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
 from pulse_lite.inbound.lite_requirement_progress import project_requirement_progress
+from pulse_lite.inbound.lite_mcp_research_decisions import research_decision_guidance
 
 
 _PENDING_REASONS = {
@@ -438,6 +439,10 @@ async def _guide(
             missing_link_gate = await _missing_link_gate(target, revision, actor, uow)
             if missing_link_gate is not None:
                 gates.append(missing_link_gate)
+    research = None
+    if target.kind == "refinement" and not closed:
+        research, research_pending = await research_decision_guidance(target, actor, uow)
+        pending.extend(research_pending)
     done_blocked = bool(blockers) or any(gate["result"] == "fail" for gate in gates)
     if not closed:
         preview = await ListAllowedTransitionsUseCase().execute(
@@ -572,6 +577,8 @@ async def _guide(
                 break
     if target.native_kind != "board":
         payload["transition_revision"] = await transition_revision(target, uow, revision=revision)
+    if research is not None:
+        payload["research_decisions"] = research
     if include_work and card_id is not None and target.kind != "test":
         payload["work"] = await _card_work(
             target, actor, uow, scope=scope, progress=progress,

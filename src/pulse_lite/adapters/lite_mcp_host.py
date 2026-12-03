@@ -70,6 +70,7 @@ from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relat
 from pulse_lite.inbound.lite_mcp_resources import list_native_mockups, read_knowledge_detail, read_resource, save_resource
 from pulse_lite.inbound.lite_mcp_retire import read_lifecycle, retire_work
 from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_decision, save_requirement, save_scenario
+from pulse_lite.inbound.lite_mcp_research_decisions import read_research_decisions
 from pulse_lite.inbound.lite_mcp_spec_evaluations import read_spec_evaluations
 from pulse_lite.inbound.lite_mcp_traceability import read_traceability
 from pulse_lite.inbound.lite_mcp_transition import save_transition
@@ -177,6 +178,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
     profile = arguments.get("profile")
     scope = {"board_id": arguments["board_id"], "actor": actor, "uow": uow}
     page = {"cursor": arguments.get("cursor"), "limit": arguments.get("limit", 25)}
+    if profile == "research_decisions":
+        return await read_research_decisions(arguments, actor, uow)
     if target == "context" and target_id in {None, arguments["board_id"]} and profile in {None, "effective"}:
         return await read_board_context(**scope, **page)
     if target == "board" and profile == "project":
@@ -444,7 +447,9 @@ def build_lite_mcp_host(
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
         ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),
-        ("pulse_decision_save", "Create, edit or supersede a decision in a Draft Spec.", save_decision, False, True),
+        ("pulse_decision_save", "Save a decision in a Draft Spec or a Research Decision in a Draft Refinement. "
+         "Use pulse_next for the current revision and pulse-lite://guides/discovery for research examples.",
+         save_decision, False, True),
         ("pulse_transition", (
             "Apply a lifecycle action. For a Spec, action=validate previews or submits the same validation as the dashboard. "
             "Omit validation, request_id and expected_revision to preview. Submit the six evidence-based scores and concrete "

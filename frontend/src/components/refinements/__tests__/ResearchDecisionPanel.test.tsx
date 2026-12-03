@@ -241,7 +241,7 @@ describe('ResearchDecisionPanel', () => {
     );
   });
 
-  it('appends a new thread with an idempotency key and revision-zero fence', async () => {
+  it('appends a new thread anchored to this Refinement by default', async () => {
     const onVersionChanged = vi.fn();
     renderPanel({ onRefinementVersionChanged: onVersionChanged });
     await screen.findByTestId('research-decision-entry-entry-1');
@@ -249,9 +249,6 @@ describe('ResearchDecisionPanel', () => {
     fireEvent.click(screen.getByText('New research thread'));
     fireEvent.change(screen.getByPlaceholderText('What remains unknown?'), {
       target: { value: 'Should the timeout be configurable?' },
-    });
-    fireEvent.change(screen.getByPlaceholderText('FR-1, AC-2, TR-3, Q6'), {
-      target: { value: 'TR-9' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Append thread' }));
 
@@ -268,8 +265,8 @@ describe('ResearchDecisionPanel', () => {
           unknown: 'Should the timeout be configurable?',
           status: 'open',
           anchor: {
-            anchor_type: 'functional_requirement',
-            anchor_ref: 'TR-9',
+            anchor_type: 'refinement',
+            anchor_ref: 'refinement-1',
           },
         }),
       }),
@@ -288,6 +285,9 @@ describe('ResearchDecisionPanel', () => {
     const unknown = screen.getByPlaceholderText('What remains unknown?');
     fireEvent.change(unknown, {
       target: { value: 'Should retry delay be configurable?' },
+    });
+    fireEvent.change(screen.getByLabelText('Research decision anchor type'), {
+      target: { value: 'technical_requirement' },
     });
     fireEvent.change(screen.getByPlaceholderText('FR-1, AC-2, TR-3, Q6'), {
       target: { value: 'TR-9' },

@@ -21,6 +21,7 @@ from core.domain.research_decision_ledger import (
     ResearchDecisionEntry,
     ResearchDecisionHead,
     ResearchDecisionLedgerSnapshot,
+    ResearchDecisionAnchorType,
     ResearchDecisionOffsetPage,
     ResearchDecisionPage,
     ResearchDecisionStatus,
@@ -168,6 +169,7 @@ class WriteResearchDecisionUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> WriteResearchDecisionResult:
         if not isinstance(command, WriteResearchDecisionCommand):
             raise ValueError("research_decision_write_command_invalid")
@@ -181,6 +183,11 @@ class WriteResearchDecisionUseCase:
             write=True,
         )
         board_id = refinement.board_id
+        anchor = command.content.anchor
+        if anchor.anchor_type is ResearchDecisionAnchorType.REFINEMENT and anchor.anchor_ref != refinement.id:
+            raise ValueError("research_decision_anchor_scope_mismatch")
+        if anchor.anchor_type is ResearchDecisionAnchorType.QA and anchor.anchor_ref == f"refinement:{refinement.id}":
+            raise ValueError("research_decision_anchor_ref_reserved")
         if command.operation == "append" and (
             command.expected_head_revision != 0
             or command.ledger_id is not None
@@ -294,7 +301,8 @@ class WriteResearchDecisionUseCase:
         if command.expected_refinement_version is None:
             bundle = replace(bundle, request_digest=request_digest)
         receipt = await persistence.apply_bundle_cas(bundle)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return WriteResearchDecisionResult(receipt)
 
 

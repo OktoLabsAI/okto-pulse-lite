@@ -55,6 +55,7 @@ const STATUS_STYLES: Record<ResearchDecisionStatus, string> = {
 };
 
 const ANCHOR_LABELS: Record<ResearchDecisionAnchorType, string> = {
+  refinement: 'This refinement',
   functional_requirement: 'Functional requirement',
   acceptance_criterion: 'Acceptance criterion',
   technical_requirement: 'Technical requirement',
@@ -126,12 +127,12 @@ function idempotencyKeyForFingerprint(
   return created;
 }
 
-function emptyDraft(): ResearchDecisionDraft {
+function emptyDraft(refinementId: string): ResearchDecisionDraft {
   return {
     unknown: '',
     status: 'open',
-    anchorType: 'functional_requirement',
-    anchorRef: '',
+    anchorType: 'refinement',
+    anchorRef: refinementId,
     evidenceRefs: '',
     alternatives: '',
     decision: '',
@@ -387,6 +388,7 @@ function Editor({
           Stable anchor reference
           <input
             value={editor.draft.anchorRef}
+            readOnly={editor.draft.anchorType === 'refinement'}
             onChange={(event) => onDraftChange({ anchorRef: event.target.value })}
             placeholder="FR-1, AC-2, TR-3, Q6"
             className="mt-1 w-full rounded border border-gray-300 bg-white px-2 py-2 text-xs dark:border-gray-600 dark:bg-gray-800"
@@ -618,7 +620,7 @@ export function ResearchDecisionPanel({
     if (!canWrite) return;
     setEditor({
       operation: 'append',
-      draft: emptyDraft(),
+      draft: emptyDraft(refinementId),
       ledgerId: null,
       predecessorEntryId: null,
       expectedHeadRevision: 0,
@@ -650,6 +652,7 @@ export function ResearchDecisionPanel({
   };
 
   const updateDraft = (patch: Partial<ResearchDecisionDraft>) => {
+    if (patch.anchorType) patch = { ...patch, anchorRef: patch.anchorType === 'refinement' ? refinementId : '' };
     setEditor((current) =>
       current
         ? { ...current, draft: { ...current.draft, ...patch } }

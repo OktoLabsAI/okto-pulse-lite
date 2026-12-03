@@ -90,7 +90,14 @@
         "pending": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/LitePending"
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LitePending"
+              },
+              {
+                "$ref": "#/$defs/LiteResearchPending"
+              }
+            ]
           }
         },
         "total_pending": {
@@ -120,6 +127,117 @@
         },
         "related_bug": {
           "$ref": "#/$defs/LiteEntityReference"
+        },
+        "research_decisions": {
+          "type": "object",
+          "properties": {
+            "open_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "read": {
+              "type": "object",
+              "properties": {
+                "tool": {
+                  "const": "pulse_read"
+                },
+                "arguments": {
+                  "type": "object",
+                  "properties": {
+                    "board_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "target_type": {
+                      "const": "refinement"
+                    },
+                    "target_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "profile": {
+                      "const": "research_decisions"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "board_id",
+                    "target_type",
+                    "target_id",
+                    "profile"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "tool",
+                "arguments"
+              ]
+            },
+            "save": {
+              "type": "object",
+              "properties": {
+                "tool": {
+                  "const": "pulse_decision_save"
+                },
+                "arguments": {
+                  "type": "object",
+                  "properties": {
+                    "board_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "scope_ref": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "refinement"
+                        },
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    },
+                    "expected_revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "decision_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "board_id",
+                    "scope_ref",
+                    "expected_revision"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "tool",
+                "arguments"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "open_count",
+            "read"
+          ]
         },
         "board_blockers": {
           "$ref": "#/$defs/LiteBoardBlockers"
@@ -1697,6 +1815,100 @@
         "next_step"
       ],
       "type": "object"
+    },
+    "LiteResearchPending": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "kind": {
+          "const": "research_decision"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "blocking": {
+          "const": false
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "command": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "pulse_decision_save"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "board_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "scope_ref": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "refinement"
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "decision_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "board_id",
+                "scope_ref",
+                "expected_revision"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "tool",
+            "arguments"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source_ref",
+        "blocking",
+        "reason",
+        "next_action",
+        "command"
+      ]
     },
     "LiteReviewScope": {
       "type": "object",

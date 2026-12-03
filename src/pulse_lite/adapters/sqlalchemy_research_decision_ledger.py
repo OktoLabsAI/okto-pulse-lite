@@ -70,6 +70,14 @@ _CONSOLIDATION_HANDLER_NAME = "ConsolidationEnqueuer"
 
 
 def _entry_from_row(row: ResearchDecisionEntryRow) -> ResearchDecisionEntry:
+    anchor = ResearchDecisionAnchor(
+        anchor_type=ResearchDecisionAnchorType(row.anchor_type),
+        anchor_ref=row.anchor_ref,
+    )
+    # Store a Refinement-scope reference in the existing anchor columns without
+    # changing the SQLite format. Q&A IDs never use this reserved reference.
+    if anchor.anchor_type is ResearchDecisionAnchorType.QA and anchor.anchor_ref == f"refinement:{row.refinement_id}":
+        anchor = ResearchDecisionAnchor(ResearchDecisionAnchorType.REFINEMENT, row.refinement_id)
     return ResearchDecisionEntry(
         id=row.id,
         ledger_id=row.ledger_id,
@@ -80,10 +88,7 @@ def _entry_from_row(row: ResearchDecisionEntryRow) -> ResearchDecisionEntry:
         content=ResearchDecisionContent(
             unknown=row.unknown,
             status=ResearchDecisionStatus(row.status),
-            anchor=ResearchDecisionAnchor(
-                anchor_type=ResearchDecisionAnchorType(row.anchor_type),
-                anchor_ref=row.anchor_ref,
-            ),
+            anchor=anchor,
             evidence_refs=tuple(row.evidence_refs or ()),
             alternatives=tuple(row.alternatives or ()),
             decision=row.decision,
@@ -564,6 +569,10 @@ class CommunitySqlAlchemyResearchDecisionLedger(ResearchDecisionLedgerPersistenc
                 await self._advance_refinement_version(bundle)
                 await self._fault("after_refinement_version")
 
+                anchor = bundle.entry.content.anchor
+                anchor_type, anchor_ref = anchor.anchor_type.value, anchor.anchor_ref
+                if anchor.anchor_type is ResearchDecisionAnchorType.REFINEMENT:
+                    anchor_type, anchor_ref = ResearchDecisionAnchorType.QA.value, f"refinement:{anchor_ref}"
                 self._session.add(
                     ResearchDecisionEntryRow(
                         id=bundle.entry.id,
@@ -574,8 +583,8 @@ class CommunitySqlAlchemyResearchDecisionLedger(ResearchDecisionLedgerPersistenc
                         predecessor_entry_id=bundle.entry.predecessor_entry_id,
                         unknown=bundle.entry.content.unknown,
                         status=bundle.entry.content.status.value,
-                        anchor_type=bundle.entry.content.anchor.anchor_type.value,
-                        anchor_ref=bundle.entry.content.anchor.anchor_ref,
+                        anchor_type=anchor_type,
+                        anchor_ref=anchor_ref,
                         evidence_refs=list(bundle.entry.content.evidence_refs),
                         alternatives=list(bundle.entry.content.alternatives),
                         decision=bundle.entry.content.decision,

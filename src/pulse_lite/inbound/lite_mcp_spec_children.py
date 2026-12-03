@@ -304,4 +304,8 @@ async def save_requirement(arguments: dict, actor: ActorContext, uow: CommunityU
 
 
 async def save_decision(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    if arguments["scope_ref"]["type"] == "refinement":
+        from pulse_lite.inbound.lite_mcp_research_decisions import save_research_decision
+
+        return await save_research_decision(arguments, actor, uow)
     return await _save(arguments, actor, uow, child_type="decision")

@@ -18,6 +18,7 @@ export type ResearchDecisionStatus =
   | 'deferred';
 
 export type ResearchDecisionAnchorType =
+  | 'refinement'
   | 'functional_requirement'
   | 'acceptance_criterion'
   | 'technical_requirement'

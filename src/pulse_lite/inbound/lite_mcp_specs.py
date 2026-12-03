@@ -8,6 +8,7 @@ from core.application.use_cases.mcp_spec_crud import (
     McpCreateSpecCommand, McpCreateSpecUseCase, McpUpdateSpecCommand, McpUpdateSpecUseCase,
 )
 from core.application.use_cases.missing_link_context import MISSING_LINK_CONTEXT_PERMISSIONS
+from core.application.use_cases.research_decision_ledger import bind_research_decisions_to_spec
 from core.application.use_cases.spec_crud import spec_update_permission_requirements
 from core.domain.code_traceability import CodeTraceabilityContractError
 from core.domain.delivery_inventory import COLLECTIONS, delivery_digest
@@ -178,6 +179,14 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
                 raise EntityNotFoundError("board", board_id)
             identity = created.spec.id
             resource_propagation = created.resource_propagation
+            if created.spec.refinement_id and created.spec.source_refinement_version is not None:
+                snapshot = await uow.services.research_decisions.get_snapshot_for_version(
+                    board_id=board_id, refinement_id=created.spec.refinement_id,
+                    refinement_version=created.spec.source_refinement_version,
+                )
+                if snapshot is not None and snapshot.heads:
+                    refinement = await uow.services.refinements.get_refinement(created.spec.refinement_id)
+                    await bind_research_decisions_to_spec(refinement=refinement, spec=created.spec, uow=uow)
         else:
             await McpUpdateSpecUseCase().execute(
                 McpUpdateSpecCommand(identity, data), actor=actor, uow=uow, commit_changes=False,
