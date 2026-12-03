@@ -4408,6 +4408,14 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
     next_guide = outputs["pulse_next"]["oneOf"][0]["properties"]
     next_guide.update({
         **next_fields, "validation_report": ref("SpecValidationReport"),
+        "next_transition": closed({
+            "tool": constant("pulse_transition"),
+            "arguments": closed({
+                "board_id": IDENTIFIER, "entity_ref": ref("LiteEntityReference"),
+                "action": choices("evaluate", "record_ambiguity", "complete"), "expected_revision": THREAD_REVISION,
+            }, "board_id", "entity_ref", "action", "expected_revision"),
+            "required_fields": array(choices("request_id", "ambiguity_assessment"), minItems=1, uniqueItems=True),
+        }, "tool", "arguments", "required_fields"),
         "start_execution": closed({
             "tool": constant("pulse_transition"),
             "arguments": closed({

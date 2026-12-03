@@ -11,10 +11,10 @@
     {
       "name": "discovery",
       "uri": "pulse-lite://guides/discovery",
-      "version": 17,
-      "sha256": "0d836584928065567abf0d187b6c5406d2be1b05306af29b0a6638e4fdb660b0",
-      "content_bytes": 11625,
-      "token_budget": 11625
+      "version": 18,
+      "sha256": "d146dfe8883127d057d454cb9f0fc68ecc7087aca696a78ecc3ea083fd7b3d81",
+      "content_bytes": 12006,
+      "token_budget": 12006
     },
     {
       "name": "specification",

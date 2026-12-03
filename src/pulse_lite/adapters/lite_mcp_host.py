@@ -452,11 +452,14 @@ def build_lite_mcp_host(
         ("pulse_read", "Read a board-scoped entity or guide. Card detail and context include spec_links with saved requirement "
          "and scenario IDs and the revisions for link edits. For a Spec, use detail to read its Project Structure and "
          "code_evidence_matrix to read inherited evidence, saved links and pending dispositions. Also supports history, "
-         "allowed transitions, Spec evaluations, lineage, traceability, design system and Knowledge.", _read, True, False),
+         "allowed transitions, Spec evaluations, lineage, traceability, design system and Knowledge. "
+         "In allowed_transitions, blocked_reason describes the current blocker and reason_codes lists possible failures. "
+         "Use pulse_next for executable MCP arguments.", _read, True, False),
         ("pulse_list", "Call with entity_type=board to discover boards on this agent connection. Copy the selected items[].id to board_id to list work inside that board. Use each item's name for selection only.", _list, True, False),
         ("pulse_next", "Get executable work, saved Task prerequisites in work.prerequisites, work.resume and instructions "
          "in work.reporting. Before editing code, start or resume the Task through pulse_transition and confirm "
          "lifecycle=in_progress with pulse_next. Check pending and confirm completion with pulse_next. "
+         "For Ideation and Refinement, copy next_transition.arguments and add its required_fields to call pulse_transition. "
          "For a planning Spec, follow validation_report. After validation, use start_execution.arguments when offered.",
          next_progress, True, False),
         ("pulse_report_progress", "Record a Task checkpoint, criterion results and Spec scenario proof. Criterion results advance the linked requirements in the dashboard and pulse_next. Copy revisions from work.reporting and consult pulse-lite://guides/progress.", report_progress, False, True),
@@ -473,7 +476,10 @@ def build_lite_mcp_host(
          "Use pulse_next for the current revision and pulse-lite://guides/discovery for research examples.",
          save_decision, False, True),
         ("pulse_transition", (
-            "Apply a lifecycle action. For a Spec, action=validate previews or submits the same validation as the dashboard. "
+            "Apply a lifecycle action. For an Ideation or Refinement, use action=evaluate from Draft, "
+            "then action=record_ambiguity in Evaluating, then action=complete when allowed. "
+            "Use entity_ref.type=ideation or refinement and copy pulse_next.next_transition.arguments. "
+            "For a Spec, action=validate previews or submits the same validation as the dashboard. "
             "Omit validation, request_id and expected_revision to preview. Submit the six evidence-based scores and concrete "
             "findings together. See pulse-lite://guides/specification for scoring anchors and the full request. "
             "For a Task in Validation, submit a Task review using action=review_task with task_validation when pulse_next offers it. "

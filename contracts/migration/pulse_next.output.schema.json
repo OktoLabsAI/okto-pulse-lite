@@ -311,6 +311,60 @@
           },
           "maxItems": 10
         },
+        "next_transition": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "pulse_transition"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "board_id": {
+                  "type": "string"
+                },
+                "entity_ref": {
+                  "$ref": "#/$defs/LiteEntityReference"
+                },
+                "action": {
+                  "enum": [
+                    "evaluate",
+                    "record_ambiguity",
+                    "complete"
+                  ]
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "board_id",
+                "entity_ref",
+                "action",
+                "expected_revision"
+              ],
+              "additionalProperties": false
+            },
+            "required_fields": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "request_id",
+                  "ambiguity_assessment"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "tool",
+            "arguments",
+            "required_fields"
+          ]
+        },
         "start_execution": {
           "type": "object",
           "properties": {

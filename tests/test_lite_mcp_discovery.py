@@ -260,15 +260,31 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                     await resources.save_not_applicable("work", "ideation", idea_id, resource, "owner",
                                                         justification="Text change", source_channel="test")
             current_idea = await success("pulse_next", target_type="ideation", target_id=idea_id)
-            evaluated = await success("pulse_transition", entity_ref=target, action="evaluate",
-                                      request_id="evaluate", expected_revision=current_idea["transition_revision"])
+            command = current_idea["next_transition"]
+            assert command["tool"] == "pulse_transition"
+            assert command["arguments"]["action"] == "evaluate"
+            assert command["required_fields"] == ["request_id"]
+            assessment = {"score": 0, "summary": "The current scope defines the response.",
+                          "scope": {"domains": 1, "domains_justification": "Order status.",
+                                    "dependencies": 1, "dependencies_justification": "Existing order lookup."}}
+            premature = await expect_error(
+                "POLICY_BLOCKED", "pulse_transition", **{**command["arguments"], "action": "record_ambiguity"},
+                request_id="too-early-to-assess", ambiguity_assessment=assessment,
+            )
+            assert premature["reason"] == "assessment_requires_evaluating"
+            evaluated = await success(command["tool"], **command["arguments"], request_id="evaluate")
             locked = await expect_error(
                 "POLICY_BLOCKED", "pulse_discovery_save", kind="ideation", request_id="locked", entity_id=idea_id,
                 expected_revision=evaluated["revision"], patch={"description": "Rework"},
             )
             assert locked["reason"] == "subject_edit_requires_draft"
-            await success("pulse_transition", entity_ref=target, action="complete",
-                          request_id="complete", expected_revision=evaluated["revision"])
+            command = (await success("pulse_next", target_type="ideation", target_id=idea_id))["next_transition"]
+            assert command["arguments"]["action"] == "record_ambiguity"
+            assert command["required_fields"] == ["request_id", "ambiguity_assessment"]
+            await success(command["tool"], **command["arguments"], request_id="assessed", ambiguity_assessment=assessment)
+            command = (await success("pulse_next", target_type="ideation", target_id=idea_id))["next_transition"]
+            assert command["arguments"]["action"] == "complete"
+            await success(command["tool"], **command["arguments"], request_id="complete")
 
             draft_without_scope = await save("refinement", "without-scope", {
                 key: value for key, value in refinement_patch.items() if key != "in_scope"
@@ -283,6 +299,7 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             assert blocked["remediation"]["arguments"]["entity_id"] == draft_id
             draft_guide = await success("pulse_next", target_type="refinement", target_id=draft_id)
             assert any(item.get("repair", {}).get("fields") == ["patch.in_scope"] for item in draft_guide["pending"])
+            assert "next_transition" not in draft_guide
             refinement = await save("refinement", "refinement", refinement_patch)
             assert refinement == await save("refinement", "refinement", refinement_patch)
             refinement_id = refinement["entity"]["id"]

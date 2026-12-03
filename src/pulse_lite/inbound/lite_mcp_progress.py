@@ -642,6 +642,19 @@ async def _guide(
                 break
     if target.native_kind != "board":
         payload["transition_revision"] = await transition_revision(target, uow, revision=revision)
+    if target.native_kind in {"ideation", "refinement"}:
+        action = next((action for marker, action in (
+            ("transition:evaluating", "evaluate"),
+            ("transition:record_ambiguity", "record_ambiguity"),
+            ("transition:done", "complete"),
+        ) if marker in recommended), None)
+        if action is not None:
+            payload["next_transition"] = {
+                "tool": "pulse_transition",
+                "arguments": {"board_id": board_id, "entity_ref": reference, "action": action,
+                              "expected_revision": payload["transition_revision"]},
+                "required_fields": ["request_id", "ambiguity_assessment"] if action == "record_ambiguity" else ["request_id"],
+            }
     if target.native_kind == "spec" and "transition:in_progress" in recommended:
         payload["start_execution"] = {
             "tool": "pulse_transition",

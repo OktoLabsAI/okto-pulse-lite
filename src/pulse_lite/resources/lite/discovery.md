@@ -53,7 +53,13 @@ at least one non-blank delivery item before Evaluate. Put exclusions in
 
 
 An Ideation moves from Draft to Evaluate and then to Done. Use `evaluate`
-and `complete` in `pulse_transition`. Use `revise` to return to Draft for
+and `complete` in `pulse_transition`. Copy `pulse_next.next_transition.arguments`
+and add the listed `required_fields`. In Draft, the action is `evaluate`.
+Once the lifecycle is `evaluating`, submit `record_ambiguity` and refresh
+`pulse_next`; then use `complete` when offered. On the transition preview,
+`blocked_reason` shows the current blocker. `reason_codes` lists errors that
+can be returned during a transition.
+Use `revise` to return to Draft for
 material changes or `cancel` with a reason to cancel an unfinished Ideation.
 A Refinement also moves from Draft to Evaluate and then to Done. Use `evaluate`, `complete` and `revise` with the current transition revision.
 

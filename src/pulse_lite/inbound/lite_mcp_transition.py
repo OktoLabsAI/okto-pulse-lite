@@ -239,6 +239,13 @@ async def _submit_task_review(target, arguments, actor, uow):
 async def _record_ambiguity(
     target: _Target, arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork,
 ) -> dict:
+    if target.status == "draft":
+        raise LiteToolError(
+            "POLICY_BLOCKED", "assessment_requires_evaluating",
+            "This artifact is still Draft. Use pulse_next, copy next_transition.arguments for action=evaluate when offered, "
+            "add a request_id and call pulse_transition. Then refresh pulse_next and submit the assessment.",
+            details={"current_lifecycle": "draft", "required_lifecycle": "evaluating"},
+        )
     data = arguments["ambiguity_assessment"]
     entity_type = AssessmentSubjectType(target.native_kind)
     try:
