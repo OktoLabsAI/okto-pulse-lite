@@ -543,6 +543,7 @@ async def _guide(
                         "spec_evaluation_required": "validate_spec",
                         "card_checkpoint_required": "record_checkpoint",
                         "refinement_scope_required": "define_refinement_scope",
+                        "planning_pending_questions": "read_pending_questions",
                         "transition_permission_required": "request_transition_access",
                         "scope_progress_incomplete": "read_progress_blockers",
                         "task_validation_required": (

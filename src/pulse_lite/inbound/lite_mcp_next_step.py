@@ -72,6 +72,13 @@ def _spec_plan(report):
 def _pending_step(board_id, guide, items):
     item = next((item for item in items if item["blocking"]), None)
     ref = guide["target"]
+    if item and item["next_action"] == "read_pending_questions":
+        return _step(
+            "Read the unanswered questions. Use existing answers or ask the responsible person before advancing.",
+            tool="pulse_read", arguments={
+                "board_id": board_id, "target_type": ref["type"], "target_id": ref["id"], "profile": "questions",
+            },
+        )
     if item and item["next_action"] == "read_spec_progress" and guide.get("spec_id"):
         return _read_next(board_id, {"type": "spec", "id": guide["spec_id"]}, item["reason"])
     if item and item["next_action"] == "link_task_to_requirement" and ref["type"] in {"task", "bug", "card"}:
@@ -207,6 +214,8 @@ def primary_next_step(board_id, guide, pending):
         if status == "converted":
             return _step("The Story is linked to an Ideation. Read the Story to find the existing link.", tool="pulse_read",
                          arguments={"board_id": board_id, "target_type": "story", "target_id": ref["id"], "profile": "full"})
+    if question := next((item for item in pending if item["next_action"] == "read_pending_questions"), None):
+        return _pending_step(board_id, guide, [question])
     if command := guide.get("next_transition"):
         return _step(_TRANSITION_INSTRUCTIONS[command["arguments"]["action"]], tool=command["tool"],
                      arguments=command["arguments"], fields=command["required_fields"])

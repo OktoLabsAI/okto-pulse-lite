@@ -148,6 +148,8 @@ async def test_lite_agent_records_current_ideation_ambiguity_and_completes(valid
                     {"id": "now", "label": "Immediately"}],
     })
     assert question.status_code == 201, question.text
+    question_step = (await next_step())["next_step"]
+    assert question_step["tool"] == "pulse_read" and question_step["arguments"]["profile"] == "questions"
     answer = await rest.post(path + f"/{question.json()['id']}/answer", json={
         "selected": ["delay"], "answer": "Use a 2 second delay.",
     })
