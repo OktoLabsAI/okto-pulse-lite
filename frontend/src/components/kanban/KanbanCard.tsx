@@ -43,21 +43,27 @@ function validationPassed(validation: NonNullable<CardSummary['validations']>[nu
   return validation.outcome === 'success';
 }
 
-function CardProgressBar({ phase, metric }: { phase: 'Implementation' | 'Verification'; metric?: ScopeProgressMetric }) {
-  const percent = metric?.percent;
+function CardProgressRing({ phase, metric }: { phase: 'Implementation' | 'Verification'; metric?: ScopeProgressMetric }) {
+  const percent = typeof metric?.percent === 'number' ? metric.percent : undefined;
   const unit = phase === 'Implementation' ? 'criteria completed' : 'scenarios verified';
   const explanation = metric?.total ? `${metric.completed} of ${metric.total} ${unit}` : undefined;
-  return <div className="min-w-0" title={explanation}>
-    <div className="flex flex-wrap items-baseline justify-between gap-x-1 text-[10px] font-medium text-gray-600 dark:text-gray-300">
-      <span>{phase}</span>
-      <span className="font-semibold tabular-nums">{typeof percent === 'number' ? `${percent}%` : '—'}</span>
+  const value = percent === undefined ? '—' : `${percent}%`;
+  const progressProps = percent === undefined ? {} : {
+    role: 'progressbar', 'aria-label': phase, 'aria-valuemin': 0, 'aria-valuemax': 100,
+    'aria-valuenow': percent, 'aria-valuetext': explanation ? `${value}, ${explanation}` : value,
+  };
+  return <div className="flex min-w-0 flex-col items-center gap-1 text-center" title={explanation}>
+    <span className="text-[11px] font-medium text-gray-600 dark:text-gray-300">{phase}</span>
+    <div className="relative grid size-[3.25rem] place-items-center" {...progressProps}>
+      <span aria-hidden="true"
+        className={`absolute inset-0 rounded-full bg-gray-200 dark:bg-gray-700 ${phase === 'Implementation' ? 'text-sky-500' : 'text-emerald-500'}`}
+        style={{
+          backgroundImage: `conic-gradient(currentColor ${percent ?? 0}%, transparent 0)`,
+          maskImage: 'radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px))',
+        }} />
+      <span aria-hidden="true" className="text-xs font-semibold tabular-nums text-gray-900 dark:text-gray-100">{value}</span>
+      {percent === undefined && <span className="sr-only">Percentage unavailable</span>}
     </div>
-    {typeof percent === 'number' && <div role="progressbar" aria-label={phase} aria-valuemin={0} aria-valuemax={100}
-      aria-valuenow={percent} aria-valuetext={explanation ? `${percent}%, ${explanation}` : `${percent}%`}
-      className="mt-1 h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
-      <div className={`h-full rounded-full ${phase === 'Implementation' ? 'bg-sky-500' : 'bg-emerald-500'}`}
-        style={{ width: `${percent}%` }} />
-    </div>}
   </div>;
 }
 
@@ -225,9 +231,9 @@ export function KanbanCard({ card, onClick, nameMap, canDrag = true, cognitiveBa
             </div>
           ) : null}
 
-          {progress ? <section aria-label="Delivery progress" className={`mt-2 grid gap-2 ${isTest ? '' : 'grid-cols-2'}`}>
-            {!isTest && <CardProgressBar phase="Implementation" metric={progress.implementation} />}
-            <CardProgressBar phase="Verification" metric={progress.verification} />
+          {progress ? <section aria-label="Delivery progress" className={`mt-3 grid gap-2 ${isTest ? '' : 'grid-cols-2'}`}>
+            {!isTest && <CardProgressRing phase="Implementation" metric={progress.implementation} />}
+            <CardProgressRing phase="Verification" metric={progress.verification} />
           </section> : deliveryReadiness && <DeliveryReadinessView {...deliveryReadiness} compact
             onInspect={() => openCardModal(card.id, { tab: 'delivery', focusDiagnosis: true })} />}
           {/* Test card: scenario count */}

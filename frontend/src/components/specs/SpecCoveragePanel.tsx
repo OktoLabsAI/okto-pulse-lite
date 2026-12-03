@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { useDashboardApi } from '@/services/api';
 import { AuthenticatedFetchError } from '@/lib/authFetch';
 import { READINESS_CHANGED } from '@/lib/readinessEvents';
-import { AccessibleTabList, AccessibleTabPanel } from '@/components/shared/AccessibleTabs';
 import { PulseLoader } from '@/components/shared/PulseLoader';
 import { ContextualHelpLink } from '@/components/help/ContextualHelpLink';
 import { DeliveryEvidenceDetails } from '@/components/code-traceability/DeliveryEvidencePanel';
@@ -30,7 +30,12 @@ const observations = { observed: 'Observed', observed_expected: 'Expected relati
   not_found_in_projection: 'Not found in the available projection' };
 const button = 'inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 text-xs font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700';
 const groupLabels = { delivered: 'Delivered', in_progress: 'In progress', pending: 'Pending', optional_or_waived: 'Optional / Waived' };
-type CoverageView = 'planning' | 'implementation' | 'verification';
+const detailTitles = {
+  planning: 'Planning coverage',
+  implementation: 'Implementation proof',
+  verification: 'Verification proof',
+};
+type CoverageDetail = keyof typeof detailTitles;
 type Snapshot<T> = { value?: T; loading: boolean; error?: string; previous?: boolean; denied?: boolean };
 
 /** One read per explicit revision; no timer, automatic retry or focus polling. */
@@ -75,9 +80,9 @@ function CoverageBar({ label, covered, total }: { label: string; covered: number
     <div className="h-full rounded-full bg-indigo-500" style={{ width: `${covered / total * 100}%` }} />
   </div>;
 }
-function Meter({ label, value, description, emptyLabel = 'Unavailable', zeroLabel = 'No items', detailsId, expanded, onOpen }: {
+function Meter({ label, value, description, emptyLabel = 'Unavailable', zeroLabel = 'No items', onOpen }: {
   label: string; value: ReturnType<typeof ratio>; description: string; emptyLabel?: string; zeroLabel?: string;
-  detailsId: string; expanded: boolean; onOpen: () => void }) {
+  onOpen: () => void }) {
   return <div className="relative rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
     <p className="text-sm font-medium text-gray-600 dark:text-gray-300">{label}</p>
     <p className="mt-2 text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">
@@ -85,9 +90,9 @@ function Meter({ label, value, description, emptyLabel = 'Unavailable', zeroLabe
     {value && value.total > 0 && <><CoverageBar label={label} covered={value.covered} total={value.total} />
       <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{value.covered} of {value.total}</p></>}
     <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">{description}</p>
-    <button type="button" aria-label={`View ${label} details`} aria-controls={detailsId} aria-expanded={expanded}
+    <button type="button" aria-label={`View ${label} details`}
       title={`View ${label} details`} onClick={onOpen}
-      className="absolute inset-0 rounded-xl hover:bg-gray-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500" />
+      className="absolute inset-0 cursor-pointer rounded-xl hover:bg-gray-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500" />
   </div>;
 }
 function phaseLabel(state: string, verification = false) {
@@ -99,10 +104,10 @@ function impact(unit: PersistedReadinessProjection['units'][number]) {
   const codes = [...new Set([...unit.implementation_reason_codes, ...unit.verification_reason_codes])];
   const known = codes.map(code => taskDeliveryReasons[code]).filter(Boolean);
   if (known.length) return { reason: known.map(row => row.reason).join(' '), next: [...new Set(known.map(row => row.next))].join(' ') };
-  if (codes.length) return { reason: 'The assessment needs further review.', next: 'Open Implementation details to inspect the recorded findings.' };
+  if (codes.length) return { reason: 'The assessment needs further review.', next: 'Inspect the recorded findings in Repository evidence.' };
   if (unit.implementation_state === 'satisfied' && unit.verification_state === 'satisfied')
     return { reason: 'Implementation and verification evidence are recorded.', next: 'Review task completion separately.' };
-  return { reason: 'The recorded phase status is shown for this requirement.', next: 'Open Implementation details for the assessment and next action.' };
+  return { reason: 'The recorded phase status is shown for this requirement.', next: 'Check the recorded implementation and verification evidence.' };
 }
 interface CoverageProps {
   boardId: string; specId: string; revision: string; edition?: number; canCorrect?: CoverageSection[];
@@ -130,11 +135,10 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
   const [localRevision, setLocalRevision] = useState(0);
   const readRevision = `${revision}:${localRevision}`;
   const [progressRefresh, setProgressRefresh] = useState(0);
-  const [detailsOpen, setDetailsOpen] = useState(Boolean(focusExceptionId));
-  const detailsRef = useRef<HTMLDivElement>(null);
-  const [drilldown, setDrilldown] = useState(0);
-  const [view, setView] = useState<CoverageView>(focusExceptionId || !canReadSummary ? 'implementation' : 'planning');
-  const mode = useRef<CoverageGraphMode>(focusExceptionId ? 'detail' : 'summary');
+  const [detail, setDetail] = useState<CoverageDetail | null>(focusExceptionId && canReadImplementation ? 'implementation' : null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const focusOnNavigation = useRef(false);
+  const mode = useRef<CoverageGraphMode>('summary');
   const [coverage, setCoverage] = useState<{ api: typeof api; state: Snapshot<SpecCoverageResponse>; mode: CoverageGraphMode }>();
   const request = useRef<AbortController>();
   const sequence = useRef(0);
@@ -209,20 +213,42 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       document.removeEventListener('visibilitychange', refreshVisible);
     };
   }, [canReadImplementation, started]);
-  const openDetails = useCallback((nextView?: CoverageView) => {
-    if (nextView) setView(nextView);
-    if (!detailsOpen) { setDetailsOpen(true); mode.current = 'detail'; void load('detail'); }
-  }, [detailsOpen, load]);
-  const openMeterDetails = (view: CoverageView) => {
-    openDetails(view);
-    setDrilldown(value => value + 1);
-  };
-  useEffect(() => { if (drilldown > 0) detailsRef.current?.focus(); }, [drilldown]);
+  function openDetail(next: CoverageDetail) {
+    focusOnNavigation.current = true;
+    setDetail(next);
+    if (next === 'planning') {
+      mode.current = 'detail';
+      void load('detail');
+    }
+  }
+  const leavePlanning = useCallback(() => {
+    if (mode.current !== 'detail') return;
+    mode.current = 'summary';
+    if (!data) { void load('summary'); return; }
+    request.current?.abort();
+    setCoverage(old => old && ({ ...old, state: { ...old.state, loading: false } }));
+  }, [data, load]);
+  function returnToOverview() {
+    focusOnNavigation.current = true;
+    setDetail(null);
+    leavePlanning();
+    pageRequest.current?.abort();
+    setPaging(false);
+  }
+  useEffect(() => {
+    if (!focusOnNavigation.current) return;
+    focusOnNavigation.current = false;
+    heading.current?.focus();
+    heading.current?.scrollIntoView?.({ block: 'start' });
+  }, [detail]);
   const handledFocus = useRef(focusExceptionId);
   useEffect(() => {
-    if (focusExceptionId && focusExceptionId !== handledFocus.current && canReadImplementation) openDetails('implementation');
+    if (focusExceptionId && focusExceptionId !== handledFocus.current && canReadImplementation && detail !== 'implementation') {
+      leavePlanning();
+      setDetail('implementation');
+    }
     handledFocus.current = focusExceptionId;
-  }, [focusExceptionId, canReadImplementation, openDetails]);
+  }, [focusExceptionId, canReadImplementation, detail, leavePlanning]);
   const [extra, setExtra] = useState<{ api: typeof api; revision: string; base: PersistedReadinessProjection; value: PersistedReadinessProjection }>();
   const [pageFailure, setPageFailure] = useState<{ revision: string; base: PersistedReadinessProjection; message: string; denied: boolean }>();
   const [paging, setPaging] = useState(false);
@@ -265,110 +291,81 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
   const planningValue = data?.structure.complete_for_scope && planning.every(row => row.value)
     ? ratio(applicable.filter(row => row.value!.covered === row.value!.total).length, applicable.length) : null;
   const progressEmpty = progress.loading ? 'Loading' : 'Unavailable';
-  const rows = (projection?.units.filter(row => row.card_id === null) ?? []).sort((left, right) =>
+  const rows = (detail === 'implementation' ? projection?.units.filter(row => row.card_id === null) ?? [] : []).sort((left, right) =>
     Number(left.implementation_state === 'satisfied' && left.verification_state === 'satisfied')
     - Number(right.implementation_state === 'satisfied' && right.verification_state === 'satisfied'));
-  const tabId = `spec-coverage-${specId}`;
-  const availableViews = ([['planning', 'Planning'], ['implementation', 'Implementation'], ['verification', 'Verification']] as const)
-    .filter(([id]) => id === 'planning' ? canReadSummary : canReadImplementation);
-  const activeView = availableViews.some(([id]) => id === view) ? view : availableViews[0]?.[0] ?? 'planning';
   useEffect(() => {
     if (data || proof) performance.mark?.('pulse:coverage:useful', { detail: { specId, edition, revision: readRevision } });
   }, [data, proof, specId, edition, readRevision]);
   if (!started) return <PulseLoader label="Loading the current Spec snapshot…" size="sm" />;
-  return <section className="space-y-5 text-sm text-gray-700 dark:text-gray-300" aria-label="Spec coverage">
-    <header><h3 className="text-lg font-semibold text-gray-900 dark:text-white">Coverage</h3>
-      <p className="mt-1 text-gray-500 dark:text-gray-400">What is planned, implemented and verified.</p>
-      <ContextualHelpLink sectionId="spec-coverage" className="mt-2 text-xs">How Coverage works</ContextualHelpLink></header>
-    {canReadSummary && canReadImplementation && <section aria-label="Delivery status" className="rounded-xl border border-gray-200 p-4 dark:border-gray-700">
-      <h4 className="font-semibold">Delivery status</h4>
-      {delivery.loading && !deliveryStatus && <PulseLoader label="Loading delivery status…" size="sm" />}
-      {delivery.previous && <p role="status">Previous delivery status · {delivery.loading ? 'Updating' : 'Current status unavailable'}</p>}
-      {delivery.error && <p role="alert">{delivery.error}</p>}
-      {deliveryStatus && <><div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">{deliveryStatus.groups.map(group =>
-        <p key={group.id}>{groupLabels[group.id]}: <strong>{group.count ?? 'Unknown'}</strong></p>)}</div>
-        {!deliveryStatus.complete && <p role="status" className="mt-2 text-xs">Delivery status {deliveryStatus.projection.freshness === 'updating' ? 'is updating' : 'is not yet confirmed'}.</p>}</>}
-    </section>}
-    <div className={`grid gap-3 ${canReadSummary && canReadImplementation ? 'sm:grid-cols-3' : canReadImplementation ? 'sm:grid-cols-2' : ''}`}>
-      {canReadSummary && <Meter label="Planning coverage" value={planningValue}
-        emptyLabel={state.loading ? 'Loading' : 'Unavailable'} description="Requirement, scenario and task links."
-        detailsId={`${tabId}-details`} expanded={detailsOpen && activeView === 'planning'} onOpen={() => openMeterDetails('planning')} />}
-      {canReadImplementation && <>
-        <Meter label="Implementation proof" value={recordedRatio(progress.value?.implementation)}
-          emptyLabel={progressEmpty} zeroLabel="No criteria" description="Criteria recorded as implemented."
-          detailsId={`${tabId}-details`} expanded={detailsOpen && activeView === 'implementation'} onOpen={() => openMeterDetails('implementation')} />
-        <Meter label="Verification proof" value={recordedRatio(progress.value?.verified)}
-          emptyLabel={progressEmpty} zeroLabel="No scenarios" description="Scenarios with current accepted evidence."
-          detailsId={`${tabId}-details`} expanded={detailsOpen && activeView === 'verification'} onOpen={() => openMeterDetails('verification')} />
-      </>}
-    </div>
-    {progress.previous && <p role="status" className="text-xs">{progress.loading ? 'Updating recorded progress…' : 'Previous recorded progress'}</p>}
-    {progress.error && <p role="alert" className="text-xs">{progress.error}</p>}
-    {canReadSummary && <div aria-label="Planning freshness" className="text-xs">
-      {state.loading && !data && <PulseLoader label="Loading coverage…" size="sm" />}
-      {data && <p role="status">{state.previous ? 'Previous planning data' : 'Planning data is current'}{state.loading ? ' · Updating' : ''}</p>}
-      {state.error && <p role="alert" className="text-amber-700 dark:text-amber-300">{state.error}</p>}
-      {data?.structure.graph.state === 'unavailable' && <p role="status" className="mt-2 text-amber-700 dark:text-amber-300">
-        Graph details are temporarily unavailable. Planning and delivery information remain independent.</p>}
-    </div>}
-    {canReadImplementation && <div aria-label="Delivery freshness" className="text-xs">
-      <p role="status">{freshness === 'current' ? 'Delivery data is current' : freshness === 'updating'
-        ? `${proof ? 'Previous delivery data · ' : ''}Delivery data is updating`
-        : freshness === 'pending_initial' || readiness.loading ? 'Delivery data is waiting for calculation'
-          : `${proof ? 'Previous delivery data · ' : ''}Delivery calculation is unavailable`}</p>
-      {readiness.error && <p role="alert">{readiness.error}</p>}
-      {pageError && <p role="alert">{pageError.message}</p>}
-    </div>}
-    {canReadImplementation && rows.length > 0 && <section aria-label="Requirement delivery matrix">
-      <h4 className="mb-2 font-semibold">Implementation and verification by requirement</h4>
-      {freshness !== 'current' && <p className="mb-2 text-xs">Previous assessment · these rows do not confirm current delivery.</p>}
-      <table className="w-full table-fixed text-left text-xs max-sm:block">
-        <thead className="max-sm:sr-only"><tr>{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'].map(label =>
-          <th key={label} className="border-b p-2 align-top">{label}</th>)}</tr></thead>
-        <tbody className="max-sm:block">{rows.map(row => { const diagnosis = impact(row); const title = requirementTitles[row.ref.slice(row.ref.indexOf(':') + 1)];
-          return <tr key={`${row.ref}:${row.semantic_sha256}`} className="border-b max-sm:mb-3 max-sm:block max-sm:rounded-lg max-sm:border max-sm:p-2">
-            {[title && title.length <= 140 ? <span className="block font-medium">{title}</span> : <details>
-              <summary className="cursor-pointer font-medium">{title ? `${title.slice(0, 140).trimEnd()}…` : row.ref.startsWith('card:') ? 'Task details' : 'Requirement details'}</summary>
-              {title && <p className="mt-2">{title}</p>}<p className="mt-2 break-all text-gray-500">Reference: {row.ref}</p>
-            </details>,
-              phaseLabel(row.implementation_state), phaseLabel(row.verification_state, true), diagnosis.reason, diagnosis.next].map((value, index) =>
-              <td key={index} className="break-words p-2 align-top max-sm:block"><span className="mb-1 block font-semibold sm:hidden">{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'][index]}</span>{value}</td>)}
-          </tr>;
-        })}</tbody>
-      </table>
-      {projection?.page.has_more && <button className={`${button} mt-3`} disabled={paging || readiness.loading || Boolean(pageError)}
-        onClick={() => void moreRequirements()}>{paging ? 'Loading requirements…' : 'Load more requirements'}</button>}
-    </section>}
-    {projection && !rows.length && <p className="text-xs">{projection.page.total === 0 ? 'No assessed requirements in this scope.' : 'Requirement details are available in Implementation.'}</p>}
-    <p className="text-xs text-gray-500">{edition !== undefined ? `Edition ${edition} · ` : data ? `Edition ${data.edition} · ` : ''}Informational view — this does not approve a gate. Waivers do not count as proven work.</p>
-    <button type="button" className={button} aria-expanded={detailsOpen} aria-controls={`${tabId}-details`} onClick={() => {
-      if (detailsOpen) { setDetailsOpen(false); mode.current = 'summary'; request.current?.abort();
-        setCoverage(old => old && ({ ...old, state: { ...old.state, loading: false } })); }
-      else openDetails();
-    }}>{detailsOpen ? 'Hide details' : 'Show details'}</button>
-    {detailsOpen && <div id={`${tabId}-details`} ref={detailsRef} tabIndex={-1} role="region" aria-label="Coverage details" className="space-y-4">
-      <AccessibleTabList idBase={tabId} ariaLabel="Coverage details" variant="secondary"
-        items={availableViews.map(([id, label]) => ({ id, label }))} value={activeView} onValueChange={setView} />
-      {canReadImplementation && activeView === 'implementation' && <AccessibleTabPanel idBase={tabId} tabId="implementation" value={activeView}>
-        <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} itemKind="criterion" />
-        <DeliveryEvidenceDetails boardId={boardId} specId={specId} revision={readRevision} canManageTaskRequirements={canManageTaskRequirements}
-          externalRead={{ projection: projection && freshness ? { ...projection, projection: { ...projection.projection, freshness } } : undefined,
-            loading: readiness.loading, error: readiness.error || pageError?.message, onChanged: () => setLocalRevision(value => value + 1) }}
-          focusExceptionId={focusExceptionId} onOpenReadinessSpec={onOpenReadinessSpec} onOpenDecisions={() => onOpenSection('decisions')}
-          skipDeliveryEvidence={skipDeliveryEvidence} onSkipDeliveryEvidenceChange={onSkipDeliveryEvidenceChange} />
-      </AccessibleTabPanel>}
-      {canReadImplementation && activeView === 'verification' && <AccessibleTabPanel idBase={tabId} tabId="verification" value={activeView}>
-        <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} itemKind="scenario" />
-      </AccessibleTabPanel>}
-      {canReadSummary && activeView === 'planning' && <AccessibleTabPanel idBase={tabId} tabId="planning" value={activeView}>
-        <section aria-label="Authoritative structural coverage" className="grid gap-3 sm:grid-cols-2">{planning.map(({ label, section, value }) =>
-          <article key={label} className="rounded-xl border border-gray-200 p-4 dark:border-gray-700"><h5 className="font-medium">{label}</h5>
-            <p className="my-2">{!value ? 'Unavailable' : value.total === 0 ? 'No items in scope' : `${value.covered} / ${value.total} linked · ${value.total - value.covered} missing`}</p>
-            {value && value.total > 0 && <CoverageBar label={label} covered={value.covered} total={value.total} />}
-            <button className={button} onClick={() => onOpenSection(section)}>{value && value.covered < value.total && canCorrect.includes(section) ? `Correct ${section} links` : `Open ${section}`}</button>
-          </article>)}</section>
-      </AccessibleTabPanel>}
-      {canReadSummary && <details className="rounded-lg border border-gray-200 p-3 text-xs dark:border-gray-700">
+  const headingId = `spec-coverage-${specId}-heading`;
+  const planningFreshness = canReadSummary && <div aria-label="Planning freshness" className="text-xs">
+    {state.loading && !data && <PulseLoader label="Loading coverage…" size="sm" />}
+    {data && <p role="status">{state.previous ? 'Previous planning data' : 'Planning data is current'}{state.loading ? ' · Updating' : ''}</p>}
+    {state.error && <p role="alert" className="text-amber-700 dark:text-amber-300">{state.error}</p>}
+    {data?.structure.graph.state === 'unavailable' && <p role="status" className="mt-2 text-amber-700 dark:text-amber-300">
+      Graph details are temporarily unavailable. Planning and delivery information remain independent.</p>}
+  </div>;
+  const deliveryFreshness = canReadImplementation && <div aria-label="Delivery freshness" className="text-xs">
+    <p role="status">{freshness === 'current' ? 'Delivery data is current' : freshness === 'updating'
+      ? `${proof ? 'Previous delivery data · ' : ''}Delivery data is updating`
+      : freshness === 'pending_initial' || readiness.loading ? 'Delivery data is waiting for calculation'
+        : `${proof ? 'Previous delivery data · ' : ''}Delivery calculation is unavailable`}</p>
+    {readiness.error && <p role="alert">{readiness.error}</p>}
+    {detail === 'implementation' && pageError && <p role="alert">{pageError.message}</p>}
+  </div>;
+  return <section className="space-y-5 text-sm text-gray-700 dark:text-gray-300" aria-labelledby={headingId}>
+    <header>
+      <h3 ref={heading} id={headingId} tabIndex={-1} className="text-lg font-semibold text-gray-900 dark:text-white">
+        {detail ? detailTitles[detail] : 'Coverage'}
+      </h3>
+      {detail
+        ? <button type="button" className={`${button} mt-3`} onClick={returnToOverview}>
+          <ArrowLeft size={14} aria-hidden="true" /> Back to Coverage
+        </button>
+        : <>
+          <p className="mt-1 text-gray-500 dark:text-gray-400">What is planned, implemented and verified.</p>
+          <ContextualHelpLink sectionId="spec-coverage" className="mt-2 text-xs">How Coverage works</ContextualHelpLink>
+        </>}
+    </header>
+    {!detail && <>
+      {canReadSummary && canReadImplementation && <section aria-label="Delivery status" className="rounded-xl border border-gray-200 p-4 dark:border-gray-700">
+        <h4 className="font-semibold">Delivery status</h4>
+        {delivery.loading && !deliveryStatus && <PulseLoader label="Loading delivery status…" size="sm" />}
+        {delivery.previous && <p role="status">Previous delivery status · {delivery.loading ? 'Updating' : 'Current status unavailable'}</p>}
+        {delivery.error && <p role="alert">{delivery.error}</p>}
+        {deliveryStatus && <><div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">{deliveryStatus.groups.map(group =>
+          <p key={group.id}>{groupLabels[group.id]}: <strong>{group.count ?? 'Unknown'}</strong></p>)}</div>
+          {!deliveryStatus.complete && <p role="status" className="mt-2 text-xs">Delivery status {deliveryStatus.projection.freshness === 'updating' ? 'is updating' : 'is not yet confirmed'}.</p>}</>}
+      </section>}
+      <div className={`grid gap-3 ${canReadSummary && canReadImplementation ? 'sm:grid-cols-3' : canReadImplementation ? 'sm:grid-cols-2' : ''}`}>
+        {canReadSummary && <Meter label={detailTitles.planning} value={planningValue}
+          emptyLabel={state.loading ? 'Loading' : 'Unavailable'} description="Requirement, scenario and task links."
+          onOpen={() => openDetail('planning')} />}
+        {canReadImplementation && <>
+          <Meter label={detailTitles.implementation} value={recordedRatio(progress.value?.implementation)}
+            emptyLabel={progressEmpty} zeroLabel="No criteria" description="Criteria recorded as implemented."
+            onOpen={() => openDetail('implementation')} />
+          <Meter label={detailTitles.verification} value={recordedRatio(progress.value?.verified)}
+            emptyLabel={progressEmpty} zeroLabel="No scenarios" description="Scenarios with current accepted evidence."
+            onOpen={() => openDetail('verification')} />
+        </>}
+      </div>
+      {progress.previous && <p role="status" className="text-xs">{progress.loading ? 'Updating recorded progress…' : 'Previous recorded progress'}</p>}
+      {progress.error && <p role="alert" className="text-xs">{progress.error}</p>}
+      {planningFreshness}
+      {deliveryFreshness}
+      <p className="text-xs text-gray-500">{edition !== undefined ? `Edition ${edition} · ` : data ? `Edition ${data.edition} · ` : ''}Informational view — this does not approve a gate. Waivers do not count as proven work.</p>
+    </>}
+    {detail === 'planning' && <>
+      {planningFreshness}
+      <section aria-label="Authoritative structural coverage" className="grid gap-3 sm:grid-cols-2">{planning.map(({ label, section, value }) =>
+        <article key={label} className="rounded-xl border border-gray-200 p-4 dark:border-gray-700"><h4 className="font-medium">{label}</h4>
+          <p className="my-2">{!value ? 'Unavailable' : value.total === 0 ? 'No items in scope' : `${value.covered} / ${value.total} linked · ${value.total - value.covered} missing`}</p>
+          {value && value.total > 0 && <CoverageBar label={label} covered={value.covered} total={value.total} />}
+          <button className={button} onClick={() => onOpenSection(section)}>{value && value.covered < value.total && canCorrect.includes(section) ? `Correct ${section} links` : `Open ${section}`}</button>
+        </article>)}</section>
+      <details className="rounded-lg border border-gray-200 p-3 text-xs dark:border-gray-700">
         <summary className="cursor-pointer">Technical diagnostics</summary>
         {projection?.projection.generation_id && <p className="mt-3 break-all">Delivery generation: {projection.projection.generation_id}</p>}
         {state.loading && <PulseLoader label="Loading graph details…" size="sm" />}
@@ -382,7 +379,42 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
           </li>)}</ul>
           {data.next_cursor && <button className={button} disabled={state.loading || Boolean(state.error)} onClick={() => void load('detail', data)}>Load more diagnostics</button>}
         </section>}
-      </details>}
-    </div>}
+      </details>
+    </>}
+    {detail === 'implementation' && <>
+      <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} itemKind="criterion" />
+      {deliveryFreshness}
+      {rows.length > 0 && <section aria-label="Requirement delivery matrix">
+        <h4 className="mb-2 font-semibold">Implementation and verification by requirement</h4>
+        {freshness !== 'current' && <p className="mb-2 text-xs">Previous assessment · these rows do not confirm current delivery.</p>}
+        <table className="w-full table-fixed text-left text-xs max-sm:block">
+          <thead className="max-sm:sr-only"><tr>{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'].map(label =>
+            <th key={label} className="border-b p-2 align-top">{label}</th>)}</tr></thead>
+          <tbody className="max-sm:block">{rows.map(row => { const diagnosis = impact(row); const title = requirementTitles[row.ref.slice(row.ref.indexOf(':') + 1)];
+            return <tr key={`${row.ref}:${row.semantic_sha256}`} className="border-b max-sm:mb-3 max-sm:block max-sm:rounded-lg max-sm:border max-sm:p-2">
+              {[title && title.length <= 140 ? <span className="block font-medium">{title}</span> : <details>
+                <summary className="cursor-pointer font-medium">{title ? `${title.slice(0, 140).trimEnd()}…` : row.ref.startsWith('card:') ? 'Task details' : 'Requirement details'}</summary>
+                {title && <p className="mt-2">{title}</p>}<p className="mt-2 break-all text-gray-500">Reference: {row.ref}</p>
+              </details>,
+                phaseLabel(row.implementation_state), phaseLabel(row.verification_state, true), diagnosis.reason, diagnosis.next].map((value, index) =>
+                <td key={index} className="break-words p-2 align-top max-sm:block"><span className="mb-1 block font-semibold sm:hidden">{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'][index]}</span>{value}</td>)}
+            </tr>;
+          })}</tbody>
+        </table>
+      </section>}
+      {projection?.page.has_more && <button type="button" className={button} disabled={paging || readiness.loading || Boolean(pageError)}
+        onClick={() => void moreRequirements()}>{paging ? 'Loading requirements…' : 'Load more requirements'}</button>}
+      {projection?.page.total === 0 && <p className="text-xs">No assessed requirements in this scope.</p>}
+      <section aria-label="Repository evidence" className="space-y-2">
+        <h4 className="font-semibold">Repository evidence</h4>
+        <DeliveryEvidenceDetails boardId={boardId} specId={specId} revision={readRevision} canManageTaskRequirements={canManageTaskRequirements}
+          externalRead={{ projection: projection && freshness ? { ...projection, projection: { ...projection.projection, freshness } } : undefined,
+            loading: readiness.loading, error: readiness.error || pageError?.message, onChanged: () => setLocalRevision(value => value + 1) }}
+          focusExceptionId={focusExceptionId} onOpenReadinessSpec={onOpenReadinessSpec} onOpenDecisions={() => onOpenSection('decisions')}
+          skipDeliveryEvidence={skipDeliveryEvidence} onSkipDeliveryEvidenceChange={onSkipDeliveryEvidenceChange} />
+      </section>
+    </>}
+    {detail === 'verification' &&
+      <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} itemKind="scenario" />}
   </section>;
 }

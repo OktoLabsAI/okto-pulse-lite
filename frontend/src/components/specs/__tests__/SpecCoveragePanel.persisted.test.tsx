@@ -82,31 +82,41 @@ it('uses the original meter styles with the current progress totals and refreshe
   await waitFor(() => expect(within(tile).getByText('100%')).toBeVisible());
 });
 
-it('opens the corresponding planning, implementation, and verification details from each meter', async () => {
+it('replaces the summary with each detail view and returns to the meters', async () => {
   render(<SpecCoveragePanel boardId="b" specId="s" revision="1" onOpenSection={() => {}} />);
-  expect(screen.queryByText('Delivery generation: generation-1')).not.toBeInTheDocument();
+  await screen.findByRole('progressbar', { name: 'Verification proof' });
+  const back = () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Back to Coverage' }));
+    expect(screen.getByRole('heading', { name: 'Coverage' })).toHaveFocus();
+    expect(screen.getByRole('progressbar', { name: 'Verification proof' })).toBeVisible();
+  };
   fireEvent.click(screen.getByRole('button', { name: 'View Planning coverage details' }));
-  expect(screen.getByRole('tab', { name: 'Planning', selected: true })).toBeVisible();
+  expect(screen.getByRole('heading', { name: 'Planning coverage' })).toHaveFocus();
+  expect(screen.queryByRole('progressbar', { name: 'Verification proof' })).not.toBeInTheDocument();
   expect(screen.getByRole('region', { name: 'Authoritative structural coverage' })).toBeVisible();
-  fireEvent.click(screen.getByRole('button', { name: 'View Implementation proof details' }));
-  const implemented = screen.getByRole('tabpanel', { name: 'Implementation' });
-  expect(await within(implemented).findByText('Implement settings')).toBeVisible();
-  expect(within(implemented).getByText('Persisted coverage table')).toBeVisible();
-  fireEvent.click(screen.getByRole('button', { name: 'View Verification proof details' }));
-  const verified = screen.getByRole('tabpanel', { name: 'Verification' });
-  expect(await within(verified).findByText('Verify settings')).toBeVisible();
-  expect(within(verified).getByText('receipt-1')).toBeVisible();
-  expect(screen.queryByText('Implement settings')).not.toBeInTheDocument();
-  expect(screen.getByText('Delivery data is current')).toBeVisible();
   expect(screen.getByText(/Graph details are temporarily unavailable/)).toBeVisible();
   const generation = await screen.findByText('Delivery generation: generation-1');
   expect(generation).not.toBeVisible();
   const diagnostics = screen.getByText('Technical diagnostics');
-  expect(generation.closest('details')).not.toHaveAttribute('open');
   fireEvent.click(diagnostics);
   expect(generation).toBeVisible();
-  fireEvent.click(diagnostics);
-  expect(generation).not.toBeVisible();
+  back();
+  expect(screen.queryByText('Technical diagnostics')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'View Implementation proof details' }));
+  const implemented = screen.getByRole('region', { name: 'Implementation proof' });
+  expect(await within(implemented).findByText('Implement settings')).toBeVisible();
+  expect(within(implemented).getByText('Persisted coverage table')).toBeVisible();
+  expect(screen.getByText('Delivery data is current')).toBeVisible();
+  expect(screen.queryByRole('region', { name: 'Delivery status' })).not.toBeInTheDocument();
+  back();
+  fireEvent.click(screen.getByRole('button', { name: 'View Verification proof details' }));
+  const verified = screen.getByRole('region', { name: 'Verification proof' });
+  expect(await within(verified).findByText('Verify settings')).toBeVisible();
+  expect(within(verified).getByText('receipt-1')).toBeVisible();
+  expect(screen.queryByText('Implement settings')).not.toBeInTheDocument();
+  expect(screen.queryByRole('progressbar', { name: 'Verification proof' })).not.toBeInTheDocument();
+  back();
+  expect(screen.queryByText('Verify settings')).not.toBeInTheDocument();
   expect(api.getSpecCoverage).toHaveBeenCalledTimes(2);
   expect(api.getPersistedReadinessProjection).toHaveBeenCalledOnce();
 });
@@ -114,7 +124,7 @@ it('opens the corresponding planning, implementation, and verification details f
 it('does not invoke the structural coverage query without planning read authority', async () => {
   render(<SpecCoveragePanel boardId="b" specId="s" revision="1"
     canReadSummary={false} canReadImplementation onOpenSection={() => {}} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Show details' }));
+  fireEvent.click(screen.getByRole('button', { name: 'View Implementation proof details' }));
   expect(await screen.findByText('Persisted coverage table')).toBeVisible();
   expect(api.getSpecCoverage).not.toHaveBeenCalled();
   expect(api.getPersistedReadinessProjection).toHaveBeenCalledOnce();

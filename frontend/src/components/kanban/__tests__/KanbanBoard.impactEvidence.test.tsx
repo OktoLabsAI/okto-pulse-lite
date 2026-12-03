@@ -207,8 +207,16 @@ describe('KanbanBoard DnD execution report — impact evidence (TS-16)', () => {
       card_verification: { [mocks.card.id]: { completed: 0, total: 2, percent: 0 } },
     });
     render(<KanbanBoard boardId="board-1" />);
-    expect(await screen.findByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '66');
-    expect(screen.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '0');
+    const implementation = await screen.findByRole('progressbar', { name: 'Implementation' });
+    const verification = screen.getByRole('progressbar', { name: 'Verification' });
+    expect(implementation.closest('section')).toBe(verification.closest('section'));
+    expect(implementation.closest('section')).toHaveClass('grid-cols-2');
+    expect(implementation.previousElementSibling).toHaveTextContent('Implementation');
+    expect(verification.previousElementSibling).toHaveTextContent('Verification');
+    expect(implementation).toHaveTextContent('66%');
+    expect(verification).toHaveTextContent('0%');
+    expect(implementation).toHaveAttribute('aria-valuenow', '66');
+    expect(verification).toHaveAttribute('aria-valuenow', '0');
     expect(mocks.getScopeProgress).toHaveBeenCalledWith('board-1', 'spec-1',
       { includeCardImplementation: true, limit: 1 }, expect.any(AbortSignal));
     mocks.getScopeProgress.mockResolvedValue({

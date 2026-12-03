@@ -383,7 +383,8 @@ describe('SpecModal validation navigation', () => {
     expect(apiMock.getSpecCoverage).toHaveBeenCalledTimes(1);
     expect(apiMock.getSpecCoverage.mock.calls[0]).toEqual([baseSpec.board_id, baseSpec.id,
       { graph_mode: 'summary', limit: 200, cursor: undefined }, expect.any(AbortSignal)]);
-    fireEvent.click(screen.getByRole('button', { name: 'Show details' }));
+    fireEvent.click(screen.getByRole('button', { name: 'View Planning coverage details' }));
+    expect(screen.getByRole('heading', { name: 'Planning coverage' })).toBeVisible();
     await waitFor(() => expect(apiMock.getSpecCoverage).toHaveBeenCalledTimes(2));
     expect(apiMock.getSpecCoverage.mock.calls[1][2].graph_mode).toBe('detail');
 
@@ -395,17 +396,17 @@ describe('SpecModal validation navigation', () => {
     });
     const previousSpecReads = apiMock.getSpec.mock.calls.length;
     fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
-    await screen.findByText('50%');
     await waitFor(() => expect(apiMock.getSpecCoverage).toHaveBeenCalledTimes(3));
     expect(apiMock.getSpec.mock.calls.length).toBeGreaterThan(previousSpecReads);
     expect(apiMock.getSpecCoverage.mock.calls[2][2]).toEqual({ graph_mode: 'detail', limit: 200, cursor: undefined });
     expect(apiMock.getPersistedReadinessProjection).toHaveBeenCalledTimes(2);
     expect(apiMock.getDeliverySummary).toHaveBeenCalledTimes(2);
-    await waitFor(() => expect(screen.getByRole('progressbar', { name: 'Planning coverage' }))
-      .toHaveAttribute('aria-valuenow', '2'));
     expect(screen.getByRole('tab', { name: 'Coverage' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('button', { name: 'Hide details' })).toHaveAttribute('aria-expanded', 'true');
-    fireEvent.click(screen.getByRole('button', { name: 'Hide details' }));
+    expect(screen.getByRole('heading', { name: 'Planning coverage' })).toBeVisible();
+    expect(screen.queryByRole('progressbar', { name: 'Verification proof' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to Coverage' }));
+    await screen.findByText('50%');
+    expect(screen.getByRole('progressbar', { name: 'Planning coverage' })).toHaveAttribute('aria-valuenow', '2');
     expect(apiMock.getSpecCoverage).toHaveBeenCalledTimes(3);
 
     const contextualLink = screen.getByRole('button', { name: 'How Coverage works' });
@@ -414,8 +415,8 @@ describe('SpecModal validation navigation', () => {
     const contextualHelp = await screen.findByRole('dialog', { name: 'Help Guide' });
     expect(within(contextualHelp).getByLabelText('Help topic')).toHaveValue('spec-coverage');
     const contextualContent = within(contextualHelp).getByRole('heading', { name: 'Spec coverage', level: 1 }).parentElement!;
-    for (const text of ['Coverage separates planning from delivery.', 'Select a summary card to open its details.', 'Hide details',
-      'The Refresh button in the Spec modal', 'pages from different modes, sources or assessment generations are never combined.',
+    for (const text of ['Coverage separates planning from delivery.', 'Select a summary card to open its own view.', 'Back to Coverage',
+      'The Refresh button in the Spec modal', 'Pages from different sources or assessment generations are never combined.',
       'The application creates the submission receipt automatically.']) expect(contextualContent).toHaveTextContent(text);
     const helpText = contextualContent.textContent;
     fireEvent.click(within(contextualHelp).getByRole('button', { name: 'Close help' }));

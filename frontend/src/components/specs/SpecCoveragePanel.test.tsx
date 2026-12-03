@@ -45,8 +45,9 @@ beforeEach(() => {
   });
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
-const show = () => fireEvent.click(screen.getByRole('button', { name: 'Show details' }));
-const hide = () => fireEvent.click(screen.getByRole('button', { name: 'Hide details' }));
+const openPlanning = () => fireEvent.click(screen.getByRole('button', { name: 'View Planning coverage details' }));
+const openImplementation = () => fireEvent.click(screen.getByRole('button', { name: 'View Implementation proof details' }));
+const back = () => fireEvent.click(screen.getByRole('button', { name: 'Back to Coverage' }));
 const planning = { name: 'Planning coverage' };
 const implementation = { name: 'Implementation proof' };
 
@@ -71,21 +72,21 @@ it('renders recorded progress before a slow planning query completes', async () 
   expect(within(screen.getByRole('region', { name: 'Delivery status' })).getByText('Delivered:')).toBeVisible();
 });
 
-it('loads one detail observation per opening, never on hide, and resets the cursor across modes', async () => {
+it('loads one detail observation per Planning visit and resets the cursor across views', async () => {
   api.getSpecCoverage.mockResolvedValue(source('s', 1, 'first', 'opaque'));
   const view = render(<SpecCoveragePanel {...props} />);
-  await screen.findByRole('progressbar', planning); show();
+  await screen.findByRole('progressbar', planning); openPlanning();
   await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
   expect(api.getSpecCoverage.mock.calls[1][2]).toEqual({ graph_mode: 'detail', limit: 200, cursor: undefined });
-  hide(); expect(api.getSpecCoverage).toHaveBeenCalledTimes(2);
-  show(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(3));
+  back(); expect(api.getSpecCoverage).toHaveBeenCalledTimes(2);
+  openPlanning(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(3));
   view.rerender(<SpecCoveragePanel {...props} revision="2" />);
   await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(4));
   expect(api.getSpecCoverage.mock.calls[3][2].graph_mode).toBe('detail');
   expect(api.getSpecCoverage.mock.calls[3][2].cursor).toBeUndefined();
   expect(api.getPersistedReadinessProjection).toHaveBeenCalledTimes(2);
   expect(api.getDeliverySummary).toHaveBeenCalledTimes(2);
-  hide(); view.rerender(<SpecCoveragePanel {...props} revision="3" />);
+  back(); view.rerender(<SpecCoveragePanel {...props} revision="3" />);
   await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(5));
   expect(api.getSpecCoverage.mock.calls[4][2].graph_mode).toBe('summary');
 });
@@ -123,7 +124,10 @@ it.each(['board', 'spec', 'edition', 'permission'])('aborts and clears old respo
   view.rerender(<SpecCoveragePanel {...next} />);
   expect(signal.aborted).toBe(true);
   await act(async () => finish(source('s', 1, 'old')));
-  await act(async () => show()); if (changed !== 'permission') fireEvent.click(screen.getByText('Technical diagnostics'));
+  if (changed !== 'permission') {
+    await act(async () => openPlanning());
+    fireEvent.click(screen.getByText('Technical diagnostics'));
+  } else expect(screen.queryByRole('button', { name: 'View Planning coverage details' })).not.toBeInTheDocument();
   expect(screen.queryByText(/requirement: old/)).not.toBeInTheDocument();
 });
 
@@ -144,9 +148,9 @@ it('waits for initial modal synchronization without resetting an active Details 
   view.rerender(<SpecCoveragePanel {...props} revision="2" />);
   await screen.findByRole('progressbar', planning);
   expect(api.getSpecCoverage).toHaveBeenCalledOnce();
-  show(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
+  openPlanning(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
   view.rerender(<SpecCoveragePanel {...props} revision="2" initialReadPending />);
-  expect(screen.getByRole('button', { name: 'Hide details' })).toBeVisible();
+  expect(screen.getByRole('heading', planning)).toBeVisible();
   expect(api.getSpecCoverage).toHaveBeenCalledTimes(2);
   view.rerender(<SpecCoveragePanel {...props} revision="3" />);
   await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(3));
@@ -163,6 +167,7 @@ it('puts unresolved requirements first and keeps full long requirement text avai
   api.getPersistedReadinessProjection.mockResolvedValue(p);
   const long = `FR-2: ${'A clear requirement with a long explanation. '.repeat(6)}`.trim();
   render(<SpecCoveragePanel {...props} requirementTitles={{ complete: 'FR-1: Complete work', pending: long }} />);
+  openImplementation();
   const table = await screen.findByRole('region', { name: 'Requirement delivery matrix' });
   const rows = within(table).getAllByRole('row').slice(1);
   expect(rows[0]).toHaveTextContent('FR-2:');
@@ -177,7 +182,7 @@ it('puts unresolved requirements first and keeps full long requirement text avai
 it('paginates only the current detail observation and rejects a changed source page', async () => {
   api.getSpecCoverage.mockResolvedValueOnce(source()).mockResolvedValueOnce(source('s', 1, 'first', 'cursor'))
     .mockResolvedValueOnce({ ...source('s', 1, 'foreign'), projection_freshness: { ...source().projection_freshness, source_checkpoint: 'changed' } });
-  render(<SpecCoveragePanel {...props} />); await screen.findByRole('progressbar', planning); show();
+  render(<SpecCoveragePanel {...props} />); await screen.findByRole('progressbar', planning); openPlanning();
   fireEvent.click(screen.getByText('Technical diagnostics'));
   fireEvent.click(await screen.findByRole('button', { name: 'Load more diagnostics' }));
   expect(await screen.findByText(/source or graph changed/)).toBeVisible();
@@ -201,9 +206,9 @@ it('does not poll or retry unavailable or updating summary facts', async () => {
 it('retains the detailed Implementation view and exact exception navigation only when authorized', async () => {
   const view = render(<SpecCoveragePanel {...props} focusExceptionId="waiver" />);
   expect(await screen.findByText('Exception: waiver')).toBeVisible();
-  await screen.findByRole('progressbar', planning);
-  expect(api.getSpecCoverage.mock.calls[0][2].graph_mode).toBe('detail');
-  hide(); expect(api.getSpecCoverage).toHaveBeenCalledOnce();
+  expect(screen.getByRole('heading', implementation)).toBeVisible();
+  expect(api.getSpecCoverage.mock.calls[0][2].graph_mode).toBe('summary');
+  back(); expect(api.getSpecCoverage).toHaveBeenCalledOnce();
   expect(screen.queryByText('Exception: waiver')).not.toBeInTheDocument();
   await act(async () => view.rerender(<SpecCoveragePanel {...props} focusExceptionId="waiver" canReadImplementation={false} />));
   expect(screen.queryByText('Exception: waiver')).not.toBeInTheDocument();
@@ -217,6 +222,7 @@ it('links the failed verification and next action to the precise requirement row
     implementation_reason_codes: [], verification_reason_codes: ['verification_failed'] }];
   api.getPersistedReadinessProjection.mockResolvedValue(p);
   render(<SpecCoveragePanel {...props} requirementTitles={{ login: 'FR-1: Sign in securely' }} />);
+  openImplementation();
   const row = (await screen.findByText('FR-1: Sign in securely')).closest('tr')!;
   expect(within(row).getByText('Implemented')).toBeVisible();
   expect(within(row).getByText('Failed')).toBeVisible();
@@ -228,7 +234,7 @@ it('keeps no-summary access scoped and opens implementation only on demand', asy
   render(<SpecCoveragePanel {...props} canReadSummary={false} />);
   expect(await screen.findByRole('progressbar', implementation)).toHaveAttribute('aria-valuenow', '3');
   expect(api.getSpecCoverage).not.toHaveBeenCalled(); expect(api.getDeliverySummary).not.toHaveBeenCalled();
-  show(); expect(screen.getByText('Unified implementation checks')).toBeVisible();
+  openImplementation(); expect(screen.getByText('Unified implementation checks')).toBeVisible();
 });
 
 it('routes contextual help to the registered central English guide', async () => {
@@ -255,6 +261,7 @@ it.each([false, true])('loads a manual requirement page and rejects generation c
   if (changed) next.projection.generation_id = 'another-generation';
   api.getPersistedReadinessProjection.mockResolvedValueOnce(first).mockResolvedValueOnce(next);
   render(<SpecCoveragePanel {...props} requirementTitles={{ first: 'First requirement', second: 'Second requirement' }} />);
+  openImplementation();
   await screen.findByText('First requirement');
   fireEvent.click(screen.getByRole('button', { name: 'Load more requirements' }));
   if (changed) {

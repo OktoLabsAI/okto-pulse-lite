@@ -39,14 +39,15 @@ reads the current facts; it does not initialize or repair graph storage.
 
 ## Details and refresh
 
-Select a summary card to open its details. **Planning** shows link coverage,
-**Implementation** shows the recorded criteria and repository evidence, and
-**Verification** shows scenario results and their accepted evidence. Opening
-details also requests graph observations once.
-**Hide details** makes no request. The **Refresh** button in the Spec modal
-refreshes the active Coverage mode and delivery reads. The Coverage summary does
-not poll or automatically retry graph requests. Refresh restarts pagination;
-pages from different modes, sources or assessment generations are never combined.
+Select a summary card to open its own view. **Planning coverage** shows link
+coverage and graph observations. **Implementation proof** shows the recorded
+criteria, the requirement matrix and repository evidence. **Verification proof**
+shows scenario results and their accepted evidence. Select **Back to Coverage**
+to return to the summary.
+
+The **Refresh** button in the Spec modal refreshes the current view and restarts
+pagination. Graph observations refresh when you open Planning coverage or use
+Refresh. Pages from different sources or assessment generations are never combined.
 
 ## Human updates and receipts
 
