@@ -10,8 +10,41 @@ with its default scope. An empty list means there are no saved links of
 that type. Fields for collections you cannot read are omitted. Use the
 [Progress guide](pulse-lite://guides/progress) for the exact link arguments.
 
-Use `patch.depends_on`
-to replace prerequisites or `precedes` to edit one edge.
+## Define Task precedence
+
+When planning several Tasks, identify the deliverables each Task needs
+before it can start. Record each real prerequisite. Keep Tasks that can
+proceed independently available to run in parallel. For dependencies
+that gate an entire Spec, use the
+[Specification guide](pulse-lite://guides/specification).
+
+Call `pulse_next` on the dependent Task. Read `work.prerequisites` for the
+saved prerequisites and use the Task's `revision` as `expected_revision`.
+Use `pulse_relation_save` to add one edge while preserving the others.
+The `source` is the prerequisite and the `target` is the dependent.
+
+```json
+{
+  "board_id": "<board_id>",
+  "source": {"type": "task", "id": "<prerequisite_task_id>"},
+  "target": {"type": "task", "id": "<dependent_task_id>"},
+  "relation_type": "precedes",
+  "operation": "add",
+  "expected_revision": 3,
+  "request_id": "task-prerequisite-1"
+}
+```
+
+To replace the entire prerequisite list, use `pulse_card_save` with
+`patch.depends_on` containing all prerequisite Task IDs the dependent must
+keep. For an exact graph read, use `pulse_read` with
+`target_type: "lineage"`, `profile: "dependencies"`, and
+`target_id: "card:<dependent_task_id>"`. In `result.edges` the direction is
+prerequisite to dependent. Use `pulse_next` to confirm the prerequisites
+and start readiness after the write. Card Detail and Card List leave
+precedence to these dedicated reads.
+
+## Start and complete work
 
 A corrective Bug has its own criteria. Use `corrects` to link the original
 work. Call `pulse_next` for the Spec to get `next_work` with the Task, prerequisites,

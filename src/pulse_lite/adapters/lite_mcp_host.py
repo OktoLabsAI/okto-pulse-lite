@@ -447,9 +447,15 @@ def build_lite_mcp_host(
          "code_evidence_matrix to read inherited evidence, saved links and pending dispositions. Also supports history, "
          "allowed transitions, Spec evaluations, lineage, traceability, design system and Knowledge.", _read, True, False),
         ("pulse_list", "Call with entity_type=board to discover boards on this agent connection. Copy the selected items[].id to board_id to list work inside that board. Use each item's name for selection only.", _list, True, False),
-        ("pulse_next", "Get executable work, work.resume and exact instructions in work.reporting. Check pending before completion and call again to confirm. For a planning Spec, follow validation_report.", next_progress, True, False),
+        ("pulse_next", "Get executable work, saved Task prerequisites in work.prerequisites, work.resume and instructions "
+         "in work.reporting. Check pending before completion and call again to confirm. For a planning Spec, follow validation_report.",
+         next_progress, True, False),
         ("pulse_report_progress", "Record a Task checkpoint, criterion results and Spec scenario proof. Criterion results advance the linked requirements in the dashboard and pulse_next. Copy revisions from work.reporting and consult pulse-lite://guides/progress.", report_progress, False, True),
-        ("pulse_relation_save", "Manage precedence, Bug/Story relations and Task links. To attach a Task to a Spec child, use relation_type=link_task, operation=add, source=Task, target=child and spec_id. Read the Task with pulse_read profile=detail for spec_links.spec_revision, spec_edition and card_revision. Provide them as expected_revision, expected_edition and expected_card_revision, with a new request_id.", save_relation, False, True),
+        ("pulse_relation_save", "Record execution precedence with relation_type=precedes, source=prerequisite, target=dependent. "
+         "Use the dependent Task revision, or the dependent Spec version and edition. See execution and specification guides for examples. "
+         "To attach a Task to a Spec child, use relation_type=link_task, operation=add, source=Task, target=child and spec_id. "
+         "Read the Task with pulse_read profile=detail for spec_links.spec_revision, spec_edition and card_revision. "
+         "Provide them as expected_revision, expected_edition and expected_card_revision, with a new request_id.", save_relation, False, True),
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
         ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),

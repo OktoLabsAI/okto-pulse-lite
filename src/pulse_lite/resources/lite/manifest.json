@@ -19,18 +19,18 @@
     {
       "name": "specification",
       "uri": "pulse-lite://guides/specification",
-      "version": 26,
-      "sha256": "28b4cf696795d4647d4c73c61bb966014404784b15f9c635e97fcca58b880174",
-      "content_bytes": 21580,
-      "token_budget": 21580
+      "version": 27,
+      "sha256": "f426e09046835125724e14d6bd1d8d6593661ddc0bea2d649ec4913c0a1cf97f",
+      "content_bytes": 23219,
+      "token_budget": 23219
     },
     {
       "name": "execution",
       "uri": "pulse-lite://guides/execution",
-      "version": 17,
-      "sha256": "818480602583c3d9435ab8ee2e14133d7c421e3c0a23bfae3efacb9cdb0de12a",
-      "content_bytes": 2671,
-      "token_budget": 2671
+      "version": 18,
+      "sha256": "72dead5baf9229a473cdc4d2744631159cb34a56ff364b91d4d709c9ab29f0cf",
+      "content_bytes": 4031,
+      "token_budget": 4031
     },
     {
       "name": "progress",

@@ -107,6 +107,43 @@ ID that needs a link and inspect the current gates. The Spec workflow goes from
 Draft to In Progress to Done. Once the Board gates pass, use `pulse_transition`
 with `action=start`. Verify Done with `pulse_next` before reporting the Spec finished.
 
+## Define execution precedence
+
+During planning, inspect the Specs and Tasks in scope for prerequisites.
+When one item needs a contract, component, data migration or other deliverable
+from another item before it can start, save that dependency before submitting
+the plan for validation. Use the Spec's requirements and decisions to identify
+the deliverable. Keep independent work eligible to run in parallel.
+
+Use a Spec-to-Spec edge when the prerequisite Spec must finish before the
+dependent Spec starts. When only a Task depends on a particular deliverable,
+use a Task-to-Task edge as described in the
+[Execution guide](pulse-lite://guides/execution). When planning work, record
+the dependencies supported by the Spec and ask a focused question if deciding
+whether an item can start would require a product or architecture decision.
+
+To add a Spec edge, call `pulse_next` on the dependent Spec. Use its
+`spec_revision` and `spec_edition` for the write. In `pulse_relation_save`,
+put the prerequisite in `source` and the dependent in `target`.
+
+```json
+{
+  "board_id": "<board_id>",
+  "source": {"type": "spec", "id": "<prerequisite_spec_id>"},
+  "target": {"type": "spec", "id": "<dependent_spec_id>"},
+  "relation_type": "precedes",
+  "operation": "add",
+  "expected_revision": 3,
+  "expected_edition": 1,
+  "request_id": "spec-prerequisite-1"
+}
+```
+
+Verify the saved edge with `pulse_read`, `target_type: "lineage"`,
+`profile: "dependencies"` and `target_id: "spec:<dependent_spec_id>"`.
+Inspect `result.edges` for the prerequisite-to-dependent direction, then use
+`pulse_next` on the dependent Spec to confirm which work can start.
+
 ## Check and submit validation
 
 Call `pulse_next` with `board_id`, `target_type: "spec"` and `target_id`.
