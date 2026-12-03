@@ -562,6 +562,8 @@ async def _guide(
             elif not blocked_reason and not link_blocked and destination in _NEXT_STATES and (
                 target.native_kind != "spec" or destination != "validated"
             ) and (
+                target.native_kind != "story" or target.status != "ready" or destination != "triage"
+            ) and (
                 destination != "done" or not done_blocked
             ) and (
                 target.status != "validation" or destination != "in_progress" or blockers or rework_scores

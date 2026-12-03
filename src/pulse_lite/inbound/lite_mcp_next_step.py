@@ -201,9 +201,9 @@ def primary_next_step(board_id, guide, pending):
     if kind in {"task", "bug", "card"}:
         return card_next_step(board_id, guide, pending)
     if kind == "story":
-        if "transition:triage" in actions:
+        if status == "draft" and "transition:triage" in actions:
             return _transition(board_id, guide, "evaluate", instruction="Move the Story to Triage and confirm its scope.")
-        if "transition:ready" in actions:
+        if status in {"draft", "triage"} and "transition:ready" in actions:
             return _transition(board_id, guide, "complete", instruction="Mark the Story Ready so it can be linked to an Ideation.")
         if status == "ready":
             return _step("Choose a Draft Ideation and link the Ready Story using feeds_ideation.",

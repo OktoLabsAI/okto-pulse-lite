@@ -175,7 +175,9 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             step = (await success("pulse_next", target_type="story", target_id=story_id))["next_step"]
             assert step["arguments"]["action"] == "complete"
             ready = await success(step["tool"], **step["arguments"], request_id="story-ready")
-            step = (await success("pulse_next", target_type="story", target_id=story_id))["next_step"]
+            ready_guide = await success("pulse_next", target_type="story", target_id=story_id)
+            assert "transition:triage" not in ready_guide["next_actions"]
+            step = ready_guide["next_step"]
             assert step["tool"] == "pulse_relation_save" and step["required_fields"] == ["request_id", "target"]
 
             idea = await save("ideation", "idea", {"title": "Publish order status", "description": "Public status"})
