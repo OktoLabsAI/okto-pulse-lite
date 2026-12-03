@@ -164,6 +164,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "spec.contracts.read", "spec.integration_requirements.read", "spec.observability_requirements.read",
         "card.conclusion.read", "card.conclusion.write", "spec.tests.execute",
         "card.move.in_progress_to_done", "spec.move.in_progress_to_done", "card.move.not_started_to_in_progress",
+        "card.move.not_started_to_started", "card.move.started_to_in_progress",
         "card.move.in_progress_to_on_hold", "card.move.on_hold_to_in_progress", "spec.move.review_to_in_progress",
         "spec.move.draft_to_in_progress", "spec.move.draft_to_validated", "spec.move.validated_to_in_progress",
         "spec.validation.submit", "spec.evaluations.submit", "spec.validation.read", "spec.evaluations.read",
