@@ -3,10 +3,10 @@
     {
       "name": "bootstrap",
       "uri": "pulse-lite://guides/bootstrap",
-      "version": 7,
-      "sha256": "e417766d63693e70d6476de7d2003638b01a4deebdefe1850ef76a432577b6cd",
-      "content_bytes": 1532,
-      "token_budget": 1532
+      "version": 8,
+      "sha256": "b49d3aa104cf4695068edba921f28887842cc1c98e391ac61164596c6e7e4129",
+      "content_bytes": 1643,
+      "token_budget": 1643
     },
     {
       "name": "discovery",
@@ -27,10 +27,10 @@
     {
       "name": "execution",
       "uri": "pulse-lite://guides/execution",
-      "version": 18,
-      "sha256": "72dead5baf9229a473cdc4d2744631159cb34a56ff364b91d4d709c9ab29f0cf",
-      "content_bytes": 4031,
-      "token_budget": 4031
+      "version": 19,
+      "sha256": "e540e4fb8bf8207ac0f29e03c24945cdd50a8b7d173418cf44d9f10c3c7e9272",
+      "content_bytes": 4509,
+      "token_budget": 4509
     },
     {
       "name": "progress",

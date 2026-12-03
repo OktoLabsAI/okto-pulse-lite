@@ -448,7 +448,9 @@ def build_lite_mcp_host(
          "allowed transitions, Spec evaluations, lineage, traceability, design system and Knowledge.", _read, True, False),
         ("pulse_list", "Call with entity_type=board to discover boards on this agent connection. Copy the selected items[].id to board_id to list work inside that board. Use each item's name for selection only.", _list, True, False),
         ("pulse_next", "Get executable work, saved Task prerequisites in work.prerequisites, work.resume and instructions "
-         "in work.reporting. Check pending before completion and call again to confirm. For a planning Spec, follow validation_report.",
+         "in work.reporting. Before editing code, start or resume the Task through pulse_transition and confirm "
+         "lifecycle=in_progress with pulse_next. Check pending and confirm completion with pulse_next. "
+         "For a planning Spec, follow validation_report.",
          next_progress, True, False),
         ("pulse_report_progress", "Record a Task checkpoint, criterion results and Spec scenario proof. Criterion results advance the linked requirements in the dashboard and pulse_next. Copy revisions from work.reporting and consult pulse-lite://guides/progress.", report_progress, False, True),
         ("pulse_relation_save", "Record execution precedence with relation_type=precedes, source=prerequisite, target=dependent. "

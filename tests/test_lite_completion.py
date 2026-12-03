@@ -984,6 +984,18 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert "transition:in_progress" in ready_task["next_actions"]
             assert ready_task["completion"] == {"state": "pending"}
             assert "report_scenario_result" not in ready_task["next_actions"]
+            assert "confirm lifecycle=in_progress before implementing" in ready_task["work"]["reporting"]["implementation"]
+            premature = await report("task", "planned-task", "before-start", summary="Initial implementation.",
+                                     criterion_results=[{"criterion_id": "ac-plan", "status": "done"}])
+            assert premature.isError
+            assert premature.structuredContent["error"]["details"]["reason"] == "progress_requires_active_task"
+            still_ready = await guide("task", "planned-task")
+            assert still_ready["revision"] == ready_task["revision"]
+            assert still_ready["metrics"]["implementation"]["completed"] == 0
+            started_task = await transition("task", "planned-task", "start", "start-before-implementation",
+                                            revision=still_ready["transition_revision"])
+            assert not started_task.isError, started_task.structuredContent
+            assert (await guide("task", "planned-task"))["lifecycle"] == "in_progress"
 
             stale = await guide("test", "test")
             assert any(item["kind"] == "scenario_stale" and item["blocking"] for item in stale["pending"])

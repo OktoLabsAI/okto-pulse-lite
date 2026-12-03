@@ -940,6 +940,8 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             "When no source is registered, use external_workspace or unknown and state how to find the work in remaining."
         ),
         "implementation": (
+            "Before editing code, use pulse_transition to start, resume or reopen the Task as allowed. "
+            "Call pulse_next and confirm lifecycle=in_progress before implementing. "
             "Save each criterion result once with criterion_results. The same result updates its linked requirements "
             "in work.requirement_progress and in Delivery. Report only the criteria whose status changed."
         ),
@@ -1144,6 +1146,9 @@ async def _load_progress_report(arguments: dict, actor: ActorContext, uow: Commu
     if checkpoint is not None and target.status != "in_progress":
         raise LiteToolError("POLICY_BLOCKED", "checkpoint_requires_active_task",
                             "Start the Task before saving a checkpoint. Save it before blocking or completing the Task.")
+    if target.kind in {"task", "bug"} and target.status in _CARD_PLANNING_STATES:
+        raise LiteToolError("POLICY_BLOCKED", "progress_requires_active_task",
+                            "Use pulse_next to find the allowed transition. Confirm lifecycle=in_progress before reporting progress.")
     done = target.status == "done"
     if done and (criteria or not scenarios):
         raise LiteToolError("POLICY_BLOCKED", "progress_reopen_required", "Reopen the Card or report its implementation through a corrective Bug.")

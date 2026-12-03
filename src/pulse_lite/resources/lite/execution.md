@@ -46,14 +46,31 @@ precedence to these dedicated reads.
 
 ## Start and complete work
 
-A corrective Bug has its own criteria. Use `corrects` to link the original
-work. Call `pulse_next` for the Spec to get `next_work` with the Task, prerequisites,
-requirements, decisions, criteria and scenarios, including inherited assignments. Call it for the Task to refresh
-its context and confirm the transition. Start only when
-`next_actions` offers `transition:in_progress`. Resolve blocking links in
-`pending`. Read `work.resume` before resuming. Use the latest Card
-`transition_revision` as `expected_revision` for the lifecycle call. Follow the
-[Progress guide](pulse-lite://guides/progress) for checkpoint, evidence and completion.
+A corrective Bug has its own criteria. Use `corrects` to link the original work.
+Call `pulse_next` for the Spec to get `next_work`, then call it for that
+Task or Bug to refresh its context. **Before editing code or running work
+that changes the project, confirm the Card is In Progress.**
+
+For a Task in Not Started, first check that `next_actions` offers
+`transition:in_progress`. If it is blocked, follow the instructions in
+`pending`. If it is available, call `pulse_transition` with these arguments:
+
+```json
+{
+  "board_id": "<board_id>",
+  "entity_ref": {"type": "task", "id": "<task_id>"},
+  "action": "start",
+  "expected_revision": 123456,
+  "request_id": "start-task-1"
+}
+```
+
+Copy `expected_revision` from the Task's latest `transition_revision`. A Bug
+uses `entity_ref.type: "bug"`. When a transition is available, use `resume`
+for an On Hold Card or `reopen` for a Rejected Card, and read `work.resume`
+when provided. Call `pulse_next` again and proceed only after
+`lifecycle: "in_progress"` is confirmed. Follow the
+[Progress guide](pulse-lite://guides/progress) for checkpoints, evidence and completion.
 
 Preview a Task or Bug's lifecycle with `pulse_read`, `target_type: "task"`
 or `"bug"`, `target_id` set to the Card ID and `profile: "allowed_transitions"`.

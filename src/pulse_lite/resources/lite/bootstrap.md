@@ -23,8 +23,10 @@ when a decision needs clarification. The Discovery guide contains an example.
 Example: call `pulse_next` with
 `{"board_id":"board-1","target_type":"spec","target_id":"spec-1","limit":10}`.
 For a planning Spec, follow `validation_report.remaining_work`. For a started
-Spec, take `next_work` and follow the Execution guide. For a Task or Bug, use
-`work.reporting` and check `completion.state` with `pulse_next` before reporting
+Spec, take `next_work` and follow the Execution guide. Before implementing,
+transition the selected Task or Bug to In Progress and confirm
+`lifecycle: "in_progress"` with `pulse_next`. Use `work.reporting` and check
+`completion.state` with `pulse_next` before reporting
 completion. Read a guide when its workflow is relevant. A client without
 resource support can call `pulse_read` with `board_id`, `target_type: "resource"`
 and the guide URI as `target_id`.
