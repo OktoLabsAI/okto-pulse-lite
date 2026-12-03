@@ -29,6 +29,7 @@ from core.domain.sdlc_registry import (
     lifecycle_definition,
     transition_contracts,
 )
+from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
 from core.domain.guideline_semantic_transition import (
     PolicyTransitionDecision,
 )
@@ -831,17 +832,8 @@ class ListAllowedTransitionsUseCase:
                 return self._exception_reason(exc)
 
         if target_status == "validated" or direct_start:
-            if direct_start:
-                if spec.status == SpecStatus.APPROVED:
-                    return (
-                        "spec_validation_required: submit the Spec Validation Gate; "
-                        "direct approved→validated moves are not admitted."
-                    )
-                from core.services.gate_contracts import spec_validation_gate_error
-
-                return self._exception_reason(spec_validation_gate_error(
-                    spec_id=spec.id, current_status=spec.status.value, target_status=target_status,
-                ))
+            if spec.status.value in SPEC_VALIDATION_SOURCE_STATES:
+                return "spec_validation_gate_required: Run Spec validation before starting implementation."
             from core.services.checklist import ChecklistPortContractError, ChecklistService
 
             try:

@@ -161,6 +161,10 @@ async def read_spec_planning_readiness(
                 return
             results[key] = SpecPlanningComponent(
                 key, "blocked", "blocking", True, native_result="failed",
+                result_ids=tuple(exc.details.get("evidence_pending_ids", ())) if (
+                    key == "code_evidence" and isinstance(exc, CodeTraceabilityContractError)
+                    and exc.code == "code_evidence_disposition_required"
+                ) else (),
                 reason_codes=(str(getattr(exc, "code", key + "_required")),),
                 message=str(exc), next_action=next_action,
             )

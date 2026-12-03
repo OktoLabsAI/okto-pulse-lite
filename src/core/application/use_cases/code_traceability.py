@@ -1350,6 +1350,7 @@ class LinkCodeEvidenceToSpecUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> CodeEvidenceLinkMutationResult:
         await _load_policy(board_id=command.board_id, uow=uow)
         await _authorize(
@@ -1409,7 +1410,8 @@ class LinkCodeEvidenceToSpecUseCase:
             relation_type=result.link.relation_type.value,
             evidence_content_sha256=result.link.evidence_content_sha256,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return result
 
 

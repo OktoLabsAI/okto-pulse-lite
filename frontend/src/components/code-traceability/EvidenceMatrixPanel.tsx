@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, Eye, Grid3X3 } from 'lucide-react';
 import { ContextualHelpLink } from '@/components/help';
 import { useDashboardApi } from '@/services/api';
@@ -25,6 +25,8 @@ interface Props {
   canEditCoverageFlags?: boolean;
   onSkipCoverageChange?: (skip: boolean) => Promise<void> | void;
   obligationTitles?: Readonly<Record<string, string>>;
+  focusEvidenceId?: string;
+  onDispositionSaved?: () => Promise<void>;
 }
 
 const ENTITY_COLUMNS = [
@@ -108,12 +110,20 @@ function MatrixRow({
   projection,
   obligationTitles,
   onViewReceipt,
+  focused,
+  onReview,
 }: {
   evidence: CodeTraceabilityEvidence;
   projection: CodeTraceabilityProjection;
   obligationTitles: Readonly<Record<string, string>>;
   onViewReceipt: (receiptId: string) => void;
+  focused: boolean;
+  onReview?: () => void;
 }) {
+  const row = useRef<HTMLTableRowElement>(null);
+  useEffect(() => {
+    if (focused) row.current?.focus();
+  }, [focused]);
   const mappings = (projection.obligation_evidence_mappings ?? []).filter(
     (mapping) => mapping.evidence_id === evidence.id,
   );
@@ -139,10 +149,12 @@ function MatrixRow({
           ? 'linked'
           : disposition?.disposition || 'pending'
         : 'context_unavailable';
-  const stateIsResolved = !['pending', 'needs_classification', 'context_unavailable'].includes(state);
+  const stateIsResolved = !['pending', 'deferred', 'needs_classification', 'context_unavailable'].includes(state);
+  const needsDisposition = projection.coverage.pending_ids.includes(evidence.id)
+    && !projection.gate_readiness.evidence_coverage_skipped;
 
   return (
-    <tr className="border-t border-gray-100 align-top dark:border-gray-700/70">
+    <tr ref={row} tabIndex={-1} className="border-t border-gray-100 align-top focus-visible:outline focus-visible:outline-blue-500 dark:border-gray-700/70">
       <th scope="row" className="sticky left-0 z-[1] min-w-[16rem] bg-white px-3 py-3 text-left dark:bg-gray-800">
         <div className="flex items-start gap-2">
           <Grid3X3 size={13} className="mt-0.5 shrink-0 text-gray-400" />
@@ -195,6 +207,14 @@ function MatrixRow({
                 ? 'Context unavailable'
                 : state.replace(/_/g, ' ')}
         </span>
+        {needsDisposition && state !== 'pending' && state !== 'deferred' && (
+          <span className="ml-2 text-[11px] text-amber-700 dark:text-amber-300">Pending link or disposition</span>
+        )}
+        {onReview && (
+          <button type="button" onClick={onReview} className="ml-2 text-[11px] font-medium text-blue-600 hover:underline dark:text-blue-400">
+            Set disposition
+          </button>
+        )}
       </td>
     </tr>
   );
@@ -209,6 +229,8 @@ export function EvidenceMatrixPanel({
   canEditCoverageFlags = false,
   onSkipCoverageChange,
   obligationTitles = {},
+  focusEvidenceId,
+  onDispositionSaved,
 }: Props) {
   const api = useDashboardApi();
   const [projection, setProjection] = useState<CodeTraceabilityProjection | null>(null);
@@ -216,6 +238,17 @@ export function EvidenceMatrixPanel({
   const [error, setError] = useState<string | null>(null);
   const [receiptId, setReceiptId] = useState<string | null>(null);
   const [updatingSkipCoverage, setUpdatingSkipCoverage] = useState(false);
+  const [review, setReview] = useState<{ evidence: CodeTraceabilityEvidence; version: number } | null>(null);
+  const selectedEvidence = review?.evidence;
+  const justificationInput = useRef<HTMLTextAreaElement>(null);
+  const [justification, setJustification] = useState('');
+  const [disposition, setDisposition] = useState<'not_relevant' | 'superseded'>('not_relevant');
+  const [savingDisposition, setSavingDisposition] = useState(false);
+  const [dispositionError, setDispositionError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (review) justificationInput.current?.focus();
+  }, [review]);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     setLoading(true);
@@ -314,6 +347,27 @@ export function EvidenceMatrixPanel({
       setUpdatingSkipCoverage(false);
     }
   }, [onSkipCoverageChange, skipCoverage, updatingSkipCoverage]);
+
+  const saveDisposition = async () => {
+    if (!review || !justification.trim() || !onDispositionSaved || savingDisposition) return;
+    setSavingDisposition(true);
+    setDispositionError(null);
+    try {
+      await api.setSpecCodeEvidenceDisposition(boardId, subjectId, review.evidence.id, {
+        disposition, justification: justification.trim(), expected_spec_version: review.version,
+      });
+      setReview(null);
+      try {
+        await onDispositionSaved();
+      } catch {
+        setDispositionError('Disposition saved. Reopen the Spec to refresh the matrix.');
+      }
+    } catch (caught) {
+      setDispositionError(caught instanceof Error ? caught.message : 'Could not update the Code Evidence Matrix.');
+    } finally {
+      setSavingDisposition(false);
+    }
+  };
 
   return (
     <div className="space-y-4" data-testid="spec-evidence-matrix-panel">
@@ -494,6 +548,35 @@ export function EvidenceMatrixPanel({
         <TraceabilityEmptyState noun="inherited code evidence" />
       )}
       {!loading && !error && projection && evidence.length > 0 && (
+        <>
+        {selectedEvidence && onDispositionSaved && (
+          <form className="space-y-2 rounded-lg border border-gray-200 p-3 text-xs dark:border-gray-700" onSubmit={(event) => {
+            event.preventDefault();
+            void saveDisposition();
+          }}>
+            <p className="font-medium">Disposition for {selectedEvidence.claim || selectedEvidence.relative_path || selectedEvidence.id}</p>
+            <label className="block">
+              Disposition
+              <select className="ml-2 rounded border bg-transparent p-1" value={disposition} disabled={savingDisposition}
+                onChange={(event) => setDisposition(event.target.value === 'superseded' ? 'superseded' : 'not_relevant')}>
+                <option value="not_relevant">Not relevant to this Spec</option>
+                {selectedEvidence.lifecycle_status === 'superseded' && <option value="superseded">Superseded by other evidence</option>}
+              </select>
+            </label>
+            <label className="block">
+              Justification
+              <textarea ref={justificationInput} className="mt-1 block w-full rounded border bg-transparent p-2" rows={2} value={justification}
+                required disabled={savingDisposition} onChange={(event) => setJustification(event.target.value)} />
+            </label>
+            <div className="flex gap-3">
+              <button type="submit" disabled={savingDisposition || !justification.trim()} className="rounded bg-blue-700 px-3 py-1.5 text-white disabled:opacity-50">
+                {savingDisposition ? 'Saving…' : 'Save disposition'}
+              </button>
+              <button type="button" disabled={savingDisposition} onClick={() => setReview(null)}>Cancel</button>
+            </div>
+          </form>
+        )}
+        {dispositionError && <p className="text-xs text-red-600 dark:text-red-400" role="alert">{dispositionError}</p>}
         <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
           <table className="w-full border-collapse text-xs">
             <thead className="bg-gray-50 text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:bg-gray-900/50">
@@ -512,11 +595,20 @@ export function EvidenceMatrixPanel({
                   projection={projection}
                   obligationTitles={obligationTitles}
                   onViewReceipt={setReceiptId}
+                  focused={item.id === focusEvidenceId}
+                  onReview={onDispositionSaved && !savingDisposition && projection.coverage.pending_ids.includes(item.id)
+                    ? () => {
+                      setReview({ evidence: item, version: projection.subject_version });
+                      setJustification('');
+                      setDisposition('not_relevant');
+                      setDispositionError(null);
+                    } : undefined}
                 />
               ))}
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {receiptId && (

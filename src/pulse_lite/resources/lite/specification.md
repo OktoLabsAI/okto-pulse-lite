@@ -21,6 +21,85 @@ Record Spec clarification questions as structured choice Q&A with a
 recommended option and `allow_free_text: true`, as shown in the Discovery
 guide. Architecture diagrams and other project resources are optional.
 
+## Project Structure
+
+Author a tree when it helps agents locate code or find what a Task will
+create. Include only paths relevant to this Spec. Use `as_is` for observed
+paths, `to_be` for planned paths, and `reference_scaffold` for a reference
+whose limits are recorded in `interpretation_limit`. Planned paths describe
+intent. Record actual implementation and verification with `pulse_report_progress`.
+
+Read `result.version`, `result.project_structure_revision`, and node IDs
+from the Spec's `detail` profile. Use `pulse_spec_save` with a
+`project_structure_batch` when adding to or editing a saved tree.
+
+```json
+{
+  "board_id": "<board_id>",
+  "spec_id": "<spec_id>",
+  "expected_revision": 3,
+  "request_id": "spec-structure-add-results",
+  "project_structure_batch": {
+    "expected_structure_revision": 0,
+    "operations": [
+      {
+        "operation": "create",
+        "payload": {
+          "id": "psn_results",
+          "kind": "file",
+          "name": "results.py",
+          "classification": "to_be"
+        }
+      }
+    ]
+  }
+}
+```
+
+Use returned `project_structure.nodes` and `project_structure.revision` for the
+next edit. Use `entity_id` for an existing node in `update`,
+`revoke`, `restore` or a relation operation. Use `link_task` with `task_id`
+and `task_role`, or `link_evidence` with an observed node's `evidence_id`.
+Associate test scenarios with their Tasks using `pulse_relation_save`.
+For `reorder`, supply the parent and ordered sibling IDs in `payload`.
+Use the published schema for role values. Tree and evidence edits belong
+in Draft. Task links may also be edited during execution where allowed. Relation
+edits can advance the tree revision while the Spec version stays the same.
+After a revision conflict, read both revisions again and reapply only relevant
+changes with a new request ID.
+
+## Code Evidence Matrix
+
+Use `pulse_read` with `target_type: "spec"`, `target_id` and
+`profile: "code_evidence_matrix"`. Read the row named by each
+`remaining_work[].source_ref` in the validation report. The matrix returns
+each inherited evidence ID, source, claim, saved links and disposition.
+Use `next_cursor` to read more rows.
+
+If the evidence applies, use `pulse_spec_save` with the latest matrix
+`revision` as `expected_revision` and this link. Choose the Spec item
+whose behavior or constraint the evidence actually explains.
+
+```json
+{
+  "board_id": "<board_id>",
+  "spec_id": "<spec_id>",
+  "expected_revision": 4,
+  "request_id": "spec-evidence-results-handler",
+  "code_evidence_link": {
+    "evidence_id": "<evidence_id>",
+    "entity_type": "functional_requirement",
+    "entity_id": "<requirement_id>",
+    "relation_type": "constrains",
+    "rationale": "The existing results handler establishes the response format this requirement must preserve."
+  }
+}
+```
+
+If the evidence does not apply, explain why and ask an authorized Board user
+to record a disposition on that row in **Code Evidence Matrix**. Run the
+same validation again after linking or after the disposition is saved.
+
 For example, use `pulse_requirement_save` to record an observability
 requirement and `pulse_criterion_save` to add an observable outcome. Link a
 scenario that exercises it. Use `pulse_next` to find the Task or requirement

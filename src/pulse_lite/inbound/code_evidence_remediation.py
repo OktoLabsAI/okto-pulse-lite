@@ -5,8 +5,9 @@ from core.domain.code_traceability import CodeTraceabilityContractError
 
 SPEC_EVIDENCE_DISPOSITION_REQUIRED = "code_evidence_disposition_required"
 SPEC_EVIDENCE_GUIDANCE = (
-    "Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity "
-    "or record a final disposition, then retry the transition."
+    "Open the Spec's Code Evidence Matrix to review the pending items. Use pulse_spec_save "
+    "with code_evidence_link for applicable evidence, or record a final disposition in the matrix. "
+    "Then rerun Spec validation."
 )
 _SPEC_PATH = "/api/v1/boards/{board_id}/specs/{spec_id}"
 _DISPOSITION_ACTION = "link_evidence_or_set_final_disposition"
@@ -15,7 +16,7 @@ _DISPOSITION_ACTION = "link_evidence_or_set_final_disposition"
 def spec_evidence_remediation() -> dict:
     return {
         "action": _DISPOSITION_ACTION,
-        "tool": None,
+        "tool": "pulse_spec_save",
         "ui": "Code Evidence Matrix",
         "rest_actions": [
             {"method": "POST", "path": _SPEC_PATH + "/code-evidence-links"},

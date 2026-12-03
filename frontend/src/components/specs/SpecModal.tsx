@@ -2081,8 +2081,15 @@ export function SpecModal({
   );
   const submitValidationOpen = showSubmitValidationModal;
   const openValidationItem = (item: SpecValidationWorkItem) => {
-    if (item.kind !== 'repair') return undefined;
     const { type, id } = item.source_ref;
+    if (type === 'code_evidence' && canReadCodeTraceability) {
+      return () => {
+        setShowSubmitValidationModal(false);
+        setReadinessReference(`code-evidence:${id}`);
+        setActiveTab('evidence-matrix');
+      };
+    }
+    if (item.kind !== 'repair') return undefined;
     if (modalStack && ['task', 'test', 'bug', 'card'].includes(type)) {
       return () => {
         setShowSubmitValidationModal(false);
@@ -2460,6 +2467,9 @@ export function SpecModal({
               skipCoverage={spec.skip_code_evidence_coverage}
               canEditCoverageFlags={canEditCodeEvidenceCoverage}
               obligationTitles={specAnchorTexts}
+              focusEvidenceId={readinessReference?.startsWith('code-evidence:') ? readinessReference.slice('code-evidence:'.length) : undefined}
+              onDispositionSaved={!spec.archived && perms.has('code_traceability.spec_link.set_disposition')
+                ? async () => { await reloadSpecAfterStructuredEdit(); } : undefined}
               onSkipCoverageChange={async (skip) => {
                 try {
                   const updated = await api.updateSpec(specId, {

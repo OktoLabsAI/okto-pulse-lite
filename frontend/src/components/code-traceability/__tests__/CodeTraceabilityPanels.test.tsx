@@ -21,6 +21,7 @@ const apiMock = vi.hoisted(() => ({
   acknowledgeImplementationOverlap: vi.fn(),
   createCodeTraceabilityWaiver: vi.fn(),
   clearCodeTraceabilityWaiver: vi.fn(),
+  setSpecCodeEvidenceDisposition: vi.fn(),
 }));
 
 const permissionState = vi.hoisted(() => ({
@@ -586,6 +587,33 @@ describe('Code Traceability passive Community surfaces', () => {
     expect(within(coverageRegion).queryByText('100%')).not.toBeInTheDocument();
     expect(screen.getByText('TR-1: Acquire the lock before persistence')).toBeInTheDocument();
     expect(screen.queryByText('TR-2')).not.toBeInTheDocument();
+  });
+
+  it('opens the exact pending evidence row and records the disposition with its read revision', async () => {
+    const onDispositionSaved = vi.fn().mockResolvedValue(undefined);
+    apiMock.setSpecCodeEvidenceDisposition.mockResolvedValue(undefined);
+    apiMock.getCodeTraceabilityProjection.mockResolvedValue({
+      ...gateProjection,
+      subject_version: 8,
+      coverage: { total: 1, linked: 0, dispositioned: 0, pending: 1, pending_ids: ['evidence-1'], coverage_pct: 0 },
+      contextual_evidence_coverage: {
+        total: 1, linked: 0, dispositioned: 0, pending: 1, pending_ids: ['evidence-1'],
+        coverage_pct: 0, projection_complete: true,
+      },
+    });
+    render(
+      <EvidenceMatrixPanel boardId="board-1" subjectId="spec-1" subjectVersion={7}
+        focusEvidenceId="evidence-1" onDispositionSaved={onDispositionSaved} />,
+    );
+    const action = await screen.findByRole('button', { name: 'Set disposition' });
+    expect(action.closest('tr')).toHaveFocus();
+    fireEvent.click(action);
+    fireEvent.change(screen.getByLabelText('Justification'), { target: { value: 'The path belongs to a separate feature.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save disposition' }));
+    await waitFor(() => expect(onDispositionSaved).toHaveBeenCalledOnce());
+    expect(apiMock.setSpecCodeEvidenceDisposition).toHaveBeenCalledWith('board-1', 'spec-1', 'evidence-1', {
+      disposition: 'not_relevant', justification: 'The path belongs to a separate feature.', expected_spec_version: 8,
+    });
   });
 
   it('never presents a truncated gate projection as covered or skippable', async () => {

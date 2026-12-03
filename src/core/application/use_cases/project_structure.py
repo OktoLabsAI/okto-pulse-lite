@@ -7,6 +7,7 @@ from typing import Any
 from core.application.use_cases.authorization import (
     PermissionRequirement,
     require_authorization,
+    resolve_actor_permissions,
 )
 from core.application.use_cases.base import (
     ActorContext,
@@ -187,6 +188,7 @@ class MutateProjectStructureUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> MutateProjectStructureResult:
         spec = await _require_actor_board_spec(
             uow,
@@ -196,9 +198,10 @@ class MutateProjectStructureUseCase:
         )
         if spec.board_id != command.board_id:
             raise EntityNotFoundError("spec", command.spec_id)
-        permission_set = await uow.services.resolve_user_permissions(
-            actor.actor_id,
-            command.board_id,
+        permission_set = (
+            await resolve_actor_permissions(actor, uow, command.board_id)
+            if actor.source == "mcp"
+            else await uow.services.resolve_user_permissions(actor.actor_id, command.board_id)
         )
         result = await uow.services.structured_specs.apply(
             StructuredSpecEntityCommand(
@@ -218,11 +221,12 @@ class MutateProjectStructureUseCase:
                 permission_set=permission_set,
             )
         )
-        if not result.success:
-            await uow.rollback()
-        else:
-            # A successful no-op still claimed a durable idempotency key.
-            await commit(uow)
+        if commit_changes:
+            if result.success:
+                # A successful no-op still claimed a durable idempotency key.
+                await commit(uow)
+            else:
+                await uow.rollback()
         return MutateProjectStructureResult(result)
 
 

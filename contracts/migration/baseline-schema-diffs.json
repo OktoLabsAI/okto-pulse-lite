@@ -5466,8 +5466,10 @@
     ],
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
+      "code_evidence_link",
       "expected_revision",
       "patch",
+      "project_structure_batch",
       "request_id",
       "spec_id"
     ],
@@ -25284,8 +25286,10 @@
     ],
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
+      "code_evidence_link",
       "expected_revision",
       "patch",
+      "project_structure_batch",
       "request_id"
     ],
     "verification": "inventory/r5-authoring-retirement-transport-parity.json",

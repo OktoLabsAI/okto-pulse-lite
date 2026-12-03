@@ -86,6 +86,7 @@ from lite_baseline_matrix import (
     read_json,
 )
 from core.domain.enums import CardPriority, CardStatus, IdeationStatus, RefinementStatus, SpecStatus, StoryStatus
+from core.domain.code_traceability import CodeEvidenceDispositionKind, CodeEvidenceSpecRelationType, SpecEntityType
 from core.domain.guideline_policy import GUIDELINE_ID_MAX_LENGTH, GUIDELINE_REVISION_ID_MAX_LENGTH, POLICY_IMPACT_RECEIPT_ID_MAX_LENGTH
 from core.domain.spec_dependency import SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH
 from core.domain.test_scenarios import VALID_SCENARIO_TYPES
@@ -1066,6 +1067,37 @@ def traceability_report_selector() -> dict:
     }, "view")
 
 
+def code_evidence_link_fields() -> dict:
+    return {
+        "evidence_id": IDENTIFIER,
+        "entity_type": choices(*(kind.value for kind in SpecEntityType)),
+        "entity_id": IDENTIFIER,
+        "relation_type": choices(*(kind.value for kind in CodeEvidenceSpecRelationType)),
+        "rationale": IDENTIFIER | {"pattern": r"\S"},
+    }
+
+
+def code_evidence_matrix_result() -> dict:
+    coverage = {
+        **dict.fromkeys(("total", "linked", "dispositioned", "pending"), REVISION),
+        "pending_ids": array(IDENTIFIER),
+        "coverage_pct": nullable({"type": "number"}),
+        "projection_complete": BOOLEAN, "skipped": BOOLEAN,
+    }
+    link = {"type": code_evidence_link_fields()["entity_type"], "id": IDENTIFIER,
+            "relation": code_evidence_link_fields()["relation_type"]}
+    item = {
+        "id": IDENTIFIER, "source_ref": IDENTIFIER, "path": nullable(TEXT),
+        "symbol": nullable(TEXT), "claim": TEXT, "pending": BOOLEAN,
+        "links": array(closed(link, *link)),
+        "disposition": nullable(choices(*(kind.value for kind in CodeEvidenceDispositionKind))),
+    }
+    return closed({
+        "spec_id": IDENTIFIER, "coverage": closed(coverage, *coverage),
+        "items": array(closed(item, *item)), "next_cursor": nullable(CURSOR),
+    }, "spec_id", "coverage", "items", "next_cursor")
+
+
 def input_for(models: dict, tools: dict) -> dict:
     from core.mcp.kg_query_safety import NATURAL_QUERY_MAX_CHARS
     from pulse_lite.inbound.lite_mcp_task_links import TASK_LINK_TARGETS
@@ -1166,6 +1198,9 @@ def input_for(models: dict, tools: dict) -> dict:
         "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
         "request_id": IDENTIFIER | {"pattern": r"\S"},
     }
+    spec_edit = {**spec_authoring, "spec_id": IDENTIFIER,
+                 "expected_revision": {"type": "integer", "minimum": 1}}
+    evidence_link_fields = code_evidence_link_fields()
 
     card_variants = []
     knowledge_selection = dto("KnowledgePropagationEnvelopeV2")
@@ -1571,7 +1606,7 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario", "traceability", "choice_comment"),
-            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "knowledge", "evaluations", "context", "allowed_transitions", "history", "overview", "choice_responses", "research_decisions"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "knowledge", "evaluations", "context", "allowed_transitions", "history", "overview", "choice_responses", "research_decisions", "code_evidence_matrix"),
             "qa_filter": closed({"asked_by": IDENTIFIER, "status": choices(*sorted(QA_STATUS_VALUES))}),
             "include": array(choices(*BOARD_OVERVIEW_COLLECTIONS), minItems=1, maxItems=4, uniqueItems=True),
             "limit": LIMIT | {"maximum": PAGE_LIMIT_MAX},
@@ -1595,6 +1630,10 @@ def input_for(models: dict, tools: dict) -> dict:
             {
                 "if": {"properties": {"profile": constant("research_decisions")}, "required": ["profile"]},
                 "then": {"properties": {"target_type": choices("refinement", "spec")}, "required": ["target_id"]},
+            },
+            {
+                "if": {"properties": {"profile": constant("code_evidence_matrix")}, "required": ["profile"]},
+                "then": {"properties": {"target_type": constant("spec")}, "required": ["target_id"]},
             },
             {
                 "if": {"required": ["qa_filter"]},
@@ -1798,7 +1837,7 @@ def input_for(models: dict, tools: dict) -> dict:
                         "target_type": choices("story", "ideation", "refinement", "spec", "task", "test", "bug"),
                     },
                     "required": ["target_type"],
-                    "not": {"properties": {"profile": choices("evaluations", "context", "allowed_transitions", "history", "research_decisions")}, "required": ["profile"]},
+                    "not": {"properties": {"profile": choices("evaluations", "context", "allowed_transitions", "history", "research_decisions", "code_evidence_matrix")}, "required": ["profile"]},
                 },
                 "then": {
                     "required": ["target_id"],
@@ -1852,10 +1891,13 @@ def input_for(models: dict, tools: dict) -> dict:
         ),
         "pulse_spec_save": {"type": "object", "oneOf": [
             closed({**spec_authoring, "patch": spec_create}, *spec_authoring, "patch"),
-            closed({
-                **spec_authoring, "spec_id": IDENTIFIER,
-                "expected_revision": {"type": "integer", "minimum": 1}, "patch": spec_patch,
-            }, *spec_authoring, "spec_id", "expected_revision", "patch"),
+            closed({**spec_edit, "patch": spec_patch}, *spec_edit, "patch"),
+            closed({**spec_edit, "project_structure_batch": closed({
+                "expected_structure_revision": REVISION,
+                "operations": array(ref("ProjectStructureMutation"), minItems=1, maxItems=500),
+            }, "expected_structure_revision", "operations")}, *spec_edit, "project_structure_batch"),
+            closed({**spec_edit, "code_evidence_link": closed(evidence_link_fields, *evidence_link_fields)},
+                   *spec_edit, "code_evidence_link"),
         ]},
         "pulse_requirement_save": {"oneOf": requirement_variants, "$defs": requirement_definitions},
         "pulse_criterion_save": versioned_spec_child(
@@ -2752,7 +2794,7 @@ def output_for() -> dict:
     read_fields = fields["pulse_read"]
     choice_responses = closed({"message": ref("CommentResponse"), "response_count": REVISION}, "message", "response_count")
     success["pulse_read"] = closed(
-        {**read_fields, "result": {}, "profile": choices("knowledge", "detail", "traceability", "choice_responses"),
+        {**read_fields, "result": {}, "profile": choices("knowledge", "detail", "traceability", "choice_responses", "code_evidence_matrix"),
          "view": choices(*(view for view, _ in traceability_results))}, *read_fields,
         allOf=[{
             "if": {"required": ["profile"], "properties": {"profile": constant("knowledge")}},
@@ -2766,6 +2808,10 @@ def output_for() -> dict:
                 "result": choice_responses, "revision": THREAD_REVISION,
                 "provenance": array(resource_scope("card"), minItems=1, maxItems=1),
             }},
+        }, {
+            "if": {"required": ["profile"], "properties": {"profile": constant("code_evidence_matrix")}},
+            "then": {"properties": {"result": code_evidence_matrix_result(), "revision": REVISION,
+                                    "provenance": array(resource_scope("spec"), minItems=1, maxItems=1)}},
         }, {
             "if": {"required": ["profile"], "properties": {"profile": constant("detail")}},
             "then": {"properties": {
@@ -2783,7 +2829,7 @@ def output_for() -> dict:
             },
             "else": {"not": {"required": ["view"]}},
         }, {
-            "if": {"required": ["profile"], "properties": {"profile": choices("traceability", "choice_responses")}},
+            "if": {"required": ["profile"], "properties": {"profile": choices("traceability", "choice_responses", "code_evidence_matrix")}},
             "else": {"properties": {"result": read_fields["result"]}},
         }],
         **{"$defs": {name: schema for _, name, schema in traceability_models}},
@@ -2855,9 +2901,15 @@ def output_for() -> dict:
         "then": {"properties": {"entity": ref("RefinementResponse")}},
     }])
     spec_fields = fields["pulse_spec_save"]
-    success["pulse_spec_save"] = closed({
-        **spec_fields, "resource_propagation": spec_resource_propagation(),
-    }, *spec_fields)
+    evidence_link = {"id": IDENTIFIER, **code_evidence_link_fields()}
+    success["pulse_spec_save"] = {"oneOf": [
+        closed({**spec_fields, "resource_propagation": spec_resource_propagation()}, *spec_fields),
+        closed({"revision": REVISION, "project_structure": closed({
+            "revision": REVISION, "nodes": array(ref("ProjectStructureNode")),
+        }, "revision", "nodes")}, "revision", "project_structure"),
+        closed({"revision": REVISION, "code_evidence_link": closed(evidence_link, *evidence_link)},
+               "revision", "code_evidence_link"),
+    ]}
     success["pulse_message_post"] = {"oneOf": [success["pulse_message_post"], closed({
         "deleted_comment_id": IDENTIFIER, "thread_revision": THREAD_REVISION,
     }, "deleted_comment_id", "thread_revision")]}
@@ -4375,6 +4427,7 @@ def compact_output_schema(schema):
 def generate(folder: Path) -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
+    from core.domain.project_structure import ProjectStructureMutation
     from core.domain.spec_evaluation import SpecEvaluationInput
     from core.models.knowledge_propagation import KnowledgeRelevanceLinkRequest
     from core.models.lineage_query import LineagePathStep
@@ -4395,7 +4448,7 @@ def generate(folder: Path) -> None:
         },
     }
     for model in (LiteBoardContext, IdeationSummary, LiteWorkListItem, CriterionRequirementLink,
-                  KnowledgeRelevanceLinkRequest, LiteCriterion, LiteTextRequirement):
+                  KnowledgeRelevanceLinkRequest, LiteCriterion, LiteTextRequirement, ProjectStructureMutation):
         projected = model.model_json_schema(mode="serialization")
         for name, definition in projected.pop("$defs", {}).items():
             models.setdefault(name, definition)

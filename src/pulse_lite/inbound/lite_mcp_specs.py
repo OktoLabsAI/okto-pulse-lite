@@ -27,6 +27,7 @@ from pulse_lite.adapters.sqlalchemy_validation_cycle import _SPEC_SECTION_PERMIS
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError, stale_revision
 from pulse_lite.inbound.lite_mcp_progress import _accessible_board, _target
 from pulse_lite.inbound.lite_mcp_read import read_entity
+from pulse_lite.inbound.lite_mcp_spec_structure import save_code_evidence_link, save_project_structure
 
 
 _COLLECTION_FENCES = {"test_scenarios", "screen_mockups"}
@@ -97,6 +98,10 @@ async def _validate_new_card_links(uow: CommunityUnitOfWork, existing, data: Spe
 
 async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_write()
+    if "project_structure_batch" in arguments:
+        return await save_project_structure(arguments, actor, uow)
+    if "code_evidence_link" in arguments:
+        return await save_code_evidence_link(arguments, actor, uow)
     board_id = arguments["board_id"]
     board = await _accessible_board(board_id, actor, uow)
     key = {

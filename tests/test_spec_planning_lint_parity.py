@@ -105,6 +105,7 @@ async def composition_client(db_factory, monkeypatch, request):
     app.dependency_overrides[auth_deps.require_user] = lambda: USER_ID
     app.dependency_overrides[auth_deps.get_realm_id] = lambda: 'local'
     app.dependency_overrides[specs.get_unit_of_work] = uow_dependency
+    app.dependency_overrides[specs.get_read_unit_of_work] = uow_dependency
     monkeypatch.setattr(server, 'get_unit_of_work_factory_for_mcp', lambda: uow_factory)
     with TestClient(app) as client:
         if source_status == 'review':

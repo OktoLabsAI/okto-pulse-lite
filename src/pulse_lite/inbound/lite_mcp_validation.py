@@ -12,6 +12,7 @@ from core.application.use_cases.quality_assessment import RecordRequirementLintC
 from core.application.use_cases.mutation_permissions import transition_permission_requirement
 from core.application.use_cases.spec_crud import SubmitSpecEvaluationCommand, SubmitSpecEvaluationUseCase
 from core.domain.checklist import ChecklistItemOutcome, ChecklistItemResult, ChecklistMode, SPECIFY_CHECKLIST_TEMPLATE_V1
+from core.domain.code_traceability_kg import CODE_TRACEABILITY_KG_READ_PERMISSIONS
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.quality_assessment import UnboundFindingAnchor, UnboundQualityFindingDraft
 from core.domain.requirement_lint import (
@@ -32,6 +33,7 @@ from pulse_lite.inbound.lite_mcp_planning import (
     read_execution_planning, repair_arguments, validation_work,
 )
 from pulse_lite.inbound.lite_mcp_progress import _can_read_spec_planning, transition_revision
+from pulse_lite.inbound.lite_mcp_spec_structure import CODE_EVIDENCE_LINK_PERMISSION
 from pulse_lite.inbound.lite_spec_knowledge_review import can_read_knowledge_source, inspect_knowledge
 
 
@@ -456,9 +458,12 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
         next_action = "provide_validation_evidence"
     else:
         next_action = "inspect_validation_checks"
+    can_read_matrix = all(can(flag) for flag in CODE_TRACEABILITY_KG_READ_PERMISSIONS)
     work = validation_work(spec, [item for item in unresolved if item["key"] != "knowledge_review"], gaps,
                            inputs=inputs, coverage_gaps=coverage_gaps,
-                           review_findings=blocking_findings if can("spec.validation.read") else ())
+                           review_findings=blocking_findings if can("spec.validation.read") else (),
+                           can_link_code_evidence=can_read_matrix and can(CODE_EVIDENCE_LINK_PERMISSION),
+                           can_read_code_evidence_matrix=can_read_matrix)
     for item in knowledge_pending:
         work.append({
             "id": item["id"], "kind": "decision", "check": "knowledge_review",

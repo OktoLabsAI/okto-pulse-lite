@@ -275,7 +275,8 @@ _EVIDENCE_FIELDS = {
 }
 
 
-def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=(), review_findings=()):
+def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=(), review_findings=(),
+                    can_link_code_evidence=False, can_read_code_evidence_matrix=False):
     """Use the same repair instructions and scope for the dashboard and MCP."""
     def item(*, identity, kind, check, action, title, instruction, reasons, source=None, label=None,
              tool=None, fields=(), required_profiles=()):
@@ -331,6 +332,40 @@ def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=(), review_
     for check in unresolved:
         key, reasons = check["key"], check["reason_codes"]
         if (key == "execution_plan" and gaps) or key in detailed:
+            continue
+        if key == "code_evidence" and "code_evidence_disposition_required" in reasons and check["result_ids"]:
+            for evidence_id in check["result_ids"]:
+                link = item(
+                    identity=f"code_evidence:{evidence_id}", kind="repair" if can_link_code_evidence else "access",
+                    check=key, action="link_code_evidence" if can_link_code_evidence else "review_code_evidence",
+                    title="Review inherited Code Evidence", reasons=reasons,
+                    source={"type": "code_evidence", "id": evidence_id},
+                    instruction=(
+                        "Read the Spec's code_evidence_matrix profile. Link this evidence to the Spec item it supports, "
+                        "with the relation and rationale. If it does not apply, ask the user to record a disposition "
+                        "in Code Evidence Matrix."
+                        if can_link_code_evidence else
+                        "Ask someone with Code Evidence link authority to review this item in Code Evidence Matrix. "
+                        "A user can record a disposition when it does not apply."
+                    ),
+                    tool=("pulse_spec_save" if can_link_code_evidence else
+                          "pulse_read" if can_read_code_evidence_matrix else None),
+                    fields=("code_evidence_link.entity_type", "code_evidence_link.entity_id",
+                            "code_evidence_link.relation_type", "code_evidence_link.rationale")
+                    if can_link_code_evidence else (),
+                    required_profiles=("code_evidence_matrix",) if can_read_code_evidence_matrix else (),
+                )
+                if can_link_code_evidence:
+                    link["arguments"] = {
+                        "board_id": spec.board_id, "spec_id": spec.id, "expected_revision": spec.version,
+                        "code_evidence_link": {"evidence_id": evidence_id},
+                    }
+                elif can_read_code_evidence_matrix:
+                    link["arguments"] = {
+                        "board_id": spec.board_id, "target_type": "spec", "target_id": spec.id,
+                        "profile": "code_evidence_matrix",
+                    }
+                work.append(link)
             continue
         fields = ()
         tool = None

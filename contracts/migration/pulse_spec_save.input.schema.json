@@ -888,6 +888,149 @@
         "expected_revision",
         "patch"
       ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "project_structure_batch": {
+          "type": "object",
+          "properties": {
+            "expected_structure_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "operations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ProjectStructureMutation"
+              },
+              "minItems": 1,
+              "maxItems": 500
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "expected_structure_revision",
+            "operations"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "spec_id",
+        "expected_revision",
+        "project_structure_batch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "code_evidence_link": {
+          "type": "object",
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "entity_type": {
+              "type": "string",
+              "enum": [
+                "spec",
+                "functional_requirement",
+                "technical_requirement",
+                "acceptance_criterion",
+                "business_rule",
+                "api_contract",
+                "integration_requirement",
+                "observability_requirement",
+                "decision",
+                "test_scenario"
+              ]
+            },
+            "entity_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "relation_type": {
+              "type": "string",
+              "enum": [
+                "supports",
+                "constrains",
+                "motivates",
+                "implements",
+                "tests",
+                "contradicts"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "pattern": "\\S"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "evidence_id",
+            "entity_type",
+            "entity_id",
+            "relation_type",
+            "rationale"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "spec_id",
+        "expected_revision",
+        "code_evidence_link"
+      ]
     }
   ],
   "$defs": {
@@ -1974,6 +2117,121 @@
         "reference_scaffold"
       ],
       "title": "ProjectStructureClassification"
+    },
+    "ProjectStructureMutation": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "enum": [
+            "create",
+            "update",
+            "revoke",
+            "restore",
+            "reorder",
+            "link_task",
+            "unlink_task",
+            "link_test",
+            "unlink_test",
+            "link_evidence",
+            "unlink_evidence"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity Id"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        },
+        "task_role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectStructureTaskRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "test_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Test Id"
+        },
+        "test_role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectStructureTestRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "title": "ProjectStructureMutation",
+      "type": "object"
     },
     "ProjectStructureNode": {
       "properties": {

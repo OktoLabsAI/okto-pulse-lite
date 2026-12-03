@@ -71,6 +71,7 @@ from pulse_lite.inbound.lite_mcp_resources import list_native_mockups, read_know
 from pulse_lite.inbound.lite_mcp_retire import read_lifecycle, retire_work
 from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_decision, save_requirement, save_scenario
 from pulse_lite.inbound.lite_mcp_research_decisions import read_research_decisions
+from pulse_lite.inbound.lite_mcp_spec_structure import read_code_evidence_matrix
 from pulse_lite.inbound.lite_mcp_spec_evaluations import read_spec_evaluations
 from pulse_lite.inbound.lite_mcp_traceability import read_traceability
 from pulse_lite.inbound.lite_mcp_transition import save_transition
@@ -180,6 +181,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
     page = {"cursor": arguments.get("cursor"), "limit": arguments.get("limit", 25)}
     if profile == "research_decisions":
         return await read_research_decisions(arguments, actor, uow)
+    if profile == "code_evidence_matrix":
+        return await read_code_evidence_matrix(arguments, actor, uow)
     if target == "context" and target_id in {None, arguments["board_id"]} and profile in {None, "effective"}:
         return await read_board_context(**scope, **page)
     if target == "board" and profile == "project":
@@ -439,7 +442,10 @@ def build_lite_mcp_host(
     for name, description, handler, read_only, commit_on_success in (
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
-        ("pulse_read", "Read a board-scoped entity or guide. Card detail and context include spec_links with saved requirement and scenario IDs and the current revisions for link edits. Also supports history, allowed transitions, Spec evaluations, lineage, traceability, design system and Knowledge.", _read, True, False),
+        ("pulse_read", "Read a board-scoped entity or guide. Card detail and context include spec_links with saved requirement "
+         "and scenario IDs and the revisions for link edits. For a Spec, use detail to read its Project Structure and "
+         "code_evidence_matrix to read inherited evidence, saved links and pending dispositions. Also supports history, "
+         "allowed transitions, Spec evaluations, lineage, traceability, design system and Knowledge.", _read, True, False),
         ("pulse_list", "Call with entity_type=board to discover boards on this agent connection. Copy the selected items[].id to board_id to list work inside that board. Use each item's name for selection only.", _list, True, False),
         ("pulse_next", "Get executable work, work.resume and exact instructions in work.reporting. Check pending before completion and call again to confirm. For a planning Spec, follow validation_report.", next_progress, True, False),
         ("pulse_report_progress", "Record a Task checkpoint, criterion results and Spec scenario proof. Criterion results advance the linked requirements in the dashboard and pulse_next. Copy revisions from work.reporting and consult pulse-lite://guides/progress.", report_progress, False, True),
@@ -462,7 +468,8 @@ def build_lite_mcp_host(
             "For an edit, add entity_id and the current expected_revision."
         ), save_discovery, False, True),
         ("pulse_message_post", "Post a question, answer, choice or Card comment, or edit or delete your own Card comment.", post_message, False, True),
-        ("pulse_spec_save", "Create or edit a Spec with native lineage and validation.", save_spec, False, True),
+        ("pulse_spec_save", "Create or edit a Spec, apply a Project Structure batch, or link inherited Code Evidence "
+         "to a Spec item. Use the current Spec revision and a unique request_id.", save_spec, False, True),
         ("pulse_card_save", "Create or edit a Task or Bug and its prerequisites. Define tests as Spec scenarios with pulse_scenario_save.", save_card, False, True),
         ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references. Pass board_id to search a specific board. Omit it to search published digests across your boards.", search_knowledge, True, False),
         ("pulse_knowledge_cypher", "Run a read-only Cypher query on the canonical graph of one accessible board. Use named nodes and explicit hops. See pulse-lite://guides/knowledge for examples.", query_knowledge_cypher, True, False),

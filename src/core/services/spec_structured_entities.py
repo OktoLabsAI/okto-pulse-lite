@@ -43,7 +43,7 @@ from core.domain.project_structure import (
     canonical_project_structure_digest,
     project_structure_management_nodes,
 )
-from core.domain.permissions import PermissionSet
+from core.domain.permissions import PermissionContext, PermissionSet, evaluate_permission
 from core.models.schemas import (
     ApiContract,
     BusinessRule,
@@ -396,7 +396,7 @@ class StructuredSpecEntityCommand:
     idempotency_key: str | None = None
     ack_token: str | None = None
     preview_only: bool = False
-    permission_set: PermissionSet | None = None
+    permission_set: PermissionSet | tuple[str, ...] | list[str] | None = None
 
 
 @dataclass(slots=True)
@@ -824,16 +824,17 @@ class StructuredSpecEntityService:
         if command.permission_set is not None:
             status = getattr(spec.status, "value", spec.status)
             for permission in permissions:
-                err = command.permission_set.check_with_state(
-                    permission,
+                decision = evaluate_permission(PermissionContext(
+                    operation=permission,
+                    permissions=command.permission_set,
                     entity="spec",
-                    status=str(status),
-                )
-                if err is not None:
+                    state=str(status),
+                ))
+                if not decision.allowed:
                     return self._failure(
                         command,
                         StructuredSpecEntityErrorCode.AUTHORIZATION_DENIED,
-                        err,
+                        decision.reason,
                         required_permission=permission,
                     )
 

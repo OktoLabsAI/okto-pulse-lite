@@ -661,6 +661,18 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
       return apiClient.fetchJson(`/boards/${encodeURIComponent(boardId)}/cards/${encodeURIComponent(cardId)}/specs/${encodeURIComponent(specId)}/delivery-evidence`, { method: 'POST', body: JSON.stringify(body) });
     },
 
+    async setSpecCodeEvidenceDisposition(
+      boardId: string,
+      specId: string,
+      evidenceId: string,
+      body: { disposition: 'not_relevant' | 'superseded'; justification: string; expected_spec_version: number },
+    ): Promise<void> {
+      await apiClient.fetchJson(
+        `/boards/${encodeURIComponent(boardId)}/specs/${encodeURIComponent(specId)}/code-evidence/${encodeURIComponent(evidenceId)}/disposition`,
+        { method: 'PUT', body: JSON.stringify(body) },
+      );
+    },
+
     async getCodeTraceabilityProjection(
       boardId: string,
       subjectType: CodeTraceabilitySubjectType,

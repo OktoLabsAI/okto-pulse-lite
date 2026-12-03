@@ -34,6 +34,7 @@ _BOARD_OPERATIONS = (
     "amendment.revision.read",
     "kg.session.propose",
     *CODE_TRACEABILITY_KG_READ_PERMISSIONS,
+    "code_traceability.spec_link.create",
     *(flag for flag in ALL_FLAGS if flag.startswith(_WORKFLOW_ENTITIES) and not flag.endswith(".entity.delete")),
 )
 

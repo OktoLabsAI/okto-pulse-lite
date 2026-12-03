@@ -7,9 +7,11 @@ from fastmcp import Client
 import pytest
 
 from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
+from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
 from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.config import CommunitySettings
 from core.application.use_cases.base import ActorContext
 from core.domain.code_traceability import (
     CODE_TRACEABILITY_CONTEXT_COLLECTION_LIMITS,
@@ -33,6 +35,86 @@ from test_spec_planning_resource_parity import _promote, _state
 from test_spec_validation_native_gate import ACTOR, USER_ID, _decomposition_submit_data
 
 __all__ = ['composition_client', 'db_factory']
+
+
+def _register_live_adapters(tmp_path):
+    register_community_relational_effects(settings=CommunitySettings(
+        data_dir=str(tmp_path / 'data'), kg_base_dir=str(tmp_path / 'kg'), kg_embedding_mode='stub',
+    ))
+
+
+@pytest.mark.asyncio
+async def test_lite_spec_exposes_native_structure_and_code_evidence_writes(composition_client, db_factory, tmp_path):
+    _register_live_adapters(tmp_path)
+    _, spec_id, _ = composition_client
+    async with db_factory.begin() as db:
+        spec = await db.get(Spec, spec_id)
+        board_id = spec.board_id
+        spec.status = SpecStatus.DRAFT
+        spec.functional_requirements = [{'id': 'fr-1', 'text': 'Use the module.'}]
+        db.add(Card(id='trace-card', board_id=board_id, spec_id=spec_id, created_by=USER_ID,
+                    title='Inspect module', status='not_started', card_type='normal'))
+        await db.flush()
+        await seed_complete_traceability_source(
+            db, board_id=board_id, spec_id=spec_id, card_id='trace-card', include_parents=False,
+            now=datetime.now(timezone.utc), link_spec_version=spec.version + 1,
+            delivery_context=DeliveryContext(spec.delivery_context),
+        )
+        spec.version += 1
+
+    async def resolve_actor(requested_board):
+        if requested_board == board_id:
+            return ActorContext(USER_ID, 'mcp', board_id=board_id, actor_kind='agent',
+                                permissions=registered_permission_flags(), realm_scope=RealmScope.local())
+
+    @asynccontextmanager
+    async def open_uow(actor):
+        async with db_factory() as db, CommunityUnitOfWork(db, actor=actor, realm_scope=RealmScope.local()) as uow:
+            yield uow
+
+    async with Client(build_lite_mcp_host(resolve_actor, open_uow)) as mcp:
+        async def call(tool, **args):
+            result = await mcp.call_tool_mcp(tool, {'board_id': board_id, **args})
+            assert not result.isError, result.structuredContent
+            return result.structuredContent
+
+        read = {'target_type': 'spec', 'target_id': spec_id}
+        first = await call('pulse_read', **read, profile='detail')
+        create = {
+            'spec_id': spec_id, 'expected_revision': first['result']['version'], 'request_id': 'test-structure',
+            'project_structure_batch': {
+                'expected_structure_revision': first['result']['project_structure_revision'],
+                'operations': [{'operation': 'create', 'payload': {
+                    'id': 'psn_module', 'kind': 'file', 'name': 'module.py', 'classification': 'to_be',
+                }}],
+            },
+        }
+        tree = await call('pulse_spec_save', **create)
+        assert await call('pulse_spec_save', **create) == tree
+        assert tree['project_structure']['nodes'][0]['id'] == 'psn_module'
+        assert tree['project_structure']['revision'] == 1
+        detail = (await call('pulse_read', **read, profile='detail'))['result']
+        assert detail['project_structure_revision'] == 1 and detail['version'] == tree['revision']
+        assert detail['project_structure'][0]['name'] == 'module.py'
+
+        matrix = await call('pulse_read', **read, profile='code_evidence_matrix', limit=1)
+        assert matrix['revision'] == detail['version']
+        link = {
+            'spec_id': spec_id, 'expected_revision': matrix['revision'], 'request_id': 'test-code-evidence-link',
+            'code_evidence_link': {
+                'evidence_id': 'evidence-1', 'entity_type': 'spec', 'entity_id': spec_id,
+                'relation_type': 'constrains', 'rationale': 'The existing module defines the persisted boundary.',
+            },
+        }
+        receipt = await call('pulse_spec_save', **link)
+        assert receipt['revision'] == matrix['revision'] + 1
+        assert await call('pulse_spec_save', **link) == receipt
+
+    async with db_factory() as db:
+        spec = await db.get(Spec, spec_id)
+        links = await CommunitySqlAlchemyCodeTraceabilityStore(db).list_spec_links(board_id=board_id, spec_id=spec_id)
+        assert spec.version == receipt['revision']
+        assert {item.id for item in links} >= {receipt['code_evidence_link']['id']}
 
 
 @pytest.mark.asyncio
@@ -263,7 +345,7 @@ async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
 @pytest.mark.parametrize('skip', ['none', 'spec', 'board'])
 @pytest.mark.parametrize('projection', ['complete', 'incomplete', 'unavailable'])
 async def test_native_code_evidence_integrity_matches_public_promotions(
-    composition_client, db_factory, monkeypatch, surface, quality_enabled, skip, projection,
+    composition_client, db_factory, monkeypatch, surface, quality_enabled, skip, projection, tmp_path,
 ):
     client, spec_id, _ = composition_client
     async with db_factory() as db:
@@ -321,14 +403,12 @@ async def test_native_code_evidence_integrity_matches_public_promotions(
     transition = next(item for item in preview.json()['allowed_transitions'] if item['to_status'] == 'validated')
     if projection != 'complete':
         assert component.reason_codes[0] in transition['blocked_reason'], transition
-    elif quality_enabled:
-        assert 'spec_validation_required' in transition['blocked_reason']
     else:
-        assert transition['blocked_reason'] is None
+        assert transition['blocked_reason'].startswith('spec_validation_gate_required:')
     assert await _state(db_factory, spec_id) == before
 
-    status, response = await _promote(client, monkeypatch, board_id, spec_id, surface, quality_enabled, payload)
     if projection != 'complete':
+        status, response = await _promote(client, monkeypatch, board_id, spec_id, surface, quality_enabled, payload)
         assert status in {None, 409}, response
         diagnosis = response['detail'] if surface == 'rest' else response
         assert isinstance(diagnosis, dict), diagnosis
@@ -339,9 +419,77 @@ async def test_native_code_evidence_integrity_matches_public_promotions(
             assert diagnosis['code'] == component.reason_codes[0]
         assert await _state(db_factory, spec_id) == before
     else:
-        assert status in {None, 201 if quality_enabled else 200}, response
-        if surface == 'mcp':
-            assert (response.get('spec_status') == 'validated' if quality_enabled else response.get('success') is True)
+        _register_live_adapters(tmp_path)
+        async with db_factory.begin() as db:
+            db.info['realm_scope'] = RealmScope.local()
+            spec = await db.get(Spec, spec_id)
+            spec.status = SpecStatus.DRAFT
+            spec.functional_requirements = [{
+                'id': 'fr-visible', 'text': 'Show the saved result.', 'linked_task_ids': ['task-visible'],
+                'verification': {'mode': 'explicit', 'required_profiles': ['functional']},
+            }]
+            spec.acceptance_criteria = [{
+                'id': 'ac-visible', 'text': 'The saved result is visible.',
+                'verification_profile': 'functional',
+                'requirement_links': [{'requirement_type': 'functional_requirement', 'requirement_id': 'fr-visible'}],
+                'linked_task_ids': ['task-visible'],
+            }]
+            spec.test_scenarios = [{
+                'id': 'scenario-visible', 'title': 'Open a saved result',
+                'scenario_type': 'integration',
+                'given': 'There is a saved result', 'when': 'The user opens it', 'then': 'The result is shown',
+                'verification_method': 'automated_test', 'linked_criteria': ['ac-visible'],
+                'linked_task_ids': ['task-visible'],
+            }]
+            spec.business_rules = [{
+                'id': 'br-visible', 'title': 'Display the current result', 'rule': 'Display the current saved result.',
+                'when': 'A user opens a saved result', 'then': 'Show the current saved value',
+                'linked_requirements': ['fr-visible'], 'linked_task_ids': ['task-visible'],
+                'verification': {'mode': 'explicit', 'required_profiles': ['functional']},
+            }]
+            spec.acceptance_criteria[0]['requirement_links'].append({
+                'requirement_type': 'business_rule', 'requirement_id': 'br-visible',
+            })
+            db.add(Card(id='task-visible', board_id=board_id, spec_id=spec_id, created_by=USER_ID,
+                        title='Show the saved result', status='not_started', card_type='normal'))
+
+        actor = ActorContext(USER_ID, 'mcp', board_id=board_id, actor_kind='agent',
+                             permissions=registered_permission_flags(), realm_scope=RealmScope.local())
+
+        async def resolve_actor(requested_board):
+            return actor if requested_board == board_id else None
+
+        @asynccontextmanager
+        async def open_uow(bound_actor):
+            async with db_factory() as db, CommunityUnitOfWork(db, actor=bound_actor, realm_scope=RealmScope.local()) as uow:
+                yield uow
+
+        async with Client(build_lite_mcp_host(resolve_actor, open_uow)) as mcp:
+            async def validate(**data):
+                if surface == 'rest':
+                    result = client.post(f'/api/v1/specs/{spec_id}/validation-report', json=data)
+                    assert result.status_code == 200, result.text
+                    return result.json()
+                result = await mcp.call_tool_mcp('pulse_transition', {
+                    'board_id': board_id, 'entity_ref': {'type': 'spec', 'id': spec_id}, 'action': 'validate', **data,
+                })
+                assert not result.isError, result.structuredContent
+                return result.structuredContent
+
+            report = (await validate(request_id='code-evidence-parity-preview'))['validation_report']
+            evidence = next(check for check in report['checks'] if check['key'] == 'code_evidence')
+            assert evidence['state'] == 'ready'
+            submission = {'expected_planning_manifest': report['planning_manifest'], 'findings': []}
+            submission['qualitative_assessment'] = {
+                name: {'score': 0 if name == 'ambiguity' else 100,
+                       'justification': 'The Task and scenario specify the saved result the user can see.'}
+                for name in report['qualitative_review']['thresholds']
+            }
+            response = await validate(expected_revision=report['transition_revision'], validation=submission,
+                                      request_id='code-evidence-parity-conclusion')
+        assert response['state'] == 'validated', '\n'.join(
+            f"{item['action']}: {item['reason_codes']}" for item in response['validation_report']['remaining_work']
+        )
         after = await _state(db_factory, spec_id)
         assert after[0] == 'validated' and after[4] == before[4]
-        assert len(after[3] or []) == int(quality_enabled)
+        assert response['validation_report']['qualitative_review']['current']

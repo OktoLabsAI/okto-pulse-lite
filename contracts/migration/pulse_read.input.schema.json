@@ -68,7 +68,8 @@
         "history",
         "overview",
         "choice_responses",
-        "research_decisions"
+        "research_decisions",
+        "code_evidence_matrix"
       ]
     },
     "qa_filter": {
@@ -585,6 +586,28 @@
               "refinement",
               "spec"
             ]
+          }
+        },
+        "required": [
+          "target_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "code_evidence_matrix"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "const": "spec"
           }
         },
         "required": [
@@ -1578,7 +1601,8 @@
                 "context",
                 "allowed_transitions",
                 "history",
-                "research_decisions"
+                "research_decisions",
+                "code_evidence_matrix"
               ]
             }
           },
