@@ -249,8 +249,11 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             }
             await expect_error("NOT_FOUND", "pulse_discovery_save", request_id="foreign-parent", kind="refinement",
                                patch={**refinement_patch, "ideation_id": "other-idea"})
-            await expect_error("POLICY_BLOCKED", "pulse_discovery_save", request_id="refinement", kind="refinement",
-                               patch=refinement_patch)
+            early_refinement = await expect_error(
+                "POLICY_BLOCKED", "pulse_discovery_save", request_id="refinement", kind="refinement",
+                patch=refinement_patch,
+            )
+            assert early_refinement["reason"] == "refinement_ideation_not_done"
             async with factory.begin() as session:
                 resources = CommunitySqlAlchemyResourceGateAdapter(session)
                 for resource in ("architecture", "mockup"):
@@ -317,6 +320,11 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             assert "resource_propagation" not in updated
             assert updated["entity"]["description"] is None
             assert updated["entity"]["in_scope"] == ["Show status"]
+            early_spec = await expect_error(
+                "POLICY_BLOCKED", "pulse_spec_save", request_id="before-refinement-done",
+                patch={"title": "Order status implementation", "refinement_id": refinement_id},
+            )
+            assert early_spec["reason"] == "spec_refinement_not_done"
             assert updated["revision"] != refinement["revision"]
             read = await success("pulse_read", target_type="refinement", target_id=refinement_id, profile="full")
             assert read["result"] == updated["entity"]
@@ -419,6 +427,12 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
 
                 old_story, new_story, new_revision = written["story"]
                 old_idea, new_idea, _ = written["ideation"]
+                early_story = await expect_error(
+                    "POLICY_BLOCKED", "pulse_relation_save", source={"type": "story", "id": new_story},
+                    target={"type": "ideation", "id": new_idea}, relation_type="feeds_ideation",
+                    operation="add", request_id="before-story-ready", expected_revision=new_revision,
+                )
+                assert early_story["reason"] == "story_link_requires_ready"
                 for state in ("triage", "ready"):
                     moved = json.loads(await native_mcp.okto_pulse_move_story.fn(
                         board_id="work", story_id=old_story, status=state,

@@ -128,6 +128,11 @@ async def save_discovery(arguments: dict, actor: ActorContext, uow: CommunityUni
     except GuidelinePolicyVersionConflict as exc:
         raise LiteMutationConflict("discovery_revision_changed") from exc
     except ValueError as exc:
+        if str(exc).startswith("refinement_ideation_not_done:"):
+            raise LiteToolError(
+                "POLICY_BLOCKED", "refinement_ideation_not_done",
+                "Evaluate and complete the source Ideation. Use pulse_next to confirm Done before creating its Refinement.",
+            ) from exc
         reason = getattr(exc, "code", "discovery_save_rejected")
         raise LiteToolError("POLICY_BLOCKED", reason, "The native service blocked the discovery change.") from exc
     if getattr(result, "perm_err", None):

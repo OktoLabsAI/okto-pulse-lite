@@ -4,7 +4,15 @@ Keep requirements, acceptance criteria, scenarios and decisions structured.
 Preserve IDs on edits. Add new work in its own entry and relate it to the
 existing context. Use `pulse_spec_save` to create a Draft Spec or edit it
 using its current revision. Supply the native snapshot when replacing a
-scenario or mockup collection.
+scenario or mockup collection. For a derived Spec, confirm its source
+Refinement is Done and pass its ID in `patch.refinement_id`. If the user has
+chosen a direct Ideation-to-Spec flow, the Ideation must be Done and its
+complexity must permit direct derivation.
+
+Create the Tasks during Spec planning, while the Spec is Draft. Link them to
+requirements and record real prerequisites so the unified validation can
+check the execution plan. Start code work only after Spec validation succeeds,
+the Spec is In Progress, and the selected Task is also In Progress.
 
 Read the native Spec detail with `pulse_read`, `target_type: "spec"` and
 `profile: "detail"`. The response includes structure, derived Cards and

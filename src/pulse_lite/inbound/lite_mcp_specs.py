@@ -209,7 +209,14 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         raise LiteToolError("POLICY_BLOCKED", reason, "Native resource propagation failed.",
                             retryable=exc.retryable) from exc
     except (ResourceLineageResolutionError, PendingQuestionsError, SpecLineagePreflightError, CodeTraceabilityContractError) as exc:
-        raise LiteToolError("POLICY_BLOCKED", exc.code, "A native Spec prerequisite blocked this write.") from exc
+        guidance = {
+            "spec_ideation_not_done": "Evaluate and complete the source Ideation. Confirm Done with pulse_next before deriving the Spec.",
+            "spec_refinement_not_done": "Evaluate and complete the source Refinement. Confirm Done with pulse_next before deriving the Spec.",
+            "spec_refinement_required": "Create and complete a Refinement for this Ideation, then provide its ID in patch.refinement_id.",
+        }
+        raise LiteToolError(
+            "POLICY_BLOCKED", exc.code, guidance.get(exc.code, "A native Spec prerequisite blocked this write."),
+        ) from exc
     except ScenarioIdentityConflict as exc:
         raise LiteToolError("CONFLICT", exc.code, exc.public_message) from exc
     except ValueError as exc:

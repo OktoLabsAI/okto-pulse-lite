@@ -14602,7 +14602,7 @@ class StoryService:
                 status.value for status in self._EDITABLE_IDEATION_STATUSES
             )
             raise ValueError(
-                f"Story can only be linked to editable Ideations. "
+                f"story_link_requires_editable_ideation: Story can only be linked to editable Ideations. "
                 f"Current ideation status is '{ideation.status.value}'. Allowed statuses: {allowed}."
             )
         links = await _application_list(
@@ -14620,7 +14620,7 @@ class StoryService:
             )
         if story.status != StoryStatus.READY:
             raise ValueError(
-                "Only ready Stories can be converted to Ideation. "
+                "story_link_requires_ready: Only ready Stories can be converted to Ideation. "
                 f"Current Story status is '{story.status.value}'. "
                 "Move the Story to 'ready' before linking it."
             )
@@ -16226,7 +16226,7 @@ class RefinementService:
             return None
 
         if ideation.status != IdeationStatus.DONE:
-            raise ValueError("Refinements can only be created from a 'done' ideation")
+            raise ValueError("refinement_ideation_not_done: Refinements can only be created from a Done Ideation.")
 
         board_id = ideation.board_id
         if not skip_ownership_check:

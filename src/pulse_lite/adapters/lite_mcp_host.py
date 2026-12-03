@@ -402,9 +402,11 @@ def build_lite_mcp_host(
         "Pulse Lite", version=__version__,
         instructions=(
             "Select a board with pulse_list(entity_type=board) on this connection. Copy items[].id into board_id. "
-            "Use pulse_next for the target's current work. For planning, follow validation_report.remaining_work. "
-            "For execution, follow next_work and work.reporting. Check completion with pulse_next. "
-            "Read workflow guides as needed, beginning with pulse-lite://guides/bootstrap for setup."
+            "Read pulse-lite://guides/bootstrap for the workflow from Story to delivery. "
+            "For Story-led work, link Ready Stories to a Draft Ideation. Complete the Ideation before deriving its "
+            "Refinement, and complete the Refinement before deriving its Spec. Plan Tasks in Draft. "
+            "Validate and start the Spec, then start the selected Task and confirm In Progress before editing code. "
+            "Use pulse_next for pending work, execution and confirmation of delivery."
         ),
         mask_error_details=True, strict_input_validation=False,
     )
@@ -455,11 +457,12 @@ def build_lite_mcp_host(
         ("pulse_next", "Get executable work, saved Task prerequisites in work.prerequisites, work.resume and instructions "
          "in work.reporting. Before editing code, start or resume the Task through pulse_transition and confirm "
          "lifecycle=in_progress with pulse_next. Check pending and confirm completion with pulse_next. "
-         "For a planning Spec, follow validation_report.",
+         "For a planning Spec, follow validation_report. After validation, use start_execution.arguments when offered.",
          next_progress, True, False),
         ("pulse_report_progress", "Record a Task checkpoint, criterion results and Spec scenario proof. Criterion results advance the linked requirements in the dashboard and pulse_next. Copy revisions from work.reporting and consult pulse-lite://guides/progress.", report_progress, False, True),
         ("pulse_relation_save", "Record execution precedence with relation_type=precedes, source=prerequisite, target=dependent. "
          "Use the dependent Task revision, or the dependent Spec version and edition. See execution and specification guides for examples. "
+         "Link a Ready Story to a Draft Ideation with relation_type=feeds_ideation, operation=add and the Story transition_revision. "
          "To attach a Task to a Spec child, use relation_type=link_task, operation=add, source=Task, target=child and spec_id. "
          "Read the Task with pulse_read profile=detail for spec_links.spec_revision, spec_edition and card_revision. "
          "Provide them as expected_revision, expected_edition and expected_card_revision, with a new request_id.", save_relation, False, True),
@@ -479,11 +482,13 @@ def build_lite_mcp_host(
         ("pulse_discovery_save", (
             "Create or edit a Story, Ideation or Refinement. Pass the selected board_id, kind, request_id and patch "
             "at the top level. For a new Story, first list Topics and put title, description and topic_id in patch. "
+            "To derive a Refinement, put the Done Ideation ID in patch.ideation_id. "
             "For an edit, add entity_id and the current expected_revision."
         ), save_discovery, False, True),
         ("pulse_message_post", "Post a question, answer, choice or Card comment, or edit or delete your own Card comment.", post_message, False, True),
         ("pulse_spec_save", "Create or edit a Spec, apply a Project Structure batch, or link inherited Code Evidence "
-         "to a Spec item. Use the current Spec revision and a unique request_id.", save_spec, False, True),
+         "to a Spec item. To derive a Draft Spec from a Done Refinement, pass patch.refinement_id. "
+         "Use the current Spec revision for edits and a unique request_id for writes.", save_spec, False, True),
         ("pulse_card_save", "Create or edit a Task or Bug and its prerequisites. Define tests as Spec scenarios with pulse_scenario_save.", save_card, False, True),
         ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references. Pass board_id to search a specific board. Omit it to search published digests across your boards.", search_knowledge, True, False),
         ("pulse_knowledge_cypher", "Run a read-only Cypher query on the canonical graph of one accessible board. Use named nodes and explicit hops. See pulse-lite://guides/knowledge for examples.", query_knowledge_cypher, True, False),

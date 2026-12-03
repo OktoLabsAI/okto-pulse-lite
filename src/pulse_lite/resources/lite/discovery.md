@@ -8,7 +8,9 @@ Knowledge Base entry to record durable context. Use `pulse_resource_save`
 with the current entity as `scope_ref`. See the
 [Project resources guide](pulse-lite://guides/project-resources) for each format.
 
-List Topics with `pulse_list`. Put Board ID at root, Topic ID in `patch`.
+List Topics with `pulse_list` using `entity_type: "topic"`. Use an existing
+Topic ID in `patch.topic_id`. If the Board has no Topics, ask its operator to
+create one in the dashboard before authoring a Story.
 
 Use `projection: "native"` for Board lists with link and derivation filters.
 Put a Story's Topic ID or a Refinement's Ideation ID in `filter.parent_id`.
@@ -19,7 +21,26 @@ Put a Story's Topic ID or a Refinement's Ideation ID in `filter.parent_id`.
 
 `pulse_discovery_save` also accepts `ideation` and `refinement`. Edits need
 `entity_id` and the current `pulse_next.transition_revision` as
-`expected_revision`. Stories can move from Draft to triage or ready.
+`expected_revision`.
+
+### Link a Ready Story to an Ideation
+
+Start a Story in Draft. If it needs triage, use `pulse_transition` with
+`action: "evaluate"`. When the need and its acceptance scope are understood,
+use `action: "complete"` to reach `ready`. Confirm the state with `pulse_next`.
+Create a Draft Ideation with `pulse_discovery_save`, then link the Ready Story
+using the Story's latest `transition_revision` as `expected_revision`:
+
+```json pulse_relation_save
+{"board_id":"board","source":{"type":"story","id":"story"},"target":{"type":"ideation","id":"ideation"},"relation_type":"feeds_ideation","operation":"add","expected_revision":123,"request_id":"story-to-ideation-1"}
+```
+
+The linked Story becomes `converted`. Use a separate request for each Ready
+Story when several Stories inform the same Ideation.
+
+### Derive a Refinement from a Done Ideation
+
+Complete the Ideation and confirm `lifecycle: "done"` through `pulse_next`.
 A Refinement requires `patch.ideation_id`, `patch.title` and
 `patch.delivery_context`. Choose `greenfield` for new code, `brownfield`
 for an existing codebase, or `hybrid` for both. Use `patch.in_scope` with
@@ -155,8 +176,10 @@ item's `decision_id` to the current save arguments. Each revision preserves
 the previous entry. Reuse the same request ID only for an exact retry.
 After a revision conflict, read the decision and `pulse_next` again.
 
-When drafting a Spec from the completed Refinement, read the resolved
-decisions and express applicable consequences as requirements or constraints.
+When drafting a Spec from a Refinement, confirm the Refinement is Done in
+`pulse_next` and use its ID as `patch.refinement_id` in `pulse_spec_save`.
+Read the resolved decisions and express applicable consequences as
+requirements or constraints.
 Use `pulse_read` with `target_type: "spec"` and `profile: "research_decisions"`
 to consult the exact decisions that informed that Spec.
 

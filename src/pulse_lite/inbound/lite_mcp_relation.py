@@ -57,6 +57,15 @@ async def _link_discovery(arguments: dict, actor: ActorContext, uow: CommunityUn
     except GuidelinePolicyVersionConflict as exc:
         raise LiteMutationConflict("discovery_revision_changed") from exc
     except ValueError as exc:
+        reason = str(exc).partition(":")[0]
+        guidance = {
+            "story_link_requires_ready": (
+                "Use pulse_next on the Story and complete it to Ready, then retry with its current transition_revision."
+            ),
+            "story_link_requires_editable_ideation": "Choose a Draft Ideation before linking the Ready Story.",
+        }
+        if reason in guidance:
+            raise LiteToolError("POLICY_BLOCKED", reason, guidance[reason]) from exc
         raise LiteToolError("POLICY_BLOCKED", "story_link_rejected", "The native service blocked this Story link.") from exc
     if linked.perm_err:
         raise PermissionDeniedError("story_link_denied")
