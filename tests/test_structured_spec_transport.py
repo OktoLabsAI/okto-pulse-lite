@@ -153,7 +153,11 @@ async def test_lite_agent_records_current_ideation_ambiguity_and_completes(valid
     })
     assert answer.status_code == 200, answer.text
     draft = await next_step()
-    evaluating = await transition("evaluate", draft["transition_revision"], "start-evaluating")
+    evaluate = draft["next_transition"]
+    assert evaluate["arguments"]["action"] == "evaluate"
+    evaluating = await mcp.call_tool_mcp(evaluate["tool"], {
+        **evaluate["arguments"], "request_id": "start-evaluating",
+    })
     assert not evaluating.isError, evaluating.content
     pending = await next_step()
     assert pending["next_actions"][0] == "transition:record_ambiguity"
@@ -169,7 +173,12 @@ async def test_lite_agent_records_current_ideation_ambiguity_and_completes(valid
             "dependencies": 2, "dependencies_justification": "Uses the queue and a timer.",
         },
     }}
-    recorded = await transition("record_ambiguity", pending["transition_revision"], "submitted", **data)
+    command = pending["next_transition"]
+    assert command["arguments"]["action"] == "record_ambiguity"
+    assert command["required_fields"] == ["request_id", "ambiguity_assessment"]
+    recorded = await mcp.call_tool_mcp(command["tool"], {
+        **command["arguments"], "request_id": "submitted", **data,
+    })
     assert not recorded.isError, recorded.content
     assert recorded.structuredContent["state"] == "evaluating"
     receipt = recorded.structuredContent["ambiguity_assessment"]
@@ -183,7 +192,11 @@ async def test_lite_agent_records_current_ideation_ambiguity_and_completes(valid
     assert "transition:done" in reviewed["next_actions"]
     ambiguity, = (g for g in reviewed["gates"] if g["id"] == "ideation.done.ambiguity")
     assert ambiguity["result"] == "pass"
-    completed = await transition("complete", reviewed["transition_revision"], "finish")
+    complete = reviewed["next_transition"]
+    assert complete["arguments"]["action"] == "complete"
+    completed = await mcp.call_tool_mcp(complete["tool"], {
+        **complete["arguments"], "request_id": "finish",
+    })
     assert not completed.isError, completed.content
     assert completed.structuredContent["state"] == "done"
     async with sessions() as db:
