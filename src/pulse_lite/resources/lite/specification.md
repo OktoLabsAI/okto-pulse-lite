@@ -19,7 +19,10 @@ for technical requirements. For test scenarios and their Spec-wide coverage use
 
 Record Spec clarification questions as structured choice Q&A with a
 recommended option and `allow_free_text: true`, as shown in the Discovery
-guide. Architecture diagrams and other project resources are optional.
+guide. Use `pulse_resource_save` with `scope_ref.type: "spec"` to add an
+optional HTML mockup, Mermaid architecture diagram or Markdown Knowledge Base
+entry. See the [Project resources guide](pulse-lite://guides/project-resources)
+for each format.
 
 ## Project Structure
 

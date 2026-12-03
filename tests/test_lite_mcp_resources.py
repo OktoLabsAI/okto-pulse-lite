@@ -2,6 +2,7 @@ from asyncio import gather
 from base64 import b64encode
 from hashlib import sha256
 import json
+import re
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -72,6 +73,10 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
         async with runtime.session_factory.begin() as session:
             session.add(Board(id="work", name="Work", owner_id="owner", realm_id="local"))
             await session.flush()
+            session.add(Ideation(id="resource-idea", board_id="work", title="Idea", created_by="owner"))
+            await session.flush()
+            session.add(Refinement(id="resource-refinement", board_id="work", ideation_id="resource-idea",
+                                   title="Refinement", created_by="owner"))
             session.add(_draft_spec(actor, "spec"))
             await session.flush()
             session.add(Card(id="task", board_id="work", spec_id="spec", title="Work item", created_by="owner"))
@@ -334,6 +339,23 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
                 await call(**rollback, error="internal")
             assert not list(storage.base_dir.glob("work/*_rollback.txt"))
             await call(**rollback)
+
+            guide_uri = "pulse-lite://guides/project-resources"
+            guide, = await client.read_resource(guide_uri)
+            examples = re.findall(r"^```json pulse_resource_save\n(.*?)\n```", guide.text, re.M | re.S)
+            payloads = [json.loads(sample) for sample in examples]
+            templates = {payload["resource_type"]: payload for payload in payloads}
+            assert templates.keys() == {"diagram", "mockup", "knowledge"}
+            for stage, target_id in (("ideation", "resource-idea"), ("refinement", "resource-refinement"), ("spec", "spec")):
+                next_step = await call("pulse_next", target_type=stage, target_id=target_id)
+                assert guide_uri in {resource["uri"] for resource in next_step["resources"]}
+                for kind, template in templates.items():
+                    saved = await call(**{
+                        **template, "board_id": "work", "scope_ref": {"type": stage, "id": target_id},
+                        "request_id": f"documented-{stage}-{kind}",
+                    })
+                    assert saved["resource"]["scope_ref"] == {"type": stage, "id": target_id}
+                    assert (await read(saved))["result"]["resource"]["type"] == kind
 
             lifecycle = await call("pulse_read", target_type="spec", target_id="spec", profile="lifecycle")
             archived = await call("pulse_retire", entity_ref=spec, action="archive", request_id="archive-spec",

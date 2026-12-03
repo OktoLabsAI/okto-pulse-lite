@@ -2,6 +2,12 @@
 
 Use Stories, Ideations and Refinements. Keep source links. One actor can create, evaluate and revise. Return to Draft for material changes.
 
+In either Ideation or Refinement, add an optional HTML mockup to explore the
+user flow, a Mermaid architecture diagram to explain boundaries, or a Markdown
+Knowledge Base entry to record durable context. Use `pulse_resource_save`
+with the current entity as `scope_ref`. See the
+[Project resources guide](pulse-lite://guides/project-resources) for each format.
+
 List Topics with `pulse_list`. Put Board ID at root, Topic ID in `patch`.
 
 Use `projection: "native"` for Board lists with link and derivation filters.

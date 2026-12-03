@@ -75,5 +75,10 @@ def register_operational_resources(host: FastMCP) -> None:
             name=guide.name,
             title=guide.name.replace("-", " ").title(),
             mime_type=MIME_TYPE,
+            description=(
+                "Create optional HTML mockups, Mermaid architecture diagrams and Markdown KB entries "
+                "on an Ideation, Refinement or Spec."
+                if guide.name == "project-resources" else None
+            ),
             meta={"pulseLite": asdict(guide)},
         )(partial(_read_guide_body, guide.uri))

@@ -588,6 +588,8 @@ async def _guide(
     guide_names = {"execution", "progress"} if target.native_kind == "card" else {
         "specification" if target.native_kind == "spec" else "discovery",
     }
+    if target.native_kind in {"ideation", "refinement", "spec"}:
+        guide_names.add("project-resources")
     next_actions = [item["next_action"] for item in pending] + recommended
     if "transition:record_ambiguity" in recommended:
         next_actions.insert(0, "transition:record_ambiguity")

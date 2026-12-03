@@ -1,7 +1,17 @@
 # Project resources
 
-Project resources are optional. When a diagram helps explain the design, save
-its editable Mermaid source with `pulse_resource_save`.
+An Ideation, Refinement or Spec can each have optional HTML mockups, Mermaid
+architecture diagrams and Markdown Knowledge Base (KB) entries. Save any of
+these with `pulse_resource_save` when it helps explain or preserve the work.
+
+Set `scope_ref.type` to `ideation`, `refinement` or `spec` and use the
+corresponding entity ID in `scope_ref.id`. Each example below uses a different
+stage. The same resource format works in all three stages.
+
+### Architecture diagram
+
+Use `resource_type: "diagram"` and submit the editable Mermaid source in the
+`content` array.
 
 ```json pulse_resource_save
 {
@@ -14,9 +24,42 @@ its editable Mermaid source with `pulse_resource_save`.
 }
 ```
 
-Preview the diagram in Architecture. To edit, copy the returned resource ID
-and revision into `resource_id` and `expected_revision`, and use a new request ID.
-Use `pulse_resource_save` for Knowledge Base content, HTML mockups and attachments.
+Preview the diagram in Architecture.
+
+### Mockup
+
+Use `resource_type: "mockup"` and send the HTML as `content`. Use one resource
+per screen.
+
+```json pulse_resource_save
+{
+  "board_id": "board-1",
+  "scope_ref": {"type":"ideation","id":"ideation-1"},
+  "resource_type": "mockup",
+  "request_id": "mockup-1",
+  "patch": {"title":"First play screen"},
+  "content": "<main><h1>Signal puzzle</h1><button>Start</button></main>"
+}
+```
+
+### Knowledge Base entry
+
+Use `resource_type: "knowledge"` for a KB entry scoped to the selected artifact.
+Send Markdown as `content`.
+
+```json pulse_resource_save
+{
+  "board_id": "board-1",
+  "scope_ref": {"type":"refinement","id":"refinement-1"},
+  "resource_type": "knowledge",
+  "request_id": "kb-1",
+  "patch": {"title":"Keyboard interaction","mime_type":"text/markdown"},
+  "content": "# Keyboard interaction\nEnter activates the focused tile."
+}
+```
+
+To edit a resource, use its returned ID as `resource_id` and its revision as
+`expected_revision`. Supply a new request ID.
 
 Use `pulse_read` with `target_type: context` for effective guidelines and the
 design system pin. Read linked catalog content with `target_type: design_system`

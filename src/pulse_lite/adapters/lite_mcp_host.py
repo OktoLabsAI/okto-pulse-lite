@@ -441,7 +441,12 @@ def build_lite_mcp_host(
     admission_classes = {}
     for name, description, handler, read_only, commit_on_success in (
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
-        ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
+        ("pulse_resource_save", (
+            "Create or edit optional HTML mockups, Mermaid architecture diagrams or Markdown Knowledge Base entries "
+            "on an Ideation, Refinement or Spec. Set scope_ref.type to ideation, refinement or spec and scope_ref.id "
+            "to the corresponding entity ID. See pulse-lite://guides/project-resources for examples. "
+            "Also supports attachments on eligible Cards."
+        ), save_resource, False, True),
         ("pulse_read", "Read a board-scoped entity or guide. Card detail and context include spec_links with saved requirement "
          "and scenario IDs and the revisions for link edits. For a Spec, use detail to read its Project Structure and "
          "code_evidence_matrix to read inherited evidence, saved links and pending dispositions. Also supports history, "
