@@ -16,6 +16,7 @@ from core.ports.quality_assessment import QualityAssessmentPersistenceError
 from core.services.quality_assessment import QualityAssessmentError
 from core.application.use_cases.base import ActorContext, CommandValidationError, PermissionDeniedError
 from core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
+from core.application.use_cases.card_crud import SubmitTaskValidationCommand, SubmitTaskValidationUseCase
 from core.application.use_cases.move_ideation import MoveIdeationCommand, MoveIdeationUseCase
 from core.application.use_cases.refinements_crud import MoveRefinementCommand, MoveRefinementUseCase
 from core.application.use_cases.spec_crud import MoveSpecCommand, MoveSpecUseCase
@@ -130,6 +131,7 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     }
     replay = await uow.lite_progress.recall(**key)
     ambiguity_action = arguments["action"] == "record_ambiguity"
+    review_action = arguments["action"] == "review_task"
     evaluation_action = arguments["action"] in {"submit_evaluation", "delete_evaluation"}
     target = await _target(
         board_id, ref["type"], ref["id"], actor, uow, board=board,
@@ -140,6 +142,9 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
             f"{target.native_kind}.quality.assess", entity=target.native_kind, state=target.status,
         ), uow=uow, board_id=board_id)
     if replay is not None:
+        if review_action:
+            await require_all(actor, PermissionRequirement("card.validation.submit"),
+                              PermissionRequirement("card.validation.read"), uow=uow, board_id=board_id)
         if evaluation_action:
             await require_all(actor, PermissionRequirement("spec.evaluations.read"), uow=uow, board_id=board_id)
         else:
@@ -171,9 +176,12 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
             uow.lite_progress.remember(**key, response=response)
         return response
 
-    validation = ambiguity = None
+    validation = ambiguity = task_review = None
     if ambiguity_action:
         ambiguity = await _record_ambiguity(target, arguments, actor, uow)
+        updated = replace(target, entity=await _load_target_entity(uow, target.native_kind, target.entity.id))
+    elif review_action:
+        task_review = await _submit_task_review(target, arguments, actor, uow)
         updated = replace(target, entity=await _load_target_entity(uow, target.native_kind, target.entity.id))
     elif "spec_validation" in arguments:
         # The native writer checks its receipt before applying the gates for a new submission.
@@ -200,8 +208,32 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         response["ambiguity_assessment"] = ambiguity
     if validation is not None:
         response["spec_validation"] = validation
+    if task_review is not None:
+        response["task_review"] = task_review
     uow.lite_progress.remember(**key, response=response)
     return response
+
+
+async def _submit_task_review(target, arguments, actor, uow):
+    if target.status != "validation":
+        raise LiteToolError("POLICY_BLOCKED", "task_not_in_validation", "Use pulse_next to find work before reviewing the Task.")
+    data = {
+        **arguments["task_validation"],
+        "expected_subject_version": target.entity.policy_version,
+        "idempotency_key": "lite-task-review:" + delivery_digest([actor.actor_id, arguments["request_id"]]),
+    }
+    try:
+        result = await SubmitTaskValidationUseCase().execute(
+            SubmitTaskValidationCommand(target.entity.id, data), actor=actor, uow=uow, commit_changes=False,
+        )
+        await uow.prepare_mutation_result()
+    except CommandValidationError as exc:
+        raise LiteToolError("VALIDATION_ERROR", "invalid_task_validation", str(exc)) from exc
+    except CardOperationError as exc:
+        raise LiteToolError("POLICY_BLOCKED", exc.code, str(exc)) from exc
+    except GateContractError as exc:
+        raise LiteToolError("POLICY_BLOCKED", exc.code, str(exc)) from exc
+    return {key: result.validation[key] for key in ("id", "outcome")}
 
 
 async def _record_ambiguity(

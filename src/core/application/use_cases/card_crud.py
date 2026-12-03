@@ -728,6 +728,7 @@ class SubmitTaskValidationUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> SubmitTaskValidationResult:
         service = uow.services.cards
         card = await _get_card_for_actor(
@@ -792,7 +793,8 @@ class SubmitTaskValidationUseCase:
                 reviewer_name=reviewer_name,
                 data=data,
             )
-            await commit(uow)
+            if commit_changes:
+                await commit(uow)
         except BaseException:
             # The selected-capture command owns one compound transaction.
             # A late binding/outbox error must remain atomic even if a caller

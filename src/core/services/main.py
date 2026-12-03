@@ -4650,6 +4650,34 @@ class CardService:
             if isinstance(entry, Mapping)
             and entry.get("source") == "move_to_validation"
         ]
+        from core.services.gate_contracts import GateContractError
+        from core.services.lite_completion import completion_store, require_lite_completion, task_handoff_score_issues
+
+        lite = completion_store(self.db) if card.spec_id else None
+        if lite is not None:
+            spec = await _application_get(self.db, "spec", card.spec_id)
+            if spec is None:
+                raise ValueError("delivery_evidence_incomplete: delivery_spec_not_found")
+            try:
+                await require_lite_completion(lite, spec=spec, board=board, card=card)
+            except GateContractError as error:
+                if error.code != "scope_progress_incomplete":
+                    raise
+                failures.append(CompletionGateFailure(
+                    code=error.code,
+                    summary="The Task still has incomplete implementation or verification. Return it to execution and use pulse_next to resolve the pending items.",
+                    reason_codes=(error.code,),
+                ))
+            if execution_reports:
+                report = execution_reports[-1]
+                issues = task_handoff_score_issues(
+                    spec=spec, board=board, completeness=report.get("completeness"), drift=report.get("drift"),
+                )
+                if issues:
+                    failures.append(CompletionGateFailure(
+                        code="task_handoff_scores_outside_policy", summary=" ".join(issues),
+                        reason_codes=("task_handoff_scores_outside_policy",),
+                    ))
         impact_mode, _impact_mode_source = resolve_impact_evidence_mode(board)
         if execution_reports and impact_mode == "require":
             impact_evidence = execution_reports[-1].get("impact_evidence")
@@ -6273,7 +6301,8 @@ class CardService:
         """
         from core.services.lite_completion import completion_store
 
-        if card.spec_id and completion_store(self.db) is not None:
+        lite = card.spec_id and completion_store(self.db) is not None
+        if lite and card.status != CardStatus.VALIDATION:
             # The same progress gate is evaluated with the other delivery gates.
             return
         old_status = card.status
@@ -6311,6 +6340,9 @@ class CardService:
             if validation_block is not None:
                 raise CardOperationError(validation_block.code, validation_block.detail,
                     remediation=validation_block.remediation)
+
+        if lite:
+            return
 
         # Test-card completion is fail-closed over the persisted reference set.
         # An empty set, a missing spec, or a dangling scenario id is an
@@ -6452,12 +6484,14 @@ class CardService:
 
         from core.services.lite_completion import (
             LITE_FINAL_REPORT_FIELDS, completion_store, require_lite_completion, require_lite_pause_checkpoint,
+            task_handoff_score_issues,
         )
 
         lite = completion_store(self.db) if card.spec_id else None
         lite_delivery = lite is not None
         pausing_execution = data.status == CardStatus.ON_HOLD and card.status == CardStatus.IN_PROGRESS
-        if (data.status == CardStatus.DONE or (lite_delivery and pausing_execution)) and card.spec_id and (
+        reviewing_execution = lite_delivery and data.status == CardStatus.VALIDATION and card.status == CardStatus.IN_PROGRESS
+        if (data.status == CardStatus.DONE or reviewing_execution or (lite_delivery and pausing_execution)) and card.spec_id and (
             lite_delivery or str(getattr(card.card_type, "value", card.card_type or "normal")) in {"normal", "bug"}
         ):
             # Serialize completion with delivery/source mutations before reading
@@ -7111,14 +7145,23 @@ class CardService:
         ):
             report_target = "Validation"
 
-        if lite_delivery and data.status == CardStatus.DONE:
+        if lite_delivery and report_target:
             delivery_spec = await _application_get(self.db, "spec", card.spec_id)
             if delivery_spec is None:
                 raise ValueError("delivery_evidence_incomplete: delivery_spec_not_found")
-            await require_lite_completion(lite, spec=delivery_spec, board=board, card=card)
+            await require_lite_completion(lite, spec=delivery_spec, board=board, card=card, transition=data.status.value)
+            issues = task_handoff_score_issues(spec=delivery_spec, board=board,
+                completeness=data.completeness, drift=data.drift)
+            if issues:
+                raise CardOperationError(
+                    "task_handoff_scores_outside_policy", " ".join(issues),
+                    remediation="Finish the missing work or correct the drift before moving the Task forward.",
+                    facts={"card_id": card.id, "completeness": data.completeness, "drift": data.drift},
+                )
 
         if (lite_delivery and report_target and old_status != data.status
-                and str(card_type_value) in {"normal", "bug"} and require_agent_completion_report):
+                and str(card_type_value) in {"normal", "bug"}
+                and (require_agent_completion_report or report_target == "Validation")):
             missing = []
             invalid = []
             for field in LITE_FINAL_REPORT_FIELDS:

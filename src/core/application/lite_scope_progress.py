@@ -30,6 +30,7 @@ class ProgressObservation:
     summary: str | None = None
     verification_status: str | None = None
     verification_id: str | None = None
+    verification_issue: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,6 +78,7 @@ class AuthoredProgressScope:
                 item, reported_status=observed.reported_status, reported_by=observed.reported_by,
                 reported_at=observed.reported_at, summary=observed.summary,
                 verification_status=observed.verification_status, verification_id=observed.verification_id,
+                verification_issue=observed.verification_issue,
             ))
         verified = sum(item.verified for item in items)
         return replace(projected, items=tuple(items), verified=ProgressMetric(verified, projected.validation.total))
@@ -146,6 +148,7 @@ def evaluate_completion(
                 blockers.append(ScopePending(
                     f"scenario:{item.id}:evidence", "scenario_evidence_required",
                     "scenario", item.id, "record_verification_evidence",
+                    item.verification_issue,
                 ))
         implementation_cards = scope.implementation_card_ids or frozenset()
         if card is not None:

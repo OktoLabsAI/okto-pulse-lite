@@ -163,6 +163,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "card.entity.context_read", "card.tests.read", "spec.tests.read", "spec.rules.read", "kg.power.natural",
         "spec.contracts.read", "spec.integration_requirements.read", "spec.observability_requirements.read",
         "card.conclusion.read", "card.conclusion.write", "spec.tests.execute",
+        "card.move.in_progress_to_validation", "card.move.validation_to_in_progress",
+        "card.validation.submit", "card.validation.read",
         "card.move.in_progress_to_done", "spec.move.in_progress_to_done", "card.move.not_started_to_in_progress",
         "card.move.not_started_to_started", "card.move.started_to_in_progress",
         "card.move.in_progress_to_on_hold", "card.move.on_hold_to_in_progress", "spec.move.review_to_in_progress",
@@ -803,6 +805,13 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert pause_blocked.isError
             assert pause_blocked.structuredContent["error"]["details"]["reason"] == "card_checkpoint_required"
             assert before["work"]["reporting"]["arguments"]["expected_revision"] == before["revision"]
+            assert "finalization" not in before["work"]["reporting"]
+            premature_review = await transition("task", "task", "validate", "validation-before-verification",
+                report={"conclusion": "Implementation is still being verified.", "completeness": 50,
+                        "completeness_justification": "Only part of the work is ready.",
+                        "drift": 0, "drift_justification": "The plan is unchanged."})
+            assert premature_review.isError
+            assert premature_review.structuredContent["error"]["details"]["reason"] == "scope_progress_incomplete"
             checkpoint = {
                 "material_change": "unknown",
                 "source_state": {"workspace_state": "dirty", "recoverability": "external_workspace"},
@@ -1019,6 +1028,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 2,
                                    "verification": {"report": proof}}])
             evidence_id = verified["committed_results"]["scenarios"][0]["verification_id"]
+            assert verified["committed_results"]["scenarios"][0]["verification_status"] == "passed"
             assert verified["next"]["metrics"]["verified"]["completed"] == 1
             assert verified["next"]["work"]["scenarios"][0]["verification_id"] == evidence_id
             with_proof = await rest.get("/boards/work/specs/spec/scope-progress", params={"card_id": "task"})
@@ -1033,13 +1043,67 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             later = await guide("task", "task")
             assert later["metrics"]["verified"]["completed"] == 0
             assert later["work"]["scenarios"][0]["verification_status"] == "stale"
+            stale_pending = next(item for item in later["pending"] if item["kind"] == "scenario_evidence_required")
+            assert proof["observed_at"] in stale_pending["reason"]
+            assert "material checkpoint" in stale_pending["reason"]
+            stale_proof = {**proof, "report_id": "resubmit-before-change"}
+            stale_receipt = await report("bug", "bug", "resubmit-old-observation",
+                scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 2,
+                                   "verification": {"report": stale_proof}}])
+            assert stale_receipt["committed_results"]["scenarios"][0]["verification_status"] == "stale"
+            assert stale_receipt["next"]["metrics"]["verified"]["completed"] == 0
             proof["report_id"] = "report-after-change"
             proof["observed_at"] = datetime.now(timezone.utc).isoformat()
             reread = await report("bug", "bug", "reverify-current-pass",
                 scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 2,
                                    "verification": {"report": proof}}])
             assert reread["next"]["metrics"]["verified"]["completed"] == 1
-            await move("card", "task")
+            async with factory() as session, CommunityUnitOfWork(session, actor=agents["work"]) as uow:
+                await uow.begin_write()
+                spec = await session.get(Spec, "spec")
+                original_required = spec.require_task_validation
+                spec.require_task_validation = True
+                spec.validation_min_completeness = 90
+                await uow.commit()
+            handoff_report = {"conclusion": "Implemented and verified the current behavior.",
+                              "completeness": 75, "completeness_justification": "Some work remains.",
+                              "drift": 0, "drift_justification": "Followed the plan."}
+            handoff_guide = await guide("task", "task")
+            assert "transition:validation" in handoff_guide["next_actions"]
+            handoff = handoff_guide["work"]["reporting"]["finalization"]
+            assert handoff["thresholds"]["min_completeness"] == 90
+            too_low = await transition("task", "task", "validate", "low-score", report=handoff_report)
+            assert too_low.isError
+            assert too_low.structuredContent["error"]["details"]["reason"] == "task_handoff_scores_outside_policy"
+            assert (await guide("task", "task"))["lifecycle"] == "in_progress"
+            accepted = await transition("task", "task", "validate", "verified-handoff",
+                report={**handoff_report, "completeness": 100, "completeness_justification": "Verified the planned work."})
+            assert not accepted.isError, accepted.content
+            in_review = await guide("task", "task")
+            assert in_review["lifecycle"] == "validation"
+            assert "transition:review_task" in in_review["next_actions"]
+            assert "transition:in_progress" not in in_review["next_actions"]
+            assert in_review["metrics"]["verified"]["completed"] == 1
+            assessment = {
+                "confidence": 100, "confidence_justification": "I checked the current implementation and results.",
+                "estimated_completeness": 100, "completeness_justification": "All applicable criteria have implementation and verification.",
+                "estimated_drift": 0, "drift_justification": "The verified implementation matches the planned behavior.",
+                "general_justification": "The criterion and every linked scenario have current passing proof.",
+                "recommendation": "approve",
+            }
+            reviewed = await transition("task", "task", "review_task", "review-current-task",
+                                        in_review["transition_revision"], task_validation=assessment)
+            assert not reviewed.isError, reviewed.content
+            assert reviewed.structuredContent["state"] == "done"
+            assert reviewed.structuredContent["task_review"]["outcome"] == "success"
+            assert (await transition("task", "task", "review_task", "review-current-task",
+                in_review["transition_revision"], task_validation=assessment)).structuredContent == reviewed.structuredContent
+            async with factory() as session, CommunityUnitOfWork(session, actor=agents["work"]) as uow:
+                await uow.begin_write()
+                spec = await session.get(Spec, "spec")
+                spec.require_task_validation = original_required
+                spec.validation_min_completeness = None
+                await uow.commit()
             await move("card", "test")
             assert (await bug_completion_preview())["blocked_reason"] is None
             bug_before = await guide("bug", "bug")

@@ -54,6 +54,7 @@ class ScopePending:
     source_type: str
     source_id: str
     next_action: str
+    reason: str | None = None
 
 
 ProgressItemStatus = Literal[
@@ -73,6 +74,7 @@ class ScopeProgressItem:
     summary: str | None = None
     verification_status: str | None = None
     verification_id: str | None = None
+    verification_issue: str | None = None
 
     @property
     def verified(self) -> bool:

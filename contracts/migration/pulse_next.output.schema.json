@@ -2168,6 +2168,7 @@
             "resume",
             "reopen",
             "continue",
+            "review",
             "complete"
           ]
         },
@@ -2231,6 +2232,15 @@
             "finalization": {
               "type": "object",
               "properties": {
+                "thresholds": {
+                  "type": "object",
+                  "properties": {
+                    "min_completeness": { "type": "integer", "minimum": 0, "maximum": 100 },
+                    "max_drift": { "type": "integer", "minimum": 0, "maximum": 100 }
+                  },
+                  "required": ["min_completeness", "max_drift"],
+                  "additionalProperties": false
+                },
                 "tool": {
                   "const": "pulse_transition"
                 },

@@ -16,6 +16,113 @@
           "type": "object",
           "properties": {
             "type": {
+              "enum": [
+                "task",
+                "bug"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "action": {
+          "const": "review_task"
+        },
+        "task_validation": {
+          "type": "object",
+          "properties": {
+            "confidence": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "estimated_completeness": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "estimated_drift": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "confidence_justification": {
+              "type": "string",
+              "minLength": 10
+            },
+            "completeness_justification": {
+              "type": "string",
+              "minLength": 10
+            },
+            "drift_justification": {
+              "type": "string",
+              "minLength": 10
+            },
+            "general_justification": {
+              "type": "string",
+              "minLength": 20
+            },
+            "recommendation": {
+              "enum": [
+                "approve",
+                "reject"
+              ]
+            }
+          },
+          "required": [
+            "confidence",
+            "estimated_completeness",
+            "estimated_drift",
+            "confidence_justification",
+            "completeness_justification",
+            "drift_justification",
+            "general_justification",
+            "recommendation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "board_id",
+        "entity_ref",
+        "expected_revision",
+        "request_id",
+        "action",
+        "task_validation"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
               "const": "story"
             },
             "id": {

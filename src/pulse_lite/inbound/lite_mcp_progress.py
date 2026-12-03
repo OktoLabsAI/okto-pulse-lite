@@ -33,7 +33,9 @@ from core.ports.test_evidence import resolve_test_evidence_execution_issuer
 from core.ports.validation_cycle import ValidationCycleReadAccessDenied
 from core.services.ambiguity_assessment import AmbiguityGateError, AmbiguityGateReason, AmbiguityGateService
 from core.services.card_errors import CardOperationError
-from core.services.lite_completion import LITE_FINAL_REPORT_FIELDS
+from core.services.lite_completion import LITE_FINAL_REPORT_FIELDS, task_handoff_score_issues
+from core.services.reviewer_separation import evaluate_task_reviewer_separation
+from core.domain.task_validation_policy import resolve_task_validation_config
 from core.services.spec_planning_readiness import read_planning_link_gaps
 from pulse_lite.adapters.delivery_progress_reader import progress_item
 from pulse_lite.adapters.lite_operational_resources import operational_resources
@@ -63,7 +65,7 @@ _PENDING_REASONS = {
     "scenario_blocked": "The latest scenario result is blocked.",
     "scenario_not_run": "The current scenario has no recorded result.",
     "scenario_stale": "The last result does not cover the current scenario.",
-    "scenario_evidence_required": "The pass lacks current accepted proof. Run the scenario against the latest work and submit scenario_results with verification in pulse_report_progress.",
+    "scenario_evidence_required": "Run the scenario on the latest work and report the actual result in pulse_report_progress. For a verification report, use the real observation time in observed_at with an explicit time zone.",
     "card_checkpoint_required": "Record a checkpoint for this execution in pulse_report_progress before handing off or completing the Task.",
 }
 _NEXT_STATES = frozenset({"evaluating", "review", "validated", "in_progress", "validation", "done"})
@@ -161,13 +163,17 @@ def _metric(metric: ProgressMetric) -> dict:
     return {**asdict(metric), "percent": metric.percent}
 
 
+def _pending_reason(item: ScopePending) -> str:
+    return f"{item.reason} {_PENDING_REASONS[item.kind]}" if item.reason else _PENDING_REASONS[item.kind]
+
+
 def _pending(item: ScopePending, target: dict, *, blocking: bool) -> dict:
     source = dict(type=item.source_type, id=item.source_id)
     if source["type"] == "card" and source["id"] == target["id"]:
         source = target
     return {
         "id": item.id, "kind": item.kind, "source_ref": source, "blocking": blocking,
-        "reason": _PENDING_REASONS[item.kind], "next_action": item.next_action,
+        "reason": _pending_reason(item), "next_action": item.next_action,
     }
 
 
@@ -432,6 +438,26 @@ async def _guide(
                 **item, "next_action": "review_completed_scope",
                 "reason": item["reason"] + " This scope is already Done. Review the affected Task before reopening it or creating a corrective Bug.",
             } for item in pending if item["blocking"]]
+    rework_scores = ()
+    can_submit_review = False
+    if card_id is not None and target.kind != "test" and target.status == "validation":
+        report = _latest_completion_report(target.entity) or {}
+        rework_scores = task_handoff_score_issues(
+            spec=target.spec, board=target.board, completeness=report.get("completeness"), drift=report.get("drift"),
+        )
+        if rework_scores:
+            pending.append({
+                "id": f"card:{card_id}:handoff_scores", "kind": "transition_blocked",
+                "source_ref": reference, "blocking": True, "next_action": "transition:in_progress",
+                "reason": " ".join((*rework_scores, "Reopen the Task, address the work that remains, and request review again.")),
+            })
+        elif not blockers:
+            can_submit_review = all(decide_authorization(actor, requirement).allowed for requirement in (
+                PermissionRequirement("card.validation.read"),
+                PermissionRequirement("card.validation.submit", entity="card", state="validation"),
+            )) and evaluate_task_reviewer_separation(
+                board=target.board, reviewer_id=actor.actor_id, card=target.entity,
+            ).allowed
     if include_delivery_gates or (not planning and target.status != "cancelled"):
         if completion is not None:
             gates.append(_scope_progress_gate(target, completion, revision))
@@ -459,6 +485,22 @@ async def _guide(
             gate_id = f"{target.native_kind}.{destination}.{transition.gate}"
             blocked_reason = public_transition_blocker(transition.blocked_reason) if transition.blocked_reason else None
             reason_code = transition.blocked_reason.partition(":")[0] if transition.blocked_reason else None
+            if reason_code == "task_validation_required":
+                if target.status == "validation":
+                    if blockers or rework_scores:
+                        blocked_reason = "Resolve the pending work before requesting review. Reopen the Task if implementation needs changes."
+                    elif can_submit_review:
+                        policy = resolve_task_validation_config(target.spec, target.board.settings or {})
+                        recommended.append("transition:review_task")
+                        blocked_reason = (
+                            "Use pulse_transition with action review_task and task_validation. Assess the current work and proof. "
+                            f"Minimum confidence {policy['min_confidence']}%, minimum completeness {policy['min_completeness']}%, "
+                            f"maximum drift {policy['max_drift']}%."
+                        )
+                    else:
+                        blocked_reason = "The Task is ready for its reviewer. Request a Task review in the dashboard and continue other eligible work from the Spec's pulse_next."
+                else:
+                    blocked_reason = "Finish implementation and verification, then use pulse_transition with action validate to request a Task review."
             link_blocked = destination == "in_progress" and structural_pending
             covered_by_planning = (
                 (
@@ -484,12 +526,19 @@ async def _guide(
                         "spec_evaluation_required": "validate_spec",
                         "card_checkpoint_required": "record_checkpoint",
                         "scope_progress_incomplete": "read_progress_blockers",
+                        "task_validation_required": (
+                            "read_progress_blockers" if blockers or rework_scores else
+                            "transition:review_task" if can_submit_review else
+                            "request_task_review" if target.status == "validation" else "transition:validation"
+                        ),
                     }.get(reason_code, "resolve_gate"),
                 })
             elif not blocked_reason and not link_blocked and destination in _NEXT_STATES and (
                 target.native_kind != "spec" or destination != "validated"
             ) and (
                 destination != "done" or not done_blocked
+            ) and (
+                target.status != "validation" or destination != "in_progress" or blockers or rework_scores
             ):
                 recommended.append(action)
             gated = bool(blocked_reason or link_blocked or transition.policy_compliance or transition.gate != "none")
@@ -537,6 +586,12 @@ async def _guide(
     if "transition:done" in recommended:
         # An admitted Done edge takes priority over advice about optional work or other edges.
         next_actions.insert(0, "transition:done")
+    elif "transition:validation" in recommended:
+        next_actions.insert(0, "transition:validation")
+    elif "transition:review_task" in recommended:
+        next_actions.insert(0, "transition:review_task")
+    if target.status == "validation" and "transition:in_progress" in recommended:
+        next_actions.insert(0, "transition:in_progress")
     completion_state = {
         "done": "pending" if done_blocked else "confirmed",
         "cancelled": "cancelled",
@@ -583,7 +638,7 @@ async def _guide(
         payload["work"] = await _card_work(
             target, actor, uow, scope=scope, progress=progress,
             transition_head=payload["transition_revision"],
-            final_action="validate" if "transition:validation" in recommended and "transition:done" not in recommended else "complete",
+            final_action=_final_action(recommended),
         )
     identity = delivery_digest({"board": board_id, "guide": payload, "pending": pending})
     items, next_cursor = _page(pending, identity, cursor, limit)
@@ -733,13 +788,14 @@ async def read_scope_progress(
         key = (item.kind, item.id)
         issue = by_subject.get(key)
         public_item = asdict(item)
+        public_item.pop("verification_issue")
         if item.kind == "scenario" and not scenario_details_allowed:
             for field in ("reported_by", "reported_at", "summary", "verification_id"):
                 public_item[field] = None
         items.append({
             **public_item, "label": labels.get(key) or item.id,
             "blocking": issue in blockers,
-            "reason": _PENDING_REASONS[issue.kind] if issue else None,
+            "reason": _pending_reason(issue) if issue else None,
         })
     for issue in pending:
         if (issue.source_type, issue.source_id) in selected_subjects:
@@ -862,6 +918,8 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
             actions = card_guide["next_actions"]
             if "transition:done" in actions:
                 action = "complete"
+            elif "transition:review_task" in actions:
+                action = "review"
             elif "transition:in_progress" in actions:
                 action = {"not_started": "start", "on_hold": "resume", "rejected": "reopen",
                           "validation": "reopen"}.get(card.status, "continue")
@@ -873,7 +931,7 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
                 continue
             work = await _card_work(
                 card, actor, uow, transition_head=card_guide["transition_revision"],
-                final_action="validate" if "transition:validation" in actions and "transition:done" not in actions else "complete",
+                final_action=_final_action(actions),
             )
             if not work["context_accessible"]:
                 continue
@@ -891,7 +949,7 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
                 "transition_revision": card_guide["transition_revision"], "pending": card_guide["pending"],
             }
             break
-        if "next_work" not in details and work_blockers:
+        if work_blockers:
             details["work_blockers"] = work_blockers[:10]
     return {**guide, **details}
 
@@ -909,6 +967,14 @@ def _latest_completion_report(card):
                 **{key: report[key] for field in scores for key in (field, f"{field}_justification")},
                 **{key: report[key] for key in ("author_id", "created_at") if isinstance(report.get(key), str)},
             }
+    return None
+
+
+def _final_action(actions):
+    if "transition:done" in actions:
+        return "complete"
+    if "transition:validation" in actions:
+        return "validate"
     return None
 
 
@@ -957,22 +1023,31 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             "Report each linked Spec scenario in scenario_results. Use expected_spec_revision for validated_revision. "
             "Save material changes before verifying. Use verification for proof: an automated_test takes inline_replay or manifest_ref; inspection, "
             "demonstration and static_analysis take a report. Use blocked or not_run when you cannot verify. "
+            "A verification_id confirms recording; verification_status must be passed for current proof. "
+            "For a report, use the actual observed_at after the material checkpoint, with its time zone. "
             "See pulse-lite://guides/progress for examples."
         ),
         "finish": (
-            "Inspect next.pending after each write. When the corresponding transition is offered, "
-            "copy finalization.arguments and add a unique request_id and the five report fields. "
-            "Call pulse_next again to confirm completion."
+            "Resolve blocking pending items before submitting finalization. Use the actual scores and include all five report fields. "
+            "After each transition, call pulse_next on the Task. "
+            "Use action review_task when offered. Otherwise, request review only when pulse_next returns request_task_review. "
+            "Call pulse_next on the Spec and continue its next_work until there is no eligible work. "
+            "A Task is complete only when lifecycle=done and completion.state=confirmed."
         ),
-        "finalization": {
+    }
+    if final_action is not None:
+        finalization = {
             "tool": "pulse_transition",
             "arguments": {
                 "board_id": target.board.id, "entity_ref": {"type": target.kind, "id": card.id},
                 "action": final_action, "expected_revision": transition_head,
             },
             "report_fields": LITE_FINAL_REPORT_FIELDS,
-        },
-    }
+        }
+        result["reporting"]["finalization"] = finalization
+        policy = resolve_task_validation_config(spec, target.board.settings or {})
+        if policy["required"]:
+            finalization["thresholds"] = {key: policy[key] for key in ("min_completeness", "max_drift")}
     if decide_authorization(actor, PermissionRequirement("card.conclusion.read")).allowed:
         result["completion_report"] = _latest_completion_report(card)
     if decide_authorization(actor, PermissionRequirement("code_traceability.evidence.read")).allowed:
@@ -1284,9 +1359,15 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
         committed["checkpoint_id"] = checkpoint_id
     await uow.prepare_mutation_result()
     target = await _target(board_id, "card", card_id, actor, uow, include_archived=True)
+    guide = await _guide(target, actor=actor, uow=uow)
+    verification_states = {row["id"]: row for row in guide.get("work", {}).get("scenarios", ())}
+    for row in committed["scenarios"]:
+        current = verification_states.get(row["scenario_id"], {})
+        if row.get("verification_id") and current.get("verification_id") == row["verification_id"]:
+            row["verification_status"] = current["verification_status"]
     response = {
         "card_revision": target.revision, "committed_results": committed,
-        "next": await _guide(target, actor=actor, uow=uow),
+        "next": guide,
     }
     store.remember(**key, response=response)
     return response

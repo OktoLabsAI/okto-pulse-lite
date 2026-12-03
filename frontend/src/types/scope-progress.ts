@@ -20,7 +20,7 @@ export interface ScopeProgressItem {
   reported_by?: string | null;
   reported_at?: string | null;
   summary?: string | null;
-  verification_status?: 'passed' | 'failed' | 'stale' | null;
+  verification_status?: 'passed' | 'failed' | 'blocked' | 'stale' | null;
   verification_id?: string | null;
 }
 

@@ -1250,7 +1250,7 @@ class ListAllowedTransitionsUseCase:
                         )
                     )
         validation_required = False
-        if target == CardStatus.DONE and lite is None:
+        if target == CardStatus.DONE and (lite is None or old_status == CardStatus.VALIDATION):
             config = await services.cards.validation_config_for_card(
                 card, spec=spec, board_settings=board_settings,
             )
@@ -1338,6 +1338,11 @@ class ListAllowedTransitionsUseCase:
         if old_status == CardStatus.IN_PROGRESS and target == CardStatus.ON_HOLD:
             try:
                 await require_lite_pause_checkpoint(lite, board=board, card=card)
+            except ValueError as exc:
+                return self._exception_reason(exc)
+        if lite is not None and old_status == CardStatus.IN_PROGRESS and target == CardStatus.VALIDATION and card_type != CardType.TEST:
+            try:
+                await require_lite_completion(lite, spec=spec, board=board, card=card, transition="validation")
             except ValueError as exc:
                 return self._exception_reason(exc)
         if target == CardStatus.DONE:

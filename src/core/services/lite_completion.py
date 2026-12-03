@@ -5,6 +5,7 @@ from datetime import timezone
 from core.application.lite_scope_progress import LiteCompletion as LiteCompletion
 from core.application.lite_scope_progress import evaluate_completion as evaluate_completion
 from core.domain.delivery_assessment import resolve_delivery_gate_policy
+from core.domain.task_validation_policy import resolve_task_validation_config
 from core.ports.relational_application import (
     RelationalApplicationAdapterMissing,
     require_relational_application_adapter,
@@ -31,15 +32,27 @@ def completion_store(session):
     return factory(session) if factory else None
 
 
-async def require_lite_completion(store, *, spec, board, card=None) -> None:
+def task_handoff_score_issues(*, spec, board, completeness, drift) -> tuple[str, ...]:
+    policy = resolve_task_validation_config(spec, getattr(board, "settings", None) or {})
+    if not policy["required"]:
+        return ()
+    issues = []
+    if type(completeness) is int and completeness < policy["min_completeness"]:
+        issues.append(f"Completeness is {completeness}%, below the required {policy['min_completeness']}%.")
+    if type(drift) is int and drift > policy["max_drift"]:
+        issues.append(f"Drift is {drift}%, above the allowed {policy['max_drift']}%.")
+    return tuple(issues)
+
+
+async def require_lite_completion(store, *, spec, board, card=None, transition="done") -> None:
     scope = await store.authored_scope(board_id=spec.board_id, spec_id=spec.id)
     card_id = card.id if card is not None else None
     if scope is None or (card_id is not None and card_id not in scope.card_ids):
-        raise _completion_error(spec, card, "scope_progress_unavailable", ())
+        raise _completion_error(spec, card, "scope_progress_unavailable", (), transition)
     progress = await store.project(scope, board_id=spec.board_id, spec_id=spec.id, card_id=card_id)
     blockers = evaluate_completion(progress, scope, spec=spec, board=board, card=card).blockers
     if blockers:
-        raise _completion_error(spec, card, "scope_progress_incomplete", blockers)
+        raise _completion_error(spec, card, "scope_progress_incomplete", blockers, transition)
 
 
 async def require_lite_pause_checkpoint(store, *, board, card) -> None:
@@ -87,19 +100,21 @@ async def lite_bug_regression_ready(store, *, bug, spec, origin, require_passed:
     return False
 
 
-def _completion_error(spec, card, code, blockers):
+def _completion_error(spec, card, code, blockers, transition):
     subject = card if card is not None else spec
+    destination = "Validation" if transition == "validation" else "Done"
     return GateContractError(
         code=code,
-        message=(f"Complete the current scope before moving to Done ({len(blockers)} pending items)."
+        message=(f"Complete the current scope before moving to {destination} ({len(blockers)} pending items)."
                  if blockers else "The current progress scope is unavailable."),
         gate_type="scope_progress", entity_type="card" if card is not None else "spec",
-        entity_id=subject.id, blocked_transition="done", required_tool="pulse_next",
+        entity_id=subject.id, blocked_transition=transition, required_tool="pulse_next",
         next_action={"tool": "pulse_next", "entity_id": subject.id},
         enforcement_mode="blocking", enforcement_active=True, would_block_done=True,
         extra_details={
             "pending_count": len(blockers),
             "pending": [{"id": item.id, "kind": item.kind, "source_type": item.source_type,
-                         "source_id": item.source_id, "next_action": item.next_action} for item in blockers[:20]],
+                         "source_id": item.source_id, "next_action": item.next_action, "reason": item.reason}
+                        for item in blockers[:20]],
         },
     )

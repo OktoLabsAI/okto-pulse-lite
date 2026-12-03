@@ -667,18 +667,28 @@ class CommunityLiteProgressStore:
                     None, digest, outcome.status, outcome.observed_at,
                 )
             evidence_status = outcome.status
-            for card_id in subject.card_ids:
+            issue = "The recorded proof covers a previous version of this scenario." if outcome.status == "stale" else None
+            for card_id in sorted(subject.card_ids):
+                if issue is not None:
+                    break
                 checkpoint = scope.material_checkpoints.get(card_id)
                 if checkpoint is None:
                     continue
                 changed_at, source_ref, revision = checkpoint
                 changed_at = changed_at if changed_at.tzinfo else changed_at.replace(tzinfo=timezone.utc)
-                if (outcome.observed_at is None or changed_at >= outcome.observed_at
-                        or (source_ref and revision and (source_ref, revision) not in outcome.sources)):
+                if outcome.observed_at is None:
+                    issue = "The accepted record has no observation time for the latest work."
+                elif changed_at >= outcome.observed_at:
+                    issue = (
+                        f"The reported observation ({outcome.observed_at.isoformat()}) is not after "
+                        f"the material checkpoint ({changed_at.isoformat()})."
+                    )
+                elif source_ref and revision and (source_ref, revision) not in outcome.sources:
+                    issue = "The reported sources do not include the registered source revision from the material checkpoint."
+                if issue is not None:
                     evidence_status = "stale"
-                    break
             observations[key] = replace(observation, verification_status=evidence_status,
-                                        verification_id=outcome.accepted_result_id)
+                                        verification_id=outcome.accepted_result_id, verification_issue=issue)
         return observations
 
     async def record_result(

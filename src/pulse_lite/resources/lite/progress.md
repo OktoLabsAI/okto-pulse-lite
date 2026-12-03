@@ -55,7 +55,8 @@ say so explicitly. For criterion results, use `done`, `pending` or `blocked`.
 ## Verify scenarios on the Spec
 
 Save material changes first. Run verification on the saved work, since a
-new material checkpoint makes earlier evidence stale. Use the scenario ID, linked criteria and `verification_method` shown in
+new material checkpoint makes earlier evidence stale. A status change alone
+keeps the proof. Use the scenario ID, linked criteria and `verification_method` shown in
 `work.scenarios`. Use the reporting call again with fresh revisions.
 `validated_revision` is the same as `expected_spec_revision`.
 Only report `passed` or `failed` with actual observations. If you cannot
@@ -110,16 +111,23 @@ in place of `inspection_procedure`. For `static_analysis`, supply
 `tool_name`, `tool_version`, versioned `rules` and `configuration`,
 `analyzed_scope` and `findings`. The tool input schema lists the exact
 fields. Each report must cover all criteria linked to the scenario.
-Use `committed_results.scenarios[].verification_id` to identify accepted
-evidence. Check `next.pending` for the exact item and any remaining reason.
+Use `committed_results.scenarios[].verification_status` and `next.pending` to
+confirm current proof. The `verification_id` identifies the stored record. Its
+status can be stale even if the scenario outcome is passed. For reports, set
+`observed_at` to the actual time the check was run, with a UTC offset. If the
+returned reason shows the observation predates the material checkpoint, run
+the check again on the current work. If it identifies a source mismatch,
+verify the registered revision from the checkpoint. Reuse an observation
+only for an identical retry.
 
 ## Confirm completion
 
-When `completion.state` is `ready` and `next_actions` includes
-`transition:done`, copy `work.reporting.finalization.arguments` into
-`pulse_transition`. Add a new `request_id` and the required `report`.
-If the board sends the Task to Validation first, use its offered
-`action: "validate"` with the same report fields.
+Resolve blocking entries in `pending` first. When `work.reporting.finalization`
+is offered, copy its `arguments` into `pulse_transition` and include a new
+`request_id` and the required `report`. Use the supplied action. It is
+`complete` for Done or `validate` for review. When the response includes
+`finalization.thresholds`, finish any remaining work or correct the drift
+before submitting a report whose real scores fall within those limits.
 
 Set `completeness` from 0 (none of the planned work delivered) to 100
 (all planned work delivered). Use the criteria to explain the score.
@@ -148,7 +156,36 @@ than copying the sample scores below.
 Then call `pulse_next` for the Task again. The persisted
 `work.completion_report` shows the recorded scores and justifications.
 Report the work as finished only when `lifecycle` is `done` and
-`completion.state` is `confirmed`. A historical Done record can still show
+`completion.state` is `confirmed`. If `next_actions` offers
+`transition:review_task`, review the current criteria, scenario evidence
+and effect on the planned behavior. Use the current `transition_revision`,
+the threshold values in `pending`, and your actual review findings. Example:
+
+```json pulse_transition
+{
+  "board_id": "board-a",
+  "entity_ref": {"type": "task", "id": "task-a"},
+  "action": "review_task",
+  "expected_revision": 294002,
+  "request_id": "task-a-review",
+  "task_validation": {
+    "confidence": 95,
+    "confidence_justification": "The current results show both configured behaviors.",
+    "estimated_completeness": 100,
+    "completeness_justification": "Each planned criterion has current verified evidence.",
+    "estimated_drift": 0,
+    "drift_justification": "Behavior and interfaces follow the original plan.",
+    "general_justification": "The reviewed save handler satisfies all current acceptance criteria.",
+    "recommendation": "approve"
+  }
+}
+```
+
+If `next_actions` says `request_task_review`, request review from an authorized
+reviewer. A successful review advances the Task. Call
+`pulse_next` for the Spec immediately and continue the work it returns in
+`next_work`. When no eligible Task remains, report any outstanding review or
+prerequisite listed in `work_blockers`. A historical Done record can still show
 missing proof. Use the pending items to explain what is missing before
 reopening it or adding a corrective Bug.
 

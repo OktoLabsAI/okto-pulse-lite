@@ -61,5 +61,7 @@ def _verification_state(criteria, scenarios, scenarios_by_criterion, observation
     if any(item.status == "failed" or item.verification_status == "failed" for item in states):
         return "failed", "Review the failed scenario and report a new result after correcting the behavior."
     if any(item.status == "stale" or item.verification_status == "stale" for item in states):
-        return "stale", "Run the affected scenarios against the latest work and report current proof."
+        issue = next((item.verification_issue for item in states if item.verification_issue), None)
+        guidance = "Run the affected scenarios on the latest work and report the actual observation time."
+        return "stale", f"{issue} {guidance}" if issue else guidance
     return "pending", "Run the linked scenarios and attach their proof in pulse_report_progress."

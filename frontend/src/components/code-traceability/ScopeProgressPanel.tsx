@@ -4,6 +4,7 @@ import { useDashboardApi } from '@/services/api';
 import type { BoardScopeProgress, ScopeProgress, ScopeProgressGate, ScopeProgressItem, ScopeProgressMetric } from '@/types/scope-progress';
 import { ScopeRequirementProgress } from './ScopeRequirementProgress';
 import { ScopeTaskProgressForm } from './ScopeTaskProgressForm';
+import { ProgressStatusBadge, type ProgressStatusTone } from './ProgressStatusBadge';
 
 const statusLabels: Record<ScopeProgressItem['status'], string> = {
   done: 'Done',
@@ -17,11 +18,33 @@ const statusLabels: Record<ScopeProgressItem['status'], string> = {
   stale: 'Stale',
 };
 
-const kindLabels = {
-  criterion: 'Criterion',
-  scenario: 'Scenario',
-  scope: 'Scope',
+const statusTones: Record<ScopeProgressItem['status'], ProgressStatusTone> = {
+  done: 'success', passed: 'success', failed: 'danger', blocked: 'danger', pending: 'pending',
+  not_run: 'pending', unassigned: 'warning', ambiguous: 'warning', stale: 'warning',
 };
+
+const evidenceLabels = {
+  passed: { label: 'Current proof', tone: 'success' },
+  failed: { label: 'Failed proof', tone: 'danger' },
+  blocked: { label: 'Evidence blocked', tone: 'danger' },
+  stale: { label: 'Proof needs recheck', tone: 'warning' },
+  missing: { label: 'No accepted evidence', tone: 'neutral' },
+} as const;
+
+const kindLabels = { criterion: 'Criterion', scenario: 'Scenario', scope: 'Scope' };
+
+function EvidenceStatus({ item }: { item: ScopeProgressItem }) {
+  const { label, tone } = evidenceLabels[item.verification_status ?? 'missing'];
+  return <div className="space-y-2">
+    <p className="flex flex-wrap items-center gap-2 text-xs text-gray-600 dark:text-gray-300">
+      Evidence <ProgressStatusBadge label={label} tone={tone} />
+    </p>
+    {item.verification_id && <details className="text-xs text-gray-600 dark:text-gray-300">
+      <summary className="cursor-pointer font-medium">Evidence reference</summary>
+      <code className="mt-1 block break-all rounded bg-gray-100 px-2 py-1 dark:bg-gray-800">{item.verification_id}</code>
+    </details>}
+  </div>;
+}
 
 const gateResults = { pass: 'Passed', fail: 'Blocked', skipped: 'Skipped' };
 
@@ -99,22 +122,26 @@ function CompletionReport({ report }: { report: NonNullable<ScopeProgress['lates
 }
 
 function ProgressItems({ items }: { items: ScopeProgressItem[] }) {
-  return <ul className="mt-2 divide-y divide-gray-200 dark:divide-gray-700">
-    {items.map(item => <li key={`${item.kind}:${item.id}`} className="break-words py-2">
-      <p className="font-medium">{item.label}</p>
-      <p className="text-xs text-gray-600 dark:text-gray-400">
-        {kindLabels[item.kind]} · {statusLabels[item.status]}{item.blocking && ' · Blocks completion'}
-      </p>
-      {item.reported_status && <p className="text-xs">
+  return <ul className="mt-2 space-y-3">
+    {items.map(item => <li key={`${item.kind}:${item.id}`}
+      className="space-y-2 break-words rounded-lg border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-900/30">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <div className="min-w-0 flex-[1_1_14rem]">
+          <p className="text-xs text-gray-500 dark:text-gray-400">{kindLabels[item.kind]}</p>
+          <p className="mt-0.5 font-semibold text-gray-900 dark:text-gray-100">{item.label}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <ProgressStatusBadge label={statusLabels[item.status]} tone={statusTones[item.status]} />
+          {item.blocking && <ProgressStatusBadge label="Blocks completion" tone="danger" />}
+        </div>
+      </div>
+      {item.reported_status && <p className="text-xs text-gray-600 dark:text-gray-400">
         Reported {statusLabels[item.reported_status]}{item.reported_by && ` by ${item.reported_by}`}
         {item.reported_at && ` · ${new Date(item.reported_at).toLocaleString()}`}
       </p>}
-      {item.summary && <p className="whitespace-pre-wrap text-xs">{item.summary}</p>}
-      {item.kind === 'scenario' && <p className="text-xs">
-        {item.verification_status ? `Evidence ${item.verification_status}` : 'No accepted evidence'}
-        {item.verification_id && <code className="ml-2">{item.verification_id}</code>}
-      </p>}
-      {item.reason && <p className="text-xs">{item.reason}</p>}
+      {item.summary && <p className="whitespace-pre-wrap text-sm leading-relaxed">{item.summary}</p>}
+      {item.kind === 'scenario' && <EvidenceStatus item={item} />}
+      {item.reason && <p className="rounded-md border-l-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{item.reason}</p>}
     </li>)}
   </ul>;
 }
@@ -211,7 +238,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
       onSaved={() => { setDraftScope(undefined); notifyReadinessChanged(); }} />}
     {current?.failed ? <p role="status">Progress unavailable. Refresh to check the current scope.</p>
       : value ? <>
-        {subject && !compact && <p className="text-xs text-gray-600 dark:text-gray-400">
+        {subject && !compact && !itemKind && <p className="text-xs text-gray-600 dark:text-gray-400">
           Spec revision {subject.spec_revision}{cardId && ` · Card revision ${subject.revision}`}
           {' · '}{subject.lifecycle.replace(/_/g, ' ')}
         </p>}

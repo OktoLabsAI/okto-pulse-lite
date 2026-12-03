@@ -7,6 +7,7 @@ import { PulseLoader } from '@/components/shared/PulseLoader';
 import { ContextualHelpLink } from '@/components/help/ContextualHelpLink';
 import { DeliveryEvidenceDetails } from '@/components/code-traceability/DeliveryEvidencePanel';
 import { ScopeProgressPanel } from '@/components/code-traceability/ScopeProgressPanel';
+import { ProgressStatusBadge, type ProgressStatusTone } from '@/components/code-traceability/ProgressStatusBadge';
 import { taskDeliveryReasons } from '@/components/code-traceability/taskDeliveryDiagnosisCopy';
 import { isRetriableReadinessError, ReadinessContractError } from '@/components/code-traceability/readinessTransport';
 import type { ReadinessSpecLocation } from '@/components/code-traceability/readinessNavigation';
@@ -95,10 +96,15 @@ function Meter({ label, value, description, emptyLabel = 'Unavailable', zeroLabe
       className="absolute inset-0 cursor-pointer rounded-xl hover:bg-gray-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500" />
   </div>;
 }
-function phaseLabel(state: string, verification = false) {
-  return ({ satisfied: verification ? 'Verified' : 'Implemented', missing: 'Pending', partial: 'Partial',
-    failed: 'Failed', stale: 'Needs recheck', conflict: 'Needs clarification', waived: 'Waived · no proof credit',
-    not_applicable: 'Not applicable', unknown: 'Unknown' } as Record<string, string>)[state] ?? 'Unknown';
+const phaseStates: Record<string, [string, ProgressStatusTone]> = {
+  satisfied: ['Implemented', 'success'], missing: ['Pending', 'pending'], partial: ['Partial', 'warning'],
+  failed: ['Failed', 'danger'], stale: ['Needs recheck', 'warning'], conflict: ['Needs clarification', 'warning'],
+  waived: ['Waived · no proof credit', 'neutral'], not_applicable: ['Not applicable', 'neutral'], unknown: ['Unknown', 'neutral'],
+};
+
+function RequirementPhase({ state, verification = false }: { state: string; verification?: boolean }) {
+  const [label, tone] = phaseStates[state] ?? phaseStates.unknown;
+  return <ProgressStatusBadge label={verification && state === 'satisfied' ? 'Verified' : label} tone={tone} />;
 }
 function impact(unit: PersistedReadinessProjection['units'][number]) {
   const codes = [...new Set([...unit.implementation_reason_codes, ...unit.verification_reason_codes])];
@@ -385,19 +391,27 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} itemKind="criterion" />
       {deliveryFreshness}
       {rows.length > 0 && <section aria-label="Requirement delivery matrix">
-        <h4 className="mb-2 font-semibold">Implementation and verification by requirement</h4>
+        <h4 className="mb-3 font-semibold text-gray-900 dark:text-gray-100">Implementation and verification by requirement</h4>
         {freshness !== 'current' && <p className="mb-2 text-xs">Previous assessment · these rows do not confirm current delivery.</p>}
-        <table className="w-full table-fixed text-left text-xs max-sm:block">
-          <thead className="max-sm:sr-only"><tr>{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'].map(label =>
-            <th key={label} className="border-b p-2 align-top">{label}</th>)}</tr></thead>
+        <table className="w-full table-fixed border-separate border-spacing-0 text-left text-xs leading-relaxed max-sm:block">
+          <thead className="bg-gray-100 text-gray-700 max-sm:sr-only dark:bg-gray-800 dark:text-gray-200"><tr>
+            {['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'].map(label =>
+              <th scope="col" key={label} className="px-3 py-2 align-top first:rounded-tl-lg last:rounded-tr-lg">
+                {label}
+              </th>)}</tr></thead>
           <tbody className="max-sm:block">{rows.map(row => { const diagnosis = impact(row); const title = requirementTitles[row.ref.slice(row.ref.indexOf(':') + 1)];
-            return <tr key={`${row.ref}:${row.semantic_sha256}`} className="border-b max-sm:mb-3 max-sm:block max-sm:rounded-lg max-sm:border max-sm:p-2">
+            return <tr key={`${row.ref}:${row.semantic_sha256}`}
+              className="max-sm:mb-3 max-sm:block max-sm:rounded-lg max-sm:border max-sm:border-gray-200 max-sm:p-2 sm:even:bg-gray-50 dark:max-sm:border-gray-700 dark:sm:even:bg-gray-800/40">
               {[title && title.length <= 140 ? <span className="block font-medium">{title}</span> : <details>
                 <summary className="cursor-pointer font-medium">{title ? `${title.slice(0, 140).trimEnd()}…` : row.ref.startsWith('card:') ? 'Task details' : 'Requirement details'}</summary>
                 {title && <p className="mt-2">{title}</p>}<p className="mt-2 break-all text-gray-500">Reference: {row.ref}</p>
               </details>,
-                phaseLabel(row.implementation_state), phaseLabel(row.verification_state, true), diagnosis.reason, diagnosis.next].map((value, index) =>
-                <td key={index} className="break-words p-2 align-top max-sm:block"><span className="mb-1 block font-semibold sm:hidden">{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'][index]}</span>{value}</td>)}
+                <RequirementPhase state={row.implementation_state} />, <RequirementPhase state={row.verification_state} verification />,
+                diagnosis.reason, <span className="font-medium text-gray-900 dark:text-gray-100">{diagnosis.next}</span>].map((value, index) =>
+                <td key={index} className="break-words px-3 py-2.5 align-top max-sm:block sm:border-b sm:border-gray-200 dark:sm:border-gray-700">
+                  <span className="mb-1 block font-semibold sm:hidden">{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'][index]}</span>
+                  {value}
+                </td>)}
             </tr>;
           })}</tbody>
         </table>

@@ -468,6 +468,7 @@ def build_lite_mcp_host(
             "Apply a lifecycle action. For a Spec, action=validate previews or submits the same validation as the dashboard. "
             "Omit validation, request_id and expected_revision to preview. Submit the six evidence-based scores and concrete "
             "findings together. See pulse-lite://guides/specification for scoring anchors and the full request. "
+            "For a Task in Validation, submit a Task review using action=review_task with task_validation when pulse_next offers it. "
             "If the client cannot read MCP resources, use pulse_read with target_type=resource and target_id set to that URI."
         ), save_transition, False, True),
         ("pulse_discovery_save", (

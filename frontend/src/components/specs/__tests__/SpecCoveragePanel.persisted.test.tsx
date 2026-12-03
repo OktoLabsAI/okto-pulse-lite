@@ -112,6 +112,8 @@ it('replaces the summary with each detail view and returns to the meters', async
   fireEvent.click(screen.getByRole('button', { name: 'View Verification proof details' }));
   const verified = screen.getByRole('region', { name: 'Verification proof' });
   expect(await within(verified).findByText('Verify settings')).toBeVisible();
+  expect(within(verified).getByText('Current proof')).toBeVisible();
+  fireEvent.click(within(verified).getByText('Evidence reference'));
   expect(within(verified).getByText('receipt-1')).toBeVisible();
   expect(screen.queryByText('Implement settings')).not.toBeInTheDocument();
   expect(screen.queryByRole('progressbar', { name: 'Verification proof' })).not.toBeInTheDocument();
