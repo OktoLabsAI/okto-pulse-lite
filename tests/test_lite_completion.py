@@ -1175,6 +1175,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 if identity == "bug":
                     assert card.conclusions[-1]["completeness"] == 100
                     assert card.conclusions[-1]["drift"] == 0
+                elif identity == "task":
+                    assert [entry["source"] for entry in card.conclusions] == ["move_to_validation"]
+                    assert len(card.validations) == 1
                 else:
                     assert not card.conclusions
             assert (await session.get(Spec, "orphan")).status == SpecStatus.IN_PROGRESS
