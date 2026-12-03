@@ -45,6 +45,7 @@ from pulse_lite.inbound.lite_mcp_planning import (
     _PLAN_READ_PERMISSIONS, planning_item, project_unified_validation_actions,
 )
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
+from pulse_lite.inbound.lite_requirement_progress import project_requirement_progress
 
 
 _PENDING_REASONS = {
@@ -694,6 +695,7 @@ async def read_board_scope_progress(
 async def read_scope_progress(
     *, board_id: str, spec_id: str, card_id: str | None, actor: ActorContext,
     uow: CommunityUnitOfWork, cursor: str | None, limit: int, include_card_implementation: bool = False,
+    include_requirements: bool = False,
 ) -> dict:
     """Return the criterion and scenario facts used by the guide and completion."""
     await uow.begin_consistent_read()
@@ -760,6 +762,14 @@ async def read_scope_progress(
         payload["card_implementation"] = {
             owner: _metric(ProgressMetric(completed, total)) for owner, (completed, total) in counts.items()
         }
+    if include_requirements and card_id and scope is not None and all(
+        decide_authorization(actor, PermissionRequirement(flag, entity="spec", state=entity_state(spec)),
+                             permissions=permissions).allowed for flag in _PLAN_READ_PERMISSIONS
+    ):
+        plan = await uow.services.specs.read_execution_plan(spec)
+        requirements = project_requirement_progress(spec, card_id, plan, progress)
+        if requirements is not None:
+            payload["requirement_progress"] = requirements.model_dump(mode="json")
     if card_id and decide_authorization(
         actor, PermissionRequirement("card.conclusion.read"), permissions=permissions,
     ).allowed:
@@ -922,6 +932,10 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             "and impact_delta.files with repo-relative paths and what changed in each. "
             "When no source is registered, use external_workspace or unknown and state how to find the work in remaining."
         ),
+        "implementation": (
+            "Save each criterion result once with criterion_results. The same result updates its linked requirements "
+            "in work.requirement_progress and in Delivery. Report only the criteria whose status changed."
+        ),
         "verification": (
             "Report each linked Spec scenario in scenario_results. Use expected_spec_revision for validated_revision. "
             "Save material changes before verifying. Use verification for proof: an automated_test takes inline_replay or manifest_ref; inspection, "
@@ -964,6 +978,9 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
     result["context_accessible"] = True
     if progress is None:
         progress = await uow.lite_progress.project(scope, board_id=target.board.id, spec_id=spec.id, card_id=card.id)
+    requirements = project_requirement_progress(spec, card.id, plan, progress, limit=100)
+    if requirements is not None:
+        result["requirement_progress"] = requirements.model_dump(mode="json")
     status_by_item = {(item.kind, item.id): item for item in progress.items}
     refs = ({row.binding.obligation_ref for row in plan.inventory.card_obligations(card.id)}
             if plan.inventory.population_complete else set())

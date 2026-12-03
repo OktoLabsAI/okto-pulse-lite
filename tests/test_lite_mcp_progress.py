@@ -44,6 +44,10 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
     register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
     register_spec_resource_propagation_store(CommunitySqlAlchemySpecResourcePropagationStore())
     permissions = ["board.read", "card.entity.read", "spec.entity.read", "card.conclusion.write", "spec.tests.execute", "spec.rules.read"]
+    progress_permissions = [
+        *permissions, "spec.tests.read", "spec.contracts.read",
+        "spec.integration_requirements.read", "spec.observability_requirements.read",
+    ]
     actor = ActorContext("operator", "mcp", actor_kind="agent", board_id="board", realm_id="local",
                          permissions=permissions)
 
@@ -66,7 +70,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
     rest.dependency_overrides[specs_api.get_unit_of_work] = rest_uow
     rest.dependency_overrides[scope_api.require_principal] = lambda: Principal(
         subject="operator", realm_id="local", actor_kind="human",
-        claims={"permissions": ["board.read", "spec.entity.read", "card.entity.read"]},
+        claims={"permissions": progress_permissions},
     )
     rest.dependency_overrides[scope_api.get_read_unit_of_work] = rest_uow
 
@@ -78,6 +82,8 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             await session.flush()
             session.add(Spec(
                 id="spec", board_id="board", title="Work specification", status=SpecStatus.IN_PROGRESS,
+                functional_requirements=[], technical_requirements=[], business_rules=[],
+                api_contracts=[], integration_requirements=[], observability_requirements=[], decisions=[],
                 execution_contract=new_execution_contract(
                     board_id="board", spec_id="spec", edition=1, actor_id="operator", origin="new_spec",
                 ),
@@ -192,7 +198,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             denied = await report(**arguments)
             assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
 
-            actor.permissions = permissions
+            actor.permissions = progress_permissions
             unauthorized = await report(**{**arguments, "criterion_results": [{"criterion_id": "unowned", "status": "done"}]})
             assert unauthorized.isError and unauthorized.structuredContent["error"]["code"] == "NOT_FOUND"
 
@@ -250,6 +256,15 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             ]
             assert view["verified"]["completed"] == 0
             assert next(item for item in view["items"] if item["id"] == "shared")["blocking"]
+            task_progress_params = {"card_id": "task", "include_requirements": True}
+            task_progress = await rest_client.get(scope_path, params=task_progress_params)
+            assert task_progress.status_code == 200, task_progress.text
+            requirements = task_progress.json()["requirement_progress"]
+            assert requirements is not None
+            assert requirements == payload["next"]["work"]["requirement_progress"]
+            assert [(item["ref"], item["implementation"], item["verification"]) for item in requirements["items"]] == [
+                ("ac:criterion", "reported", "pending"),
+            ]
             first = (await rest_client.get(scope_path, params={"limit": 1})).json()
             second_page = (await rest_client.get(scope_path, params={
                 "cursor": first["next_cursor"], "limit": 1,
@@ -287,7 +302,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             actor.permissions = [permission for permission in permissions if permission != "card.entity.read"]
             unreadable = await guide("board", "board")
             assert unreadable.isError
-            actor.permissions = permissions
+            actor.permissions = progress_permissions
 
             # The same scenario is one result head. Both Cards cannot submit
             # independently at the version that preceded the shared result.
@@ -350,6 +365,31 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert restored_scope["validation"] == restored["metrics"]["validation"]
             assert restored_board["validation"] == current_board["validation"]
             assert (await report(**arguments)).structuredContent == payload
+
+            human_revision = (await guide("task", "task")).structuredContent["revision"]
+            human_update = {
+                "request_id": "human-progress", "expected_revision": human_revision,
+                "expected_spec_revision": restored["spec_revision"], "summary": "Reopened the save criterion.",
+                "criterion_results": [{"criterion_id": "criterion", "status": "pending"}],
+                "checkpoint": {
+                    "material_change": "none", "remaining": "Recheck saving.",
+                    "source_state": {"workspace_state": "unknown", "recoverability": "unknown"},
+                },
+            }
+            human_report = await rest_client.post("/api/v1/boards/board/cards/task/progress", json=human_update)
+            assert human_report.status_code == 200, human_report.text
+            human_payload = human_report.json()
+            assert human_payload["committed_results"]["checkpoint_id"]
+            assert human_payload["next"]["work"]["requirement_progress"] == (
+                await guide("task", "task")
+            ).structuredContent["work"]["requirement_progress"]
+            pending_requirements = (await rest_client.get(scope_path, params=task_progress_params)).json()["requirement_progress"]
+            assert pending_requirements["items"][0]["implementation"] == "pending"
+            assert pending_requirements["items"][0]["verification"] == "waiting"
+            assert not (await report(
+                request_id="report-again", expected_revision=human_report.json()["card_revision"],
+                expected_spec_revision=restored["spec_revision"], criterion_results=arguments["criterion_results"],
+            )).isError
 
             async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
                 await uow.begin_write()
@@ -455,7 +495,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             denied = await report(**arguments)
             assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
 
-            actor.permissions = permissions
+            actor.permissions = progress_permissions
             async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
                 await uow.begin_write()
                 (await session.get(Spec, "spec")).archived = False
@@ -477,10 +517,10 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                 assert fresh.isError
                 assert fresh.structuredContent["error"]["details"]["reason"] == "progress_spec_required"
 
-                actor.permissions = [permission for permission in permissions if permission != "spec.entity.read"]
+                actor.permissions = [permission for permission in progress_permissions if permission != "spec.entity.read"]
                 denied = await report(**arguments)
                 assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
-                actor.permissions = permissions
+                actor.permissions = progress_permissions
 
                 async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
                     await uow.begin_write()

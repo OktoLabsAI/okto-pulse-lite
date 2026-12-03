@@ -400,7 +400,9 @@ describe('CardModal', () => {
     expect(details.getByText('index.html')).toBeVisible();
     expect(details.getByText(/Run the scenario/)).toBeVisible();
     expect(details.getByRole('progressbar', { name: 'Reported implementation' })).toHaveValue(66);
-    expect(screen.queryByRole('tab', { name: /^Delivery$/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /^Delivery$/ }));
+    expect(await screen.findByRole('heading', { name: 'Requirement progress' })).toBeVisible();
+    expect(screen.queryByRole('progressbar', { name: 'Implementation evidence' })).not.toBeInTheDocument();
   });
 
   it('focuses the named card dialog on opening and returns focus on Escape', async () => {
@@ -2926,15 +2928,23 @@ describe('human delivery from Card status', () => {
     fireEvent.change(input, { target: { value: 'Draft survives modal refresh' } });
     const pendingSpec = deferred<Spec>();
     apiMock.getSpec.mockReturnValueOnce(pendingSpec.promise);
-    const next = persistedProjection();
-    next.scope = { ...next.scope, board_id: 'board-1', spec_id: 'spec-1', card_id: card.id };
-    next.task_delivery = { ...taskDeliverySummary(card.id), board_id: 'board-1', spec_id: 'spec-1', reason: 'Assessment refreshed from the modal' };
-    apiMock.getPersistedReadinessProjection.mockResolvedValue(next);
+    apiMock.getScopeProgress.mockResolvedValue({
+      board_id: 'board-1', spec_id: 'spec-1', card_id: card.id, spec_revision: 4, revision: 2,
+      lifecycle: 'in_progress', implementation: { completed: 2, total: 3, percent: 66 },
+      validation: { completed: 0, total: 1, percent: 0 }, items: [], blocking_count: 1,
+      snapshot_id: 'current', next_cursor: null,
+      latest_checkpoint: {
+        summary: 'Progress refreshed from the modal', actor_id: 'agent', remaining: 'Run the scenario',
+        created_at: '2026-11-04T23:00:00Z', progress: {},
+        source_state: { workspace_state: 'clean', recoverability: 'external_workspace' },
+      },
+    });
     const previousCardReads = apiMock.getCard.mock.calls.length;
+    const previousScopeReads = apiMock.getScopeProgress.mock.calls.length;
     fireEvent.click(screen.getByRole('button', { name: 'Refresh card' }));
-    await screen.findByText('Assessment refreshed from the modal', {}, { timeout: 2000 });
+    await screen.findByText('Progress refreshed from the modal', {}, { timeout: 2000 });
     expect(apiMock.getCard.mock.calls.length).toBeGreaterThan(previousCardReads);
-    expect(apiMock.getPersistedReadinessProjection).toHaveBeenCalledTimes(2);
+    expect(apiMock.getScopeProgress.mock.calls.length).toBeGreaterThan(previousScopeReads);
     expect(screen.getByLabelText('What was delivered or changed?')).toBe(input);
     expect(input).toHaveValue('Draft survives modal refresh');
     expect(screen.getByRole('button', { name: 'Hide details' })).toHaveAttribute('aria-expanded', 'true');

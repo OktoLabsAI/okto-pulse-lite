@@ -17,6 +17,7 @@ interface Props {
   onOpenReadinessCard?: (id: string, target?: ReadinessCardLocation) => void;
   boardId: string; card: { id: string; card_type: string; spec_id: string; title?: string };
   spec?: Spec | null;
+  usesScopeProgress?: boolean;
   canRecord?: boolean; canTest?: boolean; canWaiver?: boolean; canProgress?: boolean;
   onChanged?: () => void; onStage?: (draft: CardDeliveryBatchDraft) => void; onOpenTests?: () => void;
   reportRequest?: { status: 'validation' | 'done'; requestId: string };
@@ -31,7 +32,7 @@ const titles: Record<TaskDeliveryState, string> = {
   completion_pending: 'Awaiting completion', delivered: 'Delivered', ready: 'Ready to complete',
 };
 
-export function CardDeliveryDoDPanel({ boardId, card, spec, active = true, revision = 0, refreshRequest = 0, canWaiver = false,
+export function CardDeliveryDoDPanel({ boardId, card, spec, active = true, revision = 0, refreshRequest = 0, canWaiver = false, usesScopeProgress = false,
   canProgress = false, onChanged, onOpenTests, focusDiagnosis, focusRecordId, onOpenReadinessCard, reportRequest, onReportClosed,
   onProgressTransition, transitionBusy, transitionError }: Props) {
   const projection = useTaskDelivery(boardId, card.spec_id, card.id, active, revision, refreshRequest);
@@ -66,9 +67,9 @@ export function CardDeliveryDoDPanel({ boardId, card, spec, active = true, revis
     else setDetails(true);
   }
   return <section aria-label="Task delivery" className="min-w-0 space-y-5 text-sm">
-    <div className="flex items-center justify-between gap-4"><h3 className="text-lg font-semibold">Delivery</h3>
+    <div className="flex items-center justify-between gap-4"><h3 className="text-lg font-semibold">{usesScopeProgress ? 'Delivery actions' : 'Delivery'}</h3>
       <ContextualHelpLink sectionId="delivery-status" /></div>
-    <div className={`flex items-start gap-3 rounded-xl border p-5 ${state === 'delivered' ? 'border-green-300 bg-green-50 dark:bg-green-950/20'
+    {!usesScopeProgress && <><div className={`flex items-start gap-3 rounded-xl border p-5 ${state === 'delivered' ? 'border-green-300 bg-green-50 dark:bg-green-950/20'
       : state === 'verification_failed' ? 'border-red-300 bg-red-50 dark:bg-red-950/20' : 'border-gray-200 dark:border-gray-700'}`}>
       <Icon size={30} aria-hidden="true" className="shrink-0" />
       <div className="space-y-1"><h4 className="font-semibold" role="status">{unavailable ? 'Delivery unavailable' : checking ? 'Checking delivery' : titles[state]}</h4>
@@ -78,7 +79,7 @@ export function CardDeliveryDoDPanel({ boardId, card, spec, active = true, revis
       </div>
     </div>
     <TaskDeliveryMatrix value={projection.value} cardId={card.id} spec={spec} current={current}
-      unavailable={unavailable} onNextPage={projection.nextPage} onFirstPage={projection.retry} />
+      unavailable={unavailable} onNextPage={projection.nextPage} onFirstPage={projection.retry} /></>}
     <TaskRequirementControl key={card.id} compact boardId={boardId} specId={card.spec_id}
       cards={[{ id: card.id, title: card.title || 'This task' }]} active={active} canEdit={canWaiver}
       revision={`${revision}:${refreshRequest}`} onChanged={() => { projection.refresh(); onChanged?.(); }}
@@ -90,11 +91,11 @@ export function CardDeliveryDoDPanel({ boardId, card, spec, active = true, revis
     <div id={`delivery-details-${card.id}`} hidden={!details}>
       {detailsVisited && <div className="space-y-5">
         <h4 ref={heading} tabIndex={-1} className="font-semibold">Delivery details</h4>
-        {summary && <TaskDeliveryDiagnosis boardId={boardId} specId={card.spec_id} cardId={card.id} spec={spec} active={active && details && current}
+        {!usesScopeProgress && summary && <TaskDeliveryDiagnosis boardId={boardId} specId={card.spec_id} cardId={card.id} spec={spec} active={active && details && current}
           generationId={projection.value?.projection.generation_id}
           revision={`${projection.value?.projection.generation_id ?? ''}:${refreshRequest}`} onOpenReadinessCard={onOpenReadinessCard} />}
-        <p>Updates are declarations. Technical verification and completion are assessed separately.</p>
-        {summary?.last_update && <div className="space-y-2">
+        {!usesScopeProgress && <p>Updates are declarations. Technical verification and completion are assessed separately.</p>}
+        {!usesScopeProgress && summary?.last_update && <div className="space-y-2">
           <h4 className="font-semibold">Last recorded update</h4>
           <p className="text-xs text-gray-500 dark:text-gray-400">Recorded on <time dateTime={summary.last_update.submitted_at}>{new Date(summary.last_update.submitted_at).toLocaleString('en-US')}</time>. This is a historical declaration; the current status and matrix above determine what remains.</p>
           <p className="whitespace-pre-wrap break-words">{summary.last_update.content}</p>
@@ -104,7 +105,8 @@ export function CardDeliveryDoDPanel({ boardId, card, spec, active = true, revis
         </div>}
         {notice && <p role="status">{notice}</p>}
         {!form && (projection.error ? <button type="button" className="btn btn-primary" onClick={projection.retry}>Retry delivery assessment</button>
-          : action && action.kind !== 'open_details' && (action.owner !== 'user' || canProgress || action.kind === 'retry')
+          : action && action.kind !== 'open_details' && (!usesScopeProgress || action.kind !== 'record_progress')
+            && (action.owner !== 'user' || canProgress || action.kind === 'retry')
             ? <button ref={button} type="button" className="btn btn-primary" onClick={primary}>{action.label}</button> : null)}
         {form === 'delivery_report' && onProgressTransition && <div className="space-y-2">
           <button type="button" className="btn btn-secondary" disabled={transitionBusy} onClick={async () => {
@@ -123,10 +125,10 @@ export function CardDeliveryDoDPanel({ boardId, card, spec, active = true, revis
           action={form} requestedStatus={reportStatus} active={active && details && current}
           onRefresh={projection.retry} onCancel={() => { setForm(null); onReportClosed?.(); button.current?.focus(); }}
           onAccepted={result => { setForm(null); onReportClosed?.(); setNotice(result.replayed ? 'Submission confirmed.' : 'Submission saved.'); projection.refresh(); onChanged?.(); button.current?.focus(); }} />}
-        {current && canProgress && summary?.historical_status === 'in_progress' && !form && action?.kind !== 'record_progress' && <button type="button" className="btn btn-secondary"
+        {!usesScopeProgress && current && canProgress && summary?.historical_status === 'in_progress' && !form && action?.kind !== 'record_progress' && <button type="button" className="btn btn-secondary"
           onClick={() => { setCorrection(undefined); setForm('progress'); }}>Record an update</button>}
         {summary && <CardLedgerPanel boardId={boardId} cardId={card.id} specId={card.spec_id} edition={summary.spec_edition} initialRecordId={focusRecordId}
-          active={active && details} onCorrect={canProgress ? entry => { setCorrection(entry); setForm('progress'); } : undefined} />}
+          active={active && details} onCorrect={canProgress && !usesScopeProgress ? entry => { setCorrection(entry); setForm('progress'); } : undefined} />}
         {onOpenTests && <button type="button" className="btn btn-secondary" onClick={onOpenTests}>View test results</button>}
       </div>}
     </div>

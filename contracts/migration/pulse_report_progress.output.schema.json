@@ -1235,6 +1235,90 @@
       ],
       "additionalProperties": false
     },
+    "LiteRequirementProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/LiteRequirementProgressItem"
+          },
+          "type": "array"
+        },
+        "truncated": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "LiteRequirementProgressItem": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "criterion_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "scenario_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "implementation": {
+          "enum": [
+            "pending",
+            "partial",
+            "reported",
+            "blocked",
+            "not_required"
+          ],
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "waiting",
+            "pending",
+            "verified",
+            "blocked",
+            "failed",
+            "stale",
+            "not_required"
+          ],
+          "type": "string"
+        },
+        "next_step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "label",
+        "criterion_ids",
+        "scenario_ids",
+        "implementation",
+        "verification",
+        "next_step"
+      ],
+      "type": "object"
+    },
     "LiteWork": {
       "type": "object",
       "properties": {
@@ -1465,6 +1549,10 @@
                 "arguments",
                 "report_fields"
               ]
+            },
+            "implementation": {
+              "type": "string",
+              "minLength": 1
             }
           },
           "additionalProperties": false,
@@ -1555,6 +1643,9 @@
               "type": "null"
             }
           ]
+        },
+        "requirement_progress": {
+          "$ref": "#/$defs/LiteRequirementProgress"
         }
       },
       "description": "Prerequisites, requirements, decisions and expected results for this Task."

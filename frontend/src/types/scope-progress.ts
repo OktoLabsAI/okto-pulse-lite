@@ -35,6 +35,29 @@ export interface ScopeProgressGate {
   result: 'pass' | 'fail' | 'skipped';
 }
 
+export interface ScopeRequirementProgressItem {
+  ref: string;
+  label: string;
+  criterion_ids: string[];
+  scenario_ids: string[];
+  implementation: 'pending' | 'partial' | 'reported' | 'blocked' | 'not_required';
+  verification: 'waiting' | 'pending' | 'verified' | 'blocked' | 'failed' | 'stale' | 'not_required';
+  next_step: string | null;
+}
+
+export interface TaskProgressUpdate {
+  expected_revision: number;
+  expected_spec_revision: number;
+  request_id: string;
+  summary: string;
+  checkpoint: {
+    material_change: 'none' | 'unknown';
+    source_state: { workspace_state: 'unknown'; recoverability: 'unknown' };
+    remaining: string;
+  };
+  criterion_results?: { criterion_id: string; status: 'done' | 'pending' | 'blocked' }[];
+}
+
 export interface ScopeProgress {
   board_id: string;
   spec_id: string;
@@ -68,6 +91,7 @@ export interface ScopeProgress {
   items: ScopeProgressItem[];
   next_cursor: string | null;
   card_implementation?: Record<string, ScopeProgressMetric> | null;
+  requirement_progress?: { items: ScopeRequirementProgressItem[]; truncated: boolean } | null;
 }
 
 export interface BoardSpecProgress {

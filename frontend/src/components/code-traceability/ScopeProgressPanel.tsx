@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { READINESS_CHANGED } from '@/lib/readinessEvents';
+import { notifyReadinessChanged, READINESS_CHANGED } from '@/lib/readinessEvents';
 import { useDashboardApi } from '@/services/api';
 import type { BoardScopeProgress, ScopeProgress, ScopeProgressGate, ScopeProgressItem, ScopeProgressMetric } from '@/types/scope-progress';
+import { ScopeRequirementProgress } from './ScopeRequirementProgress';
+import { ScopeTaskProgressForm } from './ScopeTaskProgressForm';
 
 const statusLabels: Record<ScopeProgressItem['status'], string> = {
   done: 'Done',
@@ -96,8 +98,10 @@ function CompletionReport({ report }: { report: NonNullable<ScopeProgress['lates
   </details>;
 }
 
-export function ScopeProgressPanel({ boardId, specId, cardId, revision, active = true, compact = false }: {
+export function ScopeProgressPanel({ boardId, specId, cardId, revision, active = true, compact = false,
+  showRequirements = false, canRecord = false }: {
   boardId: string; specId?: string; cardId?: string; revision?: number | string; active?: boolean; compact?: boolean;
+  showRequirements?: boolean; canRecord?: boolean;
 }) {
   const api = useDashboardApi();
   const heading = useId();
@@ -110,6 +114,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   const key = JSON.stringify([scope, requestedPage?.cursor]);
   const [result, setResult] = useState<{ key: string; value?: ScopeProgress | BoardScopeProgress; failed?: true }>();
   const [expandedSpec, setExpandedSpec] = useState<{ snapshot: string; id: string }>();
+  const [draftScope, setDraftScope] = useState<ScopeProgress>();
   const current = result?.key === key ? result : undefined;
   const value = current?.value;
 
@@ -136,7 +141,10 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
     if (!active) return;
     const controller = new AbortController();
     void Promise.resolve().then<ScopeProgress | BoardScopeProgress>(() => specId
-      ? api.getScopeProgress(boardId, specId, { cardId, cursor: requestedPage?.cursor, ...(compact ? { limit: 1 } : {}) }, controller.signal)
+      ? api.getScopeProgress(boardId, specId, {
+        cardId, cursor: requestedPage?.cursor,
+        ...(compact ? { limit: 1 } : showRequirements ? { includeRequirements: true, limit: 100 } : {}),
+      }, controller.signal)
       : api.getBoardScopeProgress(boardId, requestedPage?.cursor, controller.signal),
     ).then(response => {
       const wrongScope = 'spec_id' in response
@@ -149,11 +157,13 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
       if (!controller.signal.aborted) setResult({ key, failed: true });
     });
     return () => controller.abort();
-  }, [active, api, boardId, cardId, compact, key, poll, requestedPage, specId]);
+  }, [active, api, boardId, cardId, compact, key, poll, requestedPage, showRequirements, specId]);
 
   if (!active) return null;
   const board = value && 'specs' in value ? value : undefined;
   const subject = value && 'items' in value ? value : undefined;
+  const editScope = draftScope?.board_id === boardId && draftScope.spec_id === specId && draftScope.card_id === cardId
+    ? subject ?? draftScope : undefined;
   if (compact && subject && !subject.latest_checkpoint && !subject.latest_completion_report
     && subject.implementation.completed === 0 && subject.validation.completed === 0) return null;
   const showPage = (nextPage: typeof page) => {
@@ -163,10 +173,18 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   return <section aria-labelledby={heading} className="space-y-3 rounded-xl border border-gray-200 p-4 text-sm dark:border-gray-700">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h4 id={heading} ref={headingRef} tabIndex={-1} className="font-semibold">{specId ? 'Recorded progress' : 'Board progress'}</h4>
-      <button type="button" className="btn btn-secondary text-xs" onClick={() => setRefresh(current => current + 1)}>
-        Refresh progress
-      </button>
+      <div className="flex flex-wrap gap-2">
+        {showRequirements && canRecord && !editScope && subject?.lifecycle === 'in_progress' && <button type="button"
+          className="btn btn-primary text-xs" onClick={() => setDraftScope(subject)}>Record progress</button>}
+        <button type="button" className="btn btn-secondary text-xs" onClick={() => setRefresh(current => current + 1)}>
+          Refresh progress
+        </button>
+      </div>
     </div>
+    {showRequirements && canRecord && cardId && editScope && <ScopeTaskProgressForm key={cardId}
+      scope={{ ...editScope, card_id: cardId }} ready={subject?.lifecycle === 'in_progress'}
+      onCancel={() => setDraftScope(undefined)}
+      onSaved={() => { setDraftScope(undefined); notifyReadinessChanged(); }} />}
     {current?.failed ? <p role="status">Progress unavailable. Refresh to check the current scope.</p>
       : value ? <>
         {subject && !compact && <p className="text-xs text-gray-600 dark:text-gray-400">
@@ -187,6 +205,12 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
           Blocking items {value.blocking_count}
         </p>}
         {!compact && subject?.completion_gate && <CompletionGate gate={subject.completion_gate} />}
+        {showRequirements && <section aria-label="Requirement progress" className="space-y-2">
+          <h4 className="font-semibold">Requirement progress</h4>
+          {subject?.requirement_progress
+            ? <ScopeRequirementProgress items={subject.requirement_progress.items} />
+            : <p>The Task requirements could not be verified.</p>}
+        </section>}
         {board && board.specs.length > 0 && <ul aria-label="Spec progress" className="divide-y divide-gray-200 dark:divide-gray-700">
           {board.specs.map(spec => {
             const open = expandedSpec?.snapshot === board.snapshot_id && expandedSpec.id === spec.spec_id;

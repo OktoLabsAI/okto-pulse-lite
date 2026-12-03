@@ -1,11 +1,49 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { ScopeProgress } from '@/types/scope-progress';
 import { ScopeProgressPanel } from '../ScopeProgressPanel';
 
-const api = vi.hoisted(() => ({ getScopeProgress: vi.fn() }));
+const api = vi.hoisted(() => ({ getScopeProgress: vi.fn(), reportTaskProgress: vi.fn() }));
 vi.mock('@/services/api', () => ({ useDashboardApi: () => api }));
 afterEach(cleanup);
+
+it('refreshes the same requirement row after a criterion is reported in Delivery', async () => {
+  const awaiting: ScopeProgress = {
+    board_id: 'b', spec_id: 's', card_id: 'c', revision: 4, spec_revision: 2, lifecycle: 'in_progress',
+    implementation: { completed: 0, total: 1, percent: 0 }, validation: { completed: 0, total: 1, percent: 0 },
+    blocking_count: 0, snapshot_id: 'before', next_cursor: null,
+    items: [{ kind: 'criterion', id: 'ac', label: 'Save changes', status: 'pending', blocking: false, reason: null }],
+    requirement_progress: { truncated: false, items: [{
+      ref: 'fr:save', label: 'Persist changes', criterion_ids: ['ac'], scenario_ids: ['scenario'],
+      implementation: 'pending', verification: 'waiting', next_step: null,
+    }] },
+  };
+  const reported: ScopeProgress = {
+    ...awaiting, revision: 5, snapshot_id: 'after',
+    implementation: { completed: 1, total: 1, percent: 100 },
+    items: [{ ...awaiting.items[0], status: 'done' }],
+    requirement_progress: { truncated: false, items: [{
+      ...awaiting.requirement_progress!.items[0], implementation: 'reported', verification: 'pending',
+    }] },
+  };
+  api.getScopeProgress.mockResolvedValueOnce(awaiting).mockResolvedValue(reported);
+  api.reportTaskProgress.mockResolvedValue({});
+  render(<ScopeProgressPanel boardId="b" specId="s" cardId="c" showRequirements canRecord />);
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Record progress' }));
+  const form = screen.getByRole('form', { name: 'Task progress update' });
+  fireEvent.change(within(form).getByLabelText('What changed?'), { target: { value: 'Saved changes' } });
+  fireEvent.change(within(form).getByLabelText('What remains?'), { target: { value: 'Run the save scenario' } });
+  fireEvent.change(within(form).getByRole('combobox', { name: 'Save changes' }), { target: { value: 'done' } });
+  fireEvent.click(within(form).getByRole('button', { name: 'Save progress' }));
+
+  await waitFor(() => expect(api.reportTaskProgress).toHaveBeenCalledWith('b', 'c', expect.objectContaining({
+    request_id: expect.any(String), expected_revision: 4, expected_spec_revision: 2,
+    criterion_results: [{ criterion_id: 'ac', status: 'done' }],
+  })));
+  expect(await screen.findByText('Implemented · reported')).toBeVisible();
+  expect(screen.getByText('Awaiting evidence')).toBeVisible();
+});
 
 it.each([
   { result: 'fail', enabled: true, severity: 'blocking', label: 'Blocked', status: 'Enabled', check: 'Required',

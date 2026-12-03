@@ -4184,14 +4184,17 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
     """Compose the Lite workflow contract over the baseline field mappings."""
     from core.domain.delivery_progress import DeliveryProgress
     from core.domain.spec_qualitative_assessment import SpecQualitativeAssessment
+    from core.models.lite_scope_progress import LiteRequirementProgress
     from core.models.quality_assessment import QualityFindingInput
 
     operational = read_json(CONTRACTS / "lite-operational-projections.json")
-    for model in (DeliveryProgress, SpecQualitativeAssessment, QualityFindingInput):
+    for model in (DeliveryProgress, SpecQualitativeAssessment, QualityFindingInput, LiteRequirementProgress):
         schema = model.model_json_schema()
         models.update(schema.pop("$defs", {}))
         models[model.__name__] = schema
     models.update(operational["definitions"])
+    models["LiteWork"]["properties"]["requirement_progress"] = ref("LiteRequirementProgress")
+    models["LiteWork"]["properties"]["reporting"]["properties"]["implementation"] = TEXT
     models["RefinementStatus"]["enum"] = [status.value for status in RefinementStatus]
     models["LitePending"]["properties"]["repair"] = ref("LitePendingRepair")
     models["CardResponse"]["properties"]["spec_links"] = ref("LiteSpecLinks")

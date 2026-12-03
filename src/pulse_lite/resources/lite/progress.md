@@ -12,6 +12,12 @@ Use `summary` for what changed and why. Use `checkpoint.remaining` for what
 remains, blockers and the next action. Use `impact_delta.files` for the
 repository-relative path, change and purpose of each affected file.
 
+In the same update, use `criterion_results` for the criteria whose status
+changed. Their results update the linked requirements automatically. Check
+`next.work.requirement_progress` for each requirement, its criteria and
+scenarios, and what remains. A checkpoint containing only notes or files
+preserves context for resuming the work.
+
 Copy `work.reporting.arguments` from the latest `pulse_next`. Add a unique
 `request_id`. Reuse it only to retry the same payload. In both examples below,
 replace IDs and revisions with the actual values from the current response.

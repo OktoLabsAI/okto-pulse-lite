@@ -1474,7 +1474,7 @@ export function CardModal({
             : []
         ),
         ...(
-          canReadCodeTraceability && card.spec_id && ['normal', 'bug', 'test'].includes(card.card_type || 'normal')
+          (canReadReportedProgress || canReadCodeTraceability) && card.spec_id && ['normal', 'bug', 'test'].includes(card.card_type || 'normal')
             ? [{
                 id: 'delivery' as const,
                 label: 'Delivery',
@@ -1955,7 +1955,7 @@ export function CardModal({
                 </AccessibleTabPanel>
               )}
 
-              {canReadCodeTraceability && card.spec_id && ['normal', 'bug', 'test'].includes(card.card_type || 'normal') && (
+              {(canReadReportedProgress || canReadCodeTraceability) && card.spec_id && ['normal', 'bug', 'test'].includes(card.card_type || 'normal') && (
                 <AccessibleTabPanel
                   idBase={`${tabIdBase}-card-${card.id}`}
                   tabId="delivery"
@@ -1965,10 +1965,11 @@ export function CardModal({
                   {activeTab === 'delivery' && !syncAuthorizing && canReadReportedProgress && (
                     <div className="mb-4">
                       <ScopeProgressPanel boardId={card.board_id} specId={card.spec_id} cardId={card.id}
+                        showRequirements canRecord={perms.has('card.conclusion.write')}
                         revision={`${liveRevision}:${deliveryRefreshRequest}`} />
                     </div>
                   )}
-                  <CardDeliveryDoDPanel
+                  {canReadCodeTraceability && <CardDeliveryDoDPanel
                     key={card.id}
                     active={activeTab === 'delivery' && !syncAuthorizing}
                     revision={liveRevision}
@@ -1981,6 +1982,7 @@ export function CardModal({
                     boardId={card.board_id}
                     card={{ id: card.id, card_type: card.card_type || 'normal', spec_id: card.spec_id, title: card.title }}
                     spec={fullSpec}
+                    usesScopeProgress
                     canRecord={perms.has('code_traceability.target.execution_submit')}
                     canProgress={perms.has('card.conclusion.write')}
                     canTest={perms.has('spec.tests.execute')}
@@ -1990,7 +1992,7 @@ export function CardModal({
                     focusRecordId={cardModalTarget?.recordId}
                     onOpenReadinessCard={openCardModal}
                     onChanged={() => { toast.success('Task updated'); void loadCard(card.id); notifyReadinessChanged(); }}
-                  />
+                  />}
                 </AccessibleTabPanel>
               )}
 

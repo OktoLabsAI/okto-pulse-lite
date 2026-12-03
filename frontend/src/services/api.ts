@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { BoardScopeProgress, ScopeProgress } from '@/types/scope-progress';
+import type { BoardScopeProgress, ScopeProgress, TaskProgressUpdate } from '@/types/scope-progress';
 import type { DeliveryReadiness, DeliveryReadinessBoardSummary, PersistedReadinessProjection, ReadinessQuery, ReadinessResponse, ReadinessDetail } from '@/types/delivery-readiness';
 import type { DecisionReviewInput, DecisionReviewProjection } from '@/types/decision-reviews';
 import type { ArchitectureCandidatesResponse } from '@/types/architecture-candidates';
@@ -608,15 +608,23 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
       return apiClient.fetchJson(`/boards/${encodeURIComponent(boardId)}/specs/${encodeURIComponent(specId)}/delivery-readiness-projection${suffix}`, { signal });
     },
 
-    async getScopeProgress(boardId: string, specId: string, options: { cardId?: string; cursor?: string; includeCardImplementation?: boolean; limit?: number }, signal?: AbortSignal): Promise<ScopeProgress> {
+    async getScopeProgress(boardId: string, specId: string, options: { cardId?: string; cursor?: string; includeCardImplementation?: boolean; includeRequirements?: boolean; limit?: number }, signal?: AbortSignal): Promise<ScopeProgress> {
       const query = new URLSearchParams();
       if (options.cardId) query.set('card_id', options.cardId);
       if (options.cursor) query.set('cursor', options.cursor);
       if (options.includeCardImplementation) query.set('include_card_implementation', 'true');
+      if (options.includeRequirements) query.set('include_requirements', 'true');
       if (options.limit != null) query.set('limit', String(options.limit));
       return apiClient.fetchJson<ScopeProgress>(
         `/boards/${encodeURIComponent(boardId)}/specs/${encodeURIComponent(specId)}/scope-progress?${query}`,
         { signal },
+      );
+    },
+
+    async reportTaskProgress(boardId: string, cardId: string, body: TaskProgressUpdate) {
+      return apiClient.fetchJson(
+        `/boards/${encodeURIComponent(boardId)}/cards/${encodeURIComponent(cardId)}/progress`,
+        { method: 'POST', body: JSON.stringify(body), maxRetries: 0 },
       );
     },
 

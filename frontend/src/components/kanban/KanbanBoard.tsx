@@ -531,7 +531,8 @@ export function KanbanBoard({ boardId, refreshKey = 0 }: KanbanBoardProps) {
     accessLost || authorizing ? [] : visibleCardSourceRefs,
   );
   const deliveryCards = useMemo(() => CARD_STATUSES.flatMap(status => renderedColumns[status] || []), [renderedColumns]);
-  const deliveryReadiness = useBoardDeliveryReadiness(boardId, deliveryCards,
+  const technicalDeliveryCards = useMemo(() => deliveryCards.filter(card => !card.spec_id || card.card_type === 'test'), [deliveryCards]);
+  const deliveryReadiness = useBoardDeliveryReadiness(boardId, technicalDeliveryCards,
     !accessLost && !authorizing && permissions.has('code_traceability.evidence.read'), `${refreshKey}:${liveRevision}`,
     isCardModalOpen || stackOwnsCard);
   const reportedImplementation = useBoardReportedImplementation(boardId, deliveryCards,

@@ -1,7 +1,7 @@
 export const deliveryProgressHelp = `
 ## Task progress — What changed and what remains
 
-The board shows **Reported implementation** for active work with completed criteria. Open a task to read its latest checkpoint, the files it affected and what remains. **Delivery** shows the reported results and the separate implementation and verification evidence for the assigned requirements. Choose **Record progress** or **Record an update** in Delivery details, describe what changed and optionally what remains, then **Save update**. The application creates the audit receipt automatically. You never need to obtain, select or enter a receipt, technical target, impact classification or assessment score.
+The board shows **Reported implementation** for active work with completed criteria. Open a task's **Delivery** tab to read its latest checkpoint, the files it affected and what remains. Choose **Record progress**, describe what changed and what remains, and update the affected criteria before choosing **Save progress**. The same criterion results drive the percentages and the implementation column of the requirement list. Verification shows accepted evidence from the linked scenarios. The application creates the audit receipt automatically. You never need to obtain, select or enter a receipt, technical target, impact classification or assessment score.
 
 ### Submit a delivery
 
@@ -13,9 +13,9 @@ This also applies to **Test Cards**: describing a test does not create a passing
 
 If a response is lost, choose **Retry same submission**. The original content and submission identity are retained in memory so the application can confirm the original save without duplicating it. Wait for confirmation before closing the form. Drafts are not stored in browser local storage.
 
-After a version conflict, use **Refresh task**, review the current task and your preserved draft, then **I reviewed the current task** before sending a new intent. A successful save confirms only that submission, not that the delivery passed verification.
+After a version conflict in the progress form, use **Refresh progress**, review your draft against the current criteria, then choose **Use current Task revision** before saving. Verification results remain visible in the requirement list.
 
-To correct your update, open **Details → Delivery record history → Browse delivery records**, read the record and choose **Correct this update**. The application creates a new linked record. The original author, time and content remain unchanged. Corrections require current access and an In Progress task; another person's update cannot be rewritten.
+To correct the current result of a criterion, open **Record progress** and submit the corrected result with its reason. The original author, time and content remain unchanged. Delivery records that offer **Correct this update** create a linked correction in the record history.
 
 ### Fewer updates, the same history
 
@@ -31,7 +31,7 @@ For example: “The validation summary is implemented. Remaining: screen integra
 
 ### Progress and delivery
 
-A progress update does not complete a task. Delivery requires the applicable implementation evidence, tests and review. A successful handoff to Validation means the work was submitted for review; the reviewer and completion checks still decide the outcome.
+A progress update does not complete a task. Finalization collects **completeness** and **drift** and applies the configured completion checks, including applicable tests and review. A successful handoff to Validation means the work is ready for the reviewer to decide.
 
 The agent can submit related evidence and the final report together. Each item still retains its author, scope and history. A failed submission saves none of that combined operation. Retrying the same accepted submission does not create another delivery or move the task again.
 

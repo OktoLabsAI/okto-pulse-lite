@@ -87,7 +87,7 @@ it('keeps an independently verified requirement green and attributes the failed 
   expect(failed.querySelector('.lucide-circle-x')).toHaveAttribute('aria-hidden', 'true');
   expect(failed).toHaveTextContent('verify the corrected version and record the result');
   // The server percentage is authoritative even when only two rows are visible.
-  expect(screen.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '75');
+  expect(screen.getByRole('progressbar', { name: 'Verification evidence' })).toHaveAttribute('aria-valuenow', '75');
   expect(api.getPersistedReadinessProjection).toHaveBeenCalledOnce();
   expect(api.getDeliveryReadinessPage).not.toHaveBeenCalled();
   expect(screen.queryByRole('button', { name: 'Verification and pending work' })).not.toBeInTheDocument();
@@ -151,7 +151,7 @@ it('pages the assigned matrix on demand and returns to the first page on modal r
   fireEvent.click(screen.getByRole('button', { name: 'Next items' }));
   await screen.findByText('21–21 of 21 items', {}, { timeout: 2000 });
   expect(api.getPersistedReadinessProjection.mock.calls[1][2]).toEqual({ cardId: 'c', unitLimit: 20, cursor: 'page-two' });
-  expect(screen.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '75');
+  expect(screen.getByRole('progressbar', { name: 'Verification evidence' })).toHaveAttribute('aria-valuenow', '75');
   expect(screen.queryByRole('button', { name: 'Next items' })).not.toBeInTheDocument();
   view.rerender(<CardDeliveryDoDPanel boardId="b" card={card} refreshRequest={1} />);
   await screen.findByText('1–20 of 21 items', {}, { timeout: 2000 });
