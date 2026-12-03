@@ -827,6 +827,17 @@ class CommunitySqlAlchemyQualityAssessmentPreflightReader:
             raise TypeError("quality_assessment_session_factory_invalid")
         self._session_factory = session_factory
 
+    async def can_record_ambiguity(
+        self, *, actor_id: str, board_id: str, subject_type: AssessmentSubjectType,
+        subject_id: str, subject_version: int, channel: str,
+    ) -> bool:
+        async with self._session_factory() as session:
+            authority = await _ambiguity_authority_for(
+                session, actor_id=actor_id, board_id=board_id, subject_type=subject_type,
+                subject_id=subject_id, subject_version=subject_version, channel=channel,
+            )
+            return authority.domain_write and authority.quality_assess
+
     async def resolve_subject_board_id(
         self,
         *,

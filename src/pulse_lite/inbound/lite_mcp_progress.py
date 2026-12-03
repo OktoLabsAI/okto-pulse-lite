@@ -582,7 +582,10 @@ async def _guide(
                         board_id=board_id, subject_type=AssessmentSubjectType.IDEATION, subject_id=entity_id,
                         assessment_kind=AssessmentKind.AMBIGUITY, subject_edition=target.entity.edition,
                     ) is None
-                if needs_assessment:
+                if needs_assessment and await uow.quality_assessment_preflight().can_record_ambiguity(
+                    actor_id=actor.actor_id, board_id=board_id, subject_type=AssessmentSubjectType(target.native_kind),
+                    subject_id=entity_id, subject_version=target.entity.version, channel="mcp:quality_assess",
+                ):
                     recommended.append("transition:record_ambiguity")
 
     guide_names = {"execution", "progress"} if target.native_kind == "card" else {

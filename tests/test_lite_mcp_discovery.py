@@ -278,6 +278,12 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                 expected_revision=evaluated["revision"], patch={"description": "Rework"},
             )
             assert locked["reason"] == "subject_edit_requires_draft"
+            without_authority = await success("pulse_next", target_type="ideation", target_id=idea_id)
+            assert "transition:record_ambiguity" not in without_authority["next_actions"]
+            async with factory.begin() as session:
+                agent = await session.get(Agent, executor.actor_id)
+                agent.permission_flags = {**agent.permission_flags, "spec": {"entity": {"edit_fields": True}},
+                                          "ideation": {"quality": {"assess": True}}}
             command = (await success("pulse_next", target_type="ideation", target_id=idea_id))["next_transition"]
             assert command["arguments"]["action"] == "record_ambiguity"
             assert command["required_fields"] == ["request_id", "ambiguity_assessment"]
