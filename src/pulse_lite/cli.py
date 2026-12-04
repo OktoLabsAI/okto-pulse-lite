@@ -1378,14 +1378,17 @@ def main():
     sub_serve.set_defaults(func=cmd_serve)
 
     # Local, explicit authorization to execute external project tests.
-    runner = subparsers.add_parser("test-runner", help="Register a scoped local unittest runner")
+    runner = subparsers.add_parser("test-runner", help="Register a local runner for a project or one scenario")
     runner.add_argument("name")
     runner.add_argument("--workspace", required=True)
     runner.add_argument("--source-ref", required=True)
     runner.add_argument("--board-id", required=True)
-    runner.add_argument("--spec-id", required=True)
-    runner.add_argument("--scenario-id", required=True)
-    runner.add_argument("--test", action="append", required=True,
+    runner.add_argument("--home", type=Path, help="Data home used by the local Pulse Lite service")
+    runner.add_argument("--project", action="store_true",
+                        help="Authorize tracked scenario tests in this repository for the board")
+    runner.add_argument("--spec-id")
+    runner.add_argument("--scenario-id")
+    runner.add_argument("--test", action="append",
                         help="Tracked file.py::TestCase.test_method (repeatable)")
     runner.add_argument("--workspace-role", choices=("core", "community"),
                         help="Role of the primary checkout when pairing sources")
@@ -1591,21 +1594,30 @@ def main():
 
 def cmd_test_runner(args):
     from pulse_lite.config import CommunitySettings
-    from pulse_lite.adapters.external_test_runner import register_profile
+    from pulse_lite.adapters.external_test_runner import register_profile, register_project_profile
     try:
-        companions = [dict(zip(("role", "workspace", "source_ref", "revision"), values))
-                      for values in (args.companion or [])]
-        path = register_profile(root=Path(CommunitySettings().data_dir) / "test-runners",
-            name=args.name, workspace=args.workspace, source_ref=args.source_ref,
-            board_id=args.board_id, spec_id=args.spec_id, scenario_id=args.scenario_id,
-            test_ids=args.test, timeout_seconds=args.timeout,
-            workspace_role=args.workspace_role, companions=companions,
-            allow_long_running=getattr(args, "allow_long_running", False))
+        options = dict(root=(args.home or Path(CommunitySettings().data_dir)) / "test-runners",
+                       name=args.name, workspace=args.workspace, source_ref=args.source_ref,
+                       board_id=args.board_id, timeout_seconds=args.timeout,
+                       allow_long_running=args.allow_long_running)
+        if args.project:
+            if args.spec_id or args.scenario_id or args.test or args.workspace_role or args.companion:
+                raise ValueError("Use --project with the board and repository. Pulse derives each scenario selector.")
+            path = register_project_profile(**options)
+        else:
+            if not all((args.spec_id, args.scenario_id, args.test)):
+                raise ValueError("Use --project or supply --spec-id, --scenario-id and --test together.")
+            companions = [dict(zip(("role", "workspace", "source_ref", "revision"), values))
+                          for values in (args.companion or [])]
+            path = register_profile(**options, spec_id=args.spec_id, scenario_id=args.scenario_id,
+                                    test_ids=args.test, workspace_role=args.workspace_role, companions=companions)
     except (OSError, ValueError) as exc:
         print(f"Cannot register test runner: {exc}", file=sys.stderr)
         raise SystemExit(2) from exc
     print(f"Registered local execution authority: {path}")
     print("Tests execute as the Pulse OS user. Only register trusted project code.")
+    if args.project:
+        print("Read pulse_next for each Task. Create the tracked test methods listed in work.scenarios[].external_runners[].test_selector.")
     print('Execute via scenario evidence with replay={"runner_ref":"' + args.name + '","revision":"<full Git commit>"}.')
 
 

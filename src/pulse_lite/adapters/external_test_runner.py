@@ -29,6 +29,7 @@ from .test_evidence import (
 
 SCHEMA = "okto-pulse-external-unittest/v1"
 PAIRED_PROFILE_SCHEMA = "okto-pulse-external-unittest-profile/v2"
+PROJECT_PROFILE_SCHEMA = "okto-pulse-external-unittest-project/v1"
 _LONG_TIMEOUT_AUTHORIZATION = "local-long-running/v1"
 _MAX_LONG_TIMEOUT_SECONDS = 3600
 _NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}")
@@ -57,12 +58,7 @@ def _profile_path(root, name):
 def register_profile(*, root, name, workspace, source_ref, board_id, spec_id,
                      scenario_id, test_ids, timeout_seconds=60,
                      workspace_role=None, companions=None, allow_long_running=False):
-    path = _profile_path(Path(root), name)
-    workspace = Path(workspace)
-    if not workspace.is_absolute() or not workspace.is_dir():
-        _fail("absolute_workspace_required")
-    _assert_no_reparse_chain(workspace, allow_missing=False)
-    data = dict(schema_version=SCHEMA, workspace=str(workspace), source_ref=source_ref,
+    data = dict(schema_version=SCHEMA, workspace=str(Path(workspace)), source_ref=source_ref,
                 board_id=board_id, spec_id=spec_id, scenario_id=scenario_id,
                 test_ids=test_ids, timeout_seconds=timeout_seconds)
     if companions:
@@ -71,30 +67,59 @@ def register_profile(*, root, name, workspace, source_ref, board_id, spec_id,
         data["companions"] = companions
     elif workspace_role is not None:
         _fail("companion_required_for_workspace_role")
+    return _register(root, name, data, allow_long_running)
+
+
+def register_project_profile(*, root, name, workspace, source_ref, board_id,
+                             timeout_seconds=60, allow_long_running=False):
+    """Authorize the tracked scenario tests of one local repository for one board."""
+    workspace = Path(workspace).absolute()
+    data = dict(schema_version=PROJECT_PROFILE_SCHEMA, workspace=str(workspace), source_ref=source_ref,
+                board_id=board_id, timeout_seconds=timeout_seconds)
+    return _register(root, name, data, allow_long_running)
+
+
+def _register(root, name, data, allow_long_running):
+    path = _profile_path(Path(root), name)
     if type(allow_long_running) is not bool:
         _fail("timeout_authorization_invalid")
     if allow_long_running:
         data["timeout_authorization"] = _LONG_TIMEOUT_AUTHORIZATION
     _validate_profile(data)
+    if data["schema_version"] == PROJECT_PROFILE_SCHEMA:
+        workspace = Path(data["workspace"])
+        top_level = _git(workspace, "rev-parse", "--show-toplevel").decode("utf-8").strip()
+        if Path(top_level).resolve() != workspace.resolve():
+            _fail("project_workspace_must_be_git_root")
     path.parent.mkdir(parents=True, exist_ok=True)
-    # A local operator must explicitly remove a profile to replace its authority.
-    with path.open("x", encoding="utf-8") as stream:
-        json.dump(data, stream, indent=2)
+    try:
+        with path.open("x", encoding="utf-8") as stream:
+            json.dump(data, stream, indent=2)
+    except FileExistsError:
+        if data["schema_version"] != PROJECT_PROFILE_SCHEMA or _read_profile(path) != data:
+            raise
     return path
 
 
 def _validate_profile(data):
-    keys = {"schema_version", "workspace", "source_ref", "board_id", "spec_id",
-            "scenario_id", "test_ids", "timeout_seconds"}
     if not isinstance(data, dict):
         _fail("profile_invalid")
-    paired = data.get("schema_version") == PAIRED_PROFILE_SCHEMA
+    mode = data.get("schema_version")
+    if mode not in (SCHEMA, PAIRED_PROFILE_SCHEMA, PROJECT_PROFILE_SCHEMA):
+        _fail("profile_invalid")
+    project = mode == PROJECT_PROFILE_SCHEMA
+    paired = mode == PAIRED_PROFILE_SCHEMA
+    identity_fields = ("workspace", "source_ref", "board_id") if project else (
+        "workspace", "source_ref", "board_id", "spec_id", "scenario_id",
+    )
+    keys = {"schema_version", "timeout_seconds", *identity_fields}
+    if not project:
+        keys.add("test_ids")
     if paired:
         keys |= {"workspace_role", "companions"}
-    if set(data) not in (keys, keys | {"timeout_authorization"}) or data["schema_version"] not in {SCHEMA, PAIRED_PROFILE_SCHEMA}:
+    if set(data) not in (keys, keys | {"timeout_authorization"}):
         _fail("profile_invalid")
-    if any(not isinstance(data[k], str) or not data[k].strip()
-           for k in ("workspace", "source_ref", "board_id", "spec_id", "scenario_id")):
+    if any(not isinstance(data[k], str) or not data[k].strip() for k in identity_fields):
         _fail("profile_invalid")
     workspace = Path(data["workspace"])
     if not workspace.is_absolute() or not workspace.is_dir():
@@ -106,6 +131,8 @@ def _validate_profile(data):
     ceiling = _MAX_LONG_TIMEOUT_SECONDS if authorization is not None else 120
     if type(data["timeout_seconds"]) is not int or not 1 <= data["timeout_seconds"] <= ceiling:
         _fail("timeout_invalid")
+    if project:
+        return
     ids = data["test_ids"]
     if not isinstance(ids, list) or not 1 <= len(ids) <= 100 or any(not isinstance(v, str) for v in ids):
         _fail("test_ids_invalid")
@@ -224,6 +251,10 @@ def _observe(profile, revision):
         root = Path(temp) / "project"
         root.mkdir()
         _snapshot(Path(profile["workspace"]), revision, root)
+        if profile["schema_version"] == PROJECT_PROFILE_SCHEMA:
+            selector = profile["test_ids"][0]
+            if not (root / selector.split("::", 1)[0]).is_file():
+                _fail("project_test_file_missing_in_commit:" + selector)
         paired_roots = {}
         if profile["schema_version"] == PAIRED_PROFILE_SCHEMA:
             paired_roots[profile["workspace_role"]] = str(root)
@@ -263,6 +294,9 @@ def _observe(profile, revision):
                 missing_code="external_test.result_missing", invalid_code="external_test.result_invalid")
         result = _decode_manifest_json(raw, source="unittest result")
         if set(result) == {"runner_error"} and isinstance(result["runner_error"], str):
+            if profile["schema_version"] == PROJECT_PROFILE_SCHEMA:
+                _fail("project_test_setup_failed:" + selector +
+                      "; check that the tracked method exists and can import its dependencies")
             _fail("runner_setup_failed:" + result["runner_error"] +
                   "; check test selectors and dependencies in the Pulse Python environment")
         keys = {"tests_run", "failures", "errors", "skipped", "expected_failures", "unexpected_successes"}
@@ -282,6 +316,22 @@ def _observe(profile, revision):
                                            (assertion,), datetime.now(timezone.utc).isoformat())
 
 
+def project_test_selector(spec_id, scenario_id):
+    """Derive one portable unittest selector from the authorized Spec and scenario IDs."""
+    directory = (f"spec-{spec_id}" if re.fullmatch(r"[a-z0-9_-]{1,80}", spec_id)
+                 else "encoded-" + hashlib.sha256(spec_id.encode()).hexdigest())
+    method = (f"test_scenario_{scenario_id}" if re.fullmatch(r"[a-z0-9_]{1,80}", scenario_id)
+              else "test_encoded_" + hashlib.sha256(scenario_id.encode()).hexdigest())
+    return f"tests/pulse/{directory}/test_scenarios.py::PulseScenarios.{method}"
+
+
+def _read_profile(path):
+    raw = _read_regular_file_secure(path, max_bytes=16384,
+        missing_code="external_test.runner_not_registered_use_local_cli",
+        invalid_code="external_test.profile_invalid")
+    return _decode_manifest_json(raw, source="local runner profile")
+
+
 def scoped_runner_refs(ledger, *, board_id, spec_id, scenario_ids):
     """Publish runner names only for the authorized board, Spec and scenarios."""
     root = profile_root(ledger)
@@ -296,18 +346,20 @@ def scoped_runner_refs(ledger, *, board_id, spec_id, scenario_ids):
     for path in paths[:256]:
         try:
             canonical = _profile_path(root, path.stem)
-            raw = _read_regular_file_secure(canonical, max_bytes=16384,
-                missing_code="external_test.runner_not_registered", invalid_code="external_test.profile_invalid")
-            profile = _decode_manifest_json(raw, source="local runner profile")
-            if not isinstance(profile, dict) or profile.get("board_id") != board_id or profile.get("spec_id") != spec_id:
-                continue
-            scenario_id = profile.get("scenario_id")
-            if not isinstance(scenario_id, str) or scenario_id not in scenario_ids:
+            profile = _read_profile(canonical)
+            if not isinstance(profile, dict) or profile.get("board_id") != board_id:
                 continue
             _validate_profile(profile)
         except (ValueError, OSError):
             continue
-        refs.setdefault(scenario_id, []).append({"runner_ref": canonical.stem, "source_ref": profile["source_ref"]})
+        identity = {"runner_ref": canonical.stem, "source_ref": profile["source_ref"]}
+        if profile["schema_version"] == PROJECT_PROFILE_SCHEMA:
+            for scenario_id in scenario_ids:
+                refs.setdefault(scenario_id, []).append({
+                    **identity, "test_selector": project_test_selector(spec_id, scenario_id),
+                })
+        elif profile["spec_id"] == spec_id and profile["scenario_id"] in scenario_ids:
+            refs.setdefault(profile["scenario_id"], []).append(identity)
     return refs, len(paths) > 256
 
 
@@ -319,13 +371,14 @@ async def execute_external_request(request, *, ledger, scope, status, actor_id, 
     if not isinstance(revision, str) or not _REVISION.fullmatch(revision):
         _fail("immutable_revision_required")
     path = _profile_path(profile_root(ledger), request["runner_ref"])
-    raw = _read_regular_file_secure(path, max_bytes=16384,
-            missing_code="external_test.runner_not_registered_use_local_cli",
-            invalid_code="external_test.profile_invalid")
-    profile = _decode_manifest_json(raw, source="local runner profile")
+    profile = _read_profile(path)
     _validate_profile(profile)
-    if any(profile[k] != scope[k] for k in ("board_id", "spec_id", "scenario_id")):
+    project = profile["schema_version"] == PROJECT_PROFILE_SCHEMA
+    scope_keys = ("board_id",) if project else ("board_id", "spec_id", "scenario_id")
+    if any(profile[key] != scope[key] for key in scope_keys):
         _fail("profile_scope_mismatch")
+    if project:
+        profile = {**profile, "test_ids": [project_test_selector(scope["spec_id"], scope["scenario_id"])]}
     basis = dict(source_ref=profile["source_ref"], revision=revision,
                  runner_ref=request["runner_ref"], test_ids=profile["test_ids"])
     if profile["schema_version"] == PAIRED_PROFILE_SCHEMA:

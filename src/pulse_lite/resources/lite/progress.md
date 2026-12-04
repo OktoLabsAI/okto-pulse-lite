@@ -85,22 +85,30 @@ product commit. Copy the full lowercase 40- or 64-character hash from
 `next_step.example_fields.scenario_results` when `pulse_next` selects the
 external test, and replace the example revision and status with your values.
 The outer `expected_revision` and `expected_spec_revision` still come from
-the same `pulse_next` response. When the runner is missing, report the scenario as blocked
-and name the runner or environment needed. For an external project, the
-installation operator registers a scoped runner with `pulse-lite test-runner`
-using the board, Spec, scenario, source and a tracked
-`file.py::TestCase.test_method` selector. The test must assert the scenario's
-expected outcomes and open files from the checked-out revision. For a Node
-or Playwright suite, the tracked unittest method can invoke the specific
-scenario and assert its actual result. The operator
-uses the same `DATA_DIR` as the running Pulse installation, for example:
+the same `pulse_next` response.
+
+Set up one project runner for the repository and board. If you have shell
+access on the Pulse host, run this yourself from the repository root with the
+installed Pulse Lite CLI. Use your runner and repository names and the current
+board ID. Use the same `DATA_DIR` as the service or pass its `--home`.
 
 ```text
-pulse-lite test-runner runner-name --workspace ABSOLUTE_REPO_PATH --source-ref SOURCE --board-id BOARD_ID --spec-id SPEC_ID --scenario-id SCENARIO_ID --test tests/test_feature.py::FeatureTest.test_outcome
+pulse-lite test-runner my-project --project --workspace . --source-ref external:my-project --board-id BOARD_ID
 ```
 
-Refresh `pulse_next` on the Task after registration and copy the discovered
-`runner_ref`. A screenshot
+This authorizes execution of the repository's tracked tests as the Pulse OS
+user. Once enrolled, the same runner serves all Specs on that board for this
+repository. If you only have remote MCP access, ask for that host enrollment once.
+For each scenario, `pulse_next` returns its `test_selector` alongside the
+runner. Create that unittest file and method, write assertions for the
+scenario, and commit the test with the work it exercises. The method can
+execute a Node or Playwright test and assert its actual result. Existing
+individually configured test runners can also be used.
+
+Runner setup guides planning. You can start eligible work, write the tests
+and register the project before reporting verification. If setup is still missing
+when you need to verify the result, report `blocked` with the concrete prerequisite.
+A screenshot
 or a successful standalone script can support the checkpoint. To obtain a
 receipt, run the registered test through the reporting call. Use the full
 commit ID from `git rev-parse HEAD`. Consult `pulse_next` on the Spec for

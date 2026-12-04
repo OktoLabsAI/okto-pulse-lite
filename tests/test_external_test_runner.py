@@ -1,12 +1,15 @@
 """Real external subprocess tests; receipts cannot be supplied by the caller."""
 
 from copy import deepcopy
+from dataclasses import replace
 import json
 import subprocess
 
 import pytest
 
-from pulse_lite.adapters.external_test_runner import register_profile, profile_root
+from pulse_lite.adapters.external_test_runner import (
+    profile_root, project_test_selector, register_profile, register_project_profile,
+)
 from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestEvidenceExecutionIssuer,
     CommunityTestEvidenceWriteVerifier, CommunityTestEvidenceError,
@@ -16,10 +19,10 @@ from core.domain.verification_currentness import VerificationContext
 from core.ports.test_evidence import TestEvidenceExecutionRequest as Request
 
 
-def issuance_context(*, board_id="board"):
+def issuance_context(*, board_id="board", spec_id="spec", scenario_id="scenario"):
     """Typed input at the issuer boundary; this fixture grants no native authority."""
-    return VerificationContext(board_id=board_id, spec_id="spec", spec_edition=1,
-        scenario_id="scenario", scenario_sha256="a" * 64, verification_method="automated_test",
+    return VerificationContext(board_id=board_id, spec_id=spec_id, spec_edition=1,
+        scenario_id=scenario_id, scenario_sha256="a" * 64, verification_method="automated_test",
         generation=1, ordinal=1, reservation_id="external-runner-adapter-fixture")
 
 
@@ -94,6 +97,62 @@ async def test_real_external_run_receipt_and_typed_roundtrip(tmp_path, project):
     manifest["execution_basis"] = {"revision": "invalid"}
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     assert not verify(ledger, request, evidence).verified
+
+
+@pytest.mark.asyncio
+async def test_one_project_registration_executes_tracked_tests_across_specs(tmp_path, project):
+    workspace, old_revision = project
+    ledger = CommunityEvidenceLedger(evidence_root=tmp_path / "evidence")
+    args = dict(root=profile_root(ledger), name="project-runner", workspace=workspace,
+                source_ref="external:example", board_id="board")
+    assert register_project_profile(**args) == register_project_profile(**args)
+    with pytest.raises(FileExistsError):
+        register_project_profile(**{**args, "board_id": "foreign"})
+
+    async def no_http(*args):
+        pytest.fail("project tests execute the scoped external runner")
+
+    issuer = CommunityTestEvidenceExecutionIssuer(ledger=ledger, executor=no_http)
+    request = Request(board_id="board", spec_id="spec", scenario_id="scenario", status="passed",
+        manifest_ref=None, actor_id="agent", scenario_sha256="sha256:" + "a" * 64,
+        verification_context=issuance_context(),
+        inline_replay={"runner_ref": "project-runner", "revision": old_revision})
+    assert await issuer.scoped_runner_refs(board_id="foreign", spec_id="spec", scenario_ids={"scenario"}) == ({}, False)
+    with pytest.raises(CommunityTestEvidenceError, match="profile_scope_mismatch"):
+        await issuer.execute(replace(request, board_id="foreign",
+            verification_context=issuance_context(board_id="foreign")))
+    with pytest.raises(CommunityTestEvidenceError, match="project_test_file_missing_in_commit"):
+        await issuer.execute(request)
+    assert not ledger.receipt_root.exists()
+
+    subjects = (("spec", "scenario"), ("another-spec", "scenario-2"))
+    for spec_id, scenario_id in subjects:
+        refs, truncated = await issuer.scoped_runner_refs(board_id="board", spec_id=spec_id, scenario_ids={scenario_id})
+        selector = project_test_selector(spec_id, scenario_id)
+        assert refs == {scenario_id: [{"runner_ref": "project-runner", "source_ref": "external:example",
+                                     "test_selector": selector}]}
+        assert not truncated
+        filename, test = selector.split("::", 1)
+        suite, method = test.split(".", 1)
+        module = workspace / filename
+        module.parent.mkdir(parents=True)
+        module.write_text(f"import unittest\nclass {suite}(unittest.TestCase):\n"
+                          f"    def {method}(self):\n        self.assertEqual(2 + 2, 4)\n", encoding="utf-8")
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(workspace), *args], stderr=subprocess.DEVNULL).decode().strip()
+    git("add", "--", "tests")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-m", "tracked scenario methods")
+    revision = git("rev-parse", "HEAD")
+    for spec_id, scenario_id in subjects:
+        current = replace(request, spec_id=spec_id, scenario_id=scenario_id,
+            verification_context=issuance_context(spec_id=spec_id, scenario_id=scenario_id),
+            inline_replay={"runner_ref": "project-runner", "revision": revision})
+        result = await issuer.execute(current)
+        evidence = Evidence.model_validate(result.evidence).model_dump(exclude_none=True)
+        assert verify(ledger, current, evidence).verified
+        basis = evidence["execution_attestation"]["execution_basis"]
+        assert basis["revision"] == revision
+        assert basis["test_ids"] == [project_test_selector(spec_id, scenario_id)]
 
 
 @pytest.mark.asyncio

@@ -87,11 +87,13 @@ observed behavior, `inspection` for a direct check and `static_analysis` for a
 check of source or other artifacts without running the product.
 
 After defining the scenarios, call `pulse_next` on the Spec and read
-`verification_setup.scenarios_to_check`. For an external product, arrange a
-scoped runner for each listed scenario before implementation. Assign that work
-explicitly if the repository or tests are still being prepared. Tests of Pulse's
-own API can use declarative HTTP steps. Choose the planned method based on
-what the scenario requires. See the progress guide for how to record proof.
+`verification_setup.scenarios_to_check`. Plan the test work for the listed
+scenarios as part of their Tasks. One project runner can execute the external
+repository's tracked tests for the board. The runner is needed to record proof.
+Eligible Tasks can start while tests and setup are being prepared. Keep
+`automated_test` for outcomes the plan expects a test to assert. Tests of the
+Pulse API can use declarative HTTP steps. See the progress guide for registration
+and submission.
 
 ## Code Evidence Matrix
 

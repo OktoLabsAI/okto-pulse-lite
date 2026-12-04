@@ -692,7 +692,7 @@ async def _guide(
         automated = {row["id"] for row in target.entity.test_scenarios or ()
                      if (row.get("verification_method") or "automated_test") == "automated_test"}
         runners, truncated = await _external_runners(board_id, entity_id, automated, actor)
-        if setup := _verification_setup(automated, runners, truncated):
+        if setup := _verification_setup(automated, runners, truncated, board_id=board_id):
             payload["verification_setup"] = setup
     if include_work and card_id is not None and target.kind != "test":
         payload["work"] = await _card_work(
@@ -1130,6 +1130,7 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             "Save material changes before verifying. Use verification for proof: an automated_test takes inline_replay or manifest_ref; inspection, "
             "demonstration and static_analysis take a report. Use blocked or not_run when you cannot verify. "
             "For an external automated test, use the scenario's external_runners[].runner_ref and the full Git commit. "
+            "For a project runner, commit the executable test at its displayed test_selector. "
             "If the external runner is unavailable, record blocked with the test and runner needed, "
             "then consult pulse_next on the Spec for eligible work. "
             "A verification_id confirms recording; verification_status must be passed for current proof. "
@@ -1243,7 +1244,7 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
                 scoped = sorted(runners.get(item["id"], []), key=lambda row: row["runner_ref"])
                 item["external_runners"] = scoped[:10]
                 item["external_runners_truncated"] = truncated or len(scoped) > 10
-    if setup := _verification_setup(automated, runners, truncated):
+    if setup := _verification_setup(automated, runners, truncated, board_id=target.board.id):
         result["verification_setup"] = setup
     return result
 
@@ -1256,17 +1257,20 @@ async def _external_runners(board_id, spec_id, scenario_ids, actor):
     return None, False
 
 
-def _verification_setup(scenario_ids, runners, truncated):
+def _verification_setup(scenario_ids, runners, truncated, *, board_id):
     if not scenario_ids:
         return None
     unchecked = sorted(scenario_id for scenario_id in scenario_ids if not (runners or {}).get(scenario_id))
     instruction = (
-        "Before editing code, confirm how each automated scenario will produce proof. For an external product, "
-        "use a scoped external runner at the full Git commit. Ask the installation operator to register a tracked "
-        "unittest selector for each affected scenario. For tests against Pulse's own API, use local API inline replay "
-        "or a registered HTTP manifest. See pulse-lite://guides/progress."
+        "Plan automated verification for these scenarios. An external product can use one project runner for the board. "
+        "On the Pulse host, run this from the repository root with your project name: "
+        f"`pulse-lite test-runner my-project --project --workspace . --source-ref external:my-project --board-id {board_id}`. "
+        "Write the tests alongside implementation and commit them at the selectors that pulse_next supplies. "
+        "Runner setup is required to record external proof. Eligible work can start while setup is pending. For Pulse API tests, "
+        "use local API inline replay or a registered HTTP manifest. See pulse-lite://guides/progress."
         if unchecked else
-        "Scoped runners are listed in work.scenarios on each Task. Confirm the selected tests assert the planned outcomes."
+        "Read work.scenarios on each Task. For a project runner, write and commit the test at test_selector. "
+        "Confirm each selected test asserts the planned outcome."
     )
     return {
         "automated_scenario_count": len(scenario_ids),
@@ -1452,8 +1456,8 @@ async def _issue_progress_proof(target, patch, actor, uow):
                 "VALIDATION_ERROR", "scenario_http_manifest_unavailable",
                 f"Scenario {patch['scenario_id']}: verification.manifest_ref identifies a registered declarative "
                 "manifest for Pulse's API. For a repository test, use verification.inline_replay with the "
-                "scenario's scoped runner_ref and full Git commit. Ask the installation operator to register "
-                "its tracked unittest selector if needed.",
+                "scenario's scoped runner_ref and full Git commit. If needed, use pulse-lite test-runner --project "
+                "on the Pulse host to authorize the repository once.",
             ) from exc
         raise LiteToolError("VALIDATION_ERROR", "scenario_verification_rejected",
                             f"Scenario {patch['scenario_id']}: {exc}") from exc

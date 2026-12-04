@@ -41,7 +41,7 @@ def test_blocked_automated_scenario_does_not_hide_recoverable_static_proof():
     static = {"id": "static", "verification_method": "static_analysis"}
     work = {
         "context_accessible": True,
-        "verification_setup": lite_mcp_progress._verification_setup({"automated"}, {}, False),
+        "verification_setup": lite_mcp_progress._verification_setup({"automated"}, {}, False, board_id="board"),
         "scenarios": [automated, static],
         "reporting": {"tool": "pulse_report_progress", "arguments": {"expected_spec_revision": 3}},
     }
@@ -52,19 +52,22 @@ def test_blocked_automated_scenario_does_not_hide_recoverable_static_proof():
     ]
     missing_runner = card_next_step("board", guide, pending[:1])
     assert missing_runner["state"] == "blocked"
-    assert "installation operator" in missing_runner["instruction"]
+    assert "pulse-lite test-runner --project" in missing_runner["instruction"]
     assert "verification.manifest_ref" in missing_runner["instruction"]
     assert work["verification_setup"]["scenarios_to_check"] == ["automated"]
+    assert "--board-id board" in work["verification_setup"]["instruction"]
 
     observed = card_next_step("board", guide, pending)
     assert observed["tool"] == "pulse_report_progress"
     assert 'method="static_analysis"' in observed["instruction"]
     assert observed["required_fields"] == ["request_id", "scenario_results"]
 
-    automated["external_runners"] = [{"runner_ref": "registered-runner"}]
+    automated["external_runners"] = [{"runner_ref": "registered-runner",
+        "test_selector": "tests/pulse/spec-demo/test_scenarios.py::PulseScenarios.test_scenario_automated"}]
     replay = card_next_step("board", guide, pending[:1])
     assert replay["tool"] == "pulse_report_progress"
     assert "verification.inline_replay" in replay["instruction"]
+    assert automated["external_runners"][0]["test_selector"] in replay["instruction"]
     example = replay["example_fields"]["scenario_results"][0]
     assert example["validated_revision"] == 3
     assert example["scenario_id"] == "automated"
