@@ -91,6 +91,16 @@ async def test_shared_authority_typed_response_pagination_and_policy(api):
 
 
 @pytest.mark.asyncio
+async def test_planning_request_does_not_ask_for_delivery_proof(api):
+    response = await api.client.get(URL, params={'include_graph': 'false', 'include_delivery': 'false'})
+    assert response.status_code == 200, response.text
+    assert not api.calls[0][0].read_delivery
+    assert not api.calls[0][0].read_graph
+    assert response.json()['structure']['complete_for_scope']
+    assert response.json()['delivery']['counts']['obligations'] is None
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize(('params', 'status', 'reads'), [
     ({}, 200, 2),
     ({'cursor': 'spec-coverage-v1:' + 'a' * 64 + ':1'}, 409, 1),

@@ -32,8 +32,11 @@ from pulse_lite.adapters.sqlalchemy_persisted_readiness import (
     CommunityPersistedReadinessStore, ReadinessLeaseLost,
 )
 from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
+from pulse_lite.adapters.sqlalchemy_spec_coverage import CommunitySpecCoverageReader
 from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
 from core.ports.delivery_readiness import ReadinessReadError
+from core.ports.spec_coverage_query import SpecCoverageQuery
+from core.services.spec_coverage_query import project_spec_coverage
 from core.services.persisted_delivery_readiness import (
     ProjectedUnit, build_readiness_generation, readiness_manifest_digest,
 )
@@ -122,7 +125,7 @@ async def _seed_one_spec(engine):
 
 
 @pytest.mark.asyncio
-async def test_recorded_progress_is_materialized_with_the_current_generation(tmp_path):
+async def test_recorded_progress_is_materialized_with_the_current_generation(tmp_path, monkeypatch):
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'progress.sqlite3'}")
     scope = {"board_id": "board", "spec_id": "spec"}
     try:
@@ -152,6 +155,10 @@ async def test_recorded_progress_is_materialized_with_the_current_generation(tmp
             await store.invalidate_summary(**scope)
             assert await store.recorded_summary(**scope, edition=1) is None
             assert await store.recorded_summary(**scope, edition=1, allow_previous=True) == (previous_id, previous, False)
+            query = SpecCoverageQuery(**scope, actor_scope_ref="owner", read_delivery=False)
+            uncached = await CommunitySpecCoverageReader(session, delivery_store=object()).read(query, timeout_ms=15000)
+            assert uncached.planning_summary is None
+            assert project_spec_coverage(query, uncached)["structure"]["summary"]["ac_total"] == 1
         await asyncio.sleep(0.06)
         assert await worker.process_once() == 1
         async with AsyncSession(engine) as session:
@@ -160,6 +167,14 @@ async def test_recorded_progress_is_materialized_with_the_current_generation(tmp
             assert current_id != previous_id
             assert current["implementation"] == {"completed": 1, "total": 1, "percent": 100}
             assert current["card_implementation"]["task"] == current["implementation"]
+            reader = CommunitySpecCoverageReader(session, delivery_store=object())
+            monkeypatch.setattr(reader, "_source", lambda _: pytest.fail("Planning summary should use persistence"))
+            snapshot = await reader.read(query, timeout_ms=15000)
+            await reader.verify_source(query, snapshot.source_revision, timeout_ms=15000)
+            response = project_spec_coverage(query, snapshot)
+            assert snapshot.source_revision.endswith(current_id)
+            assert response["structure"]["summary"] == current["planning"]
+            assert response["structure"]["summary"]["ac_total"] == 1
         projection = await worker.store.read(**scope, edition=1)
         assert "recorded_progress" not in projection.summaries[0]
     finally:

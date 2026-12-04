@@ -86,7 +86,11 @@ def _prepare_spec_coverage(query: SpecCoverageQuery, snapshot: SpecCoverageSnaps
 
     # Reuse the normative structural resolver verbatim. An incomplete inventory
     # cannot use its legacy zero-denominator convention as a coverage claim.
-    structure = spec_coverage_summary(spec, cards=list(snapshot.cards)) if snapshot.source_complete else None
+    structure = snapshot.planning_summary
+    if structure is not None and (not snapshot.source_complete or query.read_delivery or query.read_graph):
+        raise ValueError('spec_coverage_source_invalid')
+    if structure is None and snapshot.source_complete:
+        structure = spec_coverage_summary(spec, cards=list(snapshot.cards))
     rows = []
     blockers = []
     rejected = []

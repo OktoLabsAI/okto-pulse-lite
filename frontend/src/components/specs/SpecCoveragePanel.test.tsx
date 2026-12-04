@@ -64,7 +64,7 @@ it('renders planning and recorded progress while graph observations are unavaila
   expect(screen.getByText(/does not approve a gate/)).toBeVisible();
   expect(screen.queryByRole('tab')).not.toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'View Implementation proof details' })).toBeVisible();
-  expect(api.getSpecCoverage.mock.calls[0][2]).toEqual({ graph_mode: 'summary', include_graph: false, limit: 200, cursor: undefined });
+  expect(api.getSpecCoverage.mock.calls[0][2]).toEqual({ graph_mode: 'summary', include_graph: false, include_delivery: false, limit: 200, cursor: undefined });
 });
 
 it('shows the graph failure and a retry only after diagnostics are requested', async () => {
@@ -111,7 +111,7 @@ it('loads one observation per diagnostics visit and resets the cursor across vie
   const view = render(<SpecCoveragePanel {...props} />);
   await screen.findByRole('progressbar', planning); openPlanning(); openDiagnostics();
   await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
-  expect(api.getSpecCoverage.mock.calls[1][2]).toEqual({ graph_mode: 'detail', include_graph: true, limit: 200, cursor: undefined });
+  expect(api.getSpecCoverage.mock.calls[1][2]).toEqual({ graph_mode: 'detail', include_graph: true, include_delivery: false, limit: 200, cursor: undefined });
   back(); expect(api.getSpecCoverage).toHaveBeenCalledTimes(2);
   openPlanning(); openDiagnostics(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(3));
   view.rerender(<SpecCoveragePanel {...props} revision="2" />);
@@ -223,7 +223,7 @@ it('paginates only the current detail observation and rejects a changed source p
   fireEvent.click(await screen.findByRole('button', { name: 'Load more diagnostics' }));
   expect(await screen.findByText(/source or graph changed/)).toBeVisible();
   expect(screen.queryByText(/requirement: foreign/)).not.toBeInTheDocument();
-  expect(api.getSpecCoverage.mock.calls[2][2]).toEqual({ graph_mode: 'detail', include_graph: true, limit: 200, cursor: 'cursor' });
+  expect(api.getSpecCoverage.mock.calls[2][2]).toEqual({ graph_mode: 'detail', include_graph: true, include_delivery: false, limit: 200, cursor: 'cursor' });
 });
 
 it('does not poll or retry unavailable or updating summary facts', async () => {

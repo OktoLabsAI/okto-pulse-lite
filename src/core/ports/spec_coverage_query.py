@@ -88,6 +88,7 @@ class SpecCoverageSnapshot:
     delivery_state: Literal['available', 'restricted', 'unavailable'] = 'available'
     graph: SpecCoverageGraphFacts | None = None
     graph_scope: SpecCoverageGraphScope | None = None
+    planning_summary: dict | None = None
 
 
 class SpecCoverageReadPort(Protocol):

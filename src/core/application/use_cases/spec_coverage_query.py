@@ -22,6 +22,7 @@ class SpecCoverageCommand:
     timeout_ms: int | None = None
     graph_mode: str = 'summary'
     include_graph: bool = True
+    include_delivery: bool = True
 
 
 class SpecCoverageUseCase:
@@ -35,7 +36,7 @@ class SpecCoverageUseCase:
             'spec.integration_requirements.read', 'spec.observability_requirements.read',
         )), uow=uow, board_id=command.board_id)
         permissions = await resolve_actor_permissions(actor, uow, command.board_id)
-        read_delivery = decide_authorization(actor, PermissionRequirement('code_traceability.evidence.read'),
+        read_delivery = command.include_delivery and decide_authorization(actor, PermissionRequirement('code_traceability.evidence.read'),
             permissions=permissions).allowed
         read_graph = command.include_graph and decide_authorization(actor, PermissionRequirement('kg.query.related_context'),
             permissions=permissions).allowed

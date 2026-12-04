@@ -24,12 +24,14 @@ from core.application.kg_runtime_access import resolve_spec_coverage_graph_read,
 from core.ports.spec_coverage_query import (
     MAX_SPEC_COVERAGE_ITEMS, MAX_SPEC_COVERAGE_FACTS, SpecCoverageSnapshot, SpecCoverageGraphFacts,
 )
+from core.services.analytics_service import spec_coverage_summary
 
 
 _SPEC_FIELDS = ('id', 'board_id', 'edition', 'version', 'title', 'status', 'archived',
     'test_scenarios', 'skip_test_coverage', 'skip_rules_coverage', 'skip_decisions_coverage',
     'skip_ir_coverage', 'skip_or_coverage', *(name for _, name in COLLECTIONS))
 _CARD_FIELDS = ('id', 'board_id', 'spec_id', 'title', 'card_type', 'status', 'archived', 'policy_version', 'test_scenario_ids')
+_PLANNING_GENERATION_PREFIX = 'planning-generation-v1:'
 
 
 def _log_graph_refusal(query, failure, *, stage):
@@ -126,19 +128,27 @@ class CommunitySpecCoverageReader:
         deadline = _deadline(timeout_ms, deadline)
         try:
             async with asyncio.timeout(_remaining(deadline)):
-                if _revision(*(await self._source(query))) != source_revision:
+                if source_revision.startswith(_PLANNING_GENERATION_PREFIX):
+                    stored = await self._persisted_planning(query)
+                    current_revision = stored.source_revision if stored else None
+                else:
+                    current_revision = _revision(*(await self._source(query)))
+                if current_revision != source_revision:
                     raise ValueError('spec_coverage_source_changed')
                 _remaining(deadline)
         except TimeoutError as exc:
             raise GraphQueryTimeout('Spec coverage source deadline exceeded.') from exc
 
     async def _source(self, query):
+        return await self._structural_source(board_id=query.board_id, spec_id=query.spec_id)
+
+    async def _structural_source(self, *, board_id: str, spec_id: str):
         spec = (await self._session.execute(select(*(getattr(Spec, key) for key in _SPEC_FIELDS))
-            .where(Spec.board_id == query.board_id, Spec.id == query.spec_id, Spec.archived.is_(False)))).one_or_none()
+            .where(Spec.board_id == board_id, Spec.id == spec_id, Spec.archived.is_(False)))).one_or_none()
         if spec is None:
-            raise EntityNotFoundError('spec', query.spec_id)
+            raise EntityNotFoundError('spec', spec_id)
         cards = (await self._session.execute(select(*(getattr(Card, key) for key in _CARD_FIELDS))
-            .where(Card.board_id == query.board_id, Card.spec_id == query.spec_id)
+            .where(Card.board_id == board_id, Card.spec_id == spec_id)
             .order_by(Card.id).limit(MAX_SPEC_COVERAGE_ITEMS + 1))).all()
         source = dict(spec._mapping)
         collections = [source.get(name) or [] for _, name in COLLECTIONS] + [source.get('test_scenarios') or []]
@@ -147,6 +157,31 @@ class CommunitySpecCoverageReader:
         if len(cards) > MAX_SPEC_COVERAGE_ITEMS or sum(map(len, collections)) > MAX_SPEC_COVERAGE_ITEMS:
             raise ValueError('spec_coverage_source_bound')
         return source, [dict(card._mapping) for card in cards]
+
+    async def capture_planning_summary(self, *, board_id: str, spec_id: str) -> dict:
+        source, cards = await self._structural_source(board_id=board_id, spec_id=spec_id)
+        return spec_coverage_summary(SimpleNamespace(**source), cards=[SimpleNamespace(**card) for card in cards])
+
+    async def _persisted_planning(self, query):
+        from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
+
+        edition = await self._session.scalar(select(Spec.edition).where(
+            Spec.board_id == query.board_id, Spec.id == query.spec_id, Spec.archived.is_(False),
+        ))
+        if edition is None:
+            raise EntityNotFoundError('spec', query.spec_id)
+        saved = await CommunityLiteProgressStore(self._session).recorded_summary(
+            board_id=query.board_id, spec_id=query.spec_id, edition=edition, section='planning',
+        )
+        if saved is None:
+            return None
+        generation, planning, _ = saved
+        scope = DeliveryScope(query.board_id, query.spec_id, edition)
+        spec = SimpleNamespace(id=scope.spec_id, board_id=scope.board_id, edition=scope.edition)
+        return SpecCoverageSnapshot(
+            scope, query.actor_scope_ref, _PLANNING_GENERATION_PREFIX + generation, datetime.now(timezone.utc),
+            spec, (), True, None, 'restricted', planning_summary=planning,
+        )
 
     async def _proof_bound(self, query, edition):
         count = 0
@@ -170,6 +205,11 @@ class CommunitySpecCoverageReader:
                 # Its cleanup is awaited before a timeout leaves this method.
                 async with self._session.begin_nested():
                     try:
+                        if not query.read_delivery and not query.read_graph and query.graph_mode == 'summary' and query.cursor is None:
+                            stage = 'planning_summary'
+                            if saved := await self._persisted_planning(query):
+                                _remaining(deadline)
+                                return saved
                         stage = 'source_read'
                         source, cards = await self._source(query)
                         scope = DeliveryScope(query.board_id, query.spec_id, source['edition'])
@@ -182,9 +222,9 @@ class CommunitySpecCoverageReader:
                             stage = 'proof_load'
                             proof, _ = await self._delivery.load_rollup_snapshot(
                                 query.board_id, query.spec_id, include_card_summaries=False)
-                        stage = 'source_recheck'
-                        if (await self._source(query)) != (source, cards):
-                            raise ValueError('spec_coverage_source_changed')
+                            stage = 'source_recheck'
+                            if (await self._source(query)) != (source, cards):
+                                raise ValueError('spec_coverage_source_changed')
                         revision = _revision(source, cards)
                         _remaining(deadline)
                         return SpecCoverageSnapshot(scope, query.actor_scope_ref, revision, datetime.now(timezone.utc),
