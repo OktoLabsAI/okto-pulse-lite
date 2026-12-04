@@ -111,12 +111,16 @@ class CommunityLiteProgressStore:
 
     async def recorded_summary(
         self, *, board_id: str, spec_id: str, edition: int, allow_previous: bool = False,
+        section: str | None = None,
     ) -> tuple[str, dict, bool] | None:
         summary, generation, scope = ReadinessSummaryRow, ReadinessGenerationRow, ReadinessScopeRow
         current = generation.captured_revision == scope.source_revision
         admissible = or_(current, ReadinessJobRow.state.in_(("pending", "running"))) if allow_previous else current
+        payload = summary.payload["recorded_progress"]
+        if section is not None:
+            payload = payload[section]
         row = (await self.session.execute(
-            select(generation.id, summary.payload["recorded_progress"], current).select_from(scope)
+            select(generation.id, payload, current).select_from(scope)
             .outerjoin(ReadinessJobRow, ReadinessJobRow.scope_id == scope.id)
             .join(generation, and_(generation.id == scope.active_generation_id, generation.scope_id == scope.id))
             .join(summary, and_(summary.generation_id == generation.id, summary.card_key == ""))
@@ -127,6 +131,8 @@ class CommunityLiteProgressStore:
         return (row[0], row[1], row[2]) if row is not None and isinstance(row[1], dict) else None
 
     async def capture_recorded_summary(self, *, board_id: str, spec_id: str, edition: int, revision: int) -> dict | None:
+        from pulse_lite.adapters.sqlalchemy_spec_coverage import CommunitySpecCoverageReader
+
         live = await self.session.scalar(select(ReadinessScopeRow.source_revision).where(
             ReadinessScopeRow.board_id == board_id, ReadinessScopeRow.spec_id == spec_id,
             ReadinessScopeRow.edition == edition, ReadinessScopeRow.tombstone.is_(False),
@@ -137,12 +143,20 @@ class CommunityLiteProgressStore:
         if scope is None:
             return None
         progress = await self.project(scope, board_id=board_id, spec_id=spec_id)
-        return {
+        recorded = {
             "implementation": progress_metric(progress.implementation),
             "validation": progress_metric(progress.validation),
             "verified": progress_metric(progress.verified or ProgressMetric(0, 0)),
             **card_progress_metrics(scope, progress),
         }
+        try:
+            recorded["planning"] = await CommunitySpecCoverageReader(self.session).capture_planning_summary(
+                board_id=board_id, spec_id=spec_id,
+            )
+        except ValueError as exc:
+            if str(exc) not in {"spec_coverage_source_invalid", "spec_coverage_source_bound"}:
+                raise
+        return recorded
 
     async def thread_parent(self, *, board_id: str, kind: str, identity: str):
         model = _THREAD_PARENTS[kind]

@@ -176,7 +176,8 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       loading: true, previous: Boolean(old?.api === api && old.state.value) } }));
     try {
       const page = await api.getSpecCoverage(boardId, specId,
-        { graph_mode: graphMode, include_graph: graphMode === 'detail', limit: 200, cursor: previous?.next_cursor }, controller.signal);
+        { graph_mode: graphMode, include_graph: graphMode === 'detail', include_delivery: false,
+          limit: 200, cursor: previous?.next_cursor }, controller.signal);
       if (controller.signal.aborted || sequence.current !== id) return;
       if (page.subject_ref !== `spec:${specId}` || edition !== undefined && page.edition !== edition
         || previous && (page.edition !== previous.edition
