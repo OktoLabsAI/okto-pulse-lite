@@ -41,8 +41,8 @@ it('refreshes the same requirement row after a criterion is reported in Delivery
     request_id: expect.any(String), expected_revision: 4, expected_spec_revision: 2,
     criterion_results: [{ criterion_id: 'ac', status: 'done' }],
   })));
-  expect(await screen.findByText('Implemented · reported')).toBeVisible();
-  expect(screen.getByText('Awaiting evidence')).toBeVisible();
+  expect(await screen.findByText('Implemented · reported')).toHaveClass('bg-emerald-50');
+  expect(screen.getByText('Awaiting evidence')).toHaveClass('bg-sky-50');
 });
 
 it.each([
@@ -131,7 +131,15 @@ it('shows recoverable work and distinguishes a reported pass from accepted evide
   expect(screen.getByText('src/save.py')).toBeVisible();
   expect(screen.getByText('Completeness · 100%')).toBeVisible();
   expect(screen.getByText('Drift · 0%')).toBeVisible();
-  expect(screen.getByRole('progressbar', { name: 'Accepted scenario evidence' })).toHaveValue(0);
+  for (const name of ['Reported implementation', 'Scenario outcomes']) {
+    const ring = screen.getByRole('progressbar', { name });
+    expect(within(ring).getByText('100%')).toBeVisible();
+    expect(ring.style.getPropertyValue('--progress-hue')).toBe('150');
+  }
+  const proofRing = screen.getByRole('progressbar', { name: 'Accepted scenario evidence' });
+  expect(proofRing).toHaveValue(0);
+  expect(within(proofRing).getByText('0%')).toBeVisible();
+  expect(proofRing.style.getPropertyValue('--progress-hue')).toBe('0');
   fireEvent.click(screen.getByText('Criteria and scenarios'));
   expect(screen.getByText('Reported Passed by agent')).toBeVisible();
   expect(screen.getByText('No accepted evidence')).toBeVisible();

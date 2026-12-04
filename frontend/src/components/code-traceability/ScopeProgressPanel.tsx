@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { notifyReadinessChanged, READINESS_CHANGED } from '@/lib/readinessEvents';
 import { useDashboardApi } from '@/services/api';
+import { ProgressRing } from '@/components/shared/ProgressRing';
 import type { BoardScopeProgress, ScopeProgress, ScopeProgressGate, ScopeProgressItem, ScopeProgressMetric } from '@/types/scope-progress';
 import { ScopeRequirementProgress } from './ScopeRequirementProgress';
 import { ScopeTaskProgressForm } from './ScopeTaskProgressForm';
@@ -75,8 +76,20 @@ function CompletionGate({ gate }: { gate: ScopeProgressGate }) {
   </details>;
 }
 
-function ProgressMetric({ label, unit, value }: { label: string; unit: string; value: ScopeProgressMetric }) {
+function ProgressMetric({ label, unit, value, circular }: {
+  label: string; unit: string; value: ScopeProgressMetric; circular: boolean;
+}) {
   const counts = `${value.completed} of ${value.total} ${unit}`;
+  if (circular) {
+    const percent = value.percent === 'unknown' ? null : value.percent;
+    return <div className="flex min-w-0 flex-col items-center gap-2 text-center">
+      <p className="text-sm font-medium text-gray-600 dark:text-gray-300">{label}</p>
+      <ProgressRing label={label} percent={percent} description={counts} />
+      <p className="text-xs text-gray-600 dark:text-gray-400">
+        {percent === null && 'Unknown · '}{counts}
+      </p>
+    </div>;
+  }
   return <div className="min-w-0">
     <p className="font-medium">{label}</p>
     {value.percent !== 'unknown' && <progress
@@ -211,6 +224,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   if (!active) return null;
   const board = value && 'specs' in value ? value : undefined;
   const subject = value && 'items' in value ? value : undefined;
+  const circularMetrics = Boolean(cardId && !compact);
   const sectionTitle = itemKind === 'criterion' ? 'Implementation details'
     : itemKind === 'scenario' ? 'Verification details' : specId ? 'Recorded progress' : 'Board progress';
   const editScope = draftScope?.board_id === boardId && draftScope.spec_id === specId && draftScope.card_id === cardId
@@ -246,9 +260,12 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
           Board revision {board.revision} · {board.total_specs} Specs in scope
         </p>}
         {!itemKind && <div className={`grid gap-3 ${subject?.verified ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-          <ProgressMetric label={subject ? 'Reported implementation' : 'Implementation'} unit="criteria completed" value={value.implementation} />
-          <ProgressMetric label={subject ? 'Scenario outcomes' : 'Validation'} unit="scenarios passed" value={value.validation} />
-          {subject?.verified && <ProgressMetric label="Accepted scenario evidence" unit="scenarios with accepted proof" value={subject.verified} />}
+          <ProgressMetric label={subject ? 'Reported implementation' : 'Implementation'} unit="criteria completed"
+            value={value.implementation} circular={circularMetrics} />
+          <ProgressMetric label={subject ? 'Scenario outcomes' : 'Validation'} unit="scenarios passed"
+            value={value.validation} circular={circularMetrics} />
+          {subject?.verified && <ProgressMetric label="Accepted scenario evidence" unit="scenarios with accepted proof"
+            value={subject.verified} circular={circularMetrics} />}
         </div>}
         {subject?.latest_checkpoint && <Checkpoint checkpoint={subject.latest_checkpoint} />}
         {subject?.latest_completion_report && <CompletionReport report={subject.latest_completion_report} />}

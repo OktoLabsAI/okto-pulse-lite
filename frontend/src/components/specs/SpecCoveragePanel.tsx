@@ -4,6 +4,7 @@ import { useDashboardApi } from '@/services/api';
 import { AuthenticatedFetchError } from '@/lib/authFetch';
 import { READINESS_CHANGED } from '@/lib/readinessEvents';
 import { PulseLoader } from '@/components/shared/PulseLoader';
+import { ProgressRing } from '@/components/shared/ProgressRing';
 import { ContextualHelpLink } from '@/components/help/ContextualHelpLink';
 import { DeliveryEvidenceDetails } from '@/components/code-traceability/DeliveryEvidencePanel';
 import { ScopeProgressPanel } from '@/components/code-traceability/ScopeProgressPanel';
@@ -84,13 +85,19 @@ function CoverageBar({ label, covered, total }: { label: string; covered: number
 function Meter({ label, value, description, emptyLabel = 'Unavailable', zeroLabel = 'No items', onOpen }: {
   label: string; value: ReturnType<typeof ratio>; description: string; emptyLabel?: string; zeroLabel?: string;
   onOpen: () => void }) {
+  const counts = value && value.total > 0 ? `${value.covered} of ${value.total}` : undefined;
+  const status = value?.total === 0 ? zeroLabel : emptyLabel;
   return <div className="relative rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-    <p className="text-sm font-medium text-gray-600 dark:text-gray-300">{label}</p>
-    <p className="mt-2 text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">
-      {!value ? emptyLabel : value.percent === null ? zeroLabel : `${value.percent}%`}</p>
-    {value && value.total > 0 && <><CoverageBar label={label} covered={value.covered} total={value.total} />
-      <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{value.covered} of {value.total}</p></>}
-    <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">{description}</p>
+    <div className="flex flex-col items-center gap-2 text-center">
+      <p className="text-sm font-medium text-gray-600 dark:text-gray-300">{label}</p>
+      <ProgressRing label={label} percent={value?.percent ?? null}
+        counts={value && value.total > 0 ? { completed: value.covered, total: value.total } : undefined}
+        description={counts} />
+      <p className="text-xs text-gray-500 dark:text-gray-400">
+        {value?.percent == null ? [status, counts].filter(Boolean).join(' · ') : counts}
+      </p>
+      <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>
+    </div>
     <button type="button" aria-label={`View ${label} details`}
       title={`View ${label} details`} onClick={onOpen}
       className="absolute inset-0 cursor-pointer rounded-xl hover:bg-gray-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500" />

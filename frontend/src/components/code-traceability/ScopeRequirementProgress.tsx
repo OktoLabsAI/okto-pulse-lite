@@ -3,14 +3,25 @@ import { AccessiblePaginator } from '@/components/shared/AccessiblePaginator';
 import { paginationPageCount } from '@/components/shared/pagination';
 import { DEFAULT_PAGINATION_PAGE_SIZE, type PaginationState } from '@/hooks/usePersistedPagination';
 import type { ScopeRequirementProgressItem } from '@/types/scope-progress';
+import { ProgressStatusBadge, type ProgressStatusTone } from './ProgressStatusBadge';
 
-const implementationLabels: Record<ScopeRequirementProgressItem['implementation'], string> = {
-  pending: 'Awaiting report', partial: 'Partially reported', reported: 'Implemented · reported',
-  blocked: 'Blocked', not_required: 'Not required',
+type PhaseBadge = { label: string; tone: ProgressStatusTone };
+
+const implementationBadges: Record<ScopeRequirementProgressItem['implementation'], PhaseBadge> = {
+  pending: { label: 'Awaiting report', tone: 'pending' },
+  partial: { label: 'Partially reported', tone: 'warning' },
+  reported: { label: 'Implemented · reported', tone: 'success' },
+  blocked: { label: 'Blocked', tone: 'warning' },
+  not_required: { label: 'Not required', tone: 'neutral' },
 };
-const verificationLabels: Record<ScopeRequirementProgressItem['verification'], string> = {
-  waiting: 'Awaiting implementation', pending: 'Awaiting evidence', verified: 'Verified',
-  blocked: 'Blocked', failed: 'Failed', stale: 'Evidence outdated', not_required: 'Not required',
+const verificationBadges: Record<ScopeRequirementProgressItem['verification'], PhaseBadge> = {
+  waiting: { label: 'Awaiting implementation', tone: 'pending' },
+  pending: { label: 'Awaiting evidence', tone: 'pending' },
+  verified: { label: 'Verified', tone: 'success' },
+  blocked: { label: 'Blocked', tone: 'warning' },
+  failed: { label: 'Failed', tone: 'danger' },
+  stale: { label: 'Evidence outdated', tone: 'warning' },
+  not_required: { label: 'Not required', tone: 'neutral' },
 };
 
 export function ScopeRequirementProgress({ items }: { items: ScopeRequirementProgressItem[] }) {
@@ -33,9 +44,9 @@ export function ScopeRequirementProgress({ items }: { items: ScopeRequirementPro
         <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
           {items.slice(offset, offset + pageSize).map(item => <tr key={item.ref}>
             <th className="min-w-48 break-words p-3 align-top font-medium" scope="row">{item.label}</th>
-            <td className="p-3 align-top">{implementationLabels[item.implementation]}</td>
+            <td className="p-3 align-top"><ProgressStatusBadge {...implementationBadges[item.implementation]} /></td>
             <td className="min-w-36 p-3 align-top">
-              {verificationLabels[item.verification]}
+              <ProgressStatusBadge {...verificationBadges[item.verification]} />
               {item.next_step && <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">{item.next_step}</p>}
             </td>
           </tr>)}

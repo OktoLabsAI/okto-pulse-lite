@@ -54,7 +54,9 @@ const implementation = { name: 'Implementation proof' };
 
 it('renders planning and recorded progress while graph observations are unavailable', async () => {
   render(<SpecCoveragePanel {...props} />);
-  expect(await screen.findByRole('progressbar', planning)).toHaveAttribute('aria-valuenow', '1');
+  const planningRing = await screen.findByRole('progressbar', planning);
+  expect(planningRing).toHaveAttribute('aria-valuenow', '1');
+  expect(planningRing.querySelector('circle[pathLength]')).toHaveAttribute('stroke-dasharray', '50 100');
   expect(await screen.findByRole('progressbar', { name: 'Verification proof' })).toHaveAttribute('aria-valuenow', '4');
   expect(screen.getByRole('progressbar', implementation)).toHaveAttribute('aria-valuenow', '3');
   expect(screen.queryByText('0%')).not.toBeInTheDocument();

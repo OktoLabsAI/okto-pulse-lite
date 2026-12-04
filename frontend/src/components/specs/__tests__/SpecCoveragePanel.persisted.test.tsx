@@ -66,20 +66,20 @@ function recordedProgress(completed = 2) {
   };
 }
 
-it('uses the original meter styles with the current progress totals and refreshes them when work is recorded', async () => {
+it('updates the coverage rings and their color when work is recorded', async () => {
   render(<SpecCoveragePanel boardId="b" specId="s" revision="1" onOpenSection={() => {}} />);
   const implementation = await screen.findByRole('progressbar', { name: 'Implementation proof' });
   const verification = await screen.findByRole('progressbar', { name: 'Verification proof' });
   expect(implementation).toHaveAttribute('aria-valuenow', '2');
   expect(verification).toHaveAttribute('aria-valuenow', '1');
-  expect(implementation).toHaveClass('h-2');
-  expect(verification).toHaveClass('h-2');
-  const tile = implementation.parentElement!;
-  expect(within(tile).getByText('66%')).toHaveClass('text-3xl');
-  expect(within(tile).queryByText('88%')).not.toBeInTheDocument();
+  expect(implementation.querySelector('circle[pathLength]')).toHaveAttribute('stroke-dasharray', '66 100');
+  expect(verification.querySelector('circle[pathLength]')).toHaveAttribute('stroke-dasharray', '50 100');
+  expect(within(implementation).getByText('66%')).toBeVisible();
+  expect(implementation.style.getPropertyValue('--progress-hue')).toBe('99');
   api.getScopeProgress.mockResolvedValue(recordedProgress(3));
   fireEvent(window, new Event(READINESS_CHANGED));
-  await waitFor(() => expect(within(tile).getByText('100%')).toBeVisible());
+  await waitFor(() => expect(within(implementation).getByText('100%')).toBeVisible());
+  expect(implementation.style.getPropertyValue('--progress-hue')).toBe('150');
 });
 
 it('uses the Task reports for each requirement even when repository evidence still shows missing', async () => {
