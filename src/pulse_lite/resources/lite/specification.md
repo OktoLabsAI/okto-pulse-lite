@@ -79,6 +79,22 @@ edits can advance the tree revision while the Spec version stays the same.
 After a revision conflict, read both revisions again and reapply only relevant
 changes with a new request ID.
 
+## Plan scenario verification
+
+Choose each scenario's verification method in Draft. Use `automated_test` when
+a test will execute and assert the expected result. Use `demonstration` for
+observed behavior, `inspection` for a direct check and `static_analysis` for a
+check of source or other artifacts without running the product.
+
+After defining the scenarios, call `pulse_next` on the Spec and read
+`verification_setup.scenarios_to_check`. For each listed automated scenario,
+identify a registered manifest or arrange a scoped runner for the external
+product before implementation. A runner can be configured as the repository
+and tests become available. Assign that work explicitly if it is still needed.
+The setup list is an advisory about runner discovery. It does not assess
+registered manifests or replace the actual test result. Choose the planned
+method based on what the scenario requires. See the progress guide for proof.
+
 ## Code Evidence Matrix
 
 Use `pulse_read` with `target_type: "spec"`, `target_id` and

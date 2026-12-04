@@ -686,6 +686,14 @@ async def _guide(
         }
     if research is not None:
         payload["research_decisions"] = research
+    if (include_execution_planning and target.native_kind == "spec"
+            and target.status in {"draft", "validated", "in_progress"}
+            and _can_read_spec_planning(actor, target.status, "spec.tests.read")):
+        automated = {row["id"] for row in target.entity.test_scenarios or ()
+                     if (row.get("verification_method") or "automated_test") == "automated_test"}
+        runners, truncated = await _external_runners(board_id, entity_id, automated, actor)
+        if setup := _verification_setup(automated, runners, truncated):
+            payload["verification_setup"] = setup
     if include_work and card_id is not None and target.kind != "test":
         payload["work"] = await _card_work(
             target, actor, uow, scope=scope, progress=progress,
@@ -1228,16 +1236,45 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             result[field].append(entry)
 
     automated = {item["id"] for item in result["scenarios"] if item["verification_method"] == "automated_test"}
-    issuer = resolve_test_evidence_execution_issuer() if automated else None
-    runner_refs = getattr(issuer, "scoped_runner_refs", None)
-    if runner_refs and decide_authorization(actor, PermissionRequirement("spec.tests.execute")).allowed:
-        runners, truncated = await runner_refs(board_id=target.board.id, spec_id=spec.id, scenario_ids=automated)
+    runners, truncated = await _external_runners(target.board.id, spec.id, automated, actor)
+    if runners is not None:
         for item in result["scenarios"]:
             if item["id"] in automated:
                 scoped = sorted(runners.get(item["id"], []), key=lambda row: row["runner_ref"])
                 item["external_runners"] = scoped[:10]
                 item["external_runners_truncated"] = truncated or len(scoped) > 10
+    if setup := _verification_setup(automated, runners, truncated):
+        result["verification_setup"] = setup
     return result
+
+
+async def _external_runners(board_id, spec_id, scenario_ids, actor):
+    issuer = resolve_test_evidence_execution_issuer() if scenario_ids else None
+    runner_refs = getattr(issuer, "scoped_runner_refs", None)
+    if runner_refs and decide_authorization(actor, PermissionRequirement("spec.tests.execute")).allowed:
+        return await runner_refs(board_id=board_id, spec_id=spec_id, scenario_ids=scenario_ids)
+    return None, False
+
+
+def _verification_setup(scenario_ids, runners, truncated):
+    if not scenario_ids:
+        return None
+    unchecked = sorted(scenario_id for scenario_id in scenario_ids if not (runners or {}).get(scenario_id))
+    instruction = (
+        "Before editing code, confirm how each automated scenario will produce proof. For an external product, "
+        "use a registered manifest or run a scoped external runner at the full Git commit. "
+        "If neither is available, ask the installation operator to register a tracked test for each affected scenario. "
+        "For tests against Pulse's own API, use local API inline replay. See pulse-lite://guides/progress."
+        if unchecked else
+        "Scoped runners are listed in work.scenarios on each Task. Confirm the selected tests assert the planned outcomes."
+    )
+    return {
+        "automated_scenario_count": len(scenario_ids),
+        "scenarios_to_check": unchecked[:25],
+        "runner_lookup": "unavailable" if runners is None else "partial" if truncated else "checked",
+        "truncated": len(unchecked) > 25,
+        "instruction": instruction,
+    }
 
 
 async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revision: int | None = None) -> int:

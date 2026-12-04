@@ -4340,7 +4340,15 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
         "required_fields": array(IDENTIFIER, uniqueItems=True),
         "example_fields": {"type": "object", "description": "Illustrative values. Write the actual assessment before submitting."},
     }, "state", "instruction")
+    models["LiteVerificationSetup"] = closed({
+        "automated_scenario_count": {"type": "integer", "minimum": 1},
+        "scenarios_to_check": array(IDENTIFIER, maxItems=25, uniqueItems=True),
+        "runner_lookup": choices("checked", "partial", "unavailable"),
+        "truncated": {"type": "boolean"},
+        "instruction": TEXT,
+    }, "automated_scenario_count", "scenarios_to_check", "runner_lookup", "truncated", "instruction")
     models["LiteWork"]["properties"]["next_step"] = ref("LiteNextStep")
+    models["LiteWork"]["properties"]["verification_setup"] = ref("LiteVerificationSetup")
     models["RefinementStatus"]["enum"] = [status.value for status in RefinementStatus]
     models["LitePending"]["properties"]["repair"] = ref("LitePendingRepair")
     models["CardResponse"]["properties"]["spec_links"] = ref("LiteSpecLinks")
@@ -4438,6 +4446,7 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
         }, "tool", "arguments"),
         "next_work": {"allOf": [ref("LiteWork"), {"required": ["target", "action", "revision", "transition_revision"]}]},
         "work_blockers": array(ref("LitePending"), maxItems=10),
+        "verification_setup": ref("LiteVerificationSetup"),
     })
     recorded = outputs["pulse_report_progress"]["oneOf"][0]["properties"]
     recorded["next"]["properties"].update(next_fields)

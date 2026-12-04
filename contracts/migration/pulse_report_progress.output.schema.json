@@ -239,6 +239,48 @@
     }
   ],
   "$defs": {
+    "LiteVerificationSetup": {
+      "additionalProperties": false,
+      "properties": {
+        "automated_scenario_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "instruction": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "runner_lookup": {
+          "enum": [
+            "checked",
+            "partial",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "scenarios_to_check": {
+          "items": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 25,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "automated_scenario_count",
+        "scenarios_to_check",
+        "runner_lookup",
+        "truncated",
+        "instruction"
+      ],
+      "type": "object"
+    },
     "AnalyticsSettings": {
       "properties": {
         "version": {
@@ -1370,6 +1412,9 @@
     "LiteWork": {
       "type": "object",
       "properties": {
+        "verification_setup": {
+          "$ref": "#/$defs/LiteVerificationSetup"
+        },
         "next_step": {
           "$ref": "#/$defs/LiteNextStep"
         },

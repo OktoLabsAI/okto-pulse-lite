@@ -27,11 +27,43 @@ from pulse_lite.adapters.sqlalchemy_spec_resource_propagation import CommunitySq
 from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound import lite_mcp_progress
+from pulse_lite.inbound.lite_mcp_next_step import card_next_step
 from pulse_lite.api import scope_progress as scope_api
 from pulse_lite.api import specs as specs_api
 
 from test_lite_progress_storage import install_scenario_authority
 from test_skm_spec_dependency_persistence import _database, _register_effect_ports
+
+
+def test_blocked_automated_scenario_does_not_hide_recoverable_static_proof():
+    automated = {"id": "automated", "verification_method": "automated_test", "external_runners": []}
+    static = {"id": "static", "verification_method": "static_analysis"}
+    work = {
+        "context_accessible": True,
+        "verification_setup": lite_mcp_progress._verification_setup({"automated"}, {}, False),
+        "scenarios": [automated, static],
+        "reporting": {"tool": "pulse_report_progress", "arguments": {"expected_spec_revision": 3}},
+    }
+    guide = {"target": {"type": "task", "id": "task"}, "lifecycle": "in_progress", "work": work}
+    pending = [
+        {"kind": "scenario_blocked", "blocking": True, "source_ref": {"type": "scenario", "id": row["id"]}}
+        for row in work["scenarios"]
+    ]
+    missing_runner = card_next_step("board", guide, pending[:1])
+    assert missing_runner["state"] == "blocked"
+    assert "installation operator" in missing_runner["instruction"]
+    assert "verification.manifest_ref" in missing_runner["instruction"]
+    assert work["verification_setup"]["scenarios_to_check"] == ["automated"]
+
+    observed = card_next_step("board", guide, pending)
+    assert observed["tool"] == "pulse_report_progress"
+    assert 'method="static_analysis"' in observed["instruction"]
+    assert observed["required_fields"] == ["request_id", "scenario_results"]
+
+    automated["external_runners"] = [{"runner_ref": "registered-runner"}]
+    replay = card_next_step("board", guide, pending[:1])
+    assert replay["tool"] == "pulse_report_progress"
+    assert "verification.inline_replay" in replay["instruction"]
 
 
 @pytest.mark.asyncio
@@ -131,6 +163,13 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             Client(build_lite_mcp_host(resolve_actor, open_uow)) as client,
             AsyncClient(transport=ASGITransport(app=rest), base_url="http://testserver") as rest_client,
         ):
+            class RunnerDirectory:
+                async def scoped_runner_refs(self, *, board_id, spec_id, scenario_ids):
+                    assert board_id == "board"
+                    return {}, False
+
+            monkeypatch.setattr(lite_mcp_progress, "resolve_test_evidence_execution_issuer", RunnerDirectory)
+
             async def guide(kind, identity, **paging):
                 return await client.call_tool_mcp("pulse_next", {
                     "board_id": "board", "target_type": kind, "target_id": identity, **paging,
@@ -165,6 +204,11 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                              if item["source_ref"]["id"] == "tr-second")
             assert technical["arguments"]["target"] == {"type": "technical_requirement", "id": "tr-second"}
             assert "report_scenario_result" not in planning["next_actions"]
+            actor.permissions = progress_permissions
+            setup = (await guide("spec", "second")).structuredContent["verification_setup"]
+            assert setup["scenarios_to_check"] == ["second-scenario"]
+            assert setup["runner_lookup"] == "checked"
+            actor.permissions = permissions
             orphan = (await guide("task", "unlinked")).structuredContent
             assert orphan["pending"][0]["kind"] == "task_requirement_link_required"
             assert orphan["next_actions"][0] == "link_task_to_requirement"

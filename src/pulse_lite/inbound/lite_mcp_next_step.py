@@ -116,7 +116,10 @@ def card_next_step(board_id, guide, pending, *, selected_action=None):
     if selected_action and work and not work["context_accessible"]:
         return _step("This connection cannot read the Task context. Ask a board administrator to check access.", state="blocked")
     if selected_action in {"start", "resume", "reopen"}:
-        return _transition(board_id, guide, selected_action)
+        instruction = _TRANSITION_INSTRUCTIONS[selected_action]
+        if work.get("verification_setup", {}).get("scenarios_to_check"):
+            instruction += " Before editing code, use work.verification_setup to confirm how the listed scenarios will be verified."
+        return _transition(board_id, guide, selected_action, instruction=instruction)
     if selected_action == "review":
         return _transition(board_id, guide, "review_task", ("task_validation",))
     if reporting:
@@ -134,7 +137,7 @@ def card_next_step(board_id, guide, pending, *, selected_action=None):
             if structural is not None:
                 return _pending_step(board_id, guide, [structural])
             blockers = {row["kind"]: row for row in reversed(pending) if row["blocking"]}
-            if blocked := blockers.get("criterion_blocked") or blockers.get("scenario_blocked"):
+            if blocked := blockers.get("criterion_blocked"):
                 return _step(
                     f'{blocked["reason"]} Review {blocked["source_ref"]["id"]} and resolve the blocker before reporting a new result.',
                     state="blocked",
@@ -149,31 +152,54 @@ def card_next_step(board_id, guide, pending, *, selected_action=None):
                 return _step("Save the current checkpoint before running verification, including changed files and recovery details.",
                              tool=reporting["tool"], arguments=reporting["arguments"],
                              fields=("request_id", "summary", "checkpoint"))
-            item = next((blockers[key] for key in ("scenario_failed", "scenario_stale", "scenario_not_run",
-                                                   "scenario_evidence_required") if key in blockers), None)
-            if item:
-                scenario = next((s for s in work.get("scenarios", ()) if s["id"] == item["source_ref"]["id"]), {})
-                method = scenario.get("verification_method")
-                if method == "automated_test" and "external_runners" in scenario and not scenario["external_runners"]:
-                    instruction = (
-                        f"Scenario {scenario['id']} needs a registered runner or manifest. For an external project without either, "
-                        "record blocked with the missing runner in notes. Use a registered manifest if available."
-                    )
-                elif item["kind"] == "scenario_failed":
-                    instruction = (
-                        f"Inspect the failure for scenario {item['source_ref']['id']}. Correct the cause and save any changes, "
-                        "then run the scenario and report its actual result and proof."
-                    )
-                else:
-                    instruction = f"Run scenario {item['source_ref']['id']} on the current saved work and report its actual result and proof."
-                return _step(instruction, tool=reporting["tool"], arguments=reporting["arguments"],
-                             fields=("request_id", "scenario_results"))
+            fallback = None
+            for kind in ("scenario_failed", "scenario_stale", "scenario_not_run", "scenario_evidence_required", "scenario_blocked"):
+                for item in pending:
+                    if not item["blocking"] or item["kind"] != kind:
+                        continue
+                    step = _scenario_step(work, reporting, item)
+                    if step["state"] == "actionable":
+                        return step
+                    fallback = fallback or step
+            if fallback:
+                return fallback
             return _step(
                 "Continue the current Task. After a meaningful change, save a checkpoint and report any changed criteria.",
                 tool=reporting["tool"], arguments=reporting["arguments"],
                 fields=("request_id", "summary", "checkpoint"),
             )
     return _pending_step(board_id, guide, pending)
+
+
+def _scenario_step(work, reporting, item):
+    scenario_id = item["source_ref"]["id"]
+    scenario = next((row for row in work.get("scenarios", ()) if row["id"] == scenario_id), {})
+    method = scenario.get("verification_method")
+    status = item["kind"]
+    instruction = f"Run scenario {scenario_id} on the current saved work and report the actual result."
+    if status == "scenario_failed":
+        instruction = f"Inspect the failure for scenario {scenario_id}. Fix the cause, save any changes and run it again."
+    if method == "automated_test":
+        if scenario.get("external_runners"):
+            instruction += " Use verification.inline_replay with the runner_ref in work.scenarios and the full Git commit, or use verification.manifest_ref."
+        else:
+            instruction = (
+                f"Scenario {scenario_id} requires automated proof. Use a registered verification.manifest_ref or, "
+                "for Pulse's own API, a local API inline replay. For an external product without a manifest, ask the "
+                "installation operator to register a tracked test for this scenario. Use work.verification_setup and the progress guide."
+            )
+            if status == "scenario_blocked":
+                return _step(instruction + " Once proof is available, refresh pulse_next and submit the result.", state="blocked")
+            instruction += " If proof cannot be run, record blocked once with the prerequisite in notes."
+    elif method in {"inspection", "demonstration", "static_analysis"}:
+        instruction += (
+            f' Submit verification.report with method="{method}", the actual observed_at '
+            "with its time zone, and the observation supporting the result."
+        )
+    elif status == "scenario_blocked":
+        return _step(f"{item['reason']} Resolve the blocker for {scenario_id} before reporting a new result.", state="blocked")
+    return _step(instruction, tool=reporting["tool"], arguments=reporting["arguments"],
+                 fields=("request_id", "scenario_results"))
 
 
 def _ambiguity_step(kind, command):
@@ -258,7 +284,10 @@ def primary_next_step(board_id, guide, pending):
     if work := guide.get("next_work"):
         return _read_next(board_id, work["target"], "Open the selected Task with pulse_next and follow its next_step.")
     if command := guide.get("start_execution"):
-        return _step(_TRANSITION_INSTRUCTIONS["start"], tool=command["tool"], arguments=command["arguments"], fields=("request_id",))
+        instruction = _TRANSITION_INSTRUCTIONS["start"]
+        if guide.get("verification_setup", {}).get("scenarios_to_check"):
+            instruction += " Check verification_setup before starting implementation."
+        return _step(instruction, tool=command["tool"], arguments=command["arguments"], fields=("request_id",))
     if kind == "spec" and "transition:done" in actions:
         return _transition(board_id, guide, "complete")
     if (report := guide.get("validation_report")) and (step := _spec_plan(report)):

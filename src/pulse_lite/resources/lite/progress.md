@@ -71,6 +71,11 @@ run the verification, send `blocked` or `not_run` with `notes` stating
 what is needed. A declared outcome is tracked separately from accepted
 evidence. A blocking delivery policy requires current passing evidence.
 
+Before editing code, check `work.verification_setup` in `pulse_next` on the
+Task. The Spec shows the same runner check across its automated scenarios.
+`scenarios_to_check` lists automated scenarios for which this connection
+could not confirm a scoped external runner. A manifest may already exist.
+
 For `automated_test`, use `verification.manifest_ref` if you have a
 registered manifest, or `verification.inline_replay`. For a product outside
 Pulse, the latter takes `{"runner_ref":"installed-runner","revision":"full-commit-sha"}`
@@ -80,7 +85,15 @@ and name the runner or environment needed. For an external project, the
 installation operator registers a scoped runner with `pulse-lite test-runner`
 using the board, Spec, scenario, source and a tracked
 `file.py::TestCase.test_method` selector. The test must assert the scenario's
-expected outcomes and open files from the checked-out revision. A screenshot
+expected outcomes and open files from the checked-out revision. The operator
+uses the same `DATA_DIR` as the running Pulse installation, for example:
+
+```text
+pulse-lite test-runner runner-name --workspace ABSOLUTE_REPO_PATH --source-ref SOURCE --board-id BOARD_ID --spec-id SPEC_ID --scenario-id SCENARIO_ID --test tests/test_feature.py::FeatureTest.test_outcome
+```
+
+Refresh `pulse_next` on the Task after registration and copy the discovered
+`runner_ref`. A screenshot
 or a successful standalone script can support the checkpoint. To obtain a
 receipt, run the registered test through the reporting call. Use the full
 commit ID from `git rev-parse HEAD`. Consult `pulse_next` on the Spec for
