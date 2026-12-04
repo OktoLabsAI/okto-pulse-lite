@@ -43,5 +43,12 @@ class SpecCoverageUseCase:
             command.limit, command.cursor, read_delivery, read_graph, command.graph_mode)
         policy = KGQueryPolicy.from_settings(getattr(board, 'settings', None))
         timeout_ms = policy.effective_timeout(command.timeout_ms)
-        return await uow.services.analytics.spec_coverage(query,
-            timeout_ms=timeout_ms, deadline=started + timeout_ms / 1000)
+        read = uow.services.analytics.spec_coverage
+        deadline = started + timeout_ms / 1000
+        try:
+            return await read(query, timeout_ms=timeout_ms, deadline=deadline)
+        except ValueError as exc:
+            if query.cursor is not None or query.graph_mode != "summary" or str(exc) != "spec_coverage_source_changed":
+                raise
+        # Restart a summary read against the new source within the same deadline.
+        return await read(query, timeout_ms=timeout_ms, deadline=deadline)

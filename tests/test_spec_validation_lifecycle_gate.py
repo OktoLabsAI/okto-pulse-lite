@@ -2595,7 +2595,7 @@ class TestAcScenarioPrecheck:
         async with db_factory() as db:
             service = SpecService(db)
             with pytest.raises(
-                ValueError, match="acceptance criteria lack test scenarios"
+                ValueError, match="lack(?:s)? linked test scenarios"
             ):
                 await _submit_spec_validation(
                     service,

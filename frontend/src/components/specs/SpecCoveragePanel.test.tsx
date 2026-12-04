@@ -72,6 +72,19 @@ it('renders recorded progress before a slow planning query completes', async () 
   expect(within(screen.getByRole('region', { name: 'Delivery status' })).getByText('Delivered:')).toBeVisible();
 });
 
+it('shows partial acceptance coverage alongside its exact gap on the Planning details page', async () => {
+  const partial = source();
+  Object.assign(partial.structure.summary!, { ac_covered: 38, ac_total: 53 });
+  api.getSpecCoverage.mockResolvedValue(partial);
+  render(<SpecCoveragePanel {...props} />);
+  await screen.findByRole('progressbar', planning);
+  openPlanning();
+
+  const row = screen.getByRole('heading', { name: 'Acceptance criteria → scenarios' }).closest('article')!;
+  expect(within(row).getByText('72% · 38 / 53 linked · 15 missing')).toBeVisible();
+  expect(within(row).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '38');
+});
+
 it('loads one detail observation per Planning visit and resets the cursor across views', async () => {
   api.getSpecCoverage.mockResolvedValue(source('s', 1, 'first', 'opaque'));
   const view = render(<SpecCoveragePanel {...props} />);

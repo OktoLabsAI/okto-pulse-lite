@@ -91,6 +91,30 @@ async def test_shared_authority_typed_response_pagination_and_policy(api):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(('params', 'status', 'reads'), [
+    ({}, 200, 2),
+    ({'cursor': 'spec-coverage-v1:' + 'a' * 64 + ':1'}, 409, 1),
+    ({'graph_mode': 'detail'}, 409, 1),
+])
+async def test_source_change_retries_only_the_initial_summary(api, params, status, reads):
+    aggregate = api.operation.side_effect
+
+    async def read(query, **options):
+        if api.operation.await_count == 1:
+            raise ValueError('spec_coverage_source_changed')
+        return await aggregate(query, **options)
+
+    api.operation.side_effect = read
+    response = await api.client.get(URL, params=params)
+    assert response.status_code == status, response.text
+    assert api.operation.await_count == reads
+    if reads == 2:
+        first, second = api.operation.await_args_list
+        assert first == second
+        assert response.json()['structure']['complete_for_scope']
+
+
+@pytest.mark.asyncio
 async def test_detail_mode_is_explicit_and_cannot_reuse_summary_cursor(api):
     first = (await api.client.get(URL, params={'limit': 1})).json()
     stale = await api.client.get(URL, params={'limit': 1,

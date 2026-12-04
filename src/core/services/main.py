@@ -5822,24 +5822,15 @@ class CardService:
                 scenario.get("linked_criteria"),
                 criteria,
             )
-        uncovered_ids = [
-            criterion["id"] for i, criterion in enumerate(criteria)
-            if i not in covered_indices and isinstance(criterion, dict) and criterion.get("id")
-        ]
-        uncovered = [
-            f"[{i}] {_structured_ref_text(criterion)[:80]}..."
-            for i, criterion in enumerate(criteria)
-            if i not in covered_indices
-        ]
+        uncovered = [criterion for i, criterion in enumerate(criteria) if i not in covered_indices]
         if uncovered:
+            subject = "1 acceptance criterion lacks" if len(uncovered) == 1 else f"{len(uncovered)} acceptance criteria lack"
             raise PlanningLinkError(
-                f"Cannot validate spec: {len(uncovered)} acceptance criteria lack test scenarios. "
-                f"Uncovered: {'; '.join(uncovered[:5])}"
-                f"{f' (and {len(uncovered) - 5} more)' if len(uncovered) > 5 else ''}. "
-                f"Create test scenarios linked to each AC BEFORE submitting validation â€” "
-                f"once validation passes the spec is locked and scenarios cannot be added. "
-                f"Alternatively, enable 'skip test coverage' on the spec or board.",
-                source_type="acceptance_criterion", source_ids=uncovered_ids,
+                f"{subject} linked test scenarios. Link a scenario to each uncovered criterion in "
+                "Tests & Verifications, then run validation again.",
+                source_type="acceptance_criterion",
+                source_ids=[criterion["id"] for criterion in uncovered
+                            if isinstance(criterion, dict) and criterion.get("id")],
             )
 
     async def check_test_coverage(self, spec: "Spec", board: "Board | None") -> None:

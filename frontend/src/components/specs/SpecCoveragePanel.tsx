@@ -390,7 +390,8 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       {planningFreshness}
       <section aria-label="Authoritative structural coverage" className="grid gap-3 sm:grid-cols-2">{planning.map(({ label, section, value }) =>
         <article key={label} className="rounded-xl border border-gray-200 p-4 dark:border-gray-700"><h4 className="font-medium">{label}</h4>
-          <p className="my-2">{!value ? 'Unavailable' : value.total === 0 ? 'No items in scope' : `${value.covered} / ${value.total} linked · ${value.total - value.covered} missing`}</p>
+          <p className="my-2">{!value ? 'Unavailable' : value.total === 0 ? 'No items in scope'
+            : `${value.percent}% · ${value.covered} / ${value.total} linked · ${value.total - value.covered} missing`}</p>
           {value && value.total > 0 && <CoverageBar label={label} covered={value.covered} total={value.total} />}
           <button className={button} onClick={() => onOpenSection(section)}>{value && value.covered < value.total && canCorrect.includes(section) ? `Correct ${section} links` : `Open ${section}`}</button>
         </article>)}</section>
