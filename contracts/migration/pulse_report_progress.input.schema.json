@@ -715,7 +715,68 @@
               "properties": {
                 "inline_replay": {
                   "type": "object",
-                  "description": "Use runner_ref and runner inputs for an installed external runner, or description and steps for Pulse HTTP replay. Examples in pulse-lite://guides/progress."
+                  "description": "For a repository test, supply exactly runner_ref and revision. Use steps and optional description for a Pulse HTTP replay.",
+                  "properties": {
+                    "runner_ref": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+                      "description": "Copy the runner_ref from the scenario in pulse_next."
+                    },
+                    "revision": {
+                      "type": "string",
+                      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+                      "description": "Full lowercase Git commit hash from git rev-parse HEAD in the product repository. Use 40 or 64 hexadecimal characters."
+                    },
+                    "description": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "steps": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 50
+                    }
+                  },
+                  "additionalProperties": false,
+                  "if": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "runner_ref"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "revision"
+                        ]
+                      }
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "runner_ref",
+                      "revision"
+                    ],
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "description"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "steps"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "else": {
+                    "required": [
+                      "steps"
+                    ]
+                  }
                 }
               },
               "additionalProperties": false,

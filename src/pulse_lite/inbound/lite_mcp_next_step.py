@@ -180,8 +180,21 @@ def _scenario_step(work, reporting, item):
     if status == "scenario_failed":
         instruction = f"Inspect the failure for scenario {scenario_id}. Fix the cause, save any changes and run it again."
     if method == "automated_test":
-        if scenario.get("external_runners"):
-            instruction += " Use verification.inline_replay with the runner_ref in work.scenarios and the full Git commit."
+        if runners := scenario.get("external_runners"):
+            return {
+                **_step(instruction + " Use verification.inline_replay from example_fields.scenario_results. Replace revision with the full lowercase "
+                        "Git commit from git rev-parse HEAD in the product repository. Set status to the outcome you observed.",
+                        tool=reporting["tool"], arguments=reporting["arguments"], fields=("request_id", "scenario_results")),
+                "example_fields": {"scenario_results": [{
+                    "scenario_id": scenario_id,
+                    "validated_revision": reporting["arguments"]["expected_spec_revision"],
+                    "status": "passed",
+                    "verification": {"inline_replay": {
+                        "runner_ref": runners[0]["runner_ref"],
+                        "revision": "<full lowercase Git commit from git rev-parse HEAD>",
+                    }},
+                }]},
+            }
         else:
             instruction = (
                 f"Scenario {scenario_id} requires automated proof. For an external product, ask the installation operator to "

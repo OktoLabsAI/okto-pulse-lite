@@ -6,6 +6,7 @@ from pathlib import Path
 from fastmcp import Client
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
+from jsonschema import Draft202012Validator
 import pytest
 from sqlalchemy import select
 
@@ -20,7 +21,7 @@ from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
 from core.ports.spec_resource_propagation import register_spec_resource_propagation_store
 from core.ports.structured_spec import register_structured_spec_store
-from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
+from pulse_lite.adapters.lite_mcp_host import _schema, build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, LiteMutationReceiptRow, LiteProgressResultRow, Spec
 from pulse_lite.adapters.sqlalchemy_spec_resource_propagation import CommunitySqlAlchemySpecResourcePropagationStore
@@ -64,6 +65,27 @@ def test_blocked_automated_scenario_does_not_hide_recoverable_static_proof():
     replay = card_next_step("board", guide, pending[:1])
     assert replay["tool"] == "pulse_report_progress"
     assert "verification.inline_replay" in replay["instruction"]
+    example = replay["example_fields"]["scenario_results"][0]
+    assert example["validated_revision"] == 3
+    assert example["scenario_id"] == "automated"
+    inline_replay = example["verification"]["inline_replay"]
+    assert inline_replay["runner_ref"] == "registered-runner"
+    request = {
+        "board_id": "board", "card_id": "task", "request_id": "example", "expected_revision": 5,
+        **replay["arguments"], **replay["example_fields"],
+    }
+    validator = Draft202012Validator(_schema("pulse_report_progress", "input"))
+    inline_replay["revision"] = "a" * 38
+    assert not validator.is_valid(request)
+    inline_replay["revision"] = "a" * 40
+    validator.validate(request)
+    inline_replay["observation"] = "A reported outcome"
+    assert not validator.is_valid(request)
+    example["verification"]["inline_replay"] = {"steps": [{
+        "name": "read item", "path": "/api/v1/items", "expected_status": 200,
+        "assertions": [{"name": "check response", "kind": "body_contains", "expected": "items"}],
+    }]}
+    validator.validate(request)
 
 
 @pytest.mark.asyncio

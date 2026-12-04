@@ -79,7 +79,13 @@ could not confirm a scoped external runner.
 For an external product, use `verification.inline_replay` with
 `{"runner_ref":"installed-runner","revision":"full-commit-sha"}`.
 Copy the runner from the scenario's `external_runners` and use the current
-product commit. When the runner is missing, report the scenario as blocked
+product commit. Copy the full lowercase 40- or 64-character hash from
+`git rev-parse HEAD` in the product repository. The replay object takes only
+`runner_ref` and `revision`. Use the payload in
+`next_step.example_fields.scenario_results` when `pulse_next` selects the
+external test, and replace the example revision and status with your values.
+The outer `expected_revision` and `expected_spec_revision` still come from
+the same `pulse_next` response. When the runner is missing, report the scenario as blocked
 and name the runner or environment needed. For an external project, the
 installation operator registers a scoped runner with `pulse-lite test-runner`
 using the board, Spec, scenario, source and a tracked

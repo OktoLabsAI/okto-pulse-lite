@@ -1400,7 +1400,7 @@
         },
         "example_fields": {
           "type": "object",
-          "description": "Illustrative values. Write the actual assessment before submitting."
+          "description": "Illustrative values. Replace the placeholders and supply the actual assessment or test result."
         }
       },
       "required": [

@@ -4338,7 +4338,7 @@ def apply_operational_contracts(inputs: dict, outputs: dict, models: dict) -> No
         "tool": IDENTIFIER,
         "arguments": {"type": "object"},
         "required_fields": array(IDENTIFIER, uniqueItems=True),
-        "example_fields": {"type": "object", "description": "Illustrative values. Write the actual assessment before submitting."},
+        "example_fields": {"type": "object", "description": "Illustrative values. Replace the placeholders and supply the actual assessment or test result."},
     }, "state", "instruction")
     models["LiteVerificationSetup"] = closed({
         "automated_scenario_count": {"type": "integer", "minimum": 1},

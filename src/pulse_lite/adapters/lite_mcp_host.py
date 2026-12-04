@@ -143,7 +143,7 @@ def _schema_issues(error) -> list[dict]:
                 issue["allowed_fields"] = sorted(props)[:32]
             elif error.validator == "required":
                 issue["missing_fields"] = sorted(set(error.validator_value) - set(error.instance))[:10]
-        elif error.validator in {"type", "enum", "const", "minimum", "maximum", "minLength", "minItems"}:
+        elif error.validator in {"type", "enum", "const", "minimum", "maximum", "minLength", "minItems", "pattern"}:
             allowed = error.validator_value
             issue["expected"] = allowed[:20] if isinstance(allowed, list) else allowed
         if issue not in issues:

@@ -35,10 +35,10 @@
     {
       "name": "progress",
       "uri": "pulse-lite://guides/progress",
-      "version": 14,
-      "sha256": "a8ed39a2b8fe0a598b9012e9a0dae237e8103d448337162122209027a32fdaee",
-      "content_bytes": 13581,
-      "token_budget": 13581
+      "version": 15,
+      "sha256": "11f2e23eeec3cd7dd2b9d375a0b0f10dc6c094e7d79ed9a7e012def8b664a54c",
+      "content_bytes": 14018,
+      "token_budget": 14018
     },
     {
       "name": "project-resources",
