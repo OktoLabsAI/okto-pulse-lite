@@ -344,6 +344,12 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert [(item["ref"], item["implementation"], item["verification"]) for item in requirements["items"]] == [
                 ("ac:criterion", "reported", "pending"),
             ]
+            spec_progress = await rest_client.get(scope_path, params={"include_requirements": True, "limit": 1})
+            assert spec_progress.status_code == 200, spec_progress.text
+            spec_requirements = spec_progress.json()["requirement_progress"]["items"]
+            assert next(item for item in spec_requirements if item["ref"] == "ac:criterion") == requirements["items"][0]
+            unowned = next(item for item in spec_requirements if item["ref"] == "ac:unowned")
+            assert (unowned["implementation"], unowned["verification"]) == ("blocked", "waiting")
             first = (await rest_client.get(scope_path, params={"limit": 1})).json()
             second_page = (await rest_client.get(scope_path, params={
                 "cursor": first["next_cursor"], "limit": 1,

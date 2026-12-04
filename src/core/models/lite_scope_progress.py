@@ -1,4 +1,4 @@
-"""Read contract for the Task requirements driven by Lite progress."""
+"""Read contract for Spec and Task requirements driven by Lite progress."""
 
 from typing import Literal
 

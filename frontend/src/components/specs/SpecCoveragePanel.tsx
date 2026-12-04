@@ -13,7 +13,7 @@ import { isRetriableReadinessError, ReadinessContractError } from '@/components/
 import type { ReadinessSpecLocation } from '@/components/code-traceability/readinessNavigation';
 import { isPersistedReadinessProjection, type PersistedReadinessProjection } from '@/types/delivery-readiness';
 import { isDeliverySummary } from '@/types/delivery-summary';
-import type { ScopeProgressMetric } from '@/types/scope-progress';
+import type { ScopeProgressMetric, ScopeRequirementProgressItem } from '@/types/scope-progress';
 import type { CoverageGraphMode, CoverageSection, SpecCoverageResponse } from './specCoverageTypes';
 
 const dimensions: [string, string, string, CoverageSection][] = [
@@ -100,11 +100,21 @@ const phaseStates: Record<string, [string, ProgressStatusTone]> = {
   satisfied: ['Implemented', 'success'], missing: ['Pending', 'pending'], partial: ['Partial', 'warning'],
   failed: ['Failed', 'danger'], stale: ['Needs recheck', 'warning'], conflict: ['Needs clarification', 'warning'],
   waived: ['Waived · no proof credit', 'neutral'], not_applicable: ['Not applicable', 'neutral'], unknown: ['Unknown', 'neutral'],
+  reported: ['Implemented · reported', 'success'], verified: ['Verified', 'success'],
+  waiting: ['Awaiting implementation', 'pending'], blocked: ['Blocked', 'warning'],
+  not_required: ['Not required', 'neutral'],
 };
 
 function RequirementPhase({ state, verification = false }: { state: string; verification?: boolean }) {
-  const [label, tone] = phaseStates[state] ?? phaseStates.unknown;
+  const [label, tone] = state === 'pending' ? [verification ? 'Awaiting evidence' : 'Pending', 'pending'] as const
+    : phaseStates[state] ?? phaseStates.unknown;
   return <ProgressStatusBadge label={verification && state === 'satisfied' ? 'Verified' : label} tone={tone} />;
+}
+function recordedImpact(item: ScopeRequirementProgressItem) {
+  if (!item.criterion_ids.length) return item.implementation === 'not_required'
+    ? 'No required Task contribution.' : 'No implementing criteria are linked.';
+  const count = (total: number, singular: string, plural = `${singular}s`) => `${total} ${total === 1 ? singular : plural}`;
+  return `${count(item.criterion_ids.length, 'criterion', 'criteria')} · ${count(item.scenario_ids.length, 'scenario')}`;
 }
 function impact(unit: PersistedReadinessProjection['units'][number]) {
   const codes = [...new Set([...unit.implementation_reason_codes, ...unit.verification_reason_codes])];
@@ -199,12 +209,13 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
     return value;
   }, [api, boardId, specId, edition]);
   const delivery = useSnapshot(api, readRevision, canReadSummary && canReadImplementation && started, readStatus, 'Delivery status');
+  const includeRequirements = detail === 'implementation';
   const readProgress = useCallback(async (signal: AbortSignal) => {
-    const value = await api.getScopeProgress(boardId, specId, { limit: 1 }, signal);
+    const value = await api.getScopeProgress(boardId, specId, { limit: 1, includeRequirements }, signal);
     if (value.board_id !== boardId || value.spec_id !== specId || value.card_id !== null)
       throw new ReadinessContractError('Recorded progress scope changed.');
     return value;
-  }, [api, boardId, specId]);
+  }, [api, boardId, specId, includeRequirements]);
   const progress = useSnapshot(api, `${readRevision}:${progressRefresh}`, canReadImplementation && started, readProgress, 'Recorded progress');
   useEffect(() => {
     if (!canReadImplementation || !started) return;
@@ -297,9 +308,21 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
   const planningValue = data?.structure.complete_for_scope && planning.every(row => row.value)
     ? ratio(applicable.filter(row => row.value!.covered === row.value!.total).length, applicable.length) : null;
   const progressEmpty = progress.loading ? 'Loading' : 'Unavailable';
-  const rows = (detail === 'implementation' ? projection?.units.filter(row => row.card_id === null) ?? [] : []).sort((left, right) =>
-    Number(left.implementation_state === 'satisfied' && left.verification_state === 'satisfied')
-    - Number(right.implementation_state === 'satisfied' && right.verification_state === 'satisfied'));
+  const requirementProgress = includeRequirements ? progress.value?.requirement_progress : undefined;
+  const recordedRequirements = new Map(requirementProgress?.items.map(item => [item.ref, item]));
+  const assessedRequirements = new Map((includeRequirements ? projection?.units ?? [] : [])
+    .filter(row => row.card_id === null).map(row => [row.ref, row]));
+  const references = projection?.page.has_more ? [...assessedRequirements.keys()]
+    : [...new Set([...assessedRequirements.keys(), ...recordedRequirements.keys()])];
+  const rows = references.map(ref => {
+    const recorded = recordedRequirements.get(ref);
+    const assessed = assessedRequirements.get(ref);
+    const implementation = recorded?.implementation ?? assessed?.implementation_state ?? 'unknown';
+    const verification = recorded?.verification ?? assessed?.verification_state ?? 'unknown';
+    return { ref, recorded, assessed, implementation, verification,
+      resolved: ['reported', 'satisfied', 'not_required'].includes(implementation)
+        && ['verified', 'satisfied', 'not_required'].includes(verification) };
+  }).sort((left, right) => Number(left.resolved) - Number(right.resolved));
   useEffect(() => {
     if (data || proof) performance.mark?.('pulse:coverage:useful', { detail: { specId, edition, revision: readRevision } });
   }, [data, proof, specId, edition, readRevision]);
@@ -390,23 +413,29 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
     {detail === 'implementation' && <>
       <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} itemKind="criterion" />
       {deliveryFreshness}
+      {progress.error && <p role="alert" className="text-xs">{progress.error}</p>}
       {rows.length > 0 && <section aria-label="Requirement delivery matrix">
         <h4 className="mb-3 font-semibold text-gray-900 dark:text-gray-100">Implementation and verification by requirement</h4>
-        {freshness !== 'current' && <p className="mb-2 text-xs">Previous assessment · these rows do not confirm current delivery.</p>}
+        {progress.loading && <p role="status" className="mb-2 text-xs">{requirementProgress ? 'Updating recorded progress…' : 'Loading recorded progress…'}</p>}
+        {requirementProgress && progress.previous && !progress.loading && <p role="status" className="mb-2 text-xs">Previous recorded progress</p>}
+        {!requirementProgress && freshness !== 'current' && <p className="mb-2 text-xs">Previous assessment · these rows do not confirm current delivery.</p>}
         <table className="w-full table-fixed border-separate border-spacing-0 text-left text-xs leading-relaxed max-sm:block">
           <thead className="bg-gray-100 text-gray-700 max-sm:sr-only dark:bg-gray-800 dark:text-gray-200"><tr>
             {['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'].map(label =>
               <th scope="col" key={label} className="px-3 py-2 align-top first:rounded-tl-lg last:rounded-tr-lg">
                 {label}
               </th>)}</tr></thead>
-          <tbody className="max-sm:block">{rows.map(row => { const diagnosis = impact(row); const title = requirementTitles[row.ref.slice(row.ref.indexOf(':') + 1)];
-            return <tr key={`${row.ref}:${row.semantic_sha256}`}
+          <tbody className="max-sm:block">{rows.map(row => {
+            const diagnosis = row.recorded ? { reason: recordedImpact(row.recorded), next: row.recorded.next_step ?? '—' }
+              : row.assessed ? impact(row.assessed) : { reason: '—', next: '—' };
+            const title = requirementTitles[row.ref.slice(row.ref.indexOf(':') + 1)] ?? row.recorded?.label;
+            return <tr key={row.ref}
               className="max-sm:mb-3 max-sm:block max-sm:rounded-lg max-sm:border max-sm:border-gray-200 max-sm:p-2 sm:even:bg-gray-50 dark:max-sm:border-gray-700 dark:sm:even:bg-gray-800/40">
               {[title && title.length <= 140 ? <span className="block font-medium">{title}</span> : <details>
                 <summary className="cursor-pointer font-medium">{title ? `${title.slice(0, 140).trimEnd()}…` : row.ref.startsWith('card:') ? 'Task details' : 'Requirement details'}</summary>
                 {title && <p className="mt-2">{title}</p>}<p className="mt-2 break-all text-gray-500">Reference: {row.ref}</p>
               </details>,
-                <RequirementPhase state={row.implementation_state} />, <RequirementPhase state={row.verification_state} verification />,
+                <RequirementPhase state={row.implementation} />, <RequirementPhase state={row.verification} verification />,
                 diagnosis.reason, <span className="font-medium text-gray-900 dark:text-gray-100">{diagnosis.next}</span>].map((value, index) =>
                 <td key={index} className="break-words px-3 py-2.5 align-top max-sm:block sm:border-b sm:border-gray-200 dark:sm:border-gray-700">
                   <span className="mb-1 block font-semibold sm:hidden">{['Requirement', 'Implementation', 'Verification', 'Impact', 'Next action'][index]}</span>
@@ -418,7 +447,7 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       </section>}
       {projection?.page.has_more && <button type="button" className={button} disabled={paging || readiness.loading || Boolean(pageError)}
         onClick={() => void moreRequirements()}>{paging ? 'Loading requirements…' : 'Load more requirements'}</button>}
-      {projection?.page.total === 0 && <p className="text-xs">No assessed requirements in this scope.</p>}
+      {projection?.page.total === 0 && !rows.length && !progress.loading && <p className="text-xs">No assessed requirements in this scope.</p>}
       <section aria-label="Repository evidence" className="space-y-2">
         <h4 className="font-semibold">Repository evidence</h4>
         <DeliveryEvidenceDetails boardId={boardId} specId={specId} revision={readRevision} canManageTaskRequirements={canManageTaskRequirements}

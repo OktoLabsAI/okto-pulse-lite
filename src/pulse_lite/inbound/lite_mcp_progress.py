@@ -914,7 +914,7 @@ async def read_scope_progress(
             payload[field] = {
                 owner: _metric(ProgressMetric(completed, total)) for owner, (completed, total) in counts.items()
             }
-    if include_requirements and card_id and scope is not None and all(
+    if include_requirements and scope is not None and all(
         decide_authorization(actor, PermissionRequirement(flag, entity="spec", state=entity_state(spec)),
                              permissions=permissions).allowed for flag in _PLAN_READ_PERMISSIONS
     ):

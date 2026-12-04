@@ -1,4 +1,4 @@
-"""Project Task obligations from the same scoped report used for completion."""
+"""Project Spec and Task obligations from the scoped report used for completion."""
 
 from collections import defaultdict
 
@@ -19,21 +19,26 @@ def project_requirement_progress(spec, card_id, plan, progress, *, limit=None):
                 scenarios_by_criterion[criterion_id].add(scenario["id"])
 
     labels = _source_labels(spec)
-    rows = plan.inventory.card_obligations(card_id)
+    rows = (plan.inventory.card_obligations(card_id) if card_id is not None
+            else tuple(row for row in plan.inventory.rows if row.family != "decision"))
     items = []
     for row in rows if limit is None else rows[:limit]:
         ref = row.binding.obligation_ref
         family, identity = ref.split(":", 1)
         label = labels.get((_OBLIGATION_TYPES[family], identity), identity)
-        contributions = [item for item in row.required_contributions if item.card_id == card_id]
-        if not contributions and card_id in {item.card_id for item in row.contributions} and not row.blockers:
+        contributions = [item for item in row.required_contributions if card_id is None or item.card_id == card_id]
+        if row.not_required or (
+            not contributions and not row.blockers and any(item.card_id == card_id for item in row.contributions)
+        ):
             items.append(LiteRequirementProgressItem(ref=ref, label=label, criterion_ids=[], scenario_ids=[],
                 implementation="not_required", verification="not_required", next_step=None))
             continue
-        criteria = sorted({value for item in contributions for value in contribution_verification_criteria(row, item)})
+        criteria_by_contribution = [contribution_verification_criteria(row, item) for item in contributions]
+        criteria = sorted({value for selected in criteria_by_contribution for value in selected})
         scenarios = sorted({identity for criterion in criteria for identity in scenarios_by_criterion[criterion]})
         criterion_states = [observations.get(("criterion", item)) for item in criteria]
-        if not criteria or any(state is None or state.status in {"ambiguous", "unassigned"} for state in criterion_states):
+        if (not criteria or (card_id is None and (row.blockers or not all(criteria_by_contribution)))
+                or any(state is None or state.status in {"ambiguous", "unassigned"} for state in criterion_states)):
             implementation, verification = "blocked", "waiting"
             next_step = "Resolve the acceptance criteria and their Task ownership in the Spec."
         elif any(state.status == "blocked" for state in criterion_states):

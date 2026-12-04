@@ -82,6 +82,38 @@ it('uses the original meter styles with the current progress totals and refreshe
   await waitFor(() => expect(within(tile).getByText('100%')).toBeVisible());
 });
 
+it('uses the Task reports for each requirement even when repository evidence still shows missing', async () => {
+  const assessment = persistedProjection();
+  assessment.units = [{
+    card_id: null, kind: 'obligation', ref: 'fr:settings', spec_edition: 1, semantic_sha256: 'a'.repeat(64),
+    contribution_card_ids: ['task'], implementation_state: 'missing', verification_state: 'missing',
+    implementation_reason_codes: [], verification_reason_codes: [],
+  }];
+  api.getPersistedReadinessProjection.mockResolvedValue(assessment);
+  const recorded = (verification: 'pending' | 'verified') => ({
+    ...recordedProgress(3), requirement_progress: { truncated: false, items: [{
+      ref: 'fr:settings', label: 'Save settings', implementation: 'reported', verification,
+      criterion_ids: ['criterion'], scenario_ids: ['scenario'],
+      next_step: verification === 'pending' ? 'Run the linked scenario.' : null,
+    }] },
+  });
+  api.getScopeProgress.mockImplementation((_board, _spec, options) =>
+    Promise.resolve(options.includeRequirements ? recorded('pending') : recordedProgress(3)));
+  render(<SpecCoveragePanel boardId="b" specId="s" revision="1" onOpenSection={() => {}} />);
+  await screen.findByRole('progressbar', { name: 'Implementation proof' });
+  fireEvent.click(screen.getByRole('button', { name: 'View Implementation proof details' }));
+  const row = await screen.findByRole('row', { name: /Save settings.*Implemented · reported/ });
+  expect(within(row).getByText('Awaiting evidence')).toBeVisible();
+  expect(within(row).getByText('Run the linked scenario.')).toBeVisible();
+
+  api.getScopeProgress.mockImplementation((_board, _spec, options) =>
+    Promise.resolve(options.includeRequirements ? recorded('verified') : recordedProgress(3)));
+  fireEvent(window, new Event(READINESS_CHANGED));
+  expect(await within(row).findByText('Verified')).toBeVisible();
+  expect(within(row).queryByText('Run the linked scenario.')).not.toBeInTheDocument();
+  expect(api.getPersistedReadinessProjection).toHaveBeenCalledOnce();
+});
+
 it('replaces the summary with each detail view and returns to the meters', async () => {
   render(<SpecCoveragePanel boardId="b" specId="s" revision="1" onOpenSection={() => {}} />);
   await screen.findByRole('progressbar', { name: 'Verification proof' });

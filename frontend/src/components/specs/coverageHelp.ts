@@ -14,8 +14,11 @@ board cards. Coverage is
 informational; it does not approve the Spec or authorize completion. Open
 **Validation** for the Spec validation result.
 
-The requirement matrix identifies each requirement, its implementation and
-verification, the impact of missing or failed checks, and the next action.
+The requirement matrix uses the Task reports for each requirement's linked
+criteria and scenarios. **Implemented · reported** means all required criteria
+are recorded as done. **Verified** means the scenarios have current accepted
+proof. The matrix shows the next action for outstanding work. Repository evidence
+shows the separate assessment of repository records.
 An unknown assessment is not zero or success. **Not applicable** means there is
 no applicable work in that phase. Optional and waived work does not count as proof.
 
