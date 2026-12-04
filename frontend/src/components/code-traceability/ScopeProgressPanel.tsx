@@ -6,6 +6,7 @@ import type { BoardScopeProgress, ScopeProgress, ScopeProgressGate, ScopeProgres
 import { ScopeRequirementProgress } from './ScopeRequirementProgress';
 import { ScopeTaskProgressForm } from './ScopeTaskProgressForm';
 import { ProgressStatusBadge, type ProgressStatusTone } from './ProgressStatusBadge';
+import { isRetriableReadinessError, ReadinessContractError } from './readinessTransport';
 
 const statusLabels: Record<ScopeProgressItem['status'], string> = {
   done: 'Done',
@@ -168,16 +169,19 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   const heading = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [refresh, setRefresh] = useState(0);
-  const [poll, setPoll] = useState(0);
-  const scope = JSON.stringify([boardId, specId, cardId, itemKind, revision, refresh]);
+  const identity = JSON.stringify([boardId, specId, cardId, itemKind, showRequirements]);
+  const scope = JSON.stringify([identity, revision, refresh]);
   const [page, setPage] = useState<{ scope: string; cursor: string; snapshot: string }>();
   const requestedPage = page?.scope === scope ? page : undefined;
   const key = JSON.stringify([scope, requestedPage?.cursor]);
-  const [result, setResult] = useState<{ key: string; value?: ScopeProgress | BoardScopeProgress; failed?: true }>();
+  const [result, setResult] = useState<{
+    api: typeof api; identity: string; key: string; value?: ScopeProgress | BoardScopeProgress; failed?: true;
+  }>();
   const [expandedSpec, setExpandedSpec] = useState<{ snapshot: string; id: string }>();
   const [draftScope, setDraftScope] = useState<ScopeProgress>();
-  const current = result?.key === key ? result : undefined;
-  const value = current?.value;
+  const sameScope = result?.api === api && result.identity === identity;
+  const current = sameScope && result.key === key ? result : undefined;
+  const value = current ? current.value : !requestedPage && sameScope ? result.value : undefined;
 
   useEffect(() => {
     const onChange = () => setRefresh(current => current + 1);
@@ -186,17 +190,41 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   }, [active]);
 
   useEffect(() => {
-    if (!active || !specId || requestedPage) return;
-    const updateIfVisible = () => {
-      if (document.visibilityState === 'visible') setPoll(value => value + 1);
+    if (!active || !specId || !cardId || requestedPage || itemKind) return;
+    const controller = new AbortController();
+    let previousSnapshot: string | undefined;
+    let checking = false;
+    const checkForUpdate = async () => {
+      if (checking || controller.signal.aborted || document.visibilityState !== 'visible') return;
+      checking = true;
+      try {
+        const summary = await api.getScopeProgress(boardId, specId, { cardId, limit: 1, summaryOnly: true }, controller.signal);
+        if (summary.board_id !== boardId || summary.spec_id !== specId || summary.card_id !== cardId) {
+          throw new ReadinessContractError('Progress scope changed');
+        }
+        if (summary.projection_current === false) return;
+        const snapshot = summary.projection_id ?? summary.snapshot_id;
+        if (!controller.signal.aborted && snapshot !== previousSnapshot) {
+          previousSnapshot = snapshot;
+          setRefresh(value => value + 1);
+        }
+      } catch (error) {
+        if (!controller.signal.aborted && !isRetriableReadinessError(error)) setRefresh(value => value + 1);
+      } finally {
+        checking = false;
+      }
     };
-    const timer = window.setInterval(updateIfVisible, 15000);
+    const timer = window.setInterval(checkForUpdate, 15000);
+    const updateIfVisible = () => {
+      if (document.visibilityState === 'visible') void checkForUpdate();
+    };
     document.addEventListener('visibilitychange', updateIfVisible);
     return () => {
+      controller.abort();
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', updateIfVisible);
     };
-  }, [active, specId, requestedPage]);
+  }, [active, api, boardId, cardId, itemKind, specId, requestedPage]);
 
   useEffect(() => {
     if (!active) return;
@@ -213,13 +241,18 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
         ? response.spec_id !== specId || response.card_id !== (cardId ?? null)
         : specId !== undefined;
       if (response.board_id !== boardId || wrongScope
-        || (requestedPage && response.snapshot_id !== requestedPage.snapshot)) throw new Error('Progress scope changed');
-      if (!controller.signal.aborted) setResult({ key, value: response });
-    }).catch(() => {
-      if (!controller.signal.aborted) setResult({ key, failed: true });
+        || (requestedPage && response.snapshot_id !== requestedPage.snapshot)) throw new ReadinessContractError('Progress scope changed');
+      if (!controller.signal.aborted) setResult({ api, identity, key, value: response });
+    }).catch(failure => {
+      if (controller.signal.aborted) return;
+      setResult(previous => ({
+        api, identity, key, failed: true,
+        value: !requestedPage && isRetriableReadinessError(failure) && previous?.api === api
+          && previous.identity === identity ? previous.value : undefined,
+      }));
     });
     return () => controller.abort();
-  }, [active, api, boardId, cardId, compact, itemKind, key, poll, requestedPage, showRequirements, specId]);
+  }, [active, api, boardId, cardId, compact, identity, itemKind, key, requestedPage, showRequirements, specId]);
 
   if (!active) return null;
   const board = value && 'specs' in value ? value : undefined;
@@ -239,7 +272,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h4 id={heading} ref={headingRef} tabIndex={-1} className="font-semibold">{sectionTitle}</h4>
       <div className="flex flex-wrap gap-2">
-        {showRequirements && canRecord && !editScope && subject?.lifecycle === 'in_progress' && <button type="button"
+        {showRequirements && canRecord && !editScope && current && !current.failed && subject?.lifecycle === 'in_progress' && <button type="button"
           className="btn btn-primary text-xs" onClick={() => setDraftScope(subject)}>Record progress</button>}
         <button type="button" className="btn btn-secondary text-xs" onClick={() => setRefresh(current => current + 1)}>
           Refresh progress
@@ -247,11 +280,14 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
       </div>
     </div>
     {showRequirements && canRecord && cardId && editScope && <ScopeTaskProgressForm key={cardId}
-      scope={{ ...editScope, card_id: cardId }} ready={subject?.lifecycle === 'in_progress'}
+      scope={{ ...editScope, card_id: cardId }} ready={Boolean(current && !current.failed && subject?.lifecycle === 'in_progress')}
       onCancel={() => setDraftScope(undefined)}
       onSaved={() => { setDraftScope(undefined); notifyReadinessChanged(); }} />}
-    {current?.failed ? <p role="status">Progress unavailable. Refresh to check the current scope.</p>
-      : value ? <>
+    {value && !current && <p role="status" className="text-xs">Updating recorded progress…</p>}
+    {current?.failed && <p role="status" className="text-xs">
+      {value ? 'Showing the last confirmed progress. Refresh to check for updates.' : 'Progress unavailable. Refresh to check the current scope.'}
+    </p>}
+    {value ? <>
         {subject && !compact && !itemKind && <p className="text-xs text-gray-600 dark:text-gray-400">
           Spec revision {subject.spec_revision}{cardId && ` · Card revision ${subject.revision}`}
           {' · '}{subject.lifecycle.replace(/_/g, ' ')}
@@ -269,7 +305,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
         </div>}
         {subject?.latest_checkpoint && <Checkpoint checkpoint={subject.latest_checkpoint} />}
         {subject?.latest_completion_report && <CompletionReport report={subject.latest_completion_report} />}
-        {!compact && !itemKind && value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
+        {!compact && !itemKind && value.blocking_count != null && value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
           Blocking items {value.blocking_count}
         </p>}
         {!compact && !itemKind && subject?.completion_gate && <CompletionGate gate={subject.completion_gate} />}
@@ -302,7 +338,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
           <summary className="cursor-pointer text-sm font-medium">Criteria and scenarios</summary>
           <ProgressItems items={subject.items} />
         </details>}
-        {!compact && (requestedPage || value.next_cursor) && <div className="flex flex-wrap gap-2">
+        {current && !current.failed && !compact && (requestedPage || value.next_cursor) && <div className="flex flex-wrap gap-2">
           {requestedPage && <button type="button" className="btn btn-secondary text-xs" onClick={() => showPage(undefined)}>
             {board ? 'First Specs' : 'First items'}
           </button>}
@@ -311,6 +347,6 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
             {board ? 'Next Specs' : 'Next items'}
           </button>}
         </div>}
-      </> : <p role="status">Loading progress…</p>}
+      </> : !current?.failed && <p role="status">Loading progress…</p>}
   </section>;
 }

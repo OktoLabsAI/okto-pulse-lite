@@ -42,7 +42,7 @@ from core.domain.task_validation_policy import resolve_task_validation_config
 from core.services.spec_planning_readiness import read_planning_link_gaps
 from pulse_lite.adapters.delivery_progress_reader import progress_item
 from pulse_lite.adapters.lite_operational_resources import operational_resources
-from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteMutationConflict
+from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteMutationConflict, card_progress_metrics
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
 from pulse_lite.inbound.lite_mcp_errors import AMBIGUITY_ASSESSMENT_GUIDANCE, LiteToolError, public_transition_blocker
@@ -843,6 +843,7 @@ async def read_scope_progress(
     *, board_id: str, spec_id: str, card_id: str | None, actor: ActorContext,
     uow: CommunityUnitOfWork, cursor: str | None, limit: int, include_card_implementation: bool = False,
     include_requirements: bool = False, item_kind: Literal["criterion", "scenario"] | None = None,
+    summary_only: bool = False,
 ) -> dict:
     """Return the criterion and scenario facts used by the guide and completion."""
     await uow.begin_consistent_read()
@@ -850,6 +851,30 @@ async def read_scope_progress(
     spec = target.spec
     if spec is None or spec.id != spec_id:
         raise EntityNotFoundError("spec", spec_id)
+    if summary_only and cursor is None and item_kind is None and not include_requirements:
+        saved = await uow.lite_progress.recorded_summary(
+            board_id=board_id, spec_id=spec_id, edition=spec.edition, allow_previous=True,
+        )
+        if saved is not None:
+            generation, summary, is_current = saved
+            if card_id is None:
+                states = await uow.lite_progress.active_card_states(board_id=board_id, spec_id=spec_id)
+                await require_all(actor, *(
+                    PermissionRequirement("card.entity.read", entity="card", state=state.value) for state in states
+                ), uow=uow, board_id=board_id)
+            empty = _metric(ProgressMetric(0, 0))
+            fields = (("implementation", "card_implementation"), ("validation", "card_validation"), ("verified", "card_verification"))
+            result = {
+                "board_id": board_id, "spec_id": spec_id, "card_id": card_id, "revision": target.revision,
+                "spec_revision": spec.version, "lifecycle": target.status, "snapshot_id": generation,
+                "projection_id": generation, "projection_current": is_current,
+                "blocking_count": None, "completion_gate": None, "items": [], "next_cursor": None,
+                **{name: summary[name] if card_id is None else summary[source].get(card_id, empty)
+                   for name, source in fields},
+            }
+            if include_card_implementation and card_id is None:
+                result.update({key: summary[key] for key in ("card_implementation", "card_verification")})
+            return result
     progress, completion, scope = await _scope_assessment(target, actor, uow)
     pending = completion.pending if completion is not None else progress.pending
     blockers = set(completion.blockers if completion is not None else pending)
@@ -900,20 +925,8 @@ async def read_scope_progress(
         "completion_gate": _scope_progress_gate(target, completion, target.revision) if completion is not None else None,
     }
     if include_card_implementation and card_id is None and scope is not None:
-        implementation_counts: dict[str, tuple[int, int]] = {}
-        verification_counts: dict[str, tuple[int, int]] = {}
-        for item in progress.items:
-            if item.kind == "criterion":
-                counts, subjects, satisfied = implementation_counts, scope.criteria, item.status == "done"
-            else:
-                counts, subjects, satisfied = verification_counts, scope.scenarios, item.verified
-            for owner in subjects[item.id].card_ids & scope.card_ids:
-                completed, total = counts.get(owner, (0, 0))
-                counts[owner] = (completed + satisfied, total + 1)
-        for field, counts in (("card_implementation", implementation_counts), ("card_verification", verification_counts)):
-            payload[field] = {
-                owner: _metric(ProgressMetric(completed, total)) for owner, (completed, total) in counts.items()
-            }
+        counts = card_progress_metrics(scope, progress)
+        payload.update({key: counts[key] for key in ("card_implementation", "card_verification")})
     if include_requirements and scope is not None and all(
         decide_authorization(actor, PermissionRequirement(flag, entity="spec", state=entity_state(spec)),
                              permissions=permissions).allowed for flag in _PLAN_READ_PERMISSIONS
@@ -1547,6 +1560,8 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
         committed["summary"] = arguments["summary"]
     if checkpoint_id:
         committed["checkpoint_id"] = checkpoint_id
+    if updates:
+        await store.invalidate_summary(board_id=board_id, spec_id=spec_id)
     await uow.prepare_mutation_result()
     target = await _target(board_id, "card", card_id, actor, uow, include_archived=True)
     guide = await _guide(target, actor=actor, uow=uow)

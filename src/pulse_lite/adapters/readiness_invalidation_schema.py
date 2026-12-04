@@ -6,6 +6,8 @@ aborts the source mutation too; no outbox worker or KG write is involved.
 
 from __future__ import annotations
 
+from sqlalchemy import text
+
 _DIRECT = {
     "amendment_hotfix_revisions": "s.id = {row}.original_spec_id AND s.board_id = {row}.board_id",
     "verification_scenario_states": "s.id = {row}.spec_id AND s.board_id = {row}.board_id AND s.edition = {row}.spec_edition",
@@ -68,8 +70,8 @@ def _selection(table: str, row: str) -> str:
         f"AND a.revision_spec_id IN (SELECT s.id {native})))")
 
 
-def _statements(table: str, row: str, operation: str) -> str:
-    selection = _selection(table, row)
+def _statements(table: str, row: str, operation: str, *, selection: str | None = None) -> str:
+    selection = selection or _selection(table, row)
     identity = f"SELECT s.id || ':' || s.edition {selection}"
     now = "strftime('%Y-%m-%d %H:%M:%f','now')"
     due = "strftime('%Y-%m-%d %H:%M:%f','now','+0.05 seconds')"
@@ -168,3 +170,14 @@ def readiness_trigger_statements() -> tuple[str, ...]:
 def install_readiness_invalidation_triggers(connection) -> None:
     for statement in readiness_trigger_statements():
         connection.exec_driver_sql(statement)
+
+
+async def invalidate_recorded_progress(session, *, board_id: str, spec_id: str) -> None:
+    """Use the native projection fence for edits to Lite-only source rows."""
+    selection = (
+        "FROM specs s JOIN boards b ON b.id=s.board_id "
+        "WHERE s.id=:spec_id AND s.board_id=:board_id"
+    )
+    batch = _statements("specs", "NEW", "UPDATE", selection=selection)
+    for statement in batch.strip().rstrip(";").split(";"):
+        await session.execute(text(statement), {"board_id": board_id, "spec_id": spec_id})

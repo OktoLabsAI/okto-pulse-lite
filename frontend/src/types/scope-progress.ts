@@ -72,7 +72,7 @@ export interface ScopeProgress {
   lifecycle: string;
   implementation: ScopeProgressMetric;
   validation: ScopeProgressMetric;
-  blocking_count: number;
+  blocking_count: number | null;
   completion_gate?: ScopeProgressGate | null;
   verified?: ScopeProgressMetric;
   latest_completion_report?: {
@@ -93,6 +93,8 @@ export interface ScopeProgress {
     progress: { impact_delta?: { files?: { repo: string; path: string; note?: string }[] } | null };
   } | null;
   snapshot_id: string;
+  projection_id?: string | null;
+  projection_current?: boolean | null;
   items: ScopeProgressItem[];
   next_cursor: string | null;
   card_implementation?: Record<string, ScopeProgressMetric> | null;

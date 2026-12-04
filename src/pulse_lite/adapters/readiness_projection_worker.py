@@ -17,12 +17,15 @@ from threading import get_ident
 from time import monotonic, process_time
 from uuid import uuid4
 
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from core.services.persisted_delivery_readiness import (
     IncrementalReadinessUnavailable, ReadinessSourceDelta,
     build_readiness_generation,
 )
 from .sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader, CommunityReadinessClock
 from .sqlalchemy_persisted_readiness import CommunityPersistedReadinessStore, ReadinessLeaseLost
+from .sqlalchemy_lite_progress import CommunityLiteProgressStore
 
 logger = logging.getLogger("okto_pulse.readiness_projection")
 _SAFE_LOG_ID = re.compile(r"[A-Za-z0-9_.:-]{1,128}\Z")
@@ -130,14 +133,26 @@ async def _candidate_predecessor(store, claim, revision, delta, *, phase_metrics
     return (predecessor, chain) if predecessor is not None else None
 
 
-def _build_with_predecessor(snapshot, revision, deadline, candidate, *, phase_metrics=None):
+async def _recorded_progress(engine, claim, revision):
+    # The revision is checked inside this second consistent snapshot. A
+    # concurrent write leaves this generation without a recorded summary
+    # and the native publication fence queues the newer source revision.
+    async with AsyncSession(engine) as session:
+        connection = await session.connection()
+        await connection.exec_driver_sql("BEGIN")
+        return await CommunityLiteProgressStore(session).capture_recorded_summary(
+            board_id=claim.board_id, spec_id=claim.spec_id, edition=claim.edition, revision=revision,
+        )
+
+
+def _build_with_predecessor(snapshot, revision, deadline, candidate, *, phase_metrics=None, recorded_progress=None):
     if candidate is not None:
         predecessor, progress_deltas = candidate
         try:
             phases = {}
             generation = build_readiness_generation(snapshot, captured_revision=revision,
                 deadline=deadline, predecessor=predecessor,
-                progress_deltas=progress_deltas, phase_metrics=phases)
+                progress_deltas=progress_deltas, phase_metrics=phases, recorded_progress=recorded_progress)
             if phase_metrics is not None:
                 phase_metrics.update(phases)
             return generation, "incremental"
@@ -145,7 +160,7 @@ def _build_with_predecessor(snapshot, revision, deadline, candidate, *, phase_me
             logger.debug("readiness.incremental_fallback code=%s", _error_code(exc))
     phases = {}
     generation = build_readiness_generation(snapshot, captured_revision=revision,
-        deadline=deadline, phase_metrics=phases)
+        deadline=deadline, phase_metrics=phases, recorded_progress=recorded_progress)
     if phase_metrics is not None:
         phase_metrics.update(phases)
     return generation, "full"
@@ -230,6 +245,7 @@ def _project_and_stage_from_database(database_path, claim, deadline, evidence_ro
             process_time() - cpu_started) * 1000
         if revision < 0:
             raise ValueError("readiness_revision_invalid")
+        recorded_progress = await _recorded_progress(engine, claim, revision)
         gc_phase['name'] = 'predecessor'
         started = monotonic()
         candidate = await _candidate_predecessor(store, claim, revision, delta,
@@ -239,7 +255,7 @@ def _project_and_stage_from_database(database_path, claim, deadline, evidence_ro
         started = monotonic()
         cpu_started = process_time()
         generation, projection_mode = _build_with_predecessor(snapshot, revision, deadline,
-            candidate, phase_metrics=snapshot_phases)
+            candidate, phase_metrics=snapshot_phases, recorded_progress=recorded_progress)
         compute_ms = (monotonic() - started) * 1000
         snapshot_phases["readiness_compute_cpu_ms"] = (
             process_time() - cpu_started) * 1000
@@ -478,6 +494,7 @@ class ReadinessProjectionProcessor:
                 snapshot_ms = (monotonic() - snapshot_started) * 1000
                 if captured_revision < 0:
                     raise ValueError("readiness_revision_invalid")
+                recorded_progress = await _recorded_progress(self.store.engine, claim, captured_revision)
                 predecessor_started = monotonic()
                 candidate = await _candidate_predecessor(self.store, claim,
                     captured_revision, delta)
@@ -488,7 +505,7 @@ class ReadinessProjectionProcessor:
                 async with self._fallback_calculation_lock:
                     generation, projection_mode = await self.blocking_execution.run(
                         lambda: _build_with_predecessor(snapshot, captured_revision,
-                            snapshot_started + 30, candidate))
+                            snapshot_started + 30, candidate, recorded_progress=recorded_progress))
                 compute_ms = (monotonic() - started) * 1000
                 if monotonic() - snapshot_started > 30:
                     raise TimeoutError("readiness_calculation_budget_exceeded")

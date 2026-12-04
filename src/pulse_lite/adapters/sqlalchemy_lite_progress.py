@@ -18,8 +18,9 @@ from core.domain.implementation_responsibility import resolve_implementation_res
 from core.domain.requirement_verification_resolution import resolve_requirement_verification
 from core.domain.requirement_verification import VERIFICATION_REQUIREMENT_FIELDS
 from core.domain.enums import CardStatus, CardType, SpecStatus
-from core.domain.scope_progress import ScopeProgress
+from core.domain.scope_progress import ProgressMetric, ScopeProgress
 from core.models.schemas import ImpactEvidence
+from core.services.persisted_delivery_readiness import EVALUATOR_VERSION
 from core.events.types import (
     ArtifactArchiveChanged, CardMoved, IdeationMoved, QualityAssessmentRecorded, QualityClarificationChanged,
     RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated,
@@ -28,8 +29,10 @@ from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, AppSetting, Board, Card, CardDeliveryEvidenceRecordRow, Comment, DomainEventRow, Ideation, IdeationQAItem,
     LiteCardProgressRevisionRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow,
     LiteProgressResultRow, QAItem, Refinement, RefinementQAItem, Spec, SpecDependencyOperation, SpecQAItem,
+    ReadinessGenerationRow, ReadinessJobRow, ReadinessScopeRow, ReadinessSummaryRow,
     ValidationSourceRevisionRow, VerificationScenarioStateRow,
 )
+from pulse_lite.adapters.readiness_invalidation_schema import invalidate_recorded_progress
 from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
 
 
@@ -51,6 +54,32 @@ _QUESTION_MODELS = {"card": QAItem, "ideation": IdeationQAItem, "refinement": Re
 _PROJECT_GRAPH_PREFIX = "lite.project.pending_graph."
 _PROGRESS_BATCH_SIZE = 32
 _SCENARIO_AUTHORITY_KEY = "_scenario_authority"
+
+
+def progress_metric(metric: ProgressMetric) -> dict:
+    return {"completed": metric.completed, "total": metric.total, "percent": metric.percent}
+
+
+def card_progress_metrics(scope: AuthoredProgressScope, progress: ScopeProgress) -> dict:
+    implementation: dict[str, tuple[int, int]] = {}
+    verification: dict[str, tuple[int, int]] = {}
+    outcomes: dict[str, tuple[int, int]] = {}
+    for item in progress.items:
+        if item.kind == "criterion":
+            counts, subjects, satisfied = implementation, scope.criteria, item.status == "done"
+        else:
+            counts, subjects, satisfied = verification, scope.scenarios, item.verified
+        for owner in subjects[item.id].card_ids & scope.card_ids:
+            completed, total = counts.get(owner, (0, 0))
+            counts[owner] = (completed + satisfied, total + 1)
+            if item.kind == "scenario":
+                passed, total = outcomes.get(owner, (0, 0))
+                outcomes[owner] = (passed + (item.status == "passed"), total + 1)
+    return {
+        "card_implementation": {owner: progress_metric(ProgressMetric(*counts)) for owner, counts in implementation.items()},
+        "card_verification": {owner: progress_metric(ProgressMetric(*counts)) for owner, counts in verification.items()},
+        "card_validation": {owner: progress_metric(ProgressMetric(*counts)) for owner, counts in outcomes.items()},
+    }
 
 
 def _current_scenario_authority():
@@ -76,6 +105,44 @@ class SpecProgressSource:
 class CommunityLiteProgressStore:
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
+
+    async def invalidate_summary(self, *, board_id: str, spec_id: str) -> None:
+        await invalidate_recorded_progress(self.session, board_id=board_id, spec_id=spec_id)
+
+    async def recorded_summary(
+        self, *, board_id: str, spec_id: str, edition: int, allow_previous: bool = False,
+    ) -> tuple[str, dict, bool] | None:
+        summary, generation, scope = ReadinessSummaryRow, ReadinessGenerationRow, ReadinessScopeRow
+        current = generation.captured_revision == scope.source_revision
+        admissible = or_(current, ReadinessJobRow.state.in_(("pending", "running"))) if allow_previous else current
+        row = (await self.session.execute(
+            select(generation.id, summary.payload["recorded_progress"], current).select_from(scope)
+            .outerjoin(ReadinessJobRow, ReadinessJobRow.scope_id == scope.id)
+            .join(generation, and_(generation.id == scope.active_generation_id, generation.scope_id == scope.id))
+            .join(summary, and_(summary.generation_id == generation.id, summary.card_key == ""))
+            .where(scope.board_id == board_id, scope.spec_id == spec_id, scope.edition == edition,
+                   scope.tombstone.is_(False), generation.state == "complete",
+                   generation.evaluator_version == EVALUATOR_VERSION, admissible)
+        )).one_or_none()
+        return (row[0], row[1], row[2]) if row is not None and isinstance(row[1], dict) else None
+
+    async def capture_recorded_summary(self, *, board_id: str, spec_id: str, edition: int, revision: int) -> dict | None:
+        live = await self.session.scalar(select(ReadinessScopeRow.source_revision).where(
+            ReadinessScopeRow.board_id == board_id, ReadinessScopeRow.spec_id == spec_id,
+            ReadinessScopeRow.edition == edition, ReadinessScopeRow.tombstone.is_(False),
+        ))
+        if live != revision:
+            return None
+        scope = await self.authored_scope(board_id=board_id, spec_id=spec_id)
+        if scope is None:
+            return None
+        progress = await self.project(scope, board_id=board_id, spec_id=spec_id)
+        return {
+            "implementation": progress_metric(progress.implementation),
+            "validation": progress_metric(progress.validation),
+            "verified": progress_metric(progress.verified or ProgressMetric(0, 0)),
+            **card_progress_metrics(scope, progress),
+        }
 
     async def thread_parent(self, *, board_id: str, kind: str, identity: str):
         model = _THREAD_PARENTS[kind]

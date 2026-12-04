@@ -218,7 +218,9 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
   const delivery = useSnapshot(api, readRevision, canReadSummary && canReadImplementation && started, readStatus, 'Delivery status');
   const includeRequirements = detail === 'implementation';
   const readProgress = useCallback(async (signal: AbortSignal) => {
-    const value = await api.getScopeProgress(boardId, specId, { limit: 1, includeRequirements }, signal);
+    const value = await api.getScopeProgress(boardId, specId, {
+      limit: 1, includeRequirements, ...(!includeRequirements ? { summaryOnly: true } : {}),
+    }, signal);
     if (value.board_id !== boardId || value.spec_id !== specId || value.card_id !== null)
       throw new ReadinessContractError('Recorded progress scope changed.');
     return value;
@@ -228,7 +230,7 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
     if (!canReadImplementation || !started) return;
     const refresh = () => setProgressRefresh(value => value + 1);
     const refreshVisible = () => { if (document.visibilityState === 'visible') refresh(); };
-    const timer = window.setInterval(refreshVisible, 15000);
+    const timer = includeRequirements ? undefined : window.setInterval(refreshVisible, 15000);
     window.addEventListener(READINESS_CHANGED, refresh);
     document.addEventListener('visibilitychange', refreshVisible);
     return () => {
@@ -236,7 +238,7 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       window.removeEventListener(READINESS_CHANGED, refresh);
       document.removeEventListener('visibilitychange', refreshVisible);
     };
-  }, [canReadImplementation, started]);
+  }, [canReadImplementation, includeRequirements, started]);
   function openDetail(next: CoverageDetail) {
     focusOnNavigation.current = true;
     setDetail(next);
@@ -381,7 +383,9 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
             onOpen={() => openDetail('verification')} />
         </>}
       </div>
-      {progress.previous && <p role="status" className="text-xs">{progress.loading ? 'Updating recorded progress…' : 'Previous recorded progress'}</p>}
+      {(progress.previous || progress.value?.projection_current === false) && <p role="status" className="text-xs">
+        {progress.loading || progress.value?.projection_current === false ? 'Updating recorded progress…' : 'Previous recorded progress'}
+      </p>}
       {progress.error && <p role="alert" className="text-xs">{progress.error}</p>}
       {planningFreshness}
       {deliveryFreshness}
