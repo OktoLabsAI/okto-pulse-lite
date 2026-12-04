@@ -50,7 +50,7 @@ from pulse_lite.api import boards as boards_api
 from pulse_lite.api import cards as cards_api, ideations as ideations_api, refinements as refinements_api, specs as specs_api
 from pulse_lite.api import scope_progress as scope_progress_api
 from pulse_lite.config import CommunitySettings
-from pulse_lite.inbound import lite_mcp_transition, lite_spec_knowledge_review
+from pulse_lite.inbound import lite_mcp_progress, lite_mcp_transition, lite_spec_knowledge_review
 from pulse_lite.inbound.lite_mcp_planning import read_execution_planning, repair_arguments, validation_work
 from pulse_lite.inbound.lite_mcp_validation import _lint
 from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
@@ -187,6 +187,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "spec.validation.submit", "spec.evaluations.submit", "spec.validation.read", "spec.evaluations.read",
         "spec.quality.read", "spec.quality.assess", "spec.checklist.read",
         "spec.checklist.execute", "spec.entity.edit_fields",
+        "spec.entity.manage_dependencies",
         "code_traceability.evidence.read", "code_traceability.investigation.read",
         "story.entity.read", "story.move.draft_to_triage", "story.move.triage_to_ready",
         "ideation.entity.read", "ideation.move.draft_to_evaluating", "ideation.move.evaluating_to_draft",
@@ -686,6 +687,16 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert reused.isError
             reused_error = reused.structuredContent["error"]
 
+            async with factory.begin() as session:
+                predecessor = _draft_spec(agents["work"], "spec-predecessor")
+                predecessor.status = SpecStatus.IN_PROGRESS
+                session.add(predecessor)
+            draft = await guide("spec", "ready-to-start")
+            await tool(
+                "pulse_relation_save", relation_type="precedes", operation="add", request_id="spec-precedence",
+                source={"type": "spec", "id": "spec-predecessor"}, target={"type": "spec", "id": "ready-to-start"},
+                expected_revision=draft["spec_revision"], expected_edition=draft["spec_edition"],
+            )
             current_revision, current_validation = await spec_validation_payload(
                 "current-quality", decomposition=decomposition_payload(),
             )
@@ -731,6 +742,13 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert blocked_new.isError
             assert blocked_new.structuredContent["error"]["code"] == "POLICY_BLOCKED"
             assert blocked_new.structuredContent["error"]["details"]["reason"] == "spec_validation_gate_not_ready"
+            waiting_spec = await guide("spec", "ready-to-start")
+            assert waiting_spec["lifecycle"] == "validated"
+            assert "start_execution" not in waiting_spec
+            assert waiting_spec["next_step"]["state"] == "blocked"
+            assert any(row["reason"].startswith("spec_dependencies_incomplete:") for row in waiting_spec["pending"])
+            async with factory.begin() as session:
+                (await session.get(Spec, "spec-predecessor")).status = SpecStatus.DONE
             validated_guide = await guide("spec", "ready-to-start")
             assert validated_guide["lifecycle"] == "validated"
             assert validated_guide["phase"] == "planning"
@@ -752,11 +770,40 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert [scenario["id"] for scenario in next_spec["next_work"]["scenarios"]] == ["scenario-plan"]
             async with factory.begin() as session:
                 session.add(CardDependency(id="verify-order", card_id="planned-task", depends_on_id="task"))
-            blocked_work = await guide("spec", "ready-to-start")
-            assert "next_work" not in blocked_work
-            assert blocked_work["work_blockers"]
-            assert blocked_work["next_step"]["state"] == "blocked"
+            runner = {
+                "runner_ref": "product-project", "source_ref": "external:product",
+                "test_selector": "tests/pulse/ready-to-start/test_scenarios.py::PulseScenarios.test_scenario_plan",
+            }
+
+            async def project_runner(board_id, spec_id, scenario_ids, actor):
+                return ({"scenario-plan": [runner]} if "scenario-plan" in scenario_ids else {}), False
+
+            with monkeypatch.context() as sandbox:
+                sandbox.setattr(lite_mcp_progress, "_external_runners", project_runner)
+                waiting_task = await guide("task", "planned-task")
+                assert waiting_task["next_step"]["state"] == "blocked"
+                assert waiting_task["work"]["prerequisites"] == [
+                    {"id": "task", "title": "Implement", "status": "in_progress"},
+                ]
+                assert waiting_task["work"]["scenarios"][0]["external_runners"] == [runner]
+                blocked_work = await guide("spec", "ready-to-start")
+                assert "next_work" not in blocked_work
+                assert blocked_work["work_blockers"]
+                assert blocked_work["next_step"]["state"] == "blocked"
+                async with factory.begin() as session:
+                    (await session.get(Card, "task")).status = CardStatus.DONE
+
+                ready_task = await guide("task", "planned-task")
+                next_work = (await guide("spec", "ready-to-start"))["next_work"]
+                assert next_work["target"] == ready_task["target"]
+                assert next_work["prerequisites"][0]["status"] == "done"
+                assert next_work["scenarios"][0]["external_runners"] == [runner]
+                start = ready_task["next_step"]
+                assert next_work["next_step"] == start
+                assert start["tool"] == "pulse_transition" and start["arguments"]["action"] == "start"
+                assert start["arguments"]["expected_revision"] == ready_task["transition_revision"]
             async with factory.begin() as session:
+                (await session.get(Card, "task")).status = CardStatus.IN_PROGRESS
                 await session.delete(await session.get(CardDependency, "verify-order"))
             replay = await transition("spec", "ready-to-start", "validate", "recover-native-validation",
                                       validated.structuredContent["revision"], spec_validation=current_validation)
@@ -1035,8 +1082,11 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             still_ready = await guide("task", "planned-task")
             assert still_ready["revision"] == ready_task["revision"]
             assert still_ready["metrics"]["implementation"]["completed"] == 0
-            started_task = await transition("task", "planned-task", "start", "start-before-implementation",
-                                            revision=still_ready["transition_revision"])
+            start = still_ready["next_step"]
+            assert start["tool"] == "pulse_transition"
+            started_task = await mcp.call_tool_mcp(start["tool"], {
+                **start["arguments"], "request_id": "start-before-implementation",
+            })
             assert not started_task.isError, started_task.structuredContent
             assert (await guide("task", "planned-task"))["lifecycle"] == "in_progress"
 

@@ -1495,6 +1495,11 @@
                     },
                     "source_ref": {
                       "type": "string"
+                    },
+                    "test_selector": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Repository-relative file and test identifier supplied by a project runner for this scenario."
                     }
                   },
                   "additionalProperties": false,
