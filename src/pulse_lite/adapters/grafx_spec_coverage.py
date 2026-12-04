@@ -8,6 +8,19 @@ from pulse_lite.adapters.grafx_relationship_layout import PULSE_RELATIONSHIP_LAY
 NODE_TYPES = frozenset({'Entity', 'Bug', 'Requirement', 'Constraint', 'Criterion',
     'Decision', 'APIContract', 'TestScenario'})
 RELATIONS = frozenset({'belongs_to', 'derives_from', 'tests', 'implements', 'supports'})
+_SCAN_THRESHOLD = 16
+_LOOKUP_BATCH_SIZE = 256
+
+
+def _lookup_batches(property_ref, parameter, values):
+    """Use indexed equality for small sets and bounded membership reads for larger sets."""
+    if len(values) < _SCAN_THRESHOLD:
+        for value in values:
+            yield f'{property_ref} = ${parameter}', {parameter: value}, (value,)
+        return
+    for offset in range(0, len(values), _LOOKUP_BATCH_SIZE):
+        batch = values[offset:offset + _LOOKUP_BATCH_SIZE]
+        yield f'{property_ref} IN ${parameter}s', {parameter + 's': batch}, batch
 
 
 def read_spec_coverage_graph(reader, scope):
@@ -21,21 +34,18 @@ def read_spec_coverage_graph(reader, scope):
     observed = set()
     for kind in sorted({kind for kind, _ in expected}):
         refs = sorted(ref for typ, ref in expected if typ == kind)
-        for ref in refs:
-            # Grafx resolves scalar equality through the existing source index;
-            # IN on this secondary property instead scans the whole node table.
-            # Two current matches are sufficient to refuse an ambiguous source.
-            # Keep every lookup in the caller's same read transaction/deadline.
-            rows = _rows(reader.execute(f'MATCH (n:{kind}) WHERE n.source_artifact_ref = $ref '
+        for predicate, parameters, batch in _lookup_batches('n.source_artifact_ref', 'ref', refs):
+            # One more row than the number of permitted refs is enough to detect
+            # ambiguity, including in a bounded batch.
+            rows = _rows(reader.execute(f'MATCH (n:{kind}) WHERE {predicate} '
                 "AND (n.superseded_by IS NULL OR n.superseded_by = '') "
                 f'AND {tpl.active_read_filter_clause("n")} '
-                # Any two matches reject ambiguity; ordering them is unnecessary
-                # and makes the native reader open a spill file per lookup.
-                'RETURN n.id, n.source_artifact_ref LIMIT 2',
-                {'ref': ref}))
+                'RETURN n.id, n.source_artifact_ref LIMIT $bound',
+                {**parameters, 'bound': len(batch) + 1}))
+            permitted_refs = set(batch)
             for identity, observed_ref in rows:
                 key = (kind, observed_ref)
-                if key != (kind, ref) or key in observed:
+                if observed_ref not in permitted_refs or key in observed:
                     raise ValueError('spec_coverage_ambiguous_projection')
                 observed.add(key)
                 by_id[kind, identity] = key
@@ -59,18 +69,16 @@ def read_spec_coverage_graph(reader, scope):
             truncated = True
             break
         physical = resolve_relationship_table(relation, source_type, target_type)
-        # The connected IN/IN predicate falls back to a whole source-node scan.
-        # Scalar primary-key anchors use the existing index. Sorted anchors and
-        # ordering only an overflowing anchor preserve the layout's global prefix
-        # without opening a native sort for each small or empty result.
-        lookup = (
-            f'MATCH (s:{source_type})-[r:{physical}]->(t:{target_type}) '
-            'WHERE s.id = $source AND t.id IN $targets '
-            f'AND {tpl.active_read_filter_clause("s")} AND {tpl.active_read_filter_clause("t")} '
-            'RETURN s.id, t.id, r.rule_id, r.layer, r.created_by '
-        )
-        for source_id in source_ids:
-            params = {'source': source_id, 'targets': target_ids, 'bound': remaining + 1}
+        # Batches are ordered by source ID. Sorting only an overflowing batch
+        # preserves the layout's global prefix without sorting small results.
+        for predicate, parameters, _ in _lookup_batches('s.id', 'source', source_ids):
+            lookup = (
+                f'MATCH (s:{source_type})-[r:{physical}]->(t:{target_type}) '
+                f'WHERE {predicate} AND t.id IN $targets '
+                f'AND {tpl.active_read_filter_clause("s")} AND {tpl.active_read_filter_clause("t")} '
+                'RETURN s.id, t.id, r.rule_id, r.layer, r.created_by '
+            )
+            params = {**parameters, 'targets': target_ids, 'bound': remaining + 1}
             rows = _rows(reader.execute(lookup + 'LIMIT $bound', params))
             if len(rows) > remaining:
                 rows = _rows(reader.execute(

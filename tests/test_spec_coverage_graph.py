@@ -95,6 +95,10 @@ def test_native_read_is_scoped_bounded_and_read_only(real_store, monkeypatch):
                    and node.key_columns == ('id',) for node in nodes)
         assert not any(node.label == 'NodeScan' for node in nodes)
         assert not any(node.label == 'SortRows' for node in nodes)
+    from pulse_lite.adapters import grafx_spec_coverage as coverage
+    monkeypatch.setattr(coverage, '_SCAN_THRESHOLD', 1)
+    assert store.read_spec_coverage_graph(board, scope) == result
+    assert database.transactions == before
 
 
 @pytest.mark.parametrize('cap,first_rows,last_rows,expected_count,truncated', [
