@@ -46,6 +46,7 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 const openPlanning = () => fireEvent.click(screen.getByRole('button', { name: 'View Planning coverage details' }));
+const openDiagnostics = () => fireEvent.click(screen.getByText('Technical diagnostics'));
 const openImplementation = () => fireEvent.click(screen.getByRole('button', { name: 'View Implementation proof details' }));
 const back = () => fireEvent.click(screen.getByRole('button', { name: 'Back to Coverage' }));
 const planning = { name: 'Planning coverage' };
@@ -57,11 +58,29 @@ it('renders planning and recorded progress while graph observations are unavaila
   expect(await screen.findByRole('progressbar', { name: 'Verification proof' })).toHaveAttribute('aria-valuenow', '4');
   expect(screen.getByRole('progressbar', implementation)).toHaveAttribute('aria-valuenow', '3');
   expect(screen.queryByText('0%')).not.toBeInTheDocument();
-  expect(screen.getByText(/Graph details are temporarily unavailable/)).toBeVisible();
+  expect(screen.queryByText('The graph details could not be loaded.')).not.toBeInTheDocument();
   expect(screen.getByText(/does not approve a gate/)).toBeVisible();
   expect(screen.queryByRole('tab')).not.toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'View Implementation proof details' })).toBeVisible();
-  expect(api.getSpecCoverage.mock.calls[0][2]).toEqual({ graph_mode: 'summary', limit: 200, cursor: undefined });
+  expect(api.getSpecCoverage.mock.calls[0][2]).toEqual({ graph_mode: 'summary', include_graph: false, limit: 200, cursor: undefined });
+});
+
+it('shows the graph failure and a retry only after diagnostics are requested', async () => {
+  render(<SpecCoveragePanel {...props} />);
+  await screen.findByRole('progressbar', planning);
+  openPlanning();
+  expect(api.getSpecCoverage).toHaveBeenCalledOnce();
+  expect(screen.queryByText('The graph details could not be loaded.')).not.toBeInTheDocument();
+
+  openDiagnostics();
+  expect(await screen.findByText('The graph details could not be loaded.')).toBeVisible();
+  const recovered = source();
+  recovered.structure.graph.state = 'observed';
+  api.getSpecCoverage.mockResolvedValueOnce(recovered);
+  fireEvent.click(screen.getByRole('button', { name: 'Retry graph details' }));
+  expect(await screen.findByRole('region', { name: 'Structural graph observations' })).toBeVisible();
+  expect(screen.queryByText('The graph details could not be loaded.')).not.toBeInTheDocument();
+  expect(api.getSpecCoverage.mock.calls[2][2]).toMatchObject({ graph_mode: 'detail', include_graph: true });
 });
 
 it('renders recorded progress before a slow planning query completes', async () => {
@@ -85,14 +104,14 @@ it('shows partial acceptance coverage alongside its exact gap on the Planning de
   expect(within(row).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '38');
 });
 
-it('loads one detail observation per Planning visit and resets the cursor across views', async () => {
+it('loads one observation per diagnostics visit and resets the cursor across views', async () => {
   api.getSpecCoverage.mockResolvedValue(source('s', 1, 'first', 'opaque'));
   const view = render(<SpecCoveragePanel {...props} />);
-  await screen.findByRole('progressbar', planning); openPlanning();
+  await screen.findByRole('progressbar', planning); openPlanning(); openDiagnostics();
   await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
-  expect(api.getSpecCoverage.mock.calls[1][2]).toEqual({ graph_mode: 'detail', limit: 200, cursor: undefined });
+  expect(api.getSpecCoverage.mock.calls[1][2]).toEqual({ graph_mode: 'detail', include_graph: true, limit: 200, cursor: undefined });
   back(); expect(api.getSpecCoverage).toHaveBeenCalledTimes(2);
-  openPlanning(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(3));
+  openPlanning(); openDiagnostics(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(3));
   view.rerender(<SpecCoveragePanel {...props} revision="2" />);
   await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(4));
   expect(api.getSpecCoverage.mock.calls[3][2].graph_mode).toBe('detail');
@@ -161,7 +180,7 @@ it('waits for initial modal synchronization without resetting an active Details 
   view.rerender(<SpecCoveragePanel {...props} revision="2" />);
   await screen.findByRole('progressbar', planning);
   expect(api.getSpecCoverage).toHaveBeenCalledOnce();
-  openPlanning(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
+  openPlanning(); openDiagnostics(); await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
   view.rerender(<SpecCoveragePanel {...props} revision="2" initialReadPending />);
   expect(screen.getByRole('heading', planning)).toBeVisible();
   expect(api.getSpecCoverage).toHaveBeenCalledTimes(2);
@@ -193,14 +212,16 @@ it('puts unresolved requirements first and keeps full long requirement text avai
 });
 
 it('paginates only the current detail observation and rejects a changed source page', async () => {
-  api.getSpecCoverage.mockResolvedValueOnce(source()).mockResolvedValueOnce(source('s', 1, 'first', 'cursor'))
+  const first = source('s', 1, 'first', 'cursor');
+  first.structure.graph.state = 'observed';
+  api.getSpecCoverage.mockResolvedValueOnce(source()).mockResolvedValueOnce(first)
     .mockResolvedValueOnce({ ...source('s', 1, 'foreign'), projection_freshness: { ...source().projection_freshness, source_checkpoint: 'changed' } });
   render(<SpecCoveragePanel {...props} />); await screen.findByRole('progressbar', planning); openPlanning();
   fireEvent.click(screen.getByText('Technical diagnostics'));
   fireEvent.click(await screen.findByRole('button', { name: 'Load more diagnostics' }));
   expect(await screen.findByText(/source or graph changed/)).toBeVisible();
   expect(screen.queryByText(/requirement: foreign/)).not.toBeInTheDocument();
-  expect(api.getSpecCoverage.mock.calls[2][2]).toEqual({ graph_mode: 'detail', limit: 200, cursor: 'cursor' });
+  expect(api.getSpecCoverage.mock.calls[2][2]).toEqual({ graph_mode: 'detail', include_graph: true, limit: 200, cursor: 'cursor' });
 });
 
 it('does not poll or retry unavailable or updating summary facts', async () => {

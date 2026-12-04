@@ -169,7 +169,7 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       loading: true, previous: Boolean(old?.api === api && old.state.value) } }));
     try {
       const page = await api.getSpecCoverage(boardId, specId,
-        { graph_mode: graphMode, limit: 200, cursor: previous?.next_cursor }, controller.signal);
+        { graph_mode: graphMode, include_graph: graphMode === 'detail', limit: 200, cursor: previous?.next_cursor }, controller.signal);
       if (controller.signal.aborted || sequence.current !== id) return;
       if (page.subject_ref !== `spec:${specId}` || edition !== undefined && page.edition !== edition
         || previous && (page.edition !== previous.edition
@@ -233,17 +233,13 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
   function openDetail(next: CoverageDetail) {
     focusOnNavigation.current = true;
     setDetail(next);
-    if (next === 'planning') {
-      mode.current = 'detail';
-      void load('detail');
-    }
   }
   const leavePlanning = useCallback(() => {
     if (mode.current !== 'detail') return;
     mode.current = 'summary';
     if (!data) { void load('summary'); return; }
     request.current?.abort();
-    setCoverage(old => old && ({ ...old, state: { ...old.state, loading: false } }));
+    setCoverage(old => old && ({ ...old, mode: 'summary', state: { ...old.state, loading: false, error: undefined } }));
   }, [data, load]);
   function returnToOverview() {
     focusOnNavigation.current = true;
@@ -331,9 +327,7 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
   const planningFreshness = canReadSummary && <div aria-label="Planning freshness" className="text-xs">
     {state.loading && !data && <PulseLoader label="Loading coverage…" size="sm" />}
     {data && <p role="status">{state.previous ? 'Previous planning data' : 'Planning data is current'}{state.loading ? ' · Updating' : ''}</p>}
-    {state.error && <p role="alert" className="text-amber-700 dark:text-amber-300">{state.error}</p>}
-    {data?.structure.graph.state === 'unavailable' && <p role="status" className="mt-2 text-amber-700 dark:text-amber-300">
-      Graph details are temporarily unavailable. Planning and delivery information remain independent.</p>}
+    {coverage?.mode !== 'detail' && state.error && <p role="alert" className="text-amber-700 dark:text-amber-300">{state.error}</p>}
   </div>;
   const deliveryFreshness = canReadImplementation && <div aria-label="Delivery freshness" className="text-xs">
     <p role="status">{freshness === 'current' ? 'Delivery data is current' : freshness === 'updating'
@@ -395,11 +389,23 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
           {value && value.total > 0 && <CoverageBar label={label} covered={value.covered} total={value.total} />}
           <button className={button} onClick={() => onOpenSection(section)}>{value && value.covered < value.total && canCorrect.includes(section) ? `Correct ${section} links` : `Open ${section}`}</button>
         </article>)}</section>
-      <details className="rounded-lg border border-gray-200 p-3 text-xs dark:border-gray-700">
+      <details className="rounded-lg border border-gray-200 p-3 text-xs dark:border-gray-700" onToggle={event => {
+        if (!event.currentTarget.open) leavePlanning();
+        else if (mode.current !== 'detail') {
+          mode.current = 'detail';
+          void load('detail');
+        }
+      }}>
         <summary className="cursor-pointer">Technical diagnostics</summary>
         {projection?.projection.generation_id && <p className="mt-3 break-all">Delivery generation: {projection.projection.generation_id}</p>}
-        {state.loading && <PulseLoader label="Loading graph details…" size="sm" />}
-        {data && coverage?.mode === 'detail' && <section aria-label="Structural graph observations" className="mt-3 space-y-2">
+        {coverage?.mode === 'detail' && state.loading && <PulseLoader label="Loading graph details…" size="sm" />}
+        {coverage?.mode === 'detail' && state.error && <p role="alert" className="mt-3">{state.error}</p>}
+        {data?.structure.graph.state === 'unavailable' && coverage?.mode === 'detail' && !state.loading && !state.error &&
+          <div className="mt-3 space-y-2">
+            <p role="status">The graph details could not be loaded.</p>
+            <button className={button} onClick={() => void load('detail')}>Retry graph details</button>
+          </div>}
+        {data && data.structure.graph.state !== 'unavailable' && coverage?.mode === 'detail' && <section aria-label="Structural graph observations" className="mt-3 space-y-2">
           <p>Graph access: {data.structure.graph.state}. Observation: {data.projection_freshness.checked_at}.</p>
           <p>Missing graph observations are not proof of missing work.</p>
           <p>Source nodes: {data.structure.graph.expected_nodes ?? 'Unknown'}. Observed nodes: {data.structure.graph.observed_nodes ?? 'Unknown'}.</p>

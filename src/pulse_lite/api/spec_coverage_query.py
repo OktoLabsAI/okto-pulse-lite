@@ -21,12 +21,13 @@ async def spec_coverage(
     cursor: str | None = Query(None, max_length=256),
     timeout_ms: int | None = Query(None, ge=1, le=30000),
     graph_mode: Literal['summary', 'detail'] = Query('summary'),
+    include_graph: bool = True,
     user_id: str = Depends(require_user),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
 ):
     try:
         return await SpecCoverageUseCase().execute(
-            SpecCoverageCommand(board_id, spec_id, limit, cursor, timeout_ms, graph_mode),
+            SpecCoverageCommand(board_id, spec_id, limit, cursor, timeout_ms, graph_mode, include_graph),
             actor=RESTAdapterContract.actor(user_id, board_id=board_id), uow=uow)
     except EntityNotFoundError as exc:
         raise HTTPException(404, detail={'code': 'spec_not_found', 'message': 'Spec not found or unavailable'}) from exc

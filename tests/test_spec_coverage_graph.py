@@ -94,6 +94,7 @@ def test_native_read_is_scoped_bounded_and_read_only(real_store, monkeypatch):
         assert any(node.label == 'IndexSeek' and node.variable == 's'
                    and node.key_columns == ('id',) for node in nodes)
         assert not any(node.label == 'NodeScan' for node in nodes)
+        assert not any(node.label == 'SortRows' for node in nodes)
 
 
 @pytest.mark.parametrize('cap,first_rows,last_rows,expected_count,truncated', [
@@ -125,8 +126,10 @@ def test_relationship_anchor_reads_preserve_global_prefix_and_exact_cap(
             if 'ref' in params:
                 return SimpleNamespace(rows=((identities[params['ref']][0], params['ref']),))
             calls.append(params)
-            return SimpleNamespace(rows=tuple(row for row in edge_rows
-                if row[0] == params['source'])[:params['bound']])
+            rows = [row for row in edge_rows if row[0] == params['source']]
+            if 'ORDER BY' not in query:
+                rows.reverse()
+            return SimpleNamespace(rows=tuple(rows[:params['bound']]))
 
     result = coverage.read_spec_coverage_graph(Reader(), scope)
     refs = {identity: (kind, ref) for ref, (identity, kind) in identities.items()}

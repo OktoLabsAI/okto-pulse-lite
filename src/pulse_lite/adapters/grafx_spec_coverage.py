@@ -61,17 +61,22 @@ def read_spec_coverage_graph(reader, scope):
         physical = resolve_relationship_table(relation, source_type, target_type)
         # The connected IN/IN predicate falls back to a whole source-node scan.
         # Scalar primary-key anchors use the existing index. Sorted anchors and
-        # the unchanged per-anchor ordering preserve the layout's global prefix.
+        # ordering only an overflowing anchor preserve the layout's global prefix
+        # without opening a native sort for each small or empty result.
+        lookup = (
+            f'MATCH (s:{source_type})-[r:{physical}]->(t:{target_type}) '
+            'WHERE s.id = $source AND t.id IN $targets '
+            f'AND {tpl.active_read_filter_clause("s")} AND {tpl.active_read_filter_clause("t")} '
+            'RETURN s.id, t.id, r.rule_id, r.layer, r.created_by '
+        )
         for source_id in source_ids:
-            rows = _rows(reader.execute(
-                f'MATCH (s:{source_type})-[r:{physical}]->(t:{target_type}) '
-                'WHERE s.id = $source AND t.id IN $targets '
-                f'AND {tpl.active_read_filter_clause("s")} AND {tpl.active_read_filter_clause("t")} '
-                'RETURN s.id, t.id, r.rule_id, r.layer, r.created_by '
-                'ORDER BY s.id, t.id, r.rule_id LIMIT $bound',
-                {'source': source_id, 'targets': target_ids, 'bound': remaining + 1}))
+            params = {'source': source_id, 'targets': target_ids, 'bound': remaining + 1}
+            rows = _rows(reader.execute(lookup + 'LIMIT $bound', params))
             if len(rows) > remaining:
-                rows = rows[:remaining]
+                rows = _rows(reader.execute(
+                    lookup + 'ORDER BY s.id, t.id, r.rule_id LIMIT $bound',
+                    {**params, 'bound': remaining},
+                )) if remaining else ()
                 truncated = True
             remaining -= len(rows)
             for observed_source, target_id, rule, layer, author in rows:

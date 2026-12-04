@@ -30,9 +30,10 @@ independent freshness. **Updating** means a new calculation or read is pending.
 not a current approval. **Unavailable** means the current facts could not be
 confirmed. Refresh the Spec to check again.
 
-Graph details may be temporarily unavailable while planning and delivery remain
-readable. Missing graph observations do not mean missing implementation. A changed
-source needs a new observation; a permission failure removes the affected data.
+Open **Technical diagnostics** in Planning coverage to read graph details.
+If the read fails, retry there. Missing graph observations do not mean missing
+implementation. A changed source needs a new observation and a permission
+failure removes the affected data.
 Changing the Board, Spec, edition or access scope clears old observations.
 
 Selecting a Board prepares its existing graph for reading. If graph information
@@ -49,8 +50,9 @@ shows scenario results and their accepted evidence. Select **Back to Coverage**
 to return to the summary.
 
 The **Refresh** button in the Spec modal refreshes the current view and restarts
-pagination. Graph observations refresh when you open Planning coverage or use
-Refresh. Pages from different sources or assessment generations are never combined.
+pagination. Open Technical diagnostics to read the graph. Refresh also reloads
+the graph while diagnostics are open. Pages from different sources or
+assessment generations are never combined.
 
 ## Human updates and receipts
 

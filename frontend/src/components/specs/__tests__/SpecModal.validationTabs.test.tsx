@@ -382,9 +382,10 @@ describe('SpecModal validation navigation', () => {
     expect(await screen.findByText('75%')).toBeVisible();
     expect(apiMock.getSpecCoverage).toHaveBeenCalledTimes(1);
     expect(apiMock.getSpecCoverage.mock.calls[0]).toEqual([baseSpec.board_id, baseSpec.id,
-      { graph_mode: 'summary', limit: 200, cursor: undefined }, expect.any(AbortSignal)]);
+      { graph_mode: 'summary', include_graph: false, limit: 200, cursor: undefined }, expect.any(AbortSignal)]);
     fireEvent.click(screen.getByRole('button', { name: 'View Planning coverage details' }));
     expect(screen.getByRole('heading', { name: 'Planning coverage' })).toBeVisible();
+    fireEvent.click(screen.getByText('Technical diagnostics'));
     await waitFor(() => expect(apiMock.getSpecCoverage).toHaveBeenCalledTimes(2));
     expect(apiMock.getSpecCoverage.mock.calls[1][2].graph_mode).toBe('detail');
 
@@ -398,7 +399,7 @@ describe('SpecModal validation navigation', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
     await waitFor(() => expect(apiMock.getSpecCoverage).toHaveBeenCalledTimes(3));
     expect(apiMock.getSpec.mock.calls.length).toBeGreaterThan(previousSpecReads);
-    expect(apiMock.getSpecCoverage.mock.calls[2][2]).toEqual({ graph_mode: 'detail', limit: 200, cursor: undefined });
+    expect(apiMock.getSpecCoverage.mock.calls[2][2]).toEqual({ graph_mode: 'detail', include_graph: true, limit: 200, cursor: undefined });
     expect(apiMock.getPersistedReadinessProjection).toHaveBeenCalledTimes(2);
     expect(apiMock.getDeliverySummary).toHaveBeenCalledTimes(2);
     expect(screen.getByRole('tab', { name: 'Coverage' })).toHaveAttribute('aria-selected', 'true');

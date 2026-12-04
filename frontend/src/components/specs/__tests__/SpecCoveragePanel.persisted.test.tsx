@@ -126,12 +126,13 @@ it('replaces the summary with each detail view and returns to the meters', async
   expect(screen.getByRole('heading', { name: 'Planning coverage' })).toHaveFocus();
   expect(screen.queryByRole('progressbar', { name: 'Verification proof' })).not.toBeInTheDocument();
   expect(screen.getByRole('region', { name: 'Authoritative structural coverage' })).toBeVisible();
-  expect(screen.getByText(/Graph details are temporarily unavailable/)).toBeVisible();
+  expect(screen.queryByText('The graph details could not be loaded.')).not.toBeInTheDocument();
   const generation = await screen.findByText('Delivery generation: generation-1');
   expect(generation).not.toBeVisible();
   const diagnostics = screen.getByText('Technical diagnostics');
   fireEvent.click(diagnostics);
   expect(generation).toBeVisible();
+  expect(await screen.findByText('The graph details could not be loaded.')).toBeVisible();
   back();
   expect(screen.queryByText('Technical diagnostics')).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'View Implementation proof details' }));

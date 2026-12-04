@@ -21,6 +21,7 @@ class SpecCoverageCommand:
     cursor: str | None = None
     timeout_ms: int | None = None
     graph_mode: str = 'summary'
+    include_graph: bool = True
 
 
 class SpecCoverageUseCase:
@@ -36,7 +37,7 @@ class SpecCoverageUseCase:
         permissions = await resolve_actor_permissions(actor, uow, command.board_id)
         read_delivery = decide_authorization(actor, PermissionRequirement('code_traceability.evidence.read'),
             permissions=permissions).allowed
-        read_graph = decide_authorization(actor, PermissionRequirement('kg.query.related_context'),
+        read_graph = command.include_graph and decide_authorization(actor, PermissionRequirement('kg.query.related_context'),
             permissions=permissions).allowed
         query = SpecCoverageQuery(command.board_id, command.spec_id,
             f'{actor.realm_id or LOCAL_REALM_ID}:{actor.actor_kind}:{actor.source}:{actor.actor_id}',

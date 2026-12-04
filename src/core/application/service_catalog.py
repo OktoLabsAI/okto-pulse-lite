@@ -69,9 +69,10 @@ class CoreAnalyticsOperations:
         remaining('projection')
         if query.read_graph:
             scope = build_spec_coverage_graph_scope(snapshot)
-            # Mandatory planning/proof is already evaluated. Reserve at least
-            # half the remaining budget for the final source fence/composition.
-            phase_ms = min(remaining('before_graph') // 2, 500 if query.graph_mode == 'summary' else 5000)
+            # Explicit graph diagnostics can use more of the request budget.
+            # Keep at least a third for the final source fence and composition.
+            available = remaining('before_graph')
+            phase_ms = min(available // 2, 500) if query.graph_mode == 'summary' else min(available * 2 // 3, 10000)
             observed = SpecCoverageGraphFacts(state='unavailable')
             if phase_ms > 0:
                 phase_deadline = min(deadline, time.monotonic() + phase_ms / 1000)

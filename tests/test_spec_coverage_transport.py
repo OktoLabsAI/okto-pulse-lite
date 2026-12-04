@@ -149,6 +149,18 @@ async def test_proof_grant_is_optional_and_cannot_be_enabled_by_query(api):
 
 
 @pytest.mark.asyncio
+async def test_planning_summary_can_skip_the_optional_graph(api):
+    api.actor.permissions.append('kg.query.related_context')
+    result = await api.client.get(URL, params={'include_graph': 'false'})
+    assert result.status_code == 200, result.text
+    assert api.calls[0][0].read_graph is False
+    assert result.json()['structure']['complete_for_scope']
+    detail = await api.client.get(URL, params={'graph_mode': 'detail'})
+    assert detail.status_code == 200, detail.text
+    assert api.calls[1][0].read_graph is True
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize(('error','status','code'), [
     (ValueError('spec_coverage_cursor_invalid'),400,'spec_coverage_cursor_invalid'),
     (ValueError('spec_coverage_cursor_stale'),409,'spec_coverage_cursor_stale'),
