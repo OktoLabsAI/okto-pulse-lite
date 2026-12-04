@@ -18,7 +18,7 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy.exc import OperationalError
 from fastapi.testclient import TestClient
-from sqlalchemy.ext.asyncio import create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
 from pulse_lite.adapters.current_relational_schema import (
     APPLICATION_ID, SCHEMA_VERSION, create_current_schema_objects, seed_current_schema_fences,
@@ -31,6 +31,7 @@ from pulse_lite.adapters import sqlalchemy_database as database_module
 from pulse_lite.adapters.sqlalchemy_persisted_readiness import (
     CommunityPersistedReadinessStore, ReadinessLeaseLost,
 )
+from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
 from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
 from core.ports.delivery_readiness import ReadinessReadError
 from core.services.persisted_delivery_readiness import (
@@ -118,6 +119,51 @@ async def _seed_one_spec(engine):
             (json.dumps({"contract_version": "spec-execution-contract/v1", "board_id": "board",
                 "spec_id": "spec", "adopted_in_edition": 1, "actor_id": "owner",
                 "origin": "new_spec"}),))
+
+
+@pytest.mark.asyncio
+async def test_recorded_progress_is_materialized_with_the_current_generation(tmp_path):
+    engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'progress.sqlite3'}")
+    scope = {"board_id": "board", "spec_id": "spec"}
+    try:
+        await _seed_one_spec(engine)
+        async with engine.begin() as connection:
+            await connection.exec_driver_sql(
+                "INSERT INTO cards (id,board_id,spec_id,title,status,position,created_by) "
+                "VALUES ('task','board','spec','Task','in_progress',0,'owner')",
+            )
+            await connection.exec_driver_sql(
+                "UPDATE specs SET acceptance_criteria=? WHERE id='spec'",
+                (json.dumps([{"id": "ac", "text": "Save the item", "linked_task_ids": ["task"]}]),),
+            )
+        worker = ReadinessProjectionProcessor(engine, TrackedBlockingExecution())
+        await asyncio.sleep(0.06)
+        assert await worker.process_once() == 1
+        async with AsyncSession(engine) as session, session.begin():
+            store = CommunityLiteProgressStore(session)
+            previous_id, previous, current = await store.recorded_summary(**scope, edition=1)
+            assert current
+            assert previous["implementation"] == {"completed": 0, "total": 1, "percent": 0}
+            authored = await store.authored_scope(**scope)
+            await store.record_result(
+                actor=SimpleNamespace(actor_id="owner"), **scope, card_id="task", kind="criterion",
+                item_id="ac", subject_digest=authored.criteria["ac"].digest, result={"status": "done"},
+            )
+            await store.invalidate_summary(**scope)
+            assert await store.recorded_summary(**scope, edition=1) is None
+            assert await store.recorded_summary(**scope, edition=1, allow_previous=True) == (previous_id, previous, False)
+        await asyncio.sleep(0.06)
+        assert await worker.process_once() == 1
+        async with AsyncSession(engine) as session:
+            current_id, current, is_current = await CommunityLiteProgressStore(session).recorded_summary(**scope, edition=1)
+            assert is_current
+            assert current_id != previous_id
+            assert current["implementation"] == {"completed": 1, "total": 1, "percent": 100}
+            assert current["card_implementation"]["task"] == current["implementation"]
+        projection = await worker.store.read(**scope, edition=1)
+        assert "recorded_progress" not in projection.summaries[0]
+    finally:
+        await engine.dispose()
 
 
 @pytest.mark.asyncio

@@ -234,12 +234,12 @@ class CommunityPersistedReadinessStore:
                 if compatible:
                     if card_id or include_diagnostics:
                         summary_json = tuple(row[0] for row in (await connection.exec_driver_sql(
-                            "SELECT payload FROM readiness_summary WHERE generation_id=? "
+                            "SELECT json_remove(payload,'$.recorded_progress') FROM readiness_summary WHERE generation_id=? "
                             "AND card_key=?", (header['gen_id'], card_id or ''))).all())
                     else:
                         aggregate_summary_json = (await connection.exec_driver_sql(
                             "SELECT json_group_array(json(payload)) FROM "
-                            "(SELECT payload FROM readiness_summary WHERE generation_id=? "
+                            "(SELECT json_remove(payload,'$.recorded_progress') AS payload FROM readiness_summary WHERE generation_id=? "
                             "ORDER BY card_key)", (header['gen_id'],))).scalar_one()
                     if unit_limit:
                         key = card_id or ''
@@ -688,7 +688,7 @@ class CommunityPersistedReadinessStore:
                     DeliveryMetric.model_validate(row['implementation']),
                     DeliveryMetric.model_validate(row['verification']),
                     row['population_known'], row['evaluation_complete'], row['context'],
-                    _restored_requirement(row))
+                    _restored_requirement(row), row.get("recorded_progress"))
                     for row in summaries),
                 tuple(ProjectedUnit(row['card_id'], row['kind'], row['ref'], row['semantic_sha256'],
                     row['spec_edition'], tuple(row['contribution_card_ids']),

@@ -2,10 +2,30 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { afterEach, expect, it, vi } from 'vitest';
 import type { ScopeProgress } from '@/types/scope-progress';
 import { ScopeProgressPanel } from '../ScopeProgressPanel';
+import { READINESS_CHANGED } from '@/lib/readinessEvents';
 
 const api = vi.hoisted(() => ({ getScopeProgress: vi.fn(), reportTaskProgress: vi.fn() }));
 vi.mock('@/services/api', () => ({ useDashboardApi: () => api }));
 afterEach(cleanup);
+
+it('keeps confirmed progress during refresh and on a temporary failure', async () => {
+  const metric = { completed: 1, total: 2, percent: 50 };
+  const response: ScopeProgress = {
+    board_id: 'b', spec_id: 's', card_id: 'c', revision: 4, spec_revision: 2, lifecycle: 'in_progress',
+    implementation: metric, validation: metric, blocking_count: 0, snapshot_id: 'first', items: [], next_cursor: null,
+  };
+  api.getScopeProgress.mockResolvedValueOnce(response)
+    .mockRejectedValueOnce(new TypeError('Temporary network failure'))
+    .mockResolvedValueOnce({ ...response, revision: 5, implementation: { completed: 2, total: 2, percent: 100 } });
+  render(<ScopeProgressPanel boardId="b" specId="s" cardId="c" />);
+  const ring = await screen.findByRole('progressbar', { name: 'Reported implementation' });
+  fireEvent(window, new Event(READINESS_CHANGED));
+  expect(ring).toHaveValue(50);
+  expect(await screen.findByText('Showing the last confirmed progress. Refresh to check for updates.')).toBeVisible();
+  expect(ring).toHaveValue(50);
+  fireEvent.click(screen.getByRole('button', { name: 'Refresh progress' }));
+  await waitFor(() => expect(ring).toHaveValue(100));
+});
 
 it('refreshes the same requirement row after a criterion is reported in Delivery', async () => {
   const awaiting: ScopeProgress = {

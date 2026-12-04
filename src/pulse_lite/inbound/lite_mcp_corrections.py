@@ -128,6 +128,7 @@ async def save_correction(arguments: dict, actor: ActorContext, uow: CommunityUn
         board_id=board_id, spec_id=spec.id, card_id=bug.id, expected_revision=expected,
     )
     await store.advance_related_card_revisions(board_id=board_id, spec_id=spec.id, card_ids=frozenset({origin.id}))
+    await store.invalidate_summary(board_id=board_id, spec_id=spec.id)
     response = {
         "relation": {
             "id": link.id, "source": source, "target": target, "type": "corrects", "operation": operation,

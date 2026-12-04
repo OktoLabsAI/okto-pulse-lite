@@ -610,13 +610,14 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
 
     async getScopeProgress(boardId: string, specId: string, options: {
       cardId?: string; cursor?: string; includeCardImplementation?: boolean; includeRequirements?: boolean;
-      limit?: number; itemKind?: 'criterion' | 'scenario';
+      limit?: number; itemKind?: 'criterion' | 'scenario'; summaryOnly?: boolean;
     }, signal?: AbortSignal): Promise<ScopeProgress> {
       const query = new URLSearchParams();
       if (options.cardId) query.set('card_id', options.cardId);
       if (options.cursor) query.set('cursor', options.cursor);
       if (options.includeCardImplementation) query.set('include_card_implementation', 'true');
       if (options.includeRequirements) query.set('include_requirements', 'true');
+      if (options.summaryOnly) query.set('summary_only', 'true');
       if (options.itemKind) query.set('item_kind', options.itemKind);
       if (options.limit != null) query.set('limit', String(options.limit));
       return apiClient.fetchJson<ScopeProgress>(

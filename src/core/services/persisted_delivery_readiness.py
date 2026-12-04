@@ -37,7 +37,7 @@ from core.services.delivery_readiness_diagnostics import NativeDeliveryDiagnosti
 # Recompute v11's unknown Test summaries for readable, unexecuted scenarios.
 # Previous summaries must not seed incremental/progress reuse after subject
 # identity was separated from execution history.
-EVALUATOR_VERSION = "delivery-readiness-evaluator/v13"
+EVALUATOR_VERSION = "delivery-readiness-evaluator/v14"
 _DIAGNOSTICS = TypeAdapter(NativeDeliveryDiagnostics)
 _PROGRESS_LOCAL_BLOCKERS = frozenset({
     "delivery_implementation_missing", "delivery_test_result_missing",
@@ -242,6 +242,7 @@ class ProjectedSummary:
     evaluation_complete: bool
     context: dict
     requirement: TaskRequirementSummary | None = None
+    recorded_progress: dict | None = None
 
     def payload(self) -> dict:
         result = {
@@ -262,6 +263,8 @@ class ProjectedSummary:
                 DeliveryReadinessContext.model_validate(self.context), requirement=self.requirement,
                 population_known=self.population_known,
                 evaluation_complete=self.evaluation_complete).model_dump(mode="json")
+        if self.recorded_progress is not None:
+            result["recorded_progress"] = self.recorded_progress
         return result
 
 
@@ -411,6 +414,7 @@ def build_readiness_generation(snapshot, *, captured_revision: int,
                                affected_card_ids: frozenset[str | None] | None = None,
                                progress_card_id: str | None = None,
                                progress_deltas: tuple[ReadinessSourceDelta, ...] | None = None,
+                               recorded_progress: dict | None = None,
                                 phase_metrics: dict[str, float] | None = None,
                                ) -> ReadinessGeneration:
     """Evaluate exactly one source revision with the existing canonical engine.
@@ -545,7 +549,8 @@ def build_readiness_generation(snapshot, *, captured_revision: int,
             diagnostics_list.append(ProjectedDiagnostic(card_id,
                 _DIAGNOSTICS.dump_python(contextual.diagnostics(card_id), mode='json')))
             changed_diagnostic_ms += (phase_now() - diagnostic_started) * 1000
-    summaries = tuple(summaries_list)
+    summaries = tuple(replace(row, recorded_progress=recorded_progress) if row.card_id is None else row
+                      for row in summaries_list)
     diagnostics = tuple(diagnostics_list)
     if phase_metrics is not None:
         phase_metrics['readiness_compute_rows_ms'] = (monotonic() - phase_started) * 1000

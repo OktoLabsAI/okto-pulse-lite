@@ -218,7 +218,7 @@ describe('KanbanBoard DnD execution report — impact evidence (TS-16)', () => {
     expect(implementation).toHaveAttribute('aria-valuenow', '66');
     expect(verification).toHaveAttribute('aria-valuenow', '0');
     expect(mocks.getScopeProgress).toHaveBeenCalledWith('board-1', 'spec-1',
-      { includeCardImplementation: true, limit: 1 }, expect.any(AbortSignal));
+      { includeCardImplementation: true, limit: 1, summaryOnly: true }, expect.any(AbortSignal));
     mocks.getScopeProgress.mockResolvedValue({
       board_id: 'board-1', spec_id: 'spec-1', card_id: null,
       card_implementation: { [mocks.card.id]: { completed: 2, total: 3, percent: 66 } },
