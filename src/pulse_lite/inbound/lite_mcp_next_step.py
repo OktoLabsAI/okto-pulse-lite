@@ -181,12 +181,14 @@ def _scenario_step(work, reporting, item):
         instruction = f"Inspect the failure for scenario {scenario_id}. Fix the cause, save any changes and run it again."
     if method == "automated_test":
         if scenario.get("external_runners"):
-            instruction += " Use verification.inline_replay with the runner_ref in work.scenarios and the full Git commit, or use verification.manifest_ref."
+            instruction += " Use verification.inline_replay with the runner_ref in work.scenarios and the full Git commit."
         else:
             instruction = (
-                f"Scenario {scenario_id} requires automated proof. Use a registered verification.manifest_ref or, "
-                "for Pulse's own API, a local API inline replay. For an external product without a manifest, ask the "
-                "installation operator to register a tracked test for this scenario. Use work.verification_setup and the progress guide."
+                f"Scenario {scenario_id} requires automated proof. For an external product, ask the installation operator to "
+                "register a tracked unittest selector for this scenario. A Node or Playwright test can run through that selector. "
+                "Use verification.inline_replay with the registered runner_ref and full Git commit. "
+                "For tests of Pulse's own API, use declarative inline steps or a registered verification.manifest_ref. "
+                "See work.verification_setup and the progress guide."
             )
             if status == "scenario_blocked":
                 return _step(instruction + " Once proof is available, refresh pulse_next and submit the result.", state="blocked")

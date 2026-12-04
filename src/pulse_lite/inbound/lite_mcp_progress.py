@@ -1130,7 +1130,7 @@ async def _card_work(target, actor, uow, *, transition_head, final_action, scope
             "Save material changes before verifying. Use verification for proof: an automated_test takes inline_replay or manifest_ref; inspection, "
             "demonstration and static_analysis take a report. Use blocked or not_run when you cannot verify. "
             "For an external automated test, use the scenario's external_runners[].runner_ref and the full Git commit. "
-            "If neither a scoped runner nor a registered manifest is available, record blocked with the test and runner needed, "
+            "If the external runner is unavailable, record blocked with the test and runner needed, "
             "then consult pulse_next on the Spec for eligible work. "
             "A verification_id confirms recording; verification_status must be passed for current proof. "
             "For a report, use the actual observed_at after the material checkpoint, with its time zone. "
@@ -1262,9 +1262,9 @@ def _verification_setup(scenario_ids, runners, truncated):
     unchecked = sorted(scenario_id for scenario_id in scenario_ids if not (runners or {}).get(scenario_id))
     instruction = (
         "Before editing code, confirm how each automated scenario will produce proof. For an external product, "
-        "use a registered manifest or run a scoped external runner at the full Git commit. "
-        "If neither is available, ask the installation operator to register a tracked test for each affected scenario. "
-        "For tests against Pulse's own API, use local API inline replay. See pulse-lite://guides/progress."
+        "use a scoped external runner at the full Git commit. Ask the installation operator to register a tracked "
+        "unittest selector for each affected scenario. For tests against Pulse's own API, use local API inline replay "
+        "or a registered HTTP manifest. See pulse-lite://guides/progress."
         if unchecked else
         "Scoped runners are listed in work.scenarios on each Task. Confirm the selected tests assert the planned outcomes."
     )
@@ -1425,9 +1425,10 @@ async def _issue_progress_proof(target, patch, actor, uow):
         if (scenario.get("verification_method") or "automated_test") == "automated_test":
             raise LiteToolError(
                 "VALIDATION_ERROR", "automated_test_replay_required",
-                "This automated_test needs verification.inline_replay or a registered verification.manifest_ref. "
-                "For an external project, copy runner_ref from this scenario's work.scenarios[].external_runners "
-                "and supply the full Git commit as revision. If no runner or manifest is available, record blocked "
+                "This automated_test needs executable verification. For an external project, use verification.inline_replay "
+                "with runner_ref from this scenario's work.scenarios[].external_runners and the full Git commit as revision. "
+                "For Pulse API checks, use declared HTTP inline steps or a registered verification.manifest_ref. "
+                "If the external runner is unavailable, record blocked "
                 "with notes identifying the scenario and the required test runner, then check pulse_next on the Spec.",
                 details={"scenario_id": patch["scenario_id"], "verification_method": "automated_test"},
             )
@@ -1444,6 +1445,16 @@ async def _issue_progress_proof(target, patch, actor, uow):
             issued = await ExecuteTestScenarioEvidenceUseCase().execute(command, actor=actor, uow=uow)
         return issued.evidence
     except ValueError as exc:
+        if ("manifest_ref" in verification and
+                str(exc).startswith(("evidence_v2.manifest_not_found", "evidence_v2.secure_path_missing",
+                                     "evidence_v2.manifest_unexpected_fields"))):
+            raise LiteToolError(
+                "VALIDATION_ERROR", "scenario_http_manifest_unavailable",
+                f"Scenario {patch['scenario_id']}: verification.manifest_ref identifies a registered declarative "
+                "manifest for Pulse's API. For a repository test, use verification.inline_replay with the "
+                "scenario's scoped runner_ref and full Git commit. Ask the installation operator to register "
+                "its tracked unittest selector if needed.",
+            ) from exc
         raise LiteToolError("VALIDATION_ERROR", "scenario_verification_rejected",
                             f"Scenario {patch['scenario_id']}: {exc}") from exc
 

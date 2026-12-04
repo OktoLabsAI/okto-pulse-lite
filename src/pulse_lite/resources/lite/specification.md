@@ -87,13 +87,11 @@ observed behavior, `inspection` for a direct check and `static_analysis` for a
 check of source or other artifacts without running the product.
 
 After defining the scenarios, call `pulse_next` on the Spec and read
-`verification_setup.scenarios_to_check`. For each listed automated scenario,
-identify a registered manifest or arrange a scoped runner for the external
-product before implementation. A runner can be configured as the repository
-and tests become available. Assign that work explicitly if it is still needed.
-The setup list is an advisory about runner discovery. It does not assess
-registered manifests or replace the actual test result. Choose the planned
-method based on what the scenario requires. See the progress guide for proof.
+`verification_setup.scenarios_to_check`. For an external product, arrange a
+scoped runner for each listed scenario before implementation. Assign that work
+explicitly if the repository or tests are still being prepared. Tests of Pulse's
+own API can use declarative HTTP steps. Choose the planned method based on
+what the scenario requires. See the progress guide for how to record proof.
 
 ## Code Evidence Matrix
 

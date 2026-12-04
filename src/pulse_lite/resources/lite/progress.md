@@ -74,18 +74,19 @@ evidence. A blocking delivery policy requires current passing evidence.
 Before editing code, check `work.verification_setup` in `pulse_next` on the
 Task. The Spec shows the same runner check across its automated scenarios.
 `scenarios_to_check` lists automated scenarios for which this connection
-could not confirm a scoped external runner. A manifest may already exist.
+could not confirm a scoped external runner.
 
-For `automated_test`, use `verification.manifest_ref` if you have a
-registered manifest, or `verification.inline_replay`. For a product outside
-Pulse, the latter takes `{"runner_ref":"installed-runner","revision":"full-commit-sha"}`
-using a runner from the scenario's `external_runners`. Use its `runner_ref`
-and the current product commit. Commands are configured on the installation. When the runner is missing, report the scenario as blocked
+For an external product, use `verification.inline_replay` with
+`{"runner_ref":"installed-runner","revision":"full-commit-sha"}`.
+Copy the runner from the scenario's `external_runners` and use the current
+product commit. When the runner is missing, report the scenario as blocked
 and name the runner or environment needed. For an external project, the
 installation operator registers a scoped runner with `pulse-lite test-runner`
 using the board, Spec, scenario, source and a tracked
 `file.py::TestCase.test_method` selector. The test must assert the scenario's
-expected outcomes and open files from the checked-out revision. The operator
+expected outcomes and open files from the checked-out revision. For a Node
+or Playwright suite, the tracked unittest method can invoke the specific
+scenario and assert its actual result. The operator
 uses the same `DATA_DIR` as the running Pulse installation, for example:
 
 ```text
@@ -97,8 +98,11 @@ Refresh `pulse_next` on the Task after registration and copy the discovered
 or a successful standalone script can support the checkpoint. To obtain a
 receipt, run the registered test through the reporting call. Use the full
 commit ID from `git rev-parse HEAD`. Consult `pulse_next` on the Spec for
-other eligible work while an external prerequisite is blocked. For the local Pulse API, the
-inline replay accepts `description` and `steps`. Each step takes `name`,
+other eligible work while an external prerequisite is blocked. For the local Pulse API,
+provide a registered `verification.manifest_ref` or an inline replay with
+`description` and `steps`. A repository path such as `tests/manifest.json`
+is a project file. The Pulse runtime manages its own manifests and receipts.
+Each HTTP step takes `name`,
 a local API `path`, `expected_status`, and `assertions` with `name`,
 `kind` (`json_equals` with a JSON field `path`, or `body_contains`) and
 `expected`.
