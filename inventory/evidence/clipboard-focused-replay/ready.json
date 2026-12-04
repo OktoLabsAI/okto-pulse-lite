@@ -1,0 +1,25 @@
+{
+  "origin": "http://127.0.0.1:58390",
+  "board": "3b33bb85-b635-413a-8b2d-334e48e277c4",
+  "refinement": "b837176f-081b-45bb-81a1-5849d1e03562",
+  "card": "1991f756-079e-5b52-b061-43dc8e3ee851",
+  "original_stores_used": false,
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "b3e1a6b79b9b95dbba35089e372b119ca2f2b7bb37f45fcc8c48bbbf7666e904",
+    "wheel_sha256": "b906d4a885862d428deebfc64ef86e64b25c0c5d651a4a679d82bfec0f26423f",
+    "installed_member_count": 1489
+  },
+  "published_guides": [
+    "pulse-lite://guides/bootstrap",
+    "pulse-lite://guides/discovery",
+    "pulse-lite://guides/specification",
+    "pulse-lite://guides/execution",
+    "pulse-lite://guides/progress",
+    "pulse-lite://guides/project-resources",
+    "pulse-lite://guides/knowledge",
+    "pulse-lite://guides/recovery"
+  ]
+}

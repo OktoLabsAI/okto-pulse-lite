@@ -1,0 +1,57 @@
+{
+  "acceptance_case": "A16",
+  "board_setting": "missing_link_gate",
+  "scope": "Existing closeout decision on a Task with a dangling declared test reference",
+  "wheel": {
+    "distribution": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_commit": "94e25810680247ca6ab0996104ef10944568efd1",
+    "sha256": "61dfa6015bbc9d3bcfeffabec734f98afb283ca4abcba063aa44946f6fbb2f1c",
+    "product_paths_match_commit": "4e01f625226ccc2f103db830eb8f3e101773b1b5",
+    "matched_paths": ["src", "frontend/src", "pyproject.toml", "uv.lock"],
+    "modules_loaded_from_venv_site_packages": ["core", "pulse_lite"]
+  },
+  "runtime": {
+    "python": "3.12.12",
+    "sqlalchemy": "2.0.49",
+    "pytest": "9.1.1",
+    "pytest_asyncio": "1.4.0",
+    "database": "Fresh SQLite databases created under pytest's temporary directory via the native schema initializer",
+    "transport": "In-process ASGI for REST and FastMCP client for MCP",
+    "authorization": "Local owner test principals injected through the transport dependencies"
+  },
+  "cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "30bcb68fc1c9bb44fb4ee133771eaa390340f4645c781e2626269f7458b473bb",
+    "selection": [
+      "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+      "tests/test_native_missing_link_gate.py::test_current_reference_gate_over_native_source_does_not_wait_on_graph[native_schema]"
+    ],
+    "staged_windows_test_files_sha256": {
+      "tests/test_lite_completion.py": "a467d0b949b6a7124a8a749ec1c5ff5d9dc49e5f6a97c19ceb1aeea34d26bfb3",
+      "tests/test_native_missing_link_gate.py": "cd37e4298f4c290cf59e1c333c3c33b8b1979178b4e10265f31884acfe270159"
+    },
+    "test_files_lf_sha256": {
+      "tests/test_lite_completion.py": "c363e984618fccbee844fb792aaea2946cd4d047df8c4394de076d0969d2d95d",
+      "tests/test_native_missing_link_gate.py": "059a0e5d604d03bd986de7180833e3f388e867ee83089bb6ca9d9955b2dcbca7"
+    }
+  },
+  "observed": {
+    "policy_write_and_readback": "PATCH and GET /boards/{board_id} returned HTTP 200 and read back each saved mode before reevaluation",
+    "blocking": {
+      "rest_preview": "The Done edge reported missing_links_open",
+      "pulse_next": "The policy showed blocking and the Done gate failed with the same reason as the REST preview. The next actions omitted transition:done.",
+      "rest_move": "HTTP 409 with missing_links_open. The Task stayed in progress and retained its declared reference."
+    },
+    "advisory": {
+      "rest_preview": "The same Task's Done edge had no blocking reason after the Board policy was changed",
+      "pulse_next": "The policy showed advisory and transition:done was recommended",
+      "rest_move": "HTTP 200. The same Task reached Done."
+    },
+    "native_source_case": "On a separate fixture, a declared reference produced the same finding in both modes, blocked only in Blocking mode and cleared after the target was restored."
+  },
+  "complementary_browser_save_and_restart": "inventory/r5-board-policy-controls-verification.json",
+  "aggregate_acceptance": "PARTIAL"
+}

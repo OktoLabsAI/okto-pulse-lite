@@ -1,0 +1,47 @@
+{
+  "authority": ["A51", "A52", "A53", "A56", "A1-05"],
+  "upstream": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_commit": "3665b62e",
+  "lite_wheel_sha256": "a1cb90d870c76ad96462d964bb164276648a1ea8c120c10e7f6d91a664811dab",
+  "isolation": "Installed wheel outside the checkout with a disposable SQLite home and real REST and Streamable MCP over loopback.",
+  "amended_spec": {
+    "fixture_id": "progress-fixture-spec",
+    "same_spec_id": true,
+    "lifecycle": "in_progress",
+    "spec_revision_before": 1,
+    "spec_revision_after": 2,
+    "implementation_before": {"completed": 1, "total": 2, "percent": 50},
+    "implementation_after": {"completed": 1, "total": 3, "percent": 33},
+    "validation_before_and_after": {"completed": 1, "total": 2, "percent": 50},
+    "added_criterion": "pending",
+    "previous_completed_criterion": "done",
+    "scenario_shared_by_task_and_test": "passed",
+    "shared_scenario_rows_in_spec": 1,
+    "rest_and_mcp_metrics_match": true,
+    "obsolete_progress_cursor": {"status": 409, "code": "progress_cursor_stale"},
+    "identical_rest_snapshot_after_restart": true
+  },
+  "report_and_next": {
+    "bad_mixed_report": "NOT_FOUND",
+    "guide_after_rejection_equal_to_guide_before": true,
+    "return_value_matches_separate_next_at_commit": true,
+    "same_request_replays_exact_result": true,
+    "same_request_id_with_different_payload": "request_id_reused",
+    "malformed_guide_rollback_leaves_card_revisions_and_receipts_unchanged_in_source_test": true
+  },
+  "native_readiness_read": {
+    "first_response_after_amendment": 503,
+    "retryable_reason": "readiness_projection_pending",
+    "second_response": 200,
+    "contract": "delivery-readiness/v1"
+  },
+  "pytest": {
+    "passed": 9,
+    "files": ["tests/test_lite_mcp_progress.py", "tests/test_lite_scope_progress.py"],
+    "source_scope_append": "A guarded REST criterion and scenario append keeps the Spec in progress at the same edition. Previous criterion and scenario definitions and the original evaluation remain stored."
+  },
+  "existing_board_ui_evidence": "inventory/r5-board-scope-progress-verification.json"
+}

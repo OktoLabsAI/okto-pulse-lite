@@ -1,0 +1,2184 @@
+{
+  "scope": "Layout, keyboard search and view navigation in the installed Guidelines dialog with an empty disposable fixture.",
+  "authority": [
+    "K01",
+    "A1-13",
+    "A59",
+    "A60",
+    "A62"
+  ],
+  "baseline_comparison": "inventory/r5-settled-guidelines-agents-verification.json",
+  "current_product_commit": "7ade8811c9cb738248d46f6043db61cae9da4215",
+  "compiled_package": {
+    "sources": {
+      "frontend/src/components/guidelines/GuidelinesPanel.tsx": "d5e7ccde7f54bf068c556b0cf3c1a3e08a18baea",
+      "frontend/tests/e2e/installed-guidelines-parity.spec.ts": "e24f4a69e9183c0ffe43e1e82d4385f14d5cff7f"
+    },
+    "embedded_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9",
+    "previous_embedded_git_tree": "1421e3648511a31ee67c9d5539e50b1abec90f9f",
+    "baseline_embedded_git_tree": "9a27b6a312f24c0a3ffef46d53f9eeae016478b3",
+    "baseline_tag_replacements": {
+      "assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
+        "path": "assets/architectureDiagram-3BPJPVTR-cT-7OuA-.js",
+        "git_blob": "531bbb5da7e3b85ce96df99ab90319368becb4eb",
+        "sha256": "14262423da20b8ec50eae8687856e8eb26bfff93a1110c57d6209997657e0591"
+      },
+      "assets/chunk-727SXJPM-rwA_xPQy.js": {
+        "path": "assets/chunk-727SXJPM-C0dvNITw.js",
+        "git_blob": "04723ab2e6e1176932ae8ed670af82f491a5359e",
+        "sha256": "8446328a6e96968ac9964bf34aab1128305bcad3087a5c3ee12c1921a81dfa75"
+      },
+      "assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
+        "path": "assets/chunk-AQP2D5EJ-CmNH3K3e.js",
+        "git_blob": "dc93651baf8fb0d88cd34727f4265f9b54efaba7",
+        "sha256": "ca2a0488f21ec0f6d4696426ee8c23968a284c1272f6ea873d15b9432cd3fc45"
+      },
+      "assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
+        "path": "assets/classDiagram-4FO5ZUOK-B57pDkVu.js",
+        "git_blob": "afc867e750fe3c623415d9125ced313b6caa8ca7",
+        "sha256": "1dbe1c4c14fda071b0d44abf32f36b58825a2791087d96372482f71d615ea109"
+      },
+      "assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
+        "path": "assets/classDiagram-v2-Q7XG4LA2-B57pDkVu.js",
+        "git_blob": "afc867e750fe3c623415d9125ced313b6caa8ca7",
+        "sha256": "1dbe1c4c14fda071b0d44abf32f36b58825a2791087d96372482f71d615ea109"
+      },
+      "assets/dagre-BM42HDAG-zfBc0CPQ.js": {
+        "path": "assets/dagre-BM42HDAG-B27lZm6H.js",
+        "git_blob": "692ad53b18ab2fe06d8bd360e3d23ff60f1c66f0",
+        "sha256": "ab5d567f95eb881033de3c3cf2e80b976d23b76b3ed6f7908ae8d2300d18cbb3"
+      },
+      "assets/diagram-2AECGRRQ-B7pSu2uE.js": {
+        "path": "assets/diagram-2AECGRRQ-DKbVB5Pj.js",
+        "git_blob": "d29188b4d69952381b888b0c82da9f14deed21da",
+        "sha256": "8045987d6da2219edbcd42a162981e180a526ab81692f9318866a00cddf79616"
+      },
+      "assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
+        "path": "assets/diagram-5GNKFQAL-DPcEF6l0.js",
+        "git_blob": "d7b6e5de3ceae2d31f97ca9b694c86ca3eb6f64e",
+        "sha256": "1ce081c08e29826bc46b0a93764709cb3a48163e5e9983b2b41f100d63e97388"
+      },
+      "assets/diagram-LMA3HP47-DKEbqzxF.js": {
+        "path": "assets/diagram-LMA3HP47-DYJAIarT.js",
+        "git_blob": "29e0be659331d55581bea64379a92d7ffb834a95",
+        "sha256": "d2fe59e4a0ae9a8f373bb3425a83e8859e525e00b840c8e4aef47b5585380cc8"
+      },
+      "assets/diagram-OG6HWLK6-CmRWw41p.js": {
+        "path": "assets/diagram-OG6HWLK6-D3Lgg_wU.js",
+        "git_blob": "57e224c7685f738d306de3724c73a1aeaa1c47f7",
+        "sha256": "3195af8e9ca606270ba996b3248ebdc2ed16f1633cc0664235e43e112f18cc0b"
+      },
+      "assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
+        "path": "assets/erDiagram-TEJ5UH35-ccYvzh-q.js",
+        "git_blob": "a65537b9da6db7f2521e9b57e07beb82b9c4fda2",
+        "sha256": "15af81dba7038267e625a38d497f51acecd9051ae7511083699196ce65dd34f3"
+      },
+      "assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
+        "path": "assets/flowDiagram-I6XJVG4X-BFgtGhhZ.js",
+        "git_blob": "7fc271e13c4a8e36c1036ba0a4e7b5f7e34690b1",
+        "sha256": "7ad4f13daf32897e3f08bffd37629c69513cd4c47b763e8f7c55d0066ae87036"
+      },
+      "assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
+        "path": "assets/ganttDiagram-6RSMTGT7-DZux4bdN.js",
+        "git_blob": "72f0163df101cef58b6b71f66d2cd303a4a7d455",
+        "sha256": "7834fd115ba1ff77cf1a73d2c99f2684abd30759f8e810c7862a1dce84bf36f9"
+      },
+      "assets/index-ChlOiHX9.css": {
+        "path": "assets/index-DsLA6JOo.css",
+        "git_blob": "14f754c54bdbbd3c5edb9e7bc65fffdc1cba8be5",
+        "sha256": "045e3e95ed2ad841fea5d94fd3f5071b9b2bd1eba91a3e63edfc6245804a6cc5"
+      },
+      "assets/index-gtAlzE4A.js": {
+        "path": "assets/index-DrzXB-f4.js",
+        "git_blob": "a229fe148e23662e55d913f75ee25e3898c9470b",
+        "sha256": "f0b1700b0b3c80dec46c48b92631a00181d6074b08497ac5abe4c711aa3416cb"
+      },
+      "assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
+        "path": "assets/infoDiagram-5YYISTIA-D57MoVVW.js",
+        "git_blob": "03f9bbd2053fb28cbe56201001bda06eec271bea",
+        "sha256": "ce167497f9c51f445047e7d20af5d56ca9aeddb4a9736c43f98358419ed8d980"
+      },
+      "assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
+        "path": "assets/ishikawaDiagram-YF4QCWOH-CSbk8TQc.js",
+        "git_blob": "f00868c51ced208a4d7b8cf826abfdd4ea053ef8",
+        "sha256": "8e687dd3b28e2539151bd6ad2c9087d1e3802c9e3a501df6ea6b53bb5cdb158d"
+      },
+      "assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": {
+        "path": "assets/kanban-definition-UN3LZRKU-BaD6y4kg.js",
+        "git_blob": "3a1a01877a768e4328055e7278803d2617c5fdf9",
+        "sha256": "9cf1c31797c353cb383aeefc0b3532fe6a55c9d5cc1cfa43f06632d3b2b9fe17"
+      },
+      "assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": {
+        "path": "assets/mindmap-definition-RKZ34NQL-CVHmZPib.js",
+        "git_blob": "9c52ab7bb791d285b8425748ea09041b67997662",
+        "sha256": "3f646ee22a4429b1e8839e32eb9ab7f53f6c16a01ae5391605eb26b9ba964ce9"
+      },
+      "assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
+        "path": "assets/pieDiagram-4H26LBE5-B1aBz8Vk.js",
+        "git_blob": "d47fd07beb42187e45780ea45e05329c9f8ef812",
+        "sha256": "aab24c2562b1a60570c1bef5e41d81352982089f92c9990e929305cc8a70f91d"
+      },
+      "assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
+        "path": "assets/quadrantDiagram-W4KKPZXB-DLUtNhmK.js",
+        "git_blob": "812618b5c831e9356ec22f9414ce445f456b702e",
+        "sha256": "9d3dd3ec0e3cb741ab3fac62084cd17af7f623ec997e2781fe97c05cf9ee8664"
+      },
+      "assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
+        "path": "assets/requirementDiagram-4Y6WPE33-BQOBK2nc.js",
+        "git_blob": "0f0fc332949c8cb00918a8f91c90f6b5d689dead",
+        "sha256": "f40b74212c5b0041fc4fa456241a9f5204dc339933b5fcf24113d8ba1f21f386"
+      },
+      "assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
+        "path": "assets/sankeyDiagram-5OEKKPKP-DWCg7oGO.js",
+        "git_blob": "b913850af145108bcb0b8af347f323d0f538f1cd",
+        "sha256": "95488db6a219b1d7dfaff1d6648be7f896da9f4c02516dfde200cd32d73dc02f"
+      },
+      "assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
+        "path": "assets/sequenceDiagram-3UESZ5HK-CbMk7-js.js",
+        "git_blob": "cf353090d5e8f6f989bcdd82db6802622cc7d8ec",
+        "sha256": "a160554d238ec843a603a62877557dcda0953c05de660bc04f8cad82920c0533"
+      },
+      "assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
+        "path": "assets/stateDiagram-AJRCARHV-BQpXps9v.js",
+        "git_blob": "0c2887cd61ca342c31f7e4b38805291e6f751779",
+        "sha256": "2843f524c52258aa49d47d239318b525ef62f5677d25390773b7ac834c0f7f90"
+      },
+      "assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
+        "path": "assets/stateDiagram-v2-BHNVJYJU-BXr7bjYG.js",
+        "git_blob": "4b70b89dc7c7dd9a8a44550d23db0329ff02b18e",
+        "sha256": "5c3b3c4bb4b350a38e2bd1d87b4c6fd9db094322b2dee6db6eb9ecbff06549ee"
+      },
+      "assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
+        "path": "assets/timeline-definition-PNZ67QCA-BrWaKJuv.js",
+        "git_blob": "430b346d8b5ee4f99d1c11154be4b9801b012eb7",
+        "sha256": "1b8a75127c4a8520ce0a473704d81b25298975d35817f13e0130dac03bd02ad6"
+      },
+      "assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
+        "path": "assets/vennDiagram-CIIHVFJN-xYmSzY5a.js",
+        "git_blob": "d11c7f41cf28393315376d166a6e3e24bf27fd56",
+        "sha256": "a27aa4927a62fb9470fba433b6802bf663b8ea0d58f2c58e1e9e618bcb788877"
+      },
+      "assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
+        "path": "assets/wardleyDiagram-YWT4CUSO-Bl5bH58o.js",
+        "git_blob": "1c4f10643ace662d8418b262b915b402fb77c73e",
+        "sha256": "6d856d467787c5b50442f0741eaaa64164bf9846c2a79ae7dd890104f40e08f9"
+      },
+      "assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
+        "path": "assets/xychartDiagram-2RQKCTM6-6XAc-aW3.js",
+        "git_blob": "16d00dd2f27f1db32df9104585f14f7e3e1d6995",
+        "sha256": "6d18957cc4a82d6ca1e963bea3638c753e60591803856bf4e517b19a6946bf06"
+      }
+    },
+    "prior_wheel_replacements": {
+      "assets/architectureDiagram-3BPJPVTR-DQyAhCGs.js": {
+        "path": "assets/architectureDiagram-3BPJPVTR-cT-7OuA-.js",
+        "git_blob": "531bbb5da7e3b85ce96df99ab90319368becb4eb",
+        "sha256": "14262423da20b8ec50eae8687856e8eb26bfff93a1110c57d6209997657e0591"
+      },
+      "assets/chunk-727SXJPM-CUKQfE6b.js": {
+        "path": "assets/chunk-727SXJPM-C0dvNITw.js",
+        "git_blob": "04723ab2e6e1176932ae8ed670af82f491a5359e",
+        "sha256": "8446328a6e96968ac9964bf34aab1128305bcad3087a5c3ee12c1921a81dfa75"
+      },
+      "assets/chunk-AQP2D5EJ-9OvafWU7.js": {
+        "path": "assets/chunk-AQP2D5EJ-CmNH3K3e.js",
+        "git_blob": "dc93651baf8fb0d88cd34727f4265f9b54efaba7",
+        "sha256": "ca2a0488f21ec0f6d4696426ee8c23968a284c1272f6ea873d15b9432cd3fc45"
+      },
+      "assets/classDiagram-4FO5ZUOK-DysHBF1F.js": {
+        "path": "assets/classDiagram-4FO5ZUOK-B57pDkVu.js",
+        "git_blob": "afc867e750fe3c623415d9125ced313b6caa8ca7",
+        "sha256": "1dbe1c4c14fda071b0d44abf32f36b58825a2791087d96372482f71d615ea109"
+      },
+      "assets/classDiagram-v2-Q7XG4LA2-DysHBF1F.js": {
+        "path": "assets/classDiagram-v2-Q7XG4LA2-B57pDkVu.js",
+        "git_blob": "afc867e750fe3c623415d9125ced313b6caa8ca7",
+        "sha256": "1dbe1c4c14fda071b0d44abf32f36b58825a2791087d96372482f71d615ea109"
+      },
+      "assets/dagre-BM42HDAG-DpDORKLA.js": {
+        "path": "assets/dagre-BM42HDAG-B27lZm6H.js",
+        "git_blob": "692ad53b18ab2fe06d8bd360e3d23ff60f1c66f0",
+        "sha256": "ab5d567f95eb881033de3c3cf2e80b976d23b76b3ed6f7908ae8d2300d18cbb3"
+      },
+      "assets/diagram-2AECGRRQ-DdH5P3ao.js": {
+        "path": "assets/diagram-2AECGRRQ-DKbVB5Pj.js",
+        "git_blob": "d29188b4d69952381b888b0c82da9f14deed21da",
+        "sha256": "8045987d6da2219edbcd42a162981e180a526ab81692f9318866a00cddf79616"
+      },
+      "assets/diagram-5GNKFQAL-FwoyJAFn.js": {
+        "path": "assets/diagram-5GNKFQAL-DPcEF6l0.js",
+        "git_blob": "d7b6e5de3ceae2d31f97ca9b694c86ca3eb6f64e",
+        "sha256": "1ce081c08e29826bc46b0a93764709cb3a48163e5e9983b2b41f100d63e97388"
+      },
+      "assets/diagram-LMA3HP47-CFu0yTlB.js": {
+        "path": "assets/diagram-LMA3HP47-DYJAIarT.js",
+        "git_blob": "29e0be659331d55581bea64379a92d7ffb834a95",
+        "sha256": "d2fe59e4a0ae9a8f373bb3425a83e8859e525e00b840c8e4aef47b5585380cc8"
+      },
+      "assets/diagram-OG6HWLK6-q2m9oCWi.js": {
+        "path": "assets/diagram-OG6HWLK6-D3Lgg_wU.js",
+        "git_blob": "57e224c7685f738d306de3724c73a1aeaa1c47f7",
+        "sha256": "3195af8e9ca606270ba996b3248ebdc2ed16f1633cc0664235e43e112f18cc0b"
+      },
+      "assets/erDiagram-TEJ5UH35-BvUjcIvU.js": {
+        "path": "assets/erDiagram-TEJ5UH35-ccYvzh-q.js",
+        "git_blob": "a65537b9da6db7f2521e9b57e07beb82b9c4fda2",
+        "sha256": "15af81dba7038267e625a38d497f51acecd9051ae7511083699196ce65dd34f3"
+      },
+      "assets/flowDiagram-I6XJVG4X-Dcw-RO0V.js": {
+        "path": "assets/flowDiagram-I6XJVG4X-BFgtGhhZ.js",
+        "git_blob": "7fc271e13c4a8e36c1036ba0a4e7b5f7e34690b1",
+        "sha256": "7ad4f13daf32897e3f08bffd37629c69513cd4c47b763e8f7c55d0066ae87036"
+      },
+      "assets/ganttDiagram-6RSMTGT7-BcjmcfcA.js": {
+        "path": "assets/ganttDiagram-6RSMTGT7-DZux4bdN.js",
+        "git_blob": "72f0163df101cef58b6b71f66d2cd303a4a7d455",
+        "sha256": "7834fd115ba1ff77cf1a73d2c99f2684abd30759f8e810c7862a1dce84bf36f9"
+      },
+      "assets/index-BNwy7tcE.js": {
+        "path": "assets/index-DrzXB-f4.js",
+        "git_blob": "a229fe148e23662e55d913f75ee25e3898c9470b",
+        "sha256": "f0b1700b0b3c80dec46c48b92631a00181d6074b08497ac5abe4c711aa3416cb"
+      },
+      "assets/index-CAQzSKmv.css": {
+        "path": "assets/index-DsLA6JOo.css",
+        "git_blob": "14f754c54bdbbd3c5edb9e7bc65fffdc1cba8be5",
+        "sha256": "045e3e95ed2ad841fea5d94fd3f5071b9b2bd1eba91a3e63edfc6245804a6cc5"
+      },
+      "assets/infoDiagram-5YYISTIA-C6LIOOuM.js": {
+        "path": "assets/infoDiagram-5YYISTIA-D57MoVVW.js",
+        "git_blob": "03f9bbd2053fb28cbe56201001bda06eec271bea",
+        "sha256": "ce167497f9c51f445047e7d20af5d56ca9aeddb4a9736c43f98358419ed8d980"
+      },
+      "assets/ishikawaDiagram-YF4QCWOH-9ys96rcB.js": {
+        "path": "assets/ishikawaDiagram-YF4QCWOH-CSbk8TQc.js",
+        "git_blob": "f00868c51ced208a4d7b8cf826abfdd4ea053ef8",
+        "sha256": "8e687dd3b28e2539151bd6ad2c9087d1e3802c9e3a501df6ea6b53bb5cdb158d"
+      },
+      "assets/kanban-definition-UN3LZRKU-CW3nzn3U.js": {
+        "path": "assets/kanban-definition-UN3LZRKU-BaD6y4kg.js",
+        "git_blob": "3a1a01877a768e4328055e7278803d2617c5fdf9",
+        "sha256": "9cf1c31797c353cb383aeefc0b3532fe6a55c9d5cc1cfa43f06632d3b2b9fe17"
+      },
+      "assets/mindmap-definition-RKZ34NQL-BPqOC76C.js": {
+        "path": "assets/mindmap-definition-RKZ34NQL-CVHmZPib.js",
+        "git_blob": "9c52ab7bb791d285b8425748ea09041b67997662",
+        "sha256": "3f646ee22a4429b1e8839e32eb9ab7f53f6c16a01ae5391605eb26b9ba964ce9"
+      },
+      "assets/pieDiagram-4H26LBE5-De5r9eIm.js": {
+        "path": "assets/pieDiagram-4H26LBE5-B1aBz8Vk.js",
+        "git_blob": "d47fd07beb42187e45780ea45e05329c9f8ef812",
+        "sha256": "aab24c2562b1a60570c1bef5e41d81352982089f92c9990e929305cc8a70f91d"
+      },
+      "assets/quadrantDiagram-W4KKPZXB-DkcV4KQP.js": {
+        "path": "assets/quadrantDiagram-W4KKPZXB-DLUtNhmK.js",
+        "git_blob": "812618b5c831e9356ec22f9414ce445f456b702e",
+        "sha256": "9d3dd3ec0e3cb741ab3fac62084cd17af7f623ec997e2781fe97c05cf9ee8664"
+      },
+      "assets/requirementDiagram-4Y6WPE33-Bj1tdJF9.js": {
+        "path": "assets/requirementDiagram-4Y6WPE33-BQOBK2nc.js",
+        "git_blob": "0f0fc332949c8cb00918a8f91c90f6b5d689dead",
+        "sha256": "f40b74212c5b0041fc4fa456241a9f5204dc339933b5fcf24113d8ba1f21f386"
+      },
+      "assets/sankeyDiagram-5OEKKPKP-BgXx0EUN.js": {
+        "path": "assets/sankeyDiagram-5OEKKPKP-DWCg7oGO.js",
+        "git_blob": "b913850af145108bcb0b8af347f323d0f538f1cd",
+        "sha256": "95488db6a219b1d7dfaff1d6648be7f896da9f4c02516dfde200cd32d73dc02f"
+      },
+      "assets/sequenceDiagram-3UESZ5HK-2disdFl2.js": {
+        "path": "assets/sequenceDiagram-3UESZ5HK-CbMk7-js.js",
+        "git_blob": "cf353090d5e8f6f989bcdd82db6802622cc7d8ec",
+        "sha256": "a160554d238ec843a603a62877557dcda0953c05de660bc04f8cad82920c0533"
+      },
+      "assets/stateDiagram-AJRCARHV-DjkPi2vd.js": {
+        "path": "assets/stateDiagram-AJRCARHV-BQpXps9v.js",
+        "git_blob": "0c2887cd61ca342c31f7e4b38805291e6f751779",
+        "sha256": "2843f524c52258aa49d47d239318b525ef62f5677d25390773b7ac834c0f7f90"
+      },
+      "assets/stateDiagram-v2-BHNVJYJU-YvlMJbpN.js": {
+        "path": "assets/stateDiagram-v2-BHNVJYJU-BXr7bjYG.js",
+        "git_blob": "4b70b89dc7c7dd9a8a44550d23db0329ff02b18e",
+        "sha256": "5c3b3c4bb4b350a38e2bd1d87b4c6fd9db094322b2dee6db6eb9ecbff06549ee"
+      },
+      "assets/timeline-definition-PNZ67QCA-CLnPQ12D.js": {
+        "path": "assets/timeline-definition-PNZ67QCA-BrWaKJuv.js",
+        "git_blob": "430b346d8b5ee4f99d1c11154be4b9801b012eb7",
+        "sha256": "1b8a75127c4a8520ce0a473704d81b25298975d35817f13e0130dac03bd02ad6"
+      },
+      "assets/vennDiagram-CIIHVFJN-BCj-XVZT.js": {
+        "path": "assets/vennDiagram-CIIHVFJN-xYmSzY5a.js",
+        "git_blob": "d11c7f41cf28393315376d166a6e3e24bf27fd56",
+        "sha256": "a27aa4927a62fb9470fba433b6802bf663b8ea0d58f2c58e1e9e618bcb788877"
+      },
+      "assets/wardleyDiagram-YWT4CUSO-Bhu9wsEl.js": {
+        "path": "assets/wardleyDiagram-YWT4CUSO-Bl5bH58o.js",
+        "git_blob": "1c4f10643ace662d8418b262b915b402fb77c73e",
+        "sha256": "6d856d467787c5b50442f0741eaaa64164bf9846c2a79ae7dd890104f40e08f9"
+      },
+      "assets/xychartDiagram-2RQKCTM6-DcMDFcT2.js": {
+        "path": "assets/xychartDiagram-2RQKCTM6-6XAc-aW3.js",
+        "git_blob": "16d00dd2f27f1db32df9104585f14f7e3e1d6995",
+        "sha256": "6d18957cc4a82d6ca1e963bea3638c753e60591803856bf4e517b19a6946bf06"
+      }
+    },
+    "bundle_member_count": 80,
+    "non_frontend_wheel_members_match_previous": true,
+    "installed_package": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "141eb70652d1375c8a18426e5331b51cccc9197362045d257e5e7f68f0f6d924",
+      "wheel_sha256": "63093aa1015b5be87dd4af8b750328582d4ae8304652d1afa8ba3d14c31fd7ee",
+      "installed_member_count": 1486
+    },
+    "previous_wheel_sha256": "4e3bed3c4f0c2f65c6742f56b7aac05b8061f9472c17e6e565ab677337d28ea1",
+    "edge_logo_bytes_preserved": true,
+    "review_bindings": {
+      "files:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/index.html": {
+        "candidate_blob": "477f50520232a5e437342641f9f0805788388cff",
+        "candidate_mode": "100644",
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json": {
+        "candidate_blob": "43a2fa4b21a2c40badff9d096bd3de66a14a493c",
+        "candidate_mode": "100644",
+        "generated_dist_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9"
+      }
+    }
+  },
+  "browser": {
+    "results": {
+      "previous": {
+        "passed": 0,
+        "expected_overflow_failures": 2,
+        "browser_junit_sha256": "d6cd18344a6bf61108f0f048ab521ae55b53aabf04cde902a04f022ce0738692",
+        "browser_log_sha256": "5171338a9b98f277df53ac7ed8f44551e6039a62422420eb386a0854cc8ed5ef"
+      },
+      "candidate": {
+        "passed": 2,
+        "expected_overflow_failures": 0,
+        "browser_junit_sha256": "fe497b24f27f200c8884cfadd8a58ec6d8b496f04018e5a6e36e8ddb94012b96",
+        "browser_log_sha256": "d165c854c5e03003ff01955f6b2d7f98541ef0263392ea7dcff4e13f2b36fb15"
+      }
+    },
+    "geometry": {
+      "light": {
+        "previous": [
+          {
+            "width": 1440,
+            "dialog": {
+              "x": 208,
+              "y": 50,
+              "width": 1024,
+              "height": 900
+            },
+            "controls": {
+              "title": {
+                "x": 261,
+                "y": 68,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 766.390625,
+                "y": 67,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 865.1875,
+                "y": 67,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 965.890625,
+                "y": 70,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 1077.96875,
+                "y": 67,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 1177,
+                "y": 67,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 225,
+                "y": 130,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 225,
+                "y": 174,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 225,
+                "y": 218,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 238,
+                "y": 267,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 473,
+                "y": 138,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 668.875,
+                "y": 139,
+                "width": 538.125,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 768,
+            "dialog": {
+              "x": 0,
+              "y": 50,
+              "width": 768,
+              "height": 900
+            },
+            "controls": {
+              "title": {
+                "x": 53,
+                "y": 68,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 302.390625,
+                "y": 67,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 401.1875,
+                "y": 67,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 501.890625,
+                "y": 70,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 613.96875,
+                "y": 67,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 713,
+                "y": 67,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 17,
+                "y": 130,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 17,
+                "y": 174,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 17,
+                "y": 218,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 30,
+                "y": 267,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 265,
+                "y": 138,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 460.875,
+                "y": 139,
+                "width": 282.125,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "dialog": {
+              "x": 0,
+              "y": 36,
+              "width": 390,
+              "height": 648
+            },
+            "controls": {
+              "title": {
+                "x": 53,
+                "y": 89,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 141.15625,
+                "y": 53,
+                "width": 76.65625,
+                "height": 46,
+                "fits": true
+              },
+              "import": {
+                "x": 141.15625,
+                "y": 107,
+                "width": 76.65625,
+                "height": 46,
+                "fits": true
+              },
+              "policy": {
+                "x": 225.8125,
+                "y": 79,
+                "width": 58.390625,
+                "height": 48,
+                "fits": true
+              },
+              "examples": {
+                "x": 292.203125,
+                "y": 88,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 391.234375,
+                "y": 88,
+                "width": 30,
+                "height": 30,
+                "fits": false
+              },
+              "global": {
+                "x": 17,
+                "y": 186,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 17,
+                "y": 230,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 17,
+                "y": 274,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 30,
+                "y": 323,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 265,
+                "y": 194,
+                "width": 110.390625,
+                "height": 76,
+                "fits": true
+              },
+              "search": {
+                "x": 383.390625,
+                "y": 215,
+                "width": 50,
+                "height": 34,
+                "fits": false
+              }
+            }
+          },
+          {
+            "width": 320,
+            "dialog": {
+              "x": 0,
+              "y": 36,
+              "width": 320,
+              "height": 648
+            },
+            "controls": {
+              "title": {
+                "x": 53,
+                "y": 89,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 141.15625,
+                "y": 53,
+                "width": 76.65625,
+                "height": 46,
+                "fits": true
+              },
+              "import": {
+                "x": 141.15625,
+                "y": 107,
+                "width": 76.65625,
+                "height": 46,
+                "fits": true
+              },
+              "policy": {
+                "x": 225.8125,
+                "y": 79,
+                "width": 58.390625,
+                "height": 48,
+                "fits": true
+              },
+              "examples": {
+                "x": 292.203125,
+                "y": 88,
+                "width": 91.03125,
+                "height": 30,
+                "fits": false
+              },
+              "close": {
+                "x": 391.234375,
+                "y": 88,
+                "width": 30,
+                "height": 30,
+                "fits": false
+              },
+              "global": {
+                "x": 17,
+                "y": 186,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 17,
+                "y": 230,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 17,
+                "y": 274,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 30,
+                "y": 323,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 265,
+                "y": 194,
+                "width": 110.390625,
+                "height": 76,
+                "fits": false
+              },
+              "search": {
+                "x": 383.390625,
+                "y": 215,
+                "width": 50,
+                "height": 34,
+                "fits": false
+              }
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "width": 1440,
+            "dialog": {
+              "x": 208,
+              "y": 50,
+              "width": 1024,
+              "height": 900
+            },
+            "controls": {
+              "title": {
+                "x": 261,
+                "y": 68,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 766.390625,
+                "y": 67,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 865.1875,
+                "y": 67,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 965.890625,
+                "y": 70,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 1077.96875,
+                "y": 67,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 1177,
+                "y": 67,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 225,
+                "y": 130,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 225,
+                "y": 174,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 225,
+                "y": 218,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 238,
+                "y": 267,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 473,
+                "y": 138,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 668.875,
+                "y": 139,
+                "width": 538.125,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 768,
+            "dialog": {
+              "x": 0,
+              "y": 50,
+              "width": 768,
+              "height": 900
+            },
+            "controls": {
+              "title": {
+                "x": 53,
+                "y": 68,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 302.390625,
+                "y": 67,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 401.1875,
+                "y": 67,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 501.890625,
+                "y": 70,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 613.96875,
+                "y": 67,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 713,
+                "y": 67,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 17,
+                "y": 130,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 17,
+                "y": 174,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 17,
+                "y": 218,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 30,
+                "y": 267,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 265,
+                "y": 138,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 460.875,
+                "y": 139,
+                "width": 282.125,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "dialog": {
+              "x": 0,
+              "y": 36,
+              "width": 390,
+              "height": 648
+            },
+            "controls": {
+              "title": {
+                "x": 41,
+                "y": 49,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 13,
+                "y": 85,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 111.796875,
+                "y": 85,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 212.5,
+                "y": 88,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 13,
+                "y": 123,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 112.03125,
+                "y": 123,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 13,
+                "y": 178,
+                "width": 364,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 13,
+                "y": 222,
+                "width": 364,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 13,
+                "y": 266,
+                "width": 364,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 26,
+                "y": 315,
+                "width": 338,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 13,
+                "y": 419,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 13,
+                "y": 463,
+                "width": 364,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "dialog": {
+              "x": 0,
+              "y": 36,
+              "width": 320,
+              "height": 648
+            },
+            "controls": {
+              "title": {
+                "x": 41,
+                "y": 49,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 13,
+                "y": 85,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 111.796875,
+                "y": 85,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 13,
+                "y": 126,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 125.078125,
+                "y": 123,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 224.109375,
+                "y": 123,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 13,
+                "y": 178,
+                "width": 294,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 13,
+                "y": 222,
+                "width": 294,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 13,
+                "y": 266,
+                "width": 294,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 26,
+                "y": 315,
+                "width": 268,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 13,
+                "y": 419,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 13,
+                "y": 463,
+                "width": 294,
+                "height": 34,
+                "fits": true
+              }
+            }
+          }
+        ]
+      },
+      "dark": {
+        "previous": [
+          {
+            "width": 1440,
+            "dialog": {
+              "x": 208,
+              "y": 50,
+              "width": 1024,
+              "height": 900
+            },
+            "controls": {
+              "title": {
+                "x": 261,
+                "y": 68,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 766.390625,
+                "y": 67,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 865.1875,
+                "y": 67,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 965.890625,
+                "y": 70,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 1077.96875,
+                "y": 67,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 1177,
+                "y": 67,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 225,
+                "y": 130,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 225,
+                "y": 174,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 225,
+                "y": 218,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 238,
+                "y": 267,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 473,
+                "y": 138,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 668.875,
+                "y": 139,
+                "width": 538.125,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 768,
+            "dialog": {
+              "x": 0,
+              "y": 50,
+              "width": 768,
+              "height": 900
+            },
+            "controls": {
+              "title": {
+                "x": 53,
+                "y": 68,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 302.390625,
+                "y": 67,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 401.1875,
+                "y": 67,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 501.890625,
+                "y": 70,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 613.96875,
+                "y": 67,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 713,
+                "y": 67,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 17,
+                "y": 130,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 17,
+                "y": 174,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 17,
+                "y": 218,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 30,
+                "y": 267,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 265,
+                "y": 138,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 460.875,
+                "y": 139,
+                "width": 282.125,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "dialog": {
+              "x": 0,
+              "y": 36,
+              "width": 390,
+              "height": 648
+            },
+            "controls": {
+              "title": {
+                "x": 53,
+                "y": 89,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 141.15625,
+                "y": 53,
+                "width": 76.65625,
+                "height": 46,
+                "fits": true
+              },
+              "import": {
+                "x": 141.15625,
+                "y": 107,
+                "width": 76.65625,
+                "height": 46,
+                "fits": true
+              },
+              "policy": {
+                "x": 225.8125,
+                "y": 79,
+                "width": 58.390625,
+                "height": 48,
+                "fits": true
+              },
+              "examples": {
+                "x": 292.203125,
+                "y": 88,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 391.234375,
+                "y": 88,
+                "width": 30,
+                "height": 30,
+                "fits": false
+              },
+              "global": {
+                "x": 17,
+                "y": 186,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 17,
+                "y": 230,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 17,
+                "y": 274,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 30,
+                "y": 323,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 265,
+                "y": 194,
+                "width": 110.390625,
+                "height": 76,
+                "fits": true
+              },
+              "search": {
+                "x": 383.390625,
+                "y": 215,
+                "width": 50,
+                "height": 34,
+                "fits": false
+              }
+            }
+          },
+          {
+            "width": 320,
+            "dialog": {
+              "x": 0,
+              "y": 36,
+              "width": 320,
+              "height": 648
+            },
+            "controls": {
+              "title": {
+                "x": 53,
+                "y": 89,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 141.15625,
+                "y": 53,
+                "width": 76.65625,
+                "height": 46,
+                "fits": true
+              },
+              "import": {
+                "x": 141.15625,
+                "y": 107,
+                "width": 76.65625,
+                "height": 46,
+                "fits": true
+              },
+              "policy": {
+                "x": 225.8125,
+                "y": 79,
+                "width": 58.390625,
+                "height": 48,
+                "fits": true
+              },
+              "examples": {
+                "x": 292.203125,
+                "y": 88,
+                "width": 91.03125,
+                "height": 30,
+                "fits": false
+              },
+              "close": {
+                "x": 391.234375,
+                "y": 88,
+                "width": 30,
+                "height": 30,
+                "fits": false
+              },
+              "global": {
+                "x": 17,
+                "y": 186,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 17,
+                "y": 230,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 17,
+                "y": 274,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 30,
+                "y": 323,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 265,
+                "y": 194,
+                "width": 110.390625,
+                "height": 76,
+                "fits": false
+              },
+              "search": {
+                "x": 383.390625,
+                "y": 215,
+                "width": 50,
+                "height": 34,
+                "fits": false
+              }
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "width": 1440,
+            "dialog": {
+              "x": 208,
+              "y": 50,
+              "width": 1024,
+              "height": 900
+            },
+            "controls": {
+              "title": {
+                "x": 261,
+                "y": 68,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 766.390625,
+                "y": 67,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 865.1875,
+                "y": 67,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 965.890625,
+                "y": 70,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 1077.96875,
+                "y": 67,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 1177,
+                "y": 67,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 225,
+                "y": 130,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 225,
+                "y": 174,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 225,
+                "y": 218,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 238,
+                "y": 267,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 473,
+                "y": 138,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 668.875,
+                "y": 139,
+                "width": 538.125,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 768,
+            "dialog": {
+              "x": 0,
+              "y": 50,
+              "width": 768,
+              "height": 900
+            },
+            "controls": {
+              "title": {
+                "x": 53,
+                "y": 68,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 302.390625,
+                "y": 67,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 401.1875,
+                "y": 67,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 501.890625,
+                "y": 70,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 613.96875,
+                "y": 67,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 713,
+                "y": 67,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 17,
+                "y": 130,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 17,
+                "y": 174,
+                "width": 207,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 17,
+                "y": 218,
+                "width": 207,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 30,
+                "y": 267,
+                "width": 181,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 265,
+                "y": 138,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 460.875,
+                "y": 139,
+                "width": 282.125,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "dialog": {
+              "x": 0,
+              "y": 36,
+              "width": 390,
+              "height": 648
+            },
+            "controls": {
+              "title": {
+                "x": 41,
+                "y": 49,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 13,
+                "y": 85,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 111.796875,
+                "y": 85,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 212.5,
+                "y": 88,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 13,
+                "y": 123,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 112.03125,
+                "y": 123,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 13,
+                "y": 178,
+                "width": 364,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 13,
+                "y": 222,
+                "width": 364,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 13,
+                "y": 266,
+                "width": 364,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 26,
+                "y": 315,
+                "width": 338,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 13,
+                "y": 419,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 13,
+                "y": 463,
+                "width": 364,
+                "height": 34,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "dialog": {
+              "x": 0,
+              "y": 36,
+              "width": 320,
+              "height": 648
+            },
+            "controls": {
+              "title": {
+                "x": 41,
+                "y": 49,
+                "width": 88.15625,
+                "height": 28,
+                "fits": true
+              },
+              "export": {
+                "x": 13,
+                "y": 85,
+                "width": 90.796875,
+                "height": 30,
+                "fits": true
+              },
+              "import": {
+                "x": 111.796875,
+                "y": 85,
+                "width": 92.703125,
+                "height": 30,
+                "fits": true
+              },
+              "policy": {
+                "x": 13,
+                "y": 126,
+                "width": 104.078125,
+                "height": 24,
+                "fits": true
+              },
+              "examples": {
+                "x": 125.078125,
+                "y": 123,
+                "width": 91.03125,
+                "height": 30,
+                "fits": true
+              },
+              "close": {
+                "x": 224.109375,
+                "y": 123,
+                "width": 30,
+                "height": 30,
+                "fits": true
+              },
+              "global": {
+                "x": 13,
+                "y": 178,
+                "width": 294,
+                "height": 40,
+                "fits": true
+              },
+              "board": {
+                "x": 13,
+                "y": 222,
+                "width": 294,
+                "height": 40,
+                "fits": true
+              },
+              "waivers": {
+                "x": 13,
+                "y": 266,
+                "width": 294,
+                "height": 36,
+                "fits": true
+              },
+              "template": {
+                "x": 26,
+                "y": 315,
+                "width": 268,
+                "height": 16,
+                "fits": true
+              },
+              "create": {
+                "x": 13,
+                "y": 419,
+                "width": 187.875,
+                "height": 36,
+                "fits": true
+              },
+              "search": {
+                "x": 13,
+                "y": 463,
+                "width": 294,
+                "height": 34,
+                "fits": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    "desktop": {
+      "light": {
+        "1440": {
+          "size": [
+            1024,
+            900
+          ],
+          "changed_pixels": 0,
+          "difference_bounds": null,
+          "identical_control_geometry": true
+        },
+        "768": {
+          "size": [
+            768,
+            900
+          ],
+          "changed_pixels": 0,
+          "difference_bounds": null,
+          "identical_control_geometry": true
+        }
+      },
+      "dark": {
+        "1440": {
+          "size": [
+            1024,
+            900
+          ],
+          "changed_pixels": 0,
+          "difference_bounds": null,
+          "identical_control_geometry": true
+        },
+        "768": {
+          "size": [
+            768,
+            900
+          ],
+          "changed_pixels": 0,
+          "difference_bounds": null,
+          "identical_control_geometry": true
+        }
+      }
+    },
+    "saved_screenshots": {
+      "output/playwright/r5-guidelines-layout/previous/light/guidelines-1440.png": "c6842a743ac3749c9c600bfd9fa82404aca77717698270288282d3f5737a0bb3",
+      "output/playwright/r5-guidelines-layout/previous/light/guidelines-320.png": "78889c4e837235c9abf68ec05d2a6583e3a536585a41aabe863e348eb3d42d0a",
+      "output/playwright/r5-guidelines-layout/previous/light/guidelines-390.png": "dda22fd8cc0cf97506bbcf61f68af123464825b29b77922990169171de9c5a3c",
+      "output/playwright/r5-guidelines-layout/previous/light/guidelines-768.png": "75289a6ab80f94d6b6a6757c8b2538db2a7213308ce2ec14d1223c658f89301c",
+      "output/playwright/r5-guidelines-layout/previous/dark/guidelines-1440.png": "c9be6c226a9fd87b8f05b5d3b3fab9026031cea3f2e49aab5da50a694bd69e6c",
+      "output/playwright/r5-guidelines-layout/previous/dark/guidelines-320.png": "4a1b50a027c88414bcb17c1cd18e3b0dc55cb7b6dbe6c9fffb3a13f13d8a64a0",
+      "output/playwright/r5-guidelines-layout/previous/dark/guidelines-390.png": "cc07e9389b4926b2312ad6a0e07667e0973bb1795cd760ae8bded49c979c1da7",
+      "output/playwright/r5-guidelines-layout/previous/dark/guidelines-768.png": "4fc1ed2b2af345bfbeddc7603588965637dfcfc386150e915318904617b23dce",
+      "output/playwright/r5-guidelines-layout/candidate/light/guidelines-1440.png": "c6842a743ac3749c9c600bfd9fa82404aca77717698270288282d3f5737a0bb3",
+      "output/playwright/r5-guidelines-layout/candidate/light/guidelines-320.png": "d3d126e591ac5d6cd465d8ff260366fc22d1858dd74bc0dd2f150fe8c1918396",
+      "output/playwright/r5-guidelines-layout/candidate/light/guidelines-390.png": "fb835862c4ecbc135bb7c08978b96999c440a64cad050e292f48f285e1ceafd9",
+      "output/playwright/r5-guidelines-layout/candidate/light/guidelines-768.png": "75289a6ab80f94d6b6a6757c8b2538db2a7213308ce2ec14d1223c658f89301c",
+      "output/playwright/r5-guidelines-layout/candidate/light/guidelines-board-320.png": "cf4705827f64cdaf4f8ed25ae4393344c9d2bd674a4320a7502ba52602ffeeec",
+      "output/playwright/r5-guidelines-layout/candidate/light/guidelines-waivers-320.png": "5935dc4b36d97db6366e429944218c2e8044e18e06c1bb66dc01739964502b5e",
+      "output/playwright/r5-guidelines-layout/candidate/dark/guidelines-1440.png": "c9be6c226a9fd87b8f05b5d3b3fab9026031cea3f2e49aab5da50a694bd69e6c",
+      "output/playwright/r5-guidelines-layout/candidate/dark/guidelines-320.png": "c02b03bb3c013815bda852eb4b775bd2b112a00d94db68fdf379e9391a4f25cc",
+      "output/playwright/r5-guidelines-layout/candidate/dark/guidelines-390.png": "1364b0d105d90fb03acabd384454e8ab15b277f4da6cf8cd1e8b633329d54f8b",
+      "output/playwright/r5-guidelines-layout/candidate/dark/guidelines-768.png": "4fc1ed2b2af345bfbeddc7603588965637dfcfc386150e915318904617b23dce",
+      "output/playwright/r5-guidelines-layout/candidate/dark/guidelines-board-320.png": "ba251cd6b58a1616e08a134ca5915411c1c9be28d7b86a3fb38ef3d4a239166f",
+      "output/playwright/r5-guidelines-layout/candidate/dark/guidelines-waivers-320.png": "e1c5804bbf9d3a9d0d76472f16f72d021f11196adb8af54c46f4a5a1ac6fd741"
+    }
+  },
+  "screenshot_method": {
+    "fixture_git_blob": "c2197c5581c8f47dac76650624cb4687ecae081b",
+    "observed_raw_desktop_diffs": {
+      "light": {
+        "1440": {
+          "size": [
+            1024,
+            900
+          ],
+          "changed_pixels": 0,
+          "difference_bounds": null
+        },
+        "768": {
+          "size": [
+            768,
+            900
+          ],
+          "changed_pixels": 0,
+          "difference_bounds": null
+        }
+      },
+      "dark": {
+        "1440": {
+          "size": [
+            1024,
+            900
+          ],
+          "changed_pixels": 18970,
+          "difference_bounds": [
+            834,
+            9,
+            1024,
+            111
+          ]
+        },
+        "768": {
+          "size": [
+            768,
+            900
+          ],
+          "changed_pixels": 3,
+          "difference_bounds": [
+            406,
+            32,
+            430,
+            62
+          ]
+        }
+      }
+    },
+    "repeated_captures": "A capture-only stylesheet hides transient ambient notifications in both editions.",
+    "retry": "One repeat exceeded the harness's 20-second full-page navigation timeout. The recorded repeat waits up to 45 seconds for DOMContentLoaded, then for the actual Guidelines content."
+  },
+  "candidate_behavior": [
+    "The header actions and the three view controls fit from 320 through 1440 px in both themes.",
+    "At 320 px keyboard Tab reaches the original view buttons, create command and global search.",
+    "Typing search text reveals the existing no-match state. Clearing it restores the empty catalog.",
+    "Enter opens Board Guidelines and Waivers, and Escape closes the modal."
+  ],
+  "focused_frontend": {
+    "passed": 87,
+    "suites": 7,
+    "junit_sha256": "1e9a6811e9a100815676bcc44d1eba044be2b3c2fdbd506b2114d2f4b2de4870"
+  },
+  "source_audit": {
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 86,
+    "removed_frontend_paths": 0
+  },
+  "data_isolation": "Both runs copied a previously prepared disposable Lite data home.",
+  "build_note": "The scratch checkout used the prior release's HTML input line endings for the final build."
+}

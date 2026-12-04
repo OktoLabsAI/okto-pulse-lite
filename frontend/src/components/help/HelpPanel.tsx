@@ -1,0 +1,1686 @@
+/**
+ * HelpPanel - In-app user guide with quickstart and deep-dive sections.
+ * Content adapts based on edition (community vs ecosystem).
+ */
+
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+
+// MCP configuration - uses runtime config or environment variable or defaults to port 8101
+const getMcpBaseUrl = () => {
+  if (typeof window !== 'undefined' && (window as any).OKTO_PULSE_CONFIG?.MCP_URL) {
+    return (window as any).OKTO_PULSE_CONFIG.MCP_URL;
+  }
+  const mcpPort = typeof import.meta.env.VITE_MCP_PORT !== 'undefined' ? import.meta.env.VITE_MCP_PORT : '8101';
+  return `http://127.0.0.1:${mcpPort}/mcp`;
+};
+const MCP_BASE_URL = getMcpBaseUrl();
+const MCP_URL_EXAMPLE = `${MCP_BASE_URL}?api_key=dash_your_key_here`;
+
+// Helper to extract port from MCP URL for display
+const getMcpPort = () => {
+  const match = MCP_BASE_URL.match(/:(\d+)\/mcp/);
+  return match ? match[1] : '8101';
+};
+const MCP_PORT = getMcpPort();
+const WEB_URL = typeof window !== 'undefined' && (window as any).OKTO_PULSE_CONFIG?.API_URL
+  ? (window as any).OKTO_PULSE_CONFIG.API_URL.replace('/api/v1', '')
+  : (typeof import.meta.env.VITE_API_URL !== 'undefined' && import.meta.env.VITE_API_URL !== '/api/v1'
+      ? import.meta.env.VITE_API_URL.replace('/api/v1', '')
+      : `http://127.0.0.1:8100`);
+import { X, ChevronRight, Rocket, Lightbulb, FileText, LayoutList, Bug, BarChart3, BookOpen, Shield, Users, Bot, GitBranch, Settings, CheckCircle, ListChecks, Network, Play, RotateCcw, SkipForward, Undo2 } from 'lucide-react';
+import { MarkdownContent } from '@/components/shared/MarkdownContent';
+import { useOptionalGuidedHelp, type GuidedHelpSurface, type GuidedHelpTourProgressStatus } from '@/components/guided-help';
+import pulseIcon from '@/assets/pulse-icon.svg';
+import { trapDialogTab } from '@/hooks/useDialogFocusTrap';
+import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import type { HelpSectionId } from './contextualHelp';
+import { specValidationHelp } from '@/components/specs/validationHelp';
+import { coverageHelp } from '@/components/specs/coverageHelp';
+import { deliveryProgressHelp } from '@/components/code-traceability/deliveryProgressHelp';
+import { deliverySummaryHelp } from '@/components/code-traceability/deliverySummaryHelp';
+import { taskRequirementHelp } from '@/components/code-traceability/taskRequirementHelp';
+
+interface HelpPanelProps {
+  onClose: () => void;
+  initialSectionId?: HelpSectionId;
+}
+
+const isEcosystem = typeof __AUTH_MODE__ !== 'undefined' && __AUTH_MODE__ === 'clerk';
+
+interface Section {
+  id: HelpSectionId;
+  title: string;
+  icon: ReactNode;
+  content: string;
+}
+
+const surfaceLabels: Record<GuidedHelpSurface, string> = {
+  board: 'Board',
+  specs: 'Specs',
+  tasks: 'Tasks',
+  kg: 'Knowledge Graph',
+  metrics: 'Metrics',
+  agents: 'Agents',
+  help: 'Help',
+};
+
+const statusLabels: Record<GuidedHelpTourProgressStatus, string> = {
+  not_started: 'Not started',
+  in_progress: 'In progress',
+  completed: 'Completed',
+  skipped: 'Skipped',
+};
+
+const statusClasses: Record<GuidedHelpTourProgressStatus, string> = {
+  not_started: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
+  in_progress: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+  completed: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
+  skipped: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+};
+
+function GuidedToursContent() {
+  const guidedHelp = useOptionalGuidedHelp();
+
+  if (!guidedHelp) {
+    return (
+      <section className="rounded-lg border border-gray-200 dark:border-gray-700 p-4">
+        <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+          Guided Tours
+        </h4>
+        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Tours are unavailable outside the guided help provider.
+        </p>
+      </section>
+    );
+  }
+
+  const completedCount = guidedHelp.summaries.filter((summary) => summary.status === 'completed').length;
+  const skippedCount = guidedHelp.summaries.filter((summary) => summary.status === 'skipped').length;
+
+  return (
+    <section className="space-y-4" data-tour-id="help.guided_tours" data-testid="guided-tours-panel">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+            Guided Tours
+          </h4>
+          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            {completedCount} completed · {skippedCount} skipped · {guidedHelp.summaries.length} total
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={guidedHelp.resetAllTours}
+            data-testid="guided-tours-reset-all"
+            className="btn btn-secondary inline-flex items-center gap-1.5 text-xs"
+          >
+            <RotateCcw size={14} />
+            Restart all
+          </button>
+          {guidedHelp.skippedAll ? (
+            <button
+              type="button"
+              onClick={guidedHelp.undoSkipAll}
+              data-testid="guided-tours-undo-skip-all"
+              className="btn btn-secondary inline-flex items-center gap-1.5 text-xs"
+            >
+              <Undo2 size={14} />
+              Undo Skip all
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={guidedHelp.skipAll}
+              data-testid="guided-tours-skip-all"
+              className="btn btn-secondary inline-flex items-center gap-1.5 text-xs"
+            >
+              <SkipForward size={14} />
+              Skip all tours
+            </button>
+          )}
+        </div>
+      </div>
+
+      {guidedHelp.skippedAll && (
+        <div
+          className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"
+          role="status"
+        >
+          Skip all is active. Undo it to start or replay tours again.
+        </div>
+      )}
+
+      <div className="space-y-2">
+        {guidedHelp.summaries.map((summary) => {
+          const primaryLabel =
+            summary.status === 'not_started' || summary.versionChanged ? 'Start' : 'Replay';
+          const primaryAction =
+            summary.status === 'not_started' || summary.versionChanged
+              ? guidedHelp.startTour
+              : guidedHelp.replayTour;
+
+          return (
+            <article
+              key={summary.tourId}
+              data-testid={`guided-tour-row-${summary.tourId}`}
+              className="rounded-lg border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-900/40"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h5 className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                      {summary.title}
+                    </h5>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${statusClasses[summary.status]}`}>
+                      {statusLabels[summary.status]}
+                    </span>
+                    {summary.versionChanged && (
+                      <span className="rounded-full bg-cyan-100 px-2 py-0.5 text-[10px] font-medium text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300">
+                        Updated
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    {surfaceLabels[summary.surface]} · {summary.completedSteps} completed ·{' '}
+                    {summary.skippedSteps} skipped · {summary.viewedSteps} viewed ·{' '}
+                    {summary.totalSteps} steps
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => primaryAction(summary.tourId)}
+                    disabled={guidedHelp.skippedAll}
+                    data-testid={`guided-tour-action-${summary.tourId}`}
+                    className="btn btn-primary inline-flex items-center gap-1.5 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <Play size={13} />
+                    {primaryLabel}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => guidedHelp.resetTour(summary.tourId)}
+                    data-testid={`guided-tour-reset-${summary.tourId}`}
+                    className="btn btn-secondary inline-flex items-center gap-1.5 text-xs"
+                  >
+                    <RotateCcw size={13} />
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function getSections(): Section[] {
+  const sections: Section[] = [
+    {
+      id: 'guided-tours',
+      title: 'Guided Tours',
+      icon: <CheckCircle size={16} />,
+      content: '',
+    },
+    {
+      id: 'quickstart',
+      title: 'Quickstart',
+      icon: <Rocket size={16} />,
+      content: isEcosystem ? `
+## Welcome to Okto Pulse (Ecosystem)
+
+Okto Pulse is a **spec-driven project management tool** designed for AI-assisted software development. It guides you from raw ideas to shipped code through a structured pipeline:
+
+**Ideation** → **Refinement** → **Spec** → **Tasks**
+
+### Get started
+
+#### Step 1 — Create a board
+
+Click **"+ New Dashboard"** in the sidebar or menu. A board is your project workspace where ideations, specs, and tasks live.
+
+#### Step 2 — Create an agent and connect it via MCP
+
+This is the most important step. AI agents (Claude Code, Cursor, Windsurf, etc.) interact with your board through the **MCP protocol**. Without an agent connected, you won't get the full AI-assisted experience.
+
+1. Open the **Menu** (☰) → **Agents**
+2. In the **"My Agents"** tab, fill in the agent name (e.g. "Claude Code") and click **Create**
+3. The system generates an **API Key** (starts with \`dash_\`) — **copy it immediately**, it's only shown once
+4. Switch to the **"Board Access"** tab
+5. Select your agent from the dropdown and click **Grant Access** to link it to the current board
+6. Back in "My Agents", click the **MCP config** button and choose your tool format (Claude Code, Cursor, VS Code, Windsurf, etc.)
+7. Copy the generated config into your tool's MCP configuration file
+
+**Example \`.mcp.json\` for Claude Code / Claude Desktop:**
+
+\`\`\`json
+{
+  "mcpServers": {
+    "okto-pulse": {
+      "url": "${MCP_URL_EXAMPLE}"
+    }
+  }
+}
+\`\`\`
+
+> **Important:** The agent must have board access to interact with it. One agent can access multiple boards.
+
+#### Step 3 — Create your first ideation
+
+Go to the **Ideations** tab and describe your idea. The AI agent can now help you evaluate, refine, and spec it out through MCP tools.
+
+#### Step 4 — Let the pipeline guide you
+
+Evaluate the ideation → refine if needed → write a spec with acceptance criteria and test scenarios → break it into task cards on the Kanban board.
+
+### Multi-user collaboration
+
+You can **share boards** with other team members:
+- Click **Share** in the menu to invite collaborators
+- Each member sees the same board in real-time
+- Activity logs track who did what and when
+- Each team member can have their own agents connected
+
+### The pipeline at a glance
+
+| Stage | Purpose | Key actions |
+|-------|---------|-------------|
+| **Ideation** | Capture the idea | Write, ask questions, evaluate complexity |
+| **Refinement** | Deepen analysis (medium/large ideas) | Break down scope, add knowledge, make decisions |
+| **Spec** | Define what to build | Acceptance criteria, test scenarios, business rules, API contracts |
+| **Tasks** | Build it | Kanban cards, dependencies, conclusions, bug tracking |
+
+> **Tip:** Each stage has a Q&A system — use it to clarify doubts and document decisions before moving forward.
+` : `
+## Welcome to Pulse Lite
+
+Pulse Lite is a **local project management tool** based on Okto Pulse. Work moves through:
+
+**Stories** → **Ideations** → **Refinements** → **Specs** → **Tasks**
+
+### Get started
+
+#### Step 1 — Start a local workspace
+
+\`\`\`bash
+pulse-lite serve --home ./pulse-lite-data
+\`\`\`
+
+Open \`${WEB_URL}\` in your browser. The server initializes an empty home
+and runs the API, UI and MCP listener together. The default home is
+\`~/.pulse-lite\`. Run \`pulse-lite init --home ./pulse-lite-data\` to
+initialize a new home offline.
+
+#### Step 2 — Connect your AI tool via MCP
+
+Open **Menu** (☰) → **Agents** to create an agent, copy its reveal-once API
+key, grant it board access and copy the **MCP config** for your AI tool.
+
+- **Claude Code** — use \`.mcp.json\` in the project root
+- **Claude Desktop** — add the config in MCP server settings
+- **Cursor** — add the config in Cursor's MCP preferences
+- **VS Code (Copilot)** — add the config to \`.vscode/mcp.json\`
+- **Windsurf / Cline** — use \`.mcp.json\` in the project root
+
+\`\`\`json
+{
+  "mcpServers": {
+    "okto-pulse": {
+      "url": "${MCP_URL_EXAMPLE}"
+    }
+  }
+}
+\`\`\`
+
+#### Step 3 — Create your first ideation
+
+Go to **Ideations** and describe your idea. An agent can use \`pulse_discovery_save\`
+to capture it, \`pulse_spec_save\` to write a specification and \`pulse_card_save\`
+for Tasks and \`pulse_scenario_save\` for tests in the Spec.
+
+#### Step 4 — Follow the active gates
+
+Use \`pulse_next\` for active gates, pending work and next actions. Use
+\`pulse_report_progress\` to report criterion and scenario results. Review
+and feedback can be recorded alongside the configured gates.
+
+### Managing agents
+
+Open **Menu** (☰) → **Agents** to manage credentials and board access:
+- **My Agents** — create agents, copy reveal-once API keys, regenerate keys or delete agents
+- **Board Access** — grant or revoke access to the current board
+
+### Custom ports
+
+\`\`\`bash
+pulse-lite serve --api-port 9000 --mcp-port 9001
+\`\`\`
+
+Update the MCP URL in your tool configuration when you change the MCP port.
+
+### The pipeline at a glance
+
+| Stage | Purpose | Key actions |
+|-------|---------|-------------|
+| **Ideation** | Capture the idea | Write, ask questions, evaluate complexity |
+| **Refinement** | Deepen analysis (medium/large ideas) | Break down scope, add knowledge, make decisions |
+| **Spec** | Define what to build | Acceptance criteria, test scenarios, business rules, API contracts |
+| **Tasks** | Build it | Kanban cards, dependencies, conclusions, bug tracking |
+
+> **Tip:** Each stage has a Q&A system — use it to clarify doubts and document decisions before moving forward.
+`,
+    },
+    {
+      id: 'agents',
+      title: 'Agents & MCP',
+      icon: <Bot size={16} />,
+      content: isEcosystem ? `
+## Agents & MCP — Connect AI tools to your board
+
+Agents are the bridge between AI tools (Claude Code, Cursor, Windsurf, etc.) and your Okto Pulse boards. Each agent has its own identity, API key, and board access permissions.
+
+### How it works
+
+\`\`\`
+Your AI Tool (Claude Code, Cursor, etc.)
+    ↓ MCP protocol
+Okto Pulse MCP Server (port ${MCP_PORT})
+    ↓ API key authentication
+Agent identity resolved → board access checked
+    ↓
+119+ tools available (create cards, move specs, add comments, etc.)
+\`\`\`
+
+### Creating an agent
+
+1. Open **Menu** (☰) → **Agents**
+2. In the **"My Agents"** tab, enter:
+   - **Name** — e.g. "Claude Code", "Cursor Agent", "CI Bot"
+   - **Description** — optional, what this agent does
+   - **Objective** — optional, the agent's primary goal
+3. Click **Create**
+4. **Copy the API key immediately** — it starts with \`dash_\` and is only shown once
+
+### Granting board access
+
+An agent needs explicit access to each board it should interact with:
+
+1. Open **Menu** (☰) → **Agents** → **"Board Access"** tab
+2. Select an agent from the dropdown (only agents without access are shown)
+3. Click **Grant Access**
+
+To revoke access, click **Revoke** next to the agent in the same tab.
+
+> One agent can access multiple boards. One board can have multiple agents.
+
+### Configuring your AI tool
+
+Click the **MCP config** button next to your agent to get a pre-formatted config snippet. Supported formats:
+
+| Tool | Config location |
+|------|----------------|
+| **Claude Code** | \`.mcp.json\` in project root (auto-detected) |
+| **Claude Desktop** | Claude Desktop settings → MCP servers |
+| **Cursor** | Cursor preferences → MCP settings |
+| **VS Code** | \`.vscode/mcp.json\` |
+| **Windsurf** | \`.mcp.json\` in project root |
+| **Cline** | Cline settings → MCP servers |
+
+**Example \`.mcp.json\`:**
+
+\`\`\`json
+{
+  "mcpServers": {
+    "okto-pulse": {
+      "url": "${MCP_URL_EXAMPLE}"
+    }
+  }
+}
+\`\`\`
+
+### API key management
+
+- **Regenerate key** — If a key is compromised, click **Regenerate** in the Agents panel. The old key stops working immediately.
+- **Key format** — Always starts with \`dash_\` followed by 48 hex characters
+- **Storage** — Keys are hashed (SHA256) in the database. Okto Pulse cannot recover a lost key — regenerate instead.
+
+### Agent activity tracking
+
+Every action taken by an agent is logged in the activity feed:
+- Which agent performed the action
+- What changed (card moved, comment added, etc.)
+- When it happened
+
+View activity in **Analytics** or the board's activity log.
+
+### Multiple agents per board
+
+A common setup is to have different agents for different purposes:
+- **Development agent** — Creates cards, moves tasks, adds conclusions
+- **Review agent** — Reviews specs, asks questions, adds comments
+- **CI/CD agent** — Reports test results, creates bug cards
+` : `
+## Agents & MCP — Connect AI tools to your board
+
+Agents are the bridge between AI tools (Claude Code, Cursor, Windsurf, etc.) and your Pulse Lite boards.
+
+### How it works
+
+\`\`\`
+Your AI Tool (Claude Code, Cursor, etc.)
+    ↓ MCP protocol
+Pulse Lite MCP Server (default port ${MCP_PORT})
+    ↓ API key authentication
+Agent identity resolved → board access checked
+    ↓
+20 tools for reading, authoring and progressing work
+\`\`\`
+
+### Local setup
+
+Start with \`pulse-lite://guides/bootstrap\`. The eight guides describe the
+workflow, project context, knowledge and recovery. Read a guide by URI or
+through \`pulse_read\` with \`target_type: "resource"\` and its URI as
+\`target_id\`. Use the board ID in board-scoped calls.
+
+### Connecting your AI tool
+
+Select a format in Agents and copy the generated connection config.
+
+| Tool | How to connect |
+|------|---------------|
+| **Claude Code** | Auto-detects \`.mcp.json\` in project root — just start Claude Code |
+| **Claude Desktop** | Copy the config to Claude Desktop settings → MCP servers |
+| **Cursor** | Add the MCP URL to Cursor preferences → MCP settings |
+| **VS Code** | Copy to \`.vscode/mcp.json\` |
+| **Windsurf / Cline** | Auto-detects \`.mcp.json\` in project root |
+
+**The \`.mcp.json\` file looks like this:**
+
+\`\`\`json
+{
+  "mcpServers": {
+    "okto-pulse": {
+      "url": "${MCP_URL_EXAMPLE}"
+    }
+  }
+}
+\`\`\`
+
+### Creating additional agents
+
+You can create more agents beyond the default one:
+
+1. Open **Menu** (☰) → **Agents**
+2. In the **"My Agents"** tab, enter a name and click **Create**
+3. **Copy the API key immediately** — it's only shown once
+4. Switch to **"Board Access"** tab and grant the new agent access to your board
+
+### Managing board access
+
+In **Menu** (☰) → **Agents** → **"Board Access"** tab:
+- See which agents have access to the current board
+- **Grant Access** — select an agent from the dropdown
+- **Revoke** — remove an agent's access
+
+Every assigned agent can perform the same workflow operations within that board.
+The board's settings govern its workflow gates.
+
+### API key management
+
+- **Reveal key** — New and regenerated keys are shown once in the Agents panel
+- **Regenerate key** — If compromised, click **Regenerate**. The old key stops working immediately.
+- **Lost key** — Keys are hashed in the database. If lost, regenerate a new one.
+
+### Running on custom ports
+
+If you changed the MCP port:
+
+\`\`\`bash
+pulse-lite serve --mcp-port 9001
+\`\`\`
+
+Update your AI tool's MCP URL to use the new port.
+
+### Troubleshooting
+
+- **"Connection refused"** — Make sure \`pulse-lite serve\` is running
+- **"Unauthorized"** — Check the key in your AI tool against the one revealed by the Agents panel
+- **"No board access"** — Grant the agent access in Menu → Agents → Board Access
+- **Tools not appearing** — Restart your AI tool after adding the MCP config
+`,
+    },
+    {
+      id: 'ideations',
+      title: 'Ideations',
+      icon: <Lightbulb size={16} />,
+      content: `
+## Ideations — Capture ideas before building
+
+An ideation is the starting point. It answers: *"What do we want to do and why?"*
+
+### Creating an ideation
+
+Click **"+ New Ideation"** in the Ideations tab and fill in:
+- **Title** — Short description of the idea
+- **Description** — Full explanation of the problem and proposed solution
+- **Context** — Background info, user needs, market context
+
+### Ideation lifecycle
+
+**Draft → Evaluate → Done**
+
+- **Draft** is where you write and revise the idea.
+- **Evaluate** is where you assess ambiguity, complexity and feasibility.
+- **Done** records the finished evaluation and its complexity.
+
+Return to Draft for material changes or cancel unfinished Ideations with a reason.
+
+### Ideation evaluation
+
+In **Evaluate**, record Domains, Dependencies, and Ambiguity together.
+Add pinpoint findings for remaining ambiguity. The evaluation and findings
+are available even when the Board's ambiguity gate is off. When enabled,
+the gate uses that same Ambiguity score and the Board's maximum to allow Done.
+Other lifecycle states show the recorded results and their history.
+
+### Complexity and what comes next
+
+| Complexity | Next step |
+|-----------|-----------|
+| **Small** | Skip refinement → create a Spec directly |
+| **Medium / Large** | Create a Refinement first to break down the scope |
+
+### Q&A and Choice Boards
+
+Record each decision as a multiple-choice Q&A. Mark one recommended option and enable a free-form observation so the answer can include additional context.
+
+**Choice questions** let you present multiple options (single or multi-select) for the team or AI agent to vote on. Responses are tracked with responder info and timestamps. You can also allow free-text responses alongside predefined choices.
+
+### Snapshots and History
+
+When an ideation moves to "done", an immutable **snapshot** is captured. This preserves the exact state for future reference.
+
+The **History** tab shows a full change log with field-level diffs — who changed what and when. This lets you trace every decision back to its origin.
+
+### Deriving specs and refinements
+
+From a "done" ideation, click **"Derive Spec/Refinement"**:
+- **Small ideas** → derive a Spec directly
+- **Medium/large ideas** → derive a Refinement first, then specs from the refinement
+`,
+    },
+    {
+      id: 'refinements',
+      title: 'Refinements',
+      icon: <FileText size={16} />,
+      content: `
+## Refinements — Deepen medium/large ideas
+
+A refinement takes a "done" ideation and breaks it into detailed analysis: scope decisions, knowledge bases, and architecture considerations.
+
+### When to use refinements
+
+- The ideation was evaluated as **medium** or **large** complexity
+- The scope is too broad for a single spec
+- You need to make architectural decisions before specifying
+
+### Creating a refinement
+
+From a "done" ideation, click **"Derive Spec/Refinement"**. Choose Refinement for medium/large ideas.
+
+### Refinement lifecycle
+
+**Draft → Evaluate → Done**
+
+- **Draft** — Define scope and decisions.
+- **Evaluate** — Assess the current Refinement and answer outstanding questions.
+- **Done** — The finalized Refinement is ready to derive Specs.
+
+Return to Draft for revisions or cancel an unfinished Refinement.
+
+### Ambiguity assessment lifecycle
+
+Record an ambiguity assessment in **Evaluate**. If the Board enables the gate,
+the current score must meet its threshold before Done. The assessment and
+findings remain available regardless of the gate setting.
+
+### Key features
+
+- **Description & Analysis** — Detailed breakdown of the problem space
+- **In-scope / Out-of-scope** — Explicitly define boundaries to prevent scope creep
+- **Decisions** — Document key technical or product decisions with rationale
+- **Knowledge Base** — Attach reference documents, technical notes, or research
+- **Q&A** — Same question system as ideations, with choice questions
+- **Snapshots** — Immutable versions captured at key milestones
+- **History** — Full change log with field-level diffs
+
+### From refinement to spec
+
+When a refinement is "done", you can derive one or more Specs from it. Each spec inherits context from the refinement. You can also derive specs directly from the refinement modal.
+`,
+    },
+    {
+      id: 'code-traceability',
+      title: 'Code Traceability',
+      icon: <GitBranch size={16} />,
+      content: `
+## Code Traceability — Preserve what the agent learned about the code
+
+Code Traceability keeps repository findings connected to the product entities
+that depend on them. **Agent-mediated:** Pulse stores and presents the accepted
+records, but it does **not** access, clone, scan, or resolve source code. An
+authenticated external agent checks access and capabilities in its own
+environment and then submits an **accessible**, **partial**, or **unavailable**
+attestation.
+
+### Code Evidence in a Refinement
+
+The **Code Evidence** tab lists immutable observations captured during a
+Refinement investigation. Each item explains the finding in human terms and
+may identify the relevant file, symbol, and line range. Its accepted receipt
+records the source state the agent actually observed.
+
+Evidence is immutable so later work can distinguish the original observation
+from a newer source state. Human governance can revoke an item, but cannot
+silently rewrite the attestation.
+
+### Why a Spec uses a Code Evidence Matrix
+
+A Spec does not create a second copy of the parent Refinement evidence. Its
+**Code Evidence Matrix** shows how inherited Code Evidence supports the Spec's
+structured requirements, acceptance criteria, rules, contracts, decisions,
+and test scenarios. Each evidence row must either be linked to the applicable
+Spec entities or receive an explicit disposition explaining why it does not
+apply.
+
+In short: **Code Evidence** is the observation; the **Code Evidence Matrix** is
+the coverage view that connects that observation to the Spec.
+
+The matrix reports **Covered**, **Pending**, **Skipped**, **No evidence**, or
+**Incomplete** in the Spec tab. Incomplete means the authoritative gate
+projection could not be evaluated in full and requires technical remediation;
+skip does not resolve it. A user with permission may enable **Skip Code
+Evidence coverage** while the Spec is in Draft. This is a deliberate exception
+for evidence rows that still lack a link or disposition. It does not alter the
+underlying Evidence or receipt status, nor waive any independently applicable
+ownership or technical check.
+
+### Technical anchors in Tasks
+
+Task **Implementation Targets** are technical anchors: mutable implementation
+intent such as the file or symbol expected to change. Before implementation,
+the external agent runs a target-bound preflight and resolves each target
+against that source state. After implementation, the agent runs a fresh
+result-state preflight and records the execution disposition: touched,
+not touched, replaced, created, deleted, or superseded.
+
+### Currentness and enforcement
+
+Currentness is evaluated against the source receipt and the entity version.
+When either moves, the earlier evidence remains visible as history but may no
+longer authorize the current lifecycle transition.
+
+Pulse cannot detect source changes until an agent submits a newer preflight
+receipt. This is why currentness describes the latest agent-attested source
+state, rather than continuous repository monitoring.
+
+- **Advisory** reports missing or outdated traceability without blocking the
+  transition. The missing trail may still force the repository investigation
+  to be repeated after source or entity drift.
+- **Blocking** prevents applicable transitions until the configured Code
+  Evidence, technical-anchor, and attestation requirements are satisfied.
+
+Use **Submission guide** in the Code Evidence or Implementation Targets view
+when you need the exact agent workflow and MCP operations.
+`,
+    },
+    {
+      id: 'specs',
+      title: 'Specs',
+      icon: <FileText size={16} />,
+      content: `
+## Specs — Define exactly what to build
+
+A spec is the **blueprint for implementation**. It contains everything needed to write code: acceptance criteria, test scenarios, business rules, API contracts, mockups, and functional requirements.
+
+### Creating a spec
+
+Specs are derived from "done" ideations (small) or "done" refinements (medium/large). Click **"Derive Spec"** from the source entity.
+
+### Spec lifecycle
+
+Draft → In Progress → Done. While in Draft, use **Validation → Check pending work** and resolve anything blocking start. When validation passes, start the Spec. A Spec may also be cancelled.
+
+### Spec tabs
+
+| Tab | Purpose |
+|-----|---------|
+| **Details** | Title, description, context (supports Markdown + Mermaid diagrams), functional & technical requirements, acceptance criteria |
+| **Test Scenarios** | Given/When/Then format with types (unit, integration, e2e, manual, negative), status tracking, task linking, **EvidenceBadge** (✓/?) for scenarios in \`automated/passed/failed\` — use **negative** for invalid, forbidden, or denial paths that the product must reject; see Test Evidence Gate in Governance |
+| **Business Rules** | When/Then format for domain logic, linked to functional requirements |
+| **API Contracts** | Endpoint definitions — method, path, request body, success/error responses |
+| **Technical Reqs** | Technical constraints and implementation details, linked to task cards |
+| **Mockups** | HTML/Tailwind screen mockups with types (page, modal, drawer, popover, panel) and design annotations |
+| **Architecture** | Global description, entities, interfaces/contracts and editable Mermaid diagrams |
+| **Knowledge Base** | Attach reference documents, technical notes, research, or file content |
+| **Q&A** | Text questions, choice boards (single/multi-select), free-text responses |
+| **Cards** | View all derived task cards, link/unlink cards |
+| **History** | Full change log with field-level diffs |
+
+### Negative scenario outcomes
+
+\`negative\` describes an **expected failure path**, not a test that is expected to fail. For a negative scenario, \`passed\` means the expected error/status **and the expected invariants** occurred; \`failed\` means the observed behavior diverged from those expectations.
+
+### Coverage governance
+
+The system enforces traceability:
+- **Test scenarios** must cover all acceptance criteria
+- **Business rules** must cover all functional requirements (if enabled)
+- **API contracts** must be covered by tasks (if enabled)
+- **Technical requirements** must link to task cards (if enabled)
+
+These checks can be bypassed per-spec (\`skip_test_coverage\`, \`skip_rules_coverage\`, \`skip_trs_coverage\`, \`skip_contract_coverage\`) or globally in board Settings.
+
+### Validate a Spec
+
+Open **Validation** and select **Check pending work**. Review whether the Tasks and the expected test results cover the behavior. Record any findings with the affected item and the correction. The report includes all required checks for the current edition.
+
+### Export
+
+Specs can be exported as **Markdown** for external documentation or sharing.
+`,
+    },
+    {
+      id: 'spec-validation',
+      title: 'Spec validation',
+      icon: <CheckCircle size={16} />,
+      content: specValidationHelp,
+    },
+    {
+      id: 'spec-coverage',
+      title: 'Spec coverage',
+      icon: <GitBranch size={16} />,
+      content: coverageHelp,
+    },
+    {
+      id: 'delivery-progress',
+      title: 'Task progress',
+      icon: <LayoutList size={16} />,
+      content: deliveryProgressHelp,
+    },
+    {
+      id: 'delivery-status',
+      title: 'Delivery status',
+      icon: <LayoutList size={16} />,
+      content: deliverySummaryHelp,
+    },
+    {
+      id: 'task-requirements',
+      title: 'Task requirements',
+      icon: <ListChecks size={16} />,
+      content: taskRequirementHelp,
+    },
+    {
+      id: 'choice-questions',
+      title: 'Questions and recommendations',
+      icon: <ListChecks size={16} />,
+      content: `
+## Questions and recommendations
+
+Choice questions on Ideations, Refinements, Specs and Tasks show each option's label and any recorded tradeoff. **Recommended** identifies the option suggested by the author; its explanation helps you compare the choices.
+
+A recommendation does not select, answer or approve anything. Choose an option yourself, add a comment when available, then submit. Single-choice questions accept one option; multiple-choice questions accept several. Saved answers remain distinct from recommendations.
+
+The same recommendation and explanation appear before answering, while choosing, and when reviewing the saved answer. Older questions without recommendation metadata remain readable and do not receive an inferred recommendation.
+
+Use **How recommendations work** in the question area to return here. Use Tab to reach an answer option, then Enter or Space to choose it. Product labels are in English; authored questions, answers and notes keep their original language.
+
+Story status is separate from Q&A: **Draft** can move to **Triage** or **Ready**; **Triage** can move to **Draft** or **Ready**; **Ready** can return to **Triage**. The header shows the last saved status. **Converted** is set by the native ideation conversion/linking workflow and is never a manual choice. A failed save leaves the last confirmed status visible and shows an error.
+`,
+    },
+    {
+      id: 'tasks',
+      title: 'Tasks (Kanban)',
+      icon: <LayoutList size={16} />,
+      content: `
+## Tasks — The Kanban board
+
+Tasks are the work items that implement a spec. They live on a Kanban board with drag-and-drop columns.
+
+### Creating tasks
+
+Tasks are created within a spec context. Each task links back to its parent spec, ensuring traceability from idea to implementation.
+
+### Task lifecycle (columns)
+
+\`not_started\` → \`in_progress\` → \`validation\` → \`done\`
+
+If a governed completion decision fails for a normal Task or Bug, Pulse moves it from \`validation\` to **\`rejected\`**. Rejected means **rework is required**, not that the card is waiting for another evaluator. Its only manual exit is \`rejected\` → \`in_progress\`; after rework, a new execution report and Current technical traceability are required before returning to \`validation\`.
+
+Rejected is consequence-only: cards cannot be created, manually moved, or dragged into it.
+
+Additional statuses: \`on_hold\`, \`cancelled\`
+
+### Card types
+
+| Type | Purpose | Validation gate |
+|------|---------|-----------------|
+| **Normal** | Regular implementation task | Subject to Task Validation Gate when enabled |
+| **Bug** | Defect tracking (see Bug Tracking section) | Subject to gate; additional test-first workflow |
+Define tests as scenarios in the Spec. Each scenario describes the expected result and keeps its execution history. Tasks surface the scenarios that verify their criteria.
+
+### Task detail tabs
+
+| Tab | Purpose |
+|-----|---------|
+| **Details** | Title, description, status, priority, assignee, labels |
+| **Tests** | Linked test scenarios from the parent spec, coverage display |
+| **Mockups** | UI mockups from the parent spec for reference |
+| **Architecture** | Architecture snapshots copied from the parent spec, with local single-user editing and re-sync |
+| **Knowledge** | Attached knowledge base content |
+| **Conclusion** | Completion summary (see below) |
+| **Validations** | Validation history with scores |
+| **Q&A** | Questions and answers about the task |
+| **Comments** | Discussion thread with choice boards |
+| **Activity** | Full activity log with timestamps and actor info |
+
+### Task conclusions
+
+Before a task moves to **done**, a **conclusion** is required:
+- **What was done** — Summary of the work performed
+- **Changes / files modified** — What was changed
+- **Decisions made** — Any decisions taken during implementation
+- **Test results** — Outcome of testing
+- **Follow-ups** — Items that need further attention
+- **Completeness %** (0–100) — How complete is the implementation
+- **Drift score** (0–100) — How much did the implementation deviate from the plan
+
+### Task Validation Gate
+
+When the board has \`require_task_validation\` enabled, tasks pass through a **validation** column before done. An evaluator (human or AI) scores the task on:
+
+| Metric | Default threshold |
+|--------|------------------|
+| **Confidence** (0–100) | ≥ 70% |
+| **Completeness** (0–100) | ≥ 80% |
+| **Drift** (0–100) | ≤ 50% |
+
+If the task **passes** all thresholds → moves to \`done\`. If it **fails** → moves to \`rejected\` with the failed evaluation preserved as the current rework feedback. The executor reads that feedback, explicitly moves the card to \`in_progress\`, records a new execution attempt, and only then hands it back to \`validation\`. Thresholds are configurable per board in Settings.
+
+### Dependencies
+
+Tasks can have dependencies on other tasks:
+- Add a dependency via the task detail panel
+- A task **cannot be moved forward** if its dependencies are not yet done
+- Circular dependencies are automatically rejected
+
+### Priority levels
+
+\`critical\` > \`very_high\` > \`high\` > \`medium\` > \`low\` > \`none\`
+
+### Labels and attachments
+
+- **Labels** — Free-form tags to categorize tasks (e.g., "frontend", "database", "auth")
+- **Attachments** — Upload files directly to a task card
+
+### Export
+
+Tasks can be exported as **Markdown** for documentation or sharing.
+
+### Archiving
+
+Done or cancelled tasks can be archived to keep the board clean. Archived tasks can be restored at any time. Use the **"Show archived"** toggle to view them.
+`,
+    },
+    {
+      id: 'bugs',
+      title: 'Bug tracking',
+      icon: <Bug size={16} />,
+      content: `
+## Bug cards — Track and fix defects
+
+Bug cards are a special type of task card (\`card_type=bug\`) for defects discovered during or after implementation.
+
+### When to create bugs
+
+- A completed task doesn't work as expected
+- A test scenario fails after code changes
+- You discover a regression in existing functionality
+
+> **Important:** Always register bugs — never fix them silently. Untracked bugs mean unmeasured quality.
+
+### Creating a bug card
+
+Bug cards require:
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| \`card_type\` | Yes | Must be \`"bug"\` |
+| \`origin_task_id\` | Yes | The task where the bug was found |
+| \`severity\` | Yes | \`critical\`, \`major\`, or \`minor\` |
+| \`expected_behavior\` | Yes | What should happen |
+| \`observed_behavior\` | Yes | What actually happens |
+| \`steps_to_reproduce\` | No | How to reproduce |
+| \`action_plan\` | No | Proposed fix approach |
+
+The \`spec_id\` is auto-resolved from the origin task.
+
+### Bug workflow
+
+1. **Create** the Bug card and define its acceptance criteria for the correction.
+2. Link the original work with \`corrects\` and use or add a scenario that covers the failure case.
+3. Check the board's requirements and dependencies, then **move to \`in_progress\`**.
+4. Record the implementation and scenario results. Follow the board's validation and completion checks to **move to \`done\`**.
+
+### Severity levels
+
+| Level | Meaning |
+|-------|---------|
+| **Critical** | System down, data loss, security vulnerability |
+| **Major** | Core feature broken, significant UX impact |
+| **Minor** | Cosmetic, edge case, workaround exists |
+`,
+    },
+    {
+      id: 'analytics',
+      title: 'Analytics',
+      icon: <BarChart3 size={16} />,
+      content: `
+## Analytics — Track progress and quality
+
+The Analytics dashboard (accessible from the menu) provides metrics across your boards with three drill-down levels.
+
+### Dashboard levels
+
+| Level | What it shows |
+|-------|--------------|
+| **Overview** | System-wide metrics across all boards — pipeline funnel, velocity, quality |
+| **Board** | Per-board analytics — drill into a specific board's progress |
+| **Entity** | Deep-dive into a specific ideation, spec, refinement, or card |
+
+Click any board or entity in the overview to drill down. Breadcrumb navigation lets you go back.
+
+### Available metrics
+
+- **Pipeline funnel** — Ideations → Refinements → Specs → Tasks → Done
+- **Specs done** — Completion rate over time
+- **Bug rate** — Bugs per spec and per task
+- **Bug severity distribution** — Critical / Major / Minor breakdown
+- **Test coverage** — Acceptance criteria with linked test scenarios
+- **Rules coverage** — Functional requirements with linked business rules
+- **Triage time** — Time spent triaging a Bug
+- **Velocity** — Throughput and cycle time
+- **Validation gate metrics** — Spec and task validation pass/fail rates
+- **Agent performance** — Which agents are most active and effective
+- **Recorded scope progress** — Implementation and validation results for the board
+
+### Filtering
+
+Use the **date range filter** (default: last 30 days) to focus on a specific time period.
+
+### Export
+
+Analytics data can be exported as **CSV** at each level (overview, board, entity) for external reporting and analysis.
+`,
+    },
+    {
+      id: 'guidelines',
+      title: 'Guidelines',
+      icon: <BookOpen size={16} />,
+      content: `
+## Guidelines — Shared knowledge and standards
+
+Guidelines are reusable documents that define standards, patterns, and conventions for your project.
+
+### Types
+
+- **Board guidelines** — Specific to a single board
+- **Global guidelines** — Available across all boards and can be added to each
+  board through a reviewed impact step
+
+### Creating guidelines
+
+Open **Guidelines** from the menu. The tabs you can see depend on your capabilities:
+
+1. **Board Guidelines** — Review current board guidelines and create inline guidelines
+2. **Global Catalog** — Create immutable revisions, add guidelines to the
+   current board, and manage exact adopted revisions
+3. **Waivers** — Request and review governed exceptions when your role permits it
+
+Guideline prose supports **Markdown**, Mermaid diagrams, and tags. Both global
+and inline guidelines have immutable revision history; publishing a new
+revision never silently changes a board or a Global Default.
+
+### Use cases
+
+- Coding standards and conventions
+- Architecture patterns
+- Review checklists
+- Onboarding documentation
+- Decision records
+
+See **Policy Governance** to adopt a guideline revision on a board.
+`,
+    },
+    {
+      id: 'policy-governance',
+      title: 'Policy Governance',
+      icon: <Shield size={16} />,
+      content: `
+## Policy Governance — Semantic guidelines with auditable board behavior
+
+Guidelines provide context to people and agents through the revision selected for the board. Read effective guidelines from the Board context with \`pulse_read\`.
+
+### Revisions and semantic versions
+
+Published guideline revisions are immutable. Editing creates a successor and
+the author selects the semantic-version impact:
+
+- **Patch** — compatible wording or metadata correction
+- **Minor** — a compatible addition to the guideline
+- **Major** — an incompatible change to the guideline's meaning
+
+The current head is fenced against concurrent edits, and the server rejects a
+selected bump below the minimum required by the change. Use **Retire** or
+**Supersede** instead of deleting governed history.
+
+### Context
+
+Use guideline text to describe the desired practices and constraints. Configure assessment thresholds for Specs in Board Settings.
+
+### Add to board, review impact and adopt
+
+Boards and Global Defaults pin an exact revision. A newer head is visible as an
+update, but is never adopted automatically.
+
+1. Select **Add to board** (or **Configure for this board** for an existing
+   binding).
+2. Review the pinned revision and the impact preview.
+3. Generate a fresh preview if the revision or binding changed, then confirm.
+
+**Remove from board** stops future application while preserving revision, binding,
+Activity and KG lineage. The import preview shows which guideline revisions will be added.
+
+### Archived assessments
+
+Past assessments, waivers and revision history remain available for audit.
+Current evaluations use the entity's native assessment and validation checks.
+
+`,
+    },
+    {
+      id: 'semantic-guideline-metrics',
+      title: 'Semantic guideline metrics',
+      icon: <ListChecks size={16} />,
+      content: `
+## Assessment criteria and guidelines
+
+Guidelines supply practice and design context. Configure Spec thresholds in **Board Settings → Spec Validation**. Use **Check pending work** to inspect findings and scores for the current Spec.
+
+`,
+    },
+    {
+      id: 'governance',
+      title: 'Governance & rules',
+      icon: <Shield size={16} />,
+      content: `
+## Governance — Quality gates enforced by the system
+
+Okto Pulse enforces a set of governance rules to maintain quality and traceability throughout the pipeline.
+
+### Spec validation
+
+Validate the current Spec before starting its Tasks. Use **Check pending work** to review coverage, execution prerequisites and findings in one report.
+
+### Spec → Done gates
+
+| Rule | What it checks |
+|------|---------------|
+| **Test coverage** | Every acceptance criterion has at least one test scenario |
+| **Rules coverage** | Every functional requirement has at least one business rule |
+| **Contract coverage** | Every API contract has a linked task |
+| **TR coverage** | Every technical requirement links to a task card |
+| **Tasks complete** | All linked tasks (non-bug) are done or cancelled |
+
+### Task Validation Gate (validation → done or rejected)
+
+When \`require_task_validation\` is enabled in board settings, tasks must pass through a validation column:
+
+| Metric | What it measures | Default |
+|--------|-----------------|---------|
+| **Confidence** | How confident the evaluator is in correctness | ≥ 70% |
+| **Completeness** | How complete is the implementation | ≥ 80% |
+| **Drift** | How much did it deviate from the plan | ≤ 50% |
+
+Pass → task moves to \`done\`. An admitted failed validation or governed completion blocker → normal Task/Bug moves to \`rejected\` with one current causal feedback record. Rejected cards are executor work: move only to \`in_progress\`, address the feedback, record a new execution report and Current traceability, then submit a fresh handoff to \`validation\`.
+
+### Task → In Progress gates
+
+| Rule | What it checks |
+|------|---------------|
+| **Test scenario coverage** | Applicable acceptance criteria have verification scenarios in the Spec |
+| **Business rules coverage** | Every functional requirement has at least one linked business rule |
+| **TR coverage** | Every technical requirement links to a task card |
+
+### Task → Done gates
+
+| Rule | What it checks |
+|------|---------------|
+| **Conclusion required** | A conclusion describing the work must be provided |
+
+### Bug → In Progress gates
+
+Bug starts follow the applicable board settings and work dependencies. Record
+the Bug's own criteria and link the original work with \`corrects\`. Save regression scenarios in the Spec and record their results during delivery.
+
+### Test Evidence Gate (NC-9)
+
+Marking a test scenario as \`automated\`, \`passed\`, or \`failed\` requires **proof of real execution** — preventing "test theater" where statuses are flipped without running anything.
+
+| Field | Required (one of) |
+|-------|-------------------|
+| \`test_file_path\` | path to the test file (e.g. \`tests/test_auth.py\`) |
+| \`test_function\` | function name (e.g. \`test_login_with_invalid_token\`) |
+| \`last_run_at\` | ISO timestamp of the last run |
+| \`output_snippet\` | up to 80 chars of test output |
+| \`test_run_id\` | CI run ID or external test runner reference |
+
+When evidence is present, an inline **EvidenceBadge** (✓ green) appears next to the status. Without evidence the badge is **? gray** and the gate blocks the transition unless \`skip_test_evidence_global\` is ON. When the skip flag is active, an app-wide amber banner reminds operators that the gate is bypassed.
+
+### Knowledge review during Spec validation
+
+The validation report shows known contradictions and possible supersessions with references to the prior decisions. Edit the Spec or record a resolution and rationale in the same validation form. The application projects accepted relations to the board graph.
+
+### Optional project resources
+
+Architecture diagrams, mockups, Knowledge Base entries and attachments are
+optional during evaluation, validation and completion. Attach them when
+they clarify the work. Resource information and lineage remain available
+through Ideation, Refinement, Spec and Card views.
+
+### Architecture Finding Done Gate
+
+When an architecture design review records **findings** against a spec, the spec cannot reach \`done\` until each finding is resolved or explicitly accepted. This keeps architecture review outcomes enforceable instead of advisory.
+
+### Spec review and planning validation
+
+Review requirements, rules, criteria, decisions and expected test results through **Check pending work**. Any blocking finding identifies a correction to make before starting.
+
+### Open Q&A badge
+
+Ideations, refinements, specs and cards show an **"N open Q&A"** badge while they have unanswered questions (\`answered_at\` not set). Answered Q&A inherited from a parent entity carries its answer timestamp, so it never counts as open.
+
+### Overrides
+
+All coverage checks can be bypassed:
+- **Per spec** — Toggle \`skip_test_coverage\`, \`skip_rules_coverage\`, \`skip_trs_coverage\`, or \`skip_contract_coverage\` on the spec
+- **Per board** — Toggle global overrides in **Board Settings** (menu)
+
+### Dependencies
+
+- A task cannot move forward if its dependencies are not done
+- Dependencies create a directed acyclic graph (circular dependencies are rejected)
+`,
+    },
+    {
+      id: 'knowledge-graph',
+      title: 'Knowledge Graph',
+      icon: <Network size={16} />,
+      content: `
+## Knowledge Graph — Structured project intelligence
+
+The Knowledge Graph (KG) projects project knowledge from Specs and Cards into a searchable, interactive graph. The source records remain authoritative; graph availability does not replace delivery evidence or governance gates.
+
+### Accessing the Knowledge Graph
+
+Click the **Knowledge Graph** tab in the main navigation. The KG page has four views, shown according to your permissions in the left panel:
+
+| View | Purpose |
+|------|---------|
+| **Graph** | Interactive visualization with pan/zoom, node filtering, and edge rendering |
+| **Audit Log** | History of all consolidation sessions — who added what and when |
+| **Privacy** | Delete Board KG data with the dedicated erasure permission |
+| **Global Discovery** | Cross-board semantic search by natural language query |
+
+Open **KG Health** from the main menu for component availability and aggregate diagnostics. Its observations do not authorize repair operations.
+
+### Node types (11)
+
+| Type | Icon | Description |
+|------|------|-------------|
+| **Decision** | ⚖️ | Architectural or product decisions |
+| **Criterion** | ✓ | Acceptance criteria or success conditions |
+| **Constraint** | 🚫 | Technical or business limitations |
+| **Assumption** | ❓ | Assumptions that may need validation |
+| **Requirement** | 📋 | Functional or technical requirements |
+| **Entity** | 🏷️ | Domain entities or concepts |
+| **APIContract** | 📡 | API endpoint definitions |
+| **TestScenario** | 🧪 | Test cases and verification steps |
+| **Bug** | 🐛 | Defects and their learnings |
+| **Learning** | 💡 | Lessons learned from bugs or incidents |
+| **Alternative** | ↔️ | Considered but not chosen alternatives |
+
+### Edge types (16)
+
+\`supersedes\` · \`contradicts\` · \`derives_from\` · \`relates_to\` · \`mentions\` · \`depends_on\` · \`violates\` · \`implements\` · \`tests\` · \`validates\` · \`precedes\` · \`supports\` · \`overlaps\` · \`belongs_to\` · \`originates_from\` · \`covered_by\`
+
+### How consolidation works
+
+Source changes feed automatic structural projection. Semantic consolidation records reviewed knowledge through its existing authorized workflow. A failed projection remains visible as unavailable or pending; it does not establish that delivery or verification succeeded.
+
+Each consolidation session creates an audit trail: nodes added, updated, superseded, and edges created.
+
+### Graph visualization
+
+The graph view uses **Sigma.js (WebGL)** with a ForceAtlas2 layout for smooth exploration of graphs with thousands of nodes:
+- **Nodes** are color-coded by type and sized by confidence/relevance
+- **Edges** are colored by relationship type (red = contradicts, purple = supersedes, gray = other)
+- **MiniMap** for overview navigation; pan/zoom stays fluid even on large boards
+- Type filters and search narrow the visible subgraph
+- Click a node to open the **Node Detail Panel** on the right
+
+### Node Detail Panel
+
+Clicking a node reveals:
+- Full content, justification, source artifact reference
+- Confidence score and validation status
+- **Find Similar** — Semantic search for related decisions
+- **Show History** — Supersedence chain showing what replaced what (Decision nodes)
+
+### KG Health
+
+The **KG Health** panel exposes runtime diagnostics:
+
+- **Overall state** — \`healthy\`, \`at_risk\`, or \`recovery_needed\`. **\`at_risk\` is a preventive warning** (scheduler debt, dead-letter backlog, unavailable telemetry) — it is *not* corruption. \`recovery_needed\` identifies an unavailable component; it does not authorize repair.
+- **Provider / model** — embedder backend (sentence-transformers or stub fallback)
+- **Schema version** — current graph schema and compatibility status
+- **Queue depth / dead letters** — pending consolidation entries and DLQ count
+- **\`tick_in_progress\`** — \`true\` when the global advisory lock \`kg_daily_tick\` is held
+- **Integrity** — aggregate projection health; unavailable telemetry never means that integrity has been verified
+
+### Component availability
+
+Health reports the component, reason and limitation. An unavailable Global Discovery cache can coexist with a healthy Board graph. Affected operations remain blocked by their integrity checks. Health offers no rebuild or quarantine restore control and no alternate repair command.
+
+### Delivery failures
+
+KG Health reports failed delivery separately from active queue depth. A technical failure remains visible and cannot be waived through cognitive consolidation. There is no public dead-letter inspector or redrive control.
+
+### Schema availability
+
+A schema incompatibility makes the affected graph operation unavailable. Health observations are not authority to migrate or repair storage. Schema changes belong to the compatible release process; do not delete graph files to bypass an incompatibility.
+
+The public KG maintenance CLI has been removed. Project knowledge queries and semantic consolidation retain their existing authorization.
+
+### Authored Learning capture
+
+Learning content is authored explicitly when closing a Bug. The capture records its source and provenance, follows the Board's closeout policy, and remains subject to delivery evidence, permissions and review gates. Recording a capture does not grant authority to approve the Bug.
+
+An admitted capture is durable before graph materialization. Its projection waits for the Bug to reach Done and for the required canonical source; replay preserves the capture history.
+
+These workflows do not require a server-side LLM configuration. Health reports actual component availability and pending work; an absent LLM configuration is not a failure.
+
+### AI agent integration
+
+Use \`pulse_knowledge_search\` for canonical graph knowledge and effective entity resources in the Lite MCP catalog. Use \`pulse_knowledge_cypher\` for read-only graph queries within one board and \`pulse_knowledge_propose\` to submit a proposal with its source and scope.
+
+**Native queries.** Discovery provides the interactive search. Assigned agents can use \`POST /api/v1/kg/query/global\` for native cross-Board digest search with a graph layer. The Board KG REST API retains decision history, contradictions, similar decisions, constraint context, supersedence, Bug learnings, alternatives, related context, read-only Cypher, natural and reflective queries, and grounding checks.
+
+**Review decisions during Spec validation.** Compare the current decision with the cited source. Edit the Spec or record a reasoned resolution in the same validation report. Pulse projects the accepted relation into the graph.
+
+**Observe.** KG Health and \`GET /api/v1/kg/health/profile\` report component availability and limitations.
+`,
+    },
+    {
+      id: 'board-settings',
+      title: 'Board Settings',
+      icon: <Settings size={16} />,
+      content: `
+## Board Settings — Configure quality gates and behavior
+
+Each board has configurable settings that control governance rules, validation thresholds, and coverage requirements. Access via **Menu** (☰) → **Board**.
+
+### Coverage skip flags
+
+These flags bypass specific coverage checks for the entire board:
+
+| Setting | What it skips |
+|---------|--------------|
+| \`skip_test_coverage_global\` | Test scenario → acceptance criteria coverage |
+| \`skip_rules_coverage_global\` | Business rules → functional requirements coverage |
+| \`skip_trs_coverage_global\` | Technical requirements → task card linkage |
+| \`skip_code_evidence_coverage_global\` | Pending Code Evidence Matrix links or dispositions for every Spec; projection integrity and independently applicable technical gates remain enforced |
+| \`skip_contract_coverage_global\` | API contract → task card linkage |
+| \`skip_task_requirement_link_gate_global\` | Task start gate requiring a direct FR/TR/BR/IR/OR link |
+| \`skip_test_evidence_global\` | **Test Evidence Gate** (NC-9) — when ON, test scenarios can be marked \`automated/passed/failed\` without proof of execution. A persistent amber banner appears app-wide until disabled. |
+
+### Task Validation Gate thresholds
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| \`require_task_validation\` | true | Enable the validation column on the Kanban board |
+| \`min_confidence\` | 90 | Minimum confidence score to pass (0–100) |
+| \`min_completeness\` | 90 | Minimum completeness score to pass (0–100) |
+| \`max_drift\` | 7 | Maximum drift score allowed (0–100) |
+
+### Spec Validation thresholds
+
+Open **Board Settings → Board Config → Spec Validation** for the current board or **Global Default** for future boards. The installation defaults are minimum Confidence 90, Clarity 85, Assertiveness 90, Decidability 90 and Planning Completeness 95, plus maximum Ambiguity 7. Each dimension meets its own threshold.
+
+### Per-spec overrides
+
+Individual specs can override board-level settings. Toggle the skip flags directly on the spec to bypass specific checks for that spec only.
+`,
+    },
+    {
+      id: 'requirement-lint',
+      title: 'Requirement lint',
+      icon: <BarChart3 size={16} />,
+      content: `
+## Requirement lint — Edition-based advisory findings
+
+Pulse runs requirement lint automatically when you check or submit Spec validation. Open **Spec → Validation → Requirement lint** to see the findings and which requirements or criteria they reference.
+
+### Advisory authority
+
+Finding count and severity are advisory. Check **Validation → Check pending work** for items that block start under the current Board policy.
+
+Use lint findings to improve the Spec before formal validation; use the authoritative controls to determine whether the Spec may advance.
+`,
+    },
+    {
+      id: 'curated-spec-checklist',
+      title: 'Curated Spec Checklist',
+      icon: <ListChecks size={16} />,
+      content: `
+## Curated Spec Checklist — Traceable Spec quality governance
+
+The Curated Spec Checklist is a **board-level policy** that controls how the immutable \`/specify/v1\` checklist participates in Spec Validation. “Curated” means that its ten ordered checks are maintained by Okto Pulse rather than edited independently on each board.
+
+Configure the policy for the current board in **Menu → Board → Board Config**. Configure the value inherited by future boards in **Menu → Board → Global Default**. Changing the global default is forward-only: it does not alter existing boards.
+
+### Policy modes
+
+| Mode | Checklist execution | Validation effect |
+|------|---------------------|-------------------|
+| **Off** | Disabled | Never blocks validation |
+| **Advisory** | Enabled and stored as traceable evidence | Never blocks validation |
+| **Blocking** | Required | Requires a passing result for the current validation edition |
+
+**Advisory** is the recommended adoption mode while a team calibrates evidence and anchors. Promote the policy to **Blocking** once checklist runs are consistent. Use **Off** only for an intentional opt-out.
+
+### The ten curated checks
+
+1. Scope and boundaries
+2. Functional requirement value
+3. Testable FR and AC coverage
+4. Measurable acceptance criteria
+5. Edge cases and failure paths
+6. Dependencies and assumptions
+7. No unresolved placeholders
+8. Functional and technical requirement separation
+9. Stable IDs and traceability
+10. Decision rationale
+
+Every result requires a concrete **anchor** to evidence in the Spec. Items 5, 6, 8 and 10 may be marked **Not applicable**, with a required rationale. All ten ordered results are submitted together.
+
+### Current and Previous results
+
+A completed run produces an immutable, auditable result. The Spec modal shows one **Current** result for the active validation edition and keeps earlier evaluations under **Previous**.
+
+When the Spec returns to Draft, its Current checklist result moves to Previous. The next entry into Validation starts a new edition and requires a new result. Changing only the policy from Advisory to Blocking does not create a new edition; an existing passing Current result can immediately satisfy Blocking.
+
+The visible states are:
+
+- **Off** — the policy is disabled
+- **Not started** — the current edition has no submitted result
+- **In progress** — the checklist is being completed
+- **Passed** — every required item passed for the current edition
+- **Failed** — at least one required item failed
+
+### Relationship with Spec validation
+
+A Board checklist only blocks when the Board explicitly uses **Blocking** mode. Required checklist items and review findings appear in the same validation report. Review findings can be saved while checklist items are pending.
+
+### Governance and permissions
+
+Only an authenticated human with board write authority can change the current board's checklist mode. Changing the Global Default requires catalog admin/operator authority. Agents cannot change the board binding or the checklist mode carried by a Global Default.
+
+Use the Checklist panel to inspect or execute checklist items. Pulse Lite applies the effective checklist mode when evaluating a Spec transition.
+
+### Defaults
+
+New boards use the active Global Default's checklist mode. When no mode is configured, they use **Advisory**. Set the mode for a specific board in **Board Config**.
+`,
+    },
+  ];
+
+  if (isEcosystem) {
+    sections.push({
+      id: 'permissions',
+      title: 'Permissions',
+      icon: <CheckCircle size={16} />,
+      content: `
+## Permissions — Fine-grained access control (Ecosystem)
+
+The Ecosystem edition provides a granular permission system for controlling what agents and users can do.
+
+### Permission presets
+
+Presets define a named set of permissions that can be assigned to agents:
+- Open **Menu** (☰) → **Permissions** to manage presets
+- **Create** new presets or **clone** existing ones
+- Each preset defines per-entity permission flags
+
+### Permission entities
+
+| Entity | Controls access to |
+|--------|-------------------|
+| **Board** | Board-level operations (view, edit, delete) |
+| **Spec** | Spec CRUD, validation, export |
+| **Card** | Task CRUD, status transitions, conclusions |
+| **Ideation** | Ideation CRUD, evaluation, derivation |
+| **Refinement** | Refinement CRUD, derivation |
+| **Profile** | Agent/user profile management |
+| **Guidelines** | Guideline CRUD, board linking |
+| **KG** | Knowledge Graph queries and operations |
+
+### Applying permissions
+
+Permissions are applied when granting board access to an agent:
+1. Go to **Agents** → **Board Access**
+2. Grant access with a specific permission preset
+3. The agent inherits all flags from the preset
+
+Permission overrides can be applied per agent per board for fine-tuning.
+
+### Permission diff view
+
+When editing permissions, a **diff view** shows exactly what changed compared to the base preset — making it easy to audit access changes.
+`,
+    });
+  }
+
+  if (isEcosystem) {
+    sections.push({
+      id: 'collaboration',
+      title: 'Collaboration',
+      icon: <Users size={16} />,
+      content: `
+## Collaboration — Multi-user boards (Ecosystem)
+
+The Ecosystem edition supports **multiple users** working on the same board simultaneously.
+
+### Sharing a board
+
+1. Open the **Share** option from the menu
+2. Invite team members by email
+3. Each member gets access to the full board: ideations, refinements, specs, and tasks
+
+### Activity tracking
+
+Every action on the board is logged with:
+- **Who** did it (user name)
+- **What** changed (card moved, spec updated, comment added, etc.)
+- **When** it happened
+
+View the activity log from the board's analytics or the activity panel.
+
+### Agents
+
+AI agents can be connected to a board to automate work:
+- Agents appear in the **Agents** panel (menu → Agents)
+- Each agent has its own identity, objective, and permissions
+- Agents can create cards, move tasks, add comments, and more — all tracked in the activity log
+
+### Mentions
+
+Use the comment system to discuss decisions. Mentions are tracked and appear in your notification summary.
+
+### Shared vs personal boards
+
+- **My Boards** — Boards you created (visible only to you and invited members)
+- **Shared with me** — Boards others invited you to
+
+Both appear in the sidebar for quick switching.
+`,
+    });
+  }
+
+  return sections;
+}
+
+export function HelpPanel({ onClose, initialSectionId }: HelpPanelProps) {
+  useEscapeToClose(onClose, { priority: 200 });
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const sections = getSections();
+  const [activeSection, setActiveSection] = useState(() => (
+    sections.some((section) => section.id === initialSectionId)
+      ? initialSectionId!
+      : sections[0]?.id ?? 'quickstart'
+  ));
+
+  const current = sections.find(s => s.id === activeSection) || sections[0];
+
+  useEffect(() => {
+    if (
+      initialSectionId
+      && getSections().some((section) => section.id === initialSectionId)
+    ) {
+      setActiveSection(initialSectionId);
+    }
+  }, [initialSectionId]);
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const openerDialog = previouslyFocused?.closest<HTMLElement>(
+      '[role="dialog"]',
+    ) ?? null;
+    const openerAriaModal = openerDialog?.getAttribute('aria-modal') ?? null;
+    const openerAriaHidden = openerDialog?.getAttribute('aria-hidden') ?? null;
+    dialogRef.current?.focus();
+    if (openerDialog && openerDialog !== dialogRef.current) {
+      openerDialog.removeAttribute('aria-modal');
+      openerDialog.setAttribute('aria-hidden', 'true');
+    }
+    return () => {
+      if (openerDialog && openerDialog !== dialogRef.current) {
+        if (openerAriaModal === null) {
+          openerDialog.removeAttribute('aria-modal');
+        } else {
+          openerDialog.setAttribute('aria-modal', openerAriaModal);
+        }
+        if (openerAriaHidden === null) {
+          openerDialog.removeAttribute('aria-hidden');
+        } else {
+          openerDialog.setAttribute('aria-hidden', openerAriaHidden);
+        }
+      }
+      previouslyFocused?.focus();
+    };
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40" onClick={onClose}>
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="help-panel-title"
+        tabIndex={-1}
+        className="relative w-[90vw] max-w-5xl bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 flex overflow-hidden"
+        style={{ height: '85vh' }}
+        onKeyDown={trapDialogTab}
+        onClick={e => e.stopPropagation()}
+      >
+        {/* Sidebar navigation */}
+        <nav className="hidden w-56 shrink-0 border-r border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 flex-col sm:flex">
+          <div className="px-4 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center gap-2.5">
+            <img src={pulseIcon} alt="Okto Pulse" className="h-8 w-8" />
+            <div>
+              <h2 id="help-panel-title" className="text-sm font-bold text-gray-800 dark:text-gray-200">
+                Help Guide
+              </h2>
+              <p className="text-[10px] text-gray-400 mt-0.5">
+                {isEcosystem ? 'Ecosystem Edition' : 'Pulse Lite'}
+              </p>
+            </div>
+          </div>
+          <div className="flex-1 overflow-y-auto py-2">
+            {sections.map(section => (
+              <button
+                key={section.id}
+                onClick={() => setActiveSection(section.id)}
+                className={`w-full text-left px-4 py-2 text-sm flex items-center gap-2.5 transition-colors ${
+                  activeSection === section.id
+                    ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-medium border-r-2 border-blue-500'
+                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700/50'
+                }`}
+              >
+                <span className="shrink-0 opacity-70">{section.icon}</span>
+                {section.title}
+                {activeSection === section.id && <ChevronRight size={12} className="ml-auto opacity-50" />}
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        {/* Content area */}
+        <div className="flex-1 flex flex-col min-w-0 min-h-0">
+          <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 border-b border-gray-200 dark:border-gray-700 sm:px-6">
+            <h3 className="min-w-0 text-sm font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-2">
+              {current.icon}
+              {current.title}
+            </h3>
+            <button
+              onClick={onClose}
+              aria-label="Close help"
+              className="shrink-0 p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+            >
+              <X size={18} />
+            </button>
+          </div>
+          <label className="block shrink-0 border-b border-gray-200 px-4 py-3 text-xs text-gray-600 dark:border-gray-700 dark:text-gray-300 sm:hidden">
+            Help topic
+            <select className="mt-1 w-full rounded border border-gray-300 bg-white p-2 text-sm dark:border-gray-600 dark:bg-gray-900"
+              value={activeSection} onChange={event => setActiveSection(event.target.value as HelpSectionId)}>
+              {sections.map(section => <option key={section.id} value={section.id}>{section.title}</option>)}
+            </select>
+          </label>
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6">
+            {current.id === 'guided-tours' ? (
+              <GuidedToursContent />
+            ) : (
+              <MarkdownContent content={current.content} />
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

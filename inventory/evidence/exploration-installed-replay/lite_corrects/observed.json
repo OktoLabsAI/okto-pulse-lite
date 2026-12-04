@@ -1,0 +1,11 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_lite_mcp_corrections.py"
+  ],
+  "exit": 0,
+  "cases": {}
+}

@@ -1,0 +1,142 @@
+{
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "runtime_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "runtime_audit": {
+    "tag": {
+      "served_entrypoint": "/assets/index-gtAlzE4A.js",
+      "served_entrypoint_sha256": "e79bd20160ab59ffe62295bf619bc791fd7c93c75a8f3f287bb81a4537358128"
+    },
+    "lite": {
+      "served_entrypoint": "/assets/index-CvK6Ykch.js",
+      "served_entrypoint_sha256": "2687bc0c08a744a0373eda411a9ea1126b98e748744e13172919e09d66a4d36a"
+    },
+    "wheel_provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1480,
+      "payload_sha256": "0c198485f0fea868c9eb123f0fd5b0932f271a420f579dbc398e0996298fbe13",
+      "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
+      "installed_member_count": 1484
+    }
+  },
+  "unaltered_baseline_frontend_git_blobs_checked": 802,
+  "original_test_blobs": {
+    "frontend/explore.spec.ts": "162f19ea47d7c04c0fd13b3d00bcf34ac76f95f1",
+    "frontend/explore2.spec.ts": "1bfe573392f5c18ad4dfb293204d8b56c06d2146",
+    "frontend/test_kg.spec.ts": "2de0331ea263be5f2f50c32d2f23f20371c66c8b"
+  },
+  "test_overlay_blobs": {
+    "frontend/explore.spec.ts": "4ad18932fbc539823f80a76a76b2678e17deaa2c",
+    "frontend/explore2.spec.ts": "75399aeb82cc037b74eabe5499a7549db0d52bc4",
+    "frontend/playwright.root-smoke.config.ts": "1468caa15fe37b7f86c418d35912dbee8d35c8a7",
+    "frontend/test_kg.spec.ts": "c85b4ecd9fd2ed79478c690210f06b58105b6619",
+    "frontend/tests/fixtures/installed-kg-graph.ts": "5abe123b6b4cbfd463ebf9d1b70d06bc7cbecc47"
+  },
+  "paired_release_entrypoints_verified": true,
+  "scope": "Six Chromium tests on the two pinned v0.4.3 sources and the installed Lite wheel, using their served UIs and separate disposable homes. Native REST and the consolidation worker handle persisted Spec and Card data. The populated graph assertion disables only browser WebGL to exercise the existing accessible node list.",
+  "command": "node node_modules/@playwright/test/cli.js test --config=playwright.root-smoke.config.ts --workers=1 --retries=0 --reporter=list,junit",
+  "fixture": {
+    "empty_board": "Each edition uses its new local default Board; the browser waits for the initial selection and confirms the target in the Header.",
+    "projection_board": "Separate new Board created through REST. REST creates a greenfield Spec and a linked normal Card. Poll the native graph for both source_artifact_ref values, working layer, and the Card-to-Spec belongs_to edge. Open All in the shipped UI and read the real projected nodes.",
+    "storage": "Both runtime homes, SQLite stores and Grafx files are disposable, on a separate volume from the git checkout."
+  },
+  "historical_consolidation": {
+    "status": "NOT_IN_BASELINE",
+    "original_test": "frontend/test_kg.spec.ts",
+    "routes": [
+      "POST /api/v1/kg/boards/{board_id}/historical-consolidation/start",
+      "POST /api/v1/kg/boards/{board_id}/historical-consolidation/cancel",
+      "GET /api/v1/kg/boards/{board_id}/historical-consolidation/progress"
+    ],
+    "evidence": "Source search at both pinned tags found no route family in application or frontend source. Both installed OpenAPI documents omit it. The legacy progress GET returns 404 and the native empty graph has Help without the old progress indicator in both runtimes."
+  },
+  "source_comparison": {
+    "end_of_line_normalization": "Windows CRLF was normalized only where needed to match the recorded git blob. The shared test overlay matches raw bytes."
+  },
+  "qualification": {
+    "tag": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        {
+          "file": "explore.spec.ts",
+          "tests": [
+            "home opens the selected Board and exposes its five stage views"
+          ]
+        },
+        {
+          "file": "explore2.spec.ts",
+          "tests": [
+            "the Board menu opens the native Knowledge Graph and can return to Stories"
+          ]
+        },
+        {
+          "file": "test_kg.spec.ts",
+          "tests": [
+            "empty Board opens the English Knowledge Graph help",
+            "Knowledge Graph help section headers share the same left edge",
+            "v0.4.3 historical-consolidation route assumptions are absent",
+            "native consolidation projects a Card and its parent Spec into the Board graph"
+          ]
+        }
+      ],
+      "junit": "output/playwright/r5-root-frontend/tag/junit.xml",
+      "junit_sha256": "2b353e5be24f4a4d380095e652ce69d2a82ae9346a19839f057448e5dcd1a65d"
+    },
+    "lite": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        {
+          "file": "explore.spec.ts",
+          "tests": [
+            "home opens the selected Board and exposes its five stage views"
+          ]
+        },
+        {
+          "file": "explore2.spec.ts",
+          "tests": [
+            "the Board menu opens the native Knowledge Graph and can return to Stories"
+          ]
+        },
+        {
+          "file": "test_kg.spec.ts",
+          "tests": [
+            "empty Board opens the English Knowledge Graph help",
+            "Knowledge Graph help section headers share the same left edge",
+            "v0.4.3 historical-consolidation route assumptions are absent",
+            "native consolidation projects a Card and its parent Spec into the Board graph"
+          ]
+        }
+      ],
+      "junit": "output/playwright/r5-root-frontend/lite/junit.xml",
+      "junit_sha256": "754549958b11471b1b49628678cad759a7d349cd69ffa9231ec2161e5bc8e221"
+    }
+  },
+  "captures": {
+    "output/playwright/r5-root-frontend/tag/empty-graph.png": "b814c0350aa8bbe89131ba9ad36cac91ffcbabaaa2ded1d4eaeefd267aed8c51",
+    "output/playwright/r5-root-frontend/tag/graph-help.png": "0aed4c6ad40b073717e3712d6d48877b78cce88aeb58b7744e8f094041487969",
+    "output/playwright/r5-root-frontend/tag/home-board.png": "e2f17d46e2d3f3a1024d2020b680f84dc1ec9b9d8e596e79670022b839a0e74a",
+    "output/playwright/r5-root-frontend/tag/projected-graph.png": "52ceeae209bbfca4f4660fc454d5f8842432e54e95cc1f42cf11a522d729aa3c",
+    "output/playwright/r5-root-frontend/lite/empty-graph.png": "b814c0350aa8bbe89131ba9ad36cac91ffcbabaaa2ded1d4eaeefd267aed8c51",
+    "output/playwright/r5-root-frontend/lite/graph-help.png": "0aed4c6ad40b073717e3712d6d48877b78cce88aeb58b7744e8f094041487969",
+    "output/playwright/r5-root-frontend/lite/home-board.png": "08242618382d3e59d57b830fd39ea9c3f58ecee847242c2523ebfcb8658b2e44",
+    "output/playwright/r5-root-frontend/lite/projected-graph.png": "75d1253504de0fcb771cc986d57578e50cf0fe9b18e709c39990f014f4bff178"
+  },
+  "shared_board_fixture_regression": {
+    "edition": "installed Lite",
+    "passed": 7,
+    "test_files": [
+      "graph-empty-states.spec.ts",
+      "graph-filters.spec.ts",
+      "graph-pagination.spec.ts"
+    ],
+    "junit": "output/playwright/r5-root-frontend/lite/shared-kg-junit.xml",
+    "junit_sha256": "f1b30300ac53af16da10afd2c4068c514a031126460f606f86017e8025795c23"
+  }
+}

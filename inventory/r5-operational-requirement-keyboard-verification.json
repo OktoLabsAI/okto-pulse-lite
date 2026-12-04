@@ -1,0 +1,96 @@
+{
+  "scope": "Installed Spec Integration and Observability requirement details and current packaged frontend.",
+  "authority": [
+    "M01",
+    "K01",
+    "A62"
+  ],
+  "source_commit": "4608f96fd45c4634fc48af905c24c30c7e12346f",
+  "test_commit": "2a0072afb61e2534bb2fb6adcdb58156a7f17e7b",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "5eedf5d68f00b4935e800375b19e87388c02ebe0d59c4f451ec560a132bfc817",
+    "wheel_sha256": "4e9099ce1289abe7f02bae2e889c00b0682d5098bc1eb731e3e6c947a35a30e2",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/requirement-keyboard-30203a66/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "non_frontend_members_byte_identical": 1408
+  },
+  "interaction": {
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "tested_keys": [
+      "Tab",
+      "Enter",
+      "Space"
+    ],
+    "focus_outline_and_state": true,
+    "independent_edit_and_remove_tab_stops": true,
+    "native_spec_version_and_requirements_preserved": true,
+    "native_readiness_selectors_and_permission_separation_covered_by_unit_tests": true
+  },
+  "tests": {
+    "vitest": {
+      "passed": 112,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-keyboard-30203a66/vitest.xml",
+        "sha256": "75260f9f7d01be36d2c114e6cda2d0a9beedc3c3c55ceed8e44ec87d7d9eaa4f"
+      }
+    },
+    "installed_harness": {
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-keyboard-30203a66/retest/browser.xml",
+        "sha256": "5fa107cfd3661f2e71abd5ecd5251c580d482c76042883850b7b778de91d7a05"
+      }
+    },
+    "chromium": {
+      "passed": 2,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-keyboard-30203a66/retest/browser-tests/test_installed_spa_preserves_n0/browser.xml",
+        "sha256": "6df7d119030da7c3ef75fc11b51d9a4f09cc9123726e9b3fad599d990f216fef"
+      }
+    }
+  },
+  "frontend": {
+    "embedded_git_tree": "ed60392fb36b0bdaa407053cb5a2eaad7b59d385",
+    "keep_ui_declarations": 960,
+    "keep_ui_modules": 9,
+    "diagram_modules": 27,
+    "served_manifest_assets": 79,
+    "live": {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-keyboard-30203a66/live.json",
+      "sha256": "10e4d75d04b3a47708fd491c64f4c26b8d9257520145d9e8eef9da1877bb8688"
+    },
+    "browser_observation": {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-keyboard-30203a66/retest/browser-tests/test_installed_spa_preserves_n0/installed-browser-result.json",
+      "sha256": "8fd37f4a7c2a352822077fe7b4c9c89509bab3b699712b87fd55b736cc755388"
+    }
+  },
+  "mcp": {
+    "public_tools": 19,
+    "schemas": 38,
+    "public_resources": 8
+  },
+  "initial_browser_readback_check": {
+    "status": 404,
+    "cause": "The test used a Board-scoped path for a Spec detail read.",
+    "corrected_route": "/api/v1/specs/{id}",
+    "initial_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-keyboard-30203a66/browser-tests/test_installed_spa_preserves_n0/browser.xml",
+      "sha256": "a406debc994e410f48e7abf982b3ad6a09ea820ba5a31422690a055f42273750"
+    }
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": "A62 remains partial and A92 remains pending."
+}

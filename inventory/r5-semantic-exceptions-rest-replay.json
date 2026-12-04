@@ -1,0 +1,295 @@
+{
+  "input_commit": "c2f97651fc462e9489c95f32b1285c3df7df14a2",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "fixture": "Disjoint installed local data homes. The installed native fixture adapters provided legacy semantic metric authorities, historical skip rows and requests by a distinct waiver requester. All reviewed reads and commands exercised the original installed HTTP application.",
+  "comparison": "Complete qualified wire responses with fixture clocks, digests and identifiers normalized. Ten persisted JSON responses match exactly for each edition after restart. SQLite diagnostic reads verified the rows retained after failed skip operations.",
+  "runners": [
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "inventory/evidence/semantic-exceptions-rest-replay/seed-historical.py",
+      "sha256": "d9bb2aa1cab5486403dc71aa15f29c2f4cc088ecb8c489fa7508601b089631c1"
+    },
+    {
+      "path": "inventory/evidence/semantic-exceptions-rest-replay/replay-historical.py",
+      "sha256": "3faed1f17b90e8418c316c46d2028ffce6aae2dce9ef3a893ab2e0d5fc3b72f8"
+    },
+    {
+      "path": "inventory/evidence/semantic-exceptions-rest-replay/faults-historical.py",
+      "sha256": "1ee6607c6fc77e6b3822800079a2c45171281892aea5ae3a0570a98adb1e215f"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
+      "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
+    }
+  ],
+  "installed_tests": {
+    "passed": 47,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/installed/junit.xml",
+      "sha256": "de67a1edf29c44ca04154c85e1fd6db284cac861f9611871de58d1edf52e8eba"
+    }
+  },
+  "unqualified_faults": {
+    "POST:/api/v1/boards/{board_id}/semantic-guideline-skips": {
+      "status": 409,
+      "reason": "semantic_skip_persistence_conflict",
+      "cause": "Core generates a 36-character event identifier. Installed SQLite requires 64 characters."
+    },
+    "POST:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}/revoke": {
+      "status": 409,
+      "reason": "semantic_skip_persistence_conflict",
+      "cause": "The revoke command generates the same incompatible event identifier."
+    },
+    "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate": {
+      "status": 500,
+      "cause": "REST adds evidence_refs to the command although RevalidateSemanticMetricWaiverCommand has no such argument."
+    }
+  },
+  "editions": {
+    "tagged": {
+      "fixture": {
+        "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/baseline/fixture.json",
+        "sha256": "c18e93ce60771c27832192d2b1d3b0b3a3f67e4e9761ae71680c56aec7ca7e75"
+      },
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/baseline/initial.json",
+        "sha256": "98960825f78b8196a864221e5988e2852be39d157c77c30e665f56d86073b253"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/baseline/restart.json",
+        "sha256": "968047300b71e58c932bf357e4f1b319894296df68357ce1ac479d7c3a436bb5"
+      },
+      "faults": {
+        "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/baseline/faults.json",
+        "sha256": "86d74d2f8801b0fb86e2bda731891d9614c29826bcde1834e3d439e5a13432c8"
+      }
+    },
+    "lite": {
+      "fixture": {
+        "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/lite/fixture.json",
+        "sha256": "79fc62ddfdf562f78167106f2bfc077d7c7abc992ecc9d23f9027cb3224e90fe"
+      },
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/lite/initial.json",
+        "sha256": "44d37cb07e50870aa88cc0a57baec948eed02d585d849bcb0c1202fb6071e22f"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/lite/restart.json",
+        "sha256": "cbc4f1eee744ed83b46eca9ad53c3d008b62ec083943586b4a7bf384cfdf5a90"
+      },
+      "faults": {
+        "path": "D:/tmp/r5qa-5ff971bc/semantic-c2f97651/lite/faults.json",
+        "sha256": "86d74d2f8801b0fb86e2bda731891d9614c29826bcde1834e3d439e5a13432c8"
+      }
+    }
+  },
+  "cases": {
+    "skip.empty": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body_sha256": "9c73f96e43171e7ea8c580a2aac4c6717051d47749fbea95d4b72a0b79414650"
+    },
+    "skip.after_rejected_create": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body_sha256": "9c73f96e43171e7ea8c580a2aac4c6717051d47749fbea95d4b72a0b79414650"
+    },
+    "skip.historical_active": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}",
+      "status": 200,
+      "body_sha256": "0f3c36383929169b63ef57ac697d1aa268055e9a83ab51317a85ee7996680762"
+    },
+    "skip.peer": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}",
+      "status": 404,
+      "body_sha256": "b555ff4c7aee0983d00c6f7bfa72d7b36913068bcce817ab4a9a349b71c4edc5"
+    },
+    "skip.after_rejected_revoke": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}",
+      "status": 200,
+      "body_sha256": "0f3c36383929169b63ef57ac697d1aa268055e9a83ab51317a85ee7996680762"
+    },
+    "waiver.review_stale": {
+      "operation": "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+      "status": 400,
+      "body_sha256": "cf653d670a8c58a7fdbe414f1614071580e8e563f5207381339a505dab1dac37"
+    },
+    "waiver.approve": {
+      "operation": "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+      "status": 200,
+      "body_sha256": "cc8b83035f29a8338c69ba9c30d17ce36a5041130d930b849662f70c0757885c"
+    },
+    "waiver.approve_replay": {
+      "operation": "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+      "status": 200,
+      "body_sha256": "8a94c68661103a52df4519842b192a6c4c325d95deeeebedefdfd5b8d195aacb"
+    },
+    "waiver.review_conflict": {
+      "operation": "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+      "status": 409,
+      "body_sha256": "93ab05e33c799ccb2fe37243fa815184cd18a56736c8e58f1a43f067bc02c529"
+    },
+    "waiver.revoke_stale": {
+      "operation": "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke",
+      "status": 400,
+      "body_sha256": "cf653d670a8c58a7fdbe414f1614071580e8e563f5207381339a505dab1dac37"
+    },
+    "waiver.revoke": {
+      "operation": "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke",
+      "status": 200,
+      "body_sha256": "539483afdc81160df2ae420909a7f1b17e44d0705e236d7ddd5c52e2c299b071"
+    },
+    "waiver.revoke_replay": {
+      "operation": "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke",
+      "status": 200,
+      "body_sha256": "697a821111e4a13807038a8278ad884e36be8aa496533b15a74078defb0dded5"
+    },
+    "waiver.reject": {
+      "operation": "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+      "status": 200,
+      "body_sha256": "ab516e8e43d758aac0f898dac55786ef14126492d8c2c5cf308814cdfff67a6e"
+    },
+    "waiver.peer": {
+      "operation": "POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+      "status": 404,
+      "body_sha256": "44893da6d5f1d78148809a7c730d8e3e107e1a8ad80e85f42dfe79cca160167d"
+    },
+    "final.skip.revoked": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}",
+      "status": 200,
+      "body_sha256": "eaecaf392023d6ec2f474462045c324c6c41a056e82ae50a35581b23b9f51dd9"
+    },
+    "final.skip.active": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}",
+      "status": 200,
+      "body_sha256": "0f3c36383929169b63ef57ac697d1aa268055e9a83ab51317a85ee7996680762"
+    },
+    "final.skip.active_list": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body_sha256": "217cf8b89b55c417974dd26bd5be88cf15b0a2f4ccc334de8711492121b93918"
+    },
+    "final.skip.revoked_list": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body_sha256": "12aa6b2557fc593a2250d43164f57670e51b7fc97666eefe2a44c59ca63a0200"
+    },
+    "final.skip.page_one": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body_sha256": "cf146176fb1de3973ff2d8db6ca291cc196ebde2e82ceba68c22d84e3c5a96bb"
+    },
+    "final.skip.page_two": {
+      "operation": "GET:/api/v1/boards/{board_id}/semantic-guideline-skips",
+      "status": 200,
+      "body_sha256": "2324911c5666f472015dfcefb39a330a382a3e49fcab97590352f29d80bd5657"
+    }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/drive.py",
+        "sha256": "b51a8c08762ef4436a2e4e7f4d012cd6f902983e9dd7e988b6a86190f5d1de30"
+      },
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/replay.py",
+        "sha256": "0651fae30766f589600b1c9baf894e4fef46a37d4ffdff04cbd11f4a1aceff8f"
+      },
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/faults.py",
+        "sha256": "04f242115857eba8e75a8493d1cf921035c00cfcddb96d85f99f94d1e7d0b587"
+      },
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/observe.py",
+        "sha256": "e8d0e4960dae05d42a000f85a0abf5caf683ca56721a0e9f3b3edf171632a729"
+      },
+      {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/seed-historical.py",
+        "sha256": "d9bb2aa1cab5486403dc71aa15f29c2f4cc088ecb8c489fa7508601b089631c1"
+      },
+      {
+        "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+        "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+      }
+    ],
+    "selection": {
+      "path": "inventory/evidence/semantic-exceptions-rest-replay/selection.json",
+      "sha256": "880867b7f26172f013f750c80addfa5e024c16726e93533ae43c502ed2820642"
+    },
+    "runtime": {
+      "path": "inventory/evidence/cognitive-rest-replay/runtime.json",
+      "sha256": "466c3c2c0914568b134929efa787dc2fac3e74585c213e8cdebb37cf14c5f47c"
+    },
+    "editions": {
+      "tagged": {
+        "fixture": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/tagged/fixture.json",
+          "sha256": "a5f6b7f217ec6deef2bea89b18eaedc3c7dd47747ea8fa9f4018bae110c27062"
+        },
+        "initial": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/tagged/initial.json",
+          "sha256": "64c4bd020c9b4195330fe79b01391e92fe2406d29593fb62b2a96341d12d8d6d"
+        },
+        "restart": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/tagged/restart.json",
+          "sha256": "2986a0c8ab14d266d8fbf381a0e29eb16fa94da38e06295410a9ca1aa4c9c9c1"
+        },
+        "faults": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/tagged/faults.json",
+          "sha256": "8cf1214c4af266ce0e8dbb43a60e0f3cc7ba23c6a937efcbf35d532ea74c7ab3"
+        }
+      },
+      "lite": {
+        "fixture": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/lite/fixture.json",
+          "sha256": "1662a1856f7ed89507fa8e108d2c84e05384c9d6796708c72291bb3a0e003164"
+        },
+        "initial": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/lite/initial.json",
+          "sha256": "915b620639a2435359d3a0e2611c38810d7355d64f87de3e27c7389b3a5d3ad3"
+        },
+        "restart": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/lite/restart.json",
+          "sha256": "f91fc0f465b27a5d97f53531afbe61af4690ddb6fca16487cfed4479263a2973"
+        },
+        "faults": {
+          "path": "inventory/evidence/semantic-exceptions-rest-replay/lite/faults.json",
+          "sha256": "8cf1214c4af266ce0e8dbb43a60e0f3cc7ba23c6a937efcbf35d532ea74c7ab3"
+        }
+      }
+    },
+    "installed_tests": {
+      "junit": {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/junit.xml",
+        "sha256": "365e4a9957b67df4ce8dfd82beb699dd1d981abaa11c11727bf1f656c05544b0"
+      },
+      "test_routes": {
+        "path": "inventory/evidence/semantic-exceptions-rest-replay/observed.json",
+        "sha256": "87bb8ed68d85f7d91755d407b2da6674d6a45222d414b25a7d3363832bf3001c"
+      }
+    }
+  }
+}

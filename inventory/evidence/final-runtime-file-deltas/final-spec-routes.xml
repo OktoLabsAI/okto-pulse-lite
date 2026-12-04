@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="final-spec-routes">
+    <testcase classname="tests.test_structured_spec_transport" name="test_ambiguity_assessment_replays_and_materializes_questions_once[ideation]" />
+    <testcase classname="tests.test_structured_spec_transport" name="test_ambiguity_assessment_replays_and_materializes_questions_once[refinement]" />
+    <testcase classname="tests.test_structured_spec_transport" name="test_project_structure_collection_replays_across_transports" />
+    <testcase classname="tests.test_structured_spec_transport" name="test_agent_removes_one_spec_child_in_a_scoped_transaction" />
+    <testcase classname="tests.test_lite_spec_child_migration" name="test_legacy_spec_child_creates_and_api_update_preserve_authored_values" />
+    <testcase classname="tests.test_lite_spec_child_migration" name="test_scenario_edit_reports_legacy_evidence_invalidation" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_capability_schema_accepts_permission_denied_reason" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_malformed_dependency_write_is_rejected_before_uow_resolution" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_writes_require_expected_spec_edition_before_uow_resolution[POST-/api/v1/boards/board-1/specs/source/dependencies-body0]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_writes_require_expected_spec_edition_before_uow_resolution[DELETE-/api/v1/boards/board-1/specs/source/dependencies/dependency-1-body1]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[direction=sideways]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[limit=0]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[limit=101]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[limit=not-an-integer]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[active_state=pending]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[satisfaction=pending]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[retrospective=maybe]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[related_status=pending]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[lineage=unknown]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_query_validation_uses_closed_400_before_uow[unexpected=true]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_allowed_transitions_rest_preserves_structured_dependency_blockers" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_add_remove_and_list_project_closed_dependency_contract" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_writes_preserve_client_edition_fence_after_draft_reentry" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_routes_publish_closed_openapi_response_contracts" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_source_not_found_is_distinct_on_every_dependency_route[POST-/api/v1/boards/board-1/specs/source/dependencies-body0]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_source_not_found_is_distinct_on_every_dependency_route[DELETE-/api/v1/boards/board-1/specs/source/dependencies/dependency-1-body1]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_source_not_found_is_distinct_on_every_dependency_route[GET-/api/v1/boards/board-1/specs/source/dependencies-None]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_add_target_unavailable_is_non_disclosing_and_not_source_not_found" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_dependency_list_permission_denial_uses_fixed_non_disclosing_envelope" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_delete_and_archive_preserve_typed_dependency_conflict" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_closed_error_vocabulary_maps_without_sql_details[invalid_spec_dependency_request-400-Spec dependency request is invalid.]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_closed_error_vocabulary_maps_without_sql_details[invalid_cursor-400-The Spec dependency cursor is invalid for this query.]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_closed_error_vocabulary_maps_without_sql_details[dependency_target_unavailable-404-Dependency target is unavailable.]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_closed_error_vocabulary_maps_without_sql_details[spec_dependency_not_found-404-Active Spec dependency was not found.]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_closed_error_vocabulary_maps_without_sql_details[spec_dependency_version_conflict-409-Spec changed after the dependency request was prepared.]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_closed_error_vocabulary_maps_without_sql_details[spec_dependency_cycle-409-This dependency would create a cycle between Specs.]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_closed_error_vocabulary_maps_without_sql_details[cross_board_dependency_forbidden-409-Operational Spec dependencies cannot cross board boundaries.]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_closed_error_vocabulary_maps_without_sql_details[spec_dependency_state_conflict-409-Spec dependency operation conflicts with the current state.]" />
+    <testcase classname="tests.test_skm_spec_dependency_rest" name="test_unknown_dependency_error_code_fails_closed_without_leaking_details" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_board_traceability_mode_patch_reaches_the_card_start_gate" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_board_receipt_policy_patch_reaches_the_card_start_gate[committed]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_board_receipt_policy_patch_reaches_the_card_start_gate[dirty_worktree]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-none-True-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-none-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-none-False-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-none-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-spec-True-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-spec-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-spec-False-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-spec-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-board-True-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-board-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-board-False-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[complete-board-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-True-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-False-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-True-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-False-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-True-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-False-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-True-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-False-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-True-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-False-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-False-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-True-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-True-mcp]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-False-rest]" />
+    <testcase classname="tests.test_spec_planning_code_evidence_parity" name="test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-False-mcp]" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_rest_mcp_same_body_writer_version_conflict_and_closed_method[manual]" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_rest_mcp_same_body_writer_version_conflict_and_closed_method[integration]" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_rest_edit_authority_and_board_scope_are_preserved" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_rest_method_edit_cannot_change_non_draft_content" />
+    <testcase classname="tests.test_scenario_verification_method" name="test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation[native_schema]" />
+  </testsuite>
+</testsuites>

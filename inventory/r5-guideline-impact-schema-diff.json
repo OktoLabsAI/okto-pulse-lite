@@ -1,0 +1,141 @@
+{
+  "operation": "POST /api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
+  "baseline_schema": "baseline-openapi.json#/components/schemas/PreviewGuidelineImpactRequest",
+  "after_schema": "installed Pulse Lite wheel openapi.json#/components/schemas/PreviewGuidelineImpactRequest",
+  "removed_request_properties": [
+    "proposed_metric_threshold_overrides"
+  ],
+  "before": {
+    "properties": {
+      "proposed_priority": {
+        "type": "integer",
+        "maximum": 2147483647.0,
+        "minimum": 0.0,
+        "title": "Proposed Priority"
+      },
+      "proposed_enforcement": {
+        "$ref": "#/components/schemas/GuidelineEnforcement"
+      },
+      "proposed_minimum_confidence": {
+        "type": "integer",
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "title": "Proposed Minimum Confidence"
+      },
+      "proposed_metric_threshold_overrides": {
+        "patternProperties": {
+          "^[A-Za-z][A-Za-z0-9_.:-]*$": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0
+          }
+        },
+        "propertyNames": {
+          "maxLength": 128,
+          "minLength": 1
+        },
+        "type": "object",
+        "title": "Proposed Metric Threshold Overrides"
+      },
+      "idempotency_key": {
+        "type": "string",
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Idempotency Key"
+      },
+      "to_revision_id": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "To Revision Id"
+      },
+      "requested_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Requested At"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "proposed_priority",
+      "proposed_enforcement",
+      "proposed_minimum_confidence",
+      "idempotency_key"
+    ],
+    "title": "PreviewGuidelineImpactRequest"
+  },
+  "after": {
+    "properties": {
+      "proposed_priority": {
+        "type": "integer",
+        "maximum": 2147483647.0,
+        "minimum": 0.0,
+        "title": "Proposed Priority"
+      },
+      "proposed_enforcement": {
+        "$ref": "#/components/schemas/GuidelineEnforcement"
+      },
+      "proposed_minimum_confidence": {
+        "type": "integer",
+        "maximum": 100.0,
+        "minimum": 0.0,
+        "title": "Proposed Minimum Confidence"
+      },
+      "idempotency_key": {
+        "type": "string",
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Idempotency Key"
+      },
+      "to_revision_id": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "To Revision Id"
+      },
+      "requested_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Requested At"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "proposed_priority",
+      "proposed_enforcement",
+      "proposed_minimum_confidence",
+      "idempotency_key"
+    ],
+    "title": "PreviewGuidelineImpactRequest"
+  }
+}

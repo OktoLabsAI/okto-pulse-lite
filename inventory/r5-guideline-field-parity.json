@@ -1,0 +1,197 @@
+{
+  "acceptance": [
+    "A18",
+    "A19",
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A89",
+    "A90",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "A1-12",
+    "A1-13"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "10519ff8b680c56dcfffc94d2773e55c9e70b279fdec8406e44ab5d8158e2ecf",
+  "preceding_wheel_sha256": "3dfeba8e4ce45213bc0061dba329202331e12e0fe05fc96073abefcabb534536",
+  "wheel_members_changed": [
+    "core/application/use_cases/policy_governance.py",
+    "core/mcp/policy_governance_tools.py",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/policy_governance.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_verified_and_unchanged": 38,
+  "rest_paths_match_preceding_installed_document": true,
+  "rest_request_defaults": {
+    "RetireGuidelineRequest": {
+      "field": "retirement_id",
+      "required_before": true,
+      "required_after": false,
+      "field_before": {
+        "type": "string",
+        "maxLength": 36,
+        "minLength": 1,
+        "title": "Retirement Id"
+      },
+      "field_after": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Retirement Id"
+      }
+    },
+    "RequestSemanticWaiverRequest": {
+      "field": "expires_at",
+      "required_before": true,
+      "required_after": false,
+      "field_before": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expires At"
+      },
+      "field_after": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expires At"
+      }
+    }
+  },
+  "rest_routes_resolved_in_installed_openapi": [
+    "DELETE /api/v1/boards/{board_id}/guidelines/{guideline_id}",
+    "GET /api/v1/boards/{board_id}/guidelines",
+    "GET /api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}",
+    "GET /api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items",
+    "GET /api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+    "GET /api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}",
+    "GET /api/v1/boards/{board_id}/policy-waivers",
+    "GET /api/v1/boards/{board_id}/policy-waivers/{waiver_id}",
+    "GET /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events",
+    "GET /api/v1/boards/{board_id}/semantic-guideline-assessments",
+    "GET /api/v1/boards/{board_id}/semantic-guideline-assessments/current",
+    "GET /api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}",
+    "GET /api/v1/boards/{board_id}/semantic-guideline-findings",
+    "GET /api/v1/guidelines",
+    "GET /api/v1/guidelines/default-candidates",
+    "POST /api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
+    "POST /api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
+    "POST /api/v1/boards/{board_id}/guidelines/{guideline_id}/retire",
+    "POST /api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+    "POST /api/v1/boards/{board_id}/policy-waivers",
+    "POST /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate",
+    "POST /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review",
+    "POST /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke",
+    "POST /api/v1/boards/{board_id}/semantic-guideline-assessments/v2",
+    "POST /api/v1/default-board-configurations/{template_id}/guidelines",
+    "POST /api/v1/guidelines"
+  ],
+  "crosswalk_counts": {
+    "CHECKPOINT": 282,
+    "PASS": 8
+  },
+  "mapped_operations": [
+    "okto_pulse_adopt_guideline_revision",
+    "okto_pulse_create_guideline",
+    "okto_pulse_create_guideline_revision",
+    "okto_pulse_get_board_guidelines",
+    "okto_pulse_get_current_semantic_guideline_assessment",
+    "okto_pulse_get_guideline_impact",
+    "okto_pulse_get_guideline_revision",
+    "okto_pulse_get_semantic_guideline_assessment",
+    "okto_pulse_get_semantic_guideline_waiver",
+    "okto_pulse_list_default_guideline_candidates",
+    "okto_pulse_list_guideline_impact_items",
+    "okto_pulse_list_guideline_revisions",
+    "okto_pulse_list_guidelines",
+    "okto_pulse_list_semantic_guideline_assessments",
+    "okto_pulse_list_semantic_guideline_findings",
+    "okto_pulse_list_semantic_guideline_waiver_events",
+    "okto_pulse_list_semantic_guideline_waivers",
+    "okto_pulse_preview_guideline_impact",
+    "okto_pulse_record_semantic_guideline_assessment_v2",
+    "okto_pulse_request_semantic_guideline_waiver",
+    "okto_pulse_retire_guideline",
+    "okto_pulse_revalidate_semantic_guideline_waiver",
+    "okto_pulse_review_semantic_guideline_waiver",
+    "okto_pulse_revoke_semantic_guideline_waiver",
+    "okto_pulse_unlink_guideline_from_board",
+    "okto_pulse_update_default_guideline_refs"
+  ],
+  "pending_field_level_mappings": 78,
+  "verification": {
+    "preceding_wheel_rejects_omitted_retirement_id": {
+      "expected_failures": 1,
+      "junit_sha256": "6377299f0f84902fe7b80a7b75ac8b6f8b7f73a988a7abdc8e41398138cdae01"
+    },
+    "source": {
+      "migration": {
+        "passed": 1,
+        "failed": 0,
+        "junit_sha256": "82f438829d49653b065493dbc35b4bb5bbe611623b7dd266d739127dc2d6abf4"
+      },
+      "regression": {
+        "passed": 76,
+        "runtime_setup_failures": 2,
+        "junit_sha256": "065fd54de78559c0380e79322773c50605f6704867c8f2a8a445100b0aa5f9b6"
+      },
+      "regression_repeated_with_runtime_factory": {
+        "passed": 2,
+        "failed": 0,
+        "junit_sha256": "a84535a48d71dcba365aeaaa4d6b2aba0d4c7cdefe74b62fada2fcfb89617ace"
+      }
+    },
+    "installed": {
+      "guidelines": {
+        "passed": 3,
+        "failed": 0,
+        "junit_sha256": "eeceab111c55fb800fd10d94a2983267eec6f07d8cefa2a1504fe9088fd4f3d3"
+      },
+      "governance": {
+        "passed": 76,
+        "failed": 0,
+        "junit_sha256": "a745d1d67aa789d65945f1f31e01be60409a59db213ebf2aea8ab36ce0e5e395"
+      },
+      "host": {
+        "passed": 5,
+        "failed": 0,
+        "junit_sha256": "365656b7c5225889b5bba445f3de41ca5006fbce9d1d49af174d4d3c0f7afd6b"
+      }
+    }
+  },
+  "runtime_observations": [
+    "A retirement requested without an ID in REST replays with the originally issued MCP ID, the same terminal record and the same versioned identity.",
+    "An omitted waiver expiry and explicit null replay the same request through REST and MCP. The stored waiver, filtered page and event history preserve the native values.",
+    "The historical REST assessment projection uses validation_edition for the legacy MCP subject_edition. The current v2 projection uses subject_edition. Legacy semantic pages echo the applied limit.",
+    "The selected regressions cover pinned Board adoption and unlink, current assessments, native waivers, exact default pins and the A1-13 custom-metric authoring boundaries."
+  ],
+  "waiver_rest_contract_recheck": "inventory/r5-waiver-rest-contract-verification.json"
+}

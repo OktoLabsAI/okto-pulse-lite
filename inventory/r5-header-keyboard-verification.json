@@ -1,0 +1,651 @@
+{
+  "scope": "Header disclosure, Board and About keyboard interactions, dialog unit coverage, and the existing desktop and mobile preservation workflows. Aggregate visual, functionality and accessibility criteria remain open.",
+  "authority": [
+    "K01",
+    "M08",
+    "M13",
+    "A59",
+    "A60",
+    "A61",
+    "A62"
+  ],
+  "frontend_tests": {
+    "control": {
+      "tests": 44,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 40,
+      "junit": {
+        "path": "D:/tmp/r5q/header-keyboard-red/junit.xml",
+        "sha256": "e7234be3eec878888f7265d9da1075c1d4ab83ad5c4ef376098ae35c3d7a7888"
+      },
+      "log": {
+        "path": "D:/tmp/r5q/header-keyboard-red/vitest.log",
+        "sha256": "6c482f62f17df2850bf29d97c16613253ca46649221bb147760bc8e4c23a1096"
+      }
+    },
+    "focused_suite": {
+      "tests": 84,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 84,
+      "junit": {
+        "path": "D:/tmp/r5q/header-keyboard-reconciled/junit.xml",
+        "sha256": "271b77a74d1f39bc328e7707e8ef5a2c7fe0ef1534917c1cf6fc1c60ce7a9bd3"
+      },
+      "log": {
+        "path": "D:/tmp/r5q/header-keyboard-reconciled/vitest.log",
+        "sha256": "32e5b57b278d88a98037c8f945cfe55f3df69abdf5492a6574fd6f2b43208eb2"
+      }
+    },
+    "typed_header_retest": {
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 45,
+      "junit": {
+        "path": "D:/tmp/r5q/header-keyboard-typed/junit.xml",
+        "sha256": "09cae6af8a59b3c4ae2c3a91974303f6c19a34047670d2c0ad783c909ef482e8"
+      },
+      "log": {
+        "path": "D:/tmp/r5q/header-keyboard-typed/vitest.log",
+        "sha256": "c9dce054fe5ba928e42d15c7b0ec07b2e84cdcfff1ff29e9d4b5b81ea19c3835"
+      }
+    }
+  },
+  "frontend_build": {
+    "log": {
+      "path": "D:/tmp/r5q/header-keyboard-build/build.log",
+      "sha256": "dc197d0172c157fc229b3812d5aa75caa601584a697bb0ab9402434eede5dd7e"
+    },
+    "packaged_files": 80,
+    "tree_sha256": "f0a7194f876e13124358bb02f5408a6c832da50fbee22cc22dd95cca346fbf92",
+    "header_class_expressions": {
+      "compared_source": "6c4d90c0",
+      "current_source": "eecfb1e7",
+      "class_attributes_compared": 104,
+      "class_expressions_sha256": "9adb77b46ff4b66e93bcd003e0b5f624dd41940dfd7393a4a87d26804519daad",
+      "artifact": {
+        "path": "D:/tmp/r5q/header-keyboard-ui-shape.json",
+        "sha256": "413056c442650d45ff8858cee9d3fc4ac0916724b379a3edcee650f87ae6841a"
+      }
+    }
+  },
+  "wheel": {
+    "source_commit": "878126fdd9042be32ed1e8446cc084b5492d5ee8",
+    "artifact": {
+      "path": "D:/tmp/r5q/header-keyboard-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "aeba400122ffafb3de8acf33991829d3dc58512d4d603ec259c7fcd08b6dbef0"
+    },
+    "smoke": {
+      "path": "D:/tmp/r5q/header-keyboard-pkg/smoke.json",
+      "sha256": "b40d507244efb4cbb93087ce77609ebe1df8d1d75a5f1cddf60346347f27b87f"
+    },
+    "results": {
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "0eaf44f5-8b64-4435-9676-d33f1aa5de64",
+          "b623bca3-ba15-56da-953a-633fab4bd1be"
+        ],
+        "html_sha256": "ed040f0c5dfdbf1b3b7cebdc7a6dff62ce8fa7cd5e9eecb5a35919c5b928d64e",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "b623bca3-ba15-56da-953a-633fab4bd1be",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1474,
+        "payload_sha256": "c5dbf18396610c0f7ac8ec7d387ac11f6878782cffe31dbabb17b3ae50ea3089",
+        "wheel_sha256": "aeba400122ffafb3de8acf33991829d3dc58512d4d603ec259c7fcd08b6dbef0",
+        "installed_member_count": 1478
+      }
+    }
+  },
+  "visual_pair": {
+    "baseline": {
+      "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "log": {
+        "path": "D:/tmp/r5q/header-keyboard-visual/baseline-playwright.log",
+        "sha256": "9ee6b3b458d42aee9a2a5085cc1ee46fb94d8edb2fa458eaa5fea2bc4007204d"
+      }
+    },
+    "candidate": {
+      "wheel_source_commit": "878126fdd9042be32ed1e8446cc084b5492d5ee8",
+      "log": {
+        "path": "D:/tmp/r5q/header-keyboard-visual-recovered/candidate-playwright.log",
+        "sha256": "2779403dd0a2f40dbb34091cbfc3dfcd71993739fcc1d75d9970eada856d6ed5"
+      }
+    },
+    "cases_passed_per_runtime": 20,
+    "comparison_artifact": {
+      "path": "D:/tmp/r5q/header-keyboard-visual/paired-pixel-comparison.json",
+      "sha256": "068d6397d0e2fc0307a249447fc88cd49d0076d6035037cf3305d0df6df39c68"
+    },
+    "pixel_comparison": {
+      "pairs": [
+        {
+          "image": "desktop-about.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 1211,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0008409722222222222
+        },
+        {
+          "image": "desktop-agents-board-access.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 2978,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0020680555555555556
+        },
+        {
+          "image": "desktop-agents-key-setup.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 109261,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.07587569444444445
+        },
+        {
+          "image": "desktop-analytics.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-board-settings.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-dark-board.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 2212,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0015361111111111111
+        },
+        {
+          "image": "desktop-dark-header-menu.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 20295,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.01409375
+        },
+        {
+          "image": "desktop-design-system.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-guidelines.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 1826,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0012680555555555555
+        },
+        {
+          "image": "desktop-header-menu.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 20743,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.014404861111111111
+        },
+        {
+          "image": "desktop-help-bug.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 15712,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.010911111111111111
+        },
+        {
+          "image": "desktop-help-governance.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 2153,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.001495138888888889
+        },
+        {
+          "image": "desktop-help.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 146656,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.10184444444444445
+        },
+        {
+          "image": "desktop-ideations.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-knowledge-graph.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-refinements.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-reviewer-policy.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 158599,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.11013819444444445
+        },
+        {
+          "image": "desktop-specs.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-stories.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-tasks.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 1,
+          "pixels_total": 1440000,
+          "fraction_changed": 6.944444444444445e-07
+        },
+        {
+          "image": "mobile-about.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 1452,
+          "pixels_total": 329160,
+          "fraction_changed": 0.004411228581844695
+        },
+        {
+          "image": "mobile-agents-board-access.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 2875,
+          "pixels_total": 329160,
+          "fraction_changed": 0.008734354113501033
+        },
+        {
+          "image": "mobile-agents-key-setup.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 52361,
+          "pixels_total": 329160,
+          "fraction_changed": 0.1590746141694009
+        },
+        {
+          "image": "mobile-analytics.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-board-settings.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 261,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0007929274516952242
+        },
+        {
+          "image": "mobile-dark-board.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-dark-header-menu.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 20318,
+          "pixels_total": 329160,
+          "fraction_changed": 0.06172681978369182
+        },
+        {
+          "image": "mobile-design-system.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-guidelines.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-header-menu.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 20754,
+          "pixels_total": 329160,
+          "fraction_changed": 0.06305140357273059
+        },
+        {
+          "image": "mobile-help-bug.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-help-governance.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 30507,
+          "pixels_total": 329160,
+          "fraction_changed": 0.09268137076193948
+        },
+        {
+          "image": "mobile-help.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 60129,
+          "pixels_total": 329160,
+          "fraction_changed": 0.18267407947502734
+        },
+        {
+          "image": "mobile-ideations.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-knowledge-graph.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 264,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0008020415603353991
+        },
+        {
+          "image": "mobile-refinements.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-reviewer-policy.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 72649,
+          "pixels_total": 329160,
+          "fraction_changed": 0.22071029286669097
+        },
+        {
+          "image": "mobile-specs.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-stories.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-tasks.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        }
+      ],
+      "identical": 18
+    },
+    "mobile_menu_review": "The visual review finds the approved R04 Presets removal while Board, Guidelines, Design System, Knowledge Graph, Analytics, Agents, Help and About remain visible.",
+    "fixture_startup": "The first candidate attempt exceeded the 125-second harness startup timeout during concurrent launches. The new isolated run with a 300-second limit passed."
+  },
+  "installed_keyboard": {
+    "results": {
+      "viewports": [
+        [
+          1440,
+          1000
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "desktop": [
+        "menu_keyboard_open",
+        "menu_escape_return",
+        "board_keyboard_enter",
+        "board_forward_reverse_wrap",
+        "board_escape_return"
+      ],
+      "mobile": [
+        "menu_keyboard_open",
+        "about_announced",
+        "about_initial_focus",
+        "about_escape_return"
+      ]
+    },
+    "checks": {
+      "desktop-menu-dismissed": {
+        "focused_button": "Board and application menu",
+        "snapshot": {
+          "path": "D:/tmp/r5q/header-keyboard-live/browser-steps/desktop-menu-dismissed.yml",
+          "sha256": "dc59827df317af0f40351d6d7987945e7b3f5b7e79cb33eb63818bcb3d784eb9"
+        }
+      },
+      "desktop-board-initial-focus": {
+        "focused_button": "Close board settings",
+        "snapshot": {
+          "path": "D:/tmp/r5q/header-keyboard-live/browser-steps/desktop-board-initial-focus.yml",
+          "sha256": "5eb95b37a106c330652dd03181529215bee8eb47f0fe960d9cc2806fe8cae199"
+        }
+      },
+      "desktop-board-reverse-wrap": {
+        "focused_button": "Close",
+        "snapshot": {
+          "path": "D:/tmp/r5q/header-keyboard-live/browser-steps/desktop-board-reverse-wrap.yml",
+          "sha256": "7fb5fb42be8cda0df88bbff9600b6fbc070d471bf6098f859124981a2541d9c1"
+        }
+      },
+      "desktop-board-forward-wrap": {
+        "focused_button": "Close board settings",
+        "snapshot": {
+          "path": "D:/tmp/r5q/header-keyboard-live/browser-steps/desktop-board-forward-wrap.yml",
+          "sha256": "5eb95b37a106c330652dd03181529215bee8eb47f0fe960d9cc2806fe8cae199"
+        }
+      },
+      "desktop-board-closed": {
+        "focused_button": "Board and application menu",
+        "snapshot": {
+          "path": "D:/tmp/r5q/header-keyboard-live/browser-steps/desktop-board-closed.yml",
+          "sha256": "dc59827df317af0f40351d6d7987945e7b3f5b7e79cb33eb63818bcb3d784eb9"
+        }
+      },
+      "mobile-about-initial": {
+        "focused_button": "Close About",
+        "snapshot": {
+          "path": "D:/tmp/r5q/header-keyboard-live/browser-steps/mobile-about-initial.yml",
+          "sha256": "dea3bc7d098086d3d5bff311d5bae2e463f1bee8d85fc6e2001768934d57587a"
+        }
+      },
+      "mobile-about-closed": {
+        "focused_button": "Board and application menu",
+        "snapshot": {
+          "path": "D:/tmp/r5q/header-keyboard-live/browser-steps/mobile-about-closed.yml",
+          "sha256": "fbe5ae39a6cf2b1b96d13308bd2ed9c25616a9cf4811f4760a26dd236227e07c"
+        }
+      }
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-header-keyboard/desktop-board-focus.png",
+        "sha256": "7fa2d0b36a4b353f3dad351388d636db808db0dcd136bd2f76888370d7c35ecd"
+      },
+      {
+        "path": "output/playwright/r5-header-keyboard/mobile-about-focus.png",
+        "sha256": "f848c3bf31e81402fc267da665c1fb9363ec5e682d09e3bf0056dcb2b85c04df"
+      },
+      {
+        "path": "output/playwright/r5-header-keyboard/tagged-mobile-menu.png",
+        "sha256": "f046810a5c08608efc8da892c5c696af4ee0cff31a15f130862d82e77bf7f783"
+      },
+      {
+        "path": "output/playwright/r5-header-keyboard/lite-mobile-menu.png",
+        "sha256": "6e5885752cac30099aca0c0d629f6eb5f0bb0b554dc1b3ef6016cc848dc41663"
+      }
+    ],
+    "fixture_console": "Board Config requested the unconfigured Spec checklist binding and received HTTP 422. The same probe verified dialog navigation and focus restoration."
+  },
+  "source_preservation": {
+    "path": "inventory/ui-preservation-source.json",
+    "sha256": "3b705cb55097a77a4e3843b2a930039204fdff92fc3a66a8df0ee9022194efa1"
+  },
+  "data_isolation": "The original tagged and candidate visual probes and the keyboard probe each used disposable local stores."
+}

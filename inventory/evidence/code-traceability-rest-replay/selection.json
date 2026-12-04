@@ -1,0 +1,48 @@
+{
+  "source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "installed": [
+    {
+      "wheel_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed": [
+      "test_code_traceability_rest.py",
+      "test_code_traceability_persistence.py",
+      "test_human_task_submission_route.py",
+      "test_human_task_submissions.py",
+      "test_spec_planning_code_evidence_parity.py",
+      "test_native_target_overlap_projection.py"
+    ],
+    "execution": [
+      "test_code_traceability_rest.py::test_saved_board_code_traceability_controls_card_completion"
+    ]
+  },
+  "inputs": {
+    "tests/test_code_traceability_rest.py": {
+      "git_blob": "8aeaf1d42aa03ae78a5055f7ff26ccaade98e7ed",
+      "sha256_lf": "b4a3f76d9bd97afa20fe29845e6da54c1d598907e32f99385f9fb0616451da8b"
+    },
+    "tests/test_code_traceability_persistence.py": {
+      "git_blob": "cabb886e68158b47207ab82320d73202ea924424",
+      "sha256_lf": "3df95eb69527da49caf0ad3df8accb503408dbec680941c036d70979d937b5de"
+    },
+    "tests/test_human_task_submission_route.py": {
+      "git_blob": "c6d9b7b79ecf1ea2fda50cd84bf534f8fd6a1509",
+      "sha256_lf": "4d8fe221e963ffd011dada6b6e83c5180554a994d56c4b02feb663ab6ad44569"
+    },
+    "tests/test_human_task_submissions.py": {
+      "git_blob": "d2661474d5d2db50e2359f7d2c16857f83a49d1e",
+      "sha256_lf": "fc29b679550fa30a63319363ff0657e2f813ec6e342c8a89a343c5ef8391fa5c"
+    },
+    "tests/test_spec_planning_code_evidence_parity.py": {
+      "git_blob": "f19efa5f2ad04cf17087360f2a33c25f06a20ab7",
+      "sha256_lf": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34"
+    },
+    "tests/test_native_target_overlap_projection.py": {
+      "git_blob": "46a782bec9c1aa16ad6cd13a5a693ad3d44f54d6",
+      "sha256_lf": "32ed8e9330b26f6322fd734b3637de74d2b761c0d04c37f6ae33bc550b62529d"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "storage": {
+    "boards": [
+      {
+        "id": "e512098e-3ad4-42db-a53f-a9238a884614",
+        "name": "My Board"
+      },
+      {
+        "id": "2e70f4e6-d25f-4844-ac93-cec77d1e7b1c",
+        "name": "R5 retained UI fixture"
+      },
+      {
+        "id": "5be4962e-3ecf-4cbe-86a5-41cc5f51bc4a",
+        "name": "Stage creation fixture"
+      }
+    ],
+    "domain_counts": {
+      "boards": 3,
+      "stories": 0,
+      "specs": 1,
+      "cards": 11
+    },
+    "sqlite_quick_check": "ok"
+  }
+}

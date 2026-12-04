@@ -1,0 +1,60 @@
+{
+  "scope": "Bound the build resolver and replay the Core fixture in a separate CI process.",
+  "source_commit": "e804101a46ee537bf7f6baba1dfbe235fee43275",
+  "build_git_blob": "9d5dfbb5fd0e844d55cff89b430316db385ab505",
+  "workflow_git_blob": "1dc556af9d6ef5c3910ee9d35bffef62d9b522f0",
+  "frontend_lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a",
+  "npm": {
+    "platform": "linux-x64",
+    "node": "24.15.0",
+    "bundled_npm": "11.12.1",
+    "parent_npm": "11.19.1",
+    "selected_npm": "11.6.1",
+    "lock_sha256_before_and_after_install": "2cff254a364d496414dc65d05310a8c97eea57c18dd51d97297b18f8c490f137",
+    "packages_installed": 600,
+    "replays": {
+      "11.6.1": {
+        "exit": 0,
+        "raw_log_sha256": "4283f1cfceed83cdeabd74349e0be1eca3e684883de6f706e9119e14150866db"
+      },
+      "bundled": {
+        "exit": 1,
+        "raw_log_sha256": "93aba208d2c541aa261a3569b906e17392bb7ee9225cac61e3f97b15f80a9501"
+      },
+      "11.19.1": {
+        "exit": 1,
+        "raw_log_sha256": "d130837a31d68b85b4433a7e7f6347ce0607e2a36a7b082e3e5ea80be0f68087"
+      },
+      "exec-proof": {
+        "exit": 0,
+        "raw_log_sha256": "67255b6ce870b14909acbfc447999b2e683690eec50336ee6483b1065604b4d5"
+      }
+    }
+  },
+  "python": {
+    "module": "upstream/core/tests/test_cognitive_effectiveness_inventory_rkg01.py",
+    "shared_database_control_failed": "test_ts2_extractor_triggered_but_not_persisted_inferred",
+    "isolated_passed": 12,
+    "shared_junit_sha256": "dd17194d0e2ed612a75edcfe8c244b6bfef464c23b031ed026860048d2e22726",
+    "isolated_junit_sha256": "e5b2be08519fbf9f1539e546ac9ff221f92260528af26305bb6b38b9412dddea",
+    "packaging_passed": 8,
+    "packaging_opt_in_skipped": "test_lite_wheel_builds_the_local_app_from_declared_metadata",
+    "packaging_junit_sha256": "770f1ab3d2ab526d85b30b30911a7d18e73c51aa5ff001d9f9d630e67f3d1555"
+  },
+  "dispatch": {
+    "isolated_then_remaining_core": [
+      "uv run --locked --extra dev python -m pytest -x -v --tb=short -m not e2e and not stress upstream/core/tests/test_cognitive_effectiveness_inventory_rkg01.py",
+      "uv run --locked --extra dev python -m pytest -x -v --tb=short -m not e2e and not stress --ignore=upstream/core/tests/test_cognitive_effectiveness_inventory_rkg01.py upstream/core/tests"
+    ],
+    "community": [
+      "uv run --locked --extra dev python -m pytest -x -v --tb=short -m not e2e and not stress tests"
+    ],
+    "wheel_arguments_forwarded": true,
+    "install_failure_exit": 33,
+    "stopped_before_frontend_and_wheel_build": true,
+    "verification_failure_exit": 27,
+    "stopped_before_wheel_after_verification_failure": true,
+    "verification_failure_log_sha256": "06e84cec93473d773853ab4de9fd9a7602945523b047a881a4e9e62748d27c3a"
+  },
+  "hosted_failure_run": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46597222788"
+}

@@ -1,0 +1,9 @@
+baseline off accepts an unbound mockup 201 not_applicable
+baseline advisory stores an unbound mockup 201 warning
+baseline blocking accepts pinned revision 201 pass
+baseline blocking rejects absent binding 422 blocked
+baseline blocking rejects latest unpinned revision 422 blocked
+baseline blocking rejects another identity 422 blocked
+baseline blocking rejects an edit without evidence 422 blocked
+baseline blocking accepts an evidence-backed edit 200 pass
+baseline control still accepts an unbound mockup 201 not_applicable

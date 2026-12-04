@@ -1,0 +1,71 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 49 items
+
+upstream/core/tests/test_r08c_facade_migration.py::test_ts_3e57f597_inventory_of_migrated_call_sites PASSED [  2%]
+upstream/core/tests/test_r10b_rebuild_ingestion_port.py::test_community_entrypoints_share_configure_community_kg_registry PASSED [  4%]
+upstream/core/tests/test_r1_budget_gate.py::test_r1_uses_shared_scanner_tool_descriptions_profile_and_live_passes PASSED [  6%]
+upstream/core/tests/test_r1_tool_compaction.py::test_live_tool_description_budget_passes_after_compaction PASSED [  8%]
+upstream/core/tests/test_r1_tool_compaction.py::test_safety_guidance_discoverable_after_compaction PASSED [ 10%]
+upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[architecture] PASSED [ 12%]
+upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[card] PASSED [ 14%]
+upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[spec] PASSED [ 16%]
+upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[kg] PASSED [ 18%]
+upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[ideation] PASSED [ 20%]
+upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[test-scenario] PASSED [ 22%]
+upstream/core/tests/test_r1_tool_compaction.py::test_tool_names_stable_after_compaction PASSED [ 24%]
+upstream/core/tests/test_r3a_schema_honesty.py::test_ac8_scope_guard_no_sweep_strict_mode_intact PASSED [ 26%]
+upstream/core/tests/test_r3b_canonical_id.py::test_no_requirement_migration_in_write_surfaces PASSED [ 28%]
+upstream/core/tests/test_r5_imp1_human_only_skip.py::test_clear_cognitive_skip_mcp_is_human_only PASSED [ 30%]
+upstream/core/tests/test_r5_imp1_human_only_skip.py::test_record_cognitive_skip_mcp_is_human_only PASSED [ 32%]
+upstream/core/tests/test_r5_imp2_skip_overrides.py::test_cognitive_skip_does_not_mask_open_canonical_debt PASSED [ 34%]
+upstream/core/tests/test_r5_imp2_skip_overrides.py::test_spec_cognitive_skip_expired_when_revisit_past PASSED [ 36%]
+upstream/core/tests/test_r5_imp2_skip_overrides.py::test_spec_cognitive_skip_override_full_fields PASSED [ 38%]
+upstream/core/tests/test_r5_imp2_skip_overrides.py::test_spec_skip_filters_to_spec_cards PASSED [ 40%]
+upstream/core/tests/test_r5_imp3_human_skip_controls_audit.py::test_cognitive_human_apply_and_remove_are_audited PASSED [ 42%]
+upstream/core/tests/test_r5_imp4_human_only_remediation_text.py::test_ideation_tool_doc_skip_section_is_human_only PASSED [ 44%]
+upstream/core/tests/test_r5_imp5_technical_blockers_and_metric.py::test_ambiguity_skip_does_not_mask_cognitive_technical_blocker PASSED [ 46%]
+upstream/core/tests/test_r5_imp5_technical_blockers_and_metric.py::test_counter_not_incremented_on_human_rest_skip PASSED [ 48%]
+upstream/core/tests/test_r5_imp5_technical_blockers_and_metric.py::test_skip_never_masks_open_debt_in_verdict PASSED [ 51%]
+upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py::test_ts_4eee7e88_clear_cognitive_skip_mcp_fails_closed_ledger_unchanged PASSED [ 53%]
+upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py::test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged[skip] PASSED [ 55%]
+upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py::test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged[no_action] PASSED [ 57%]
+upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py::test_ts_4eee7e88_record_cognitive_skip_mcp_fails_closed_ledger_unchanged PASSED [ 59%]
+upstream/core/tests/test_r5_test2_context_skip_overrides_readonly.py::test_ts_62759ca4_spec_context_exposes_cognitive_skip_override PASSED [ 61%]
+upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py::test_ts_85e18262_dlq_visible_and_blocking_with_active_skip PASSED [ 63%]
+upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py::test_ts_85e18262_human_skip_cannot_mark_debt_resolved PASSED [ 65%]
+upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py::test_ts_85e18262_open_debt_visible_and_blocking_with_active_skip PASSED [ 67%]
+upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py::test_ts_9455d0bf_human_cognitive_apply_and_remove_audited PASSED [ 69%]
+upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_get_related_context_accepts_typed_uuid_refs PASSED [ 71%]
+upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_get_related_context_echoes_and_fails_closed PASSED [ 73%]
+upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_get_related_context_rejects_raw_uuid_before_graph_lookup PASSED [ 75%]
+upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_query_global_all_recovers_working_via_linear_fallback PASSED [ 77%]
+upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_query_global_echoes_applied_graph_layer PASSED [ 79%]
+upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_query_global_invalid_graph_layer_fails_closed PASSED [ 81%]
+upstream/core/tests/test_r6_imp4_lineage_root_immediate_and_counts.py::test_lineage_counts_label_raw_vs_effective PASSED [ 83%]
+upstream/core/tests/test_r6_test1_kb_propagation_context_counts.py::test_ts_0143209c_spec_context_kb_single_prefix_after_two_hops PASSED [ 85%]
+upstream/core/tests/test_r6_test1_kb_propagation_context_counts.py::test_ts_3c459332_spec_context_lineage_counts_unambiguous PASSED [ 87%]
+upstream/core/tests/test_r_p2_01_sqlite_raw_ledger.py::test_community_rebuild_ingestion_owns_raw_sqlite_adapter PASSED [ 89%]
+upstream/core/tests/test_r_p2_01_sqlite_raw_ledger.py::test_core_rebuild_contract_no_longer_uses_raw_sqlite PASSED [ 91%]
+upstream/core/tests/test_r_p2_06b_scheduler_extraction.py::test_settings_service_does_not_reach_singleton_or_adapter PASSED [ 93%]
+upstream/core/tests/test_r_p2_06c_settings_effects_contract.py::test_startup_boundary_gate_passes_real_facade PASSED [ 95%]
+upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal PASSED [ 97%]
+upstream/core/tests/test_readme_live_counters_guard.py::test_core_readme_live_counters_match_mechanical_sources PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+  It will be compatible before version 2.0.0.
+    from authlib.jose import JsonWebKey, JsonWebToken
+
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+    from ._compat import httpx2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\replay\core-04\junit.xml -
+================= 49 passed, 2 warnings in 376.40s (0:06:16) ==================

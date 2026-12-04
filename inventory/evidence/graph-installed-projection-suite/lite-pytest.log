@@ -1,0 +1,75 @@
+............................................................             [100%]
+============================== warnings summary ===============================
+C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\installed-release-036fbe8e-replay\runtime\Lib\site-packages\_pytest\python.py:124
+  C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\installed-release-036fbe8e-replay\runtime\Lib\site-packages\_pytest\python.py:124: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_grafx_card_dependency_projection.py::test_dependency_ownership_removal_and_compensation, argvalues type: product
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+tests\test_projection_materialized_parity.py:259
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:259: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(180)
+
+tests\test_projection_materialized_parity.py:335
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:335: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(180)
+
+tests\test_projection_materialized_parity.py:399
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:399: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:555
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:555: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:567
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:567: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:618
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:618: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:645
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:645: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:710
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:710: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:805
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:805: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:866
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:866: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:881
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:881: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:890
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:890: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:957
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:957: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_projection_materialized_parity.py:1058
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_projection_materialized_parity.py:1058: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests\test_native_spec_relationship_parity.py:17
+  D:\Projetos\Techridy\okto-pulse-lite\.worktrees\r5\tests\test_native_spec_relationship_parity.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.timeout - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.timeout(480)
+
+tests/test_projection_materialized_parity.py::test_native_spec_projection_uses_durable_journal_and_short_ack
+  tests\test_projection_materialized_parity.py:398: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.asyncio
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+60 passed, 17 warnings in 1478.31s (0:24:38)

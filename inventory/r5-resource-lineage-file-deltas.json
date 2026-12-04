@@ -1,0 +1,528 @@
+{
+  "scope": "Tagged-to-release review of governed resources, architecture, Knowledge, Spec readiness and lineage.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "9eeabc6affaad78f9ed4ead6e8e2fd495838cfa9",
+  "standard_marker": "not e2e and not stress",
+  "raw_observations": {
+    "pending-resource-lineage-tests": {
+      "test_source": "34e0b5cf85b93563435bdde347486d80b2a0b3c2",
+      "raw_junit_sha256": "85023643e81f0a434012d5606b8e28286e2c3a333c2ae8e4ac179bc849df4186",
+      "passed": 164
+    },
+    "resource-lineage-mcp": {
+      "test_source": "9eeabc6affaad78f9ed4ead6e8e2fd495838cfa9",
+      "raw_junit_sha256": "f4883372e2866f6141cb8d442b41a82366da969a07eb772dd5e04ba8de4dd806",
+      "passed": 8
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml",
+        "sha256": "46190173ed1f04267a5b9b2d173f6e0395e57dff16f5ec235d6e8d202883beb0"
+      },
+      "passed": 164,
+      "files": {
+        "tests/test_architecture_adoption_characterization.py": "6f52291a3956d60a5db832b98142baf17f53c2ca",
+        "tests/test_architecture_start_transition.py": "30c9fe2f3ae27da383abe8b382969b702e310f44",
+        "tests/test_knowledge_propagation_adapter.py": "ac3262c9bff1eee1a9e616cf33c7b9665d94100d",
+        "tests/test_lineage_dependency_graph.py": "3a8d04530b06b9558e6d5822fad45f816a0c49f4",
+        "tests/test_lineage_query_transport.py": "1de673db08e3f4b4051bf4196051958d1e3ee9b4",
+        "tests/test_r02_imp1_attachment_storage_provider.py": "234241e3782598d952e4ceea1ea7ca0d8795fc83",
+        "tests/test_skm_spec_dependency_persistence.py": "9f9a8726d49f16f10858b0db364c833de0a26181",
+        "tests/test_skm_spec_dependency_rest.py": "6a54db972945c4e6285082506b5734c2229a9256",
+        "tests/test_skm_spec_dependency_schema.py": "6bf71e0553156fc63a206c8c454f2a57e7f897f3",
+        "tests/test_spec_planning_resource_parity.py": "c5afc9866a63550c334ac32254b7ca7949351674"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml",
+        "sha256": "ad2d7d82b864a5efa98f3fcf965ecf75c01ae9d971819d50ad61923e60d2520b"
+      },
+      "passed": 8,
+      "files": {
+        "tests/test_lite_architecture_mockup_migration.py": "25cd1d3b9f45b19f02514befdd07aad339b56e70",
+        "tests/test_lite_mcp_cards.py": "410cadb3c9cd6e385c73203af640ee292eec67e9",
+        "tests/test_lite_mcp_knowledge.py": "c1b2768e10fa394d9e38ecef8a982b6606daf4e8",
+        "tests/test_lite_mcp_resources.py": "22a478ad6ebff16ed64f80239952551c81f2191a",
+        "tests/test_lite_mcp_specs.py": "c223e7f37393307b68a61618a6ff12b15d6dc21b"
+      }
+    },
+    {
+      "runner": "pytest",
+      "passed": 83,
+      "files": {
+        "upstream/core/tests/test_architecture_mcp.py": "71b60d4dddb5eedf9df02745042094e676739dad",
+        "upstream/core/tests/test_architecture_repository.py": "dfe4a3feb92070081f960ee6a8f6b0843d034a37",
+        "upstream/core/tests/test_architecture_rest.py": "45e6cf9367879039ff4bf009dceae85b5ecb3099"
+      },
+      "junit": {
+        "path": "inventory/evidence/mermaid-credential-file-deltas/mermaid-core.xml",
+        "sha256": "88d219a0bd9b0f0f65158b340b54a5848e265009015feb2a08d5f1cbc1fe62f5"
+      },
+      "original_junit_sha256": "64b25610253c1a7900217482cfd4cec8c3847d79ac0b41c1cbf6615221900e4e"
+    },
+    {
+      "runner": "pytest",
+      "passed": 82,
+      "files": {
+        "upstream/core/tests/test_bug_regression_locked_spec.py": "36dead08e67c1100984aaf75cb251f213945551e",
+        "upstream/core/tests/test_bug_workflow_remediation.py": "8ff1c19050bcdc9356c1055164f5b27f41add208",
+        "upstream/core/tests/test_card_cross_board_hardening.py": "33653f736fc990e9535a448de7552b552885928b",
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py": "aee830fa20ece86d83fa93fba2843d6f08ee0c8d",
+        "upstream/core/tests/test_mcp_rest_parity.py": "59681ecb891009d07e3de8502ff522e3f095055c"
+      },
+      "junit": {
+        "path": "inventory/evidence/mcp-retained-route-file-deltas/core.xml",
+        "sha256": "1d220641dc43a6a4ee07554ff9cc7a315f0264b9a701be21f19170f703d19968"
+      },
+      "original_junit_sha256": "ab2df2f84a55e7731b10d752cbdc2c5b6f6c6dc6d04d119bacb8147421757ce1"
+    },
+    {
+      "runner": "pytest",
+      "passed": 1047,
+      "junit": {
+        "path": "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "sha256": "d605a7e739d2db4cf184f3fe9870e4eb0c3809ab476816197569340b6e8a7e44"
+      },
+      "files": {
+        "upstream/core/tests/test_activity_log_cursor_pagination.py": "bca2c2bb996cd0f3e0a74ca3abd51b2471c5d66d",
+        "upstream/core/tests/test_board_governance_critical_context_wiring.py": "7f5c71f6c040a607f0acab00fdd1e9b54011fd07",
+        "upstream/core/tests/test_board_governance_settings.py": "4116da2691d3f4a090c46bb591f15ce21fb65db1",
+        "upstream/core/tests/test_bug01_a2_confirm_consumability.py": "924c3a9beef2cac27114f6a908aab8283636e1f7",
+        "upstream/core/tests/test_bug_evaluate_s2.py": "6d7b5ac2744ec9d0e74d9a0f8389fc5c405050d0",
+        "upstream/core/tests/test_bug_flow_doc_reconciliation.py": "784624117fb1b0704230de1db62ecfad5cab5f46",
+        "upstream/core/tests/test_card_resequence.py": "1a2026231aedbca3dc2808bf6d383bfe97786917",
+        "upstream/core/tests/test_card_resequence_contract.py": "90853b297f494cf12d93064a04d37ea3dfcc9da5",
+        "upstream/core/tests/test_code_traceability_application.py": "14d6040e1589d641204e51dff9990fe4f7efa342",
+        "upstream/core/tests/test_code_traceability_events_kg.py": "b8175bb479a6bfc9fcf155a13502ec1eadddd6de",
+        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py": "7e7e7a3c0bb3a72b7c15941d8fbdd4a6f2f5be53",
+        "upstream/core/tests/test_cognitive_policy_preservation.py": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+        "upstream/core/tests/test_e2e043_kg_boundaries.py": "4783d66a40cc81a6d47f1126b8af253a310a7259",
+        "upstream/core/tests/test_evidence_v2_gate_integration.py": "8c6996927525e1523a0f5abc121f2e1c4ba1f53d",
+        "upstream/core/tests/test_evidence_v2_mcp_boundary.py": "b9d9b584a7f38a16cabba5eeae80a3ab730dc94e",
+        "upstream/core/tests/test_flow_health_settings.py": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+        "upstream/core/tests/test_kg_decision_history_semantic.py": "5010f75564ce417e5e13e71e36bc548c8e5b53bf",
+        "upstream/core/tests/test_kg_global_discovery.py": "8a5aa8b19b217c0f9f5eed0616664dc14a2d0765",
+        "upstream/core/tests/test_kg_graph_export.py": "788bec49a01a157ede26a5e9cb32f5a5a562d95a",
+        "upstream/core/tests/test_kg_mcp_acl_safe_write.py": "f5668a4018a4afc113b94772c1ead8bd32019882",
+        "upstream/core/tests/test_kg_r1_imp2.py": "581e25ec08cec02cee751b145d15cca41c2aead5",
+        "upstream/core/tests/test_mcp_context_projection.py": "e697bf69979a52040507e0d42049ddcdafbb656c",
+        "upstream/core/tests/test_mcp_current_validation_context.py": "303fb6ce496168851b1e8c91f478a80487a8290d",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py": "e3422dd6a20eaf34c530547c69bdeb8c911560ed",
+        "upstream/core/tests/test_mcp_mutation_granular_permissions.py": "a46280f8dc1e2f846f233db7e6ff7445911242fb",
+        "upstream/core/tests/test_native_projection_preparation.py": "0a1040dca8ae359ad2b4645aa709b49b63598b43",
+        "upstream/core/tests/test_open_qa_count_badges.py": "60ce36f99329cb2ca531866231c36bfe61c89f2a",
+        "upstream/core/tests/test_r01a_agents_crud_uow.py": "e9e9eb2f95c35f6a41a40adc04488d4f408fc660",
+        "upstream/core/tests/test_r01a_mcp_card_uow.py": "a763ba53554f52ca0805013cad54a7493625bb33",
+        "upstream/core/tests/test_r01a_mcp_consolidation_uow.py": "eccf236d4c1d5ef1ae969332a084f7d448583d95",
+        "upstream/core/tests/test_r01a_mcp_ideation_uow.py": "96692598d5da4aa059b835b890f1cef70d001f99",
+        "upstream/core/tests/test_r01a_mcp_refinement_uow.py": "2c13f802d5fa103d2e2895781d6503d62e4e9bfc",
+        "upstream/core/tests/test_r01a_mcp_spec_uow.py": "fe941a04a7aea75c7dd2f2cfcc776b48dfbd4f7f",
+        "upstream/core/tests/test_r01a_spec_crud_uow.py": "1ea4a3a927c116df90fea527b738cb7156bbebf4",
+        "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py": "0c8cc3710dc361f098ff04d18a8efa47ab59a7b6",
+        "upstream/core/tests/test_r01a_specs_structured_validation_uow.py": "aa485c67c8390a2103501fe5364ecd06bba375fc",
+        "upstream/core/tests/test_r5_imp2_skip_overrides.py": "5106bb8481cdf4fd07dcaadbf4e5c60ee44528fc",
+        "upstream/core/tests/test_r5_impl3_qa_role_separation.py": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+        "upstream/core/tests/test_rkg04_connectivity_dlq_reprocess.py": "288419612ec9a7953938cfee2febc786fd974e36",
+        "upstream/core/tests/test_rkg05_health_readiness.py": "4791c7ba5d176f4001784a4d0ceb0fe503ac28ff",
+        "upstream/core/tests/test_rkg07_replay_regression.py": "dda93b794f232a7d272686e416546c20687c03bf",
+        "upstream/core/tests/test_scenario_type_rest_contract.py": "582c5a57abdab5f5a1181ac1e5060fad52271370",
+        "upstream/core/tests/test_scenario_verification_method.py": "d08872304e0cf2c8afabef8e4b9c4275ca93357f",
+        "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py": "b2fb069833e671b15665f2c006422dd4a14738c2",
+        "upstream/core/tests/test_skb_b13_policy_governance_use_cases.py": "734c5ab1bc761a3d2156d6fe4b6c443e61c2aaa7",
+        "upstream/core/tests/test_spec_coverage_cancelled_filter.py": "9cbe9379ab047aba6feaf4aaff93b2bf865474a6",
+        "upstream/core/tests/test_spec_evaluation_rest_parity.py": "27defda078bac0eb894ba7d3ca5fdb0ce40dd902",
+        "upstream/core/tests/test_spec_planning_readiness.py": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+        "upstream/core/tests/test_story_refinement_rest_regressions.py": "0861241a96e07e2c404d5db331c660de3a59e694",
+        "upstream/core/tests/test_task_rejected_lifecycle_core.py": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f",
+        "upstream/core/tests/test_task_requirement_link_gate.py": "3edeaf8a49d646dbc6bb228a40a19ff9d59a0cb6",
+        "upstream/core/tests/test_test_scenario_lifecycle.py": "dc9be2a36f6081ebcd0eb2f1d5ded6817256a695",
+        "upstream/core/tests/test_transition_core_authorization.py": "d373102c8e808cbafa718e23af2f0434ccecc16b",
+        "upstream/core/tests/test_validation_gates_unchanged.py": "677f26a2a186804ff26853580f4a063923f6761c"
+      }
+    },
+    {
+      "runner": "pytest",
+      "passed": 238,
+      "files": {
+        "upstream/core/tests/test_c11_mcp_pagination_goldens.py": "cb61fd07184fd87f971cdb8ee37ac03593a61a23",
+        "upstream/core/tests/test_decision_review.py": "8370e50e56ea66140b0b1bde54275acd9aa016bd",
+        "upstream/core/tests/test_delivery_readiness_authorization.py": "855fadae7070afda6c0327955bc1bf270abf317e",
+        "upstream/core/tests/test_ir_or_requirements.py": "a1e0bd1fafd559916e54900102f7e23b38c5ee56",
+        "upstream/core/tests/test_r4_imp4_gate_readiness.py": "769979082d309a3dd4d0193d82e8f44fc6a7610c",
+        "upstream/core/tests/test_spec_dependencies_core.py": "bcdae330cb256614c2ee83c9444dc2a791dbce99",
+        "upstream/core/tests/test_task_reviewer_separation.py": "f2319bf5c668a3b825a43691174b8557e9fd07f0"
+      },
+      "junit": {
+        "path": "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml",
+        "sha256": "575cd3dc6292b98548627f82887b8e730339c4708e1a8a55e60f5ecd5e2326e6"
+      },
+      "original_junit_sha256": "05d3ef0d2e41a476948228409c1100ab03d71ef945cb5636ca1de0c3b77589d0"
+    }
+  ],
+  "packaged_sources": {
+    "src/core/models/knowledge_propagation.py": {
+      "wheel_member": "core/models/knowledge_propagation.py",
+      "sha256_lf": "9e2beee816dc4a0b9d9d63a024aff964abf15473d5d7c9b19bbe9fc83ef82c66"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_spec_dependency.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_spec_dependency.py",
+      "sha256_lf": "bcfe429ee2731d4f02b29be81f2f931d9126e84c031359346d3898d50730f997"
+    },
+    "src/core/application/use_cases/knowledge_propagation.py": {
+      "wheel_member": "core/application/use_cases/knowledge_propagation.py",
+      "sha256_lf": "c90bf2d1f2c4e6fabd590c8160d16ae8aece2becd6ae88196a50434f7a7837f9"
+    },
+    "src/core/application/kg_runtime_access.py": {
+      "wheel_member": "core/application/kg_runtime_access.py",
+      "sha256_lf": "01b23f59d45be87cb6fb5d31b2d5c1307e155ab18228ebc90a7b60e557e83ea1"
+    },
+    "src/core/domain/spec_dependency.py": {
+      "wheel_member": "core/domain/spec_dependency.py",
+      "sha256_lf": "036c4782b2f579642659a9eb99d9a0ab05491eeaa757b3edfff060369e32923a"
+    },
+    "src/core/services/effective_resource_propagation.py": {
+      "wheel_member": "core/services/effective_resource_propagation.py",
+      "sha256_lf": "bdb3ae2eebe6ea1c5a6ae7867cea4dd6d95babc6ad26626922ff60920e585e44"
+    },
+    "src/core/application/use_cases/mcp_mockups_copy_lists.py": {
+      "wheel_member": "core/application/use_cases/mcp_mockups_copy_lists.py",
+      "sha256_lf": "a01590a9bfdd5afcf0b37c159bca92c4d1d414aaecf90a750722549bcc499e4e"
+    },
+    "src/core/application/use_cases/architecture_crud.py": {
+      "wheel_member": "core/application/use_cases/architecture_crud.py",
+      "sha256_lf": "49cdffecb39a62c6b603eae59547676f1e8ab1d35367873d71fb4211e319e207"
+    },
+    "src/pulse_lite/api/architecture.py": {
+      "wheel_member": "pulse_lite/api/architecture.py",
+      "sha256_lf": "7ced25fc20a699e5a7e1ab0f239c092e4927caf32ee967c96141b2b7eaf42a97"
+    },
+    "src/pulse_lite/adapters/sqlalchemy_knowledge_propagation.py": {
+      "wheel_member": "pulse_lite/adapters/sqlalchemy_knowledge_propagation.py",
+      "sha256_lf": "e4241997ed5eb2a2f5b6bf2226c8135fa982672355f4bef3db47132f0a4686a5"
+    },
+    "src/core/services/spec_planning_readiness.py": {
+      "wheel_member": "core/services/spec_planning_readiness.py",
+      "sha256_lf": "ceb473084ce102980bde922d304028f766f03bd1b60cc380455afddcc946bd4f"
+    }
+  },
+  "installed_replay_references": [],
+  "files": {
+    "src/core/application/kg_runtime_access.py": {
+      "id": "files:core:src/okto_pulse/core/application/kg_runtime_access.py",
+      "authority": "M01/R08/A1-08",
+      "baseline_blob": "1ff293e1dbb931533ade2c48362d73a7511ec449",
+      "candidate_blob": "ba3709693a8cdd4479473c0296e55b65db21136f",
+      "authorized_delta": "Expose the typed discovery runtime and canonical bounded Knowledge search.",
+      "review": "Exposes the typed discovery runtime and runs a Board-scoped canonical query with source provenance and a bounded result. Missing graph capabilities retain a typed reply.",
+      "cases": [
+        "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources",
+        "tests/test_lite_mcp_knowledge.py::test_missing_graph_query_port_keeps_typed_lite_error"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "src/core/application/use_cases/architecture_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/architecture_crud.py",
+      "authority": "M02/R08/A1-10",
+      "baseline_blob": "9329e1df2ec31d9bb456e4671739a6bd154806e8",
+      "candidate_blob": "a7899da22ba6ca24053cfa142a342f45f5d852ef",
+      "authorized_delta": "Preserve Mermaid source access and count the Card copy summary inside the copy transaction.",
+      "review": "Lets Lite own create and update commits, runs the same payload validation off the async loop, reads versioned Mermaid, and counts the Card's copies within the existing transaction.",
+      "cases": [
+        "tests/test_lite_architecture_mockup_migration.py::test_architecture_authoring_and_retained_reads_match_native_mcp",
+        "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py::test_copy_architecture_handler_summary_full_and_unsupported"
+      ],
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml",
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "src/core/application/use_cases/knowledge_propagation.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/knowledge_propagation.py",
+      "authority": "M02/M06/K09",
+      "baseline_blob": "6067ae04886784176685dec0ea843fd3701a9382",
+      "candidate_blob": "702be6f21a36c522d2cced69a1c588a55bbad86a",
+      "authorized_delta": "Keep governed Card Knowledge creation in the Lite writer's transaction.",
+      "review": "Lets Lite's Card writer control the enclosing commit for assignment selection, mutation replay and persistence. Existing callers retain the native default commit.",
+      "cases": [
+        "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "src/core/application/use_cases/mcp_mockups_copy_lists.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py",
+      "authority": "M02/R08/K09/K17/A1-09",
+      "baseline_blob": "b674e704d6548432576ce0b92805870d09927226",
+      "candidate_blob": "1160abd1fa450929e7fd7889d4dcb404e11d4e28",
+      "authorized_delta": "Expose the native source annotation and governed Spec-to-Card resource copy.",
+      "review": "Reuses the native copy result and keeps optional caller-owned commit for source annotations. Preserves empty-copy explanations, scope validation and existing callers' transaction ownership.",
+      "cases": [
+        "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_appends_annotation_on_its_source[ideation-Ideation-idea]",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_appends_annotation_on_its_source[refinement-Refinement-refine]",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_appends_annotation_on_its_source[spec-Spec-spec]",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_appends_annotation_on_its_source[story-Story-story]",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_copies_effective_mockups_and_answered_qa"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "src/core/domain/spec_dependency.py": {
+      "id": "files:core:src/okto_pulse/core/domain/spec_dependency.py",
+      "authority": "M02/M03/M08/R08/K15/K17",
+      "baseline_blob": "f2efc1da652a815810b9dcae39ee841f8045d1f8",
+      "candidate_blob": "cd5d0d1eef231f59925d93653c2784ef3cd0620c",
+      "authorized_delta": "Apply the native dependency fence to Spec starts from review and share the dependency audit projection across transports.",
+      "review": "Shares audit fields and omits absent historical metadata across transports. The execution-source predicate admits Review, Validated and Done and excludes the other states.",
+      "cases": [
+        "tests/test_skm_spec_dependency_persistence.py::test_lite_spec_precedence_uses_the_native_graph_revision_and_receipts",
+        "tests/test_skm_spec_dependency_persistence.py::test_rest_spec_dependency_ledger_matches_native",
+        "upstream/core/tests/test_spec_dependencies_core.py::test_validated_and_done_specs_can_enter_execution"
+      ],
+      "replays": [
+        "inventory/evidence/lifecycle-review-file-deltas/lifecycle-core.xml",
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "src/core/models/knowledge_propagation.py": {
+      "id": "files:core:src/okto_pulse/core/models/knowledge_propagation.py",
+      "authority": "M02/R08/K09/K17/A1-10",
+      "baseline_blob": "81cb180aa778996c2868ea615507a517797b165d",
+      "candidate_blob": "10f7ba7c1b410109bebeba356a7f289cf22dfb41",
+      "authorized_delta": "Describe native mockup and architecture selection on governed Spec derivation requests.",
+      "review": "Accepts explicit mockup and design selection and architecture mode on the governed derivation DTO. The omitted Knowledge selection and strict rejection of extra input remain.",
+      "cases": [
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[ideation-reference_only]",
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[refinement-copy]"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "src/core/services/effective_resource_propagation.py": {
+      "id": "files:core:src/okto_pulse/core/services/effective_resource_propagation.py",
+      "authority": "M02/M03/K09",
+      "baseline_blob": "26dbf805b44b8863e9740ed1966edde0dadee32c",
+      "candidate_blob": "040676655373d0b9b22fcf8be9cf5e7e88e6ec05",
+      "authorized_delta": "Use native Knowledge assignments for the Lite Spec create path.",
+      "review": "Snapshots direct Refinement or eligible ancestor Knowledge with the native assignment writer. The Lite create path reports the snapshot count and retains mockup and architecture selection.",
+      "cases": [
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[ideation-reference_only]",
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[refinement-copy]",
+        "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml",
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "src/core/services/spec_planning_readiness.py": {
+      "id": "files:core:src/okto_pulse/core/services/spec_planning_readiness.py",
+      "authority": "M01/M08/K06/A16/A1-06",
+      "baseline_blob": "18eaac14981f78467040a0f8d8dbdf44eb9d0339",
+      "candidate_blob": "3ac2e5a1b33671afdfb7ac9a59ac088d378b7b31",
+      "authorized_delta": "Show Off and its policy source for planning coverage checks, including the Board-wide Task requirement-link override. Report the native Architecture N/A mark independently from disabled policy. Preserve native predicates, per-Task exceptions and Code Evidence integrity checks. Count Spec coverage exceptions only when they determine an effective gate result. Report the effective Board or Spec origin when Task decomposition is Off.",
+      "review": "Distinguishes Board-disabled checks, explicit Spec exceptions and resource inapplicability. Counts only effective exceptions and keeps Code Evidence integrity and re-enabled Task-link blockers.",
+      "cases": [
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_missing-False-mcp]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_missing-False-rest]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_missing-True-mcp]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_missing-True-rest]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_na-False-mcp]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_na-False-rest]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_na-True-mcp]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_na-True-rest]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_off-False-mcp]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_off-False-rest]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_off-True-mcp]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[architecture_off-True-rest]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[uncovered_mockup-False-mcp]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[uncovered_mockup-False-rest]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[uncovered_mockup-True-mcp]",
+        "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions[uncovered_mockup-True-rest]",
+        "upstream/core/tests/test_spec_planning_readiness.py::test_board_task_link_override_is_off_and_restores_blocking_when_cleared",
+        "upstream/core/tests/test_spec_planning_readiness.py::test_coverage_explains_which_configuration_disabled_the_check",
+        "upstream/core/tests/test_spec_planning_readiness.py::test_decomposition_off_reports_the_effective_source[False-True-decomposition_disabled_by_spec_exception]",
+        "upstream/core/tests/test_spec_planning_readiness.py::test_decomposition_off_reports_the_effective_source[True-False-decomposition_disabled_by_board_policy]",
+        "upstream/core/tests/test_spec_planning_readiness.py::test_decomposition_off_reports_the_effective_source[True-True-decomposition_disabled_by_board_policy]"
+      ],
+      "replays": [
+        "inventory/evidence/core-behavioral-test-file-deltas/reconciled.xml",
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_knowledge_propagation.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py",
+      "authority": "M02/M03/K09/K15/A1-08",
+      "baseline_blob": "5423921231c12fa016ac6397c52f3668850f8ef8",
+      "candidate_blob": "82b1e93cf046c88d9d080fc94709bc38062812bd",
+      "authorized_delta": "Resolve eligible ancestor Knowledge for a Refinement fallback. Revalidate an existing snapshot's bound ancestor during refresh after a direct resource is added.",
+      "review": "Fresh Refinement selection prefers direct Knowledge. An existing snapshot can refresh a still-bound ancestor and verifies the current source row under its fence, retaining earlier snapshots.",
+      "cases": [
+        "tests/test_knowledge_propagation_adapter.py::test_snapshot_refresh_and_global_drop_round_trip_temporal_history[direct]",
+        "tests/test_knowledge_propagation_adapter.py::test_snapshot_refresh_and_global_drop_round_trip_temporal_history[retained-ancestor]",
+        "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml",
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "src/pulse_lite/adapters/sqlalchemy_spec_dependency.py": {
+      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py",
+      "authority": "M01/M08/K06/A1-06/A1-07",
+      "baseline_blob": "8ae8860058b8d12e55f440f1513ab7633b4a8c63",
+      "candidate_blob": "652ca41dc5f0b659d9d36c026f7f3cd5565195a6",
+      "authorized_delta": "Record the current semantic subject revision in the same transaction as each successful Spec dependency edit.",
+      "review": "Queues each successful dependency mutation's semantic subject event in the same transaction as the version write. Replays and conflicts preserve the stored revision and attribution.",
+      "cases": [
+        "tests/test_skm_spec_dependency_persistence.py::test_lite_spec_precedence_uses_the_native_graph_revision_and_receipts",
+        "tests/test_skm_spec_dependency_persistence.py::test_rest_spec_dependency_ledger_matches_native"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "src/pulse_lite/api/architecture.py": {
+      "id": "files:community:src/okto_pulse/community/api/architecture.py",
+      "authority": "M02/R08/A1-10",
+      "baseline_blob": "9ecb538948d6c3584eb6d2973cc7028fd664c1be",
+      "candidate_blob": "77a61b1485b3c597c799e21b6a3fd12f40047b7c",
+      "authorized_delta": "Preserve Mermaid source access and offer the native copy profiles alongside the existing design array.",
+      "review": "Keeps bare copy arrays and offers the summary and full response profiles with Board scope. The authoring schema is scoped to an accessible Board and versioned Mermaid uses the existing diagram payload route.",
+      "cases": [
+        "tests/test_lite_architecture_mockup_migration.py::test_architecture_authoring_and_retained_reads_match_native_mcp",
+        "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+        "upstream/core/tests/test_architecture_mcp.py::test_rest_reads_native_architecture_schema_with_board_scope",
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py::test_copy_architecture_handler_summary_full_and_unsupported"
+      ],
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml",
+        "inventory/evidence/mermaid-credential-file-deltas/mermaid-core.xml",
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml"
+      ]
+    },
+    "tests/test_architecture_adoption_characterization.py": {
+      "id": "files:community:tests/test_architecture_adoption_characterization.py",
+      "authority": "M02/R08/K09/K17/A1-10/A92",
+      "baseline_blob": "ea24e43c39e3672680343271c04287b0c3f59704",
+      "candidate_blob": "6f52291a3956d60a5db832b98142baf17f53c2ca",
+      "authorized_delta": "Verify selective derivation from both parents through REST and native replay.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "tests/test_architecture_start_transition.py": {
+      "id": "files:community:tests/test_architecture_start_transition.py",
+      "authority": "M08/A1-06/A1-07",
+      "baseline_blob": "77cdb2feda4bbcf39b5444a40ab639914f432d07",
+      "candidate_blob": "30c9fe2f3ae27da383abe8b382969b702e310f44",
+      "authorized_delta": "Check the native blocker for a scenario with no linked active delivery cards.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "tests/test_knowledge_propagation_adapter.py": {
+      "id": "files:community:tests/test_knowledge_propagation_adapter.py",
+      "authority": "K09/K15/A1-08",
+      "baseline_blob": "c9f0e218448bca1a1abee7f2f924cd5fc3ca5481",
+      "candidate_blob": "ac3262c9bff1eee1a9e616cf33c7b9665d94100d",
+      "authorized_delta": "Verify that bound ancestor snapshots can refresh without making ancestor Knowledge eligible for fresh selections.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "tests/test_lineage_dependency_graph.py": {
+      "id": "files:community:tests/test_lineage_dependency_graph.py",
+      "authority": "M02/R08/K03/K04/K17",
+      "baseline_blob": "8d9e6f0fe847575acb5e211bea76846a5b70dda9",
+      "candidate_blob": "3a8d04530b06b9558e6d5822fad45f816a0c49f4",
+      "authorized_delta": "Verify Lite lineage batching through the same native relationship graph.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "tests/test_lineage_query_transport.py": {
+      "id": "files:community:tests/test_lineage_query_transport.py",
+      "authority": "M02/R08/K03/K04/K09/K17",
+      "baseline_blob": "b738b928962819e58640b7ddcd8bd2153ea55846",
+      "candidate_blob": "1de673db08e3f4b4051bf4196051958d1e3ee9b4",
+      "authorized_delta": "Compare paged lineage, scoped reads and operational guides through native projections.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "tests/test_r02_imp1_attachment_storage_provider.py": {
+      "id": "files:community:tests/test_r02_imp1_attachment_storage_provider.py",
+      "authority": "M02/R08/K09/K15/K17/A1-08",
+      "baseline_blob": "787878f7bf5cb89c8a66094d99987471dc1071f2",
+      "candidate_blob": "234241e3782598d952e4ceea1ea7ca0d8795fc83",
+      "authorized_delta": "Compare native inline and reference attachments with the retained multipart writer and downloader.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "tests/test_skm_spec_dependency_persistence.py": {
+      "id": "files:community:tests/test_skm_spec_dependency_persistence.py",
+      "authority": "M02/R08/K04/K15/K17/A1-06/A16",
+      "baseline_blob": "ed83e006e5ddcac494772cbb28b7b5ea67ff6df9",
+      "candidate_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+      "authorized_delta": "Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions and rejects request ID reuse across add and remove. Verify semantic editor attribution for each committed version.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "tests/test_skm_spec_dependency_rest.py": {
+      "id": "files:community:tests/test_skm_spec_dependency_rest.py",
+      "authority": "M02/K15/K17",
+      "baseline_blob": "a8f8410825711d81754ce1526d47cb74d2ccb4dd",
+      "candidate_blob": "6a54db972945c4e6285082506b5734c2229a9256",
+      "authorized_delta": "Verify legacy records without audit snapshots preserve their response shape.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "tests/test_skm_spec_dependency_schema.py": {
+      "id": "files:community:tests/test_skm_spec_dependency_schema.py",
+      "authority": "M05/M08/K15",
+      "baseline_blob": "0e0c47bbf8ff3e0b57042681be804842472685f3",
+      "candidate_blob": "6bf71e0553156fc63a206c8c454f2a57e7f897f3",
+      "authorized_delta": "Check the dependency census remains unique in the revised trigger manifest.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    },
+    "tests/test_spec_planning_resource_parity.py": {
+      "id": "files:community:tests/test_spec_planning_resource_parity.py",
+      "authority": "M08/K06/A16/A1-06",
+      "baseline_blob": "1fc03883fb17f57652a48ceafd4ece8e4df970df",
+      "candidate_blob": "c5afc9866a63550c334ac32254b7ca7949351674",
+      "authorized_delta": "Verify the Board disablement reason and the native Architecture N/A mark before promotion through REST and MCP.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml"
+      ]
+    }
+  }
+}

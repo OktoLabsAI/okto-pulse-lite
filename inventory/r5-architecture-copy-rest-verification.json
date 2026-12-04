@@ -1,0 +1,391 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "authority": [
+    "M02",
+    "R08",
+    "K17",
+    "A1-10",
+    "A44",
+    "A84",
+    "A92"
+  ],
+  "source_commit": "b74bdc60ed4819d19790c221a3b2e250d456ec75",
+  "tool": "okto_pulse_copy_architecture_to_card",
+  "route": "POST /api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",
+  "input_field_mapping": {
+    "board_id": "query.board_id verifies source and destination board when supplied. REST also resolves board access from the Card",
+    "spec_id": "path.spec_id",
+    "card_id": "path.card_id within the source Spec",
+    "design_ids": "body.design_ids selects current IDs, root IDs or provenance tokens",
+    "architecture_warning_acknowledgement": "body.architecture_warning_acknowledgement with the existing warning acknowledgement schema",
+    "profile": "query.profile accepts summary or full. The existing unprofiled REST response is the design array"
+  },
+  "pinned_core": {
+    "passed": 41,
+    "seconds": 34.118,
+    "junit_sha256": "be5ba5665a4a7c4189be64dab2d89545c12630cbb75a75d122e1328960bd78b5"
+  },
+  "r5_core": {
+    "passed": 41,
+    "seconds": 38.982,
+    "junit_sha256": "683d95683361907b4d69fa4e1cb2e930b1209e8e4f8f83c453f4e6b2776e47dc"
+  },
+  "installed": {
+    "wheel_sha256": "89ea6ed7d9b3eed089e86cbbacb5c4e81d4ef681f706a4d8244548d03deca98e",
+    "real_mermaid_authored_through_rest": true,
+    "summary_full_and_legacy_profiles_verified": true,
+    "canonical_root_token_selected": true,
+    "invalid_profile_and_mixed_selection_rejected_before_copy": true,
+    "follow_up_reopens_stored_source_and_lineage_after_restart": true,
+    "original_stores_used": false,
+    "runtime_files_match_commit": [
+      "src/core/application/use_cases/architecture_crud.py",
+      "src/core/mcp/copy_projection.py",
+      "src/core/mcp/server.py",
+      "src/pulse_lite/api/architecture.py"
+    ]
+  },
+  "openapi_diff": {
+    "paths_before": 370,
+    "paths_after": 370,
+    "only_modified_path": "/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",
+    "schemas_before": 792,
+    "schemas_after": 796,
+    "added_schemas": {
+      "ArchitectureCopyFollowUp": {
+        "properties": {
+          "rel": {
+            "type": "string",
+            "const": "read_full_architecture",
+            "title": "Rel"
+          },
+          "target_ref": {
+            "type": "string",
+            "title": "Target Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rel",
+          "target_ref"
+        ],
+        "title": "ArchitectureCopyFollowUp"
+      },
+      "ArchitectureCopyFull": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "title": "Success"
+          },
+          "copied": {
+            "type": "integer",
+            "title": "Copied"
+          },
+          "architecture_designs": {
+            "items": {
+              "$ref": "#/components/schemas/ArchitectureDesignResponse"
+            },
+            "type": "array",
+            "title": "Architecture Designs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "copied",
+          "architecture_designs"
+        ],
+        "title": "ArchitectureCopyFull"
+      },
+      "ArchitectureCopyProjection": {
+        "properties": {
+          "profile": {
+            "type": "string",
+            "const": "summary",
+            "title": "Profile"
+          },
+          "outcome": {
+            "type": "string",
+            "const": "ok",
+            "title": "Outcome"
+          },
+          "payload_bytes": {
+            "type": "integer",
+            "title": "Payload Bytes"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          },
+          "omitted_count": {
+            "type": "integer",
+            "title": "Omitted Count"
+          },
+          "deduped_count": {
+            "type": "integer",
+            "title": "Deduped Count"
+          },
+          "follow_up": {
+            "items": {
+              "$ref": "#/components/schemas/ArchitectureCopyFollowUp"
+            },
+            "type": "array",
+            "title": "Follow Up"
+          }
+        },
+        "type": "object",
+        "required": [
+          "profile",
+          "outcome",
+          "payload_bytes",
+          "truncated",
+          "omitted_count",
+          "deduped_count",
+          "follow_up"
+        ],
+        "title": "ArchitectureCopyProjection"
+      },
+      "ArchitectureCopySummary": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "title": "Success"
+          },
+          "copied": {
+            "type": "integer",
+            "title": "Copied"
+          },
+          "design_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Design Ids"
+          },
+          "total_on_card": {
+            "type": "integer",
+            "title": "Total On Card"
+          },
+          "projection": {
+            "$ref": "#/components/schemas/ArchitectureCopyProjection"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "copied",
+          "design_ids",
+          "total_on_card",
+          "projection"
+        ],
+        "title": "ArchitectureCopySummary"
+      }
+    },
+    "existing_schemas_identical": true,
+    "before_sha256": "5bb9b95319cf398061928d356807b7a149c54ae39a08d9e3604910607f15c71b",
+    "after_sha256": "0be3ed2f0850028ac6824f2b5753b9ca2ead5910ce0505838090d74cabed42ef",
+    "operation_before": {
+      "tags": [
+        "architecture"
+      ],
+      "summary": "Copy Architecture From Spec To Card",
+      "description": "R01A FU5-S1C: thin REST adapter over ``CopyArchitectureFromSpecToCardUseCase``.\nA missing card → 404 \"card not found\" (legacy ``_ensure_parent``); the\npropagation service's structured errors keep their EXACT legacy mapping and\nordering — ``ResourceLineageResolutionError`` → 422, ``ResourcePropagationError``\n→ 422 (with ``spec_id``), ``ArchitecturePropagationBlocked`` → 422 structured,\nthen the generic ``ValueError`` → ``_http_error_from_value``.",
+      "operationId": "copy_architecture_from_spec_to_card_api_v1_cards__card_id__copy_architecture_from_spec__spec_id__post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "card_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Card Id"
+          }
+        },
+        {
+          "name": "spec_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Spec Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/CopyArchitectureRequest"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Data"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ArchitectureDesignResponse"
+                },
+                "title": "Response Copy Architecture From Spec To Card Api V1 Cards  Card Id  Copy Architecture From Spec  Spec Id  Post"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "operation_after": {
+      "tags": [
+        "architecture"
+      ],
+      "summary": "Copy Architecture From Spec To Card",
+      "description": "Copy effective Spec designs to its Card. Omit profile for the design array.",
+      "operationId": "copy_architecture_from_spec_to_card_api_v1_cards__card_id__copy_architecture_from_spec__spec_id__post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "card_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Card Id"
+          }
+        },
+        {
+          "name": "spec_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Spec Id"
+          }
+        },
+        {
+          "name": "profile",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional copy response profile: summary or full.",
+            "title": "Profile"
+          },
+          "description": "Optional copy response profile: summary or full."
+        },
+        {
+          "name": "board_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Require the Spec and Card to belong to this board.",
+            "title": "Board Id"
+          },
+          "description": "Require the Spec and Card to belong to this board."
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/CopyArchitectureRequest"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Data"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ArchitectureDesignResponse"
+                    }
+                  },
+                  {
+                    "$ref": "#/components/schemas/ArchitectureCopySummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ArchitectureCopyFull"
+                  }
+                ],
+                "title": "Response Copy Architecture From Spec To Card Api V1 Cards  Card Id  Copy Architecture From Spec  Spec Id  Post"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "original_stores_used": false,
+  "coverage_matrix_rows_linked": 44
+}

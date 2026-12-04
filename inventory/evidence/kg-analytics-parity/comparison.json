@@ -1,0 +1,49 @@
+{
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+  "wheel_provenance": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+    "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+    "installed_member_count": 1488
+  },
+  "stages": [
+    "empty",
+    "active",
+    "completed"
+  ],
+  "routes": [
+    "kg",
+    "kg-effectiveness",
+    "kg/export",
+    "kg-effectiveness/export"
+  ],
+  "success_cases": 12,
+  "error_cases": 12,
+  "cognitive_requests": 6,
+  "cognitive_paging": {
+    "kg": {
+      "route_pending_counts": [
+        500,
+        1
+      ],
+      "export_pending_total": 501,
+      "export_pages": 2,
+      "fixture_excluded_bugs": 1
+    },
+    "kg-effectiveness": {
+      "route_pending_counts": [
+        500,
+        1
+      ],
+      "export_pending_total": 501,
+      "export_pages": 2,
+      "fixture_excluded_bugs": 1
+    }
+  }
+}

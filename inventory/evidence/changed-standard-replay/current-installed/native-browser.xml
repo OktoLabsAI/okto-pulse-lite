@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="39.245074">
+<testsuite name="delivery-evidence.spec.ts" timestamp="2026-12-01T11:20:48.073Z" hostname="" tests="2" failures="0" skipped="0" time="21.59" errors="0">
+<testcase name="native partial proof stays blocked in the read-only Spec rollup" classname="delivery-evidence.spec.ts" time="18.803">
+</testcase>
+<testcase name="records authentic proof through the Card endpoint and reads it in the native interface" classname="delivery-evidence.spec.ts" time="2.787">
+</testcase>
+</testsuite>
+</testsuites>

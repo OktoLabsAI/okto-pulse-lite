@@ -1,0 +1,148 @@
+{
+  "scope": "Content and Git mode preservation for KEEP and M01-only files and the source declarations bound to them. Runtime acceptance uses the separately recorded functional checks.",
+  "pinned": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "candidate_commit": "79bfa12ff5dc8ed8f9f070064fca9532eb0a4c6a",
+  "source_witness_path": "inventory/r5-pinned-source-results.csv",
+  "source_witness_sha256": "0d6afed3064398b4d4721e58d3fe8ea8268e954a4c886766a453dd136ad031a7",
+  "qualified_files": 4639,
+  "proof_kind": {
+    "identical": 2232,
+    "recorded_namespace_rewrite": 2407
+  },
+  "linked_declarations": 11294,
+  "linked_by_category": {
+    "architecture": 1045,
+    "domain": 1767,
+    "files": 4639,
+    "gate_candidates": 718,
+    "resource_candidates": 326,
+    "ui_components": 2799
+  },
+  "first_evidence_by_category": {
+    "architecture": 1045,
+    "domain": 1767,
+    "files": 3940,
+    "gate_candidates": 717,
+    "resource_candidates": 326,
+    "ui_components": 2767
+  },
+  "first_evidence": 10562,
+  "qualified_by_matrix_generator_replay": 11294,
+  "inventory_entries_without_any_link": {
+    "api_routes": 8,
+    "architecture": 125,
+    "domain": 655,
+    "files": 264,
+    "gate_candidates": 444,
+    "resource_candidates": 81,
+    "test_baseline": 766,
+    "ui_components": 916
+  },
+  "inventory_entries_without_any_link_total": 3259,
+  "verifier_rejected": {
+    "missing link for qualified source": "Pinned source preservation links: missing ['architecture:community:src/okto_pulse/community/__init__.py'], extra []",
+    "source link attached to runtime declaration": "Pinned source preservation links: missing [], extra ['test_baseline:community:tests/acceptance_v043.py#CoverageAcceptance.test_coverage_modal_refresh_scope_and_help']",
+    "wrong pinned blob": "files:community:.github/CODEOWNERS disagrees with {'authority': 'DEFAULT KEEP', 'candidate_path': '.github/CODEOWNERS', 'baseline_blob': '8cb98a571808f8ddf396a64c14d224b431a3a9a4', 'baseline_mode': '100644', 'candidate_mode': '100644'}"
+  },
+  "verifier_negative_probes_artifact": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/pinned-source-preservation/negative-probes.json",
+    "sha256": "59d19cb1896457f64550e8f751a9325a37e3bc464b5e13999152f2dd8ecc6dc6"
+  },
+  "inventory_audit": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/pinned-source-preservation/inventory-audit.json",
+    "sha256": "0d9c526511836127f319dc76da7a04d4c2c76eaa71f5bd3ab25e593f57feb59d"
+  },
+  "pinned_file_audit": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/pinned-source-preservation/file-audit.json",
+    "sha256": "ec58050f64cb99b059bec78ddb799d1b27ba260260c46e5da083c86632d435f6"
+  },
+  "declaration_audit": {
+    "product_source_commit": "5ce312dfe961745eb9534d573ef3ab3f83556ce3",
+    "scope": "Compare pinned Python domain and gate declarations in files outside the whole-file source proof. The AST comparison applies the recorded package namespace mapping and uses the explicitly reviewed destinations. Functional evidence covers the named suites.",
+    "results": {
+      "path": "inventory/r5-pinned-declaration-results.csv",
+      "sha256_lf": "494313069f65c1551cacc7290630877a7f02634ea1380317a1f617126631de2a"
+    },
+    "compared": 1277,
+    "outcomes": {
+      "unchanged_declaration": 1191,
+      "changed_declaration": 83,
+      "missing_declaration": 3
+    },
+    "linked": 1191,
+    "first_source_evidence": 1024,
+    "keep_deltas_requiring_semantic_review": 69,
+    "matrix_reviews": {
+      "domain:core:src/okto_pulse/core/services/story_permissions.py#status_value": "M01",
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._rel": "M01/R07",
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._scan_file": "M01/R07",
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._scan_targets": "M01/R07",
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._source_root": "M01/R07",
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate.run": "M01/R07",
+      "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_build_cognitive_readiness_service": "M01",
+      "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_content_section_metadata": "M01",
+      "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_recent_validations": "M01",
+      "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_record_value": "M01",
+      "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_reviewer_executed_card": "M01",
+      "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_select_application_record": "M01",
+      "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_select_dependencies": "M01/M02/K15"
+    },
+    "replayed_python_versions": [
+      "3.12.12",
+      "3.13.1"
+    ],
+    "verifier_controls": {
+      "format_only": "unchanged_declaration",
+      "changed_gate_condition": "changed_declaration",
+      "changed_type": "changed_declaration",
+      "duplicate_selector": "ambiguous_declaration",
+      "absent_declaration": "missing_declaration",
+      "absent_file": "missing_destination",
+      "forged_destination": "rejected",
+      "source_proof_link_on_changed_declaration": "rejected"
+    },
+    "focused_core_pytest": {
+      "passed": 64,
+      "cases_by_module": {
+        "upstream.core.tests.test_story_topic_permissions": 10,
+        "upstream.core.tests.test_af17_graph_runtime_store": 7,
+        "upstream.core.tests.test_mcp_context_projection": 29,
+        "upstream.core.tests.test_r4_imp4_gate_readiness": 18
+      },
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/declaration-delta-native-tests/junit.xml",
+          "sha256": "c6f064a622ea59a32e92762e8d21d1a47e6ce9062aaf5986f83b30e7311f9b92"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/declaration-delta-native-tests/pytest.log",
+          "sha256": "767b16e3fd4706981820be7f056cffb02fd2650b2d1a80d74bf237b4a3f60aee"
+        }
+      }
+    },
+    "board_scoped_card_context_pytest": {
+      "passed": 1,
+      "cases_by_module": {
+        "tests.test_lite_mcp_card_context": 1
+      },
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/declaration-delta-card-context/junit.xml",
+          "sha256": "cac8c48f051d84fdea81aa238a50e2bd6549204628228264c6ebc136457c15e8"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/declaration-delta-card-context/pytest.log",
+          "sha256": "5407c2cce2c6160035111f19bf640534067c61c7dde3a7bb6a374b9354a554d7"
+        }
+      }
+    },
+    "empty_core_scan": {
+      "status": "blocking",
+      "scanned_files": [],
+      "violation": "<source_unavailable>"
+    }
+  }
+}

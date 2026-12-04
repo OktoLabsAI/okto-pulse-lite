@@ -1,0 +1,122 @@
+{
+  "pinned_core": {
+    "source_commit_or_fixture_parent": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "tests": 77,
+    "passed": 50,
+    "failed_cases": [
+      "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[integration_requirements-integration_requirement-ir_requirement]",
+      "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[observability_requirements-observability_requirement-or_requirement]",
+      "test_native_projection_preparation::test_live_admission_preserves_source_dates_and_root_metadata",
+      "test_spec_takedown_ts1_ts8::test_spec_delete_mints_only_spec_takedown_without_sprint_lookup",
+      "test_spec_takedown_ts1_ts8::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_discard]",
+      "test_spec_takedown_ts1_ts8::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_intent]",
+      "test_spec_takedown_ts1_ts8::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_tombstone]",
+      "test_spec_takedown_ts1_ts8::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_unlink]",
+      "test_spec_takedown_ts1_ts8::test_ts1_spec_done_rolls_back_at_each_uow_phase[before_commit]",
+      "test_spec_takedown_ts1_ts8::test_ts45_targeted_intent_crash_retry_is_order_independent",
+      "test_spec_takedown_ts1_ts8::test_ts7_three_delete_uows_converge_independent_intents",
+      "test_spec_takedown_ts1_ts8::test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest",
+      "test_task_requirement_link_gate::test_card_start_allows_board_skip",
+      "test_task_requirement_link_gate::test_card_start_allows_human_card_skip",
+      "test_task_requirement_link_gate::test_card_start_allows_structured_fr_link",
+      "test_task_requirement_link_gate::test_card_start_requires_direct_requirement_link",
+      "test_task_requirement_link_gate::test_card_without_spec_id_is_out_of_scope_for_requirement_gate",
+      "test_task_requirement_link_gate::test_cross_spec_requirement_link_does_not_satisfy_card_gate",
+      "test_task_requirement_link_gate::test_missing_gate_key_uses_current_default_and_requires_link",
+      "test_test_scenario_lifecycle::test_done_spec_test_card_can_record_evidence_then_move_done",
+      "test_test_scenario_lifecycle::test_rest_status_endpoint_gate_and_scoped",
+      "test_test_scenario_lifecycle::test_status_allowed_in_progress_blocked_validated_done",
+      "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[done]",
+      "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[validated]",
+      "test_test_scenario_lifecycle::test_status_path_does_not_call_update_spec",
+      "test_test_scenario_lifecycle::test_status_path_preserves_non_target_scenarios",
+      "test_validation_gates_unchanged::test_versioned_baseline_hashes_are_unchanged"
+    ],
+    "hashes": {
+      "junit.xml": "cb3c0c782ccfaba3ef4471a0c7eed6535657de01d92ff98ad6bc04367a77d0ab",
+      "pytest.log": "e1c0190c1be5fbf7d8cdfd3bd76de8cc0d52fd99a2dd9d75f947fcb5097042db"
+    }
+  },
+  "r5_before": {
+    "source_commit_or_fixture_parent": "5698d541",
+    "tests": 77,
+    "passed": 58,
+    "failed_cases": [
+      "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[integration_requirements-integration_requirement-ir_requirement]",
+      "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[observability_requirements-observability_requirement-or_requirement]",
+      "test_native_projection_preparation::test_live_admission_preserves_source_dates_and_root_metadata",
+      "test_task_requirement_link_gate::test_card_start_allows_board_skip",
+      "test_task_requirement_link_gate::test_card_start_allows_human_card_skip",
+      "test_task_requirement_link_gate::test_card_start_allows_structured_fr_link",
+      "test_task_requirement_link_gate::test_card_start_requires_direct_requirement_link",
+      "test_task_requirement_link_gate::test_card_without_spec_id_is_out_of_scope_for_requirement_gate",
+      "test_task_requirement_link_gate::test_cross_spec_requirement_link_does_not_satisfy_card_gate",
+      "test_task_requirement_link_gate::test_missing_gate_key_uses_current_default_and_requires_link",
+      "test_test_scenario_lifecycle::test_done_spec_test_card_can_record_evidence_then_move_done",
+      "test_test_scenario_lifecycle::test_rest_status_endpoint_gate_and_scoped",
+      "test_test_scenario_lifecycle::test_status_allowed_in_progress_blocked_validated_done",
+      "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[done]",
+      "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[validated]",
+      "test_test_scenario_lifecycle::test_status_path_does_not_call_update_spec",
+      "test_test_scenario_lifecycle::test_status_path_preserves_non_target_scenarios",
+      "test_validation_gates_unchanged::test_submit_spec_validation_has_marker_strings",
+      "test_validation_gates_unchanged::test_versioned_baseline_hashes_are_unchanged"
+    ],
+    "hashes": {
+      "junit.xml": "c70b82c22835712e137be62a85c1750485ca92c0e4f51b7d6f82fc803c88b121",
+      "pytest.log": "c87e8cc0f903ebcf5c676cd30686fbbb4b9c7a5a47b49c57227de97238d26e83"
+    }
+  },
+  "r5_focused_retest": {
+    "source_commit_or_fixture_parent": "9dee1d58",
+    "tests": 76,
+    "passed": 76,
+    "failed_cases": [],
+    "hashes": {
+      "junit.xml": "3cba604595c28b61e975209f139f52f8dbd63585626d5c500953ca35bbcf8d55",
+      "pytest.log": "65f49ef40eb60c956f7484762e631ae075445414bf79b066c8c9ff14d7901091"
+    }
+  },
+  "retested_failure_count": 9,
+  "verified_spec_validation_ast_sha256": {
+    "inherited_test_constant": "5c4d3821c9c23b00a659b5550812d5dfb7fc2653f1b88d8e05ed86e71a6306ad",
+    "pinned_core_v0_4_3": "618af6c8a971de3b7e8cb56c62020931b7b86b913069497a59601e01cfc55adc",
+    "current_r5": "0c41955fd02e00196a975e4061938fb7bd0641d2b437690c1703f307d5403774",
+    "reviewed_diff": "Accept Review as well as Approved, update the matching description and relocate Core imports."
+  },
+  "changes": [
+    "Exercise the canonical in_progress start for seven requirement-link cases, including Card and Board overrides and cross-Spec rejection.",
+    "Resolve the native service source and pin the reviewed Spec validation gate with its authorized Review and Approved sources."
+  ],
+  "frozen_failures_passing_in_r5_comparison": {
+    "test_spec_takedown_ts1_ts8": 9,
+    "test_r6_imp3_schema_safe_and_graph_layer_echo": 6
+  },
+  "shared_failures_pending": [],
+  "scope": "Paired frozen controls and the focused R5 test recovery. Broad qualification remains open.",
+  "native_projection_retest": {
+    "fixture_parent_commit": "5dd2f695",
+    "test_count": 56,
+    "passed": 56,
+    "recovered_cases": [
+      "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[integration_requirements-integration_requirement-ir_requirement]",
+      "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[observability_requirements-observability_requirement-or_requirement]",
+      "test_native_projection_preparation::test_live_admission_preserves_source_dates_and_root_metadata"
+    ],
+    "fixture": "Supply an observed empty architecture candidate population for the same Spec, through the two read interfaces used by the native projection. Preserve the worker and admission path.",
+    "hashes": {
+      "junit.xml": "6c150b65350eebd73a99d9cd756214c074586db390b2d195296fa5b8abc1c630",
+      "pytest.log": "0b4ec292c92b11b3076df182bc54e5a6231042033172926498d7f3a891eb74bf"
+    }
+  },
+  "resolved_scenario_failures": [
+    "test_test_scenario_lifecycle::test_done_spec_test_card_can_record_evidence_then_move_done",
+    "test_test_scenario_lifecycle::test_rest_status_endpoint_gate_and_scoped",
+    "test_test_scenario_lifecycle::test_status_allowed_in_progress_blocked_validated_done",
+    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[done]",
+    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[validated]",
+    "test_test_scenario_lifecycle::test_status_path_does_not_call_update_spec",
+    "test_test_scenario_lifecycle::test_status_path_preserves_non_target_scenarios"
+  ],
+  "scenario_readiness_and_completion_evidence": "inventory/r5-native-scenario-scope-progress-verification.json"
+}

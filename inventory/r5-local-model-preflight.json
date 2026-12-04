@@ -1,0 +1,20 @@
+{
+  "model": "ggml-org/Qwen3.5-4B-GGUF",
+  "model_revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+  "model_file_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+  "runtime": "llama.cpp b12556",
+  "runtime_zip_sha256": "73f3346fbbad14db8f5a5b35c4e9dbae7debf306309bfc77aca4a17096cb2f93",
+  "context_tokens": 65536,
+  "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "tool_calls": 1,
+  "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 282,
+    "total_tokens": 309,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "seconds": 55.25,
+  "scope": "Local model and tool-call prerequisite. Full benchmark pending."
+}

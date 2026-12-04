@@ -1,0 +1,54 @@
+{
+  "authority": [
+    "A02",
+    "A68"
+  ],
+  "scope": "Pinned Community REST registration, handler source and declared HTTP response binding.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "catalog": {
+    "path": "inventory/baseline-rest-handler-bindings.json",
+    "sha256": "1f672a9e8cf365ede3b42b552b88326b7d35cd0e3d4ed7f7321fe1ccc34ca107"
+  },
+  "counts": {
+    "registrations": 425,
+    "source_modules": 46,
+    "local_helpers": 176,
+    "decorator": 410,
+    "factory": 15,
+    "registrations_with_inline_http_exception_statuses": 221,
+    "registrations_with_project_calls": 421
+  },
+  "matrix_rows_verified": 30612,
+  "framework_routes_covered_separately": 8,
+  "cross_python_generation": {
+    "versions": [
+      "3.11.14",
+      "3.13.1"
+    ],
+    "byte_identical": true,
+    "logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-inventory-588a3fa6/generate-final.log",
+        "sha256": "2bcced38862f8065e6a9d4d9ff3a561d09bb2c94b28221eef4bd8ceb7b9eff34"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/rest-inventory-588a3fa6/python311.log",
+        "sha256": "884d560e5a9386d3d62c23cee6664bcdb793d34945a45cc18559f92b8b305a4e"
+      }
+    ]
+  },
+  "positive_control": "Default HTTP 200, static HTTP exceptions, subject factory routing and the registered Delivery HTTP 202.",
+  "rejected": [
+    "changed decorator method",
+    "unbound generated handler name",
+    "missing documented success response"
+  ],
+  "control_log": {
+    "path": "D:/tmp/r5qa-5ff971bc/rest-inventory-588a3fa6/controls.log",
+    "sha256": "5c66bc7af73c977d01f77a03e3b28dd19c9d4f34f1c981cd0bd8800a6943f28d"
+  },
+  "inventory_run": {
+    "path": "D:/tmp/r5qa-5ff971bc/rest-inventory-588a3fa6/inventory.json",
+    "sha256": "1d5a2296cc563f7e3a4a61f4ea1c5e48af22b12f806712303edcdb593a89d1ee"
+  }
+}

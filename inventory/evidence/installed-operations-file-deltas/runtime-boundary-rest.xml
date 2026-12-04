@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="runtime-boundary-rest">
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_lineage_graph_requires_authentication" />
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_lineage_missing_and_foreign_board_are_indistinguishable[None]" />
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_lineage_missing_and_foreign_board_are_indistinguishable[board1]" />
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_discovery_foreign_board_is_rejected_before_dispatch" />
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[evaluate]" />
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[skip]" />
+    <testcase classname="tests.test_rest_board_scope_hardening" name="test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[no_action]" />
+    <testcase classname="tests.test_uow_begin_write_by_http_method" name="test_ts6_write_methods_emit_begin_immediate_once_before_handler" />
+    <testcase classname="tests.test_uow_begin_write_by_http_method" name="test_begin_write_is_idempotent_and_noop_inside_active_transaction" />
+    <testcase classname="tests.test_lite_mcp_projects" name="test_project_save_is_atomic_and_shares_native_board_state" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_b22ce5b0_isinstance_of_port_protocol" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_b22ce5b0_adapter_defines_no_parallel_dtos" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_b22ce5b0_resolved_session_is_canonical_dto" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_75846b3a_valid_key_authenticates_without_touching_last_used" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_5f381019_invalid_key_returns_none" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_5f381019_inactive_agent_returns_none" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_5f381019_absent_or_empty_credential_returns_none" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_ts_5f381019_credential_repr_redacts_secret" />
+    <testcase classname="tests.test_r08a_mcp_auth_adapter" name="test_mcp_auth_checkout_is_returned_after_client_cancellation" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_card_gate_projection_keeps_history_bodies_inside_sqlite" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_application_persistence_round_trip_includes_and_rollback" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_application_persistence_synchronizes_legacy_direct_commit" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_card_rejection_cause_and_validation_receipt_round_trip" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_spec_lifecycle_fence_serializes_concurrent_validation_heads" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_board_settings_fence_accepts_equivalent_sqlite_json[compact]" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_board_settings_fence_accepts_equivalent_sqlite_json[spaced]" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_board_settings_fence_accepts_equivalent_sqlite_json[unicode]" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_board_settings_fence_accepts_equivalent_sqlite_json[json-null]" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_board_settings_fence_accepts_equivalent_sqlite_json[sql-null]" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_board_settings_fence_cannot_lock_a_concurrently_changed_json_snapshot[False]" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_board_settings_fence_cannot_lock_a_concurrently_changed_json_snapshot[True]" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_deferred_allow_audit_does_not_lock_sqlite_during_read_phase" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_ideation_derivation_pending_treats_null_complexity_as_false" />
+    <testcase classname="tests.test_application_persistence_adapter" name="test_agent_seen_item_is_board_scoped" />
+  </testsuite>
+</testsuites>

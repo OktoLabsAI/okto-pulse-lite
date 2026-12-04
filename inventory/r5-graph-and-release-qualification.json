@@ -1,0 +1,3423 @@
+{
+  "scope": "Pinned graph, architecture, local persistence and packaging. Installation, HTTP and MCP use disposable homes.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "source_commit": "24aebbe3d118f0d43692a1916c5206b92302d339",
+  "architecture_copy_test_fixture": {
+    "path": "upstream/core/tests/test_mcp_copy_architecture_projection.py",
+    "test_source_commit": "71d7f299adc2f4d0d89406067b3de120651df16a",
+    "test_fixture_blob": "aee830fa20ece86d83fa93fba2843d6f08ee0c8d",
+    "scope": "Supply the permissions consumed by the retained native handlers and leave those checks active."
+  },
+  "packaging_commit": "990459ef616b3e1638235430d6a389321839d996",
+  "source_and_artifact_test_runs": {
+    "architecture": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/architecture-junit.xml",
+        "sha256": "a5db129c8b161fea89dcbc6828ddf02cad538931ebaec894e267e4627f231908"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/architecture-pytest.log",
+        "sha256": "6abefe3ca30f88f9b84340675a2b410364d397b34ec2f6b5adc50589a13d4157"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/architecture-selection.json",
+        "sha256": "99d48ba3b71e5ce412306a6455185085b3e2a1ab21986a885807b7d25f109c98"
+      },
+      "results": {
+        "passed": 223
+      },
+      "complete_files": true
+    },
+    "core-graph": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/core-graph-junit.xml",
+        "sha256": "b5e87d37049925b7aa425971f0b7a7e8b44c0ec14656d16ccbec475a6c3f0f38"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/core-graph-pytest.log",
+        "sha256": "3cf6869e14574c7da2af68e4a9827b1cf0c672dec853f0f3118f6cb31d9a1340"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/core-graph-selection.json",
+        "sha256": "34ec54c1e36025cacb59d89cd56a25a2a7b131adbe87e9d56f6d21e94231e9d7"
+      },
+      "results": {
+        "passed": 253
+      },
+      "complete_files": true
+    },
+    "core-regression": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/core-regression-junit.xml",
+        "sha256": "d621bd459edc0d55a3221f7fdaf152328f72c382afcb3ac60267567882059d26"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/core-regression-pytest.log",
+        "sha256": "2c836da23e6bbe11ada6dbe20f908c37f25c9b802a26db87504c5ead67f99228"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/core-regression-selection.json",
+        "sha256": "52ef7d75dae612b1e6774b949968ca51efb55d30200a65b056fd87364049e9e9"
+      },
+      "results": {
+        "passed": 189
+      },
+      "complete_files": true
+    },
+    "community-graph": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/community-graph-junit.xml",
+        "sha256": "1bbe92bae1a03caa5b142427a2c744528b53f68dcbc0089aa58ac7349153429c"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/community-graph-pytest.log",
+        "sha256": "626d57b47ffdbb52f6f61a43e5a990c318ca9a92a55c5af2119535b735489338"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/community-graph-selection.json",
+        "sha256": "d7e59375ff4beb83b3fcdf4166824dc10db284c631c7f2b471c6264874c23ecb"
+      },
+      "results": {
+        "passed": 101,
+        "failure": 1
+      },
+      "complete_files": true
+    },
+    "local-storage": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/local-storage-junit.xml",
+        "sha256": "6640172f76fdbf46c4d34d91b36b2ce8cb54252e09d3d5a8c497ef9adae6eee1"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/local-storage-pytest.log",
+        "sha256": "bce60d49621dd5d3c8c13a645dced011a06fa7577fa751afdeb08950283a2e5c"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/local-storage-selection.json",
+        "sha256": "b20438bafbe1bde03fd4994bf0f38c9cff8e9de3fd752699a1a834e91729d2dc"
+      },
+      "results": {
+        "passed": 163
+      },
+      "complete_files": true
+    },
+    "retained-authoring": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/retained-authoring-junit.xml",
+        "sha256": "314525112b2c02ed90ef28a156aa0038cd97faf555a5feeb285cbb07081a9ae1"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/retained-authoring-pytest.log",
+        "sha256": "a26bb743cf27babf637a1de1232ed2fae041eabd6626306dd3b97199f3d6b19f"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/retained-authoring-selection.json",
+        "sha256": "28cff3fdba196d154def06c4eac2e700a4bf1f34e335201d8bf05485099f10b6"
+      },
+      "results": {
+        "passed": 151
+      },
+      "complete_files": true
+    },
+    "packaging": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/packaging-junit.xml",
+        "sha256": "8ff687a62d33e0c1bd412d9e2feb9d70151f9bc418522fe702aae49fa5277cbf"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/packaging-pytest.log",
+        "sha256": "bd5685be87caec3d93c37e101b837532c96a7a76f0e14b90312211d355e68b4c"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/packaging-selection.json",
+        "sha256": "429970832213e2ece729a0cb3206dbe76c51815403f16db7c7306d9dbfbca272"
+      },
+      "results": {
+        "passed": 20,
+        "skipped": 1,
+        "failure": 1
+      },
+      "complete_files": true
+    },
+    "community-graph-driver-retry": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/community-graph-driver-retry-junit.xml",
+        "sha256": "1e195f934306b6ccc7713b5aee135839bb19f493c420d7e4a79a7549771d0426"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/community-graph-driver-retry-pytest.log",
+        "sha256": "9531deb695c7d1dad56cd0ff120c9771e62e179c656a127d20deca06da35ddf1"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/community-graph-driver-retry-selection.json",
+        "sha256": "d81cb25d3761781a980d8303eca6133faef10b35aa2e75aedea81578eb07bc7e"
+      },
+      "results": {
+        "passed": 1
+      },
+      "complete_files": false,
+      "recovering_an_earlier_outcome": {
+        "test": "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+        "earlier": "failure"
+      },
+      "rerun_configuration": "Grafx source supplied explicitly at local v0.0.8 (96bb4c42eb856a872981da9b75a8f98e6360b565)."
+    },
+    "graph-adapters-retry": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/graph-adapters-retry-junit.xml",
+        "sha256": "3acf97e67ea0007f42283c37a732d5429b4fb7482dbc17c055b157424282a6e2"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/graph-adapters-retry-pytest.log",
+        "sha256": "e7a938032a44eccb6a8470387ec09d7344ef04a09e1c5ffc88958b9b9cf11c3c"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/graph-adapters-retry-selection.json",
+        "sha256": "85a4e723c550f5775af7b8473f735933b25d6d49550182fc5d19779497c562b5"
+      },
+      "results": {
+        "passed": 54,
+        "error": 36
+      },
+      "complete_files": true
+    },
+    "graph-core-isolated": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/graph-core-isolated-junit.xml",
+        "sha256": "def89231aea38b556a039359bb3c1f2c879a6553a322fc552a6cdebb6370438b"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/graph-core-isolated-pytest.log",
+        "sha256": "d2bc2fbfa224cc531c5804e5750c6bded10b14da56f2eb8c8acfb112fae34498"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/graph-core-isolated-selection.json",
+        "sha256": "5f28a12479d630b846a70d66aee9f09031a80ecd9eb91985c17cde0ad80571fa"
+      },
+      "results": {
+        "passed": 35,
+        "failure": 1
+      },
+      "complete_files": true,
+      "rerun_configuration": "Run Core files separately so Community fixture teardown cannot reset Core database composition."
+    },
+    "architecture-copy-permission-retry": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/architecture-copy-permission-retry-junit.xml",
+        "sha256": "b9d6f99b414be7dc892536ddc55f77f9c902a5cf362307468768304efb687db2"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/architecture-copy-permission-retry-pytest.log",
+        "sha256": "99a34683ee61817d4119b9d2b25643ce292a0338e7c7f1638c5404d882b12f8d"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/architecture-copy-permission-retry-selection.json",
+        "sha256": "6995cbc030cca20324a4a4e426788ff5abe5667d0593fba710b634bc2b1476b2"
+      },
+      "results": {
+        "passed": 9
+      },
+      "complete_files": true,
+      "rerun_configuration": "Use exact native permissions with the original authorization checks active."
+    },
+    "installed-release-retry": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/installed-release-retry-junit.xml",
+        "sha256": "a0a12fb3a78e9bf528c46b06c2b39e36e33fd8da1f108d495cc15d4fdc490900"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/installed-release-retry-pytest.log",
+        "sha256": "b7a6576f3a7134ee6f7b075483ae7625fe970a67d4ffacbfc0512be9218dbfa2"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/installed-release-retry-selection.json",
+        "sha256": "93b97e9943a752a29dbf75b36390d5132cd2f2d1845016ffa90aa3a28989c514"
+      },
+      "results": {
+        "passed": 1
+      },
+      "complete_files": false,
+      "recovering_an_earlier_outcome": {
+        "test": "test_fresh_wheels_install_and_serve_from_isolated_venv",
+        "earlier": "failure"
+      },
+      "rerun_configuration": "Exact Lite wheel plus the Grafx 0.0.8 wheel whose SHA-256 matches the lock."
+    },
+    "f14-installed-retry": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/f14-installed-retry-junit.xml",
+        "sha256": "baf2df2887d790b577df513da42f16389afb193ed04071ad158b91313fbc5eaf"
+      },
+      "test_log": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/f14-installed-retry-pytest.log",
+        "sha256": "d6e0f4da90d108d84564bd7792b5a818249a566013201824a7dd5bce1b3f78c8"
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/f14-installed-retry-selection.json",
+        "sha256": "4db4c528df0dc369a6956718d011f8136b84fc1997c8424fb3e5067ea30e5fa9"
+      },
+      "results": {
+        "passed": 1
+      },
+      "complete_files": false,
+      "recovering_an_earlier_outcome": {
+        "test": "test_lite_wheel_builds_the_local_app_from_declared_metadata",
+        "earlier": "skipped"
+      },
+      "rerun_configuration": "Enabled the opt-in check and supplied the frozen Lite wheel, using the local uv cache."
+    }
+  },
+  "latest_outcome_by_test_case": {
+    "passed": 1193
+  },
+  "modules": {
+    "src/core/kg/grounding/__init__.py": {
+      "baseline_blob": "92828f853803205be1fba357fde8a298a3b9afce",
+      "candidate_blob": "52a04e9f371682f6fcbdee8e80b46ff86089554c",
+      "candidate_path": "src/core/kg/grounding/__init__.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          26,
+          0,
+          26,
+          1
+        ],
+        [
+          "insert",
+          34,
+          0,
+          35,
+          1
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/kg/grounding/__init__.py": "M01/M02/M11/R08/K17",
+        "files:core:src/okto_pulse/core/kg/grounding/__init__.py": "M01/M02/M11/R08/K17"
+      },
+      "baseline_path": "src/okto_pulse/core/kg/grounding/__init__.py",
+      "verified_behavior": "Deterministic entity checking is exported beside the retained semantic grounding API.",
+      "source_cases": {
+        "upstream/core/tests/test_kg_grounding.py": 17,
+        "tests/test_card9_takedown_telemetry.py": 10
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-knowledge-audit-grounding-verification.json"
+      ]
+    },
+    "src/core/kg/grounding/grounding.py": {
+      "baseline_blob": "4479002b0872c1fb7e9b05160e684181fb5402bc",
+      "candidate_blob": "fd0e10fb3a5acebe1252cdf35e506bed194d155e",
+      "candidate_path": "src/core/kg/grounding/grounding.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          6,
+          0,
+          6,
+          1
+        ],
+        [
+          "insert",
+          50,
+          0,
+          51,
+          19
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/kg/grounding/grounding.py": "M01/M02/M11/R08/K17",
+        "files:core:src/okto_pulse/core/kg/grounding/grounding.py": "M01/M02/M11/R08/K17"
+      },
+      "baseline_path": "src/okto_pulse/core/kg/grounding/grounding.py",
+      "verified_behavior": "Explicit and inferred entity checks agree across the native and REST transports. The semantic claim verifier still runs its pinned tests.",
+      "source_cases": {
+        "upstream/core/tests/test_kg_grounding.py": 17,
+        "tests/test_card9_takedown_telemetry.py": 10
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-knowledge-audit-grounding-verification.json"
+      ]
+    },
+    "src/core/kg/tool_schemas.py": {
+      "baseline_blob": "040ea6bca5e7c4d2dc86e0939cdd6a79c9734216",
+      "candidate_blob": "8e3ccd2bcd9396e78716d96d648f4a12bee1a59f",
+      "candidate_path": "src/core/kg/tool_schemas.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          9,
+          1,
+          9,
+          1
+        ],
+        [
+          "insert",
+          157,
+          0,
+          157,
+          15
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/kg/tool_schemas.py": "M01/M02/M11/R08/K17",
+        "files:core:src/okto_pulse/core/kg/tool_schemas.py": "M01/M02/M11/R08/K17"
+      },
+      "baseline_path": "src/okto_pulse/core/kg/tool_schemas.py",
+      "verified_behavior": "REST grounding uses the typed projection with confidence, entity and attribution fields. Native graph response contracts still pass.",
+      "source_cases": {
+        "upstream/core/tests/test_kg_query_contract_v1.py": 7,
+        "tests/test_card9_takedown_telemetry.py": 10
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-knowledge-audit-grounding-verification.json"
+      ]
+    },
+    "src/core/kg/interfaces/graph_query_execution.py": {
+      "baseline_blob": "18793a24c5f28d052b1adfcade9ea348e434b8f5",
+      "candidate_blob": "1ad3d533f78959c496d2304e2f69a043f0121109",
+      "candidate_path": "src/core/kg/interfaces/graph_query_execution.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          7,
+          1,
+          7,
+          3
+        ],
+        [
+          "insert",
+          19,
+          0,
+          21,
+          1
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py": "M02/M11",
+        "files:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py": "M02/M11"
+      },
+      "baseline_path": "src/okto_pulse/core/kg/interfaces/graph_query_execution.py",
+      "verified_behavior": "Existing-only graph leases preserve graph routing, deadline and cleanup behavior.",
+      "source_cases": {
+        "tests/test_grafx_query_execution_scope.py": 10,
+        "tests/test_grafx_query_deadline.py": 7
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-grafx-query-reader-preparation.json"
+      ]
+    },
+    "src/core/kg/query_contract.py": {
+      "baseline_blob": "62a759e0fcfd6a4833bb7ed7ecbff9dd6618b6e5",
+      "candidate_blob": "b82ba8cc13ed12f1effb8b9bf36b759216b27476",
+      "candidate_path": "src/core/kg/query_contract.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          141,
+          0,
+          141,
+          8
+        ],
+        [
+          "insert",
+          222,
+          0,
+          230,
+          1
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/kg/query_contract.py": "M01/M02/R08/K17",
+        "files:core:src/okto_pulse/core/kg/query_contract.py": "M01/M02/R08/K17"
+      },
+      "baseline_path": "src/okto_pulse/core/kg/query_contract.py",
+      "verified_behavior": "Related-context keeps its original relationship selection and result contract.",
+      "source_cases": {
+        "upstream/core/tests/test_kg_query_contract_v1.py": 7,
+        "tests/test_grafx_composed_store_reads.py": 27
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-knowledge-query-verification.json"
+      ]
+    },
+    "src/core/mcp/kg_query_tools.py": {
+      "baseline_blob": "518bbe957d867c90dec38d71f2d6836c27f0f357",
+      "candidate_blob": "a1b5a3e04f0e77d3f25523092f7cd6fa63a80073",
+      "candidate_path": "src/core/mcp/kg_query_tools.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          26,
+          0,
+          26,
+          1
+        ],
+        [
+          "delete",
+          391,
+          4,
+          392,
+          0
+        ],
+        [
+          "replace",
+          400,
+          1,
+          397,
+          1
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/mcp/kg_query_tools.py": "M01/M02/R08/K17",
+        "files:core:src/okto_pulse/core/mcp/kg_query_tools.py": "M01/M02/R08/K17"
+      },
+      "baseline_path": "src/okto_pulse/core/mcp/kg_query_tools.py",
+      "verified_behavior": "Native related-context and its REST twin share the existing relationship-filter parser.",
+      "source_cases": {
+        "upstream/core/tests/test_r01a_mcp_kg_query_uow.py": 8,
+        "tests/test_grafx_composed_store_reads.py": 27
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-knowledge-query-verification.json"
+      ]
+    },
+    "src/core/mcp/kg_query_safety.py": {
+      "baseline_blob": "3cf988a394529a180162eaf2b2c5d73d8b5bae22",
+      "candidate_blob": "4932a8904d561199ceb0d1d83480d34500a91d6f",
+      "candidate_path": "src/core/mcp/kg_query_safety.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          27,
+          5,
+          27,
+          6
+        ],
+        [
+          "delete",
+          48,
+          4,
+          49,
+          0
+        ],
+        [
+          "delete",
+          63,
+          36,
+          60,
+          0
+        ],
+        [
+          "delete",
+          239,
+          23,
+          200,
+          0
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/mcp/kg_query_safety.py": "M11/R08/K17"
+      },
+      "baseline_path": "src/okto_pulse/core/mcp/kg_query_safety.py",
+      "verified_behavior": "Compatibility imports and the REST graph path retain pre-embedding length checks, rounding, response sanitization and aggregate bounds.",
+      "source_cases": {
+        "upstream/core/tests/test_kg_query_safety.py": 23,
+        "upstream/core/tests/test_kg_query_policy_mcp.py": 5,
+        "tests/test_kg_query_aggregate_bounds.py": 11
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-kg-native-query-field-parity.json"
+      ]
+    },
+    "src/core/kg/tier_power.py": {
+      "baseline_blob": "af342d49be4e677241b1baea95ae592c603319b5",
+      "candidate_blob": "d10c845ac3c6e1ff3d033ab1a10a97c8034485a3",
+      "candidate_path": "src/core/kg/tier_power.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          884,
+          0,
+          884,
+          1
+        ],
+        [
+          "replace",
+          1148,
+          1,
+          1149,
+          3
+        ],
+        [
+          "insert",
+          1151,
+          0,
+          1154,
+          2
+        ],
+        [
+          "insert",
+          1248,
+          0,
+          1253,
+          48
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/kg/tier_power.py": "M02/M11",
+        "files:core:src/okto_pulse/core/kg/tier_power.py": "M02/M11"
+      },
+      "baseline_path": "src/okto_pulse/core/kg/tier_power.py",
+      "verified_behavior": "Canonical ranked hits include active source details through Lite search and proposals while the native query projection and filters stay available.",
+      "source_cases": {
+        "upstream/core/tests/test_kg_tier_power.py": 39,
+        "tests/test_lite_mcp_knowledge.py": 2,
+        "tests/test_grafx_composed_store_reads.py": 27
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-knowledge-query-verification.json",
+        "inventory/r5-kg-native-query-field-parity.json"
+      ]
+    },
+    "src/core/application/kg_runtime_access.py": {
+      "baseline_blob": "1ff293e1dbb931533ade2c48362d73a7511ec449",
+      "candidate_blob": "ba3709693a8cdd4479473c0296e55b65db21136f",
+      "candidate_path": "src/core/application/kg_runtime_access.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          7,
+          0,
+          7,
+          1
+        ],
+        [
+          "insert",
+          39,
+          0,
+          40,
+          14
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/application/kg_runtime_access.py": "M01/R08/A1-08",
+        "files:core:src/okto_pulse/core/application/kg_runtime_access.py": "M01/R08/A1-08"
+      },
+      "baseline_path": "src/okto_pulse/core/application/kg_runtime_access.py",
+      "verified_behavior": "Lite search and proposals use canonical graph sources with provenance and typed behavior when the provider is missing.",
+      "source_cases": {
+        "tests/test_lite_mcp_knowledge.py": 2,
+        "tests/test_grafx_query_execution_scope.py": 10
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-knowledge-query-verification.json"
+      ]
+    },
+    "src/core/mcp/__init__.py": {
+      "baseline_blob": "8ee88b7ca9df26ea90d81d35deaf88a6e10b832a",
+      "candidate_blob": "00d0f5d0e039f861ff81239d3dd46afe92d7670b",
+      "candidate_path": "src/core/mcp/__init__.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          7,
+          0,
+          7,
+          1
+        ],
+        [
+          "insert",
+          17,
+          0,
+          18,
+          2
+        ],
+        [
+          "insert",
+          24,
+          0,
+          27,
+          28
+        ],
+        [
+          "insert",
+          78,
+          0,
+          109,
+          1
+        ],
+        [
+          "insert",
+          87,
+          0,
+          119,
+          2
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/mcp/__init__.py": "M02/M11/M14",
+        "files:core:src/okto_pulse/core/mcp/__init__.py": "M02/M11/M14"
+      },
+      "baseline_path": "src/okto_pulse/core/mcp/__init__.py",
+      "verified_behavior": "Native credential resolution keeps global identity distinct from Board actor scope while the Lite host applies its edition policy.",
+      "source_cases": {
+        "tests/test_lite_mcp_host.py": 5,
+        "upstream/core/tests/test_code_traceability_agent_resolution_acceptance.py": 2
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
+    },
+    "src/pulse_lite/auth.py": {
+      "baseline_blob": "9f3acd8e3381f587c856fafef053840fbcd172ce",
+      "candidate_blob": "4fcccabac9d55ae1382fc31aa19d9764fd5260f2",
+      "candidate_path": "src/pulse_lite/auth.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          10,
+          1,
+          10,
+          1
+        ],
+        [
+          "insert",
+          12,
+          0,
+          12,
+          1
+        ],
+        [
+          "insert",
+          13,
+          0,
+          14,
+          2
+        ],
+        [
+          "replace",
+          14,
+          1,
+          17,
+          1
+        ],
+        [
+          "insert",
+          23,
+          0,
+          26,
+          11
+        ],
+        [
+          "replace",
+          34,
+          1,
+          48,
+          1
+        ]
+      ],
+      "inventory": {
+        "architecture:community:src/okto_pulse/community/auth.py": "M14/R04",
+        "files:community:src/okto_pulse/community/auth.py": "M14/R04"
+      },
+      "baseline_path": "src/okto_pulse/community/auth.py",
+      "verified_behavior": "Local operator scope and published agent admission preserve distinct credentials and Board assignment checks.",
+      "source_cases": {
+        "upstream/core/tests/test_code_traceability_agent_resolution_acceptance.py": 2,
+        "tests/test_lite_mcp_host.py": 5
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
+    },
+    "src/pulse_lite/api/architecture.py": {
+      "baseline_blob": "9ecb538948d6c3584eb6d2973cc7028fd664c1be",
+      "candidate_blob": "77a61b1485b3c597c799e21b6a3fd12f40047b7c",
+      "candidate_path": "src/pulse_lite/api/architecture.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          5,
+          1,
+          5,
+          1
+        ],
+        [
+          "insert",
+          12,
+          0,
+          12,
+          1
+        ],
+        [
+          "insert",
+          57,
+          0,
+          58,
+          5
+        ],
+        [
+          "insert",
+          58,
+          0,
+          64,
+          1
+        ],
+        [
+          "insert",
+          64,
+          0,
+          71,
+          1
+        ],
+        [
+          "insert",
+          110,
+          0,
+          118,
+          29
+        ],
+        [
+          "insert",
+          131,
+          0,
+          168,
+          5
+        ],
+        [
+          "insert",
+          334,
+          0,
+          376,
+          19
+        ],
+        [
+          "insert",
+          469,
+          0,
+          530,
+          1
+        ],
+        [
+          "replace",
+          479,
+          1,
+          541,
+          1
+        ],
+        [
+          "replace",
+          609,
+          1,
+          671,
+          1
+        ],
+        [
+          "insert",
+          617,
+          0,
+          679,
+          2
+        ],
+        [
+          "replace",
+          618,
+          6,
+          682,
+          9
+        ],
+        [
+          "insert",
+          631,
+          0,
+          698,
+          2
+        ],
+        [
+          "replace",
+          632,
+          1,
+          701,
+          1
+        ],
+        [
+          "insert",
+          662,
+          0,
+          731,
+          7
+        ],
+        [
+          "replace",
+          664,
+          1,
+          740,
+          8
+        ]
+      ],
+      "inventory": {
+        "architecture:community:src/okto_pulse/community/api/architecture.py": "M02/R08/A1-10",
+        "files:community:src/okto_pulse/community/api/architecture.py": "M02/R08/A1-10"
+      },
+      "baseline_path": "src/okto_pulse/community/api/architecture.py",
+      "verified_behavior": "The REST route keeps the legacy design list and supports the authoring schema, Mermaid revision reads and summary/full copy profiles.",
+      "source_cases": {
+        "upstream/core/tests/test_architecture_rest.py": 26,
+        "upstream/core/tests/test_architecture_rest_scope_hardening.py": 27
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-architecture-copy-rest-verification.json",
+        "inventory/r5-architecture-schema-verification.json",
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
+    },
+    "src/core/application/use_cases/architecture_crud.py": {
+      "baseline_blob": "9329e1df2ec31d9bb456e4671739a6bd154806e8",
+      "candidate_blob": "a7899da22ba6ca24053cfa142a342f45f5d852ef",
+      "candidate_path": "src/core/application/use_cases/architecture_crud.py",
+      "normalized_delta_hunks": [
+        [
+          "delete",
+          37,
+          2,
+          37,
+          0
+        ],
+        [
+          "insert",
+          41,
+          0,
+          39,
+          3
+        ],
+        [
+          "replace",
+          317,
+          1,
+          318,
+          2
+        ],
+        [
+          "replace",
+          334,
+          1,
+          336,
+          2
+        ],
+        [
+          "replace",
+          465,
+          1,
+          468,
+          2
+        ],
+        [
+          "replace",
+          476,
+          1,
+          480,
+          2
+        ],
+        [
+          "replace",
+          555,
+          1,
+          560,
+          1
+        ],
+        [
+          "replace",
+          695,
+          1,
+          700,
+          1
+        ],
+        [
+          "replace",
+          850,
+          1,
+          855,
+          1
+        ],
+        [
+          "insert",
+          857,
+          0,
+          862,
+          2
+        ],
+        [
+          "insert",
+          861,
+          0,
+          868,
+          1
+        ],
+        [
+          "insert",
+          895,
+          0,
+          903,
+          7
+        ],
+        [
+          "insert",
+          1197,
+          0,
+          1212,
+          1
+        ],
+        [
+          "insert",
+          1206,
+          0,
+          1222,
+          2
+        ],
+        [
+          "insert",
+          1212,
+          0,
+          1230,
+          1
+        ],
+        [
+          "replace",
+          1215,
+          1,
+          1234,
+          1
+        ],
+        [
+          "replace",
+          1217,
+          1,
+          1236,
+          1
+        ],
+        [
+          "insert",
+          1219,
+          0,
+          1238,
+          1
+        ],
+        [
+          "insert",
+          1272,
+          0,
+          1292,
+          8
+        ],
+        [
+          "replace",
+          1273,
+          1,
+          1301,
+          1
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/application/use_cases/architecture_crud.py": "M02/R08/A1-10",
+        "files:core:src/okto_pulse/core/application/use_cases/architecture_crud.py": "M02/R08/A1-10"
+      },
+      "baseline_path": "src/okto_pulse/core/application/use_cases/architecture_crud.py",
+      "verified_behavior": "The shared use cases retain scoped writes, critique and copy, read historical Mermaid source, and expose a total for the requested copy summary.",
+      "source_cases": {
+        "upstream/core/tests/test_architecture_rest.py": 26,
+        "upstream/core/tests/test_architecture_mcp.py": 26,
+        "upstream/core/tests/test_architecture_repository.py": 31
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-architecture-copy-rest-verification.json",
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
+    },
+    "src/core/services/architecture.py": {
+      "baseline_blob": "23a4a4b610cc75fb241883abdc572c75598fd176",
+      "candidate_blob": "90286248f8de0cac5a6416715f290200a0e9ed80",
+      "candidate_path": "src/core/services/architecture.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          18,
+          0,
+          18,
+          1
+        ],
+        [
+          "insert",
+          22,
+          0,
+          23,
+          1
+        ],
+        [
+          "insert",
+          37,
+          0,
+          39,
+          1
+        ],
+        [
+          "insert",
+          45,
+          0,
+          48,
+          5
+        ],
+        [
+          "insert",
+          201,
+          0,
+          209,
+          1
+        ],
+        [
+          "replace",
+          695,
+          1,
+          704,
+          1
+        ],
+        [
+          "replace",
+          727,
+          1,
+          736,
+          2
+        ],
+        [
+          "insert",
+          1395,
+          0,
+          1405,
+          9
+        ],
+        [
+          "replace",
+          1402,
+          1,
+          1421,
+          1
+        ],
+        [
+          "replace",
+          2346,
+          1,
+          2365,
+          2
+        ],
+        [
+          "replace",
+          2520,
+          1,
+          2540,
+          1
+        ],
+        [
+          "replace",
+          2624,
+          1,
+          2644,
+          1
+        ],
+        [
+          "insert",
+          2630,
+          0,
+          2650,
+          1
+        ],
+        [
+          "replace",
+          2672,
+          1,
+          2693,
+          1
+        ],
+        [
+          "insert",
+          2680,
+          0,
+          2701,
+          1
+        ],
+        [
+          "replace",
+          2681,
+          1,
+          2703,
+          18
+        ],
+        [
+          "replace",
+          2718,
+          1,
+          2757,
+          1
+        ],
+        [
+          "insert",
+          2916,
+          0,
+          2955,
+          14
+        ],
+        [
+          "insert",
+          2934,
+          0,
+          2987,
+          24
+        ],
+        [
+          "replace",
+          3067,
+          1,
+          3144,
+          1
+        ],
+        [
+          "insert",
+          3315,
+          0,
+          3392,
+          1
+        ],
+        [
+          "replace",
+          3335,
+          1,
+          3413,
+          1
+        ],
+        [
+          "replace",
+          3338,
+          1,
+          3416,
+          1
+        ],
+        [
+          "insert",
+          3345,
+          0,
+          3423,
+          2
+        ],
+        [
+          "replace",
+          3353,
+          1,
+          3433,
+          3
+        ],
+        [
+          "insert",
+          3355,
+          0,
+          3437,
+          1
+        ],
+        [
+          "replace",
+          3524,
+          1,
+          3607,
+          1
+        ],
+        [
+          "insert",
+          3615,
+          0,
+          3698,
+          5
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/services/architecture.py": "A1-10",
+        "files:core:src/okto_pulse/core/services/architecture.py": "A1-10"
+      },
+      "baseline_path": "src/okto_pulse/core/services/architecture.py",
+      "verified_behavior": "Architecture repository, renderer and authoring readback exercise the native payload and versioned Mermaid rules.",
+      "source_cases": {
+        "upstream/core/tests/test_architecture_repository.py": 31,
+        "upstream/core/tests/test_architecture_rest.py": 26,
+        "upstream/core/tests/test_architecture_mcp.py": 26
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-architecture-contract-preservation.json",
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
+    },
+    "src/core/mcp/copy_projection.py": {
+      "baseline_blob": "fb1bfbb96e00915f62443d9d3dcc6248c0931bb5",
+      "candidate_blob": "b4ab1fd039a84fc906f2a68c2a4d8e22d2a5d908",
+      "candidate_path": "src/core/mcp/copy_projection.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          111,
+          1,
+          111,
+          1
+        ],
+        [
+          "replace",
+          114,
+          2,
+          114,
+          3
+        ],
+        [
+          "replace",
+          117,
+          10,
+          118,
+          1
+        ],
+        [
+          "replace",
+          128,
+          6,
+          120,
+          2
+        ],
+        [
+          "delete",
+          138,
+          4,
+          126,
+          0
+        ],
+        [
+          "replace",
+          143,
+          3,
+          127,
+          2
+        ],
+        [
+          "replace",
+          147,
+          1,
+          130,
+          1
+        ],
+        [
+          "replace",
+          149,
+          1,
+          132,
+          1
+        ],
+        [
+          "delete",
+          152,
+          1,
+          135,
+          0
+        ],
+        [
+          "replace",
+          154,
+          1,
+          136,
+          1
+        ],
+        [
+          "replace",
+          156,
+          4,
+          138,
+          1
+        ],
+        [
+          "replace",
+          162,
+          1,
+          141,
+          1
+        ],
+        [
+          "replace",
+          166,
+          2,
+          145,
+          18
+        ],
+        [
+          "replace",
+          169,
+          1,
+          164,
+          3
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/mcp/copy_projection.py": "M01/M02/R08",
+        "files:core:src/okto_pulse/core/mcp/copy_projection.py": "M01/M02/R08"
+      },
+      "baseline_path": "src/okto_pulse/core/mcp/copy_projection.py",
+      "verified_behavior": "Full and summary copies preserve profile handling and closed responses. The MCP projection and REST route share the formatting logic.",
+      "source_cases": {
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py": 9,
+        "upstream/core/tests/test_architecture_rest.py": 26
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-architecture-copy-rest-verification.json"
+      ]
+    },
+    "src/core/services/story_permissions.py": {
+      "baseline_blob": "cf25510d6ee7c97753aaa9e5f0ba10602f5437aa",
+      "candidate_blob": "694f27a2c3a42e755cc947bd4abf807f61764985",
+      "candidate_path": "src/core/services/story_permissions.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          "replace",
+          3,
+          73,
+          3,
+          10
+        ]
+      ],
+      "inventory": {
+        "architecture:core:src/okto_pulse/core/services/story_permissions.py": "M01/R08",
+        "files:core:src/okto_pulse/core/services/story_permissions.py": "M01/R08"
+      },
+      "baseline_path": "src/okto_pulse/core/services/story_permissions.py",
+      "verified_behavior": "The compatibility service exports the original state and field helpers from the domain module. Native Story and Topic mutations keep their permission semantics.",
+      "source_cases": {
+        "upstream/core/tests/test_story_topic_permissions.py": 10,
+        "upstream/core/tests/test_r01a_stories_uow.py": 29
+      },
+      "previous_runtime_evidence": []
+    },
+    "src/core/application/boundary/adapter_readiness_inventory.py": {
+      "baseline_blob": "85f208d703094b943c6852f67a37e3e893abb943",
+      "candidate_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+      "candidate_path": "src/core/application/boundary/adapter_readiness_inventory.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          757,
+          8,
+          757,
+          3
+        ],
+        [
+          "replace",
+          780,
+          2,
+          775,
+          5
+        ],
+        [
+          "replace",
+          785,
+          1,
+          783,
+          1
+        ],
+        [
+          "replace",
+          793,
+          1,
+          791,
+          1
+        ]
+      ],
+      "inventory": {
+        "files:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py": "M01"
+      },
+      "baseline_path": "src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py",
+      "verified_behavior": "Readiness markers retain their original reported paths while supporting the unified and pinned source layouts.",
+      "source_cases": {
+        "upstream/core/tests/test_r05a_adapter_readiness_inventory.py": 11
+      },
+      "previous_runtime_evidence": []
+    },
+    "src/pulse_lite/main.py": {
+      "baseline_blob": "f387b5e7e57d139755b7a64a29dad6c39dd9eda4",
+      "candidate_blob": "87c16bfeb8435a733f137ceb0813ac5cdd9bb6f0",
+      "candidate_path": "src/pulse_lite/main.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          70,
+          1,
+          70,
+          5
+        ],
+        [
+          "insert",
+          965,
+          0,
+          969,
+          7
+        ],
+        [
+          "replace",
+          1090,
+          1,
+          1101,
+          1
+        ],
+        [
+          "replace",
+          1103,
+          1,
+          1114,
+          1
+        ],
+        [
+          "replace",
+          1276,
+          5,
+          1287,
+          4
+        ],
+        [
+          "insert",
+          1282,
+          0,
+          1292,
+          1
+        ],
+        [
+          "insert",
+          1304,
+          0,
+          1315,
+          2
+        ],
+        [
+          "replace",
+          1612,
+          3,
+          1625,
+          1
+        ],
+        [
+          "delete",
+          1622,
+          1,
+          1633,
+          0
+        ],
+        [
+          "replace",
+          1633,
+          7,
+          1643,
+          4
+        ],
+        [
+          "delete",
+          1641,
+          1,
+          1648,
+          0
+        ],
+        [
+          "replace",
+          1855,
+          1,
+          1861,
+          1
+        ],
+        [
+          "insert",
+          1857,
+          0,
+          1863,
+          1
+        ],
+        [
+          "replace",
+          1862,
+          1,
+          1869,
+          1
+        ],
+        [
+          "insert",
+          1883,
+          0,
+          1890,
+          1
+        ],
+        [
+          "insert",
+          1884,
+          0,
+          1892,
+          3
+        ]
+      ],
+      "inventory": {
+        "architecture:community:src/okto_pulse/community/main.py": "M11/M12/M14",
+        "files:community:src/okto_pulse/community/main.py": "M11/M12/M14"
+      },
+      "baseline_path": "src/okto_pulse/community/main.py",
+      "verified_behavior": "The real installed runtime seeds an initial graph and serves the embedded SPA and authenticated public MCP. The persisted upgrade retains its native fixtures.",
+      "source_cases": {
+        "tests/test_lite_mcp_host.py": 5,
+        "tests/test_readiness_schema_upgrade.py": 17
+      },
+      "previous_runtime_evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json",
+        "inventory/r5-board-runtime-activation-verification.json"
+      ]
+    }
+  },
+  "retained_test_files": {
+    "files:community:tests/test_card9_takedown_telemetry.py": {
+      "baseline_blob": "06c0cb2f6fb3e5e77eb062d6f0321fcf94619bbc",
+      "candidate_blob": "2bd7c93c311fc46899e891c77834ecec833f5aa8",
+      "candidate_path": "tests/test_card9_takedown_telemetry.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          5,
+          0,
+          5,
+          3
+        ],
+        [
+          "insert",
+          7,
+          0,
+          10,
+          1
+        ],
+        [
+          "insert",
+          169,
+          0,
+          173,
+          121
+        ]
+      ],
+      "passing_cases": 10,
+      "pinned_declarations": 7,
+      "authority": "M02/M11/R08/K15/K17"
+    },
+    "files:community:tests/test_frontend_release_version.py": {
+      "baseline_blob": "e862c524444cc0fbcd8bfdb6ef2f22261c4b605d",
+      "candidate_blob": "652ddf56de0ac82e9a4f28d2336ca888a7cb8494",
+      "candidate_path": "tests/test_frontend_release_version.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          "insert",
+          12,
+          0,
+          12,
+          1
+        ],
+        [
+          "replace",
+          37,
+          1,
+          38,
+          1
+        ],
+        [
+          "replace",
+          42,
+          1,
+          43,
+          1
+        ],
+        [
+          "replace",
+          44,
+          3,
+          45,
+          2
+        ],
+        [
+          "replace",
+          59,
+          2,
+          59,
+          1
+        ]
+      ],
+      "passing_cases": 4,
+      "pinned_declarations": 4,
+      "authority": "M01/M13/R07"
+    },
+    "files:community:tests/test_joint_recovery_snapshot.py": {
+      "baseline_blob": "a348b52395caf080b9d8d8242e774373d5a2d4e1",
+      "candidate_blob": "93e3f9d3ea7ff5e57340da94283f7461adfe7756",
+      "candidate_path": "tests/test_joint_recovery_snapshot.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          123,
+          0,
+          123,
+          25
+        ]
+      ],
+      "passing_cases": 26,
+      "pinned_declarations": 17,
+      "authority": "M01/R07/K15/K17"
+    },
+    "files:community:tests/test_lineage_dependency_graph.py": {
+      "baseline_blob": "8d9e6f0fe847575acb5e211bea76846a5b70dda9",
+      "candidate_blob": "3a8d04530b06b9558e6d5822fad45f816a0c49f4",
+      "candidate_path": "tests/test_lineage_dependency_graph.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          6,
+          0,
+          6,
+          2
+        ],
+        [
+          "insert",
+          8,
+          0,
+          10,
+          1
+        ],
+        [
+          "insert",
+          27,
+          0,
+          30,
+          1
+        ],
+        [
+          "insert",
+          34,
+          0,
+          38,
+          1
+        ],
+        [
+          "insert",
+          878,
+          0,
+          883,
+          27
+        ]
+      ],
+      "passing_cases": 15,
+      "pinned_declarations": 15,
+      "authority": "M02/R08/K03/K04/K17"
+    },
+    "files:community:tests/test_lineage_query_transport.py": {
+      "baseline_blob": "b738b928962819e58640b7ddcd8bd2153ea55846",
+      "candidate_blob": "1de673db08e3f4b4051bf4196051958d1e3ee9b4",
+      "candidate_path": "tests/test_lineage_query_transport.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          2,
+          0,
+          2,
+          3
+        ],
+        [
+          "insert",
+          9,
+          0,
+          12,
+          1
+        ],
+        [
+          "replace",
+          12,
+          1,
+          16,
+          3
+        ],
+        [
+          "replace",
+          42,
+          1,
+          48,
+          1
+        ],
+        [
+          "insert",
+          91,
+          0,
+          97,
+          140
+        ]
+      ],
+      "passing_cases": 22,
+      "pinned_declarations": 4,
+      "authority": "M02/R08/K03/K04/K09/K17"
+    },
+    "files:community:tests/test_m4_non_public_vector_measurement_driver.py": {
+      "baseline_blob": "0170b72bce9c48c834ad99e54424c026037ba604",
+      "candidate_blob": "3bea8838610123d181e643c213aa5746e53597a4",
+      "candidate_path": "tests/test_m4_non_public_vector_measurement_driver.py",
+      "normalized_delta_hunks": [
+        [
+          "delete",
+          12,
+          1,
+          12,
+          0
+        ],
+        [
+          "delete",
+          25,
+          1,
+          24,
+          0
+        ],
+        [
+          "replace",
+          37,
+          1,
+          35,
+          1
+        ],
+        [
+          "replace",
+          55,
+          2,
+          53,
+          2
+        ]
+      ],
+      "passing_cases": 1,
+      "pinned_declarations": 1,
+      "authority": "M01/K09/K17"
+    },
+    "files:community:tests/test_readiness_schema_upgrade.py": {
+      "baseline_blob": "2d9f4a09fda7690c19d7b35dcf11032d2e9d84d2",
+      "candidate_blob": "224aa3470cc9f46c46ce2ae3e12901b4480de231",
+      "candidate_path": "tests/test_readiness_schema_upgrade.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          159,
+          0,
+          159,
+          19
+        ]
+      ],
+      "passing_cases": 17,
+      "pinned_declarations": 16,
+      "authority": "M01/M08/R07/K15"
+    },
+    "files:community:tests/test_skb3_semantic_policy_governance_rest.py": {
+      "baseline_blob": "9151b066eb2dfc976b71e9bc91f3c3d5d94eebe9",
+      "candidate_blob": "18ff1b069b5b444c5dcbe50132904bde42cafdb3",
+      "candidate_path": "tests/test_skb3_semantic_policy_governance_rest.py",
+      "normalized_delta_hunks": [
+        [
+          "delete",
+          24,
+          1,
+          24,
+          0
+        ],
+        [
+          "replace",
+          200,
+          1,
+          199,
+          1
+        ],
+        [
+          "replace",
+          203,
+          13,
+          202,
+          1
+        ],
+        [
+          "replace",
+          219,
+          3,
+          206,
+          1
+        ],
+        [
+          "replace",
+          240,
+          1,
+          225,
+          1
+        ],
+        [
+          "delete",
+          243,
+          14,
+          228,
+          0
+        ],
+        [
+          "insert",
+          261,
+          0,
+          232,
+          22
+        ]
+      ],
+      "passing_cases": 45,
+      "pinned_declarations": 21,
+      "authority": "A1-13"
+    },
+    "files:community:tests/test_skb_b04_guideline_lifecycle_persistence.py": {
+      "baseline_blob": "d4712eb1a4521ac174da1df4de3282bc3aad78ba",
+      "candidate_blob": "63fd6ef69505b40d6f4038d5adef52aefba420ba",
+      "candidate_path": "tests/test_skb_b04_guideline_lifecycle_persistence.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          6,
+          0,
+          6,
+          1
+        ],
+        [
+          "insert",
+          9,
+          0,
+          10,
+          2
+        ],
+        [
+          "insert",
+          34,
+          0,
+          37,
+          4
+        ],
+        [
+          "insert",
+          68,
+          0,
+          75,
+          1
+        ],
+        [
+          "insert",
+          948,
+          0,
+          956,
+          229
+        ]
+      ],
+      "passing_cases": 10,
+      "pinned_declarations": 8,
+      "authority": "A1-13"
+    },
+    "files:community:tests/test_skb_b12_guideline_import_export_persistence.py": {
+      "baseline_blob": "3e48a30c386d1d3b102d8385adafae8bf8947b9e",
+      "candidate_blob": "82cdd6c33b0850ed6a39493d136e379aa4a5cdfd",
+      "candidate_path": "tests/test_skb_b12_guideline_import_export_persistence.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          6,
+          0,
+          6,
+          1
+        ],
+        [
+          "insert",
+          12,
+          0,
+          13,
+          2
+        ],
+        [
+          "insert",
+          20,
+          0,
+          23,
+          1
+        ],
+        [
+          "insert",
+          44,
+          0,
+          48,
+          4
+        ],
+        [
+          "insert",
+          51,
+          0,
+          59,
+          1
+        ],
+        [
+          "insert",
+          53,
+          0,
+          62,
+          1
+        ],
+        [
+          "insert",
+          71,
+          0,
+          81,
+          4
+        ],
+        [
+          "insert",
+          575,
+          0,
+          589,
+          89
+        ]
+      ],
+      "passing_cases": 10,
+      "pinned_declarations": 9,
+      "authority": "A1-13"
+    },
+    "files:community:tests/test_skb_b13_policy_governance_rest.py": {
+      "baseline_blob": "01bfdd37564901d3a242866f923dacb54c26641b",
+      "candidate_blob": "0ec62b517e8423049fc5e3a041aa482e0031f262",
+      "candidate_path": "tests/test_skb_b13_policy_governance_rest.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          19,
+          0,
+          19,
+          1
+        ],
+        [
+          "replace",
+          372,
+          2,
+          373,
+          1
+        ],
+        [
+          "replace",
+          396,
+          1,
+          396,
+          3
+        ],
+        [
+          "insert",
+          398,
+          0,
+          400,
+          4
+        ],
+        [
+          "replace",
+          399,
+          11,
+          405,
+          10
+        ],
+        [
+          "delete",
+          447,
+          1,
+          452,
+          0
+        ],
+        [
+          "delete",
+          511,
+          3,
+          515,
+          0
+        ],
+        [
+          "insert",
+          519,
+          0,
+          520,
+          1
+        ],
+        [
+          "replace",
+          573,
+          1,
+          575,
+          1
+        ],
+        [
+          "insert",
+          575,
+          0,
+          577,
+          25
+        ],
+        [
+          "replace",
+          602,
+          1,
+          629,
+          1
+        ],
+        [
+          "replace",
+          1200,
+          32,
+          1227,
+          1
+        ],
+        [
+          "delete",
+          1584,
+          25,
+          1580,
+          0
+        ]
+      ],
+      "passing_cases": 51,
+      "pinned_declarations": 40,
+      "authority": "A1-13"
+    },
+    "files:core:tests/test_activity_log_cursor_pagination.py": {
+      "baseline_blob": "094ccd1dd51c7db89eafbe148f2ad9c95f52f520",
+      "candidate_blob": "bca2c2bb996cd0f3e0a74ca3abd51b2471c5d66d",
+      "candidate_path": "upstream/core/tests/test_activity_log_cursor_pagination.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          20,
+          0,
+          20,
+          2
+        ],
+        [
+          "insert",
+          23,
+          0,
+          25,
+          2
+        ],
+        [
+          "replace",
+          29,
+          1,
+          33,
+          86
+        ]
+      ],
+      "passing_cases": 19,
+      "pinned_declarations": 18,
+      "authority": "M02/M14/R08/K15/K17"
+    },
+    "files:core:tests/test_add_business_rule_structured_fr.py": {
+      "baseline_blob": "960fbb036bd1cb89e59b6744239b77da30a20d96",
+      "candidate_blob": "14ab83361d8431f07f41c46e6ce08df49b8f5318",
+      "candidate_path": "upstream/core/tests/test_add_business_rule_structured_fr.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          21,
+          1,
+          21,
+          1
+        ],
+        [
+          "replace",
+          50,
+          3,
+          50,
+          1
+        ]
+      ],
+      "passing_cases": 15,
+      "pinned_declarations": 15,
+      "authority": "M14/R04"
+    },
+    "files:core:tests/test_architecture_mcp.py": {
+      "baseline_blob": "8ff4f69d7856909c57ff840f5d174b9f484c4b62",
+      "candidate_blob": "71b60d4dddb5eedf9df02745042094e676739dad",
+      "candidate_path": "upstream/core/tests/test_architecture_mcp.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          84,
+          1,
+          84,
+          1
+        ],
+        [
+          "replace",
+          87,
+          2,
+          87,
+          2
+        ],
+        [
+          "replace",
+          90,
+          2,
+          90,
+          2
+        ],
+        [
+          "replace",
+          517,
+          1,
+          517,
+          1
+        ],
+        [
+          "replace",
+          525,
+          3,
+          525,
+          3
+        ],
+        [
+          "replace",
+          531,
+          2,
+          531,
+          2
+        ],
+        [
+          "replace",
+          543,
+          1,
+          543,
+          1
+        ],
+        [
+          "replace",
+          545,
+          1,
+          545,
+          1
+        ],
+        [
+          "insert",
+          567,
+          0,
+          567,
+          37
+        ],
+        [
+          "replace",
+          666,
+          1,
+          703,
+          1
+        ],
+        [
+          "replace",
+          674,
+          3,
+          711,
+          3
+        ],
+        [
+          "replace",
+          682,
+          3,
+          719,
+          3
+        ]
+      ],
+      "passing_cases": 26,
+      "pinned_declarations": 19,
+      "authority": "A1-10"
+    },
+    "files:core:tests/test_architecture_repository.py": {
+      "baseline_blob": "2675eb343000bf568595510b27b1abb7fe49e722",
+      "candidate_blob": "dfe4a3feb92070081f960ee6a8f6b0843d034a37",
+      "candidate_path": "upstream/core/tests/test_architecture_repository.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          523,
+          1,
+          523,
+          1
+        ],
+        [
+          "replace",
+          528,
+          2,
+          528,
+          2
+        ],
+        [
+          "replace",
+          531,
+          1,
+          531,
+          1
+        ]
+      ],
+      "passing_cases": 31,
+      "pinned_declarations": 22,
+      "authority": "A1-10"
+    },
+    "files:core:tests/test_architecture_rest.py": {
+      "baseline_blob": "72c069461b30ef755daff3d363de7a0b7c25bfae",
+      "candidate_blob": "45e6cf9367879039ff4bf009dceae85b5ecb3099",
+      "candidate_path": "upstream/core/tests/test_architecture_rest.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          509,
+          1,
+          509,
+          1
+        ],
+        [
+          "replace",
+          511,
+          3,
+          511,
+          3
+        ],
+        [
+          "replace",
+          520,
+          1,
+          520,
+          1
+        ],
+        [
+          "replace",
+          528,
+          1,
+          528,
+          1
+        ]
+      ],
+      "passing_cases": 26,
+      "pinned_declarations": 15,
+      "authority": "A1-10"
+    },
+    "files:core:tests/test_bug_flow_doc_reconciliation.py": {
+      "baseline_blob": "c41aa3a7fd93bbe77f56a2150e8edca0ea1862d0",
+      "candidate_blob": "784624117fb1b0704230de1db62ecfad5cab5f46",
+      "candidate_path": "upstream/core/tests/test_bug_flow_doc_reconciliation.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          24,
+          0,
+          24,
+          2
+        ],
+        [
+          "replace",
+          28,
+          4,
+          30,
+          2
+        ],
+        [
+          "replace",
+          37,
+          1,
+          37,
+          1
+        ],
+        [
+          "replace",
+          173,
+          2,
+          173,
+          1
+        ],
+        [
+          "replace",
+          176,
+          1,
+          175,
+          1
+        ],
+        [
+          "replace",
+          178,
+          2,
+          177,
+          2
+        ],
+        [
+          "replace",
+          225,
+          1,
+          224,
+          1
+        ],
+        [
+          "replace",
+          240,
+          1,
+          239,
+          1
+        ],
+        [
+          "replace",
+          429,
+          2,
+          428,
+          1
+        ],
+        [
+          "replace",
+          500,
+          5,
+          498,
+          1
+        ],
+        [
+          "replace",
+          507,
+          10,
+          501,
+          8
+        ]
+      ],
+      "passing_cases": 12,
+      "pinned_declarations": 12,
+      "authority": "M01/M02/M07/R07/R08/K17"
+    },
+    "files:core:tests/test_c11_mcp_pagination_goldens.py": {
+      "baseline_blob": "248f37aa35d33db395c57747d672a566e038fc27",
+      "candidate_blob": "cb61fd07184fd87f971cdb8ee37ac03593a61a23",
+      "candidate_path": "upstream/core/tests/test_c11_mcp_pagination_goldens.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          395,
+          1,
+          395,
+          1
+        ],
+        [
+          "delete",
+          425,
+          1,
+          425,
+          0
+        ],
+        [
+          "replace",
+          431,
+          2,
+          430,
+          4
+        ],
+        [
+          "insert",
+          440,
+          0,
+          441,
+          1
+        ]
+      ],
+      "passing_cases": 68,
+      "pinned_declarations": 20,
+      "authority": "M03/M08"
+    },
+    "files:core:tests/test_card5_worker_snapshot_lifecycle.py": {
+      "baseline_blob": "422a7c7707c4d632bb2ed43c26f66203a5937cb8",
+      "candidate_blob": "627409b5bbea58248d315dca7c32d1a6e129b0b1",
+      "candidate_path": "upstream/core/tests/test_card5_worker_snapshot_lifecycle.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          284,
+          1,
+          284,
+          1
+        ]
+      ],
+      "passing_cases": 4,
+      "pinned_declarations": 4,
+      "authority": "M01/M11"
+    },
+    "files:core:tests/test_card_scenario_invalidation.py": {
+      "baseline_blob": "f72ad5a140a43db610c5be373cdd94e39dcea0ae",
+      "candidate_blob": "4432027e2e644b4277a65c053ac3bf63ec135054",
+      "candidate_path": "upstream/core/tests/test_card_scenario_invalidation.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          146,
+          1,
+          146,
+          4
+        ],
+        [
+          "insert",
+          149,
+          0,
+          152,
+          1
+        ],
+        [
+          "insert",
+          150,
+          0,
+          154,
+          5
+        ],
+        [
+          "replace",
+          151,
+          2,
+          160,
+          2
+        ],
+        [
+          "replace",
+          154,
+          3,
+          163,
+          3
+        ],
+        [
+          "replace",
+          159,
+          3,
+          168,
+          8
+        ],
+        [
+          "replace",
+          163,
+          1,
+          177,
+          1
+        ],
+        [
+          "replace",
+          166,
+          1,
+          180,
+          1
+        ],
+        [
+          "replace",
+          171,
+          1,
+          185,
+          1
+        ]
+      ],
+      "passing_cases": 19,
+      "pinned_declarations": 7,
+      "authority": "M02/R08/K17"
+    },
+    "files:core:tests/test_e2e043_cognitive_transactions.py": {
+      "baseline_blob": "78e7b6132d2377dc72f8324d6f7b793843d27ffd",
+      "candidate_blob": "952e642cf308c3e3d241c3ba54682c9a42d97041",
+      "candidate_path": "upstream/core/tests/test_e2e043_cognitive_transactions.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          21,
+          0,
+          21,
+          1
+        ],
+        [
+          "replace",
+          83,
+          1,
+          84,
+          1
+        ]
+      ],
+      "passing_cases": 7,
+      "pinned_declarations": 2,
+      "authority": "M01/M02/M11/R08/K15/K17"
+    },
+    "files:core:tests/test_e2e043_contracts.py": {
+      "baseline_blob": "f089addd2247ce3bd2e8964787a2c7b6d7a4d03b",
+      "candidate_blob": "35595e6e30d2202ea0149eaa7f52c24a1616a5ae",
+      "candidate_path": "upstream/core/tests/test_e2e043_contracts.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          27,
+          1,
+          27,
+          1
+        ]
+      ],
+      "passing_cases": 30,
+      "pinned_declarations": 7,
+      "authority": "M01/K17"
+    },
+    "files:core:tests/test_e2e043_kg_boundaries.py": {
+      "baseline_blob": "5181988ca281503ae7f012c4eb18157482fccc0e",
+      "candidate_blob": "4783d66a40cc81a6d47f1126b8af253a310a7259",
+      "candidate_path": "upstream/core/tests/test_e2e043_kg_boundaries.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          96,
+          1,
+          96,
+          1
+        ],
+        [
+          "replace",
+          104,
+          1,
+          104,
+          1
+        ],
+        [
+          "replace",
+          113,
+          3,
+          113,
+          3
+        ],
+        [
+          "replace",
+          117,
+          1,
+          117,
+          1
+        ],
+        [
+          "replace",
+          120,
+          1,
+          120,
+          1
+        ],
+        [
+          "replace",
+          132,
+          1,
+          132,
+          1
+        ],
+        [
+          "replace",
+          141,
+          1,
+          141,
+          1
+        ],
+        [
+          "replace",
+          147,
+          1,
+          147,
+          1
+        ],
+        [
+          "replace",
+          149,
+          3,
+          149,
+          3
+        ],
+        [
+          "replace",
+          153,
+          1,
+          153,
+          1
+        ],
+        [
+          "replace",
+          161,
+          1,
+          161,
+          1
+        ],
+        [
+          "replace",
+          168,
+          1,
+          168,
+          1
+        ],
+        [
+          "replace",
+          171,
+          3,
+          171,
+          3
+        ],
+        [
+          "replace",
+          184,
+          1,
+          184,
+          1
+        ],
+        [
+          "replace",
+          187,
+          1,
+          187,
+          1
+        ],
+        [
+          "replace",
+          200,
+          1,
+          200,
+          1
+        ],
+        [
+          "replace",
+          208,
+          1,
+          208,
+          1
+        ],
+        [
+          "replace",
+          214,
+          4,
+          214,
+          4
+        ]
+      ],
+      "passing_cases": 105,
+      "pinned_declarations": 11,
+      "authority": "M01/M02/M11/R08/K15/K17"
+    },
+    "files:core:tests/test_ir_or_requirements.py": {
+      "baseline_blob": "1189694c488f8e5958a2c7cd150b3f5d7354f000",
+      "candidate_blob": "a1e0bd1fafd559916e54900102f7e23b38c5ee56",
+      "candidate_path": "upstream/core/tests/test_ir_or_requirements.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          13,
+          1,
+          13,
+          1
+        ],
+        [
+          "replace",
+          74,
+          1,
+          74,
+          1
+        ],
+        [
+          "replace",
+          98,
+          1,
+          98,
+          1
+        ],
+        [
+          "replace",
+          122,
+          1,
+          122,
+          1
+        ]
+      ],
+      "passing_cases": 12,
+      "pinned_declarations": 11,
+      "authority": "M02/M03"
+    },
+    "files:core:tests/test_kg_03a_3_outcome_validator.py": {
+      "baseline_blob": "28b99da4762c30635be5dde35e1eb99d74c013d1",
+      "candidate_blob": "a17736ce392788737d580d2a405ccc1c782dca5d",
+      "candidate_path": "upstream/core/tests/test_kg_03a_3_outcome_validator.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          390,
+          1,
+          390,
+          1
+        ]
+      ],
+      "passing_cases": 38,
+      "pinned_declarations": 18,
+      "authority": "M01/K17"
+    },
+    "files:core:tests/test_kg_decision_history_semantic.py": {
+      "baseline_blob": "46248e5aa50382706baa2288e85dd4965f62ea5f",
+      "candidate_blob": "5010f75564ce417e5e13e71e36bc548c8e5b53bf",
+      "candidate_path": "upstream/core/tests/test_kg_decision_history_semantic.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          15,
+          0,
+          15,
+          2
+        ],
+        [
+          "insert",
+          182,
+          0,
+          184,
+          31
+        ]
+      ],
+      "passing_cases": 9,
+      "pinned_declarations": 8,
+      "authority": "M02/M11/R08/K17"
+    },
+    "files:core:tests/test_kg_mcp_acl_safe_write.py": {
+      "baseline_blob": "d10c11161d4a50fdfd3a5464d723c5de5ee9df88",
+      "candidate_blob": "f5668a4018a4afc113b94772c1ead8bd32019882",
+      "candidate_path": "upstream/core/tests/test_kg_mcp_acl_safe_write.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          12,
+          0,
+          12,
+          1
+        ],
+        [
+          "replace",
+          528,
+          1,
+          529,
+          1
+        ],
+        [
+          "replace",
+          641,
+          1,
+          642,
+          1
+        ],
+        [
+          "replace",
+          648,
+          1,
+          649,
+          1
+        ],
+        [
+          "replace",
+          653,
+          1,
+          654,
+          1
+        ],
+        [
+          "replace",
+          940,
+          1,
+          941,
+          1
+        ]
+      ],
+      "passing_cases": 25,
+      "pinned_declarations": 25,
+      "authority": "M01/M02/M11/R08/K15/K17"
+    },
+    "files:core:tests/test_mcp_context_projection.py": {
+      "baseline_blob": "85e5ed52e8fc80bdc9802768eadf0c45eb83b133",
+      "candidate_blob": "e697bf69979a52040507e0d42049ddcdafbb656c",
+      "candidate_path": "upstream/core/tests/test_mcp_context_projection.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          31,
+          0,
+          31,
+          1
+        ],
+        [
+          "insert",
+          766,
+          0,
+          767,
+          1
+        ],
+        [
+          "replace",
+          767,
+          1,
+          769,
+          1
+        ],
+        [
+          "insert",
+          932,
+          0,
+          934,
+          1
+        ],
+        [
+          "replace",
+          933,
+          1,
+          936,
+          1
+        ],
+        [
+          "insert",
+          967,
+          0,
+          970,
+          1
+        ],
+        [
+          "replace",
+          968,
+          1,
+          972,
+          1
+        ],
+        [
+          "insert",
+          1093,
+          0,
+          1097,
+          1
+        ],
+        [
+          "replace",
+          1094,
+          1,
+          1099,
+          1
+        ],
+        [
+          "replace",
+          1124,
+          1,
+          1129,
+          1
+        ],
+        [
+          "replace",
+          1129,
+          1,
+          1134,
+          1
+        ],
+        [
+          "replace",
+          1134,
+          1,
+          1139,
+          1
+        ],
+        [
+          "insert",
+          1495,
+          0,
+          1500,
+          1
+        ],
+        [
+          "replace",
+          1496,
+          1,
+          1502,
+          1
+        ]
+      ],
+      "passing_cases": 29,
+      "pinned_declarations": 28,
+      "authority": "M01/M02/M09/K17"
+    },
+    "files:core:tests/test_mcp_current_validation_context.py": {
+      "baseline_blob": "3576be8c311c7a0ab3439f1b43ad08f0eb7150af",
+      "candidate_blob": "303fb6ce496168851b1e8c91f478a80487a8290d",
+      "candidate_path": "upstream/core/tests/test_mcp_current_validation_context.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          26,
+          1,
+          26,
+          1
+        ],
+        [
+          "replace",
+          69,
+          1,
+          69,
+          1
+        ]
+      ],
+      "passing_cases": 6,
+      "pinned_declarations": 1,
+      "authority": "M01/M02/M09/K17"
+    },
+    "files:core:tests/test_project_structure_agent_protocol.py": {
+      "baseline_blob": "b5b058ec81225d9d101521136f79379b143d3264",
+      "candidate_blob": "40b06e34ab2e5bf1359b7e1f23dd9c5245274a2f",
+      "candidate_path": "upstream/core/tests/test_project_structure_agent_protocol.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          13,
+          1,
+          13,
+          1
+        ]
+      ],
+      "passing_cases": 10,
+      "pinned_declarations": 4,
+      "authority": "M01/K17"
+    },
+    "files:core:tests/test_r01a_agents_crud_uow.py": {
+      "baseline_blob": "a568536a48793c66f0c0bfacab88a685be9780c0",
+      "candidate_blob": "e9e9eb2f95c35f6a41a40adc04488d4f408fc660",
+      "candidate_path": "upstream/core/tests/test_r01a_agents_crud_uow.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          24,
+          0,
+          24,
+          1
+        ],
+        [
+          "insert",
+          49,
+          0,
+          50,
+          1
+        ],
+        [
+          "replace",
+          82,
+          1,
+          84,
+          1
+        ],
+        [
+          "insert",
+          151,
+          0,
+          153,
+          35
+        ]
+      ],
+      "passing_cases": 18,
+      "pinned_declarations": 17,
+      "authority": "M14/R04/R08/K17"
+    },
+    "files:core:tests/test_r01a_spec_crud_uow.py": {
+      "baseline_blob": "7bf9335d0f4eefd6af317d9ddd275f36f8d2f08a",
+      "candidate_blob": "1ea4a3a927c116df90fea527b738cb7156bbebf4",
+      "candidate_path": "upstream/core/tests/test_r01a_spec_crud_uow.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          27,
+          1,
+          27,
+          2
+        ],
+        [
+          "replace",
+          44,
+          1,
+          45,
+          1
+        ],
+        [
+          "replace",
+          46,
+          1,
+          47,
+          1
+        ],
+        [
+          "replace",
+          48,
+          1,
+          49,
+          1
+        ],
+        [
+          "insert",
+          179,
+          0,
+          180,
+          65
+        ]
+      ],
+      "passing_cases": 17,
+      "pinned_declarations": 13,
+      "authority": "M01/M02/R07/R08/K17"
+    },
+    "files:core:tests/test_r01a_stories_uow.py": {
+      "baseline_blob": "b4e748c5a64d4c704755546aad9286d08c095fae",
+      "candidate_blob": "d6db98bfb9cc9ba17f69615554ccc3dc579155a3",
+      "candidate_path": "upstream/core/tests/test_r01a_stories_uow.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          42,
+          1,
+          42,
+          2
+        ],
+        [
+          "replace",
+          73,
+          1,
+          74,
+          1
+        ],
+        [
+          "replace",
+          75,
+          1,
+          76,
+          1
+        ],
+        [
+          "replace",
+          77,
+          1,
+          78,
+          1
+        ],
+        [
+          "insert",
+          192,
+          0,
+          193,
+          13
+        ]
+      ],
+      "passing_cases": 29,
+      "pinned_declarations": 29,
+      "authority": "M02/R08/K17"
+    },
+    "files:core:tests/test_skb3_semantic_policy_transition_gate.py": {
+      "baseline_blob": "03263dfecce124838efc8ff060ae01a7668e6603",
+      "candidate_blob": "518e152aa14fe4301972e3edc48c9435a474d4c2",
+      "candidate_path": "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          237,
+          1,
+          237,
+          1
+        ],
+        [
+          "delete",
+          247,
+          1,
+          247,
+          0
+        ],
+        [
+          "insert",
+          251,
+          0,
+          250,
+          1
+        ],
+        [
+          "insert",
+          252,
+          0,
+          252,
+          1
+        ]
+      ],
+      "passing_cases": 18,
+      "pinned_declarations": 15,
+      "authority": "M03/M04/M08/R01/A1-06"
+    },
+    "files:core:tests/test_spec_takedown_ts1_ts8.py": {
+      "baseline_blob": "2cb872586c84d3f79e85babeb4e6a1e80a2e3f32",
+      "candidate_blob": "1c6fbe49a247e08e3038123f32bc891b7b20fab8",
+      "candidate_path": "upstream/core/tests/test_spec_takedown_ts1_ts8.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          933,
+          0,
+          933,
+          1
+        ],
+        [
+          "replace",
+          964,
+          2,
+          965,
+          2
+        ],
+        [
+          "replace",
+          992,
+          7,
+          993,
+          1
+        ]
+      ],
+      "passing_cases": 10,
+      "pinned_declarations": 6,
+      "authority": "M01/K15/K17"
+    }
+  },
+  "packaging": {
+    "reviewed_files": {
+      "files:community:.dockerignore": {
+        "baseline_blob": "1048311fbafc036c41260523557c384ee52f58db",
+        "candidate_blob": "9f6783e927fa78b53ded7d9a33dc203e8d912b89",
+        "verified_behavior": "BuildKit exported the before/after fixture. Ten SQLite, journal or local-home entries are now excluded and four example source, SPA or contract inputs remain.",
+        "authority": "M01/R07"
+      },
+      "files:community:docker-compose.yml": {
+        "baseline_blob": "3d88b620c1ef329cef7418be3bd480e625aad903",
+        "candidate_blob": "2ad411bd1e08212f8b681ab4002a39239beb3708",
+        "verified_behavior": "Compose resolves the local build target, two loopback bindings and a named data volume. The fresh Linux wheel enrolled an agent and used its reveal-once credential with MCP.",
+        "authority": "M01/M12"
+      },
+      "files:community:docker-compose.prod.yml": {
+        "baseline_blob": "9c7b5e9033598a83cce8c789e5e1ff32979a4225",
+        "candidate_blob": "9e9412548e45e0a17e953059ea7d84b5d47f2377",
+        "verified_behavior": "Compose resolves the configured PyPI target, release version, two loopback bindings and the named data volume. The local container replay used a mounted wheel.",
+        "authority": "M01/M12/R07"
+      },
+      "files:community:Dockerfile": {
+        "baseline_blob": "02808cb75154b989e8d19dc26555467a01d858b5",
+        "candidate_blob": "7e7a3e8decd5b0892fe056ef2daddc48800627d5",
+        "verified_behavior": "The local image retains the original offline-capable Python runtime layout and runs the exact current wheel without Node. BuildKit context was checked separately.",
+        "authority": "M01/M12/R07"
+      },
+      "files:community:build.sh": {
+        "baseline_blob": "1abc67447181671456381a439835d850a56fbc1e",
+        "candidate_blob": "bf8a0b7040e0aca2aa6ad7dd6b433cb3c6d522fe",
+        "verified_behavior": "Bash parsed the single-wheel build script. The packaging tests verified the ordering of the frontend checks and wheel build.",
+        "authority": "M01/R07"
+      },
+      "files:community:scripts/build-community-release.sh": {
+        "baseline_blob": "eed438f00107ff2add1faa3e86158bbcce1204ea",
+        "candidate_blob": "865b64783a77a5df9633f954b0172acc1d758893",
+        "verified_behavior": "Bash parsed the unified release wrapper. Its wheel layout is recorded in the earlier offline artifact replay.",
+        "authority": "M01/R07"
+      },
+      "files:community:.github/workflows/release.yml": {
+        "baseline_blob": "2621a9729f6de78e15206336ce10ff5d012dcab9",
+        "candidate_blob": "aa7bcc8f80a3aecd02be71cc01e4679127b84f9d",
+        "verified_behavior": "Actionlint parsed the release workflow. Both installed contract manifest commands passed, and the exact current wheel and Linux runtime passed the local smoke.",
+        "authority": "M01/M02/M12/R07/R08"
+      },
+      "files:community:pyproject.toml": {
+        "baseline_blob": "1c8275a118981c14bd7d27dda26e38d1e3e0af27",
+        "candidate_blob": "2cda4743d3992e6aa1f2fb555ba29d9135ff5662",
+        "verified_behavior": "The installed wheel owns the runtime metadata and the Core and Community modules under a single distribution.",
+        "authority": "M01/R07"
+      },
+      "files:core:pyproject.toml": {
+        "baseline_blob": "2f64be75633ea8ea6c635f3b342782de78614df7",
+        "candidate_blob": "2cda4743d3992e6aa1f2fb555ba29d9135ff5662",
+        "verified_behavior": "The installed wheel owns the runtime metadata and the Core and Community modules under a single distribution.",
+        "authority": "M01/R07"
+      },
+      "files:community:uv.lock": {
+        "baseline_blob": "ce2b7ffc681374a8bb2700010faa60f44823432c",
+        "candidate_blob": "3c5c943d8e65f9c0741f94661d2bd02031658e92",
+        "verified_behavior": "The frozen lock, manifest and exact candidate wheel agree on runtime dependency ownership.",
+        "authority": "M01/R07"
+      },
+      "files:core:uv.lock": {
+        "baseline_blob": "51331476a68b1b2599dad47a5660c0a3d749ba05",
+        "candidate_blob": "3c5c943d8e65f9c0741f94661d2bd02031658e92",
+        "verified_behavior": "The original Core lock is mapped to the one frozen Lite runtime lock.",
+        "authority": "M01/R07"
+      },
+      "files:community:scripts/measure_m4_non_public_vector_indexes.py": {
+        "baseline_blob": "2ddf3a3ff0a3b871ea263940a4f2a7283dd060d7",
+        "candidate_blob": "7da09988c6af779842447778ed2f79deca646a67",
+        "verified_behavior": "The original dependency resolver ran from an unrelated working directory with PYTHONPATH removed and the explicit Grafx v0.0.8 checkout.",
+        "authority": "M01/K09/K17"
+      }
+    },
+    "buildkit_before_and_after": {
+      "synthetic_build_context": true,
+      "included_before": [
+        ".dockerignore",
+        "contracts/migration/example.json",
+        "Dockerfile",
+        "pulse-lite-data/marker.json",
+        "scratch/store.db-journal",
+        "scratch/store.sqlite",
+        "scratch/store.sqlite-journal",
+        "scratch/store.sqlite-shm",
+        "scratch/store.sqlite-wal",
+        "scratch/store.sqlite3",
+        "scratch/store.sqlite3-journal",
+        "scratch/store.sqlite3-shm",
+        "scratch/store.sqlite3-wal",
+        "src/core/placeholder.py",
+        "src/pulse_lite/frontend_dist/assets/sample.js",
+        "src/pulse_lite/frontend_dist/index.html"
+      ],
+      "included_after": [
+        ".dockerignore",
+        "contracts/migration/example.json",
+        "Dockerfile",
+        "src/core/placeholder.py",
+        "src/pulse_lite/frontend_dist/assets/sample.js",
+        "src/pulse_lite/frontend_dist/index.html"
+      ],
+      "newly_excluded": [
+        "pulse-lite-data/marker.json",
+        "scratch/store.db-journal",
+        "scratch/store.sqlite",
+        "scratch/store.sqlite-journal",
+        "scratch/store.sqlite-shm",
+        "scratch/store.sqlite-wal",
+        "scratch/store.sqlite3",
+        "scratch/store.sqlite3-journal",
+        "scratch/store.sqlite3-shm",
+        "scratch/store.sqlite3-wal"
+      ],
+      "retained_inputs": [
+        "src/core/placeholder.py",
+        "src/pulse_lite/frontend_dist/assets/sample.js",
+        "src/pulse_lite/frontend_dist/index.html",
+        "contracts/migration/example.json"
+      ]
+    },
+    "compose_resolved_configuration": {
+      "docker-compose.yml": {
+        "build_target": "local-runtime",
+        "image": "pulse-lite:local",
+        "ports": [
+          {
+            "host_ip": "127.0.0.1",
+            "target": 8100,
+            "published": "8100"
+          },
+          {
+            "host_ip": "127.0.0.1",
+            "target": 8101,
+            "published": "8101"
+          }
+        ],
+        "data_volume": "pulse-r5-packaging-proof_pulse-lite-data",
+        "data_target": "/data"
+      },
+      "docker-compose.prod.yml": {
+        "build_target": "pypi-runtime",
+        "image": "pulse-lite:0.4.3",
+        "ports": [
+          {
+            "host_ip": "127.0.0.1",
+            "target": 8100,
+            "published": "8100"
+          },
+          {
+            "host_ip": "127.0.0.1",
+            "target": 8101,
+            "published": "8101"
+          }
+        ],
+        "data_volume": "pulse-r5-packaging-proof_pulse-lite-data",
+        "data_target": "/data"
+      }
+    },
+    "linux_container_base": "sha256:bfa14481a6ddc7e4834eb187c412c446cc40c797e03805a0f8022eb42dddca8b",
+    "linux_container_scope": "Single exact wheel reinstalled in the verified local-runtime base image. No network, read-only wheel mount and tmpfs data.",
+    "linux_installed_wheel": {
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "clean_shutdown": true,
+      "exact_input_and_output_schemas": true,
+      "healthy_after_seconds": 31.58,
+      "node_on_runtime_path": false,
+      "pulse_distributions": [
+        "okto-pulse-lite"
+      ],
+      "resources": 8,
+      "served_spa": true,
+      "sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+      "tools": 19,
+      "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "windows_installed_wheel": {
+      "scope": "Fresh Windows Python environment with the exact Lite wheel and lock-matching Grafx wheel.",
+      "artifact": {
+        "path": "D:/tmp/r5-igr/graph-release-24aebbe3/installed-release-retry-run/test_fresh_wheels_install_and_0/release-artifact-evidence.json",
+        "sha256": "19d5a7976c2f7ac7f86af87c2fb4dff66551f2a8dc3441e94a7d6e5cfe556204"
+      },
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "2501c6afd2977eb7beba47f8208cccad279d63cc0dd09291d9451cefc70d6b7c",
+        "wheel_sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+        "installed_member_count": 1486
+      },
+      "runtime_matrix_status": "passed",
+      "graphs_ready_for_seed_and_created_board": true,
+      "authenticated_project_read": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "restart": true
+    },
+    "linux_run_log": {
+      "path": "D:/tmp/r5-igr/graph-release-24aebbe3/linux-container-proof.log",
+      "sha256": "4d8cbe369de134f015a22622161db29da8871ef52fadb576ca5b506bff716558"
+    },
+    "dependency_ownership": {
+      "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/current-wheel-dependency-ownership.json",
+      "sha256": "a11689446b93dfe1768dbfe66a3ef8e2205818ecb43f2dee77c15af3aae0699b"
+    },
+    "release_workflow_validation": [
+      "actionlint",
+      "bash -n on both shell entry points",
+      "both core manifests checked in isolated installed Python"
+    ],
+    "published_distribution_or_image": false,
+    "previous_build_and_install_evidence": [
+      "inventory/r5-docker-runtime-verification.json",
+      "inventory/r5-unified-offline-install-verification.json"
+    ]
+  },
+  "remaining_preservation_evidence_gaps": {
+    "before": {
+      "architecture": 26,
+      "files": 96,
+      "test_baseline": 1
+    },
+    "after": {
+      "architecture": 9,
+      "files": 32,
+      "test_baseline": 1
+    }
+  }
+}

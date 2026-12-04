@@ -1,0 +1,44 @@
+{
+  "browserVersion": "158.0.8127.18",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 960,
+      "specFilter": {
+        "searchFocused": true,
+        "matchingSpec": true,
+        "filterSelected": true,
+        "cleared": true,
+        "escapeClosed": false,
+        "withinHorizontalViewport": true
+      },
+      "mentionSuggestions": {
+        "ownerListed": true,
+        "escapeDismissed": true,
+        "restoredInput": true,
+        "insertedOnEnter": true,
+        "withinHorizontalViewport": true
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "specFilter": {
+        "searchFocused": true,
+        "matchingSpec": true,
+        "filterSelected": true,
+        "cleared": true,
+        "escapeClosed": false,
+        "withinHorizontalViewport": true
+      },
+      "mentionSuggestions": {
+        "ownerListed": true,
+        "escapeDismissed": true,
+        "restoredInput": true,
+        "insertedOnEnter": true,
+        "withinHorizontalViewport": true
+      }
+    }
+  ],
+  "subjectWrites": 0
+}

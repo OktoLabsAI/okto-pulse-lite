@@ -1,0 +1,1929 @@
+{
+  "scope": "The 15 installed writer contracts and passing current-wheel cases that invoke them. The branch requirements describe top-level fields and direct conditional requirements. The functional selection represents the tested paths in each writer.",
+  "authority": [
+    "A43",
+    "A46",
+    "A47",
+    "A68"
+  ],
+  "runtime_source_commit": "3c370f178e657623e6dd1debc067df8439e21a8a",
+  "package_sha256": "43474820bf05b1481e9fde49944cf75d03f63d2058abdea1408ba518f0240d0a",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "installed_tool_total": 19,
+  "installed_writer_total": 15,
+  "functional_suite": "inventory/r5-current-installed-mcp-suite.json",
+  "writers": {
+    "pulse_card_save": {
+      "schema_sha256": "47253c61c950b6034a9c91ca90400612a4f8e3993491d046dbf6934879412752",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {
+            "card_type": [
+              "task"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "card_type": [
+              "task"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "card_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "card_type": [
+              "test"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "card_type": [
+              "test"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "card_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "card_type": [
+              "bug"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "card_type": [
+              "bug"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "card_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions"
+      ]
+    },
+    "pulse_criterion_save": {
+      "schema_sha256": "818543e66ae192437382920150303da2690eb279b21687febf3d6c53b5c85949",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "criterion_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+      ]
+    },
+    "pulse_decision_save": {
+      "schema_sha256": "e6822b57949bac0aad9e591e6d87ac8d49054b4bfd32a82cd8fbf67730529769",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "decision_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+      ]
+    },
+    "pulse_discovery_save": {
+      "schema_sha256": "5b91a5e687f5a20a8936807835a545fc82cdff038850f330b07a179233eb619b",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {
+            "kind": [
+              "story",
+              "ideation",
+              "refinement"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id"
+          ],
+          "conditional_requirements": [
+            {
+              "if": {
+                "required": [
+                  "entity_id"
+                ]
+              },
+              "requires": [
+                "expected_revision"
+              ]
+            }
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
+      ]
+    },
+    "pulse_knowledge_propose": {
+      "schema_sha256": "ea80765f6677536f696fcd60dab4e46654b4b6c15d3635bac68238487bf2e078",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources"
+      ]
+    },
+    "pulse_message_post": {
+      "schema_sha256": "9edf9ca5a5628cb67c1137ab6301e4bb6c5e769b66e4b1c7c6ac46881154fb4b",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {
+            "message_type": [
+              "comment"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "message_type": [
+              "comment_edit"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "comment_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "message_type": [
+              "comment_delete"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "comment_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "message_type": [
+              "question"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "message_type": [
+              "choice"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "message_type": [
+              "answer"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "message_type": [
+              "answer"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp"
+      ]
+    },
+    "pulse_project_save": {
+      "schema_sha256": "de190a314c0c91eecf26d4982e7977bae86265dd8990952182d40f4c46218727",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {},
+          "required_subject_fields": []
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state"
+      ]
+    },
+    "pulse_relation_save": {
+      "schema_sha256": "2617c1d86f22566139634a5b19a19596a8ae1956555e14292762134f60467fe8",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "operation": [
+              "add",
+              "remove"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "source",
+            "target"
+          ],
+          "conditional_requirements": [
+            {
+              "if": {
+                "properties": {
+                  "relation_type": {
+                    "const": "link_task"
+                  }
+                }
+              },
+              "requires": [
+                "expected_card_revision",
+                "expected_edition"
+              ]
+            },
+            {
+              "if": {
+                "properties": {
+                  "relation_type": {
+                    "const": "precedes"
+                  },
+                  "source": {
+                    "properties": {
+                      "type": {
+                        "const": "spec"
+                      }
+                    }
+                  },
+                  "target": {
+                    "properties": {
+                      "type": {
+                        "const": "spec"
+                      }
+                    }
+                  }
+                }
+              },
+              "requires": [
+                "expected_edition"
+              ]
+            }
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+        "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+        "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
+      ]
+    },
+    "pulse_report_progress": {
+      "schema_sha256": "80211b20b6ed808c6d840f9a2d3f0cfcb6491504df7d2f2db27d9dd9932468d5",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision",
+            "expected_spec_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "card_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+        "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope"
+      ]
+    },
+    "pulse_requirement_save": {
+      "schema_sha256": "ddeecdbb037d71d08f241d61e9a165fc5931f3aeed31f8492a8fe5938408e0b2",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "functional"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "functional"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "technical"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "technical"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "business_rule"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "business_rule"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "api_contract"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "api_contract"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "integration"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "integration"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "observability"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "observability"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+      ]
+    },
+    "pulse_resource_save": {
+      "schema_sha256": "23c9a6c691352660551a060e38f71ce14e029004112b7062e85091f9229b2b68",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "attachment"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "attachment"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+        "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance"
+      ]
+    },
+    "pulse_retire": {
+      "schema_sha256": "b9c088e001652ab53adda719b4901918ffcbd4cac948802a63cf2b289c5d57c4",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "archive",
+              "retire",
+              "restore"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "archive",
+              "retire",
+              "restore",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "archive",
+              "retire",
+              "restore",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_retire.py::test_retire_uses_native_archives_revisions_and_move_gates"
+      ]
+    },
+    "pulse_scenario_save": {
+      "schema_sha256": "4f8f77f46cc5b20e5533700d75e8549068f556e7a7f8fd3059d05622dc78a581",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "scenario_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+      ]
+    },
+    "pulse_spec_save": {
+      "schema_sha256": "605382a5a5f5a9cece2556a3426077cde91b53f08c0c8ada0f3cd907619666d0",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+      ]
+    },
+    "pulse_transition": {
+      "schema_sha256": "1112ffe5a1adeacad917446881df9f64a8fc04c4314ff45343a979acb0e82bee",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "evaluate",
+              "revise",
+              "complete"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "evaluate",
+              "revise",
+              "approve",
+              "complete",
+              "reopen",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "evaluate",
+              "revise",
+              "approve",
+              "complete",
+              "reopen",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "evaluate",
+              "approve",
+              "revise",
+              "validate",
+              "start",
+              "complete",
+              "reopen",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "start",
+              "block",
+              "resume",
+              "validate",
+              "complete",
+              "revise",
+              "reopen",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "submit_evaluation"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "delete_evaluation"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref",
+            "evaluation_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+        "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history"
+      ]
+    }
+  },
+  "project_distinct_edits": {
+    "passed": 1,
+    "cases": [
+      "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state"
+    ],
+    "junit_sha256": "65a7370a66b3479447fc16c66df9f9790e42607c168de08db6956b5c5491246a",
+    "test_file_sha256": "53cc954edc60da00f2e81adc34f506f7db7d5104752f2829eb8cc179762162c3",
+    "origins": {
+      "core": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\core\\__init__.py",
+      "pulse_lite": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+    },
+    "observed": "Two differently keyed edits to the same Board revision yielded one stored receipt and one retryable project_revision_changed conflict. The current response and native SQLite row contain the winner's title or policy. The winning request replays its exact stored result."
+  },
+  "additional_relation_scope": "The existing native task link policy applies. The receipt also checks the current Card and each recorded impacted Spec. The fixture verifies refusal when Card read authority is absent and one unchanged stored receipt after an authorized retry.",
+  "acceptance_scope": "The evidence covers the selected paths across all writer families. The acceptance index links the installed A46 error and replay qualification and the A47 concurrency qualification.",
+  "installed_reference_gate_writer_regression": {
+    "scope": "Selected installed MCP writer paths. Counts use the latest version of each selected case.",
+    "wheel_source_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36",
+    "wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+    "installed_wheel_entries_checked_byte_for_byte": 1486,
+    "registered_tools": 19,
+    "writer_families_exercised": 15,
+    "distinct_passed_cases": 21,
+    "passed_executions_including_targeted_retests": 24,
+    "observed": {
+      "calls": 452,
+      "error:CONFLICT": 69,
+      "error:CONFLICT:card_revision_changed:retryable": 4,
+      "error:CONFLICT:criterion_already_adopted:retryable": 2,
+      "error:CONFLICT:discovery_revision_changed:retryable": 2,
+      "error:CONFLICT:knowledge_source_changed:retryable": 1,
+      "error:CONFLICT:project_graph_initialization_pending:retryable": 1,
+      "error:CONFLICT:project_revision_changed:retryable": 2,
+      "error:CONFLICT:request_id_reused:not_retryable": 29,
+      "error:CONFLICT:resource_revision_changed:retryable": 2,
+      "error:CONFLICT:resource_source_revision_changed:retryable": 1,
+      "error:CONFLICT:scenario_snapshot_conflict:retryable": 1,
+      "error:CONFLICT:spec_dependency_version_conflict:retryable": 1,
+      "error:CONFLICT:spec_evaluation_revision_changed:retryable": 2,
+      "error:CONFLICT:spec_revision_changed:retryable": 12,
+      "error:CONFLICT:spec_validation_request_changed:not_retryable": 1,
+      "error:CONFLICT:spec_validation_source_changed:retryable": 1,
+      "error:CONFLICT:thread_revision_changed:retryable": 3,
+      "error:CONFLICT:transition_revision_changed:retryable": 4,
+      "error:NOT_FOUND": 30,
+      "error:NOT_FOUND:design_system_not_found:not_retryable": 2,
+      "error:POLICY_BLOCKED": 54,
+      "error:POLICY_BLOCKED:corrective_item_completed:not_retryable": 2,
+      "error:POLICY_BLOCKED:decision_not_active:not_retryable": 1,
+      "error:POLICY_BLOCKED:dependency_cycle_detected:not_retryable": 1,
+      "error:POLICY_BLOCKED:discovery_save_rejected:not_retryable": 2,
+      "error:POLICY_BLOCKED:draft_required:not_retryable": 1,
+      "error:POLICY_BLOCKED:full_context_required:not_retryable": 1,
+      "error:POLICY_BLOCKED:max_scenarios_per_card_exceeded:not_retryable": 2,
+      "error:POLICY_BLOCKED:planning_pending_questions:not_retryable": 1,
+      "error:POLICY_BLOCKED:progress_reopen_required:not_retryable": 1,
+      "error:POLICY_BLOCKED:progress_spec_required:not_retryable": 1,
+      "error:POLICY_BLOCKED:resource_gate_missing_resources:not_retryable": 2,
+      "error:POLICY_BLOCKED:scope_progress_incomplete:not_retryable": 1,
+      "error:POLICY_BLOCKED:spec_evaluation_blocked:not_retryable": 1,
+      "error:POLICY_BLOCKED:spec_evaluation_required:not_retryable": 1,
+      "error:POLICY_BLOCKED:spec_ideation_not_done:not_retryable": 1,
+      "error:POLICY_BLOCKED:spec_refinement_relink_requires_governed_rebase:not_retryable": 1,
+      "error:POLICY_BLOCKED:spec_validation_gate_not_ready:not_retryable": 1,
+      "error:POLICY_BLOCKED:spec_validation_gate_required:not_retryable": 1,
+      "error:POLICY_BLOCKED:subject_edit_requires_draft:not_retryable": 2,
+      "error:STORE_INCOMPATIBLE": 1,
+      "error:STORE_INCOMPATIBLE:archive_tree_scope_conflict:not_retryable": 1,
+      "error:UNSUPPORTED_ACTION": 2,
+      "error:UNSUPPORTED_ACTION:archive_requires_parent:not_retryable": 1,
+      "error:UNSUPPORTED_ACTION:transition_not_available:not_retryable": 1,
+      "error:VALIDATION_ERROR": 26,
+      "error:VALIDATION_ERROR:corrective_origin_mismatch:not_retryable": 1,
+      "error:VALIDATION_ERROR:invalid_qa_selection:not_retryable": 3,
+      "error:VALIDATION_ERROR:invalid_resource_payload:not_retryable": 1,
+      "error:VALIDATION_ERROR:invalid_spec_child:not_retryable": 1,
+      "error:VALIDATION_ERROR:invalid_spec_content:not_retryable": 1,
+      "error:VALIDATION_ERROR:knowledge_governance_invalid_metadata:not_retryable": 3,
+      "error:VALIDATION_ERROR:knowledge_replacement_uncited:not_retryable": 1,
+      "error:VALIDATION_ERROR:spec_card_links_require_saved_spec:not_retryable": 1,
+      "error:VALIDATION_ERROR:validation_failed:not_retryable": 1,
+      "errors_without_typed_envelope": 14,
+      "expected_revision_supplied": 330,
+      "identical_success_replay": 79,
+      "request_id_supplied": 452,
+      "success": 256,
+      "typed_errors": 182
+    },
+    "executions": [
+      {
+        "group": 1,
+        "fixture_commit": "1f1a2f352e31638641e61c615971df029107fb00",
+        "cases": [
+          "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+          "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+          "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state",
+          "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history"
+        ],
+        "junit_sha256": "3c88e3d4d2f572ec1cc33679cd87ef5b83516b5549f2a89f6501b5b41d4e6a7b",
+        "measurement_sha256": "ab0e4fa6393937d5e47e55c1f6f4fd2034fad3d3d42e268c4db579ca48372ca5",
+        "selected_test_source_sha256_lf": {
+          "tests/test_lite_mcp_cards.py": "2ad4437ebc18838462ab7c5aaa92d23c210de8810e7de12b76adeb6e776cdf9a",
+          "tests/test_lite_mcp_progress.py": "0e8fb4a18185b00ba51702d9be734f0791bc869958d19b621a2ce80125810064",
+          "tests/test_lite_mcp_projects.py": "53cc954edc60da00f2e81adc34f506f7db7d5104752f2829eb8cc179762162c3",
+          "tests/test_lite_mcp_spec_evaluations.py": "6013074a78f12640e0cf2cf63ec9252b8cec3587fe13d2b02dd1a74d0146d57b"
+        }
+      },
+      {
+        "group": 2,
+        "fixture_commit": "1f1a2f352e31638641e61c615971df029107fb00",
+        "cases": [
+          "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+          "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+          "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp"
+        ],
+        "junit_sha256": "c3fcda67b48de53543ae638d1277f0e162afe767598bae241358cdad7547368b",
+        "measurement_sha256": "3fbca6c727fe938a0630b48e0c375464e4921a153ba624b6996808fa6c7de952",
+        "selected_test_source_sha256_lf": {
+          "tests/test_lite_completion.py": "4c3bb5341c94fbec71cd76ed0a3a06d5e1fbfee91dd2e1c6f95bbd52d5b6a4ea",
+          "tests/test_lite_mcp_corrections.py": "9ea3d0934809d0c070920e1dcac44153b42ad5815f3bbf354621a700bae97861",
+          "tests/test_lite_mcp_discovery.py": "36e0c880988480d2187009a871a1db73ff0e2e20c62380dbe6636dc24e7d02bf",
+          "tests/test_lite_mcp_messages.py": "678cf3904f24a4c790eedffad870960c7121ce61328b1037b352deb228cdb427"
+        }
+      },
+      {
+        "group": 3,
+        "fixture_commit": "1f1a2f352e31638641e61c615971df029107fb00",
+        "cases": [
+          "tests/test_lite_mcp_host.py::test_lite_admission_saturation_uses_the_public_error_contract",
+          "tests/test_lite_mcp_host.py::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+          "tests/test_lite_mcp_host.py::test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+          "tests/test_lite_mcp_host.py::test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+          "tests/test_lite_mcp_host.py::test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+          "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources",
+          "tests/test_lite_mcp_knowledge.py::test_missing_graph_query_port_keeps_typed_lite_error",
+          "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+          "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance",
+          "tests/test_lite_mcp_retire.py::test_retire_uses_native_archives_revisions_and_move_gates",
+          "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+          "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+          "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+        ],
+        "junit_sha256": "56bd6dc5deb301f8347066b417a18a3566b54da4808fc9a00e64fbad24c59cfc",
+        "measurement_sha256": "d8eb489129c9333b3fc8796989914e0255ab0729e4f92b0e8be5797056d3c28b",
+        "selected_test_source_sha256_lf": {
+          "tests/test_lite_mcp_host.py": "34d8a6afb6bc88d15133646e74981073b7dce7c02faedd248571a5a3a5cd1fb9",
+          "tests/test_lite_mcp_knowledge.py": "b0213d72494b2c3a74050cda96727899c41a59fb087017c31c3ec73139170d90",
+          "tests/test_lite_mcp_resources.py": "36fdc751ff2387c57e21b4961cf71d9391516e970d779cce2d6e656c2ece944a",
+          "tests/test_lite_mcp_retire.py": "423351bb944fad303f5e84062475b372f517a2f95b61af7dcb6cda45a61adca9",
+          "tests/test_lite_mcp_spec_children.py": "1358c81c84211250b9a4071591b6fa9b01ac46b2e62d41b0896b97d7d3d16e43",
+          "tests/test_lite_mcp_specs.py": "24c83d6b2ab91ceb3e97ae8f99bd87146b7dbb7483c71e6330a9415aa982c790"
+        }
+      },
+      {
+        "group": 4,
+        "fixture_commit": "98995c862cc02ff8b002b536f5d1e0974c852e3e",
+        "cases": [
+          "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+          "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+        ],
+        "junit_sha256": "00dcc70db9b78760d01387f10dd1d6c665b9c000e284a0a58a39c1ef5cfab131",
+        "measurement_sha256": "79f2290c52d0d276d5fe64a31e1cbe5fd25b101058f022080fc2a6158256e9fd",
+        "selected_test_source_sha256_lf": {
+          "tests/test_lite_mcp_spec_children.py": "68ef9533d3a009ffaecbeae448916f96f730c1b29a3022c4423ba3d255310aed"
+        }
+      },
+      {
+        "group": 5,
+        "fixture_commit": "98995c862cc02ff8b002b536f5d1e0974c852e3e",
+        "cases": [
+          "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions"
+        ],
+        "junit_sha256": "0dd2da64c4979efe27b14b91f01d81c0b7577a1db0833845db4d3c4060da610f",
+        "measurement_sha256": "9b9dfb978bd13e1dc887ee62d1e788683df57fa01f910bde846da21b5e8f5aad",
+        "selected_test_source_sha256_lf": {
+          "tests/test_lite_mcp_cards.py": "96a7617c241b39e7874d56fe945dbdbc0581aa4808f757b035080ebd33e6f9bc"
+        }
+      }
+    ],
+    "writers": {
+      "pulse_card_save": {
+        "input_schema_sha256": "47253c61c950b6034a9c91ca90400612a4f8e3993491d046dbf6934879412752",
+        "output_schema_sha256": "fb7f3ee6861d878390f23c704142ab0d74dbef8c6b36b59f8263dfb820df3a9f",
+        "input_alternatives": 6,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions"
+        ],
+        "observed": {
+          "calls": 31,
+          "error:CONFLICT": 3,
+          "error:CONFLICT:card_revision_changed:retryable": 2,
+          "error:CONFLICT:request_id_reused:not_retryable": 1,
+          "error:NOT_FOUND": 2,
+          "error:POLICY_BLOCKED": 6,
+          "error:POLICY_BLOCKED:dependency_cycle_detected:not_retryable": 1,
+          "error:POLICY_BLOCKED:max_scenarios_per_card_exceeded:not_retryable": 2,
+          "error:VALIDATION_ERROR": 1,
+          "errors_without_typed_envelope": 1,
+          "expected_revision_supplied": 12,
+          "identical_success_replay": 5,
+          "request_id_supplied": 31,
+          "success": 18,
+          "typed_errors": 12
+        }
+      },
+      "pulse_criterion_save": {
+        "input_schema_sha256": "818543e66ae192437382920150303da2690eb279b21687febf3d6c53b5c85949",
+        "output_schema_sha256": "14158e570a5faa12a1993d278200002ce352e7011ad929d6f7ff31ee4335a929",
+        "input_alternatives": 2,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay"
+        ],
+        "observed": {
+          "calls": 10,
+          "error:CONFLICT": 2,
+          "error:CONFLICT:request_id_reused:not_retryable": 1,
+          "error:CONFLICT:spec_revision_changed:retryable": 1,
+          "error:NOT_FOUND": 1,
+          "error:POLICY_BLOCKED": 1,
+          "errors_without_typed_envelope": 0,
+          "expected_revision_supplied": 10,
+          "identical_success_replay": 2,
+          "request_id_supplied": 10,
+          "success": 6,
+          "typed_errors": 4
+        }
+      },
+      "pulse_decision_save": {
+        "input_schema_sha256": "e6822b57949bac0aad9e591e6d87ac8d49054b4bfd32a82cd8fbf67730529769",
+        "output_schema_sha256": "af281224f9785ea41583c245076f7d87584e1bd4c7921231bafa8974f69527d8",
+        "input_alternatives": 2,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+        ],
+        "observed": {
+          "calls": 13,
+          "error:CONFLICT": 2,
+          "error:CONFLICT:request_id_reused:not_retryable": 1,
+          "error:CONFLICT:spec_revision_changed:retryable": 1,
+          "error:NOT_FOUND": 2,
+          "error:POLICY_BLOCKED": 2,
+          "error:POLICY_BLOCKED:decision_not_active:not_retryable": 1,
+          "error:VALIDATION_ERROR": 1,
+          "errors_without_typed_envelope": 1,
+          "expected_revision_supplied": 13,
+          "identical_success_replay": 2,
+          "request_id_supplied": 13,
+          "success": 5,
+          "typed_errors": 7
+        }
+      },
+      "pulse_discovery_save": {
+        "input_schema_sha256": "5b91a5e687f5a20a8936807835a545fc82cdff038850f330b07a179233eb619b",
+        "output_schema_sha256": "24d353febdf63fa83aca24b679ee9b00303299a5df11e09f38bd33f1787934cc",
+        "input_alternatives": 1,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+          "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+        ],
+        "observed": {
+          "calls": 32,
+          "error:CONFLICT": 3,
+          "error:CONFLICT:discovery_revision_changed:retryable": 2,
+          "error:CONFLICT:request_id_reused:not_retryable": 1,
+          "error:NOT_FOUND": 1,
+          "error:POLICY_BLOCKED": 5,
+          "error:POLICY_BLOCKED:discovery_save_rejected:not_retryable": 2,
+          "error:POLICY_BLOCKED:subject_edit_requires_draft:not_retryable": 1,
+          "errors_without_typed_envelope": 1,
+          "expected_revision_supplied": 15,
+          "identical_success_replay": 5,
+          "request_id_supplied": 32,
+          "success": 22,
+          "typed_errors": 9
+        }
+      },
+      "pulse_knowledge_propose": {
+        "input_schema_sha256": "ea80765f6677536f696fcd60dab4e46654b4b6c15d3635bac68238487bf2e078",
+        "output_schema_sha256": "832252e429f551ed680188ea87f712da50eb2c58b26d285dad43a4e31b42719a",
+        "input_alternatives": 1,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources"
+        ],
+        "observed": {
+          "calls": 16,
+          "error:CONFLICT": 3,
+          "error:CONFLICT:knowledge_source_changed:retryable": 1,
+          "error:CONFLICT:request_id_reused:not_retryable": 2,
+          "error:NOT_FOUND": 3,
+          "error:POLICY_BLOCKED": 1,
+          "error:VALIDATION_ERROR": 2,
+          "error:VALIDATION_ERROR:knowledge_replacement_uncited:not_retryable": 1,
+          "errors_without_typed_envelope": 1,
+          "identical_success_replay": 3,
+          "request_id_supplied": 16,
+          "success": 6,
+          "typed_errors": 9
+        }
+      },
+      "pulse_message_post": {
+        "input_schema_sha256": "9edf9ca5a5628cb67c1137ab6301e4bb6c5e769b66e4b1c7c6ac46881154fb4b",
+        "output_schema_sha256": "23a17eccabdd53f88afdc7c0a097f48acde1a52dbd065755042d112a6e5b7f45",
+        "input_alternatives": 7,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp"
+        ],
+        "observed": {
+          "calls": 49,
+          "error:CONFLICT": 4,
+          "error:CONFLICT:request_id_reused:not_retryable": 1,
+          "error:CONFLICT:thread_revision_changed:retryable": 3,
+          "error:NOT_FOUND": 7,
+          "error:POLICY_BLOCKED": 5,
+          "error:POLICY_BLOCKED:subject_edit_requires_draft:not_retryable": 1,
+          "error:VALIDATION_ERROR": 3,
+          "error:VALIDATION_ERROR:invalid_qa_selection:not_retryable": 3,
+          "errors_without_typed_envelope": 2,
+          "expected_revision_supplied": 29,
+          "identical_success_replay": 6,
+          "request_id_supplied": 49,
+          "success": 28,
+          "typed_errors": 19
+        }
+      },
+      "pulse_project_save": {
+        "input_schema_sha256": "de190a314c0c91eecf26d4982e7977bae86265dd8990952182d40f4c46218727",
+        "output_schema_sha256": "91cba7fbbcce9fc8fee9ffdfde4e156a5d38503f73ba2bb17025117bbb356ab7",
+        "input_alternatives": 2,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state"
+        ],
+        "observed": {
+          "calls": 18,
+          "error:CONFLICT": 5,
+          "error:CONFLICT:project_graph_initialization_pending:retryable": 1,
+          "error:CONFLICT:project_revision_changed:retryable": 2,
+          "error:CONFLICT:request_id_reused:not_retryable": 2,
+          "error:NOT_FOUND": 3,
+          "error:NOT_FOUND:design_system_not_found:not_retryable": 2,
+          "error:POLICY_BLOCKED": 1,
+          "errors_without_typed_envelope": 0,
+          "expected_revision_supplied": 10,
+          "identical_success_replay": 4,
+          "request_id_supplied": 18,
+          "success": 9,
+          "typed_errors": 9
+        }
+      },
+      "pulse_relation_save": {
+        "input_schema_sha256": "2617c1d86f22566139634a5b19a19596a8ae1956555e14292762134f60467fe8",
+        "output_schema_sha256": "d8f9dd7017f2106d9fc5d753bff907140365070a638a51307d7b85197e700ad0",
+        "input_alternatives": 1,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+          "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+          "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
+        ],
+        "observed": {
+          "calls": 43,
+          "error:CONFLICT": 9,
+          "error:CONFLICT:card_revision_changed:retryable": 1,
+          "error:CONFLICT:criterion_already_adopted:retryable": 2,
+          "error:CONFLICT:request_id_reused:not_retryable": 5,
+          "error:CONFLICT:spec_dependency_version_conflict:retryable": 1,
+          "error:NOT_FOUND": 3,
+          "error:POLICY_BLOCKED": 5,
+          "error:POLICY_BLOCKED:corrective_item_completed:not_retryable": 2,
+          "error:VALIDATION_ERROR": 1,
+          "error:VALIDATION_ERROR:corrective_origin_mismatch:not_retryable": 1,
+          "errors_without_typed_envelope": 1,
+          "expected_revision_supplied": 43,
+          "identical_success_replay": 12,
+          "request_id_supplied": 43,
+          "success": 24,
+          "typed_errors": 18
+        }
+      },
+      "pulse_report_progress": {
+        "input_schema_sha256": "80211b20b6ed808c6d840f9a2d3f0cfcb6491504df7d2f2db27d9dd9932468d5",
+        "output_schema_sha256": "05de44149072fa007ed908bad519fac4feeed08af5994fd044d24304bfa43f09",
+        "input_alternatives": 1,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+          "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope"
+        ],
+        "observed": {
+          "calls": 28,
+          "error:CONFLICT": 5,
+          "error:CONFLICT:card_revision_changed:retryable": 1,
+          "error:CONFLICT:request_id_reused:not_retryable": 3,
+          "error:CONFLICT:spec_revision_changed:retryable": 1,
+          "error:NOT_FOUND": 2,
+          "error:POLICY_BLOCKED": 6,
+          "error:POLICY_BLOCKED:progress_reopen_required:not_retryable": 1,
+          "error:POLICY_BLOCKED:progress_spec_required:not_retryable": 1,
+          "errors_without_typed_envelope": 1,
+          "expected_revision_supplied": 28,
+          "identical_success_replay": 6,
+          "request_id_supplied": 28,
+          "success": 14,
+          "typed_errors": 13
+        }
+      },
+      "pulse_requirement_save": {
+        "input_schema_sha256": "ddeecdbb037d71d08f241d61e9a165fc5931f3aeed31f8492a8fe5938408e0b2",
+        "output_schema_sha256": "78b4971f7ac53e152f61e83ea96f48e20b24303d439c664885a6e61505bfe01f",
+        "input_alternatives": 12,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+        ],
+        "observed": {
+          "calls": 34,
+          "error:CONFLICT": 12,
+          "error:CONFLICT:request_id_reused:not_retryable": 6,
+          "error:CONFLICT:spec_revision_changed:retryable": 6,
+          "error:VALIDATION_ERROR": 3,
+          "error:VALIDATION_ERROR:invalid_spec_child:not_retryable": 1,
+          "error:VALIDATION_ERROR:validation_failed:not_retryable": 1,
+          "errors_without_typed_envelope": 0,
+          "expected_revision_supplied": 33,
+          "identical_success_replay": 7,
+          "request_id_supplied": 34,
+          "success": 19,
+          "typed_errors": 15
+        }
+      },
+      "pulse_resource_save": {
+        "input_schema_sha256": "23c9a6c691352660551a060e38f71ce14e029004112b7062e85091f9229b2b68",
+        "output_schema_sha256": "c07e6c1f9b62a4c135fb631be94d13f96c5edc68ee0de6a74c88ad4ccb276e78",
+        "input_alternatives": 17,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+          "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+          "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance"
+        ],
+        "observed": {
+          "calls": 39,
+          "error:CONFLICT": 5,
+          "error:CONFLICT:request_id_reused:not_retryable": 2,
+          "error:CONFLICT:resource_revision_changed:retryable": 2,
+          "error:CONFLICT:resource_source_revision_changed:retryable": 1,
+          "error:NOT_FOUND": 3,
+          "error:VALIDATION_ERROR": 6,
+          "error:VALIDATION_ERROR:invalid_resource_payload:not_retryable": 1,
+          "error:VALIDATION_ERROR:knowledge_governance_invalid_metadata:not_retryable": 3,
+          "errors_without_typed_envelope": 1,
+          "expected_revision_supplied": 14,
+          "identical_success_replay": 8,
+          "request_id_supplied": 39,
+          "success": 24,
+          "typed_errors": 14
+        }
+      },
+      "pulse_retire": {
+        "input_schema_sha256": "b9c088e001652ab53adda719b4901918ffcbd4cac948802a63cf2b289c5d57c4",
+        "output_schema_sha256": "bfb6fffea6559706134cfe7ccbcefa98d8605a88e6f3eae313276309f32e1f48",
+        "input_alternatives": 3,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+          "tests/test_lite_mcp_retire.py::test_retire_uses_native_archives_revisions_and_move_gates"
+        ],
+        "observed": {
+          "calls": 28,
+          "error:CONFLICT": 4,
+          "error:CONFLICT:request_id_reused:not_retryable": 1,
+          "error:CONFLICT:transition_revision_changed:retryable": 3,
+          "error:NOT_FOUND": 1,
+          "error:POLICY_BLOCKED": 2,
+          "error:STORE_INCOMPATIBLE": 1,
+          "error:STORE_INCOMPATIBLE:archive_tree_scope_conflict:not_retryable": 1,
+          "error:UNSUPPORTED_ACTION": 1,
+          "error:UNSUPPORTED_ACTION:archive_requires_parent:not_retryable": 1,
+          "error:VALIDATION_ERROR": 1,
+          "errors_without_typed_envelope": 1,
+          "expected_revision_supplied": 28,
+          "identical_success_replay": 3,
+          "request_id_supplied": 28,
+          "success": 17,
+          "typed_errors": 10
+        }
+      },
+      "pulse_scenario_save": {
+        "input_schema_sha256": "4f8f77f46cc5b20e5533700d75e8549068f556e7a7f8fd3059d05622dc78a581",
+        "output_schema_sha256": "d233cd803be553048b461e392c2dc3155582add9d90d53db31805ef16776f0fb",
+        "input_alternatives": 2,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay"
+        ],
+        "observed": {
+          "calls": 10,
+          "error:CONFLICT": 2,
+          "error:CONFLICT:request_id_reused:not_retryable": 1,
+          "error:CONFLICT:spec_revision_changed:retryable": 1,
+          "error:NOT_FOUND": 1,
+          "error:POLICY_BLOCKED": 1,
+          "error:POLICY_BLOCKED:draft_required:not_retryable": 1,
+          "errors_without_typed_envelope": 1,
+          "expected_revision_supplied": 10,
+          "identical_success_replay": 2,
+          "request_id_supplied": 10,
+          "success": 5,
+          "typed_errors": 4
+        }
+      },
+      "pulse_spec_save": {
+        "input_schema_sha256": "605382a5a5f5a9cece2556a3426077cde91b53f08c0c8ada0f3cd907619666d0",
+        "output_schema_sha256": "f846391703cac91901bcbf11f6ae59cbb7a8fd5159c006a4466999108bd84157",
+        "input_alternatives": 2,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+        ],
+        "observed": {
+          "calls": 31,
+          "error:CONFLICT": 4,
+          "error:CONFLICT:request_id_reused:not_retryable": 1,
+          "error:CONFLICT:scenario_snapshot_conflict:retryable": 1,
+          "error:CONFLICT:spec_revision_changed:retryable": 2,
+          "error:NOT_FOUND": 1,
+          "error:POLICY_BLOCKED": 5,
+          "error:POLICY_BLOCKED:spec_ideation_not_done:not_retryable": 1,
+          "error:POLICY_BLOCKED:spec_refinement_relink_requires_governed_rebase:not_retryable": 1,
+          "error:VALIDATION_ERROR": 5,
+          "error:VALIDATION_ERROR:invalid_spec_content:not_retryable": 1,
+          "error:VALIDATION_ERROR:spec_card_links_require_saved_spec:not_retryable": 1,
+          "errors_without_typed_envelope": 1,
+          "expected_revision_supplied": 15,
+          "identical_success_replay": 6,
+          "request_id_supplied": 31,
+          "success": 15,
+          "typed_errors": 15
+        }
+      },
+      "pulse_transition": {
+        "input_schema_sha256": "1112ffe5a1adeacad917446881df9f64a8fc04c4314ff45343a979acb0e82bee",
+        "output_schema_sha256": "62d7d243522e2648e0ce1b4f446900f35a4a6b6a6a96fe00cefce1e89996a48d",
+        "input_alternatives": 7,
+        "request_id_required_in_all_input_alternatives": true,
+        "cases": [
+          "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+          "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp",
+          "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history",
+          "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+        ],
+        "observed": {
+          "calls": 70,
+          "error:CONFLICT": 6,
+          "error:CONFLICT:request_id_reused:not_retryable": 1,
+          "error:CONFLICT:spec_evaluation_revision_changed:retryable": 2,
+          "error:CONFLICT:spec_validation_request_changed:not_retryable": 1,
+          "error:CONFLICT:spec_validation_source_changed:retryable": 1,
+          "error:CONFLICT:transition_revision_changed:retryable": 1,
+          "error:POLICY_BLOCKED": 14,
+          "error:POLICY_BLOCKED:full_context_required:not_retryable": 1,
+          "error:POLICY_BLOCKED:planning_pending_questions:not_retryable": 1,
+          "error:POLICY_BLOCKED:resource_gate_missing_resources:not_retryable": 2,
+          "error:POLICY_BLOCKED:scope_progress_incomplete:not_retryable": 1,
+          "error:POLICY_BLOCKED:spec_evaluation_blocked:not_retryable": 1,
+          "error:POLICY_BLOCKED:spec_evaluation_required:not_retryable": 1,
+          "error:POLICY_BLOCKED:spec_validation_gate_not_ready:not_retryable": 1,
+          "error:POLICY_BLOCKED:spec_validation_gate_required:not_retryable": 1,
+          "error:UNSUPPORTED_ACTION": 1,
+          "error:UNSUPPORTED_ACTION:transition_not_available:not_retryable": 1,
+          "error:VALIDATION_ERROR": 3,
+          "errors_without_typed_envelope": 2,
+          "expected_revision_supplied": 70,
+          "identical_success_replay": 8,
+          "request_id_supplied": 70,
+          "success": 44,
+          "typed_errors": 24
+        }
+      }
+    },
+    "mutation_assertions": {
+      "requirement_and_decision": "Competing edits at one Spec revision yielded one revision increment and one receipt across each of the six Requirement kinds and Decision supersession. The losing request failed with a retryable revision conflict. Replaying the winner returned its stored result. Reusing its request ID with the other body returned a non-retryable conflict.",
+      "relation": "Stale removals of Card and Spec predecessors each returned a retryable conflict before a fresh removal succeeded.",
+      "scenario": "A changed edit body reused its committed request ID and received a non-retryable conflict."
+    },
+    "remaining": "The selected cases do not qualify every branch and transport. Some deliberately invalid writer result projections returned FastMCP errors without the typed public envelope."
+  },
+  "typed_response_failure_regression": {
+    "scope": "The common host correction passed the 21 installed MCP cases with one remaining generic Spec failure. The subsequent Spec projection correction changed one wheel file and passed the targeted installed Spec case.",
+    "wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+    "wheel_source_commit": "531baf5b5df0b6a83729b17654988df3c9852ff4",
+    "prior_wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+    "installed_wheel_entries_checked_byte_for_byte": 1486,
+    "non_line_ending_payload_changes_from_prior_wheel": [
+      "pulse_lite/adapters/lite_mcp_host.py",
+      "pulse_lite/inbound/lite_mcp_specs.py"
+    ],
+    "public_writer_schemas_match_prior_wheel": true,
+    "installed_registries": {
+      "scope": "Installed protocol registration and OpenAPI declarations without request dispatch or application lifespan.",
+      "wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+      "prior_registry_wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+      "prior_registry_sha256": "2f8465ac6a941be7fbacb81c28af4ce4420f1a0a71ad1ab6dd70cbebf19b4865",
+      "native_tool_count": 290,
+      "public_tool_count": 19,
+      "public_resource_uris": [
+        "pulse-lite://guides/bootstrap",
+        "pulse-lite://guides/discovery",
+        "pulse-lite://guides/execution",
+        "pulse-lite://guides/knowledge",
+        "pulse-lite://guides/progress",
+        "pulse-lite://guides/project-resources",
+        "pulse-lite://guides/recovery",
+        "pulse-lite://guides/specification"
+      ],
+      "rest_route_registrations": 464,
+      "native_and_public_tool_registries_match_prior_wheel": true,
+      "rest_registrations_and_full_openapi_match_prior_wheel": true
+    },
+    "distinct_passed_cases": 21,
+    "calls": 452,
+    "typed_errors": 196,
+    "errors_without_typed_envelope": 0,
+    "response_contract_mismatch": 14,
+    "selected_test_source_sha256_lf": {
+      "tests/test_lite_mcp_cards.py": "8a3041e665f4d7bdb47f1363f4369870efc0bde5dfcce7f7cc860c3890dfd3bd",
+      "tests/test_lite_mcp_progress.py": "0e8fb4a18185b00ba51702d9be734f0791bc869958d19b621a2ce80125810064",
+      "tests/test_lite_mcp_projects.py": "53cc954edc60da00f2e81adc34f506f7db7d5104752f2829eb8cc179762162c3",
+      "tests/test_lite_mcp_spec_evaluations.py": "6013074a78f12640e0cf2cf63ec9252b8cec3587fe13d2b02dd1a74d0146d57b",
+      "tests/test_lite_completion.py": "4c3bb5341c94fbec71cd76ed0a3a06d5e1fbfee91dd2e1c6f95bbd52d5b6a4ea",
+      "tests/test_lite_mcp_corrections.py": "9ea3d0934809d0c070920e1dcac44153b42ad5815f3bbf354621a700bae97861",
+      "tests/test_lite_mcp_discovery.py": "36e0c880988480d2187009a871a1db73ff0e2e20c62380dbe6636dc24e7d02bf",
+      "tests/test_lite_mcp_messages.py": "2d1aecc8d09eb906cd029a1c2732339706b19da7025977bb37477490858ec461",
+      "tests/test_lite_mcp_host.py": "34d8a6afb6bc88d15133646e74981073b7dce7c02faedd248571a5a3a5cd1fb9",
+      "tests/test_lite_mcp_knowledge.py": "b0213d72494b2c3a74050cda96727899c41a59fb087017c31c3ec73139170d90",
+      "tests/test_lite_mcp_resources.py": "36fdc751ff2387c57e21b4961cf71d9391516e970d779cce2d6e656c2ece944a",
+      "tests/test_lite_mcp_retire.py": "423351bb944fad303f5e84062475b372f517a2f95b61af7dcb6cda45a61adca9",
+      "tests/test_lite_mcp_spec_children.py": "9bc84c730ae98644c6505f0179f745f718f780e2a1518b89f5b9009820774cda",
+      "tests/test_lite_mcp_specs.py": "024b97959ecf206f96a1b51bcbfebd0167a6159bfefc0d9e2b39427f6359020b"
+    },
+    "executions": [
+      {
+        "group": 1,
+        "cases": [
+          "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+          "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+          "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state",
+          "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history"
+        ],
+        "junit_sha256": "500455bc52080c6fdc0650e39c32ea0fa77e701574afffc60f26d63454908b57",
+        "measurement_sha256": "11b2d883e50088f139b04b54898e604a6d6652e438c31609e47021366170ea17",
+        "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+        "fixture_commit": "6c99274d6181ccf91e026d39f08125027e0114c5"
+      },
+      {
+        "group": 2,
+        "cases": [
+          "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+          "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+          "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp"
+        ],
+        "junit_sha256": "92c04bc2d67620c73a00682bfd2e40227f5600fdead9445b7e71792fcb5ab0bb",
+        "measurement_sha256": "4e59a2b1b9704f5e2b916034716821cdb88b581b782792ed94ea0da6f4dcbb7b",
+        "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+        "fixture_commit": "6c99274d6181ccf91e026d39f08125027e0114c5"
+      },
+      {
+        "group": 3,
+        "cases": [
+          "tests/test_lite_mcp_host.py::test_lite_admission_saturation_uses_the_public_error_contract",
+          "tests/test_lite_mcp_host.py::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+          "tests/test_lite_mcp_host.py::test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+          "tests/test_lite_mcp_host.py::test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+          "tests/test_lite_mcp_host.py::test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+          "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources",
+          "tests/test_lite_mcp_knowledge.py::test_missing_graph_query_port_keeps_typed_lite_error",
+          "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+          "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance",
+          "tests/test_lite_mcp_retire.py::test_retire_uses_native_archives_revisions_and_move_gates",
+          "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+          "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+          "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+        ],
+        "junit_sha256": "f078d75902db964fca0e812cd35a12bc9a70a1948245607fc9ce3b80c67ebbfc",
+        "measurement_sha256": "99cdbb9057e48bfde4069cd5ecfa30e9d6928a5c69130daad6ac3069109bd86b",
+        "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+        "fixture_commit": "6c99274d6181ccf91e026d39f08125027e0114c5"
+      }
+    ],
+    "spec_response_retest": {
+      "case": "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences",
+      "wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+      "fixture_commit": "531baf5b5df0b6a83729b17654988df3c9852ff4",
+      "junit_sha256": "8813406cd518cb553387bdea9b19551dc6c154a76368c935a076a02685d481b0",
+      "measurement_sha256": "c6453cc7a532860fbd2ad4a8b2584b6d7d3cfede9b4e57c7c542adc35418ef62"
+    },
+    "writers": {
+      "pulse_card_save": {
+        "calls": 31,
+        "successful_calls": 18,
+        "typed_errors": 13,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 5
+      },
+      "pulse_criterion_save": {
+        "calls": 10,
+        "successful_calls": 6,
+        "typed_errors": 4,
+        "response_contract_mismatch": 0,
+        "identical_success_replay": 2
+      },
+      "pulse_decision_save": {
+        "calls": 13,
+        "successful_calls": 5,
+        "typed_errors": 8,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 2
+      },
+      "pulse_discovery_save": {
+        "calls": 32,
+        "successful_calls": 22,
+        "typed_errors": 10,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 5
+      },
+      "pulse_knowledge_propose": {
+        "calls": 16,
+        "successful_calls": 6,
+        "typed_errors": 10,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 3
+      },
+      "pulse_message_post": {
+        "calls": 49,
+        "successful_calls": 28,
+        "typed_errors": 21,
+        "response_contract_mismatch": 2,
+        "identical_success_replay": 6
+      },
+      "pulse_project_save": {
+        "calls": 18,
+        "successful_calls": 9,
+        "typed_errors": 9,
+        "response_contract_mismatch": 0,
+        "identical_success_replay": 4
+      },
+      "pulse_relation_save": {
+        "calls": 43,
+        "successful_calls": 24,
+        "typed_errors": 19,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 12
+      },
+      "pulse_report_progress": {
+        "calls": 28,
+        "successful_calls": 14,
+        "typed_errors": 14,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 6
+      },
+      "pulse_requirement_save": {
+        "calls": 34,
+        "successful_calls": 19,
+        "typed_errors": 15,
+        "response_contract_mismatch": 0,
+        "identical_success_replay": 7
+      },
+      "pulse_resource_save": {
+        "calls": 39,
+        "successful_calls": 24,
+        "typed_errors": 15,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 8
+      },
+      "pulse_retire": {
+        "calls": 28,
+        "successful_calls": 17,
+        "typed_errors": 11,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 3
+      },
+      "pulse_scenario_save": {
+        "calls": 10,
+        "successful_calls": 5,
+        "typed_errors": 5,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 2
+      },
+      "pulse_spec_save": {
+        "calls": 31,
+        "successful_calls": 15,
+        "typed_errors": 16,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 6
+      },
+      "pulse_transition": {
+        "calls": 70,
+        "successful_calls": 44,
+        "typed_errors": 26,
+        "response_contract_mismatch": 2,
+        "identical_success_replay": 8
+      }
+    },
+    "rollback": "The fixtures check that invalid projected outputs leave the relevant entity, dependencies and mutation receipts untouched. The same request succeeds after the projection is restored.",
+    "remaining": "This run covers the selected writer fixtures. The installed A46 qualification adds the four read tools and verifies unchanged MCP implementation files and schemas on the later wheel."
+  }
+}

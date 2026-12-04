@@ -1,0 +1,213 @@
+{
+  "acceptance": [
+    "A44",
+    "A45",
+    "A46",
+    "A68",
+    "A82",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M11",
+    "M14",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "ce38be94cf21ca2f723ae3a1ac0cd75b5968feea69161e4910f63f2b0e2156a2",
+    "wheel_sha256": "cb19f6d689fb9ecd1b1b7e8596fd9834cef7c05cb1ecaf6d5316ef7080be855e",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "2bf0067345b592cc3f07b1add1a03d80333b273245c20c8e4b36d33df21cd7c8",
+  "wheel_members_changed": [
+    "core/application/use_cases/operational_rest.py",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/bug_cognitive_closure.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "public_mcp_contract_schemas_unchanged": 38,
+  "operation_mappings": {
+    "okto_pulse_kg_clear_cognitive_skip": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/{board_id}/cognitive-readiness/clear"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "kg_generation_id": "body.kg_generation_id",
+        "source_ref": "body.source_ref"
+      },
+      "result_mapping": {
+        "data": "Native verdict or ledger result in the REST response body"
+      },
+      "transport_rules": [
+        "Omit the generation selector to use the current generation. A supplied generation scopes the reopen.",
+        "Use the existing human REST control. The native MCP call returns human_control_required without changing state."
+      ]
+    },
+    "okto_pulse_kg_evaluate_bug_cognitive_closure": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/bugs/{bug_id}/cognitive-closure/evaluate"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "query.board_id",
+        "bug_id": "path.bug_id",
+        "evidence": "body.evidence",
+        "evidence_refs": "body.evidence_refs",
+        "justification": "body.justification",
+        "reason_code": "body.reason_code",
+        "requested_action": "body.requested_action",
+        "revisit_at": "body.revisit_at"
+      },
+      "result_mapping": {
+        "data": "Native verdict or ledger result in the REST response body"
+      },
+      "transport_rules": [
+        "Supply board_id to require a match with the Bug's Board. Omitting it uses the Board resolved from the Bug.",
+        "Omitted or null evidence goes through the same native validation. The existing human REST control handles skip or no_action."
+      ]
+    },
+    "okto_pulse_kg_query_reflective": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/query/reflective"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "budget_units": "body.budget_units",
+        "deadline_ms": "body.deadline_ms",
+        "graph_layer": "body.graph_layer",
+        "limit": "body.limit",
+        "max_iterations": "body.max_iterations",
+        "min_confidence": "body.min_confidence",
+        "nl_query": "body.nl_query"
+      },
+      "result_mapping": {
+        "data": "Native verdict or ledger result in the REST response body"
+      },
+      "transport_rules": [
+        "Use an active local credential assigned to the Board. The deadline may narrow the configured Board timeout.",
+        "The native retrieval and critic budget apply. Wall-clock and cache observations depend on the execution."
+      ]
+    },
+    "okto_pulse_kg_record_cognitive_skip": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/{board_id}/cognitive-readiness/skip"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "evidence_refs": "body.evidence_refs",
+        "justification": "body.justification",
+        "kg_generation_id": "body.kg_generation_id",
+        "reason_code": "body.reason_code",
+        "revisit_at": "body.revisit_at",
+        "source_ref": "body.source_ref"
+      },
+      "result_mapping": {
+        "data": "Native verdict or ledger result in the REST response body"
+      },
+      "transport_rules": [
+        "Use the existing human REST control. The native MCP call returns human_control_required without changing state.",
+        "The native ledger retains reason, justification, evidence and revisit metadata. Technical debt prevents a skip."
+      ]
+    },
+    "okto_pulse_kg_update_cognitive_pending_item": {
+      "operations": [
+        {
+          "method": "PATCH",
+          "path": "/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "consolidation_session_id": "body.consolidation_session_id",
+        "evidence_refs": "body.evidence_refs",
+        "generated_candidate_decision_ids": "body.generated_candidate_decision_ids",
+        "item_id": "path.item_id",
+        "kg_generation_id": "path.kg_generation_id",
+        "outcome_type": "body.outcome_type",
+        "promoted_formal_decision_ids": "body.promoted_formal_decision_ids",
+        "reason": "body.reason",
+        "status": "body.status",
+        "summary_text": "body.summary_text"
+      },
+      "result_mapping": {
+        "data": "Native verdict or ledger result in the REST response body"
+      },
+      "transport_rules": [
+        "Bind the Board, generation and item in the path. The authorized agent updates one item and receives the generation counts.",
+        "The native service validates summary_text for unsafe input and persists the structured outcome fields. Protected holds remain unchanged."
+      ]
+    }
+  },
+  "input_bindings_verified": 37,
+  "pending_full_crosswalk": {
+    "before": 8,
+    "after": 3
+  },
+  "preceding_wheel_regression": {
+    "failed_case": "test_rest_bug_evaluation_matches_native_mcp_verdict",
+    "junit_sha256": "8ed43b95efe3a002083407a86a893d79a84b387c376071bb38a79549e8d32030",
+    "mismatched_board_http_status": 200
+  },
+  "installed_tests": {
+    "core_cognitive_operation_and_safety_contracts": {
+      "passed": 100,
+      "junit_sha256": "4aba36059e39ade18d77f17c227bde8506fdc2b9a1e249cef26f5d23cd90892b"
+    },
+    "community_graph_runtime_and_rest": {
+      "passed": 36,
+      "junit_sha256": "35f3c1be50defae1b22cc0519d0c6679a47f7b223d81115ce0add1f276f0c40e"
+    },
+    "public_mcp_host_and_knowledge": {
+      "passed": 7,
+      "junit_sha256": "7972e838b49d8c99515d3d1143799b58da3f3187854e883f4b86e27962c06f2e"
+    },
+    "core_fixture_origin_guard": "Retained conftest with the origin assertion pointed to the installed wheel.",
+    "databases": "Disposable SQLite and Grafx stores."
+  },
+  "tested_behavior": {
+    "bug_omitted_board_and_matching_board_match_native": true,
+    "bug_mismatched_board_http_status": 404,
+    "bug_omitted_and_null_evidence_use_same_native_verdict": true,
+    "blocked_bug_evaluation_leaves_pending_ledger_unchanged": true,
+    "human_skip_and_reopen_use_the_selected_generation_and_persist_audit": true,
+    "native_mcp_skip_and_reopen_refuse_before_mutation": true,
+    "technical_debt_skip_is_rejected_before_mutation": true,
+    "reflective_retrieval_critic_and_accepted_nodes_match_native": true,
+    "pending_update_persists_outcome_evidence_and_decision_ids": true,
+    "agent_pending_update_keeps_protected_hold": true
+  },
+  "preceding_openapi_comparison": {
+    "before_sha256": "827a6f7a2f75545f70a3416efc5878d61a4ca6f9465e973ede0244ffe0d86937",
+    "after_sha256": "e4887f8431cf5f3a1faf96664a2794a5d1b847632c9ca8efb565f7a8ce9aedb6",
+    "changed_operations": [
+      "POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate"
+    ],
+    "changed_components": [
+      "BugCognitiveClosureEvaluateRequest"
+    ],
+    "all_other_paths_schemas_and_security_unchanged": true,
+    "paths": 376,
+    "component_schemas": 811
+  }
+}

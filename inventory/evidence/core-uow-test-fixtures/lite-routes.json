@@ -1,0 +1,552 @@
+{
+  "cards": [
+    {
+      "path": "/{card_id}",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/regression-scenario-candidates",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}",
+      "methods": [
+        "PATCH"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/move",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/dependencies",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/dependents",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/dependencies/{depends_on_id}",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/dependencies/{depends_on_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/activity",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/seen",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/test-tasks",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/test-tasks/{test_task_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/validate",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/validations",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/validations/{validation_id}",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/validations/{validation_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/knowledge-assignments",
+      "methods": [
+        "PUT"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/knowledge-assignments/drop",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/knowledge-assignments/refresh",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/knowledge-assignments",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/knowledge",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/knowledge/{kb_id}",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/{card_id}/knowledge/{kb_id}/download",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    }
+  ],
+  "ideations": [
+    {
+      "path": "/boards/{board_id}/ideations",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/boards/{board_id}/ideations",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/boards/{board_id}/ideations/lookup",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}",
+      "methods": [
+        "PATCH"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/move",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/ambiguity-gate-skip",
+      "methods": [
+        "PATCH"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/evaluate",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/derive-spec",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/snapshots",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/snapshots/{version}",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/history",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/knowledge",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/knowledge",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/qa",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/qa",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/qa/{qa_id}/answer",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/qa/{qa_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    }
+  ],
+  "refinements": [
+    {
+      "path": "/ideations/{ideation_id}/refinements",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/ideations/{ideation_id}/refinements",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/boards/{board_id}/refinements",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}",
+      "methods": [
+        "PATCH"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/ambiguity-gate-skip",
+      "methods": [
+        "PATCH"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/move",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/derive-spec",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/history",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/research-decisions",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/research-decisions",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/research-decisions/head",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/qa",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/qa",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/qa/{qa_id}/answer",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/qa/{qa_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/snapshots",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/snapshots/{version}",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/knowledge",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "methods": [
+        "GET"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/knowledge",
+      "methods": [
+        "POST"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    },
+    {
+      "path": "/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "methods": [
+        "DELETE"
+      ],
+      "uses_uow": true,
+      "uses_raw_session": false
+    }
+  ]
+}

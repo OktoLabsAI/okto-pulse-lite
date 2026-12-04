@@ -1,0 +1,159 @@
+{
+  "templates": [
+    {
+      "id": "a18833fc-4567-4f7c-9ee3-152cd7e51904",
+      "version": 1,
+      "settings": {
+        "require_task_validation": true,
+        "min_confidence": 89,
+        "min_completeness": 91,
+        "max_drift": 19
+      }
+    },
+    {
+      "id": "30b6be69-5604-4e01-9372-ce0aae6363b2",
+      "version": 2,
+      "settings": {
+        "require_task_validation": false,
+        "min_confidence": 94,
+        "min_completeness": 93,
+        "max_drift": 23
+      }
+    }
+  ],
+  "history": {
+    "30b6be69-5604-4e01-9372-ce0aae6363b2": true,
+    "a18833fc-4567-4f7c-9ee3-152cd7e51904": false
+  },
+  "boards_after_restart": [
+    {
+      "id": "63103bab-9add-44d2-8b54-19d4c3cf9bbb",
+      "snapshot": {
+        "template_id": "a18833fc-4567-4f7c-9ee3-152cd7e51904",
+        "template_version": 1,
+        "scope": "global",
+        "applied_at": "2026-11-30T09:43:45.933251+00:00",
+        "applied_by": "local-user",
+        "override_summary": {},
+        "spec_checklist": {
+          "mode": "advisory",
+          "template_version_id": "/specify/v1"
+        }
+      },
+      "settings": {
+        "require_task_validation": true,
+        "min_confidence": 92,
+        "min_completeness": 91,
+        "max_drift": 19
+      }
+    },
+    {
+      "id": "8b0d443a-31bf-4416-becb-94ebf71902c8",
+      "snapshot": {
+        "template_id": "30b6be69-5604-4e01-9372-ce0aae6363b2",
+        "template_version": 2,
+        "scope": "global",
+        "applied_at": "2026-11-30T09:43:56.211222+00:00",
+        "applied_by": "local-user",
+        "override_summary": {
+          "min_completeness": 96
+        },
+        "spec_checklist": {
+          "mode": "advisory",
+          "template_version_id": "/specify/v1"
+        }
+      },
+      "settings": {
+        "require_task_validation": false,
+        "min_confidence": 94,
+        "min_completeness": 96,
+        "max_drift": 23
+      }
+    }
+  ],
+  "cards_after_restart": {
+    "first": {
+      "override": {
+        "card_id": "37e8f28e-3807-54c0-ac08-2685538ce2b3",
+        "policy": {
+          "required": false,
+          "min_confidence": 0,
+          "min_completeness": 91,
+          "max_drift": 0,
+          "resolved_from": "spec",
+          "resolved_sources": {
+            "required": "spec",
+            "min_confidence": "spec",
+            "min_completeness": "board",
+            "max_drift": "spec"
+          }
+        },
+        "status": "not_started"
+      },
+      "control": {
+        "card_id": "45bf2554-5dbc-53e8-baac-365884408d9f",
+        "policy": {
+          "required": true,
+          "min_confidence": 92,
+          "min_completeness": 91,
+          "max_drift": 19,
+          "resolved_from": "board",
+          "resolved_sources": {
+            "required": "board",
+            "min_confidence": "board",
+            "min_completeness": "board",
+            "max_drift": "board"
+          }
+        },
+        "status": "not_started"
+      }
+    },
+    "second": {
+      "control": {
+        "card_id": "13263004-cc06-5d15-9db4-e6a92e410347",
+        "policy": {
+          "required": false,
+          "min_confidence": 94,
+          "min_completeness": 96,
+          "max_drift": 23,
+          "resolved_from": "board",
+          "resolved_sources": {
+            "required": "board",
+            "min_confidence": "board",
+            "min_completeness": "board",
+            "max_drift": "board"
+          }
+        },
+        "status": "not_started"
+      }
+    }
+  },
+  "completion": {
+    "spec_override": {
+      "id": "37e8f28e-3807-54c0-ac08-2685538ce2b3",
+      "status": "done",
+      "blocker": null
+    },
+    "first_board": {
+      "id": "45bf2554-5dbc-53e8-baac-365884408d9f",
+      "status": "in_progress",
+      "blocker": "scope_progress_incomplete",
+      "pending": [
+        "card_without_scenarios"
+      ]
+    },
+    "second_board": {
+      "id": "13263004-cc06-5d15-9db4-e6a92e410347",
+      "status": "done",
+      "blocker": null
+    }
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "8cc3df0e8e8f337d17d6fa61f5a28466f4b0629aa4009b6417f99376d809348e",
+    "wheel_sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be",
+    "installed_member_count": 1489
+  }
+}

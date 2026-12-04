@@ -1,0 +1,821 @@
+{
+  "original_stores_used": false,
+  "board": "a4832d99-bbd9-4947-b0bc-01499efac2f6",
+  "specs": {
+    "R5 proof destination": "20bb798e-94a6-4524-8852-d1ec0941e6e7",
+    "R5 proof middle": "eb3dab03-1085-48b2-8555-984814087c40",
+    "R5 proof source": "48b60f01-291b-410e-8c97-6807eaa8ec07"
+  },
+  "writes": [
+    "INFO:     127.0.0.1:64726 - \"POST /api/v1/boards/a4832d99-bbd9-4947-b0bc-01499efac2f6/specs/20bb798e-94a6-4524-8852-d1ec0941e6e7/dependencies HTTP/1.1\" 201 Created",
+    "INFO:     127.0.0.1:64728 - \"POST /api/v1/boards/a4832d99-bbd9-4947-b0bc-01499efac2f6/specs/20bb798e-94a6-4524-8852-d1ec0941e6e7/dependencies HTTP/1.1\" 201 Created",
+    "INFO:     127.0.0.1:64730 - \"POST /api/v1/boards/a4832d99-bbd9-4947-b0bc-01499efac2f6/specs/eb3dab03-1085-48b2-8555-984814087c40/dependencies HTTP/1.1\" 201 Created"
+  ],
+  "spec_rows_preserved": true,
+  "integrity": "ok",
+  "queue": [
+    [
+      "20bb798e-94a6-4524-8852-d1ec0941e6e7",
+      "claimed",
+      0,
+      null
+    ]
+  ],
+  "native": {
+    "relational": {
+      "status": 200,
+      "body": {
+        "view": "dependency",
+        "dependency_scope": "lineage",
+        "board_id": "a4832d99-bbd9-4947-b0bc-01499efac2f6",
+        "selected": {
+          "entity_type": "spec",
+          "entity_id": "20bb798e-94a6-4524-8852-d1ec0941e6e7"
+        },
+        "root_entity": {
+          "type": "spec",
+          "id": "20bb798e-94a6-4524-8852-d1ec0941e6e7",
+          "title": "R5 proof destination",
+          "status": "draft"
+        },
+        "resolution_path": [
+          {
+            "type": "spec",
+            "id": "20bb798e-94a6-4524-8852-d1ec0941e6e7"
+          }
+        ],
+        "lineage_node_ids": [
+          "spec:20bb798e-94a6-4524-8852-d1ec0941e6e7"
+        ],
+        "lineage_entities": [
+          {
+            "entity_type": "spec",
+            "entity_id": "20bb798e-94a6-4524-8852-d1ec0941e6e7"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "spec:48b60f01-291b-410e-8c97-6807eaa8ec07",
+            "entity_type": "spec",
+            "entity_id": "48b60f01-291b-410e-8c97-6807eaa8ec07",
+            "title": "R5 proof source",
+            "label": "R5 proof source",
+            "status": "draft",
+            "stage": 0,
+            "summary": {
+              "archived": false,
+              "edition": 1,
+              "version": 1
+            }
+          },
+          {
+            "id": "spec:eb3dab03-1085-48b2-8555-984814087c40",
+            "entity_type": "spec",
+            "entity_id": "eb3dab03-1085-48b2-8555-984814087c40",
+            "title": "R5 proof middle",
+            "label": "R5 proof middle",
+            "status": "draft",
+            "stage": 1,
+            "summary": {
+              "archived": false,
+              "edition": 1,
+              "version": 2
+            }
+          },
+          {
+            "id": "spec:20bb798e-94a6-4524-8852-d1ec0941e6e7",
+            "entity_type": "spec",
+            "entity_id": "20bb798e-94a6-4524-8852-d1ec0941e6e7",
+            "title": "R5 proof destination",
+            "label": "R5 proof destination",
+            "status": "draft",
+            "stage": 2,
+            "summary": {
+              "archived": false,
+              "edition": 1,
+              "version": 3
+            },
+            "resource_counts": {
+              "unique_effective_count": 0,
+              "unique_root_version_count": 0,
+              "raw_attachment_count": 0,
+              "workspace_item_count": 0
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "spec-dependency:08d33050-67a1-4c02-a0d4-99d0999619ae",
+            "source": "spec:48b60f01-291b-410e-8c97-6807eaa8ec07",
+            "target": "spec:20bb798e-94a6-4524-8852-d1ec0941e6e7",
+            "relationship": "precedes",
+            "dependency_id": "08d33050-67a1-4c02-a0d4-99d0999619ae"
+          },
+          {
+            "id": "spec-dependency:baca7b94-c262-4dcf-9f39-cc4e2b29f691",
+            "source": "spec:48b60f01-291b-410e-8c97-6807eaa8ec07",
+            "target": "spec:eb3dab03-1085-48b2-8555-984814087c40",
+            "relationship": "precedes",
+            "dependency_id": "baca7b94-c262-4dcf-9f39-cc4e2b29f691"
+          },
+          {
+            "id": "spec-dependency:8bdecfd6-00f6-4dba-a23b-f937122e4b1e",
+            "source": "spec:eb3dab03-1085-48b2-8555-984814087c40",
+            "target": "spec:20bb798e-94a6-4524-8852-d1ec0941e6e7",
+            "relationship": "precedes",
+            "dependency_id": "8bdecfd6-00f6-4dba-a23b-f937122e4b1e"
+          }
+        ],
+        "summary": {
+          "specs": 3,
+          "cards": 0,
+          "nodes": 3,
+          "edges": 3,
+          "lineage_nodes": 1,
+          "artifacts": 0
+        },
+        "warnings": [
+          "Selected entity is rooted at a standalone spec because no ideation lineage exists."
+        ],
+        "resource_counts": {
+          "unique_effective_count": 0,
+          "unique_root_version_count": 0,
+          "raw_attachment_count": 0,
+          "workspace_item_count": 0
+        }
+      }
+    },
+    "physical": {
+      "status": 200,
+      "body": {
+        "nodes": [
+          {
+            "id": "entity_2a7aba0dc3370091cebb2f88",
+            "node_type": "Entity",
+            "title": "R5 proof middle",
+            "content": "",
+            "created_at": "2026-11-30T14:24:28.763573Z",
+            "source_confidence": 1.0,
+            "relevance_score": 0.4715681882079494,
+            "source_artifact_ref": "spec:eb3dab03-1085-48b2-8555-984814087c40",
+            "graph_layer": "working",
+            "maturity_status": "working_immature",
+            "kind_of": null,
+            "investigation_receipt_id": null,
+            "source_ref": null,
+            "attestor_actor_id": null,
+            "declared_revision": null,
+            "workspace_state_id": null,
+            "code_path": null,
+            "symbol_qualified_name": null,
+            "symbol_kind": null,
+            "selector_kind": null,
+            "selector_fingerprint": null,
+            "resolution_state": null
+          },
+          {
+            "id": "entity_d5678417f9a4d60e08f9c737",
+            "node_type": "Entity",
+            "title": "Board a4832d99-bbd9-4947-b0bc-01499efac2f6",
+            "content": "Deterministic KG board root.",
+            "created_at": "2026-11-30T14:24:24.411535Z",
+            "source_confidence": 1.0,
+            "relevance_score": 0.5042548042177596,
+            "source_artifact_ref": "board:a4832d99-bbd9-4947-b0bc-01499efac2f6",
+            "graph_layer": "canonical",
+            "maturity_status": "canonical_eligible",
+            "kind_of": null,
+            "investigation_receipt_id": null,
+            "source_ref": null,
+            "attestor_actor_id": null,
+            "declared_revision": null,
+            "workspace_state_id": null,
+            "code_path": null,
+            "symbol_qualified_name": null,
+            "symbol_kind": null,
+            "selector_kind": null,
+            "selector_fingerprint": null,
+            "resolution_state": null
+          },
+          {
+            "id": "entity_06b9d792f48b6367362ed8c0",
+            "node_type": "Entity",
+            "title": "R5 proof source",
+            "content": "",
+            "created_at": "2026-11-30T14:24:24.336061Z",
+            "source_confidence": 1.0,
+            "relevance_score": 0.4715681882079494,
+            "source_artifact_ref": "spec:48b60f01-291b-410e-8c97-6807eaa8ec07",
+            "graph_layer": "working",
+            "maturity_status": "working_immature",
+            "kind_of": null,
+            "investigation_receipt_id": null,
+            "source_ref": null,
+            "attestor_actor_id": null,
+            "declared_revision": null,
+            "workspace_state_id": null,
+            "code_path": null,
+            "symbol_qualified_name": null,
+            "symbol_kind": null,
+            "selector_kind": null,
+            "selector_fingerprint": null,
+            "resolution_state": null
+          }
+        ],
+        "edges": [
+          {
+            "id": "entity_06b9d792f48b6367362ed8c0-precedes-entity_2a7aba0dc3370091cebb2f88",
+            "source": "entity_06b9d792f48b6367362ed8c0",
+            "target": "entity_2a7aba0dc3370091cebb2f88",
+            "edge_type": "precedes",
+            "confidence": 1.0
+          },
+          {
+            "id": "entity_06b9d792f48b6367362ed8c0-belongs_to-entity_d5678417f9a4d60e08f9c737",
+            "source": "entity_06b9d792f48b6367362ed8c0",
+            "target": "entity_d5678417f9a4d60e08f9c737",
+            "edge_type": "belongs_to",
+            "confidence": 1.0
+          },
+          {
+            "id": "entity_2a7aba0dc3370091cebb2f88-belongs_to-entity_d5678417f9a4d60e08f9c737",
+            "source": "entity_2a7aba0dc3370091cebb2f88",
+            "target": "entity_d5678417f9a4d60e08f9c737",
+            "edge_type": "belongs_to",
+            "confidence": 1.0
+          }
+        ],
+        "next_cursor": null,
+        "metadata": {
+          "depth": 2,
+          "truncated": false,
+          "min_relevance": 0.0,
+          "graph_layer": "all",
+          "edge_read_status": "ok",
+          "edge_tables_considered": 85,
+          "edge_tables_scanned": 32,
+          "edge_tables_skipped_by_page_type": 53,
+          "edge_tables_failed": 0,
+          "edge_errors": [],
+          "edges_returned": 3
+        }
+      }
+    },
+    "stats": {
+      "status": 200,
+      "body": {
+        "schema_version": "0.8.0",
+        "graph_schema_version": "0.8.0",
+        "node_counts_by_type": {
+          "Decision": 0,
+          "Criterion": 0,
+          "Constraint": 0,
+          "Assumption": 0,
+          "Requirement": 0,
+          "Entity": 1,
+          "APIContract": 0,
+          "TestScenario": 0,
+          "Bug": 0,
+          "Learning": 0,
+          "Alternative": 0
+        },
+        "edge_counts_by_type": {
+          "precedes": 1,
+          "belongs_to": 2
+        },
+        "avg_confidence": 1.0,
+        "avg_relevance": 0.5043,
+        "pending_queue_count": 0,
+        "last_consolidation_at": null,
+        "min_relevance": 0.0,
+        "graph_layer": "canonical",
+        "edge_count_status": "ok",
+        "edge_count_tables_scanned": 85,
+        "edge_count_tables_failed": 0,
+        "edge_count_errors": []
+      }
+    },
+    "health": {
+      "status": 200,
+      "body": {
+        "board_id": "a4832d99-bbd9-4947-b0bc-01499efac2f6",
+        "graph_state": "at_risk",
+        "discovery_state": "healthy",
+        "overall_state": "at_risk",
+        "current_kg_generation_id": null,
+        "metric_status": "unavailable",
+        "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity",
+        "materialization_state": "materialized",
+        "materialization_generation": "mg_818183f439454cc0930dc3e4a6d30b78",
+        "probe_reason_codes": {
+          "board_graph": "board_graph_metadata_present",
+          "board_census": "board_census_available",
+          "global_discovery": "global_discovery_anchor_primary_present"
+        },
+        "correlation_id": "d1bda9e49d004f25ab32b48f9ee4eba6",
+        "recent_events": [],
+        "checked_at": "2026-11-30T14:34:34.362908+00:00",
+        "queue_depth": 1,
+        "oldest_pending_age_s": 624.363,
+        "dead_letter_count": 0,
+        "global_outbox_dead_letter_count": 0,
+        "total_nodes": 3,
+        "default_score_count": 3,
+        "default_score_ratio": 1.0,
+        "avg_relevance": 0.4825,
+        "health_schema_version": "1.3",
+        "graph_schema_version": "0.8.0",
+        "source_count": 0,
+        "contradict_warn_count": 0,
+        "last_decay_tick_at": "2026-11-30T14:29:15.886293+00:00",
+        "last_tick_status": "completed",
+        "last_tick_error": null,
+        "nodes_recomputed_in_last_tick": 0,
+        "tick_in_progress": false,
+        "boards_processed_in_last_tick": 1,
+        "boards_failed_in_last_tick": 0,
+        "state": "at_risk",
+        "memory_pressure_status": "unconfirmed",
+        "classification_reasons": [
+          "board_graph_metadata_present",
+          "graph:metric.unavailable",
+          "health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity"
+        ],
+        "dlq_auto_drain_last_run_at": null,
+        "dlq_auto_drain_requeued_count": 0,
+        "decay_scheduler_diagnostics": {
+          "status": "ok",
+          "severity": "info",
+          "last_success_at": "2026-11-30T14:29:15.886293+00:00",
+          "last_failure_at": null,
+          "last_error": null,
+          "next_scheduled_at": "2026-12-01T14:29:15.886293+00:00",
+          "stale_tolerance_seconds": 86400,
+          "recommended_action": "none",
+          "operational_debt": false,
+          "graph_recovery_required": false,
+          "reason": "ok",
+          "running_started_at": null,
+          "source": "kg_tick_runs"
+        },
+        "storage_footprint_proxy": {
+          "source": "runtime_capability",
+          "status": "unavailable",
+          "percentage": null,
+          "percentage_status": "unavailable",
+          "percentage_reason": "probe_budget_exceeded",
+          "high_water_mark_pct": null,
+          "graph_primary_bytes": null,
+          "primary_bytes": null,
+          "sidecar_bytes": null,
+          "total_bytes": null,
+          "configured_max_db_size_bytes": null,
+          "configured_max_db_size_gb": null,
+          "is_direct_memory_telemetry": false,
+          "description": "Storage footprint projection derived from the graph runtime adapter.",
+          "tooltip": "This is not live graph memory telemetry. It is an adapter-provided early warning signal.",
+          "unavailable_reason": "probe_budget_exceeded"
+        },
+        "native_runtime_budget": {
+          "source": "runtime_capability",
+          "status": "available",
+          "requested": {
+            "read_participants": 2,
+            "board_buffer_pool_mb": 64,
+            "global_buffer_pool_mb": 64,
+            "max_db_size_gb": null,
+            "connection_pool_size": null
+          },
+          "normalized": {
+            "board_buffer_pool_cap_mb": null,
+            "max_db_size_cap_gb": null,
+            "resident_board_slots": null
+          },
+          "effective": {
+            "read_participants": 2,
+            "board_buffer_pool_mb": 64,
+            "global_buffer_pool_mb": 64,
+            "max_db_size_gb": null,
+            "resident_board_slots": null
+          },
+          "sources": {
+            "board_buffer_pool_cap": null,
+            "max_db_size_cap": null,
+            "resident_board_slots": null
+          },
+          "process_envelope": {
+            "buffer_pool_per_board_mb": 192,
+            "total_process_bound_available": false,
+            "resident_board_slots": null,
+            "resident_board_count": null,
+            "board_buffer_pool_total_mb": null,
+            "global_buffer_pool_mb": 192,
+            "max_derived_buffer_envelope_mb": null
+          },
+          "is_direct_memory_telemetry": false,
+          "description": "Derived native graph runtime budget from configured limits and edition operational caps.",
+          "tooltip": "This is a deterministic, non-live capacity envelope; it is not process RSS or direct allocator telemetry.",
+          "unavailable_reason": null
+        },
+        "probe_diagnostics": {
+          "graph_snapshot": {
+            "status": "unavailable",
+            "reason": "probe_budget_exceeded:board_telemetry",
+            "age_seconds": null,
+            "refresh_in_progress": true
+          },
+          "artifact_snapshot": {
+            "status": "available",
+            "reason": "ok",
+            "age_seconds": 0.222,
+            "refresh_in_progress": false
+          },
+          "parity_snapshot": {
+            "status": "unavailable",
+            "reason": "probe_budget_exceeded:stale_canonical_parity",
+            "age_seconds": null,
+            "refresh_in_progress": true
+          },
+          "discovery_snapshot": {
+            "status": "available",
+            "reason": "global_discovery_anchor_primary_present",
+            "age_seconds": 0.0,
+            "refresh_in_progress": false
+          },
+          "graph_metrics": {
+            "status": "available",
+            "reason": "ok"
+          },
+          "schema_version": {
+            "status": "available",
+            "reason": "ok"
+          },
+          "discovery_telemetry": {
+            "status": "available",
+            "reason": "global_discovery_anchor_primary_present"
+          },
+          "current_generation": {
+            "status": "available",
+            "reason": "ok",
+            "source_status": "available",
+            "snapshot_freshness": {
+              "status": "available",
+              "reason": "ok",
+              "age_seconds": 0.222,
+              "refresh_in_progress": false,
+              "is_stale": false,
+              "max_age_seconds": 30.0
+            }
+          },
+          "storage_footprint": {
+            "status": "unavailable",
+            "reason": "probe_budget_exceeded"
+          },
+          "native_runtime_budget": {
+            "status": "available",
+            "reason": null
+          },
+          "layer_counts": {
+            "status": "unavailable",
+            "reason": "probe_budget_exceeded"
+          },
+          "cognitive_items": {
+            "status": "available",
+            "reason": "ok",
+            "source_status": "available",
+            "snapshot_freshness": {
+              "status": "available",
+              "reason": "ok",
+              "age_seconds": 0.222,
+              "refresh_in_progress": false,
+              "is_stale": false,
+              "max_age_seconds": 30.0
+            }
+          },
+          "rebuild_source_diagnostics": {
+            "status": "available",
+            "reason": "ok",
+            "source_status": "available",
+            "snapshot_freshness": {
+              "status": "available",
+              "reason": "ok",
+              "age_seconds": 0.222,
+              "refresh_in_progress": false,
+              "is_stale": false,
+              "max_age_seconds": 30.0
+            }
+          },
+          "stale_canonical_parity": {
+            "status": "unavailable",
+            "reason": "probe_budget_exceeded:stale_canonical_parity"
+          },
+          "digest_layer_parity": {
+            "status": "unavailable",
+            "reason": "probe_budget_exceeded"
+          }
+        },
+        "orphan_integrity": {
+          "classification_delta": "none",
+          "integrity_warning": false,
+          "orphan_count": 0,
+          "orphan_count_by_type": {},
+          "unresolved_reasons": {
+            "orphan_scan_unavailable": 1
+          },
+          "allowlisted_root_count": 0,
+          "generation_id": null,
+          "correlation_id": null,
+          "zero_orphan_validation": "unavailable",
+          "reason": "orphan_scan_unavailable"
+        },
+        "kg_layer_counts": {
+          "status": "unavailable",
+          "by_layer": {},
+          "by_maturity_status": {},
+          "reason": "probe_budget_exceeded"
+        },
+        "canonical_debt": {
+          "open_count": 0,
+          "retryable_count": 0,
+          "blocked_count": 0,
+          "retry_scheduled_count": 0,
+          "terminal_count": 0,
+          "by_state": {},
+          "status": "available"
+        },
+        "rebuild_diagnostics": {
+          "last_outcome": "no_generation",
+          "canonical_open_debt_count": 0,
+          "layer_counts_status": "unavailable",
+          "operator_action": "inspect_telemetry"
+        },
+        "graph_storage": {
+          "board": {
+            "scope": "board",
+            "backend": "grafx",
+            "binding_status": "bound",
+            "generation": "generation-1",
+            "page_size": 8192
+          },
+          "global_graph": {
+            "scope": "global",
+            "backend": "grafx",
+            "binding_status": "bound",
+            "generation": "generation-1",
+            "page_size": 8192
+          }
+        },
+        "active_queue": {
+          "board_id": "a4832d99-bbd9-4947-b0bc-01499efac2f6",
+          "worker_mode": "running",
+          "worker_modes": {
+            "consolidation_queue": "running",
+            "global_update_outbox": "running"
+          },
+          "total_active_depth": 1,
+          "classification": "transient",
+          "next_action": "monitor_transient_inflight_work",
+          "diagnostic": {
+            "bounded": true,
+            "worst_source": "consolidation_queue",
+            "classification": "transient",
+            "worker_mode": "running",
+            "reason": "eligible_or_claimed_work_within_threshold"
+          },
+          "alert_threshold": 5000,
+          "stuck_age_seconds": 300,
+          "drill_down_tool": null,
+          "sources": [
+            {
+              "source": "consolidation_queue",
+              "worker_family": "consolidation_worker",
+              "worker_mode": "running",
+              "queue_depth": 1,
+              "by_status": {
+                "pending": 0,
+                "claimed": 1
+              },
+              "by_category": {
+                "spec": 1
+              },
+              "oldest_age_seconds": 624.376,
+              "oldest_actionable_age_seconds": 0.0,
+              "state_counts": {
+                "ready": 0,
+                "scheduled_retry": 0,
+                "claimed": 1,
+                "overdue_claimed": 0
+              },
+              "by_work_kind": {
+                "consolidate": 1
+              },
+              "max_attempts": 0,
+              "next_retry_at": null,
+              "items": [
+                {
+                  "queue_id": "15ae4cd6-5b41-4f15-9947-122814f2dff4",
+                  "status": "claimed",
+                  "operational_state": "claimed",
+                  "work_kind": "consolidate",
+                  "artifact_type": "spec",
+                  "artifact_id": "20bb798e-94a6-4524-8852-d1ec0941e6e7",
+                  "attempts": 0,
+                  "triggered_at": "2026-11-30T14:24:10+00:00",
+                  "last_progress_at": "2026-11-30T14:30:51.958184+00:00",
+                  "next_retry_at": null,
+                  "claim_timeout_at": "2026-11-30T14:35:51.958184+00:00",
+                  "actionable": false,
+                  "reason": "claim_in_progress",
+                  "last_error": null
+                }
+              ],
+              "items_truncated": false,
+              "classification": "transient",
+              "reason": "eligible_or_claimed_work_within_threshold",
+              "next_action": "monitor_transient_inflight_work"
+            },
+            {
+              "source": "global_update_outbox",
+              "worker_family": "outbox_worker",
+              "worker_mode": "running",
+              "queue_depth": 0,
+              "by_status": {
+                "pending": 0
+              },
+              "by_category": {},
+              "oldest_age_seconds": 0.0,
+              "classification": "idle",
+              "reason": "no_active_work",
+              "next_action": "none"
+            }
+          ]
+        },
+        "operational_domains": {
+          "active_queue": {
+            "domain": "active_queue",
+            "semantics": "transient_operational",
+            "count": 1,
+            "classification": "transient",
+            "drill_down_tool": null
+          },
+          "dead_letter": {
+            "domain": "dead_letter",
+            "semantics": "terminal_failure",
+            "count": 0,
+            "drill_down_tool": null
+          },
+          "global_outbox_dead_letter": {
+            "domain": "global_outbox_dead_letter",
+            "semantics": "terminal_global_discovery_delivery_failure",
+            "count": 0,
+            "oldest_age_seconds": 0.0,
+            "drill_down_tool": null,
+            "drill_down_signal": "global_outbox_dead_letter"
+          },
+          "canonical_debt": {
+            "domain": "canonical_debt",
+            "semantics": "semantic_canonicality_pending",
+            "count": 0,
+            "status": "available",
+            "drill_down_tool": null
+          },
+          "policy_constraint_projection": {
+            "domain": "policy_constraint_projection",
+            "semantics": "policy_constraint_event_delivery",
+            "handler_name": "PolicyConstraintProjectionHandler",
+            "pending_count": 0,
+            "processing_count": 0,
+            "retry_scheduled_count": 0,
+            "dlq_count": 0,
+            "active_count": 0,
+            "max_attempt_count": 0,
+            "oldest_pending_at": null,
+            "oldest_processing_at": null,
+            "oldest_retry_scheduled_at": null,
+            "oldest_retry_due_at": null,
+            "oldest_dlq_at": null,
+            "oldest_pending_age_seconds": 0.0,
+            "oldest_processing_age_seconds": 0.0,
+            "oldest_retry_scheduled_age_seconds": 0.0,
+            "retry_overdue_age_seconds": 0.0,
+            "oldest_dlq_age_seconds": 0.0,
+            "stuck_after_seconds": 300,
+            "classification": "idle",
+            "severity": "info",
+            "drill_down_tool": "okto_pulse_kg_health_readiness",
+            "drill_down_signal": "policy_constraint_projection_dlq"
+          }
+        },
+        "root_cause": {
+          "scope": "graph",
+          "classification_reasons": [
+            "graph:metric.unavailable"
+          ],
+          "materialized_node_count": 3,
+          "source_count": 0,
+          "queue_state": {
+            "queue_depth": 1,
+            "active_classification": "transient",
+            "active_depth": 1,
+            "dead_letter_count": 0
+          },
+          "last_safe_write_outcome": "applied",
+          "categories": {
+            "wal_or_commit_errors": {
+              "present": false,
+              "scope": "graph",
+              "present_scopes": []
+            },
+            "empty_after_materialized_history": {
+              "present": false,
+              "scope": "graph",
+              "applicable": true,
+              "materialized_node_count": 3,
+              "source_count": 0
+            },
+            "source_enumeration_failure": {
+              "present": false,
+              "scope": "graph",
+              "applicable": true,
+              "error": null
+            },
+            "safe_write_drain_failure": {
+              "present": false,
+              "scope": "graph",
+              "applicable": true,
+              "outcomes": {
+                "applied": 1
+              }
+            }
+          },
+          "drilldown_unavailable": false,
+          "present_categories": []
+        },
+        "graph_read_status": "queryable",
+        "board_graph_queryable": true,
+        "board_graph_recovery_required": false,
+        "discovery_recovery_required": false,
+        "discovery_health_cause": "healthy",
+        "primary_health_cause": "telemetry_unavailable",
+        "operator_action": "inspect_telemetry",
+        "health_issues": [
+          {
+            "code": "board_graph_queryable",
+            "component": "board_graph",
+            "severity": "info",
+            "reason": "queryable",
+            "description": "The board graph opened and returned materialized content; this is not a board-graph recovery signal.",
+            "operator_action": "none",
+            "drill_down_tool": null,
+            "probes": null
+          },
+          {
+            "code": "telemetry_unavailable",
+            "component": "health_telemetry",
+            "severity": "warning",
+            "reason": "metric_status:unavailable",
+            "description": "Health sensors are unavailable, so canonical state remains at_risk by policy even when the graph is queryable.",
+            "operator_action": "inspect_telemetry",
+            "drill_down_tool": null,
+            "probes": null
+          },
+          {
+            "code": "health_probe_unavailable",
+            "component": "kg_health",
+            "severity": "warning",
+            "reason": "health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity",
+            "description": "One or more bounded KG Health probes did not complete within the read budget; the endpoint returned fail-safe projections.",
+            "operator_action": "inspect_probe_diagnostics",
+            "drill_down_tool": null,
+            "probes": [
+              "digest_layer_parity",
+              "graph_snapshot",
+              "parity_snapshot",
+              "stale_canonical_parity"
+            ]
+          },
+          {
+            "code": "active_queue_transient",
+            "component": "operational_queue",
+            "severity": "info",
+            "reason": "active_queue:transient",
+            "description": "1 active operational-queue item(s) (transient) across consolidation_queue + global_update_outbox. Distinct from dead-letter and canonical debt.",
+            "operator_action": "inspect_active_queue",
+            "drill_down_tool": null,
+            "probes": null
+          }
+        ]
+      }
+    },
+    "inventory": {
+      "status": 503,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    }
+  }
+}

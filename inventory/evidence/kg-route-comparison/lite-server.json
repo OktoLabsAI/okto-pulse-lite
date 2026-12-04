@@ -1,0 +1,14 @@
+{
+  "url": "http://127.0.0.1:64342",
+  "edition": "lite",
+  "board_id": "1bfd0d9f-77f7-48bb-b199-b9717b582a95",
+  "board_name": "Stage creation fixture",
+  "wheels": {
+    "lite": {
+      "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+      "members": 1485
+    }
+  },
+  "original_stores_used": false
+}

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="core-distribution-contracts">
+    <testcase classname="upstream.core.tests.test_public_contract_manifest" name="test_public_contract_manifest_is_stable_unique_and_package_safe" />
+    <testcase classname="upstream.core.tests.test_public_contract_manifest" name="test_public_contract_resolution_is_exact_or_descendant_only" />
+    <testcase classname="upstream.core.tests.test_public_contract_manifest" name="test_logical_transfer_is_an_explicit_public_edition_contract" />
+    <testcase classname="upstream.core.tests.test_public_contract_manifest" name="test_classification_error_contract_exports_only_the_public_projection" />
+    <testcase classname="upstream.core.tests.test_public_contract_manifest" name="test_blocking_graph_bridge_is_public_without_exporting_its_implementation_module" />
+    <testcase classname="upstream.core.tests.test_retired_kg_cli_contracts" name="test_dedup_maintenance_module_and_cli_export_wrapper_are_absent" />
+    <testcase classname="upstream.core.tests.test_retired_kg_cli_contracts" name="test_retired_dedup_is_not_a_public_adapter_contract" />
+    <testcase classname="upstream.core.tests.test_retired_kg_cli_contracts" name="test_exclusive_retired_maintenance_modules_are_absent[core.ports.kg_curation_proposals]" />
+    <testcase classname="upstream.core.tests.test_retired_kg_cli_contracts" name="test_exclusive_retired_maintenance_modules_are_absent[core.application.spec_materialization]" />
+    <testcase classname="upstream.core.tests.test_retired_kg_cli_contracts" name="test_exclusive_retired_maintenance_modules_are_absent[core.domain.spec_materialization]" />
+    <testcase classname="upstream.core.tests.test_retired_kg_cli_contracts" name="test_exclusive_retired_maintenance_modules_are_absent[core.ports.spec_materialization]" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_edition_error_contracts_are_public_without_exposing_service_internals" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_compact_error_identifies_actual_assessment_and_valid_follow_up_without_dumping_evidence[None]" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_compact_error_identifies_actual_assessment_and_valid_follow_up_without_dumping_evidence[ui]" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_typed_read_errors_have_distinct_codes_and_safe_guidance[readiness_query_invalid-False]" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_typed_read_errors_have_distinct_codes_and_safe_guidance[readiness_scope_mismatch-False]" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_typed_read_errors_have_distinct_codes_and_safe_guidance[readiness_cursor_stale-True]" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_typed_read_errors_have_distinct_codes_and_safe_guidance[readiness_snapshot_changed-True]" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_typed_read_errors_have_distinct_codes_and_safe_guidance[readiness_limit_exceeded-False]" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_typed_read_errors_have_distinct_codes_and_safe_guidance[readiness_assessment_unavailable-True]" />
+    <testcase classname="upstream.core.tests.test_delivery_readiness_errors" name="test_access_and_integrity_errors_do_not_become_empty_success_or_leak_error_prose" />
+  </testsuite>
+</testsuites>

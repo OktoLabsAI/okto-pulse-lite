@@ -1,0 +1,1384 @@
+{
+  "authority": "A1-13",
+  "acceptance": [
+    "A04",
+    "A68",
+    "A90"
+  ],
+  "scope": "The 17 changed files with the exact A1-13 authority in the pinned file comparison.",
+  "qualifier": "The native installed replay follows the authoring requests, the unchanged confidence controls, dry-run and history readback. The current source suites exercise previously stored Lite metrics, rollback, adoption and mixed import rejection.",
+  "wheels": {
+    "tagged": {
+      "okto_pulse_core-0.4.3-py3-none-any.whl": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "okto_pulse-0.4.3-py3-none-any.whl": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    },
+    "lite": {
+      "okto_pulse_lite-0.4.3-py3-none-any.whl": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e"
+    }
+  },
+  "files": {
+    "frontend/src/components/guidelines/GuidelineImpactDialog.tsx": {
+      "id": "files:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx",
+      "tagged_blob": "9aa2373ef1bfd7d790046673f1bd1e496b929690",
+      "lite_blob": "c631b5288d0057ffd87b7ffa0e07595acf8367aa",
+      "authorized_delta": "Display inherited legacy thresholds as read-only and preserve enforcement, confidence, preview and adoption.",
+      "hunks": [
+        [
+          "delete",
+          17,
+          1,
+          17,
+          0
+        ],
+        [
+          "delete",
+          51,
+          1,
+          50,
+          0
+        ],
+        [
+          "insert",
+          54,
+          0,
+          52,
+          1
+        ],
+        [
+          "delete",
+          96,
+          1,
+          95,
+          0
+        ],
+        [
+          "replace",
+          232,
+          1,
+          230,
+          1
+        ],
+        [
+          "delete",
+          235,
+          2,
+          233,
+          0
+        ],
+        [
+          "replace",
+          239,
+          3,
+          235,
+          1
+        ],
+        [
+          "delete",
+          244,
+          1,
+          238,
+          0
+        ],
+        [
+          "replace",
+          258,
+          8,
+          251,
+          1
+        ],
+        [
+          "replace",
+          270,
+          1,
+          256,
+          1
+        ],
+        [
+          "replace",
+          272,
+          2,
+          258,
+          2
+        ],
+        [
+          "replace",
+          275,
+          24,
+          261,
+          3
+        ],
+        [
+          "replace",
+          317,
+          1,
+          282,
+          1
+        ],
+        [
+          "delete",
+          319,
+          1,
+          284,
+          0
+        ],
+        [
+          "delete",
+          329,
+          7,
+          293,
+          0
+        ],
+        [
+          "delete",
+          367,
+          18,
+          324,
+          0
+        ],
+        [
+          "replace",
+          526,
+          1,
+          465,
+          8
+        ],
+        [
+          "replace",
+          529,
+          5,
+          475,
+          1
+        ],
+        [
+          "replace",
+          545,
+          2,
+          487,
+          1
+        ],
+        [
+          "replace",
+          558,
+          1,
+          499,
+          1
+        ],
+        [
+          "delete",
+          601,
+          1,
+          542,
+          0
+        ],
+        [
+          "delete",
+          641,
+          1,
+          581,
+          0
+        ],
+        [
+          "replace",
+          661,
+          1,
+          600,
+          1
+        ],
+        [
+          "replace",
+          713,
+          1,
+          652,
+          1
+        ],
+        [
+          "delete",
+          1032,
+          11,
+          971,
+          0
+        ],
+        [
+          "replace",
+          1146,
+          2,
+          1074,
+          1
+        ],
+        [
+          "replace",
+          1151,
+          1,
+          1078,
+          1
+        ],
+        [
+          "replace",
+          1154,
+          10,
+          1081,
+          1
+        ],
+        [
+          "replace",
+          1170,
+          1,
+          1088,
+          1
+        ],
+        [
+          "delete",
+          1172,
+          1,
+          1090,
+          0
+        ],
+        [
+          "replace",
+          1177,
+          1,
+          1094,
+          1
+        ],
+        [
+          "replace",
+          1180,
+          2,
+          1097,
+          3
+        ],
+        [
+          "delete",
+          1183,
+          17,
+          1101,
+          0
+        ],
+        [
+          "delete",
+          1201,
+          5,
+          1102,
+          0
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"
+      ]
+    },
+    "frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx": {
+      "id": "files:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx",
+      "tagged_blob": "e54538b8cf518080a8bfe7ec428bf0b8a6011a61",
+      "lite_blob": "e1ec3d074ba9afc2cfccfb2befa5bf0b75150d2e",
+      "authorized_delta": "Restrict import to context-only v3 packages and retain export of legacy definitions.",
+      "hunks": [
+        [
+          "insert",
+          12,
+          0,
+          12,
+          1
+        ],
+        [
+          "replace",
+          1054,
+          4,
+          1055,
+          1
+        ],
+        [
+          "replace",
+          1059,
+          1,
+          1057,
+          7
+        ],
+        [
+          "delete",
+          1181,
+          2,
+          1185,
+          0
+        ],
+        [
+          "replace",
+          1208,
+          2,
+          1210,
+          2
+        ],
+        [
+          "delete",
+          1211,
+          8,
+          1213,
+          0
+        ],
+        [
+          "replace",
+          1220,
+          1,
+          1214,
+          1
+        ],
+        [
+          "replace",
+          1223,
+          1,
+          1217,
+          1
+        ],
+        [
+          "replace",
+          1228,
+          1,
+          1222,
+          1
+        ],
+        [
+          "replace",
+          1230,
+          1,
+          1224,
+          1
+        ],
+        [
+          "replace",
+          1278,
+          1,
+          1272,
+          1
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "frontend/src/services/policy-governance-api.test.ts"
+      ]
+    },
+    "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": {
+      "id": "files:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+      "tagged_blob": "cee64efe1a923062da3745ab809e0b4771baea88",
+      "lite_blob": "85f4f67a05ce0d351f10c411683aa8a66e78c1d4",
+      "authorized_delta": "Display legacy metric definitions as read-only and preserve guideline text revision authoring.",
+      "hunks": [
+        [
+          "delete",
+          10,
+          3,
+          10,
+          0
+        ],
+        [
+          "delete",
+          14,
+          2,
+          11,
+          0
+        ],
+        [
+          "delete",
+          17,
+          5,
+          12,
+          0
+        ],
+        [
+          "insert",
+          35,
+          0,
+          25,
+          1
+        ],
+        [
+          "replace",
+          42,
+          16,
+          33,
+          2
+        ],
+        [
+          "delete",
+          78,
+          1,
+          55,
+          0
+        ],
+        [
+          "replace",
+          114,
+          12,
+          90,
+          2
+        ],
+        [
+          "replace",
+          176,
+          2,
+          142,
+          1
+        ],
+        [
+          "replace",
+          185,
+          23,
+          150,
+          1
+        ],
+        [
+          "replace",
+          209,
+          5,
+          152,
+          6
+        ],
+        [
+          "replace",
+          215,
+          7,
+          159,
+          2
+        ],
+        [
+          "replace",
+          223,
+          107,
+          162,
+          5
+        ],
+        [
+          "replace",
+          331,
+          133,
+          168,
+          9
+        ],
+        [
+          "delete",
+          656,
+          1,
+          369,
+          0
+        ],
+        [
+          "delete",
+          669,
+          2,
+          381,
+          0
+        ],
+        [
+          "delete",
+          698,
+          1,
+          408,
+          0
+        ],
+        [
+          "delete",
+          703,
+          2,
+          412,
+          0
+        ],
+        [
+          "delete",
+          721,
+          1,
+          428,
+          0
+        ],
+        [
+          "delete",
+          792,
+          48,
+          498,
+          0
+        ],
+        [
+          "delete",
+          845,
+          1,
+          503,
+          0
+        ],
+        [
+          "replace",
+          847,
+          6,
+          504,
+          1
+        ],
+        [
+          "replace",
+          854,
+          4,
+          506,
+          9
+        ],
+        [
+          "replace",
+          860,
+          13,
+          517,
+          1
+        ],
+        [
+          "delete",
+          881,
+          2,
+          526,
+          0
+        ],
+        [
+          "delete",
+          1014,
+          8,
+          657,
+          0
+        ],
+        [
+          "delete",
+          1277,
+          1,
+          912,
+          0
+        ],
+        [
+          "delete",
+          1336,
+          2,
+          970,
+          0
+        ],
+        [
+          "delete",
+          1339,
+          1,
+          971,
+          0
+        ],
+        [
+          "replace",
+          1341,
+          54,
+          972,
+          13
+        ],
+        [
+          "replace",
+          1397,
+          1,
+          987,
+          10
+        ],
+        [
+          "replace",
+          1403,
+          3,
+          1002,
+          1
+        ],
+        [
+          "delete",
+          1408,
+          17,
+          1005,
+          0
+        ],
+        [
+          "replace",
+          1449,
+          4,
+          1029,
+          7
+        ],
+        [
+          "replace",
+          1474,
+          10,
+          1057,
+          1
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "frontend/src/services/policy-governance-api.test.ts"
+      ]
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": {
+      "id": "files:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+      "tagged_blob": "cc0d476535ee0cc2f16fa179ec98d46195598668",
+      "lite_blob": "4424f51f8b118072552bf6dd2b2729562567c3b2",
+      "authorized_delta": "Verify read-only legacy thresholds, preview requests and the preserved adoption workflow.",
+      "hunks": [
+        [
+          "replace",
+          189,
+          1,
+          189,
+          1
+        ],
+        [
+          "replace",
+          194,
+          1,
+          194,
+          1
+        ],
+        [
+          "replace",
+          219,
+          2,
+          219,
+          1
+        ],
+        [
+          "delete",
+          225,
+          1,
+          224,
+          0
+        ],
+        [
+          "replace",
+          245,
+          1,
+          243,
+          1
+        ],
+        [
+          "replace",
+          251,
+          1,
+          249,
+          1
+        ],
+        [
+          "insert",
+          254,
+          0,
+          252,
+          7
+        ],
+        [
+          "delete",
+          259,
+          7,
+          264,
+          0
+        ],
+        [
+          "delete",
+          277,
+          3,
+          275,
+          0
+        ],
+        [
+          "replace",
+          335,
+          2,
+          330,
+          2
+        ],
+        [
+          "replace",
+          340,
+          2,
+          335,
+          2
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"
+      ]
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
+      "id": "files:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+      "tagged_blob": "5f8172b4f250cbec4d9f3c36c9ae9584b080e998",
+      "lite_blob": "506e9f19b7c609fb0739401ac5f498b633a22a0f",
+      "authorized_delta": "Verify read-only metrics and the preserved text revision workflow.",
+      "hunks": [
+        [
+          "delete",
+          49,
+          5,
+          49,
+          0
+        ],
+        [
+          "replace",
+          137,
+          4,
+          132,
+          1
+        ],
+        [
+          "delete",
+          156,
+          1,
+          148,
+          0
+        ],
+        [
+          "replace",
+          163,
+          1,
+          154,
+          1
+        ],
+        [
+          "replace",
+          184,
+          2,
+          175,
+          3
+        ],
+        [
+          "replace",
+          188,
+          12,
+          180,
+          11
+        ],
+        [
+          "replace",
+          205,
+          1,
+          196,
+          3
+        ],
+        [
+          "replace",
+          207,
+          2,
+          200,
+          5
+        ],
+        [
+          "delete",
+          210,
+          141,
+          206,
+          0
+        ],
+        [
+          "delete",
+          403,
+          15,
+          258,
+          0
+        ],
+        [
+          "replace",
+          421,
+          1,
+          261,
+          1
+        ],
+        [
+          "replace",
+          440,
+          1,
+          280,
+          1
+        ],
+        [
+          "replace",
+          451,
+          10,
+          291,
+          3
+        ],
+        [
+          "delete",
+          484,
+          18,
+          317,
+          0
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx"
+      ]
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": {
+      "id": "files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+      "tagged_blob": "34ed56f6da6ed43d07cc5765fae86aeca4b63b13",
+      "lite_blob": "9f18ca958cae6f38f2fec31469a41963c59d4d8b",
+      "authorized_delta": "Verify historical export and rejection of a mixed file selection before any import request.",
+      "hunks": [
+        [
+          "replace",
+          472,
+          1,
+          472,
+          1
+        ],
+        [
+          "replace",
+          474,
+          1,
+          474,
+          5
+        ],
+        [
+          "replace",
+          478,
+          7,
+          482,
+          1
+        ],
+        [
+          "replace",
+          489,
+          1,
+          487,
+          1
+        ],
+        [
+          "delete",
+          493,
+          46,
+          491,
+          0
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx"
+      ]
+    },
+    "frontend/src/components/guidelines/guidelineEditorShared.ts": {
+      "id": "files:community:frontend/src/components/guidelines/guidelineEditorShared.ts",
+      "tagged_blob": "c8ca45f84fcc18ff6efa20bef37235961e47b523",
+      "lite_blob": "956a633367a2911950d4a129894de6cd2bb93335",
+      "authorized_delta": "Remove entity choices that were specific to editing custom metric definitions.",
+      "hunks": [
+        [
+          "delete",
+          1,
+          10,
+          1,
+          0
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"
+      ]
+    },
+    "frontend/src/components/guidelines/semanticMetricEditorModel.ts": {
+      "id": "files:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts",
+      "tagged_blob": "0034c51706a164257426870c0e3b8afd0d21dd1f",
+      "lite_blob": "38a3684ac90e0e1b167d548b58c66906d8ff2368",
+      "authorized_delta": "Remove metric draft helpers and keep confidence and legacy metric key validation.",
+      "hunks": [
+        [
+          "delete",
+          1,
+          11,
+          1,
+          0
+        ],
+        [
+          "delete",
+          13,
+          1,
+          2,
+          0
+        ],
+        [
+          "delete",
+          25,
+          13,
+          13,
+          0
+        ],
+        [
+          "delete",
+          59,
+          138,
+          34,
+          0
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"
+      ]
+    },
+    "frontend/src/services/policy-governance-api.test.ts": {
+      "id": "files:community:frontend/src/services/policy-governance-api.test.ts",
+      "tagged_blob": "2e37e77e6d99932d9c9993e1fed15d24ae3ce0d8",
+      "lite_blob": "541fd36cd3eaf8ee9990d76b5a4e0fd3170fb689",
+      "authorized_delta": "Check text revisions, context-only import and server-owned thresholds in the preview wire contract.",
+      "hunks": [
+        [
+          "delete",
+          88,
+          3,
+          88,
+          0
+        ],
+        [
+          "delete",
+          133,
+          3,
+          130,
+          0
+        ],
+        [
+          "replace",
+          173,
+          1,
+          167,
+          2
+        ],
+        [
+          "delete",
+          407,
+          1,
+          402,
+          0
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/services/policy-governance-api.test.ts"
+      ]
+    },
+    "frontend/src/services/policy-governance-api.ts": {
+      "id": "files:community:frontend/src/services/policy-governance-api.ts",
+      "tagged_blob": "baa3aa8db3949f5e7bf1555edf1e54848faf767c",
+      "lite_blob": "1683be44d67b85f95f02a41cc85069351e7fb530",
+      "authorized_delta": "Use the context-only import request type and the full historical export response type.",
+      "hunks": [
+        [
+          "replace",
+          246,
+          1,
+          246,
+          1
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/services/policy-governance-api.test.ts",
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx"
+      ]
+    },
+    "frontend/src/types/policy-governance.ts": {
+      "id": "files:community:frontend/src/types/policy-governance.ts",
+      "tagged_blob": "7f9f89ffefc7a6c577e7613c1017b2498979fea8",
+      "lite_blob": "5f662a0fe2bdb5ed21a7d870d7c30d89f1956c37",
+      "authorized_delta": "Restrict authoring types for revisions, import and preview and retain the historical read model.",
+      "hunks": [
+        [
+          "replace",
+          125,
+          1,
+          125,
+          1
+        ],
+        [
+          "delete",
+          135,
+          2,
+          135,
+          0
+        ],
+        [
+          "delete",
+          689,
+          1,
+          687,
+          0
+        ],
+        [
+          "delete",
+          726,
+          1,
+          723,
+          0
+        ],
+        [
+          "insert",
+          912,
+          0,
+          908,
+          8
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "frontend/src/services/policy-governance-api.test.ts"
+      ]
+    },
+    "tests/fixtures/guideline_revision_editor_contract.json": {
+      "id": "files:community:tests/fixtures/guideline_revision_editor_contract.json",
+      "tagged_blob": "c9a5ea66320d14e8436c5efa595ecffcb2954857",
+      "lite_blob": "aa8338f6971801e9365e0ec45e3e69fc86f239db",
+      "authorized_delta": "Exercise a text-only revision carrying forward legacy metrics.",
+      "hunks": [
+        [
+          "replace",
+          6,
+          15,
+          6,
+          1
+        ]
+      ],
+      "test_suites": [
+        "frontend/src/services/policy-governance-api.test.ts",
+        "tests/test_skb_b13_policy_governance_rest.py"
+      ]
+    },
+    "tests/test_skb3_semantic_policy_governance_rest.py": {
+      "id": "files:community:tests/test_skb3_semantic_policy_governance_rest.py",
+      "tagged_blob": "9151b066eb2dfc976b71e9bc91f3c3d5d94eebe9",
+      "lite_blob": "18ff1b069b5b444c5dcbe50132904bde42cafdb3",
+      "authorized_delta": "Verify preview rejects threshold maps and historical metric codes retain the native alphabet.",
+      "hunks": [
+        [
+          "delete",
+          24,
+          1,
+          24,
+          0
+        ],
+        [
+          "replace",
+          200,
+          1,
+          199,
+          1
+        ],
+        [
+          "replace",
+          203,
+          13,
+          202,
+          1
+        ],
+        [
+          "replace",
+          219,
+          3,
+          206,
+          1
+        ],
+        [
+          "replace",
+          240,
+          1,
+          225,
+          1
+        ],
+        [
+          "delete",
+          243,
+          14,
+          228,
+          0
+        ],
+        [
+          "insert",
+          261,
+          0,
+          232,
+          22
+        ]
+      ],
+      "test_suites": [
+        "tests/test_skb3_semantic_policy_governance_rest.py"
+      ]
+    },
+    "tests/test_skb_b04_guideline_lifecycle_persistence.py": {
+      "id": "files:community:tests/test_skb_b04_guideline_lifecycle_persistence.py",
+      "tagged_blob": "d4712eb1a4521ac174da1df4de3282bc3aad78ba",
+      "lite_blob": "63fd6ef69505b40d6f4038d5adef52aefba420ba",
+      "authorized_delta": "Verify REST revisions, adoption and replay retain legacy metrics across database reconnection.",
+      "hunks": [
+        [
+          "insert",
+          6,
+          0,
+          6,
+          1
+        ],
+        [
+          "insert",
+          9,
+          0,
+          10,
+          2
+        ],
+        [
+          "insert",
+          34,
+          0,
+          37,
+          4
+        ],
+        [
+          "insert",
+          68,
+          0,
+          75,
+          1
+        ],
+        [
+          "insert",
+          948,
+          0,
+          956,
+          229
+        ]
+      ],
+      "test_suites": [
+        "tests/test_skb_b04_guideline_lifecycle_persistence.py"
+      ]
+    },
+    "tests/test_skb_b12_guideline_import_export_persistence.py": {
+      "id": "files:community:tests/test_skb_b12_guideline_import_export_persistence.py",
+      "tagged_blob": "3e48a30c386d1d3b102d8385adafae8bf8947b9e",
+      "lite_blob": "82cdd6c33b0850ed6a39493d136e379aa4a5cdfd",
+      "authorized_delta": "Check atomic text import and historical metric readback after SQLite reconnection.",
+      "hunks": [
+        [
+          "insert",
+          6,
+          0,
+          6,
+          1
+        ],
+        [
+          "insert",
+          12,
+          0,
+          13,
+          2
+        ],
+        [
+          "insert",
+          20,
+          0,
+          23,
+          1
+        ],
+        [
+          "insert",
+          44,
+          0,
+          48,
+          4
+        ],
+        [
+          "insert",
+          51,
+          0,
+          59,
+          1
+        ],
+        [
+          "insert",
+          53,
+          0,
+          62,
+          1
+        ],
+        [
+          "insert",
+          71,
+          0,
+          81,
+          4
+        ],
+        [
+          "insert",
+          575,
+          0,
+          589,
+          89
+        ]
+      ],
+      "test_suites": [
+        "tests/test_skb_b12_guideline_import_export_persistence.py"
+      ]
+    },
+    "tests/test_skb_b13_policy_governance_rest.py": {
+      "id": "files:community:tests/test_skb_b13_policy_governance_rest.py",
+      "tagged_blob": "01bfdd37564901d3a242866f923dacb54c26641b",
+      "lite_blob": "0ec62b517e8423049fc5e3a041aa482e0031f262",
+      "authorized_delta": "Verify metric authoring restrictions and preservation of metric fields in impact and export responses.",
+      "hunks": [
+        [
+          "insert",
+          19,
+          0,
+          19,
+          1
+        ],
+        [
+          "replace",
+          372,
+          2,
+          373,
+          1
+        ],
+        [
+          "replace",
+          396,
+          1,
+          396,
+          3
+        ],
+        [
+          "insert",
+          398,
+          0,
+          400,
+          4
+        ],
+        [
+          "replace",
+          399,
+          11,
+          405,
+          10
+        ],
+        [
+          "delete",
+          447,
+          1,
+          452,
+          0
+        ],
+        [
+          "delete",
+          511,
+          3,
+          515,
+          0
+        ],
+        [
+          "insert",
+          519,
+          0,
+          520,
+          1
+        ],
+        [
+          "replace",
+          573,
+          1,
+          575,
+          1
+        ],
+        [
+          "insert",
+          575,
+          0,
+          577,
+          25
+        ],
+        [
+          "replace",
+          602,
+          1,
+          629,
+          1
+        ],
+        [
+          "replace",
+          1200,
+          32,
+          1227,
+          1
+        ],
+        [
+          "delete",
+          1584,
+          25,
+          1580,
+          0
+        ]
+      ],
+      "test_suites": [
+        "tests/test_skb_b13_policy_governance_rest.py"
+      ]
+    },
+    "src/core/application/use_cases/guideline_import_export.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/guideline_import_export.py",
+      "tagged_blob": "839f0d7d203e9ae5f12c1315304e137c701b9432",
+      "lite_blob": "c3dd45904123cebe6e2cfc96bc70927b5563980e",
+      "authorized_delta": "Reject imports containing metric definitions and preserve local metrics on a same-identity text import.",
+      "hunks": [
+        [
+          "insert",
+          27,
+          0,
+          27,
+          1
+        ],
+        [
+          "delete",
+          33,
+          1,
+          34,
+          0
+        ],
+        [
+          "replace",
+          194,
+          3,
+          194,
+          3
+        ],
+        [
+          "replace",
+          222,
+          1,
+          222,
+          1
+        ],
+        [
+          "replace",
+          249,
+          1,
+          249,
+          1
+        ],
+        [
+          "replace",
+          424,
+          1,
+          424,
+          1
+        ]
+      ],
+      "test_suites": [
+        "tests/test_skb_b12_guideline_import_export_persistence.py",
+        "tests/test_skb_b13_policy_governance_rest.py"
+      ]
+    }
+  },
+  "counts": {
+    "files": 17,
+    "frontend_passes": 53,
+    "community_passes": 116,
+    "installed_http_cases": 38
+  },
+  "typecheck_exit": 0,
+  "source_junit_sha256": {
+    "frontend": "4c30ec8ac107728885cbb29e2799f5710edc0c7c993649233389365f6b3ffae6",
+    "community": "008b5ec3adf2252d25df6540729aacea022dac6c3e3687e0c2a3ee58d9b1644d"
+  },
+  "installed_runner": {
+    "path": "inventory/evidence/guideline-metric-file-deltas/installed-guideline.py",
+    "sha256_lf": "f18ce1acf821dba4e902c139ecc9f510abae8d85c8dc24612f534ae2a536cb7c"
+  },
+  "observations": {
+    "path": "inventory/evidence/guideline-metric-file-deltas/observations.json.gz",
+    "sha256": "fc1a91eb3caea477074c3297685a1937dd972125b4bb9fe27865ffadbc47a2c2"
+  }
+}

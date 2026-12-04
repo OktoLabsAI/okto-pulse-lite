@@ -1,0 +1,198 @@
+{
+  "previous_wheel_sha256": "3688472843836be5565266b18d087ab6a4a249c209d03bb049ada5e07974ae56",
+  "before": {
+    "mcp_metrics": {
+      "implementation": {
+        "completed": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "validation": {
+        "completed": 1,
+        "total": 2,
+        "percent": 50
+      }
+    },
+    "native_proof_metrics": {
+      "implementation": null,
+      "verification": null
+    },
+    "scope_progress_rest_status": 404
+  },
+  "installed_wheel_sha256": "eade56770aabb0c290743ac1ddac6501f6e619048235bcf66b4a49e0e6047cb9",
+  "frontend_tree_sha256": "565e21fb00c4ec60065a184490b2f17b2a55ec3f11f8b6039ae6205677d7eed9",
+  "after": {
+    "mcp_tool_count": 19,
+    "commit_and_replay": true,
+    "rejected_mixed_report": "NOT_FOUND",
+    "reused_request_rejected": true,
+    "blocking_kinds": [
+      "criterion_unassigned",
+      "scenario_not_run",
+      "transition_blocked"
+    ],
+    "completion_rejection": "cards_incomplete",
+    "empty_completion_rejection": "scope_progress_incomplete",
+    "mcp_before_extension": {
+      "implementation": {
+        "completed": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "validation": {
+        "completed": 1,
+        "total": 2,
+        "percent": 50
+      }
+    },
+    "scope_after_extension": {
+      "board_id": "ed492470-908a-4dd4-afd0-13abf742d13b",
+      "spec_id": "progress-fixture-spec",
+      "card_id": null,
+      "revision": 2,
+      "spec_revision": 2,
+      "lifecycle": "in_progress",
+      "implementation": {
+        "completed": 1,
+        "total": 3,
+        "percent": 33
+      },
+      "validation": {
+        "completed": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "blocking_count": 3,
+      "snapshot_id": "a9b2a4e1658c758749f374350299d22601df84197d98bc02853d482b34d52c8c",
+      "items": [
+        {
+          "kind": "criterion",
+          "id": "ac_5a9af73c",
+          "label": "Expose the saved record in search",
+          "status": "pending",
+          "blocking": true,
+          "reason": "The current criterion has no completed result."
+        },
+        {
+          "kind": "criterion",
+          "id": "criterion-done",
+          "label": "Persist the record",
+          "status": "done",
+          "blocking": false,
+          "reason": null
+        },
+        {
+          "kind": "criterion",
+          "id": "criterion-unassigned",
+          "label": "Publish an index for saved records",
+          "status": "unassigned",
+          "blocking": true,
+          "reason": "The criterion has no active Card owner."
+        },
+        {
+          "kind": "scenario",
+          "id": "scenario-pending",
+          "label": "Observe indexed records",
+          "status": "not_run",
+          "blocking": true,
+          "reason": "The current scenario has no recorded result."
+        },
+        {
+          "kind": "scenario",
+          "id": "scenario-shared",
+          "label": "Read the same record",
+          "status": "passed",
+          "blocking": false,
+          "reason": null
+        }
+      ],
+      "next_cursor": null
+    },
+    "test_card": {
+      "board_id": "ed492470-908a-4dd4-afd0-13abf742d13b",
+      "spec_id": "progress-fixture-spec",
+      "card_id": "progress-fixture-test",
+      "revision": 2,
+      "spec_revision": 1,
+      "lifecycle": "not_started",
+      "implementation": {
+        "completed": 0,
+        "total": 0,
+        "percent": "unknown"
+      },
+      "validation": {
+        "completed": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "blocking_count": 1,
+      "snapshot_id": "c0765fd6d964fbe048040097bf993bd93369f6c3faa2c6a12e88844b1a299c48",
+      "items": [
+        {
+          "kind": "scenario",
+          "id": "scenario-pending",
+          "label": "Observe indexed records",
+          "status": "not_run",
+          "blocking": true,
+          "reason": "The current scenario has no recorded result."
+        },
+        {
+          "kind": "scenario",
+          "id": "scenario-shared",
+          "label": "Read the same record",
+          "status": "passed",
+          "blocking": false,
+          "reason": null
+        }
+      ],
+      "next_cursor": null
+    },
+    "zero_scope": {
+      "board_id": "ed492470-908a-4dd4-afd0-13abf742d13b",
+      "spec_id": "progress-fixture-empty",
+      "card_id": null,
+      "revision": 1,
+      "spec_revision": 1,
+      "lifecycle": "in_progress",
+      "implementation": {
+        "completed": 0,
+        "total": 0,
+        "percent": "unknown"
+      },
+      "validation": {
+        "completed": 0,
+        "total": 0,
+        "percent": "unknown"
+      },
+      "blocking_count": 1,
+      "snapshot_id": "d0f1460cbf1784f5132a2c4cb834948bd1f11685f5f5fed6e6f6c35acbe52ab4",
+      "items": [
+        {
+          "kind": "scope",
+          "id": "spec:progress-fixture-empty:no_criteria",
+          "label": "progress-fixture-empty",
+          "status": "pending",
+          "blocking": true,
+          "reason": "The Spec has no active implementation criterion."
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "restarted_scope_matches": true,
+  "legacy_delivery_readiness_response": "delivery-readiness/v1",
+  "openapi_diff": "inventory/r5-scope-progress-openapi-diff.json",
+  "tests": {
+    "focused_python_passed": 12,
+    "focused_vitest_passed": 83,
+    "installed_chromium_passed": 1,
+    "scenario_material_change": "test_lite_mcp_progress.py checks a changed scenario through the transaction-bound projection and REST.",
+    "completion_reasons": "test_lite_completion.py exercises native completion rejections for unassigned criteria and scenarios with no current result."
+  },
+  "screenshots": {
+    "output/playwright/r5-scope-progress/installed-spec-progress.png": "39cb9b73eaa441053ec4bfecc6bd66f33545d9a7ec8f86dd16cfaf5a920403e5",
+    "output/playwright/r5-scope-progress/installed-task-progress.png": "37de09ff83e4b5ea186facc7ee59bbbed2fa4a0ffe30d93505e7057d6492cb83",
+    "output/playwright/r5-scope-progress/installed-test-progress.png": "5013a6724820fa9c70db5d5abf0e34fa3f4c5535ee63330387d0437575c1e939"
+  },
+  "pending_for_A75": "Board-level scope progress and an installed Bug view check."
+}

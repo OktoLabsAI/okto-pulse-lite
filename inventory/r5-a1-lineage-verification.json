@@ -1,0 +1,170 @@
+{
+  "authority": "A1-11",
+  "acceptance": [
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A87"
+  ],
+  "status": "PASS",
+  "baseline": {
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "shipped_frontend": true,
+    "backend_tests_passed": 54
+  },
+  "lite": {
+    "source_commit": "dacc92019cbe4781ea929a1848918b4a4082f746",
+    "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "wheel_sha256": "3a86cdf850efecb469e62adc8f54ee29e74d26f278df5b7d31e70345b73636e3",
+    "backend_tests_passed": 59,
+    "focused_frontend_tests_passed": 29
+  },
+  "same_frontend_blobs_as_baseline": {
+    "LineageGraphModal.tsx": "26e0a7682811093039f9ac135e80863736c28bac",
+    "LineagePathsPanel.tsx": "317a0ac8c0ad675dd0be0f72dbf415ac5e77fa91",
+    "useDialogFocusTrap.ts": "9d26fbdbf42e5cdfdc2762e00fd99e202eab28ee"
+  },
+  "backend_suites": [
+    "tests/test_lineage_dependency_graph.py",
+    "tests/test_spec_lineage_error_contract.py",
+    "tests/test_lineage_query_transport.py",
+    "tests/test_skm_spec_dependency_persistence.py"
+  ],
+  "preserved_detail_transports": {
+    "source_commit": "ee1b99be896a4e0f35688d832815c587a3cd5dff",
+    "test": "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+    "passed": 1,
+    "native_reads": {
+      "okto_pulse_get_ideation": "GET /api/v1/ideations/{ideation_id}",
+      "okto_pulse_get_refinement": "GET /api/v1/refinements/{refinement_id}"
+    },
+    "public_read": "pulse_read profile=full",
+    "verification": [
+      "Native IDs, common detail fields and ancestry across native MCP, REST and public MCP",
+      "Native QA items, Spec references and Board-scoped foreign lookup without disclosure"
+    ],
+    "installed_rest_registration": "inventory/r5-installed-mcp-crosswalk.json",
+    "disposable_store": true
+  },
+  "browser": {
+    "test": "frontend/tests/e2e/installed-lineage.spec.ts",
+    "fixture": "scripts/seed_lineage_fixture.py",
+    "runner": "scripts/run_lite_lineage_pair.py",
+    "engine": "Chromium",
+    "passed_per_runtime": 3,
+    "diamond_viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        430,
+        932
+      ]
+    ],
+    "cycle_viewport": [
+      1280,
+      720
+    ],
+    "origin_arrows": 7,
+    "precedence_arrows": 7,
+    "overlay_arrows": 14,
+    "precedence_fixture": "Four Specs with branching, merge and a direct edge to the final Spec. An external Task precedes the starting Spec's Task, which precedes the final Spec's Test. The starting Task links to a Bug.",
+    "verification": [
+      "All expected REST and rendered edge identifiers; one arrowhead per edge",
+      "Prerequisite nodes to the left of dependent nodes; parallel Spec branches aligned",
+      "Source paths with provenance, Minimap, status legend, fullscreen and Bug details",
+      "Canvas pan and zoom on desktop",
+      "Keyboard open, initial focus, Escape and restored focus",
+      "Legacy cycle HTTP 409 dependency_graph_cycle_detected, visible warning and origin mode recovery"
+    ],
+    "board_activation_settled_before_graph_observation": true,
+    "domain_mutation_requests_during_graph_and_detail_navigation": 0,
+    "readonly_post": "/api/v1/workspace-revisions/query",
+    "unchanged_sqlite_tables": [
+      "ideations",
+      "specs",
+      "cards",
+      "spec_dependencies",
+      "card_dependencies"
+    ],
+    "original_stores_used": false
+  },
+  "visual": {
+    "baseline": "output/playwright/r5-native-lineage-baseline",
+    "lite": "output/playwright/r5-native-lineage-lite",
+    "differences": [
+      {
+        "image": "cycle.png",
+        "viewport": [
+          1280,
+          720
+        ],
+        "pixels_changed": 418
+      },
+      {
+        "image": "dependencies-fullscreen-1440.png",
+        "viewport": [
+          1440,
+          900
+        ],
+        "pixels_changed": 0
+      },
+      {
+        "image": "dependencies-fullscreen-430.png",
+        "viewport": [
+          430,
+          932
+        ],
+        "pixels_changed": 20
+      },
+      {
+        "image": "origin-1440.png",
+        "viewport": [
+          1440,
+          900
+        ],
+        "pixels_changed": 1388
+      },
+      {
+        "image": "origin-430.png",
+        "viewport": [
+          430,
+          932
+        ],
+        "pixels_changed": 53
+      }
+    ],
+    "maximum_fraction_changed": 0.0010709876543209876,
+    "known_baseline_issue": "The fullscreen header overlaps at 430 px and clips the rightmost control in both builds.",
+    "inventory_capture_recheck": {
+      "scope": "SHA-256 and exact RGBA comparison of the retained desktop captures from this recorded run",
+      "baseline": {
+        "path": "output/playwright/r5-native-lineage-baseline/dependencies-fullscreen-1440.png",
+        "sha256": "63cbcf2bd0db45cb87b3ece782e626f7410ddd29093bbf2ebd9f23eb22ada57b",
+        "width": 1440,
+        "height": 900
+      },
+      "lite": {
+        "path": "output/playwright/r5-native-lineage-lite/dependencies-fullscreen-1440.png",
+        "sha256": "63cbcf2bd0db45cb87b3ece782e626f7410ddd29093bbf2ebd9f23eb22ada57b",
+        "width": 1440,
+        "height": 900
+      },
+      "pixels_changed": 0
+    }
+  },
+  "guide_regression": {
+    "resource": "pulse-lite://guides/project-resources",
+    "version": 4,
+    "content_bytes": 764,
+    "byte_budget": 768,
+    "packaged_guides_verified": 8,
+    "operational_resource_tests_passed": 4,
+    "content_sha256": "357a543500af3aac71b2edae0828dc8be5c75ac8837253f7dd2c83d8a5e91475"
+  }
+}

@@ -1,0 +1,863 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_card_save:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "card_type": {
+          "const": "task"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/LiteCardTitle"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Resumo do objetivo ou contexto do card."
+            },
+            "details": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Details",
+              "description": "Descricao tecnica detalhada, markdown suportado."
+            },
+            "status": {
+              "type": "string",
+              "const": "not_started",
+              "title": "Status",
+              "description": "Status inicial do card no board: somente not_started. Use move_card para avancar o ciclo de vida.",
+              "default": "not_started"
+            },
+            "priority": {
+              "$ref": "#/$defs/LiteCardPriority"
+            },
+            "assignee_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assignee Id",
+              "description": "ID do agente ou usuario responsavel pelo card."
+            },
+            "due_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Due Date",
+              "description": "Data limite para conclusao do card (ISO 8601)."
+            },
+            "labels": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Labels",
+              "description": "Tags de categorizacao para filtragem e busca."
+            },
+            "test_scenario_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Test Scenario Ids",
+              "description": "IDs dos test scenarios associados a este card. Para card_type='test', e obrigatorio e limitado por board.settings.max_scenarios_per_card (default 3; boards podem configurar 2 ou outro valor)."
+            },
+            "functional_requirement_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Functional Requirement Ids",
+              "description": "FR IDs to backlink atomically during card creation."
+            },
+            "business_rule_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Business Rule Ids",
+              "description": "Business-rule IDs to backlink atomically during card creation."
+            },
+            "knowledge_propagation": {
+              "$ref": "#/$defs/LiteCardKnowledgeSelection"
+            },
+            "depends_on": {
+              "$ref": "#/$defs/LiteCardDependencies"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "card_type",
+        "spec_id",
+        "request_id",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "card_type": {
+          "const": "task"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "card_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/LiteCardTitle"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Nova descricao do card (opcional)."
+            },
+            "details": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Details",
+              "description": "Novos detalhes tecnicos do card (opcional)."
+            },
+            "priority": {
+              "$ref": "#/$defs/LiteCardPriority"
+            },
+            "assignee_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assignee Id",
+              "description": "Novo ID do responsavel pelo card."
+            },
+            "due_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Due Date",
+              "description": "Nova data limite do card (ISO 8601)."
+            },
+            "labels": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Labels",
+              "description": "Novas tags de categorizacao do card."
+            },
+            "test_scenario_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Test Scenario Ids",
+              "description": "Novos IDs de test scenarios vinculados ao card; respeita board.settings.max_scenarios_per_card."
+            },
+            "depends_on": {
+              "$ref": "#/$defs/LiteCardDependencies"
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "card_type",
+        "spec_id",
+        "card_id",
+        "expected_revision",
+        "request_id",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "card_type": {
+          "const": "bug"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/LiteCardTitle"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Resumo do objetivo ou contexto do card."
+            },
+            "details": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Details",
+              "description": "Descricao tecnica detalhada, markdown suportado."
+            },
+            "status": {
+              "type": "string",
+              "const": "not_started",
+              "title": "Status",
+              "description": "Status inicial do card no board: somente not_started. Use move_card para avancar o ciclo de vida.",
+              "default": "not_started"
+            },
+            "priority": {
+              "$ref": "#/$defs/LiteCardPriority"
+            },
+            "assignee_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assignee Id",
+              "description": "ID do agente ou usuario responsavel pelo card."
+            },
+            "due_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Due Date",
+              "description": "Data limite para conclusao do card (ISO 8601)."
+            },
+            "labels": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Labels",
+              "description": "Tags de categorizacao para filtragem e busca."
+            },
+            "test_scenario_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Test Scenario Ids",
+              "description": "IDs dos test scenarios associados a este card. Para card_type='test', e obrigatorio e limitado por board.settings.max_scenarios_per_card (default 3; boards podem configurar 2 ou outro valor)."
+            },
+            "functional_requirement_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Functional Requirement Ids",
+              "description": "FR IDs to backlink atomically during card creation."
+            },
+            "business_rule_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Business Rule Ids",
+              "description": "Business-rule IDs to backlink atomically during card creation."
+            },
+            "origin_task_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "critical",
+                "major",
+                "minor"
+              ]
+            },
+            "expected_behavior": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observed_behavior": {
+              "type": "string",
+              "minLength": 1
+            },
+            "steps_to_reproduce": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Steps To Reproduce",
+              "description": "Passos para reproduzir o bug (apenas bug cards)."
+            },
+            "action_plan": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Action Plan",
+              "description": "Plano de acao para correcao do bug (apenas bug cards)."
+            },
+            "knowledge_propagation": {
+              "$ref": "#/$defs/LiteCardKnowledgeSelection"
+            },
+            "depends_on": {
+              "$ref": "#/$defs/LiteCardDependencies"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "origin_task_id",
+            "severity",
+            "expected_behavior",
+            "observed_behavior"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "card_type",
+        "spec_id",
+        "request_id",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "card_type": {
+          "const": "bug"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "card_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/LiteCardTitle"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Nova descricao do card (opcional)."
+            },
+            "details": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Details",
+              "description": "Novos detalhes tecnicos do card (opcional)."
+            },
+            "priority": {
+              "$ref": "#/$defs/LiteCardPriority"
+            },
+            "assignee_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assignee Id",
+              "description": "Novo ID do responsavel pelo card."
+            },
+            "due_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Due Date",
+              "description": "Nova data limite do card (ISO 8601)."
+            },
+            "labels": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Labels",
+              "description": "Novas tags de categorizacao do card."
+            },
+            "test_scenario_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Test Scenario Ids",
+              "description": "Novos IDs de test scenarios vinculados ao card; respeita board.settings.max_scenarios_per_card."
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "critical",
+                "major",
+                "minor"
+              ]
+            },
+            "expected_behavior": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expected Behavior",
+              "description": "Comportamento esperado atualizado (apenas bug cards)."
+            },
+            "observed_behavior": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observed Behavior",
+              "description": "Comportamento observado atualizado (apenas bug cards)."
+            },
+            "steps_to_reproduce": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Steps To Reproduce",
+              "description": "Passos para reproducao atualizados (apenas bug cards)."
+            },
+            "action_plan": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Action Plan",
+              "description": "Plano de acao atualizado para correcao do bug (apenas bug cards)."
+            },
+            "depends_on": {
+              "$ref": "#/$defs/LiteCardDependencies"
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "card_type",
+        "spec_id",
+        "card_id",
+        "expected_revision",
+        "request_id",
+        "patch"
+      ]
+    }
+  ],
+  "$defs": {
+    "CardPriority": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "very_high",
+        "high",
+        "medium",
+        "low",
+        "none"
+      ],
+      "title": "CardPriority",
+      "description": "Card priority levels."
+    },
+    "KnowledgePropagationMode": {
+      "type": "string",
+      "enum": [
+        "reference",
+        "snapshot",
+        "drop"
+      ],
+      "title": "KnowledgePropagationMode"
+    },
+    "KnowledgeRelevanceEntityType": {
+      "type": "string",
+      "enum": [
+        "functional_requirement",
+        "acceptance_criterion",
+        "test_scenario"
+      ],
+      "title": "KnowledgeRelevanceEntityType"
+    },
+    "KnowledgeRelevanceLinkRequest": {
+      "properties": {
+        "entity_type": {
+          "$ref": "#/$defs/KnowledgeRelevanceEntityType"
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Entity Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "entity_type",
+        "entity_id"
+      ],
+      "title": "KnowledgeRelevanceLinkRequest",
+      "description": "Functional traceability link attached to a card assignment."
+    },
+    "KnowledgeSelectionState": {
+      "type": "string",
+      "enum": [
+        "omitted",
+        "explicit_empty",
+        "explicit_ids"
+      ],
+      "title": "KnowledgeSelectionState"
+    },
+    "LiteCardDependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "uniqueItems": true
+    },
+    "LiteCardKnowledgeSelection": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "integer",
+          "const": 2,
+          "title": "Contract Version",
+          "default": 2
+        },
+        "selection_state": {
+          "$ref": "#/$defs/KnowledgeSelectionState"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KnowledgePropagationMode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "knowledge_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Knowledge Ids"
+        },
+        "justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Justification"
+        },
+        "relevance_links": {
+          "items": {
+            "$ref": "#/$defs/KnowledgeRelevanceLinkRequest"
+          },
+          "type": "array",
+          "title": "Relevance Links"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "selection_state"
+      ]
+    },
+    "LiteCardPriority": {
+      "$ref": "#/$defs/CardPriority",
+      "description": "Prioridade do card: none, low, medium, high, very_high, critical.",
+      "default": "none"
+    },
+    "LiteCardTitle": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Title",
+      "description": "Titulo conciso do card (1-500 chars)."
+    }
+  }
+}

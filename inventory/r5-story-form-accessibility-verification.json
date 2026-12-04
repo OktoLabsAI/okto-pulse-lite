@@ -1,0 +1,168 @@
+{
+  "authority": [
+    "A62",
+    "A07",
+    "K01"
+  ],
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "preceding_checkout": "5960b401",
+  "source_commit": "89ed749aca5456cd63cabbbf269efbc9805912a3",
+  "source_blobs": {
+    "frontend/src/components/stories/StoryModal.tsx": "4566967d6777a60b1f4da3536d597389ab0ad22f",
+    "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": "66d89bb60a70c73c61507e3bdc1b559f1253ee80"
+  },
+  "prior_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6"
+  },
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/story-form-5960b401/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "42c2c79a35523f2b9c4ec9019783580d21dcc332c3f320036a00fbf1c425b598"
+  },
+  "fixture": {
+    "windows": "Chromium at 1440 and 390 pixels. One disposable Board and Story Topic per edition.",
+    "fixed_install": "Both wheels were rebuilt from Git archives of the recorded commits and installed in separate targets. The rebuilt archives have their own SHA-256 values. The original hashes remain available for references to the earlier run.",
+    "original_stores_used": false
+  },
+  "browser": {
+    "control": [
+      {
+        "width": 1440,
+        "present": [
+          "status"
+        ],
+        "required": 0,
+        "statusHelp": null,
+        "wrapsForward": true,
+        "wrapsBack": true,
+        "restored": true,
+        "created": null
+      },
+      {
+        "width": 390,
+        "present": [
+          "status"
+        ],
+        "required": 0,
+        "statusHelp": null,
+        "wrapsForward": true,
+        "wrapsBack": true,
+        "restored": true,
+        "created": null
+      }
+    ],
+    "fixed": [
+      {
+        "width": 1440,
+        "present": [
+          "title",
+          "topic",
+          "status",
+          "actor",
+          "goal",
+          "benefit",
+          "description",
+          "labels"
+        ],
+        "required": 3,
+        "statusHelp": "Converted is set when an ideation is linked through the conversion workflow.",
+        "wrapsForward": true,
+        "wrapsBack": true,
+        "restored": true,
+        "created": {
+          "title": "Keyboard Story at 1440"
+        },
+        "read_back": true
+      },
+      {
+        "width": 390,
+        "present": [
+          "title",
+          "topic",
+          "status",
+          "actor",
+          "goal",
+          "benefit",
+          "description",
+          "labels"
+        ],
+        "required": 3,
+        "statusHelp": "Converted is set when an ideation is linked through the conversion workflow.",
+        "wrapsForward": true,
+        "wrapsBack": true,
+        "restored": true,
+        "created": {
+          "title": "Keyboard Story at 390"
+        },
+        "read_back": true
+      }
+    ]
+  },
+  "observations": {
+    "control": {
+      "path": "inventory/evidence/story-accessibility/control.json",
+      "sha256": "2fdf691f6bdb1b8aa9dba5c53b93ddcfd4c992631407b93291e102a98727b015"
+    },
+    "fixed": {
+      "path": "inventory/evidence/story-accessibility/fixed.json",
+      "sha256": "0cda2d9e02401eed3a32f2ce1363c0234f94054cb68946748b95d6daf32eb255"
+    }
+  },
+  "runners": [
+    {
+      "path": "scripts/replay_lite_story_accessibility.py",
+      "sha256_lf": "aee643d6a95264b2296f3926d104fc6ed103e3b1053e6d073b9a2994cf88d8e2"
+    },
+    {
+      "path": "scripts/replay_lite_story_accessibility.js",
+      "sha256_lf": "b683807c8d4f99f0298de3537ae171b0a9bee38e4ae5ee1082257ca8775be6b5"
+    },
+    {
+      "path": "scripts/verify_lite_frontend_resources.mjs",
+      "sha256_lf": "955214532bd9954c1f378055a0db6a6d2ff510401a67a41f8ecdac80776a1f31"
+    },
+    {
+      "path": "scripts/replay_lite_stage_creation.py",
+      "commit": "76a3390546a0d81002a3b07ed9dabb696e1e7b6d",
+      "sha256_lf": "2ba570bb3866713389d11eab23614b31864da310eeea394e90fd948ffbd2630f"
+    }
+  ],
+  "vitest": {
+    "passed": 19,
+    "junit": {
+      "path": "inventory/evidence/story-accessibility/story-junit.xml",
+      "sha256": "2ae7ed95e6c80f915cbabeca03883811ce672a4ae2ed6826ea82799085b8b5b5"
+    }
+  },
+  "package": {
+    "frontend_tree": "706342fbd626e1f85bb606a0eb8a19b8f4800ef9",
+    "packaged_frontend_files": 80,
+    "non_frontend_files_identical": 1409,
+    "different_non_frontend_files": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ],
+    "http_manifest_entries": 79,
+    "diagram_modules": 27,
+    "served_assets": {
+      "path": "inventory/evidence/story-accessibility/served-assets.json",
+      "sha256": "7b4a9382919949eed7278703b28f069f0ee65104dc72189823d1c6432b7fcb69"
+    },
+    "diagram_source": {
+      "path": "inventory/evidence/story-accessibility/diagram-source.json",
+      "sha256": "cab5edeac25f9102d37c176f6bbd9a7f9a19f5fb8c45f33b7f55c0872b6727d1"
+    }
+  },
+  "rebuilt_wheels": {
+    "control": {
+      "path": "dist/story-accessibility/control/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "d583bdf9204cb9bb600bca6d7d0d70c6cf81a38babfc02fdc84d48030b03332a"
+    },
+    "fixed": {
+      "path": "dist/story-accessibility/fixed/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "0cd89fae7ed5e858d2c43605cd43477a64814777e83672a2a0d755a00203e7a6"
+    }
+  }
+}

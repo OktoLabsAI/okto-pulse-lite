@@ -1,0 +1,120 @@
+{
+  "scope": "Existing Board creation dialog, field labels, keyboard containment and focus return through the Header and sidebar.",
+  "authority": [
+    "K01",
+    "K06",
+    "A62"
+  ],
+  "acceptance": {
+    "A62": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "source_commit": "0b7e6421f5116c7a761c0fbc26c0d674541b1e51",
+  "previous_source_commit": "f248c7d955e70eff18fa1b53298e261bb01774b4",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "4c3473b24780c60784546041c196b4bad02b4a1b3ad73380951fd973fc7fc701",
+    "wheel_sha256": "d78135af0db0d650411cee37a8e27c9dcb8c0b6455bf29dd22ee56477bc2d796",
+    "installed_member_count": 1488
+  },
+  "previous_artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "3188cf8636786f690a7c70a7912471c582c12b1831cfc4ea6c9e542074492653",
+    "wheel_sha256": "78e5ced12eac5d13276c5b1703b0c022e55578123d636add31344d37ee56f3c1",
+    "installed_member_count": 1488
+  },
+  "embedded_frontend_git_tree": "f0176f1b016a0b675374a24fbb9a4535bff897d5",
+  "installed_browser": {
+    "engine": "Chromium via Playwright CLI",
+    "disposable_homes": true,
+    "previous_focus_observations": [
+      {
+        "width": 1440,
+        "named": false,
+        "fieldLabels": false,
+        "initialFocus": true,
+        "forwardWrap": false,
+        "reverseWrap": false,
+        "menuFocusRestored": false,
+        "sidebarInitialFocus": true,
+        "sidebarFocusRestored": false
+      },
+      {
+        "width": 390,
+        "named": false,
+        "fieldLabels": false,
+        "initialFocus": true,
+        "forwardWrap": false,
+        "reverseWrap": false,
+        "menuFocusRestored": false,
+        "sidebarInitialFocus": true,
+        "sidebarFocusRestored": false
+      }
+    ],
+    "previous_result_sha256": "73f2fd4579393580bfc92b791c2bc493e902c6ecc51991a4037cb9ede9aa69f2",
+    "candidate_observations": [
+      {
+        "width": 1440,
+        "named": true,
+        "fieldLabels": true,
+        "initialFocus": true,
+        "forwardWrap": true,
+        "reverseWrap": true,
+        "menuFocusRestored": true,
+        "sidebarInitialFocus": true,
+        "sidebarFocusRestored": true,
+        "submitFocusRestored": true,
+        "createdByKeyboard": true
+      },
+      {
+        "width": 390,
+        "named": true,
+        "fieldLabels": true,
+        "initialFocus": true,
+        "forwardWrap": true,
+        "reverseWrap": true,
+        "menuFocusRestored": true,
+        "sidebarInitialFocus": true,
+        "sidebarFocusRestored": true,
+        "submitFocusRestored": true,
+        "createdByKeyboard": true
+      }
+    ],
+    "candidate_result_sha256": "d30e6223ac24198e0744044d90827ae56dd35c5124df31fae38b1b0f456d4937",
+    "previous_probe_sha256": "1a6018f16040b0544dcbdc780e7a6c83e03a53f654efd9269ca2463a1b5cdf2d",
+    "candidate_probe_sha256": "9aaeda54c0467a1f065eee285955c7aba044899b474235fbdda019c4d36b4f8c",
+    "runner_sha256": "182c30402a46382f3cbe4649746e21702463f3262571ef749955c1d76e0412b0",
+    "created_boards_read_back_over_rest": 2
+  },
+  "served_frontend": {
+    "http_responses_verified": 79,
+    "proof": "inventory/r5-packaged-diagram-resources.json"
+  },
+  "vitest": {
+    "previous_control": {
+      "tests": 5,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "f866387f7bd3c9a983df104bae023feeddacd05ce333270187a57ddc3ab8e383"
+    },
+    "focused_candidate": {
+      "tests": 66,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "9cf0cb79cf625cc7489c3b2da794a40b364d535b97ad5a79776d7b3e55896632"
+    },
+    "files": [
+      "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx",
+      "frontend/src/components/layout/Header.board-settings.test.tsx",
+      "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+      "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"
+    ],
+    "first_board_focus_fallback": "The component test removes the empty-state launcher as the form closes and verifies focus returns to the permanent sidebar launcher."
+  }
+}

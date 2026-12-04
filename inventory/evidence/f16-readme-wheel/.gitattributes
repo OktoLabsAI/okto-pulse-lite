@@ -1,0 +1,3 @@
+* -text whitespace=cr-at-eol,-blank-at-eof
+lite.log whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+lite.xml whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

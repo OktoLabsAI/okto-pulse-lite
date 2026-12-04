@@ -1,0 +1,11 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_code_traceability_rest.py::test_code_traceability_community_modules_have_no_source_acquisition"
+  ],
+  "exit": 0,
+  "cases": {}
+}

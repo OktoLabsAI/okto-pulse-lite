@@ -1,0 +1,242 @@
+{
+  "candidate_parent": "291c42e1",
+  "authority": [
+    "M05",
+    "M06",
+    "M08",
+    "K05",
+    "K15",
+    "A1-05",
+    "A1-07",
+    "A75",
+    "A79",
+    "A82"
+  ],
+  "control": {
+    "accepted_native_result_visible_in_lite_card_validation": false,
+    "tests": 2,
+    "passed": 1,
+    "failures": 1,
+    "hashes": {
+      "junit.xml": "37ee9193f7c79d583dedcd752caf8ef8b9a98c0c1347f88ddf8df4e0ba4826fe",
+      "pytest.log": "e1895da84fb3b9d76748a4133b092c3c9190f6286cf9c7b0292776231cb3aa63"
+    }
+  },
+  "core_retest": {
+    "complete_progress_projection_build": true,
+    "tests": 104,
+    "passed": 104,
+    "failures": 0,
+    "hashes": {
+      "junit.xml": "4df71b0b8018233eae52574ab102bb33ba555950e7c6595957015d2df2e8d978",
+      "pytest.log": "90cefa6912c587ecebd851bb013e86b936f971e2d0d35d5d15d8c3025b0cf4b3"
+    }
+  },
+  "community_retest": {
+    "timing": "Before final change to retain compact summaries in the batch reader.",
+    "tests": 112,
+    "passed": 112,
+    "failures": 0,
+    "hashes": {
+      "junit.xml": "cd32224fcf0e1cd38cd92dd72324cabe7cd749de115b8ba639c998f7feceb2f7",
+      "pytest.log": "742b42dd89d4c0997457a682e64f85524b6e1c33446b27cbb3529d0caa91989a"
+    }
+  },
+  "recovered_shared_failures": [
+    "test_test_scenario_lifecycle::test_done_spec_test_card_can_record_evidence_then_move_done",
+    "test_test_scenario_lifecycle::test_rest_status_endpoint_gate_and_scoped",
+    "test_test_scenario_lifecycle::test_status_allowed_in_progress_blocked_validated_done",
+    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[done]",
+    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[validated]",
+    "test_test_scenario_lifecycle::test_status_path_does_not_call_update_spec",
+    "test_test_scenario_lifecycle::test_status_path_preserves_non_target_scenarios"
+  ],
+  "verification": [
+    "Current authenticated operational scenario results from the native reader contribute to the shared Spec, Card and Board progress projection.",
+    "The projected validation changes from zero of one to one of one, advances the linked Card revision and permits the scoped Test Card to close on its Done Spec.",
+    "A newer report for the same scope supersedes an older status, and a changed scenario digest leaves the prior declared result stale.",
+    "REST scoped status recognizes the transport's actual human actor, including the persisted reservation match.",
+    "Current native rows are filtered by Board, Spec, edition, scenario, generation and authoritative summary ordinal."
+  ],
+  "release_qualification": "The rebuilt candidate passed independent installation, explicit initialization, startup, restart, and backup restoration. Full acceptance remains open.",
+  "installed_smoke": {
+    "wheel_runtime_commit": "4afcee81",
+    "wheel": "D:/tmp/r5q/native-progress-final-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "smoke_log_sha256": "0e434fa42e689a4920ffe9e64974d3b636ac5d41c0ab82d9aa2c3e83e02849f7",
+    "version": "pulse-lite 0.4.3",
+    "runtime": {
+      "boards": [
+        "55453a67-19b6-5587-8e15-d838134f819e",
+        "7c2bd293-3c12-4e08-b2d1-627e1821ed13"
+      ],
+      "html_sha256": "f7ab4979d36e06b75ab2f6ce8dba49cffa0a812539f85a052e5ac289b3d7f1d8",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_id": "55453a67-19b6-5587-8e15-d838134f819e",
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "restart": true,
+    "init": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681,
+    "provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1474,
+      "payload_sha256": "66735232ae2b1f1f037601418c812d1c1d68bdbbc486727e7a6892f25eea3e36",
+      "wheel_sha256": "60fe18bbec8a544597dc0b06b3787ff18ffa332897f35d35b4f89339621dfbff",
+      "installed_member_count": 1478
+    }
+  },
+  "bug_regression_and_stale_history": {
+    "candidate_parent": "9806bada",
+    "control": {
+      "projection": {
+        "tests": 3,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "directory": "D:/tmp/r5q/native-bug-progress-red",
+        "hashes": {
+          "junit.xml": "cdd1054f3b00ebcc87b845464f6d06bf0bbc4151a2d137b0a13bb627420c67b1",
+          "pytest.log": "1ea82f64e262c2a260a667eb471ab7247e63627d76d4cdb815f88317aa2fb08c"
+        }
+      },
+      "eligible_bug_gate": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "directory": "D:/tmp/r5q/native-bug-progress-gate-red-fenced",
+        "hashes": {
+          "junit.xml": "c490d08703c8b1e2c19fc1e4a25bc566c67b04889dafc2db9725b4ea942ac2fe",
+          "pytest.log": "dd26d10e5987c3f8332eed76766d08f3b1627f3e02e2b9de8808031355530584"
+        }
+      },
+      "observed": "An authenticated eligible result was refused by the Bug gate. Two existing native invalidation tests also showed not_run for invalidated history. The first run's unrelated Bug fixture failed to extract the report timestamp. The separate gate control uses the signed report observation timestamp."
+    },
+    "core": {
+      "tests": 116,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 116,
+      "directory": "D:/tmp/r5q/native-bug-progress-core",
+      "hashes": {
+        "junit.xml": "0287a354e467e0ddeb6a9a20e05e1c9dba307946b4a48556613b6dad6d2cae47",
+        "pytest.log": "98c08904ec4e35985a0994f50e2766f52ec74f3d3489bf779d0d96139460b468"
+      }
+    },
+    "community": {
+      "tests": 121,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 121,
+      "directory": "D:/tmp/r5q/native-bug-progress-community",
+      "hashes": {
+        "junit.xml": "dfebbcaa2cbbb8eb20dbcd55725a9cbd2d7daf51052ed5059a78f0014d44ee3e",
+        "pytest.log": "d39d01ae091fa123f16f8149b69efbe8f6dbe563315b76c0302b6a7241401d9b"
+      }
+    },
+    "final_invalidation_module": {
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 33,
+      "directory": "D:/tmp/r5q/native-bug-progress-final-invalidation",
+      "hashes": {
+        "junit.xml": "3927abfa6b8e72389aba4532117811be7eb12b33f421e562337f9816364e8b84",
+        "pytest.log": "5e54ebf325064690734bf489fc3f2f165dbe6fe4bd170b9e5de7993340f244db"
+      }
+    },
+    "verification": [
+      "The Bug regression gate uses the same current scenario observation as the scope progress projection.",
+      "An authenticated report counts as post-Bug evidence only when its signed observation time is at or after Bug creation, regardless of when the report was published.",
+      "Native accepted results advance revisions for active corrective links as well as direct scenario links.",
+      "A current failure replaces a pass. An inconclusive native result becomes blocked in Lite, and an invalidated native result becomes stale without reviving a passing result from an earlier generation or edition.",
+      "The Board and Spec projections agree. Never executed scenarios remain not_run."
+    ],
+    "package_execution": "Built offline and installed from the wheel in a fresh virtual environment. Source and installed payload bytes were checked before the smoke.",
+    "source_closure": {
+      "rendered_report": "D:/tmp/r5q/bug-progress-current-closure.md",
+      "sha256": "84c9dcc496b4e62587d92a53f89c1ea74df26956ebf25721646fdc2e78148dfe",
+      "core_import_rows": 8185,
+      "community_to_core_import_rows": 1519,
+      "direct_dependency_rows": 30,
+      "zero_limit_budgets": 8,
+      "regression": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1,
+        "junit": {
+          "path": "D:/tmp/r5q/native-bug-progress-f16-closure/junit.xml",
+          "sha256": "cd6322d5364ad03440d0617ae8cba7e02994ad0b08da0d08499246b34474e1c2"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/native-bug-progress-f16-closure/pytest.log",
+          "sha256": "a3986bbce3e108ad97211ebdfff257e398e0674e79bdbc1a01a1d75a7ac548b2"
+        }
+      }
+    },
+    "installed_wheel": {
+      "runtime_commit": "e26b132bb00ef441f6f9e8734e23e292e311cee0",
+      "wheel": {
+        "path": "D:/tmp/r5q/native-bug-progress-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "dd84a2ac7eecbee6185e3804e7b6bf005a95ea869fb4cb6cda257b5f2f0234a6"
+      },
+      "smoke_log": {
+        "path": "D:/tmp/r5q/native-bug-progress-pkg/smoke.json",
+        "sha256": "541519a7aee6b6cf3a0d177f3c20b70cfcf0c7cd29746c2648dd0dc6af5286d9"
+      },
+      "dependency_resolution": {
+        "fastapi": "0.165.0",
+        "fastmcp": "2.14.7",
+        "okto-grafx": "0.0.8",
+        "starlette": "1.10.0",
+        "uvicorn": "0.54.0"
+      },
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "04b8aa3f-ba5f-5670-8d8a-985f4d35f6d1",
+          "614e5c4f-e9d6-4397-80eb-1b75ce4ca0d7"
+        ],
+        "html_sha256": "f7ab4979d36e06b75ab2f6ce8dba49cffa0a812539f85a052e5ac289b3d7f1d8",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "04b8aa3f-ba5f-5670-8d8a-985f4d35f6d1",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1474,
+        "payload_sha256": "f5d1422d4d93a6d16bd3b0b4669bad729fa3a7d69df91004fa4b4ef3b37d6cba",
+        "wheel_sha256": "dd84a2ac7eecbee6185e3804e7b6bf005a95ea869fb4cb6cda257b5f2f0234a6",
+        "installed_member_count": 1478
+      }
+    }
+  }
+}

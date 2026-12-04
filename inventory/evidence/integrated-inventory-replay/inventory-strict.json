@@ -1,0 +1,1180 @@
+{
+  "matrix_sha256": "034e91b1c13f0c7165d68bd04c110f9dfb552cec888ea34142b6f476069cdda9",
+  "baseline_git_files": {
+    "core": 2649,
+    "community": 2689
+  },
+  "source_inventory_counts": {
+    "architecture": 1234,
+    "domain": 4327,
+    "files": 5338,
+    "frontend_test_files": 330,
+    "gate_candidates": 1166,
+    "resource_candidates": 407,
+    "test_baseline": 14763
+  },
+  "derived_inventories": {
+    "rest_application_registrations": 425,
+    "rest_framework_registrations": [
+      "GET:/docs",
+      "GET:/docs/oauth2-redirect",
+      "GET:/openapi.json",
+      "GET:/redoc",
+      "HEAD:/docs",
+      "HEAD:/docs/oauth2-redirect",
+      "HEAD:/openapi.json",
+      "HEAD:/redoc"
+    ],
+    "rest_framework_http_replays": 8,
+    "rest_analytics_http_replay": {
+      "read_operations": 30,
+      "read_cases": 38,
+      "matched_read_cases": 34,
+      "controlled_kg_read_cases": 30,
+      "linked_operations": 32
+    },
+    "analytics_file_review": {
+      "reviewed_files": 5,
+      "retained_route_bindings": 31,
+      "agent_metrics": 11,
+      "frontend_tests": 114
+    },
+    "storage_migration_chain": {
+      "formats": 7,
+      "tagged_steps": 3,
+      "lite_steps": 6,
+      "rejected_writes": 6,
+      "linked_source_files": 8
+    },
+    "sqlite_schema_objects": {
+      "by_disposition": {
+        "KEEP": {
+          "index": 300,
+          "table": 168,
+          "trigger": 575
+        },
+        "MODIFY": {
+          "index": 5,
+          "table": 4,
+          "trigger": 6
+        }
+      },
+      "database_captures": 8,
+      "rows": 1058
+    },
+    "grafx_schema_objects": {
+      "rows": 123,
+      "by_scope": {
+        "board": {
+          "embedding_space": 11,
+          "node": 12,
+          "rel": 85
+        },
+        "global_discovery": {
+          "embedding_space": 4,
+          "node": 4,
+          "rel": 7
+        }
+      },
+      "catalogs_checked": 11
+    },
+    "rest_stage_knowledge_qa_replay": {
+      "operations": 15,
+      "cases": 72,
+      "restart_reads_per_edition": 18
+    },
+    "rest_stage_qa_mutation_history": {
+      "operations": 22,
+      "matched_cases": 71,
+      "authorized_r02_cases": 3,
+      "restart_reads_per_edition": 17,
+      "source_passes": 9
+    },
+    "rest_story_intake": {
+      "operations": 15,
+      "cases": 70,
+      "newly_qualified_operations": 10,
+      "restart_reads_per_edition": 9,
+      "source_passes": 85
+    },
+    "rest_installed_regressions_and_presets": {
+      "installed_operations": 25,
+      "paired_preset_operations": 8,
+      "paired_preset_cases": 33,
+      "newly_qualified_operations": 33,
+      "remaining_contract_only_operations": 124,
+      "installed_tests_passed": 312
+    },
+    "spec_preset_manifest": {
+      "corrected_manifests": 2,
+      "observed_rest_operations": 3,
+      "openapi_operations": 463,
+      "newly_qualified_operations": 1,
+      "remaining_contract_only_operations": 123
+    },
+    "card_spec_native_rest_replay": {
+      "paired_operations": 17,
+      "paired_cases": 55,
+      "restart_reads_per_edition": 11,
+      "linked_operations": 23,
+      "newly_qualified_operations": 20,
+      "remaining_contract_only_operations": 103,
+      "installed_test_passes": 102
+    },
+    "agent_board_admin_rest_replay": {
+      "paired_cases": 50,
+      "newly_qualified_operations": 16,
+      "remaining_contract_only_operations": 87,
+      "cold_board_delete_regressions": 1,
+      "installed_test_passes": 65
+    },
+    "cold_board_delete_fix": {
+      "paired_delete_cases": 3,
+      "installed_test_passes": 45,
+      "newly_qualified_operations": 1,
+      "remaining_contract_only_operations": 1
+    },
+    "catalog_gate_rest_replay": {
+      "paired_cases": 56,
+      "newly_qualified_operations": 22,
+      "remaining_contract_only_operations": 1,
+      "installed_test_passes": 95
+    },
+    "lineage_discovery_exploration_rest_replay": {
+      "paired_cases": 58,
+      "newly_qualified_operations": 12,
+      "remaining_contract_only_operations": 1,
+      "installed_test_passes": 67
+    },
+    "stage_validation_rest_replay": {
+      "paired_cases": 67,
+      "newly_qualified_operations": 18,
+      "remaining_contract_only_operations": 1,
+      "installed_test_passes": 186
+    },
+    "planning_authoring_rest_replay": {
+      "paired_cases": 45,
+      "newly_qualified_operations": 11,
+      "remaining_contract_only_operations": 1,
+      "installed_test_passes": 76
+    },
+    "code_traceability_rest_replay": {
+      "newly_qualified_operations": 7,
+      "paired_rest_cases": 21,
+      "stable_reads_after_restart_per_edition": 5,
+      "installed_test_passes": 111,
+      "remaining_contract_only_operations": 1
+    },
+    "receipt_content_paired_restart": {
+      "editions": 2,
+      "processes": 6,
+      "policy_refusals_after_restart": 6,
+      "same_receipt_supersession_refusals": 2,
+      "admitted_after_restoring": 6,
+      "matched_history": true
+    },
+    "target_execution_credential_replay": {
+      "stock_rest_denials_per_edition": 6,
+      "tagged_mcp_persisted_receipts": 1,
+      "lite_public_mcp_tool_removed": true,
+      "retained_lite_handler_fixture_tests": 2,
+      "stock_rest_positive_replay": false
+    },
+    "target_receipt_rest": {
+      "credential_cases": 20,
+      "installed_tests": 48,
+      "operations_replayed_after_restart": 2,
+      "remaining_contract_only_operations": 1
+    },
+    "cognitive_rest_replay": {
+      "newly_qualified_operations": 4,
+      "paired_cases": 28,
+      "stable_reads_after_restart_per_edition": 7,
+      "installed_test_passes": 48,
+      "remaining_contract_only_operations": 1
+    },
+    "cognitive_inventory_replay": {
+      "newly_qualified_operations": 1,
+      "paired_cases": 10,
+      "stable_reads_after_restart_per_edition": 10,
+      "materialized_control_http_status": 503,
+      "current_materialized_diagnostic": {
+        "paired_graph_reads": 22,
+        "inventory_http_status": 503,
+        "reason": "graph_health_deadline_exceeded",
+        "global_reader_admission": {
+          "lite_trace": "before_grafx_lease",
+          "paired_warm_checks": 4,
+          "native_global_search_http_status": 200
+        }
+      },
+      "remaining_contract_only_operations": 1
+    },
+    "semantic_exceptions_rest_replay": {
+      "newly_qualified_operations": 4,
+      "paired_cases": 20,
+      "stable_reads_after_restart_per_edition": 10,
+      "installed_test_passes": 47,
+      "unqualified_faults": 3,
+      "remaining_contract_only_operations": 1
+    },
+    "human_delivery_rebase_rest_replay": {
+      "newly_qualified_operations": 2,
+      "paired_cases": 14,
+      "stable_reads_after_restart_per_edition": 4,
+      "installed_test_passes": 26,
+      "apply_http_status": 500,
+      "remaining_contract_only_operations": 1
+    },
+    "rest_board_stage_pagination": {
+      "operations": 8,
+      "cases": 59,
+      "restart_reads_per_edition": 13
+    },
+    "kg_worker_recovery": {
+      "verified_source_files": 8,
+      "linked_inventory_entries": 17,
+      "source_regression_cases": 57
+    },
+    "kg_health_parity": {
+      "focused_passes": 13,
+      "historical_group_passes": 56,
+      "current_source_passes": 13,
+      "resolved_standard_node": "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears",
+      "preserved_declarations": 11
+    },
+    "traceability_policy_restart": {
+      "effects_after_restart": 3,
+      "policy_fields": 3,
+      "refinement_attestation_effects_after_restart": 2,
+      "task_start_policies_after_restart": 2,
+      "task_start_effects_after_restart": 4,
+      "receipt_content_writes_after_restart": 4
+    },
+    "critical_context_policy_restart": {
+      "gate_bindings": 2,
+      "source_tests": 19
+    },
+    "code_evidence_skip_restart": {
+      "planning_observations": 4,
+      "transition_trials": 2,
+      "source_tests": 12,
+      "frontend_tests": 3
+    },
+    "code_evidence_remediation": {
+      "rest_actions_executed": 2,
+      "mcp_tool_count": 19,
+      "source_tests": 42
+    },
+    "design_system_keyboard": {
+      "viewports": 2,
+      "form_paths": 4,
+      "linked_surfaces": 10,
+      "focused_tests": 73,
+      "served_assets": 79
+    },
+    "spec_validation_keyboard": {
+      "viewports": 2,
+      "linked_surfaces": 9,
+      "focused_tests": 30,
+      "served_assets": 79
+    },
+    "spec_cancellation_keyboard": {
+      "viewports": 2,
+      "focused_frontend_tests": 140,
+      "assets_verified": 79,
+      "api_operations": 463
+    },
+    "bug_learning_board_policy": {
+      "paired_cases": 5,
+      "lite_guide_matches": 5,
+      "restart_cases_per_edition": 3,
+      "a16_status": "PARTIAL"
+    },
+    "a16_gate_policy_coverage": {
+      "typed_paths_after_restart": 58,
+      "gate_contracts": 63,
+      "typed_gate_fields": 45,
+      "gate_fields_without_literal_service_mentions": [
+        "max_refinement_ambiguity",
+        "require_refinement_ambiguity_gate"
+      ],
+      "components_with_paired_policy_effects": 13,
+      "independent_ambiguity_controls": {
+        "boards": 2,
+        "refused_moves": 6,
+        "completed_moves": 4,
+        "restarts": 2
+      },
+      "task_validation_default_templates": {
+        "template_versions": 2,
+        "board_snapshots": 2,
+        "task_policies": 3,
+        "completed": 2,
+        "blocked": 1,
+        "restarts": 1
+      },
+      "task_validation_switch": {
+        "server_starts": 4,
+        "blocked_writes": 6,
+        "completed_tasks": 2
+      },
+      "scenario_board_policies": {
+        "saved_fields": 2,
+        "paired_decisions": 8,
+        "restarts_per_edition": 2
+      },
+      "impact_evidence_restart": {
+        "editions": 2,
+        "cases_per_edition": 6
+      },
+      "bug_regression_threshold": {
+        "lite_cases": 7,
+        "tagged_cases": 8,
+        "tagged_preview_move_disagreements": 6
+      },
+      "refinement_cognitive_closeout": {
+        "paired_cases": 5,
+        "decisions_after_restart_per_edition": 3,
+        "blocked_writes_per_edition": 4,
+        "completed_writes_per_edition": 1
+      },
+      "spec_cognitive_closeout": {
+        "paired_cases": 9,
+        "blocked_writes_per_edition": 7,
+        "completed_writes_per_edition": 2
+      },
+      "spec_coverage_closeout": {
+        "paired_decisions": 6,
+        "typed_diagnostics": 2,
+        "completed_per_edition": 2
+      },
+      "spec_delivery_policy_restart": {
+        "board_modes": 2,
+        "native_refusals": 2,
+        "native_completions": 2,
+        "restart_comparisons": 2
+      },
+      "spec_requirement_lint_editions": {
+        "paired_decisions": 10,
+        "restarts_per_edition": 2,
+        "historical_edition_refused": true
+      },
+      "spec_requirement_lint_board_controls": {
+        "paired_editions": 2,
+        "gate_setting": "require_spec_validation",
+        "stored_preference": "lint_languages"
+      },
+      "spec_missing_link_closeout": {
+        "paired_cases": 5,
+        "blocked_writes_per_edition": 4,
+        "completed_writes_per_edition": 1
+      },
+      "card_missing_link_closeout": {
+        "paired_cases": 5,
+        "blocked_writes_per_edition": 4,
+        "completed_writes_per_edition": 1
+      },
+      "code_attestor_admission": {
+        "native_replays_per_edition": 6,
+        "denied_by_allowlist_per_edition": 2,
+        "successful_reuses_per_edition": 4,
+        "stored_requests_per_board": 1,
+        "stored_receipts_per_board": 1
+      },
+      "card_target_receipt_policy": {
+        "paired_previews_per_edition": 6,
+        "denied_starts_per_edition": 2,
+        "allowed_starts_per_edition": 2,
+        "mcp_preview_matches": 2,
+        "invalid_board_edit_status": 422
+      },
+      "card_observed_state_policy": {
+        "editions": 2,
+        "restarts_per_edition": 2,
+        "starts_per_edition": 3
+      },
+      "refinement_receipt_policy": {
+        "independent_controls": 3,
+        "restarts": 2,
+        "recovered_completions": 3
+      },
+      "refinement_receipt_modes": {
+        "receipt_content_and_mode": 2,
+        "refinement_gate_fields": 6,
+        "restarts": 2
+      },
+      "spec_disposition_policy": {
+        "board_controls": 2,
+        "decisions_after_restart": 3,
+        "restarts": 2
+      },
+      "card_overlap_policy": {
+        "decisions_after_restart": 4,
+        "blocked_writes": 2,
+        "starts_after_peer_pause": 1
+      },
+      "card_execution_receipt_policy": {
+        "previews_per_edition": 6,
+        "blocked_completions_per_edition": 2,
+        "completed_tasks_per_edition": 2,
+        "mcp_previews_matched": 6,
+        "execution_records_per_edited_board": 1
+      },
+      "card_cognitive_readiness": {
+        "blocked_moves_per_edition": 2,
+        "completed_moves_per_edition": 5,
+        "mcp_previews_matched": 7
+      },
+      "board_settings_frontend_tests": 137
+    },
+    "added_rest_replay": {
+      "qualified_lite_operations": 11,
+      "live_cli_operations": 8,
+      "current_wheel_integration_operations": 3,
+      "http_cases": 26,
+      "stable_readbacks": 7,
+      "remaining_contract_only_lite_operations": 0
+    },
+    "entity_export_browser": {
+      "tagged_ui_bindings": 7,
+      "retained_launcher_bindings": 5,
+      "paired_browser_cases": 4,
+      "verified_downloads": 8,
+      "focused_tests": 21
+    },
+    "design_system_gate_restart": {
+      "paired_cases": 9,
+      "restart_cases_per_edition": 6,
+      "blocked_writes_per_edition": 4,
+      "advisory_audit_rows_per_edition": 1
+    },
+    "board_settings_help_keyboard": {
+      "tested_editions": 2,
+      "viewports_per_edition": 2,
+      "lite_checkpoint_passes_per_viewport": 33,
+      "tagged_missing_checkpoints_per_viewport": 13,
+      "frontend_test_passes": 72,
+      "a62_status": "PARTIAL"
+    },
+    "receipt_revocation_keyboard": {
+      "paired_viewports": 2,
+      "inherited_focus_failures_per_viewport": 2,
+      "preserved_file_and_declarations": 5,
+      "decision": "UNDECIDED_BLOCKING"
+    },
+    "rest_openapi_operations": 424,
+    "rest_excluded_application_operations": [
+      "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
+    ],
+    "installed_rest_wire_contracts": {
+      "baseline": 424,
+      "candidate": 463,
+      "retained": 424,
+      "wire_equal": 390,
+      "wire_changed": 34
+    },
+    "requirement_lint_rest_admission": {
+      "routes": 4,
+      "editions": 2,
+      "review_admission_authority": "M04"
+    },
+    "spec_validation_cycle_review": {
+      "paired_projections": 10,
+      "review_cases": 4,
+      "authority": "M04"
+    },
+    "rest_handler_bindings": {
+      "registrations": 425,
+      "source_modules": 46,
+      "local_helpers": 176,
+      "decorator": 410,
+      "factory": 15,
+      "registrations_with_inline_http_exception_statuses": 221,
+      "registrations_with_project_calls": 421
+    },
+    "mcp_tools": 290,
+    "mcp_resources": 54,
+    "ui_declarations": 3762,
+    "gate_contract_and_setting_rows": 121,
+    "ui_navigation": {
+      "spa_routes": 4,
+      "sdlc_tabs": 5,
+      "ui_inventory_rows": 18,
+      "tagged_source_files": 17,
+      "browser_scenarios": 32,
+      "extractor_replayed": true,
+      "inherited_close_behavior": "UNDECIDED_BLOCKING"
+    },
+    "frontend_inventory_replay": {
+      "modules": 772,
+      "artifacts": {
+        "ui_components.csv": 3762,
+        "frontend_tests.csv": 2614,
+        "frontend_api_calls.csv": 302,
+        "frontend-api-reference-candidates.json": 25,
+        "frontend-api-by-module.json": 725
+      },
+      "omission_controls": 3
+    },
+    "gate_source_references": {
+      "normalized_contracts": 63,
+      "declaration_anchors": 229,
+      "module_anchors": 18,
+      "board_settings": 58,
+      "board_settings_with_lexical_lookup": 52,
+      "board_setting_service_mentions": 1813,
+      "board_setting_test_mentions": 2781,
+      "gate_candidates": 1166,
+      "gate_candidates_with_direct_anchors": 46,
+      "candidate_bindings": {
+        "candidates": 1166,
+        "with_gate_contract": 46,
+        "with_rest_routes": 30,
+        "with_mcp_tools": 13,
+        "with_class_owner": 847,
+        "without_direct_links": 1077
+      },
+      "candidate_call_paths": {
+        "previously_without_direct_binding_or_module_review": 885,
+        "added": 185,
+        "with_call_path": 94,
+        "structural_roles": {
+          "protocol_method": 80,
+          "pydantic_validator": 11
+        },
+        "remaining": 700
+      },
+      "governance_gate_review": {
+        "previously_without_direct_binding_or_review": 700,
+        "modules": 45,
+        "declarations": 147,
+        "remaining": 553,
+        "comparisons": {
+          "changed_declaration": 23,
+          "missing_declaration": 2,
+          "unchanged_declaration": 122
+        },
+        "with_port_declaration": 33,
+        "passing_tests": 153
+      },
+      "validation_gate_review": {
+        "previously_without_direct_binding_or_review": 553,
+        "modules": 22,
+        "declarations": 108,
+        "changes": 5,
+        "remaining": 445,
+        "passing_tests": 418,
+        "permission_cases_per_environment": 5
+      },
+      "evidence_gate_review": {
+        "previously_without_direct_binding_or_review": 445,
+        "modules": 13,
+        "declarations": 78,
+        "changes": 1,
+        "remaining": 367,
+        "passing_tests": 237,
+        "provider_cases_per_environment": 5
+      },
+      "projection_gate_review": {
+        "previously_without_direct_binding_or_review": 367,
+        "modules": 13,
+        "declarations": 63,
+        "changes": 1,
+        "remaining": 304,
+        "passing_tests": 112,
+        "reused_worker_tests": 46,
+        "scope_cases_per_environment": 5
+      },
+      "kg_recovery_gate_review": {
+        "previously_without_direct_binding_or_review": 304,
+        "modules": 22,
+        "declarations": 74,
+        "relocation_only_modules": 20,
+        "remaining": 230,
+        "passing_tests": 251
+      },
+      "final_candidate_review": {
+        "total": 1166,
+        "direct_bindings": 89,
+        "prior_reviews": 847,
+        "final_review": 230,
+        "final_review_modules": 96,
+        "relocated_declarations": 226,
+        "authorized_changes": 4,
+        "passing_tests": 58
+      },
+      "resource_gate_review": {
+        "modules": 3,
+        "declarations": 105,
+        "without_direct_binding": 94,
+        "passing_tests": 64
+      },
+      "delivery_readiness_review": {
+        "modules": 7,
+        "declarations": 98,
+        "modified_declarations": 6,
+        "without_direct_binding": 98,
+        "passing_tests": 254
+      },
+      "direct_test_execution": {
+        "contracts_with_exact_pytest_selectors": 63,
+        "contracts_without_exact_pytest_selectors": 0,
+        "selectors": 74,
+        "passing_variants": 213,
+        "architecture_first_start_passing_variants": 3,
+        "planning_contracts_with_exact_variants": 14,
+        "planning_passing_variants": 110,
+        "sdlc_contracts_with_exact_selectors": 18,
+        "test_selectors_with_unchanged_file": 74
+      }
+    },
+    "normalized_gate_contracts": 9,
+    "spec_planning_gate_components": 17,
+    "sdlc_transition_gate_contracts": 18,
+    "operational_gate_contracts": 17,
+    "operational_gate_declarations": 55,
+    "sdlc_transition_counts": {
+      "retained": 78,
+      "added": 6,
+      "total": 84
+    },
+    "ui_baseline_capture_bindings": 130,
+    "ui_baseline_capture_files": 383,
+    "ui_baseline_additional_capture_bindings": 551,
+    "rendered_baseline": {
+      "populated_pairs": 48,
+      "rendered_declarations": 19,
+      "code_evidence_pairs": 2,
+      "overview": {
+        "pairs": 84,
+        "identical_pairs": 40,
+        "rendered_declarations": 22,
+        "declaration_capture_links": 160
+      },
+      "kg_routes": {
+        "pairs": 6,
+        "identical_pairs": 4,
+        "rendered_declarations": 8
+      },
+      "dialogs_and_analytics": {
+        "pairs": 14,
+        "identical_pairs": 10,
+        "rendered_declarations": 7,
+        "archived_bindings": 2
+      },
+      "standalone_editors": {
+        "captures": 8,
+        "identical_kanban_pairs": 0,
+        "standalone_share_controls": 0,
+        "permission_component_tests": 28
+      },
+      "spec_dialogs": {
+        "pairs": 6,
+        "rendered_declarations": 3,
+        "settled_validation_pairs": 2
+      },
+      "terms_and_guideline_configuration": {
+        "pairs": 6,
+        "terms_states": 2,
+        "guideline_viewports": 2
+      },
+      "node_detail": {
+        "pairs": 4,
+        "viewports": 2,
+        "resolved_source_pairs": 2
+      },
+      "spec_verification_editors": {
+        "pairs": 4,
+        "identical_decision_pairs": 2,
+        "retained_editors": 2
+      },
+      "metrics_panel": {
+        "pairs": 4,
+        "identical_pairs": 0,
+        "rendered_declarations": 1
+      }
+    },
+    "ui_report_links": 170,
+    "ui_report_screenshots": 991,
+    "stage_creation_visual_pair": {
+      "paired_forms": 5,
+      "viewports": 2,
+      "image_pairs": 10,
+      "identical_pairs": 7,
+      "identical_form_crops": 7,
+      "identical_form_interiors": 10
+    },
+    "story_form_accessibility": {
+      "viewports": 2,
+      "named_controls": 8,
+      "stories_read_back": 2,
+      "focused_tests": 19,
+      "served_assets": 79
+    },
+    "current_generated_frontend": {
+      "tagged_files": 79,
+      "wheel_frontend_files": 80,
+      "served_files": 79,
+      "renamed_generated_assets": 30,
+      "refreshed_file_reviews": 32
+    },
+    "product_file_authority": {
+      "tracked_product_files": 2277,
+      "tagged_destinations": 2106,
+      "explicit_additions": 91,
+      "generated_frontend_files": 80,
+      "additions_by_directory": {
+        "frontend": 27,
+        "src/core": 14,
+        "src/pulse_lite": 50
+      }
+    },
+    "task_threshold_labels": {
+      "named_thresholds": 3,
+      "installed_forms": 2,
+      "focused_tests": 87,
+      "identical_nonfrontend_members": 1409,
+      "release": {
+        "full_frontend_passed": 3191,
+        "full_frontend_files": 309,
+        "frontend_timeouts_rechecked": 2,
+        "backup_source_files": 1789,
+        "tools": 19,
+        "resources": 8
+      }
+    },
+    "excalidraw_import_keyboard": {
+      "viewports": 2,
+      "restart_readbacks": 2,
+      "focused_tests": 38,
+      "served_assets": 79
+    },
+    "relational_models": 168,
+    "relational_tables": 168,
+    "relational_columns": 2250,
+    "relational_foreign_keys": 276,
+    "relational_relationships": 87,
+    "relational_sqlite_objects": 1043,
+    "domain_enums": {
+      "class_declarations": 368,
+      "factory_declarations": 2,
+      "preserved": 369,
+      "approved_rest_audit_addition": 1
+    },
+    "domain_pydantic": {
+      "class_declarations": 813,
+      "factory_declarations": 15,
+      "unchanged": 811,
+      "modify": 16,
+      "remove": 1
+    },
+    "domain_dataclasses": {
+      "class_declarations": 1726,
+      "unchanged_declaration": 360,
+      "unchanged_file": 1355,
+      "modified": 11,
+      "regression_cases": 377
+    },
+    "domain_typing_contracts": {
+      "declarations": 324,
+      "kinds": {
+        "protocol": 280,
+        "type_alias": 31,
+        "typed_dict": 12,
+        "named_tuple": 1
+      },
+      "unchanged": 322,
+      "modified": 2,
+      "source_regression_cases": 50
+    },
+    "addendum_rows": 15,
+    "lite_additions": 181
+  },
+  "matrix_rows": 33587,
+  "change_matrix_replay": {
+    "classifications_verified": 33587,
+    "rest_inventory_classifications_verified": 433,
+    "ui_inventory_classifications_verified": 3762,
+    "domain_inventory_classifications_verified": 4327
+  },
+  "matrix_dispositions": {
+    "KEEP": 28874,
+    "MODIFY": 4709,
+    "REMOVE": 4
+  },
+  "rows_with_evidence_links": {
+    "KEEP": 28874,
+    "MODIFY": 4709,
+    "REMOVE": 4
+  },
+  "pinned_source_results": {
+    "qualified_files_by_kind": {
+      "identical": 2158,
+      "recorded_namespace_rewrite": 2360
+    },
+    "linked_surfaces_by_inventory": {
+      "architecture": 1034,
+      "domain": 2955,
+      "files": 4518,
+      "gate_candidates": 685,
+      "resource_candidates": 316,
+      "ui_components": 2475
+    }
+  },
+  "pinned_declaration_results": {
+    "outcomes": {
+      "unchanged_declaration": 1741,
+      "changed_declaration": 108,
+      "missing_declaration": 4
+    },
+    "linked_declarations": 1741,
+    "domain_classifications": {
+      "assignment": {
+        "KEEP": 202,
+        "MODIFY": 2
+      },
+      "class": {
+        "MODIFY": 7,
+        "KEEP": 419
+      },
+      "dataclass": {
+        "KEEP": 1715,
+        "MODIFY": 11
+      },
+      "enum": {
+        "KEEP": 367,
+        "MODIFY": 1
+      },
+      "enum_factory": {
+        "KEEP": 2
+      },
+      "function": {
+        "KEEP": 435,
+        "MODIFY": 14
+      },
+      "named_tuple": {
+        "KEEP": 1
+      },
+      "protocol": {
+        "KEEP": 278,
+        "MODIFY": 2
+      },
+      "pydantic_factory": {
+        "KEEP": 15
+      },
+      "pydantic_model": {
+        "KEEP": 796,
+        "MODIFY": 16,
+        "REMOVE": 1
+      },
+      "type_alias": {
+        "KEEP": 31
+      },
+      "typed_dict": {
+        "KEEP": 12
+      }
+    },
+    "domain_source_outcomes": {
+      "assignment": {
+        "unchanged_declaration": 52,
+        "qualified_whole_file": 150,
+        "changed_declaration": 1,
+        "missing_declaration": 1
+      },
+      "class": {
+        "changed_declaration": 7,
+        "unchanged_declaration": 210,
+        "qualified_whole_file": 209
+      },
+      "dataclass": {
+        "unchanged_declaration": 360,
+        "qualified_whole_file": 1355,
+        "changed_declaration": 11
+      },
+      "enum": {
+        "qualified_whole_file": 279,
+        "unchanged_declaration": 88,
+        "changed_declaration": 1
+      },
+      "enum_factory": {
+        "unchanged_declaration": 2
+      },
+      "function": {
+        "qualified_whole_file": 308,
+        "unchanged_declaration": 128,
+        "changed_declaration": 13
+      },
+      "named_tuple": {
+        "qualified_whole_file": 1
+      },
+      "protocol": {
+        "qualified_whole_file": 268,
+        "unchanged_declaration": 10,
+        "changed_declaration": 2
+      },
+      "pydantic_factory": {
+        "unchanged_declaration": 15
+      },
+      "pydantic_model": {
+        "qualified_whole_file": 359,
+        "unchanged_declaration": 437,
+        "changed_declaration": 16,
+        "missing_declaration": 1
+      },
+      "type_alias": {
+        "qualified_whole_file": 14,
+        "unchanged_declaration": 17
+      },
+      "typed_dict": {
+        "qualified_whole_file": 12
+      }
+    },
+    "keep_deltas_requiring_semantic_review": 0
+  },
+  "current_declaration_reviews": {
+    "reviewed_declarations": 69,
+    "by_outcome": {
+      "matches_later_review": 5,
+      "same_reviewed_declaration": 64
+    },
+    "installed_regressions": 40
+  },
+  "pinned_ui_declaration_sources": {
+    "checked_files": 88,
+    "checked_declarations": 1005,
+    "checked_modules": 12
+  },
+  "reviewed_ui_declaration_absences": 22,
+  "packaged_diagram_resources": {
+    "linked_modules": 27,
+    "served_manifest_entries": {
+      "baseline": 78,
+      "lite": 79
+    },
+    "current_bundle_git_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce"
+  },
+  "installed_wheel_preservation": {
+    "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+    "terminal_checks": 8
+  },
+  "current_release_delta": {
+    "frontend_passes": 3184,
+    "frontend_files": 309,
+    "identical_backend_members": 1407,
+    "authorized_changed_frontend_files": 6,
+    "openapi_operations": 463,
+    "guides_checked": 8
+  },
+  "release_config": {
+    "direct_runtime_requirements_retained": 24,
+    "reviewed_files": 5,
+    "packages": {
+      "core": 7,
+      "community": 145,
+      "lite": 146
+    },
+    "additions": [
+      "mini-racer"
+    ],
+    "compose_isolation": {
+      "reviewed_files": 5,
+      "resolved_compose_profiles": 5,
+      "installed_wheel_boots": 2,
+      "sqlite_tables": 172,
+      "build_script_paths": 2
+    }
+  },
+  "installed_release_qualification": {
+    "baseline_files": 5338,
+    "checked_ui_declarations": 1005,
+    "served_assets": 79,
+    "diagram_modules": 27,
+    "frontend_files": 309,
+    "frontend_passes": 3185,
+    "native_auth_tests": 48,
+    "rest_registered": 464,
+    "rest_baseline_openapi": 424,
+    "rest_current_openapi": 463,
+    "rest_wire_changes": 34,
+    "rest_authorized_additions": 39,
+    "rest_removed": 0,
+    "mcp_catalog_entries": 290,
+    "mcp_public_tools": 19,
+    "mcp_public_guides": 8,
+    "sqlite_baseline_objects": 1043,
+    "sqlite_current_objects": 1058,
+    "sqlite_removed_or_changed_objects": 0
+  },
+  "lineage_wheel_release": {
+    "baseline_files": 5338,
+    "checked_ui_declarations": 1005,
+    "served_assets": 79,
+    "diagram_modules": 27,
+    "frontend_files": 309,
+    "frontend_passes": 3186,
+    "native_auth_tests": 48,
+    "rest_registered": 464,
+    "rest_baseline_openapi": 424,
+    "rest_current_openapi": 463,
+    "rest_wire_changes": 34,
+    "rest_authorized_additions": 39,
+    "rest_removed": 0,
+    "mcp_catalog_entries": 290,
+    "mcp_public_tools": 19,
+    "mcp_public_guides": 8,
+    "sqlite_baseline_objects": 1043,
+    "sqlite_current_objects": 1058,
+    "sqlite_removed_or_changed_objects": 0,
+    "full_restore_passed": true
+  },
+  "current_installed_preservation": {
+    "served_frontend_assets": 79,
+    "frontend_test_passes": 3191,
+    "retained_rest_operations": 424,
+    "changed_rest_operations": 34,
+    "added_rest_operations": 39,
+    "rest_registrations": 464,
+    "pinned_mcp_tool_mappings": 290,
+    "public_mcp_tools": 19,
+    "public_mcp_resources": 8,
+    "sqlite_tagged_objects": 1043,
+    "sqlite_lite_objects": 1058,
+    "restored_backup_files": 1789
+  },
+  "restored_graph_activation": {
+    "fresh_restore_cases": 4,
+    "controlled_writer_cases": 3,
+    "retry_contract_cases": 9,
+    "full_smoke_completed": true
+  },
+  "lineage_board_runtime": {
+    "editions": 2,
+    "typed_busy_per_first_copied_board": 4,
+    "fresh_first_attempt_ready": 2,
+    "successful_graph_reads_per_edition": 5,
+    "elapsed_control_ready_seconds": 22.725,
+    "fresh_restart_and_restore_verified": true
+  },
+  "frontend_rest_consumers": {
+    "tagged_routes": 260,
+    "lite_routes": 261,
+    "retained_consumers": 258,
+    "authorized_retired_editor_routes": 2,
+    "added_routes_with_consumers": 3,
+    "unmatched_methods_without_consumers_per_edition": 1,
+    "auxiliary_transport_sites_per_edition": 35,
+    "auxiliary_routes_per_edition": 65,
+    "frontend_routes_tagged": 323,
+    "frontend_routes_lite": 324,
+    "ui_declarations_tagged": 152,
+    "ui_declarations_lite": 153,
+    "ui_rest_sites_tagged": 518,
+    "ui_rest_sites_lite": 514,
+    "ui_declarations_with_changed_rest_operations": 3
+  },
+  "installed_agent_guidance": {
+    "identical_backend_members": 1405,
+    "frontend_passes": 45,
+    "browser_runs": 4,
+    "served_assets": 79
+  },
+  "submission_guide_clipboard": {
+    "identical_backend_members": 1405,
+    "frontend_passes": 46,
+    "browser_runs": 4,
+    "served_assets": 79
+  },
+  "lineage_keyboard": {
+    "browser_views": 6,
+    "focused_passed": 37,
+    "served_asset_count": 79,
+    "original_stores_used": false
+  },
+  "lineage_node_keyboard": {
+    "browser_views": 2,
+    "focused_passed": 31,
+    "frontend_passed": 3188,
+    "served_asset_count": 79
+  },
+  "distinct_evidence_paths": 433,
+  "addendum_evidence": {
+    "linked_rows": 15,
+    "distinct_reports": 26
+  },
+  "board_settings_persistence_evidence": 58,
+  "retained_pytest_observations": {
+    "recorded_declarations": 14651,
+    "linked_declarations": 13189
+  },
+  "retained_pytest_rechecks": {
+    "recorded_declarations": 2058,
+    "linked_declarations": 2051,
+    "superseded_observations": 87
+  },
+  "current_pytest_source_evidence": {
+    "by_edition": {
+      "community": {
+        "no_all_passing_observation": 40,
+        "no_observation_in_retained_indexes": 81,
+        "passing_observation_at_current_test_blob": 4446
+      },
+      "core": {
+        "no_all_passing_observation": 237,
+        "no_observation_in_retained_indexes": 19,
+        "passing_authorized_replacement_at_current_test_blob": 1,
+        "passing_observation_at_current_test_blob": 9939
+      }
+    },
+    "current_test_blobs_sha256": "f149d05b7499581d6ccfb12a2cbbc910f80905b9cd0bea4bf9cab14bb6ce39de",
+    "paths_with_passing_observations_only_at_older_test_blobs": 0,
+    "scope": "Compare retained Pytest observation files with the candidate test blobs. Frozen standard, opt-in, standalone and application runtime qualification have separate reports."
+  },
+  "historical_failure_replay_source_evidence": {
+    "archive": "inventory/r5-current-historical-failure-replay.json",
+    "archive_checkout": "d74155d449cec2528d6db8db077bbc7c64069dfb",
+    "archive_declaration_outcomes": {
+      "passed": 273,
+      "incomplete": 1,
+      "nonpassing": 1
+    },
+    "archive_runs": 18,
+    "exact_current_test_source_additional": {
+      "community": 39,
+      "core": 210
+    },
+    "exact_current_test_source_already_in_retained_indexes": {
+      "core": 1
+    },
+    "exact_older_replays_with_current_retained_recheck": [
+      "test_baseline:core:tests/test_kg_health.py#test_agent_instructions_documents_kg_health_subsection",
+      "test_baseline:core:tests/test_kg_health.py#test_cypher_templates_order_by_relevance_score_unchanged",
+      "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_agent_instructions_do_not_reference_legacy_list_tools",
+      "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_2411ba5b_real_core_has_no_new_credential_violations",
+      "test_baseline:core:tests/test_spec_planning_readiness.py#test_prevalidation_status_never_becomes_validated_from_green_components",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_spec_delete_mints_only_spec_takedown_without_sprint_lookup",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts1_spec_done_rolls_back_at_each_uow_phase",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts45_targeted_intent_crash_retry_is_order_independent",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts7_three_delete_uows_converge_independent_intents"
+    ],
+    "exact_older_replays_without_current_retained_recheck": [],
+    "scope": "Exact passing selectors with a passing archive classification. Authorized replacements, mixed archive verdicts and changes to application code have separate evidence."
+  },
+  "current_changed_test_replay": {
+    "files": 28,
+    "initial_standard_passes": 387,
+    "standard_passes_with_followups": 388,
+    "frozen_variants_retained": 347,
+    "resolved_standard_variants": 1,
+    "open_standard_variants": 0,
+    "installed_opt_in_passes": 1,
+    "linked_declarations": 224
+  },
+  "pinned_acceptance_methods": {
+    "observed": 58,
+    "passed": 58,
+    "installed_opt_in": 1
+  },
+  "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence."
+}

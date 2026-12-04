@@ -1,0 +1,425 @@
+{
+  "scope": "Open the Entity Export settings and structural preview on a disposable Story and Spec in both installed editions, at both widths. Download using the preview fingerprint and compare the source records after export and restart.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_runtime_payload_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "installation_evidence": "inventory/r5-current-rest-qualification-gaps.json",
+  "original_stores_used": false,
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "editions": {
+    "baseline": {
+      "browser_observations": {
+        "runs": [
+          {
+            "entity": "story",
+            "width": 1440,
+            "format": "markdown",
+            "scope": "current",
+            "modalNamed": true,
+            "focusEntered": true,
+            "tabWrap": true,
+            "previewKeyboard": true,
+            "previewTitle": true,
+            "sandboxed": null,
+            "downloadStatus": 200,
+            "filename": "story_Export-audit-Story_current.md",
+            "closesAfterDownload": true,
+            "restoredFocus": true,
+            "restoredParentModal": true
+          },
+          {
+            "entity": "spec",
+            "width": 1440,
+            "format": "html",
+            "scope": "current",
+            "modalNamed": true,
+            "focusEntered": true,
+            "tabWrap": true,
+            "previewKeyboard": true,
+            "previewTitle": true,
+            "sandboxed": true,
+            "downloadStatus": 200,
+            "filename": "spec_Export-audit-Spec_current.html",
+            "closesAfterDownload": true,
+            "restoredFocus": true,
+            "restoredParentModal": true
+          },
+          {
+            "entity": "story",
+            "width": 390,
+            "format": "markdown",
+            "scope": "current",
+            "modalNamed": true,
+            "focusEntered": true,
+            "tabWrap": true,
+            "previewKeyboard": true,
+            "previewTitle": true,
+            "sandboxed": null,
+            "downloadStatus": 200,
+            "filename": "story_Export-audit-Story_current.md",
+            "closesAfterDownload": true,
+            "restoredFocus": true,
+            "restoredParentModal": true
+          },
+          {
+            "entity": "spec",
+            "width": 390,
+            "format": "html",
+            "scope": "current",
+            "modalNamed": true,
+            "focusEntered": true,
+            "tabWrap": true,
+            "previewKeyboard": true,
+            "previewTitle": true,
+            "sandboxed": true,
+            "downloadStatus": 200,
+            "filename": "spec_Export-audit-Spec_current.html",
+            "closesAfterDownload": true,
+            "restoredFocus": true,
+            "restoredParentModal": true
+          }
+        ]
+      },
+      "screenshots": {
+        "settings-story-1440.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-1440.png",
+          "sha256": "0d99f0cccb17ebf6fb794d3fb75fe1ca57ed966a91611e7c7637a420a14f580b",
+          "width": 1440,
+          "height": 960
+        },
+        "preview-story-1440.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/baseline/preview-story-1440.png",
+          "sha256": "81e965c15f60df6e5a3e5418fce0f26186f877fa8ec4fa022bb8393751c64982",
+          "width": 1440,
+          "height": 960
+        },
+        "settings-spec-1440.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-spec-1440.png",
+          "sha256": "4a928893192b3d075774fb944b8bbc162e0191d025ef7db47b3c5d981a5ebccd",
+          "width": 1440,
+          "height": 960
+        },
+        "preview-spec-1440.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/baseline/preview-spec-1440.png",
+          "sha256": "4cef74a1d2c2bf91bc334b48cd4d76410f72e5f8bff60588a988b3a991c27bb3",
+          "width": 1440,
+          "height": 960
+        },
+        "settings-story-390.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-story-390.png",
+          "sha256": "a75c864252375c7fdcda0fdeeb5c548472f304085b1eddad5cc4dd614c91d4e1",
+          "width": 390,
+          "height": 844
+        },
+        "preview-story-390.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/baseline/preview-story-390.png",
+          "sha256": "930b221b29d9d3e0be22584cc7427974b0207ce2ae373107a8abe7e9fda9f0a3",
+          "width": 390,
+          "height": 844
+        },
+        "settings-spec-390.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/baseline/settings-spec-390.png",
+          "sha256": "af442bc24dc5a7d71f33f1123aae61ac678c0e86eb9a5a36b1348723205eb7bc",
+          "width": 390,
+          "height": 844
+        },
+        "preview-spec-390.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/baseline/preview-spec-390.png",
+          "sha256": "e19aa336b6545141cd4d542f6f7f4911f977ce8485667e07e8d464487d9b0989",
+          "width": 390,
+          "height": 844
+        }
+      },
+      "downloads": {
+        "report-story-1440.md": {
+          "path": "inventory/evidence/entity-export-viewport-pair/baseline/report-story-1440.md",
+          "sha256": "8a59b9fc6ead65688fd345789ad805cc3c7a379d91520630a67e15540e773e70"
+        },
+        "report-spec-1440.html": {
+          "path": "inventory/evidence/entity-export-viewport-pair/baseline/report-spec-1440.html",
+          "sha256": "c829b2d2ad747a87c6baaad6b8d18332aa3638ee6605f148d7688bdd1d6014d0"
+        },
+        "report-story-390.md": {
+          "path": "inventory/evidence/entity-export-viewport-pair/baseline/report-story-390.md",
+          "sha256": "837ee86a4c851ef3af625d96e19bd407c83ba0b450e2be9e6a7f89d37e72f2cf"
+        },
+        "report-spec-390.html": {
+          "path": "inventory/evidence/entity-export-viewport-pair/baseline/report-spec-390.html",
+          "sha256": "0eee6cb1b822d8904ea9be5c05e02f6e2731ce9a586fd5bee4ebd98bf59f9abb"
+        }
+      },
+      "artifacts": {
+        "browser.log": {
+          "path": "inventory/evidence/entity-export-viewport-pair/baseline/browser.log",
+          "sha256": "42b9054c84bc516f7433d057606e18a8bc4bd32706fdbbbcf20b847084921768"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/entity-export-viewport-pair/baseline/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/entity-export-viewport-pair/baseline/observed.json",
+          "sha256": "ca9944c0cb732d05d95ff30a6012b5d71eabe7bcab9cbf6d2490c7bde0a53f22"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/entity-export-viewport-pair/baseline/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "lite": {
+      "browser_observations": {
+        "runs": [
+          {
+            "entity": "story",
+            "width": 1440,
+            "format": "markdown",
+            "scope": "current",
+            "modalNamed": true,
+            "focusEntered": true,
+            "tabWrap": true,
+            "previewKeyboard": true,
+            "previewTitle": true,
+            "sandboxed": null,
+            "downloadStatus": 200,
+            "filename": "story_Export-audit-Story_current.md",
+            "closesAfterDownload": true,
+            "restoredFocus": true,
+            "restoredParentModal": true
+          },
+          {
+            "entity": "spec",
+            "width": 1440,
+            "format": "html",
+            "scope": "current",
+            "modalNamed": true,
+            "focusEntered": true,
+            "tabWrap": true,
+            "previewKeyboard": true,
+            "previewTitle": true,
+            "sandboxed": true,
+            "downloadStatus": 200,
+            "filename": "spec_Export-audit-Spec_current.html",
+            "closesAfterDownload": true,
+            "restoredFocus": true,
+            "restoredParentModal": true
+          },
+          {
+            "entity": "story",
+            "width": 390,
+            "format": "markdown",
+            "scope": "current",
+            "modalNamed": true,
+            "focusEntered": true,
+            "tabWrap": true,
+            "previewKeyboard": true,
+            "previewTitle": true,
+            "sandboxed": null,
+            "downloadStatus": 200,
+            "filename": "story_Export-audit-Story_current.md",
+            "closesAfterDownload": true,
+            "restoredFocus": true,
+            "restoredParentModal": true
+          },
+          {
+            "entity": "spec",
+            "width": 390,
+            "format": "html",
+            "scope": "current",
+            "modalNamed": true,
+            "focusEntered": true,
+            "tabWrap": true,
+            "previewKeyboard": true,
+            "previewTitle": true,
+            "sandboxed": true,
+            "downloadStatus": 200,
+            "filename": "spec_Export-audit-Spec_current.html",
+            "closesAfterDownload": true,
+            "restoredFocus": true,
+            "restoredParentModal": true
+          }
+        ]
+      },
+      "screenshots": {
+        "settings-story-1440.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/lite/settings-story-1440.png",
+          "sha256": "fabbf268bc4c18370efb15618deaf84c222c84b1cb03c642aa3bb78e8ae7671b",
+          "width": 1440,
+          "height": 960
+        },
+        "preview-story-1440.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/lite/preview-story-1440.png",
+          "sha256": "9cc604ca4c540baf8ea4d018ac098aef64c7d85c8b1297107567db7c26af935e",
+          "width": 1440,
+          "height": 960
+        },
+        "settings-spec-1440.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/lite/settings-spec-1440.png",
+          "sha256": "ee306f3b124a36e64b065dbdf1aa94ff60dc8b81ec9a120e03bd9e8247238df0",
+          "width": 1440,
+          "height": 960
+        },
+        "preview-spec-1440.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/lite/preview-spec-1440.png",
+          "sha256": "4cef74a1d2c2bf91bc334b48cd4d76410f72e5f8bff60588a988b3a991c27bb3",
+          "width": 1440,
+          "height": 960
+        },
+        "settings-story-390.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/lite/settings-story-390.png",
+          "sha256": "a75c864252375c7fdcda0fdeeb5c548472f304085b1eddad5cc4dd614c91d4e1",
+          "width": 390,
+          "height": 844
+        },
+        "preview-story-390.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/lite/preview-story-390.png",
+          "sha256": "930b221b29d9d3e0be22584cc7427974b0207ce2ae373107a8abe7e9fda9f0a3",
+          "width": 390,
+          "height": 844
+        },
+        "settings-spec-390.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/lite/settings-spec-390.png",
+          "sha256": "29e80d8a7056e599becc56572878b5bdd785a2e82ea69d86ff75d5faecbaa13d",
+          "width": 390,
+          "height": 844
+        },
+        "preview-spec-390.png": {
+          "path": "output/playwright/r5-entity-export-viewport-pair/lite/preview-spec-390.png",
+          "sha256": "6efb542f4c2f480df37d33bee45440fd311ab69c13785a3cf10f8cbaa250c787",
+          "width": 390,
+          "height": 844
+        }
+      },
+      "downloads": {
+        "report-story-1440.md": {
+          "path": "inventory/evidence/entity-export-viewport-pair/lite/report-story-1440.md",
+          "sha256": "0a55a5fcb8d3e5c187e21ffbad2a043c794106c226977d612d699002d755ff53"
+        },
+        "report-spec-1440.html": {
+          "path": "inventory/evidence/entity-export-viewport-pair/lite/report-spec-1440.html",
+          "sha256": "58732c09aee29b0da1db276fd0727ce421289af59f3bebbf746a80e5ee427f2a"
+        },
+        "report-story-390.md": {
+          "path": "inventory/evidence/entity-export-viewport-pair/lite/report-story-390.md",
+          "sha256": "1726dd54f578e7cf8c2a9a68170020d200158d4f0d314315b31bb7248009580f"
+        },
+        "report-spec-390.html": {
+          "path": "inventory/evidence/entity-export-viewport-pair/lite/report-spec-390.html",
+          "sha256": "457a0ee73324bf5adbde407e2b4e344dc720235c0cf8ea7d60bb1dd3817ff3ab"
+        }
+      },
+      "artifacts": {
+        "browser.log": {
+          "path": "inventory/evidence/entity-export-viewport-pair/lite/browser.log",
+          "sha256": "49e66994f39e719ace6faacb230cc7d18e629f33e927d986620a669ab7391265"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/entity-export-viewport-pair/lite/browser.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "observed.json": {
+          "path": "inventory/evidence/entity-export-viewport-pair/lite/observed.json",
+          "sha256": "22d126b620c7d7ab9eb405a1a61ab2cafff707326591d55aa5e67e53f978f145"
+        }
+      },
+      "server_exit": {
+        "path": "inventory/evidence/entity-export-viewport-pair/lite/server.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "browser_driver": {
+    "path": "inventory/evidence/entity-export-replay/historical/browser.js",
+    "sha256": "eaaa87fcf8e47837012eab09613203ee031538c51ea94947d430cf2b914d2e87"
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/entity-export-viewport-pair/fixture.py",
+    "sha256": "bc5df933864e0c0a039b4205defcadf47be5dad862f9c1146d7f8027b2cc502a"
+  },
+  "visual_comparison": {
+    "metric": "Full-frame RGB comparison. Background Board and transient banners are included.",
+    "pairs": {
+      "settings-story-1440.png": {
+        "changed_pixels": 3250,
+        "total_pixels": 1382400
+      },
+      "preview-story-1440.png": {
+        "changed_pixels": 3250,
+        "total_pixels": 1382400
+      },
+      "settings-spec-1440.png": {
+        "changed_pixels": 1900,
+        "total_pixels": 1382400
+      },
+      "preview-spec-1440.png": {
+        "changed_pixels": 0,
+        "total_pixels": 1382400
+      },
+      "settings-story-390.png": {
+        "changed_pixels": 0,
+        "total_pixels": 329160
+      },
+      "preview-story-390.png": {
+        "changed_pixels": 0,
+        "total_pixels": 329160
+      },
+      "settings-spec-390.png": {
+        "changed_pixels": 16005,
+        "total_pixels": 329160
+      },
+      "preview-spec-390.png": {
+        "changed_pixels": 16132,
+        "total_pixels": 329160
+      }
+    },
+    "observations": {
+      "settings-spec-390.png": "A graph refresh banner temporarily covers the tagged dialog heading.",
+      "settings-story": "Used for the viewport inventory's representative Entity Export state."
+    }
+  },
+  "keyboard_dismissal": {
+    "scope": "Keyboard dismissal in the native dialog and focus delivery into the sandboxed Spec HTML preview.",
+    "browser_driver": {
+      "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/browser.js",
+      "sha256": "14fed8cf93d084efd022e48ec009e300ec693920661b7dcc6313c600401fc4c4"
+    },
+    "observations": {
+      "baseline": {
+        "browser": {
+          "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/baseline-browser.json",
+          "sha256": "2f42b014c4fab30c491ba1c30a285e72a4cc8dd7de8486673e2a36694a10d923"
+        },
+        "readbacks": {
+          "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/baseline-readbacks.json",
+          "sha256": "a8c9e177897bb1b433c1cc134f30d316475effeeae1b95587a21c12f0d1445c2"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-rest-gaps/baseline-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "browser": {
+          "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/lite-browser.json",
+          "sha256": "2f42b014c4fab30c491ba1c30a285e72a4cc8dd7de8486673e2a36694a10d923"
+        },
+        "readbacks": {
+          "path": "inventory/evidence/entity-export-viewport-pair/keyboard-dismissal/lite-readbacks.json",
+          "sha256": "03e0407b7610dc4c56dc647f53b288fbad6e666a52b7cbbf70f9878c4efcabe2"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-rest-gaps/lite-installed.json",
+          "sha256": "71d2f29ac91ea7cca838708efb9f3d4be1a48922089ae68c061f22b0dae0908d"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,707 @@
+"""MCP tool wrappers for the 7 consolidation primitives.
+
+Tools are registered via `register_kg_tools(mcp)` which is called from
+`server.py` after the Core command catalog is constructed. This avoids the
+circular import that would happen if `kg_tools` imported `mcp` at module load.
+
+Each tool:
+1. Resolves the authenticated agent (shared helper from server.py)
+2. Validates the request payload against the Pydantic schema
+3. Delegates to the corresponding primitive function
+4. Serializes the response (or error) as JSON string
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+from typing import Any
+
+from pydantic import ValidationError
+
+from core.application.use_cases.authorize_operation import (
+    AuthorizeOperationCommand,
+    AuthorizeOperationUseCase,
+)
+from core.application.use_cases.base import (
+    ActorContext,
+    PermissionDeniedError,
+)
+from core.kg.cognitive_pending_list import CognitivePendingListError, list_cognitive_pending_page
+from core.kg.cognitive_pending_update import (
+    CognitivePendingUpdateError,
+    update_agent_cognitive_pending_item,
+)
+from core.kg.consolidation_transaction import (
+    commit_consolidation_transaction,
+    record_consolidation_hold as _maybe_record_r7_cognitive_hold,
+)
+from core.kg.guarded_write import GuardedWriteError
+from core.mcp.kg_authorization import (
+    kg_permission_error,
+    principal_id,
+)
+from core.kg.primitives import (
+    KGPrimitiveError,
+    _require_open_session,
+    abort_consolidation,
+    add_edge_candidate,
+    add_node_candidate,
+    get_similar_nodes,
+)
+from core.kg.rebuild_audit import (
+    CognitiveItemListOutcome,
+    CognitiveItemListReasonCode,
+    CognitiveItemListSurface,
+    CognitiveUnsafePayloadSurface,
+    _emit_list_sample,
+)
+
+from core.kg.schemas import (
+    AbortConsolidationRequest,
+    AddEdgeCandidateRequest,
+    AddNodeCandidateRequest,
+    BeginConsolidationRequest,
+    CommitConsolidationRequest,
+    GetSimilarNodesRequest,
+    ProposeReconciliationRequest,
+    PublicAddEdgeCandidateRequest,
+)
+
+
+def _err(code: str, message: str, **extra: Any) -> str:
+    payload: dict[str, Any] = {"error": {"code": code, "message": message}}
+    if extra:
+        payload["error"].update(extra)
+    return json.dumps(payload, default=str)
+
+
+def _ok(response) -> str:
+    return response.model_dump_json()
+
+
+def _validation_message(error: ValidationError) -> str:
+    """Return a stable, input-safe summary of a Pydantic validation failure."""
+
+    issues: list[str] = []
+    for item in error.errors(
+        include_url=False,
+        include_context=False,
+        include_input=False,
+    ):
+        location = ".".join(str(part) for part in item.get("loc", ())) or "request"
+        message = str(item.get("msg") or "invalid value")
+        issues.append(f"{location}: {message}")
+    return "validation failed: " + "; ".join(issues)
+
+
+logger = logging.getLogger("okto_pulse.mcp.kg_tools")
+
+
+def register_kg_tools(
+    mcp,
+    *,
+    get_agent,
+    get_uow,
+    get_board_agent=None,
+) -> None:
+    """Register the 7 KG primitive tools on the given command catalog.
+
+    Args:
+        mcp: Core command catalog from core.mcp.server
+        get_agent: async callable returning the authenticated agent, or None
+                   on auth failure (shared helper from server.py)
+        get_uow: callable returning the MCP UnitOfWorkFactory (spec R01A MCP-FU1);
+                 the consolidation write tools obtain a PulseUnitOfWork from it
+                 instead of opening a raw AsyncSession.
+        get_board_agent: async callable returning a board-scoped authenticated
+                         context, or None when authentication/ACL resolution
+                         fails. Omitting the callback fails closed.
+    """
+
+    async def _authorize_board(
+        agent,
+        board_id: str,
+        required_permission: str,
+    ):
+        if get_board_agent is None:
+            return None, _err(
+                "unauthorized",
+                "authentication failed or board access denied",
+            )
+        try:
+            board_agent = await get_board_agent(board_id)
+        except Exception:
+            logger.warning(
+                "kg.mcp.board_acl_resolution_failed board=%s",
+                board_id,
+                exc_info=True,
+            )
+            return None, _err(
+                "unauthorized",
+                "authentication failed or board access denied",
+            )
+        if board_agent is None:
+            return None, _err(
+                "unauthorized",
+                "authentication failed or board access denied",
+            )
+        if principal_id(agent) != principal_id(board_agent):
+            return None, _err(
+                "unauthorized",
+                "authentication failed or board access denied",
+            )
+        permission_error = kg_permission_error(
+            board_agent,
+            required_permission,
+        )
+        if permission_error is not None:
+            return None, _err(
+                "permission_denied",
+                permission_error,
+                required_permission=required_permission,
+            )
+        return board_agent, None
+
+    async def _authorized_session(
+        session_id: str,
+        agent,
+        *,
+        allow_pending_commit: bool = False,
+        required_permission: str,
+    ):
+        try:
+            session = await _require_open_session(
+                session_id,
+                agent.id,
+                allow_pending_commit=allow_pending_commit,
+            )
+        except KGPrimitiveError as exc:
+            return None, _err(
+                exc.code,
+                exc.message,
+                session_id=exc.session_id,
+                details=exc.details,
+            )
+        _board_agent, access_error = await _authorize_board(
+            agent,
+            session.board_id,
+            required_permission,
+        )
+        if access_error is not None:
+            return None, access_error
+        return session, None
+
+    async def _guard_session_code_traceability_read(
+        agent,
+        session,
+    ) -> str | None:
+        """Deny graph-searching session tools before their provider access."""
+
+        if get_board_agent is None:
+            return _err(
+                "unauthorized",
+                "authentication failed or board access denied",
+            )
+        try:
+            board_agent = await get_board_agent(session.board_id)
+        except Exception:
+            logger.warning(
+                "kg.mcp.ct_acl_resolution_failed board=%s",
+                session.board_id,
+                exc_info=True,
+            )
+            return _err(
+                "unauthorized",
+                "authentication failed or board access denied",
+            )
+        if (
+            board_agent is None
+            or principal_id(agent) != principal_id(board_agent)
+        ):
+            return _err(
+                "unauthorized",
+                "authentication failed or board access denied",
+            )
+
+        from core.application.use_cases.code_traceability_kg_access import (
+            EvaluateCodeTraceabilityKGReadAccessUseCase,
+        )
+        from core.domain.code_traceability_kg import (
+            CODE_TRACEABILITY_KG_READ_PERMISSIONS,
+        )
+        from core.inbound.mcp_adapter import MCPAdapterContract
+
+        access = await EvaluateCodeTraceabilityKGReadAccessUseCase().execute(
+            actor=MCPAdapterContract.actor(
+                board_agent,
+                board_id=session.board_id,
+            ),
+            board_id=session.board_id,
+        )
+        if access.allowed:
+            return None
+        return _err(
+            "permission_denied",
+            "complete Code Traceability KG read authority is required",
+            reason=(
+                "code_traceability_kg_authority_unresolved"
+                if not access.authority_resolved
+                else "code_traceability_kg_read_permissions_missing"
+            ),
+            required_permissions=list(CODE_TRACEABILITY_KG_READ_PERMISSIONS),
+            missing_permissions=list(access.missing_permissions),
+        )
+
+    @mcp.tool()
+    async def okto_pulse_kg_begin_consolidation(
+        board_id: str,
+        artifact_type: str,
+        artifact_id: str,
+        raw_content: str,
+        deterministic_candidates: list[dict] | None = None,
+    ) -> str:
+        """Open a transactional consolidation session against a board.
+
+        Computes SHA256(board + artifact + content) for nothing-changed detection
+        (pass the full artifact content as raw_content). Returns the session_id
+        used by all subsequent consolidation primitives, plus content_hash,
+        nothing_changed and expires_at. The session has a TTL (default 1h,
+        configurable via kg_session_ttl_seconds) and is owned exclusively by the
+        authenticated agent.
+        """
+        agent = await get_agent()
+        if agent is None:
+            return _err("unauthorized", "authentication required")
+        _board_agent, access_error = await _authorize_board(
+            agent,
+            board_id,
+            "kg.session.begin",
+        )
+        if access_error is not None:
+            return access_error
+        try:
+            req = BeginConsolidationRequest(
+                board_id=board_id,
+                artifact_type=artifact_type,
+                artifact_id=artifact_id,
+                raw_content=raw_content,
+                deterministic_candidates=deterministic_candidates or [],
+            )
+        except ValidationError as e:
+            return _err("invalid_candidate", _validation_message(e))
+        # Spec R01A MCP-FU1 (MCP strangler): route through the transport-free use
+        # case + injected MCP UnitOfWorkFactory (get_uow) instead of a raw get_db()
+        # session. The commit primitive's internal persistence runs on the same
+        # session, so write behaviour is unchanged.
+        from core.application.use_cases import (
+            BeginConsolidationCommand,
+            BeginConsolidationUseCase,
+        )
+        from core.application.use_cases.base import ActorContext
+
+        actor = ActorContext(agent.id, "mcp")
+        try:
+            async with get_uow()(actor=actor) as uow:
+                result = await BeginConsolidationUseCase().execute(
+                    BeginConsolidationCommand(req), actor=actor, uow=uow
+                )
+            return _ok(result.resp)
+        except KGPrimitiveError as e:
+            return _err(
+                e.code,
+                e.message,
+                session_id=e.session_id,
+                retryable=e.retryable,
+                details=e.details,
+            )
+
+    @mcp.tool()
+    async def okto_pulse_kg_add_node_candidate(
+        session_id: str,
+        candidate: dict,
+    ) -> str:
+        """Add a node candidate to an open consolidation session. The candidate dict
+        (candidate_id, node_type, title, content, ...) stays in-memory until
+        commit_consolidation or session expiry; candidate_id must be unique within
+        the session.
+        """
+        agent = await get_agent()
+        if agent is None:
+            return _err("unauthorized", "authentication required")
+        try:
+            req = AddNodeCandidateRequest(session_id=session_id, candidate=candidate)
+        except ValidationError as e:
+            return _err("invalid_candidate", _validation_message(e))
+        _session, access_error = await _authorized_session(
+            req.session_id,
+            agent,
+            required_permission="kg.session.add_node",
+        )
+        if access_error is not None:
+            return access_error
+        try:
+            resp = await add_node_candidate(req, agent_id=agent.id)
+            return _ok(resp)
+        except KGPrimitiveError as e:
+            return _err(e.code, e.message, session_id=e.session_id, details=e.details)
+
+    @mcp.tool()
+    async def okto_pulse_kg_add_edge_candidate(
+        session_id: str,
+        candidate: dict,
+    ) -> str:
+        """Add an edge candidate to an open consolidation session.
+
+        Endpoints (from_candidate_id / to_candidate_id) must reference either
+        another in-session node candidate OR an existing persisted KG node via the
+        'kg:' prefix (kg:decision_abc123).
+
+        Cognitive agents may only propose judgement edges: supersedes,
+        contradicts, depends_on, relates_to, validates. Deterministic edges
+        (implements, tests, belongs_to, mentions, violates, derives_from) are
+        reserved for the Layer 1 worker. Endpoint pairs are strict:
+        Decision->Decision for supersedes/contradicts/depends_on,
+        Decision->Alternative for relates_to, Learning->Bug for validates.
+        Errors: layer_violation.
+        """
+        agent = await get_agent()
+        if agent is None:
+            return _err("unauthorized", "authentication required")
+        try:
+            public_request = PublicAddEdgeCandidateRequest(
+                session_id=session_id, candidate=candidate
+            )
+            req = AddEdgeCandidateRequest.model_validate(public_request.model_dump())
+        except ValidationError as e:
+            return _err("invalid_candidate", _validation_message(e))
+        _session, access_error = await _authorized_session(
+            req.session_id,
+            agent,
+            required_permission="kg.session.add_edge",
+        )
+        if access_error is not None:
+            return access_error
+        try:
+            resp = await add_edge_candidate(req, agent_id=agent.id)
+            return _ok(resp)
+        except KGPrimitiveError as e:
+            return _err(e.code, e.message, session_id=e.session_id, details=e.details)
+
+    @mcp.tool()
+    async def okto_pulse_kg_get_similar_nodes(
+        session_id: str,
+        candidate_id: str,
+        top_k: int = 5,
+        min_similarity: float = 0.3,
+    ) -> str:
+        """Fetch existing persisted KG nodes similar to an in-session candidate
+        (top_k 1-50, default 5; min_similarity 0.0-1.0, default 0.3). MVP uses
+        title-prefix match as a deterministic fallback; production replaces it
+        with HNSW k-NN via the vector index (card 00dae72a).
+        """
+        agent = await get_agent()
+        if agent is None:
+            return _err("unauthorized", "authentication required")
+        try:
+            req = GetSimilarNodesRequest(
+                session_id=session_id,
+                candidate_id=candidate_id,
+                top_k=top_k,
+                min_similarity=min_similarity,
+            )
+        except ValidationError as e:
+            return _err("invalid_candidate", _validation_message(e))
+        session, access_error = await _authorized_session(
+            req.session_id,
+            agent,
+            required_permission="kg.session.get_similar",
+        )
+        if access_error is not None:
+            return access_error
+        assert session is not None
+        ct_access_error = await _guard_session_code_traceability_read(
+            agent,
+            session,
+        )
+        if ct_access_error is not None:
+            return ct_access_error
+        try:
+            resp = await get_similar_nodes(req, agent_id=agent.id)
+            return _ok(resp)
+        except KGPrimitiveError as e:
+            return _err(e.code, e.message, session_id=e.session_id, details=e.details)
+
+    @mcp.tool()
+    async def okto_pulse_kg_propose_reconciliation(
+        session_id: str,
+    ) -> str:
+        """Compute deterministic ADD/UPDATE/SUPERSEDE/NOOP hints for every candidate
+        in the session. If the content SHA256 matches the last commit every hint
+        is NOOP; otherwise ADD with the candidate's self-assessed confidence.
+        UPDATE/SUPERSEDE hints will land once the HNSW index is in place.
+        """
+        agent = await get_agent()
+        if agent is None:
+            return _err("unauthorized", "authentication required")
+        try:
+            req = ProposeReconciliationRequest(session_id=session_id)
+        except ValidationError as e:
+            return _err("invalid_candidate", _validation_message(e))
+        session, access_error = await _authorized_session(
+            req.session_id,
+            agent,
+            required_permission="kg.session.propose",
+        )
+        if access_error is not None:
+            return access_error
+        assert session is not None
+        ct_access_error = await _guard_session_code_traceability_read(
+            agent,
+            session,
+        )
+        if ct_access_error is not None:
+            return ct_access_error
+        # Spec R01A MCP-FU1 (MCP strangler): transport-free use case + injected MCP
+        # UnitOfWorkFactory (get_uow) instead of a raw get_db() session.
+        from core.application.use_cases import (
+            ProposeReconciliationCommand,
+            ProposeReconciliationUseCase,
+        )
+        from core.application.use_cases.base import ActorContext
+
+        actor = ActorContext(agent.id, "mcp")
+        try:
+            async with get_uow()(actor=actor) as uow:
+                result = await ProposeReconciliationUseCase().execute(
+                    ProposeReconciliationCommand(req), actor=actor, uow=uow
+                )
+            return _ok(result.resp)
+        except KGPrimitiveError as e:
+            return _err(e.code, e.message, session_id=e.session_id,
+                        details=e.details)
+
+    @mcp.tool()
+    async def okto_pulse_kg_commit_consolidation(
+        session_id: str,
+        summary_text: str = "",
+        agent_overrides: dict[str, dict] | None = None,
+    ) -> str:
+        """Atomically commit the session: graph-store writes + audit row + outbox
+        event. agent_overrides map candidate_id -> ReconciliationHint when the
+        agent's semantic reasoning differs from the server's deterministic
+        default; summary_text is surfaced in the dashboard.
+        """
+        agent = await get_agent()
+        if agent is None:
+            return _err("unauthorized", "authentication required")
+        try:
+            req = CommitConsolidationRequest(
+                session_id=session_id,
+                summary_text=summary_text or None,
+                agent_overrides=agent_overrides or {},
+            )
+        except ValidationError as e:
+            return _err("invalid_candidate", _validation_message(e))
+        # Resolve the session before taking the commit lock so we can key the
+        # lock on the correct board_id. _require_open_session also enforces
+        # ownership — if it raises here the agent hears the same error they
+        # would have heard from commit_consolidation directly.
+        session, access_error = await _authorized_session(
+            req.session_id,
+            agent,
+            allow_pending_commit=True,
+            required_permission="kg.session.commit",
+        )
+        if access_error is not None:
+            return access_error
+        assert session is not None
+        ct_access_error = await _guard_session_code_traceability_read(
+            agent,
+            session,
+        )
+        if ct_access_error is not None:
+            return ct_access_error
+        # Spec R01A MCP-FU1 (MCP strangler): transport-free use case + injected MCP
+        # UnitOfWorkFactory. The outer guarded boundary owns the real per-board
+        # writer fence and keeps it through graph durability, relational commit,
+        # finalization, or compensation.
+        actor = ActorContext(agent.id, "mcp")
+        try:
+            response = await commit_consolidation_transaction(
+                req, board_id=session.board_id, actor=actor, unit_of_work_factory=get_uow,
+            )
+            return _ok(response)
+        except GuardedWriteError as e:
+            return _err(
+                e.code,
+                e.message,
+                session_id=req.session_id,
+                retryable=e.retryable,
+                details=e.details,
+            )
+        except KGPrimitiveError as e:
+            # R7: a working-only canonical Learning bug-derived commit is an
+            # EXPECTED semantic hold — materialize the go-forward hold in the
+            # cognitive pending ledger (never CanonicalDebt/DLQ) before
+            # surfacing the structured error back to the agent.
+            _maybe_record_r7_cognitive_hold(
+                board_id=session.board_id, error=e, actor_id=agent.id
+            )
+            return _err(e.code, e.message, session_id=e.session_id,
+                        details=e.details)
+
+    @mcp.tool()
+    async def okto_pulse_kg_list_cognitive_pending_items(
+        board_id: str,
+        kg_generation_id: str | None = None,
+        status: str | None = None,
+        limit: int = 100,
+        offset: int = 0,
+        status_filter: str | None = None,
+    ) -> str:
+        """KG-03.2 — List cognitive pending items by board + generation (api_ae3a932a).
+Resolves to the latest generation when kg_generation_id is omitted; an explicit
+missing generation returns generation_not_found. Items use a strict API projection
+(contract fields only; storage-only fields never echoed). Filters: status from
+{pending,in_progress,consolidated,skipped,failed}; limit 1..200 (default 100);
+offset >= 0. Full args: okto-pulse://reference/tool-docs/kg."""
+        agent = await get_agent()
+        if agent is None:
+            return _err("unauthorized", "authentication required")
+
+        if not isinstance(board_id, str) or not board_id:
+            _emit_list_sample(
+                surface=CognitiveItemListSurface.MCP.value,
+                board_id="",
+                outcome=CognitiveItemListOutcome.VALIDATION_ERROR.value,
+                status_filter_present=status is not None or status_filter is not None,
+                reason_code=CognitiveItemListReasonCode.MISSING_BOARD_ID.value,
+                item_count=0,
+            )
+            return _err(
+                "missing_board_id",
+                "board_id must be a non-empty string",
+                reason_code=CognitiveItemListReasonCode.MISSING_BOARD_ID.value,
+            )
+
+        _board_agent, access_error = await _authorize_board(
+            agent,
+            board_id,
+            "board.read",
+        )
+        if access_error is not None:
+            return access_error
+        operation = "kg.operations.cognitive.read"
+        actor = ActorContext(
+            principal_id(_board_agent),
+            "mcp",
+            actor_kind="agent",
+            board_id=board_id,
+            permissions=getattr(_board_agent, "permissions", None),
+        )
+        try:
+            await AuthorizeOperationUseCase().execute(
+                AuthorizeOperationCommand(
+                    operation,
+                    board_id=board_id,
+                ),
+                actor=actor,
+            )
+        except PermissionDeniedError as exc:
+            return _err(
+                "permission_denied",
+                str(exc),
+                required_permission=operation,
+            )
+
+        try:
+            page = list_cognitive_pending_page(
+                board_id=board_id, surface=CognitiveItemListSurface.MCP,
+                kg_generation_id=kg_generation_id, status=status, limit=limit,
+                offset=offset, status_filter=status_filter,
+            )
+        except CognitivePendingListError as exc:
+            return _err(exc.code, str(exc), **exc.details)
+        return json.dumps(page, default=str)
+
+    @mcp.tool()
+    async def okto_pulse_kg_update_cognitive_pending_item(
+        board_id: str,
+        kg_generation_id: str,
+        item_id: str,
+        status: str,
+        consolidation_session_id: str | None = None,
+        reason: str | None = None,
+        summary_text: str | None = None,
+        outcome_type: str | None = None,
+        evidence_refs: list[str] | None = None,
+        generated_candidate_decision_ids: list[str] | None = None,
+        promoted_formal_decision_ids: list[str] | None = None,
+    ) -> str:
+        """KG-03.3 — Mutate exactly one cognitive consolidation item (api_525a25f1).
+Invariants: status=consolidated needs a consolidation_session_id from a prior
+commit_consolidation; status=skipped/failed need a reason; token shapes and
+oversized narrative are rejected as unsafe_payload so raw bodies never enter the
+ledger. Atomic single-item update; aggregate counts recomputed. Emits
+kg_cognitive_item_update_total with bounded labels (free-text reason never
+labelled). Full args/contract/invariants: okto-pulse://reference/tool-docs/kg."""
+        agent = await get_agent()
+        if agent is None:
+            return _err("unauthorized", "authentication required")
+
+        try:
+            if isinstance(board_id, str) and board_id:
+                _board_agent, access_error = await _authorize_board(agent, board_id, "kg.session.commit")
+                if access_error is not None:
+                    return access_error
+            result = update_agent_cognitive_pending_item(
+                board_id=board_id,
+                kg_generation_id=kg_generation_id,
+                item_id=item_id,
+                agent_id=str(agent.id),
+                status=status,
+                surface=CognitiveUnsafePayloadSurface.MCP_UPDATE,
+                consolidation_session_id=consolidation_session_id,
+                reason=reason,
+                summary_text=summary_text,
+                outcome_type=outcome_type,
+                evidence_refs=evidence_refs,
+                generated_candidate_decision_ids=generated_candidate_decision_ids,
+                promoted_formal_decision_ids=promoted_formal_decision_ids,
+            )
+        except CognitivePendingUpdateError as exc:
+            return _err(exc.code, str(exc), **exc.details)
+        return json.dumps(result, default=str)
+
+    @mcp.tool()
+    async def okto_pulse_kg_abort_consolidation(
+        session_id: str,
+        reason: str = "",
+    ) -> str:
+        """Drop an in-flight consolidation session without committing. No
+        compensating delete is applied — commit never ran, so the graph store has
+        no partial writes. The session is marked aborted (reason is logged for
+        audit) and removed from the in-memory registry.
+        """
+        agent = await get_agent()
+        if agent is None:
+            return _err("unauthorized", "authentication required")
+        try:
+            req = AbortConsolidationRequest(
+                session_id=session_id, reason=reason or None
+            )
+        except ValidationError as e:
+            return _err("invalid_candidate", _validation_message(e))
+        _session, access_error = await _authorized_session(
+            req.session_id,
+            agent,
+            required_permission="kg.session.abort",
+        )
+        if access_error is not None:
+            return access_error
+        try:
+            resp = await abort_consolidation(req, agent_id=agent.id)
+            return _ok(resp)
+        except KGPrimitiveError as e:
+            return _err(e.code, e.message, session_id=e.session_id, details=e.details)

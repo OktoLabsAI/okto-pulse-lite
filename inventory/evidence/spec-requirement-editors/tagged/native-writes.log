@@ -1,0 +1,12 @@
+POST /api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/functional_requirement HTTP/1.1" 200 OK
+POST /api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/integration_requirement HTTP/1.1" 200 OK
+POST /api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/observability_requirement HTTP/1.1" 200 OK
+POST /api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/technical_requirement HTTP/1.1" 200 OK
+PATCH /api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/technical_requirement/tr_1796067306196_b3g5 HTTP/1.1" 200 OK
+POST /api/v1/specs/14540da7-3878-4bda-b0e9-fd6072df3762/structured-entities/technical_requirement/tr_1796067306196_b3g5 HTTP/1.1" 200 OK
+POST /api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/functional_requirement HTTP/1.1" 200 OK
+POST /api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/integration_requirement HTTP/1.1" 200 OK
+POST /api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/observability_requirement HTTP/1.1" 200 OK
+POST /api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/technical_requirement HTTP/1.1" 200 OK
+PATCH /api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/technical_requirement/tr_1796067354081_54kw HTTP/1.1" 200 OK
+POST /api/v1/specs/12cebcf8-f564-4726-bf0c-5e297d820843/structured-entities/technical_requirement/tr_1796067354081_54kw HTTP/1.1" 200 OK

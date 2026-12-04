@@ -1,0 +1,194 @@
+{
+  "unchanged_operations": [
+    "GET /api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence",
+    "GET /api/v1/boards/{board_id}/specs/{spec_id}/scope-progress"
+  ],
+  "added_operation": {
+    "method": "GET",
+    "path": "/api/v1/boards/{board_id}/scope-progress",
+    "operation_schema": {
+      "tags": [
+        "delivery-progress"
+      ],
+      "summary": "Get Board Scope Progress",
+      "description": "Count the current active Spec scopes and return one page of Spec summaries.",
+      "operationId": "get_board_scope_progress_api_v1_boards__board_id__scope_progress_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "default": 25,
+            "title": "Limit"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BoardScopeProgressResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "BoardScopeProgressResponse": {
+        "properties": {
+          "board_id": {
+            "type": "string",
+            "title": "Board Id"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "snapshot_id": {
+            "type": "string",
+            "title": "Snapshot Id"
+          },
+          "implementation": {
+            "$ref": "#/components/schemas/ScopeProgressMetric"
+          },
+          "validation": {
+            "$ref": "#/components/schemas/ScopeProgressMetric"
+          },
+          "blocking_count": {
+            "type": "integer",
+            "title": "Blocking Count"
+          },
+          "total_specs": {
+            "type": "integer",
+            "title": "Total Specs"
+          },
+          "specs": {
+            "items": {
+              "$ref": "#/components/schemas/BoardSpecProgressView"
+            },
+            "type": "array",
+            "title": "Specs"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "board_id",
+          "revision",
+          "snapshot_id",
+          "implementation",
+          "validation",
+          "blocking_count",
+          "total_specs",
+          "specs",
+          "next_cursor"
+        ],
+        "title": "BoardScopeProgressResponse"
+      },
+      "BoardSpecProgressView": {
+        "properties": {
+          "spec_id": {
+            "type": "string",
+            "title": "Spec Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "spec_revision": {
+            "type": "integer",
+            "title": "Spec Revision"
+          },
+          "lifecycle": {
+            "type": "string",
+            "title": "Lifecycle"
+          },
+          "implementation": {
+            "$ref": "#/components/schemas/ScopeProgressMetric"
+          },
+          "validation": {
+            "$ref": "#/components/schemas/ScopeProgressMetric"
+          },
+          "blocking_count": {
+            "type": "integer",
+            "title": "Blocking Count"
+          },
+          "pending_count": {
+            "type": "integer",
+            "title": "Pending Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "spec_id",
+          "title",
+          "spec_revision",
+          "lifecycle",
+          "implementation",
+          "validation",
+          "blocking_count",
+          "pending_count"
+        ],
+        "title": "BoardSpecProgressView"
+      }
+    }
+  }
+}

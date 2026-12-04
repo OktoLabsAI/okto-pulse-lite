@@ -1,0 +1,133 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K11",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "fd7a7077ba692b08ec62a72390c3b5819f233460173034a792295cf98d855d7e",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_read.py",
+    "pulse_lite/inbound/lite_mcp_list.py",
+    "pulse_lite/resources/lite/execution.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_execution_guide": {
+    "name": "execution",
+    "uri": "pulse-lite://guides/execution",
+    "version": 9,
+    "sha256": "73d5ad8f9f0b128b4076a74962dcefe8aad72bc2eebd7a3c5f388da4a390a30a",
+    "content_bytes": 1525,
+    "token_budget": 1525,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_lite_card_detail_in_preceding_wheel": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "0699bac53b9e7aeff6852e1117783e5b224234240a90dc26bbfd1b0fd43bf09c"
+    },
+    "pinned_projection_and_pagination_control": {
+      "passed": 80,
+      "failed": 2,
+      "junit_sha256": "91876058a21b9df471e0ca4484075c8873df6670121babcda590845e5341cf0f"
+    },
+    "retained_projection_and_pagination_control": {
+      "passed": 83,
+      "failed": 0,
+      "junit_sha256": "15182430281e220922131cfe52380aff92b26a624afb310501ed11fa5cfc8440"
+    },
+    "source_card_reads_and_host": {
+      "passed": 6,
+      "failed": 0,
+      "junit_sha256": "47c9528dac1079761af3148fdb841ec92ab4c3e6675dfe13e06794e34f7d676a"
+    },
+    "installed_card_reads_host_and_guides": {
+      "passed": 10,
+      "failed": 0,
+      "junit_sha256": "9b233bf78b59c227bba03797bfe87ae3760cac69507616c8bd4ddca066ad7674"
+    }
+  },
+  "pinned_control_failures": [
+    "test_list_cards_by_status_modes_preserve_semantics_and_total_all[started-expected_keys2]",
+    "test_list_cards_by_status_include_archived_is_explicit_and_projected"
+  ],
+  "runtime_test": "tests/test_lite_mcp_card_reads.py::test_card_detail_and_status_pages_preserve_native_scope_and_projection",
+  "selector_schema_cases_verified": 21,
+  "observed": [
+    "Four detail payloads matched retained native MCP for Task, Test, cancelled Bug and archived Card.",
+    "Native attachments, Q&A, comments, timestamps and cancellation fields stayed visible. Duplicate timestamps were compacted.",
+    "Eight native page configurations matched the retained legacy results, including mixed subtypes, empty and open filters, active status, Spec/priority/assignee, archive inclusion and signed 64-bit offset bounds.",
+    "The archive-inclusive view retained an archived historical started status. The published status filter rejected started and invalid priorities.",
+    "Cursors reproduced explicit offset pages and rejected changes to query identity. Foreign Card details and missing read permissions returned typed errors. Reads did not commit."
+  ],
+  "fixture": "Disposable SQLite. All accessed Card and attachment records were test fixtures.",
+  "operations": {
+    "okto_pulse_get_card": {
+      "selectors": {
+        "target_type": "card",
+        "profile": "detail"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "card_id": "target_id"
+      },
+      "legacy_required_fields": [
+        "board_id",
+        "card_id"
+      ],
+      "legacy_defaults": {}
+    },
+    "okto_pulse_list_cards_by_status": {
+      "selectors": {
+        "entity_type": "card",
+        "projection": "native"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "status": "filter.status",
+        "spec_id": "filter.parent_id",
+        "priority": "filter.priority",
+        "assignee_id": "filter.assignee_id",
+        "include_archived": "filter.include_archived",
+        "offset": "offset",
+        "limit": "limit"
+      },
+      "legacy_required_fields": [
+        "board_id"
+      ],
+      "legacy_defaults": {
+        "status": "",
+        "spec_id": "",
+        "priority": "",
+        "assignee_id": "",
+        "include_archived": false,
+        "offset": 0,
+        "limit": 50
+      }
+    }
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 238,
+    "PENDING": 44,
+    "PASS": 8
+  },
+  "qualification": "Selected Card detail and list coverage. Aggregate A44 and A92 remain open."
+}

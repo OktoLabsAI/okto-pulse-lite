@@ -1,0 +1,1177 @@
+
+> okto-pulse-frontend@0.4.3 pretest
+> node scripts/build-mermaid-assets.mjs --preview-only
+
+Built mermaid-preview-entry.mjs.
+
+> okto-pulse-frontend@0.4.3 test
+> vitest run src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx -t provides the exact workflow --reporter=verbose
+
+
+ RUN  v4.1.4 C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/clipboard/before-source/frontend
+
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > replaces repeated agent-mediated notices with contextual Help links
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > renders accepted projections in the existing modal design without investigation controls
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > ts_ddfe595b — renders separate authoritative Brownfield coverage fields and human obligation titles
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > ts_07ea0cf3 — never aggregates contextual denominator fields from Evidence, links, mappings, or legacy coverage
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > never presents a truncated gate projection as covered or skippable
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > does not replace the server-owned contextual aggregate for 'detail' + 'gate'
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > does not replace the server-owned contextual aggregate for 'full' + 'default'
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > ts_47048de6 — renders the exact server-owned zero-applicable Matrix without coverage artifacts
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > shows contextual associations in every obligation column without changing server coverage
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > excludes direct or future evidence outside the authoritative inherited snapshot
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > shows the matrix coverage state and lets an authorized Draft editor skip it
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > reloads the projection when a same-version local skip is turned off
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > keeps the coverage state visible without exposing the skip control to read-only viewers
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > distinguishes a Board-wide skip from the local Spec override
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > honors the authoritative effective-skip projection without inventing a local override
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > renders agent execution receipts with receipt currentness and resolution freshness
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > labels receipt acceptance without implying independent verification
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > opens Submission guide on Refinement and Task and copies an agent-mediated workflow
+ × src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > provides the exact workflow for manual copying when clipboard access is denied 1403ms
+   → Unable to find role="textbox" and name "Agent workflow"
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33maria-labelledby[39m=[32m"submission-guide-title"[39m
+  [33maria-modal[39m=[32m"true"[39m
+  [33mclass[39m=[32m"flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl dark:bg-gray-800"[39m
+  [33mrole[39m=[32m"dialog"[39m
+  [33mtabindex[39m=[32m"-1"[39m
+[36m>[39m
+  [36m<header[39m
+    [33mclass[39m=[32m"flex items-start justify-between gap-3 border-b border-gray-200 px-5 py-4 dark:border-gray-700"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white"[39m
+        [33mid[39m=[32m"submission-guide-title"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33mclass[39m=[32m"lucide lucide-book-open-check text-blue-500"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"18"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"18"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 21V7"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m16 12 2 2 4-4"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [0m Submission guide[0m
+      [36m</h2>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-1 text-xs text-gray-500 dark:text-gray-400"[39m
+      [36m>[39m
+        [0mHand this workflow to an authenticated external agent for the current [0m
+        [0mrefinement[0m
+        [0m.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+    [36m<button[39m
+      [33maria-label[39m=[32m"Close submission guide"[39m
+      [33mclass[39m=[32m"rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-gray-200"[39m
+      [33mdata-submission-guide-initial-focus[39m=[32m"true"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33mclass[39m=[32m"lucide lucide-x"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"18"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"18"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M18 6 6 18"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m6 6 12 12"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</button>[39m
+  [36m</header>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"flex-1 space-y-4 overflow-y-auto px-5 py-4"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex items-start gap-2 rounded-lg border border-blue-200 bg-blue-50/60 px-3 py-2.5 text-xs leading-5 text-blue-800 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300"[39m
+      [33mrole[39m=[32m"note"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33mclass[39m=[32m"lucide lucide-shield-check mt-0.5 shrink-0"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"15"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"15"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m9 12 2 2 4-4"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+      [36m<p>[39m
+        [0mNo source check runs from this dialog. The agent checks its own access and can submit observations for Pulse Lite to validate and display.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+    [36m<ol[39m
+      [33mclass[39m=[32m"space-y-3 text-xs leading-5 text-gray-600 dark:text-gray-300"[39m
+    [36m>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0m1 · Capability check[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mThe agent determines whether its own execution environment can inspect the relevant source.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0m2 · Scoped preflight[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mRead the current revision, Board policy and blockers with pulse_read and pulse_next.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0mOptional source provenance[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mNative REST retains investigation and receipt records. See /docs for their scope and input requirements.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0m3 · Technical Evidence[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mFor optional Code Evidence, use POST /code-evidence and GET /code-evidence/{evidence_id}. Each submission carries accepted source provenance, a normalized relative path, a narrow selector and the required content digest.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0m4 · Normative links[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mUse POST /specs/{spec_id}/code-evidence-links to link applicable Evidence to the specific requirement, decision, contract or scenario. Record a reasoned disposition with PUT /specs/{spec_id}/code-evidence/{evidence_id}/disposition when inherited Evidence is out of scope.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+    [36m</ol>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 text-xs leading-5 text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200"[39m
+      [33mrole[39m=[32m"note"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33mclass[39m=[32m"lucide lucide-triangle-alert mt-0.5 shrink-0"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"15"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"15"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 9v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 17h.01"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+      [36m<p>[39m
+        [36m<strong>[39m
+          [0mCheck the Board policy.[0m
+        [36m</strong>[39m
+        [0m Advisory findings stay visible. Resolve any blocking findings before changing state. Refresh the subject and source revision before submitting optional evidence after a change.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"rounded-lg border border-gray-200 bg-gray-50/70 p-3 dark:border-gray-700 dark:bg-gray-900/40"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[10px] font-semibold uppercase tracking-wide text-gray-400"[39m
+      [36m>[39m
+        [0mContext reference[0m
+      [36m</p>[39m
+      [36m<code[39m
+        [33mclass[39m=[32m"mt-1 block break-all text-xs text-gray-700 dark:text-gray-200"[39m
+      [36m>[39m
+        [0mrefinement[0m
+        [0m:[0m
+        [0mref-1[0m
+        [0m@[0m
+        [0m3[0m
+      [36m</code>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<footer[39m
+    [33mclass[39m=[32m"flex justify-end gap-2 border-t border-gray-200 px-5 py-3 dark:border-gray-700"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"btn btn-secondary text-xs"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mClose[0m
+    [36m</button>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"btn btn-primary inline-flex items-center gap-1.5 text-xs"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33mclass[39m=[32m"lucide lucide-clipboard"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"13"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"13"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<rect[39m
+          [33mheight[39m=[32m"4"[39m
+          [33mrx[39m=[32m"1"[39m
+          [33mry[39m=[32m"1"[39m
+          [33mwidth[39m=[32m"8"[39m
+          [33mx[39m=[32m"8"[39m
+          [33my[39m=[32m"2"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+      [0m Copy agent workflow[0m
+    [36m</button>[39m
+  [36m</footer>[39m
+[36m</div>[39m
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33maria-labelledby[39m=[32m"submission-guide-title"[39m
+  [33maria-modal[39m=[32m"true"[39m
+  [33mclass[39m=[32m"flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl dark:bg-gray-800"[39m
+  [33mrole[39m=[32m"dialog"[39m
+  [33mtabindex[39m=[32m"-1"[39m
+[36m>[39m
+  [36m<header[39m
+    [33mclass[39m=[32m"flex items-start justify-between gap-3 border-b border-gray-200 px-5 py-4 dark:border-gray-700"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-w-0"[39m
+    [36m>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white"[39m
+        [33mid[39m=[32m"submission-guide-title"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33mclass[39m=[32m"lucide lucide-book-open-check text-blue-500"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"18"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"18"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 21V7"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m16 12 2 2 4-4"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [0m Submission guide[0m
+      [36m</h2>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-1 text-xs text-gray-500 dark:text-gray-400"[39m
+      [36m>[39m
+        [0mHand this workflow to an authenticated external agent for the current [0m
+        [0mrefinement[0m
+        [0m.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+    [36m<button[39m
+      [33maria-label[39m=[32m"Close submission guide"[39m
+      [33mclass[39m=[32m"rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-gray-200"[39m
+      [33mdata-submission-guide-initial-focus[39m=[32m"true"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33mclass[39m=[32m"lucide lucide-x"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"18"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"18"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M18 6 6 18"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m6 6 12 12"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</button>[39m
+  [36m</header>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"flex-1 space-y-4 overflow-y-auto px-5 py-4"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex items-start gap-2 rounded-lg border border-blue-200 bg-blue-50/60 px-3 py-2.5 text-xs leading-5 text-blue-800 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300"[39m
+      [33mrole[39m=[32m"note"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33mclass[39m=[32m"lucide lucide-shield-check mt-0.5 shrink-0"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"15"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"15"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m9 12 2 2 4-4"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+      [36m<p>[39m
+        [0mNo source check runs from this dialog. The agent checks its own access and can submit observations for Pulse Lite to validate and display.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+    [36m<ol[39m
+      [33mclass[39m=[32m"space-y-3 text-xs leading-5 text-gray-600 dark:text-gray-300"[39m
+    [36m>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0m1 · Capability check[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mThe agent determines whether its own execution environment can inspect the relevant source.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0m2 · Scoped preflight[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mRead the current revision, Board policy and blockers with pulse_read and pulse_next.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0mOptional source provenance[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mNative REST retains investigation and receipt records. See /docs for their scope and input requirements.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0m3 · Technical Evidence[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mFor optional Code Evidence, use POST /code-evidence and GET /code-evidence/{evidence_id}. Each submission carries accepted source provenance, a normalized relative path, a narrow selector and the required content digest.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+      [36m<li[39m
+        [33mclass[39m=[32m"rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"font-semibold text-gray-800 dark:text-gray-100"[39m
+        [36m>[39m
+          [0m4 · Normative links[0m
+        [36m</span>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-0.5"[39m
+        [36m>[39m
+          [0mUse POST /specs/{spec_id}/code-evidence-links to link applicable Evidence to the specific requirement, decision, contract or scenario. Record a reasoned disposition with PUT /specs/{spec_id}/code-evidence/{evidence_id}/disposition when inherited Evidence is out of scope.[0m
+        [36m</p>[39m
+      [36m</li>[39m
+    [36m</ol>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 text-xs leading-5 text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200"[39m
+      [33mrole[39m=[32m"note"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33mclass[39m=[32m"lucide lucide-triangle-alert mt-0.5 shrink-0"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"15"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"15"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 9v4"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M12 17h.01"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+      [36m<p>[39m
+        [36m<strong>[39m
+          [0mCheck the Board policy.[0m
+        [36m</strong>[39m
+        [0m Advisory findings stay visible. Resolve any blocking findings before changing state. Refresh the subject and source revision before submitting optional evidence after a change.[0m
+      [36m</p>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"rounded-lg border border-gray-200 bg-gray-50/70 p-3 dark:border-gray-700 dark:bg-gray-900/40"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-[10px] font-semibold uppercase tracking-wide text-gray-400"[39m
+      [36m>[39m
+        [0mContext reference[0m
+      [36m</p>[39m
+      [36m<code[39m
+        [33mclass[39m=[32m"mt-1 block break-all text-xs text-gray-700 dark:text-gray-200"[39m
+      [36m>[39m
+        [0mrefinement[0m
+        [0m:[0m
+        [0mref-1[0m
+        [0m@[0m
+        [0m3[0m
+      [36m</code>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<footer[39m
+    [33mclass[39m=[32m"flex justify-end gap-2 border-t border-gray-200 px-5 py-3 dark:border-gray-700"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"btn btn-secondary text-xs"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mClose[0m
+    [36m</button>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"btn btn-primary inline-flex items-center gap-1.5 text-xs"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [36m<svg[39m
+        [33mclass[39m=[32m"lucide lucide-clipboard"[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mheight[39m=[32m"13"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"2"[39m
+        [33mviewBox[39m=[32m"0 0 24 24"[39m
+        [33mwidth[39m=[32m"13"[39m
+        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+      [36m>[39m
+        [36m<rect[39m
+          [33mheight[39m=[32m"4"[39m
+          [33mrx[39m=[32m"1"[39m
+          [33mry[39m=[32m"1"[39m
+          [33mwidth[39m=[32m"8"[39m
+          [33mx[39m=[32m"8"[39m
+          [33my[39m=[32m"2"[39m
+        [36m/>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+      [0m Copy agent workflow[0m
+    [36m</button>[39m
+  [36m</footer>[39m
+[36m</div>[39m
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > keeps operator revocation separate, permission-gated and append-only
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > records human Evidence revocation separately from the immutable attestation
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > uses explicit gate currentness expired even when the head points at the receipt
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > uses explicit gate currentness revoked even when the head points at the receipt
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > uses explicit gate currentness outdated even when the head points at the receipt
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > uses explicit gate currentness undefined even when the head points at the receipt
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > keeps a historical resolution on its own receipt generation after the head advances
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > keeps the target draft on Spec changes until its base is explicitly reviewed
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > requires target base review when the selected source receipt changes
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > keeps the target draft but blocks it when its source disappears or reading fails
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > defers target reads when hidden and reads the latest revision on opening
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > does not replace current targets with a delayed response from another Card
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > clears the target draft and protected projection after a denied read
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > requires explicit review after a typed target conflict, preserving intent for retry
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > ignores an old target mutation response after switching Cards
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > does not reload a hidden target panel when an outstanding mutation completes
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > does not conflict or reset a target draft when the authoritative base is unchanged
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > creates a human semantic target with the canonical closed REST body
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > keeps Rejected implementation targets readable while freezing human mutations
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > records and clears a human waiver through the exact Card-scoped contracts
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > appends a closed overlap acknowledgement and reuses the dependency flow
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > removes already-open human mutation forms immediately when authority is lost
+ ↓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > owns Escape, traps focus and restores the nested modal opener
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > provides the exact workflow for manual copying when clipboard access is denied
+TestingLibraryElementError: Unable to find role="textbox" and name "Agent workflow"
+
+Ignored nodes: comments, script, style
+<div
+  aria-labelledby="submission-guide-title"
+  aria-modal="true"
+  class="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl dark:bg-gray-800"
+  role="dialog"
+  tabindex="-1"
+>
+  <header
+    class="flex items-start justify-between gap-3 border-b border-gray-200 px-5 py-4 dark:border-gray-700"
+  >
+    <div
+      class="min-w-0"
+    >
+      <h2
+        class="flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white"
+        id="submission-guide-title"
+      >
+        <svg
+          class="lucide lucide-book-open-check text-blue-500"
+          fill="none"
+          height="18"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="18"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 21V7"
+          />
+          <path
+            d="m16 12 2 2 4-4"
+          />
+          <path
+            d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"
+          />
+        </svg>
+         Submission guide
+      </h2>
+      <p
+        class="mt-1 text-xs text-gray-500 dark:text-gray-400"
+      >
+        Hand this workflow to an authenticated external agent for the current
+        refinement
+        .
+      </p>
+    </div>
+    <button
+      aria-label="Close submission guide"
+      class="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-gray-200"
+      data-submission-guide-initial-focus="true"
+      type="button"
+    >
+      <svg
+        class="lucide lucide-x"
+        fill="none"
+        height="18"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="18"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18 6 6 18"
+        />
+        <path
+          d="m6 6 12 12"
+        />
+      </svg>
+    </button>
+  </header>
+  <div
+    class="flex-1 space-y-4 overflow-y-auto px-5 py-4"
+  >
+    <div
+      class="flex items-start gap-2 rounded-lg border border-blue-200 bg-blue-50/60 px-3 py-2.5 text-xs leading-5 text-blue-800 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300"
+      role="note"
+    >
+      <svg
+        class="lucide lucide-shield-check mt-0.5 shrink-0"
+        fill="none"
+        height="15"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="15"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        />
+        <path
+          d="m9 12 2 2 4-4"
+        />
+      </svg>
+      <p>
+        No source check runs from this dialog. The agent checks its own access and can submit observations for Pulse Lite to validate and display.
+      </p>
+    </div>
+    <ol
+      class="space-y-3 text-xs leading-5 text-gray-600 dark:text-gray-300"
+    >
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          1 · Capability check
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          The agent determines whether its own execution environment can inspect the relevant source.
+        </p>
+      </li>
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          2 · Scoped preflight
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          Read the current revision, Board policy and blockers with pulse_read and pulse_next.
+        </p>
+      </li>
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          Optional source provenance
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          Native REST retains investigation and receipt records. See /docs for their scope and input requirements.
+        </p>
+      </li>
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          3 · Technical Evidence
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          For optional Code Evidence, use POST /code-evidence and GET /code-evidence/{evidence_id}. Each submission carries accepted source provenance, a normalized relative path, a narrow selector and the required content digest.
+        </p>
+      </li>
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          4 · Normative links
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          Use POST /specs/{spec_id}/code-evidence-links to link applicable Evidence to the specific requirement, decision, contract or scenario. Record a reasoned disposition with PUT /specs/{spec_id}/code-evidence/{evidence_id}/disposition when inherited Evidence is out of scope.
+        </p>
+      </li>
+    </ol>
+    <div
+      class="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 text-xs leading-5 text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200"
+      role="note"
+    >
+      <svg
+        class="lucide lucide-triangle-alert mt-0.5 shrink-0"
+        fill="none"
+        height="15"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="15"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+        />
+        <path
+          d="M12 9v4"
+        />
+        <path
+          d="M12 17h.01"
+        />
+      </svg>
+      <p>
+        <strong>
+          Check the Board policy.
+        </strong>
+         Advisory findings stay visible. Resolve any blocking findings before changing state. Refresh the subject and source revision before submitting optional evidence after a change.
+      </p>
+    </div>
+    <div
+      class="rounded-lg border border-gray-200 bg-gray-50/70 p-3 dark:border-gray-700 dark:bg-gray-900/40"
+    >
+      <p
+        class="text-[10px] font-semibold uppercase tracking-wide text-gray-400"
+      >
+        Context reference
+      </p>
+      <code
+        class="mt-1 block break-all text-xs text-gray-700 dark:text-gray-200"
+      >
+        refinement
+        :
+        ref-1
+        @
+        3
+      </code>
+    </div>
+  </div>
+  <footer
+    class="flex justify-end gap-2 border-t border-gray-200 px-5 py-3 dark:border-gray-700"
+  >
+    <button
+      class="btn btn-secondary text-xs"
+      type="button"
+    >
+      Close
+    </button>
+    <button
+      class="btn btn-primary inline-flex items-center gap-1.5 text-xs"
+      type="button"
+    >
+      <svg
+        class="lucide lucide-clipboard"
+        fill="none"
+        height="13"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="13"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          height="4"
+          rx="1"
+          ry="1"
+          width="8"
+          x="8"
+          y="2"
+        />
+        <path
+          d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+        />
+      </svg>
+       Copy agent workflow
+    </button>
+  </footer>
+</div>
+
+Ignored nodes: comments, script, style
+<div
+  aria-labelledby="submission-guide-title"
+  aria-modal="true"
+  class="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl dark:bg-gray-800"
+  role="dialog"
+  tabindex="-1"
+>
+  <header
+    class="flex items-start justify-between gap-3 border-b border-gray-200 px-5 py-4 dark:border-gray-700"
+  >
+    <div
+      class="min-w-0"
+    >
+      <h2
+        class="flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white"
+        id="submission-guide-title"
+      >
+        <svg
+          class="lucide lucide-book-open-check text-blue-500"
+          fill="none"
+          height="18"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="18"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 21V7"
+          />
+          <path
+            d="m16 12 2 2 4-4"
+          />
+          <path
+            d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"
+          />
+        </svg>
+         Submission guide
+      </h2>
+      <p
+        class="mt-1 text-xs text-gray-500 dark:text-gray-400"
+      >
+        Hand this workflow to an authenticated external agent for the current
+        refinement
+        .
+      </p>
+    </div>
+    <button
+      aria-label="Close submission guide"
+      class="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-gray-200"
+      data-submission-guide-initial-focus="true"
+      type="button"
+    >
+      <svg
+        class="lucide lucide-x"
+        fill="none"
+        height="18"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="18"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18 6 6 18"
+        />
+        <path
+          d="m6 6 12 12"
+        />
+      </svg>
+    </button>
+  </header>
+  <div
+    class="flex-1 space-y-4 overflow-y-auto px-5 py-4"
+  >
+    <div
+      class="flex items-start gap-2 rounded-lg border border-blue-200 bg-blue-50/60 px-3 py-2.5 text-xs leading-5 text-blue-800 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300"
+      role="note"
+    >
+      <svg
+        class="lucide lucide-shield-check mt-0.5 shrink-0"
+        fill="none"
+        height="15"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="15"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        />
+        <path
+          d="m9 12 2 2 4-4"
+        />
+      </svg>
+      <p>
+        No source check runs from this dialog. The agent checks its own access and can submit observations for Pulse Lite to validate and display.
+      </p>
+    </div>
+    <ol
+      class="space-y-3 text-xs leading-5 text-gray-600 dark:text-gray-300"
+    >
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          1 · Capability check
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          The agent determines whether its own execution environment can inspect the relevant source.
+        </p>
+      </li>
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          2 · Scoped preflight
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          Read the current revision, Board policy and blockers with pulse_read and pulse_next.
+        </p>
+      </li>
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          Optional source provenance
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          Native REST retains investigation and receipt records. See /docs for their scope and input requirements.
+        </p>
+      </li>
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          3 · Technical Evidence
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          For optional Code Evidence, use POST /code-evidence and GET /code-evidence/{evidence_id}. Each submission carries accepted source provenance, a normalized relative path, a narrow selector and the required content digest.
+        </p>
+      </li>
+      <li
+        class="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700"
+      >
+        <span
+          class="font-semibold text-gray-800 dark:text-gray-100"
+        >
+          4 · Normative links
+        </span>
+        <p
+          class="mt-0.5"
+        >
+          Use POST /specs/{spec_id}/code-evidence-links to link applicable Evidence to the specific requirement, decision, contract or scenario. Record a reasoned disposition with PUT /specs/{spec_id}/code-evidence/{evidence_id}/disposition when inherited Evidence is out of scope.
+        </p>
+      </li>
+    </ol>
+    <div
+      class="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 text-xs leading-5 text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200"
+      role="note"
+    >
+      <svg
+        class="lucide lucide-triangle-alert mt-0.5 shrink-0"
+        fill="none"
+        height="15"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="15"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+        />
+        <path
+          d="M12 9v4"
+        />
+        <path
+          d="M12 17h.01"
+        />
+      </svg>
+      <p>
+        <strong>
+          Check the Board policy.
+        </strong>
+         Advisory findings stay visible. Resolve any blocking findings before changing state. Refresh the subject and source revision before submitting optional evidence after a change.
+      </p>
+    </div>
+    <div
+      class="rounded-lg border border-gray-200 bg-gray-50/70 p-3 dark:border-gray-700 dark:bg-gray-900/40"
+    >
+      <p
+        class="text-[10px] font-semibold uppercase tracking-wide text-gray-400"
+      >
+        Context reference
+      </p>
+      <code
+        class="mt-1 block break-all text-xs text-gray-700 dark:text-gray-200"
+      >
+        refinement
+        :
+        ref-1
+        @
+        3
+      </code>
+    </div>
+  </div>
+  <footer
+    class="flex justify-end gap-2 border-t border-gray-200 px-5 py-3 dark:border-gray-700"
+  >
+    <button
+      class="btn btn-secondary text-xs"
+      type="button"
+    >
+      Close
+    </button>
+    <button
+      class="btn btn-primary inline-flex items-center gap-1.5 text-xs"
+      type="button"
+    >
+      <svg
+        class="lucide lucide-clipboard"
+        fill="none"
+        height="13"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="13"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          height="4"
+          rx="1"
+          ry="1"
+          width="8"
+          x="8"
+          y="2"
+        />
+        <path
+          d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+        />
+      </svg>
+       Copy agent workflow
+    </button>
+  </footer>
+</div>
+ ❯ waitForWrapper D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx:1105:42
+    1103|     copy.focus();
+    1104|     fireEvent.click(copy);
+    1105|     const workflow = await within(guide).findByRole('textbox', { name:…
+       |                                          ^
+    1106|     expect(within(guide).getByRole('alert')).toHaveTextContent('Clipbo…
+    1107|     expect(workflow).toHaveAttribute('readonly');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 skipped (42)
+   Start at  09:42:33
+   Duration  8.96s (transform 752ms, setup 464ms, import 3.93s, tests 1.41s, environment 2.74s)

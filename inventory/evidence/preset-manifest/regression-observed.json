@@ -1,0 +1,20 @@
+{
+  "source_commit": "221f24e2c55357e606306de514ba8b8893e264d0",
+  "source_path": "tests/test_lite_preset_introduction_grants.py",
+  "git_blob": "18b31532cfddff0930d6b1a0211eeeb82ad62671",
+  "source_sha256_lf": "44de3a9be5cf8be446cd5e6c138a663e931bd65fba0947dcc4cd90527531db86",
+  "outcomes": {
+    "before": {
+      "wheel_sha256": "f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536",
+      "exit": 1,
+      "passed": 1,
+      "failed": 2
+    },
+    "after": {
+      "wheel_sha256": "346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828",
+      "exit": 0,
+      "passed": 3,
+      "failed": 0
+    }
+  }
+}

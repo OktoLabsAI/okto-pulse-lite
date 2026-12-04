@@ -1,0 +1,46 @@
+{
+  "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "wheel_sha256": "7f4aba8eb78d182c104ac60adc84c9cfbf4e40712aa2a7dd686289df5cc7852d",
+  "frontend_tree_sha256": "1bcb0ae84d9871e3ec4e7ebbfea67922d42664177f6dd93ebd59677cc6616d0d",
+  "frontend_files_verified": 79,
+  "installed_runtime": {
+    "startup_count": 3,
+    "rest_topic_create_with_legacy_agent_denial": true,
+    "rest_topic_preserved_after_restart_and_restore": true,
+    "mcp_read_with_legacy_agent_denial": true,
+    "mcp_tools": 19,
+    "mcp_resources": 8,
+    "log_sha256": "eb35c2d61c1e14ba80b771abfbd9eaea7403bf3a6239a6f9a736ba91103d77e5"
+  },
+  "vitest": {
+    "files_passed": 18,
+    "tests_passed": 79,
+    "log_sha256": "4e25291da6e7c853e5c95e203740a1b0f0c3da45b6bf00dd8dee28112c88b682"
+  },
+  "pytest": {
+    "suite": {
+      "passed": 99,
+      "failed": 8,
+      "log_sha256": "a8242bee064e9af6cc4d89e6fab67cf6383df2f5f54691271c6d2b26d0a768e0"
+    },
+    "same_query_count_failures_before_delta": {
+      "checkout": "752c54ff",
+      "failed": 8,
+      "log_sha256": "de461efa262c2fa425df18b9fefd15b07244ce410e7dbee0b454d573a8202a3f"
+    },
+    "local_operator_guard_regressions": {
+      "passed": 2,
+      "log_sha256": "649011b86c196609d24ea47c819a782848cb79dbbdf31493238e70f2383cdcbf"
+    }
+  },
+  "playwright": {
+    "baseline_tests_passed": 20,
+    "candidate_tests_passed": 20,
+    "baseline_log_sha256": "97bd34f667f0fe197e5cee81af8a41b1a58b8c0095d2b03e402c1f799e65d497",
+    "candidate_log_sha256": "708a8fa02bb11739729534e6327fa57a99dd6fe593c1d0e7433d6cbd92109239",
+    "paired_captures": 36,
+    "identical_captures": 19,
+    "board_access_masks": ["Generated board ID"],
+    "board_graph_activation_http_status_in_both_runs": 503
+  }
+}

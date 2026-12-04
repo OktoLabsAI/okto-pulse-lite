@@ -1,0 +1,257 @@
+{
+  "scope": "Installed architecture boundary editing and warning acknowledgement in a disposable Spec.",
+  "acceptance": [
+    "A02",
+    "A16",
+    "A62"
+  ],
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "source_blobs": {
+    "frontend/src/components/architecture/ArchitectureBoundariesEditor.tsx": "d50fa3404ed93ffb17287ea9214a9c8d0cc2bab2",
+    "frontend/src/components/architecture/__tests__/ArchitectureBoundariesEditor.test.tsx": "a3b161a68147e460ec15c5ddac32bc483375549d"
+  },
+  "ui_identity": "ui_components:community:frontend/src/components/architecture/ArchitectureBoundariesEditor.tsx#ArchitectureBoundariesEditor:ArchitectureBoundariesEditor:8",
+  "editions": {
+    "tagged": {
+      "packages": [
+        {
+          "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+          "members": 948,
+          "filename": "okto_pulse_core-0.4.3-py3-none-any.whl"
+        },
+        {
+          "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+          "members": 432,
+          "filename": "okto_pulse-0.4.3-py3-none-any.whl"
+        }
+      ],
+      "observations": {
+        "results": [
+          {
+            "device": "desktop",
+            "viewport": [
+              1440,
+              960
+            ],
+            "before": [
+              "Inside module, read only",
+              "Keep event: ready"
+            ],
+            "blank": true,
+            "horizontallyVisible": true,
+            "savedBoundaries": [
+              "Inside module, read only",
+              "Public: read; write, only by owner"
+            ],
+            "savedVersion": 2,
+            "status": 200,
+            "keyboardAcknowledgement": true,
+            "unacknowledgedSaveNoWrite": true
+          },
+          {
+            "device": "mobile",
+            "viewport": [
+              390,
+              844
+            ],
+            "before": [
+              "Inside module, read only",
+              "Keep event: ready"
+            ],
+            "blank": true,
+            "horizontallyVisible": true,
+            "savedBoundaries": [
+              "Inside module, read only",
+              "Public: read; write, only by owner"
+            ],
+            "savedVersion": 2,
+            "status": 200,
+            "keyboardAcknowledgement": true,
+            "unacknowledgedSaveNoWrite": true
+          }
+        ],
+        "patches": 2,
+        "unexpectedWrites": [],
+        "errors": []
+      },
+      "screenshots": {
+        "desktop": {
+          "path": "output/playwright/r5-architecture-boundaries/baseline/desktop-boundaries.png",
+          "sha256": "22f6e02948a90ddb849740a97541e5a5113565ff47c10280623d5c4dbc80742f",
+          "crop_dimensions": [
+            266,
+            208
+          ]
+        },
+        "mobile": {
+          "path": "output/playwright/r5-architecture-boundaries/baseline/mobile-boundaries.png",
+          "sha256": "f2d1a69aa2172ee6195157ff536d3ad55ca7806c613aa688b2addcefccb9970a",
+          "crop_dimensions": [
+            266,
+            209
+          ]
+        }
+      },
+      "captures": {
+        "ready.json": {
+          "path": "inventory/evidence/architecture-boundaries-browser/tagged/ready.json",
+          "sha256": "41841990ac6c9613dfcad17d42a3207a60bf936cf19eed60794d48b5b56896fc"
+        },
+        "browser.js": {
+          "path": "inventory/evidence/architecture-boundaries-browser/tagged/browser.js",
+          "sha256": "c7ef6fcb2d6d15464e924ce362e75341f6cfbbad2f4747962ac1a247fd19dd94"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/architecture-boundaries-browser/tagged/browser.log",
+          "sha256": "81b0515b9dbabf8e58cd8967eb01679a0c69e34747bd1bbe4d69c15d1e5a0bea"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/architecture-boundaries-browser/tagged/browser.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "server.exit": {
+          "path": "inventory/evidence/architecture-boundaries-browser/tagged/server.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "restart.json": {
+          "path": "inventory/evidence/architecture-boundaries-browser/tagged/restart.json",
+          "sha256": "5f2f0b0098725b87fac8ad670f71f87435387d6edf6a06d9de18a0637f514641"
+        },
+        "ledger.json": {
+          "path": "inventory/evidence/architecture-boundaries-browser/tagged/ledger.json",
+          "sha256": "62ae7941476f6cb5276072791a41f6c42c707a8312568aab8fc7e9cd49002a64"
+        }
+      }
+    },
+    "lite": {
+      "packages": [
+        {
+          "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13",
+          "members": 1485,
+          "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl"
+        }
+      ],
+      "observations": {
+        "results": [
+          {
+            "device": "desktop",
+            "viewport": [
+              1440,
+              960
+            ],
+            "before": [
+              "Inside module, read only",
+              "Keep event: ready"
+            ],
+            "blank": true,
+            "horizontallyVisible": true,
+            "savedBoundaries": [
+              "Inside module, read only",
+              "Public: read; write, only by owner"
+            ],
+            "savedVersion": 2,
+            "status": 200,
+            "keyboardAcknowledgement": true,
+            "unacknowledgedSaveNoWrite": true
+          },
+          {
+            "device": "mobile",
+            "viewport": [
+              390,
+              844
+            ],
+            "before": [
+              "Inside module, read only",
+              "Keep event: ready"
+            ],
+            "blank": true,
+            "horizontallyVisible": true,
+            "savedBoundaries": [
+              "Inside module, read only",
+              "Public: read; write, only by owner"
+            ],
+            "savedVersion": 2,
+            "status": 200,
+            "keyboardAcknowledgement": true,
+            "unacknowledgedSaveNoWrite": true
+          }
+        ],
+        "patches": 2,
+        "unexpectedWrites": [],
+        "errors": []
+      },
+      "screenshots": {
+        "desktop": {
+          "path": "output/playwright/r5-architecture-boundaries/lite/desktop-boundaries.png",
+          "sha256": "4bd318491a80a132a9a206871f1154d27a140d9bd65c949ee81b7634ef5e4b97",
+          "crop_dimensions": [
+            666,
+            209
+          ]
+        },
+        "mobile": {
+          "path": "output/playwright/r5-architecture-boundaries/lite/mobile-boundaries.png",
+          "sha256": "4b8d2f07214450a5cd2f712a0b1395cc970f9694ecec9fdfa0b8e31519ee0ef9",
+          "crop_dimensions": [
+            256,
+            209
+          ]
+        }
+      },
+      "captures": {
+        "ready.json": {
+          "path": "inventory/evidence/architecture-boundaries-browser/lite/ready.json",
+          "sha256": "edfa4f8c238b7e060195fb274f72938f085eea479961605a404e7e545be7b168"
+        },
+        "browser.js": {
+          "path": "inventory/evidence/architecture-boundaries-browser/lite/browser.js",
+          "sha256": "a487122e7e2e24c288d476f32771c2cc9891060ffa3b79cacbbf26dd91dd62d8"
+        },
+        "browser.log": {
+          "path": "inventory/evidence/architecture-boundaries-browser/lite/browser.log",
+          "sha256": "7c9741978e472ce4d5fd7ded3e2fee22a561e2cd3dc5072fdd5eb5304187636a"
+        },
+        "browser.exit": {
+          "path": "inventory/evidence/architecture-boundaries-browser/lite/browser.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "server.exit": {
+          "path": "inventory/evidence/architecture-boundaries-browser/lite/server.exit",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        "restart.json": {
+          "path": "inventory/evidence/architecture-boundaries-browser/lite/restart.json",
+          "sha256": "ec20264f80bdc4d65310333eee5ee7a9546a9d51df0d2b7c677ac6937fd26a16"
+        },
+        "ledger.json": {
+          "path": "inventory/evidence/architecture-boundaries-browser/lite/ledger.json",
+          "sha256": "62ae7941476f6cb5276072791a41f6c42c707a8312568aab8fc7e9cd49002a64"
+        }
+      }
+    }
+  },
+  "focused_passed": 2,
+  "focused": {
+    "boundaries.xml": {
+      "path": "inventory/evidence/architecture-boundaries-browser/boundaries.xml",
+      "sha256": "72648c1df36e05cd12712a9cc006f7742465b30d3e3d5f296f3a9fb5f0e95e02"
+    },
+    "boundaries.log": {
+      "path": "inventory/evidence/architecture-boundaries-browser/boundaries.log",
+      "sha256": "7612a13b78fd2ac02bdb3328b88c5dc5712014ed4add18922c05320ddee035d2"
+    },
+    "boundaries.exit": {
+      "path": "inventory/evidence/architecture-boundaries-browser/boundaries.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  },
+  "fixture_runner": {
+    "path": "inventory/evidence/architecture-boundaries-browser/server.py",
+    "sha256": "b242406a5cba16eceee3a3f26af48a086ca018ee3380f88f81dd86cfd85026b6"
+  },
+  "ledger_runner": {
+    "path": "inventory/evidence/architecture-boundaries-browser/scan-ledger.py",
+    "sha256": "c59513bbf743a1b2a4c41006ab51009cf87e15c2833167d49b46364617c1e5f6"
+  }
+}

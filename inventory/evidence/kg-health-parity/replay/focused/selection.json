@@ -1,0 +1,16 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "selectors": [
+    "upstream/core/tests/test_kg_health.py::test_each_blocking_health_probe_respects_endpoint_budget",
+    "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears",
+    "upstream/core/tests/test_kg_r1_imp2.py::test_mismatch_does_not_override_canonical_debt"
+  ],
+  "test_blobs": {
+    "upstream/core/tests/test_kg_health.py": "c7e38a6d8e23d36e831bcd01dd80965378b4f246",
+    "upstream/core/tests/test_kg_r1_imp2.py": "581e25ec08cec02cee751b145d15cca41c2aead5"
+  },
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "marker_expression": "not e2e and not stress"
+}

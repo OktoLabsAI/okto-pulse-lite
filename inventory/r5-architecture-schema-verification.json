@@ -1,0 +1,27 @@
+{
+  "authority": ["M02", "R08", "K09", "K17", "A1-10"],
+  "source_commit": "4c4d0b116a7928340a0ad3b4dc82d8df7c459756",
+  "wheel_sha256": "2663e3ed02ceafa8ccbdf62fc4df369246496b4397f4e1e45b88679a8d950ec2",
+  "native_tool": "okto_pulse_get_architecture_design_schema",
+  "rest_operation": "GET /api/v1/boards/{board_id}/architecture/schema",
+  "source_tests": {
+    "target_files": [
+      "upstream/core/tests/test_architecture_mcp.py",
+      "upstream/core/tests/test_architecture_semantic_normalization.py",
+      "tests/test_architecture_classification_transports.py"
+    ],
+    "passed": 55,
+    "regression_case": "test_rest_reads_native_architecture_schema_with_board_scope",
+    "regression_before_handler_status": 404,
+    "exact_native_mcp_schema": true,
+    "inaccessible_and_unknown_board_status": 404
+  },
+  "installed_runtime": {
+    "isolated_serve": true,
+    "exact_core_authoring_schema": true,
+    "unknown_board_status": 404,
+    "original_database_accessed": false
+  },
+  "installed_openapi_diff": "inventory/r5-architecture-schema-openapi-diff.json",
+  "installed_mcp_crosswalk": "inventory/r5-installed-mcp-crosswalk.json"
+}

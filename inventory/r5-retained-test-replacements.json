@@ -1,0 +1,804 @@
+{
+  "source_commit_before_matrix_correction": "5427d4361301939939de1cc4c7f7e52e787db346",
+  "installed_runtime_source": "96262d1f5bfbfea629f9fff87201dcfe5336c018",
+  "installed_wheel_sha256": "c1e0bcf9e54dad6483d08cfafe80e1f029b226a4b921f04a51e28791bdfeed1c",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tests": {
+    "focused": {
+      "passed": 50,
+      "setup_errors": [],
+      "junit_sha256": "53034bccff8b5c74efcdbe433b1e68164e02e875af4517ee1809186ade8ba8f4"
+    },
+    "isolated_wheel": {
+      "passed": 1,
+      "setup_errors": [
+        "test_packaged_core_imports_in_clean_environment_without_edition_runtimes"
+      ],
+      "junit_sha256": "e72791c126574d8332704313fe14c666f13a9eb27eee68597e7e30e44db38fa2"
+    },
+    "isolated_core_retest": {
+      "passed": 1,
+      "setup_errors": [],
+      "junit_sha256": "673dc5fb754ccd01c6b6267490f3eedea86ab8c9e9fc937a08fe404d853fbfa0"
+    }
+  },
+  "isolated_core_launcher_correction": "Clear the inherited Windows venv PYTHONHOME before uv builds and installs the probe wheel.",
+  "reclassified_from_keep_to_modify": {
+    "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool": {
+      "authority": "M01/R08",
+      "justification": "Require the tagged Decision verification plan on legacy data with and without historical coverage overrides.",
+      "replacement_tests": [
+        {
+          "source": "upstream/core/tests/test_e2e_contract_friction_repairs.py::test_legacy_decision_gate_requires_a_verification_plan",
+          "passed": [
+            "test_legacy_decision_gate_requires_a_verification_plan"
+          ]
+        }
+      ]
+    },
+    "test_baseline:core:tests/test_bug_flow_doc_reconciliation.py#test_bug03_no_rest_twin_of_confirm_coverage": {
+      "authority": "M01/M02/M07/R07/R08/K17",
+      "justification": "Resolve native resources from the installed Core root and verify the closed REST confirmation contract.",
+      "replacement_tests": [
+        {
+          "source": "upstream/core/tests/test_bug_flow_doc_reconciliation.py::test_bug03_lite_rest_twin_preserves_bound_confirmation_contract",
+          "passed": [
+            "test_bug03_lite_rest_twin_preserves_bound_confirmation_contract"
+          ]
+        }
+      ]
+    },
+    "test_baseline:core:tests/test_f14_distribution_dependency_ownership.py#test_core_wheel_imports_in_clean_environment_without_edition_runtimes": {
+      "authority": "M01/R07",
+      "justification": "Run ownership and isolated Core import checks on the Lite wheel and preserve paired-wheel rejection probes.",
+      "replacement_tests": [
+        {
+          "source": "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes",
+          "passed": [
+            "test_packaged_core_imports_in_clean_environment_without_edition_runtimes"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_data_home_identity.py#test_default_uninitialized_home_fails_before_creating_any_path": {
+      "authority": "M12",
+      "justification": "Isolate default database identity checks from the surrounding test runner configuration.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_data_home_identity.py::test_default_uninitialized_home_passes_without_creating_any_path",
+          "passed": [
+            "test_default_uninitialized_home_passes_without_creating_any_path"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_data_home_identity.py#test_existing_default_serve_prints_warning_and_identity_before_urls": {
+      "authority": "M12",
+      "justification": "Isolate default database identity checks from the surrounding test runner configuration.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_data_home_identity.py::test_fresh_default_serve_claims_home_and_prints_identity_before_urls",
+          "passed": [
+            "test_fresh_default_serve_claims_home_and_prints_identity_before_urls"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_data_home_identity.py#test_cmd_serve_default_preflight_exits_two_without_lock_or_directory": {
+      "authority": "M12",
+      "justification": "Isolate default database identity checks from the surrounding test runner configuration.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_data_home_identity.py::test_cmd_serve_refuses_upstream_home_before_port_or_lock",
+          "passed": [
+            "test_cmd_serve_refuses_upstream_home_before_port_or_lock"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_data_home_identity.py#test_main_run_default_preflight_returns_two_before_lock_or_directory": {
+      "authority": "M12",
+      "justification": "Isolate default database identity checks from the surrounding test runner configuration.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_data_home_identity.py::test_main_run_refuses_upstream_home_before_lock_or_directory",
+          "passed": [
+            "test_main_run_refuses_upstream_home_before_lock_or_directory"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_distribution_compatibility.py#test_mismatched_core_refuses_before_creating_runtime_state": {
+      "authority": "M01/R07",
+      "justification": "Verify the single installed wheel and its embedded Core mismatch before runtime initialization.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_distribution_compatibility.py::test_mismatched_wheel_refuses_before_creating_runtime_state",
+          "passed": [
+            "test_mismatched_wheel_refuses_before_creating_runtime_state"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_distribution_compatibility.py#test_matching_installed_pair_is_admitted": {
+      "authority": "M01/R07",
+      "justification": "Verify the single installed wheel and its embedded Core mismatch before runtime initialization.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_distribution_compatibility.py::test_matching_installed_wheel_is_admitted",
+          "passed": [
+            "test_matching_installed_wheel_is_admitted"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_distribution_compatibility.py#test_direct_application_factory_cannot_bypass_pair_check": {
+      "authority": "M01/R07",
+      "justification": "Verify the single installed wheel and its embedded Core mismatch before runtime initialization.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_distribution_compatibility.py::test_direct_application_factory_rejects_mismatched_embedded_core",
+          "passed": [
+            "test_direct_application_factory_rejects_mismatched_embedded_core"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_f14_distribution_packaging.py#test_community_declares_every_runtime_dependency_directly": {
+      "authority": "M01/R07",
+      "justification": "Verify the merged manifest, lock, wheel, installed app and Core import restrictions.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_f14_distribution_packaging.py::test_lite_declares_every_runtime_dependency_directly",
+          "passed": [
+            "test_lite_declares_every_runtime_dependency_directly"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_f14_distribution_packaging.py#test_build_script_bootstraps_build_frontend_before_wheels": {
+      "authority": "M01/R07",
+      "justification": "Verify the merged manifest, lock, wheel, installed app and Core import restrictions.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_f14_distribution_packaging.py::test_build_script_verifies_frontend_before_building_one_wheel",
+          "passed": [
+            "test_build_script_verifies_frontend_before_building_one_wheel"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_f14_distribution_packaging.py#test_community_wheel_builds_the_local_app_from_declared_metadata": {
+      "authority": "M01/R07",
+      "justification": "Verify the merged manifest, lock, wheel, installed app and Core import restrictions.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata",
+          "passed": [
+            "test_lite_wheel_builds_the_local_app_from_declared_metadata"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_release_artifact_gate.py#test_ts24_release_harness_freezes_installed_inventory_and_provenance": {
+      "authority": "M01/R07",
+      "justification": "Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_release_artifact_gate.py::test_ts24_historical_release_probe_keeps_its_paired_contract",
+          "passed": [
+            "test_ts24_historical_release_probe_keeps_its_paired_contract"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_skb3_semantic_policy_governance_rest.py#test_rest_metric_code_accepts_exact_core_alphabet_across_inputs": {
+      "authority": "A1-13",
+      "justification": "Verify preview rejects threshold maps and historical metric codes retain the native alphabet.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_accepts_exact_core_alphabet",
+          "passed": [
+            "test_rest_historical_metric_record_accepts_exact_core_alphabet[A-B_C.1:V2]",
+            "test_rest_historical_metric_record_accepts_exact_core_alphabet[Title.Clarity:v2]",
+            "test_rest_historical_metric_record_accepts_exact_core_alphabet[segregation]"
+          ]
+        },
+        {
+          "source": "tests/test_skb3_semantic_policy_governance_rest.py::test_impact_preview_rejects_board_metric_threshold_authoring",
+          "passed": [
+            "test_impact_preview_rejects_board_metric_threshold_authoring[None]",
+            "test_impact_preview_rejects_board_metric_threshold_authoring[overrides0]",
+            "test_impact_preview_rejects_board_metric_threshold_authoring[overrides2]"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_skb3_semantic_policy_governance_rest.py#test_rest_metric_code_rejects_values_outside_core_alphabet": {
+      "authority": "A1-13",
+      "justification": "Verify preview rejects threshold maps and historical metric codes retain the native alphabet.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet",
+          "passed": [
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[-segregation]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[.segregation]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[1segregation]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[:segregation]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[_segregation]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[m\\xe9tric]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric code]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric$]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric/code]",
+            "test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric\\ncode]"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_metric_and_priority_storage_boundaries_are_closed_at_rest": {
+      "authority": "A1-13",
+      "justification": "Verify metric authoring restrictions and preservation of metric fields in impact and export responses.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_skb_b13_policy_governance_rest.py::test_priority_storage_boundaries_are_closed_at_rest",
+          "passed": [
+            "test_priority_storage_boundaries_are_closed_at_rest"
+          ]
+        },
+        {
+          "source": "tests/test_skb_b13_policy_governance_rest.py::test_revision_editor_shared_wire_contract",
+          "passed": [
+            "test_revision_editor_shared_wire_contract"
+          ]
+        }
+      ]
+    },
+    "test_baseline:community:tests/test_spec_validation_lifecycle_gate.py#TestStateGuard.test_review_status_rejects_submit": {
+      "authority": "M03/M04/M08/R01/A1-06",
+      "justification": "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+      "replacement_tests": [
+        {
+          "source": "tests/test_spec_planning_lint_parity.py::test_edited_board_thresholds_govern_native_validation_and_preserve_its_history",
+          "passed": [
+            "test_edited_board_thresholds_govern_native_validation_and_preserve_its_history[approved]",
+            "test_edited_board_thresholds_govern_native_validation_and_preserve_its_history[review]"
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "Pinned declarations superseded by existing cases for authorized deployment, storage, validation, metric and amendment API changes.",
+  "historical_core_failure_selector_replacements": {
+    "scope": "Pair each uncollected selector from the frozen 311-case Core failure selection with a verified R5 test.",
+    "frozen_source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+    "frozen_junit_sha256": "e5d0b9838091478ab98df973b6fb38c0ed3c4ae2dd8b7274354d5283019cb851",
+    "test_source_commit": "b7fa8c39b3fe1f354c87fee561f996ebaf40c2fc",
+    "installed_wheel_sha256": "075391ee7f3d3608e9040fc2f76134c21770c4c317c035def91b2101eb6a34ab",
+    "source_suite": {
+      "passed": 78,
+      "junit_sha256": "741f9300d5cf6dc39614c4a0c7817a5503a1adb1b4e63950379132be925fec2e",
+      "cases_by_module": {
+        "TestACFRCoverageUnaffected.py": 2,
+        "TestBRDrop.py": 1,
+        "TestBackwardCompat.py": 2,
+        "TestContractDrop.py": 1,
+        "TestCoverageRowForSpecExtension.py": 3,
+        "TestDecisionDropAndUncoveredIds.py": 1,
+        "TestIRORDrop.py": 2,
+        "TestRevokedSupersededRegression.py": 1,
+        "TestStatusRestore.py": 1,
+        "TestTRDrop.py": 1,
+        "TestTSDrop.py": 6,
+        "test_r01a_specs_knowledge_qa_eval_uow.py": 20,
+        "test_r4_imp4_gate_readiness.py": 18,
+        "test_r5_impl3_qa_role_separation.py": 14,
+        "test_spec_coverage_cancelled_filter.py": 5
+      }
+    },
+    "installed_suite": {
+      "passed": 78,
+      "junit_sha256": "eb2dc4dca53c039fb335460a1eb9adb5b278c45339c4329a272636f6a6b4e7f7",
+      "cases_by_module": {
+        "TestACFRCoverageUnaffected.py": 2,
+        "TestBRDrop.py": 1,
+        "TestBackwardCompat.py": 2,
+        "TestContractDrop.py": 1,
+        "TestCoverageRowForSpecExtension.py": 3,
+        "TestDecisionDropAndUncoveredIds.py": 1,
+        "TestIRORDrop.py": 2,
+        "TestRevokedSupersededRegression.py": 1,
+        "TestStatusRestore.py": 1,
+        "TestTRDrop.py": 1,
+        "TestTSDrop.py": 6,
+        "test_r01a_specs_knowledge_qa_eval_uow.py": 20,
+        "test_r4_imp4_gate_readiness.py": 18,
+        "test_r5_impl3_qa_role_separation.py": 14,
+        "test_spec_coverage_cancelled_filter.py": 5
+      }
+    },
+    "mapping": {
+      "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_403_with_reason": {
+        "replacement": "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution",
+        "reason": "M03/R02 permit the same-author answer while preserving the author and audit."
+      },
+      "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_absent_when_not_approved": {
+        "replacement": "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_applies_in_review_and_approved",
+        "reason": "M04/M08 preserve the deterministic gate and allow it during Review."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac8_qa_service_flag_off_same_principal_accepted": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_preserves_legacy_setting_and_records_same_actor",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_qa_service_flag_on_same_principal_rejected": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_accepts_same_actor_with_legacy_false_flag",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_spec_qa_service_flag_on_same_principal_rejected": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_legacy_false_flag",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_ideation_qa_service_flag_on_same_principal_rejected": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ideation_qa_accepts_same_actor_with_legacy_false_flag",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_refinement_qa_service_flag_on_same_principal_rejected": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_refinement_qa_accepts_same_actor_with_legacy_false_flag",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac11_all_active_handlers_reject_same_principal": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_all_active_qa_services_record_same_actor_on_one_board",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_fr8_error_message_contains_remediation": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_hides_questions_on_an_inaccessible_board",
+        "reason": "R02 removed the mandatory identity-denial message. The replacement checks that Board isolation still applies."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_answer_returns_typed_self_answering_denial": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_answer_records_same_actor_and_audit",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_mcp_card_qa_answer_returns_typed_self_answering_denial": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_mcp_card_qa_answer_records_same_actor_and_audit",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[in_progress-False-test-True]": {
+        "replacement": "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-test-True]",
+        "reason": "R06/M08 preserve the active-scope check and include linked Task and Bug Cards alongside Test Cards."
+      },
+      "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[cancelled-False-test-False]": {
+        "replacement": "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[cancelled-False-test-False]",
+        "reason": "R06/M08 preserve the active-scope check and include linked Task and Bug Cards alongside Test Cards."
+      },
+      "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[done-True-test-False]": {
+        "replacement": "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[done-True-test-False]",
+        "reason": "R06/M08 preserve the active-scope check and include linked Task and Bug Cards alongside Test Cards."
+      },
+      "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[in_progress-False-normal-False]": {
+        "replacement": "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-normal-True]",
+        "reason": "R06/M08 preserve the active-scope check and include linked Task and Bug Cards alongside Test Cards."
+      }
+    }
+  },
+  "current_authorized_replays": {
+    "test_baseline:community:tests/test_native_semantic_admission.py#test_native_admission_refuses_invalid_assessment_before_evidence": {
+      "authority": "M03/M08/R02",
+      "source_commit": "63d045f1aafd9f21d0e6011a7c368306c75e269b",
+      "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "baseline_node": "tests/test_native_semantic_admission.py::test_native_admission_refuses_invalid_assessment_before_evidence",
+      "replacement_node": "tests/test_native_semantic_admission.py::test_native_admission_checks_confidence_and_preserves_assessor",
+      "tested_git_blob": "ccfa6854432cd875204c4920f0c4f3d53e10b716",
+      "tested_source_sha256_lf": "d330b2ad07e4f970295ba6e680373cb8f159cee0d6bbe08c8f75c0a3a4ef26d0",
+      "reason": "R02 removes mandatory assessor separation. At the configured minimum both assessor identities are admitted, attributed and replayable. Below that minimum both identities receive the typed rejection with the assessment, metrics, findings and event tables unchanged through commit.",
+      "passed": [
+        "test_native_admission_checks_confidence_and_preserves_assessor[at-minimum-different-assessor]",
+        "test_native_admission_checks_confidence_and_preserves_assessor[at-minimum-same-assessor]",
+        "test_native_admission_checks_confidence_and_preserves_assessor[below-minimum-different-assessor]",
+        "test_native_admission_checks_confidence_and_preserves_assessor[below-minimum-same-assessor]"
+      ],
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-semantic-admission-replacement/junit.xml",
+          "sha256": "5d1434892306c2b9d3a0c125c4ee9c9e2b1dfb01423eab6b3fca27c4a09f08c3"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-semantic-admission-replacement/pytest.log",
+          "sha256": "54057defa444730ef70ccfb70cdee1f5da2fb70c1b8236c8ffbcb9ac75c96441"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_add_architecture_rejects_non_excalidraw_diagram_format": {
+      "authority": "A1-10",
+      "source_commit": "6a94abd2b48ea22b9f0c4d844228aa5dceaa9e76",
+      "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "baseline_node": "tests/test_architecture_mcp.py::test_mcp_add_architecture_rejects_non_excalidraw_diagram_format",
+      "replacement_node": "upstream/core/tests/test_architecture_mcp.py::test_mcp_add_architecture_rejects_unsupported_authoring_format",
+      "tested_git_blob": "71b60d4dddb5eedf9df02745042094e676739dad",
+      "reason": "The native authoring format guard rejects an unsupported PlantUML diagram and names both approved formats, Mermaid and Excalidraw.",
+      "passed": [
+        "test_mcp_add_architecture_rejects_unsupported_authoring_format"
+      ],
+      "paired_schema_test": "upstream/core/tests/test_architecture_mcp.py::test_mcp_get_architecture_schema_exposes_authoring_contract",
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-architecture-format-replacement/junit.xml",
+          "sha256": "fd799f356ba3b8897f227d93d538be09aa626b8db677a5af7e78a9e70ce70e4d"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-architecture-format-replacement/pytest.log",
+          "sha256": "13c230dc73316d528b063b51a33dea37217cf77af8e8bda9b792977625d24741"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_format": {
+      "authority": "A1-10",
+      "source_commit": "6a94abd2b48ea22b9f0c4d844228aa5dceaa9e76",
+      "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "baseline_node": "tests/test_architecture_mcp.py::test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_format",
+      "replacement_node": "upstream/core/tests/test_architecture_mcp.py::test_mcp_validate_architecture_payload_rejects_unsupported_authoring_format",
+      "tested_git_blob": "71b60d4dddb5eedf9df02745042094e676739dad",
+      "reason": "The native authoring format guard rejects an unsupported PlantUML diagram and names both approved formats, Mermaid and Excalidraw.",
+      "passed": [
+        "test_mcp_validate_architecture_payload_rejects_unsupported_authoring_format"
+      ],
+      "paired_schema_test": "upstream/core/tests/test_architecture_mcp.py::test_mcp_get_architecture_schema_exposes_authoring_contract",
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-architecture-format-replacement/junit.xml",
+          "sha256": "fd799f356ba3b8897f227d93d538be09aa626b8db677a5af7e78a9e70ce70e4d"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-architecture-format-replacement/pytest.log",
+          "sha256": "13c230dc73316d528b063b51a33dea37217cf77af8e8bda9b792977625d24741"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_task_reviewer_separation.py#test_enforce_allows_an_independent_task_reviewer": {
+      "authority": "M04/M08/R02",
+      "source_commit": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
+      "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "baseline_node": "tests/test_task_reviewer_separation.py::test_enforce_allows_an_independent_task_reviewer",
+      "replacement_node": "upstream/core/tests/test_task_reviewer_separation.py::test_legacy_enforce_does_not_warn_for_an_independent_reviewer",
+      "tested_git_blob": "f2319bf5c668a3b825a43691174b8557e9fd07f0",
+      "passed": [
+        "test_legacy_enforce_does_not_warn_for_an_independent_reviewer"
+      ],
+      "reason": "An independent reviewer remains admitted without a separation warning.",
+      "suite_passed": 46,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/junit.xml",
+          "sha256": "151ad929ed5f4fc21ec6db0faeb30aa467a61dc8b165b4fe6b330cf64de3ac73"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/pytest.log",
+          "sha256": "60c8639dd9fcdb427181a2c067ba4a9052f878c8405020c93be16f5efa62f703"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_task_reviewer_separation.py#test_enforce_fails_closed_before_validation_or_status_mutation": {
+      "authority": "M04/M08/R02",
+      "source_commit": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
+      "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "baseline_node": "tests/test_task_reviewer_separation.py::test_enforce_fails_closed_before_validation_or_status_mutation",
+      "replacement_node": "upstream/core/tests/test_task_reviewer_separation.py::test_legacy_enforce_admits_validation_and_preserves_attribution",
+      "tested_git_blob": "f2319bf5c668a3b825a43691174b8557e9fd07f0",
+      "passed": [
+        "test_legacy_enforce_admits_validation_and_preserves_attribution"
+      ],
+      "reason": "Legacy Enforce admits the reviewer under advisory mode, preserves the setting and persists actor attribution.",
+      "suite_passed": 46,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/junit.xml",
+          "sha256": "151ad929ed5f4fc21ec6db0faeb30aa467a61dc8b165b4fe6b330cf64de3ac73"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/pytest.log",
+          "sha256": "60c8639dd9fcdb427181a2c067ba4a9052f878c8405020c93be16f5efa62f703"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_task_reviewer_separation.py#test_mcp_enforce_response_projects_action_required_and_remediation": {
+      "authority": "M04/M08/R02",
+      "source_commit": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
+      "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "baseline_node": "tests/test_task_reviewer_separation.py::test_mcp_enforce_response_projects_action_required_and_remediation",
+      "replacement_node": "upstream/core/tests/test_task_reviewer_separation.py::test_native_mcp_projects_advisory_conflicts_on_admitted_validation",
+      "tested_git_blob": "f2319bf5c668a3b825a43691174b8557e9fd07f0",
+      "passed": [
+        "test_native_mcp_projects_advisory_conflicts_on_admitted_validation"
+      ],
+      "reason": "The retained native MCP response carries reviewer conflict details and the actual validation and completion outcomes.",
+      "suite_passed": 46,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/junit.xml",
+          "sha256": "151ad929ed5f4fc21ec6db0faeb30aa467a61dc8b165b4fe6b330cf64de3ac73"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/pytest.log",
+          "sha256": "60c8639dd9fcdb427181a2c067ba4a9052f878c8405020c93be16f5efa62f703"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_task_reviewer_separation.py#test_native_executor_alone_cannot_review_and_invalid_history_never_writes": {
+      "authority": "M04/M08/R02",
+      "source_commit": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
+      "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "baseline_node": "tests/test_task_reviewer_separation.py::test_native_executor_alone_cannot_review_and_invalid_history_never_writes",
+      "replacement_node": "upstream/core/tests/test_task_reviewer_separation.py::test_native_executor_review_refuses_invalid_history_and_preserves_attribution",
+      "tested_git_blob": "f2319bf5c668a3b825a43691174b8557e9fd07f0",
+      "passed": [
+        "test_native_executor_review_refuses_invalid_history_and_preserves_attribution[approve]",
+        "test_native_executor_review_refuses_invalid_history_and_preserves_attribution[reject]"
+      ],
+      "reason": "Invalid history still prevents writes for approve and reject. A valid recorded executor review retains conflict and author attribution.",
+      "suite_passed": 46,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/junit.xml",
+          "sha256": "151ad929ed5f4fc21ec6db0faeb30aa467a61dc8b165b4fe6b330cf64de3ac73"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/pytest.log",
+          "sha256": "60c8639dd9fcdb427181a2c067ba4a9052f878c8405020c93be16f5efa62f703"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_task_reviewer_separation.py#test_new_boards_and_default_template_versions_keep_enforce_default": {
+      "authority": "M04/M08/R02",
+      "source_commit": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
+      "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "baseline_node": "tests/test_task_reviewer_separation.py::test_new_boards_and_default_template_versions_keep_enforce_default",
+      "replacement_node": "upstream/core/tests/test_task_reviewer_separation.py::test_new_boards_and_default_template_versions_use_advisory_default",
+      "tested_git_blob": "f2319bf5c668a3b825a43691174b8557e9fd07f0",
+      "passed": [
+        "test_new_boards_and_default_template_versions_use_advisory_default"
+      ],
+      "reason": "New Boards and default template versions use the authorized advisory default.",
+      "suite_passed": 46,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/junit.xml",
+          "sha256": "151ad929ed5f4fc21ec6db0faeb30aa467a61dc8b165b4fe6b330cf64de3ac73"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/pytest.log",
+          "sha256": "60c8639dd9fcdb427181a2c067ba4a9052f878c8405020c93be16f5efa62f703"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_open_qa_count_badges.py#test_inherited_answered_qa_does_not_inflate_open_qa_count": {
+      "authority": "M01/K05/K15",
+      "candidate_parent_commit": "cce13eca642baa385d360dfb8bad1dd889421b09",
+      "baseline_commits": {
+        "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+        "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+      },
+      "baseline_node": "tests/test_open_qa_count_badges.py::test_inherited_answered_qa_does_not_inflate_open_qa_count",
+      "replacement_node": "upstream/core/tests/test_open_qa_count_badges.py::test_inherited_answered_qa_does_not_inflate_open_qa_count",
+      "tested_git_blob": "60ce36f99329cb2ca531866231c36bfe61c89f2a",
+      "tested_sha256_lf": "19ceba2428dd895e4b79d71705e22762e493fe604ce5ed556dced30f351802ee",
+      "verified_behavior": [
+        "The retained propagation copies the full question set.",
+        "The pending row keeps an empty answer timestamp. The answered text and choice rows keep non-null timestamps and their original answer values."
+      ],
+      "native_propagation": {
+        "baseline_blob": "da5cc0f84b9aa3de697f8143c954eb0796ca505a",
+        "candidate_blob": "c4e4c82a5d717af21c086380778cf12ed86fa198",
+        "namespace_only": true
+      },
+      "tagged_original_assertion": {
+        "counts": {
+          "passed": 4,
+          "failure": 1
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-inheritance-control/junit.xml",
+          "sha256": "b9bafd35c07d6667de1461caa1c6adca6a3a34a8573f025b99ecac411fdae3d1"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-inheritance-control/pytest.log",
+          "sha256": "606815202f57d33efd608a517e93b159afac1826a56983f024faa8435914424e"
+        },
+        "test_cases": {
+          "test_ideation_open_qa_count_counts_only_unanswered_and_exposes_scope": "passed",
+          "test_ideation_summary_scope_absent_and_zero_count_when_clean": "passed",
+          "test_spec_open_qa_count": "passed",
+          "test_card_columns_open_qa_count": "passed",
+          "test_inherited_answered_qa_does_not_inflate_open_qa_count": "failure"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-inheritance-control/exit.json",
+          "sha256": "7650ed14b0dcbbbf9305de3e756e12b62382acb5d8341b832d0bca22654422b4"
+        }
+      },
+      "tagged_characterization": {
+        "counts": {
+          "passed": 5
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-characterization/junit.xml",
+          "sha256": "0f5582a68a16b447087fbff60cdd9bcad12a4a03d2940c786c67abb8490f66cf"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-characterization/pytest.log",
+          "sha256": "32097cfd6abc1634e71256b524341073c9d8be7c872d24a3e858dd778474da55"
+        },
+        "test_cases": {
+          "test_ideation_open_qa_count_counts_only_unanswered_and_exposes_scope": "passed",
+          "test_ideation_summary_scope_absent_and_zero_count_when_clean": "passed",
+          "test_spec_open_qa_count": "passed",
+          "test_card_columns_open_qa_count": "passed",
+          "test_inherited_answered_qa_does_not_inflate_open_qa_count": "passed"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-characterization/exit.json",
+          "sha256": "5728c4f22907eb61cc676cc4ac025ae6f19fcaa93231ec9edba00aec366fe22c"
+        },
+        "scope": "Use the replacement method with the pinned namespace in the untouched tagged module."
+      },
+      "r5_characterization": {
+        "counts": {
+          "passed": 5
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/r5-core-qa-characterization/junit.xml",
+          "sha256": "ca764d63e9db8816028641b2bd9eb2b863f1289b4bbab0585803fce8f40f8008"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/r5-core-qa-characterization/pytest.log",
+          "sha256": "8d85b3292ebc8fe689ce552c60899b0b9b282d92581018d90b5d3798cd39fd22"
+        },
+        "test_cases": {
+          "test_ideation_open_qa_count_counts_only_unanswered_and_exposes_scope": "passed",
+          "test_ideation_summary_scope_absent_and_zero_count_when_clean": "passed",
+          "test_spec_open_qa_count": "passed",
+          "test_card_columns_open_qa_count": "passed",
+          "test_inherited_answered_qa_does_not_inflate_open_qa_count": "passed"
+        },
+        "source_hash": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/r5-core-qa-characterization/source-sha256-lf.txt",
+          "sha256": "06254a7d9cac1a7f80a772a24e63082f21c17949b09e75783c256dba55d5f736"
+        }
+      }
+    },
+    "test_baseline:community:tests/test_task_review_currentness.py#test_review_rechecks_human_policy_changed_after_board_read": {
+      "authority": "M04/M08/R02",
+      "source_commit": "320d49a0e063c15383983b23b2f4780149f42997",
+      "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "baseline_node": "tests/test_task_review_currentness.py::test_review_rechecks_human_policy_changed_after_board_read",
+      "replacement_node": "tests/test_task_review_currentness.py::test_review_rechecks_board_policy_changed_after_initial_read",
+      "tested_git_blob": "fdff4adfe93e65ab56944d3ae21caa73b2272ec2",
+      "passed": [
+        "test_review_rechecks_board_policy_changed_after_initial_read"
+      ],
+      "observed_behavior": [
+        "Both editions reload the committed board policy after the first read under the review write boundary.",
+        "The Community baseline enforces actor separation. Lite persists the newly effective advisory warning and the real rejection.",
+        "Both suites preserve stale-subject rejection and required Task validation for direct completion."
+      ],
+      "baseline": {
+        "passed": [
+          "test_direct_done_preserves_required_task_validation[in_progress-bug]",
+          "test_direct_done_preserves_required_task_validation[in_progress-normal]",
+          "test_direct_done_preserves_required_task_validation[validation-bug]",
+          "test_direct_done_preserves_required_task_validation[validation-normal]",
+          "test_review_cannot_approve_subject_edited_in_another_semantic_session",
+          "test_review_rechecks_human_policy_changed_after_board_read"
+        ],
+        "file_sha256": "a3a31b3c3973c6c5dc99490a3af8fecea92b6821fb6a6c285440282d2ada6a98",
+        "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "artifacts": {
+          "exit.json": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-task-review-currentness/exit.json",
+            "sha256": "3b8256b80f7a4df6a985070b612ae4c51e87432ab67aa37174520f4b584fcdcd"
+          },
+          "junit.xml": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-task-review-currentness/junit.xml",
+            "sha256": "7d8e078d686744ef776bb13e327a96e070e4a6ddc9000eb298385b6b52679f65"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-task-review-currentness/pytest.log",
+            "sha256": "1ea1a2126097aefcfaf3d0ccc2388e4d7a0392a64cf3319e22be8af27ff24c5a"
+          }
+        }
+      },
+      "lite": {
+        "passed": [
+          "test_direct_done_preserves_required_task_validation[in_progress-bug]",
+          "test_direct_done_preserves_required_task_validation[in_progress-normal]",
+          "test_direct_done_preserves_required_task_validation[validation-bug]",
+          "test_direct_done_preserves_required_task_validation[validation-normal]",
+          "test_review_cannot_approve_subject_edited_in_another_semantic_session",
+          "test_review_rechecks_board_policy_changed_after_initial_read"
+        ],
+        "file_sha256": "982874fd3cbab02b963777357450735a393fadf567d428200f5d0146049e9dee",
+        "source_commit": "320d49a0e063c15383983b23b2f4780149f42997",
+        "artifacts": {
+          "exit.json": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/lite-task-review-currentness/exit.json",
+            "sha256": "809c73a0f145cad4ce437dcf6e2c33c954162a119b0df128f4f4b07e2ed69eab"
+          },
+          "junit.xml": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/lite-task-review-currentness/junit.xml",
+            "sha256": "01549a088144279198c7ef509162de69147947d71955b3b8a19b7b4ce6aac341"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/lite-task-review-currentness/pytest.log",
+            "sha256": "74b741c2b5bd608756e3642e90d5333383d83b9c5449d80c3910ce8c734d6e99"
+          }
+        }
+      }
+    }
+  },
+  "pinned_contract_fixture_recheck": {
+    "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "initial_candidate": "6a94abd2b48ea22b9f0c4d844228aa5dceaa9e76",
+    "corrected_fixture_commit": "8a496e283d806725a356f27281f331d2a74603b5",
+    "pinned_contract_blobs": {
+      "src/okto_pulse/core/models/schemas.py": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+      "src/okto_pulse/core/mcp/server.py": "ca4db9217032f7fc73834c2d25ce542dbf933d0b",
+      "src/okto_pulse/core/application/use_cases/spec_crud.py": "52f9ca3d09379661b0ab3d854535e0a4df3905b8"
+    },
+    "corrected_test_file_blobs": {
+      "upstream/core/tests/test_r01a_specs_structured_validation_uow.py": "aa485c67c8390a2103501fe5364ecd06bba375fc",
+      "upstream/core/tests/test_task_rejected_lifecycle_core.py": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f",
+      "upstream/core/tests/test_transition_core_authorization.py": "d373102c8e808cbafa718e23af2f0434ccecc16b"
+    },
+    "initial_fixture_failure_names": [
+      "test_bug_completion_rechecks_missing_regression_evidence",
+      "test_canonical_permission_authorizes_same_status_scenario_evidence",
+      "test_card_create_schema_exposes_only_lifecycle_entry_states",
+      "test_mcp_create_rejects_consequence_only_initial_status_before_uow",
+      "test_submit_validation_missing_spec_404",
+      "test_test_scenario_same_status_evidence_uses_execute_permission",
+      "test_validation_read_and_submit_foreign_board_fail_closed_without_audit"
+    ],
+    "initial_artifacts": {
+      "junit.xml": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-transition-contracts/junit.xml",
+        "sha256": "529ddbe45c51a5ffddbe79feea317b3e35cf6f2f499bcfeae1e59c10bd86bd61"
+      },
+      "pytest.log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-transition-contracts/pytest.log",
+        "sha256": "def51ec2b708db98176686a6da9ce4c213db5056e4f2c3fbec2bafaa031bc18f"
+      }
+    },
+    "checked_contracts": [
+      "Send the pinned required idempotency key and planning manifest. Confirm a missing or foreign Spec returns 404 and a foreign write produces no audit activity.",
+      "Keep not_started as the sole declared entry state. Present the optional origin_task_id on the Bug fixture and retain the missing regression gate.",
+      "Check the pinned state-scoped scenario interaction permission and the Spec execute permission. Missing either permission prevents the status writer."
+    ],
+    "full_core_recheck": {
+      "passed": 54,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-pinned-contract-fixtures-verified/junit.xml",
+          "sha256": "61a88aebeb78e350ecf17c6aa3d6bbff6e702708379b99c31e704a2865d5e595"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-pinned-contract-fixtures-verified/pytest.log",
+          "sha256": "85bab738ae911962d12e6b8ad11dbddf45d704bbf2fbf254092781dbb86dd2e9"
+        }
+      }
+    },
+    "verified_result_publication_recheck": {
+      "passed": 6,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-pinned-verified-publication/junit.xml",
+          "sha256": "5d2aa5996abb8d3819be32e81786dc24335ffca1ca29651640f8e8b918ae6dd3"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-pinned-verified-publication/pytest.log",
+          "sha256": "5f712b52d320905969dba86c2a6d8392cded991482f63c8f3428f4c47275f9d5"
+        }
+      }
+    }
+  }
+}

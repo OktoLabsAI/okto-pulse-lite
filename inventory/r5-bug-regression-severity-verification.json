@@ -1,0 +1,120 @@
+{
+  "authority": [
+    "M07",
+    "M08",
+    "R06",
+    "A1-07",
+    "A16",
+    "A17",
+    "A68",
+    "A82",
+    "A92"
+  ],
+  "runtime_source_commit": "5151b187a0dd4a396e9176e578e2fff33bb48892",
+  "wheel_sha256": "af7dab7719887adc50f0507d3a65878769c642d70928dfd7aa3dbc0ec83d56b1",
+  "previous_wheel_sha256": "5abc7e10ade3377b6f7af3636c1dba25e47c33645ec843cbc9be7b4b8dc4583f",
+  "wheel_members_changed": [
+    "core/application/use_cases/allowed_transitions.py",
+    "core/services/main.py"
+  ],
+  "original_stores_used": false,
+  "previous_candidate": {
+    "passed": 8,
+    "failures": [
+      "test_board_bug_severity_threshold_matches_preview_and_move[critical-critical-True-True]",
+      "test_board_bug_severity_threshold_matches_preview_and_move[major-critical-True-True]",
+      "test_board_bug_severity_threshold_matches_preview_and_move[major-major-True-True]"
+    ],
+    "junit_sha256": "bef9ad41118793cb3380a1ac238f4ef8f59ec6d1d3553228b27faab6342c7b8e"
+  },
+  "current_candidate": {
+    "passed": 13,
+    "failures": [],
+    "junit_sha256": "bce1377af08d26eb4384c056eaf9f80e267de454e0c46bbd813b5d6e6272dc13"
+  },
+  "rest_preview_and_mutation_cases": [
+    "test_board_bug_severity_threshold_matches_preview_and_move[minor-minor-True-True]",
+    "test_board_bug_severity_threshold_matches_preview_and_move[major-minor-True-False]",
+    "test_board_bug_severity_threshold_matches_preview_and_move[major-major-True-True]",
+    "test_board_bug_severity_threshold_matches_preview_and_move[major-critical-True-True]",
+    "test_board_bug_severity_threshold_matches_preview_and_move[critical-major-True-False]",
+    "test_board_bug_severity_threshold_matches_preview_and_move[critical-critical-True-True]",
+    "test_board_bug_severity_threshold_matches_preview_and_move[major-critical-False-False]"
+  ],
+  "installed_core": {
+    "passed": 76,
+    "failures": [
+      "test_bug_completion_rechecks_missing_regression_evidence",
+      "test_card_create_schema_exposes_only_lifecycle_entry_states",
+      "test_mcp_create_rejects_consequence_only_initial_status_before_uow"
+    ],
+    "junit_sha256": "b9db43fc0ec1ed8a3e5fe4b5ae01109f2a657287b2135b5f683edd7e08f5312a"
+  },
+  "previous_core_controls": {
+    "passed": 0,
+    "failures": [
+      "test_bug_completion_rechecks_missing_regression_evidence",
+      "test_card_create_schema_exposes_only_lifecycle_entry_states",
+      "test_mcp_create_rejects_consequence_only_initial_status_before_uow"
+    ],
+    "junit_sha256": "3509d0d6d54c332803421ee3e181a0df2c0a88acd35ad8432350d00f1de33495"
+  },
+  "installed_completion_in_isolation": {
+    "previous": {
+      "passed": 1,
+      "failures": [],
+      "junit_sha256": "ce389d4ccca53e7fcf3c286d77262ae140d2a8e0a7377ef9b73e8211ce021f3a"
+    },
+    "current": {
+      "passed": 1,
+      "failures": [],
+      "junit_sha256": "0c0818bf2f9035cdb2bb032d28b80635f5e2d1afb99a40dd8eb7ed7c1911cb4b"
+    }
+  },
+  "retained_suite_differences": [
+    "The Core completion fixture omits origin_task_id. Both wheels fail at the same missing fixture field.",
+    "Two Core tests retain earlier Card Started entry-state expectations. Both wheels report the same differences."
+  ],
+  "installed_wheel_smoke": {
+    "result": {
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "0868de74-ae7b-5352-af20-b52934b911c4",
+          "12d83608-933b-4580-af47-d8dd14bce80a"
+        ],
+        "html_sha256": "a7bb139b807647467f25b21f23cc34188ae87cad31898aba691350973012e1fe",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "0868de74-ae7b-5352-af20-b52934b911c4",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1480,
+        "payload_sha256": "2046ac45103366ceffacdb8d48b62cfa72167690b3558b3eba1d85127caefa82",
+        "wheel_sha256": "af7dab7719887adc50f0507d3a65878769c642d70928dfd7aa3dbc0ec83d56b1",
+        "installed_member_count": 1484
+      }
+    },
+    "sha256": "d8a7f28d3df36f49588aa3eda87b3568648bb32b37184241a9d7f6e30b935e3c"
+  },
+  "contracts": {
+    "rest": "inventory/r5-a92-installed-rest-contract.json",
+    "mcp": "inventory/r5-installed-mcp-crosswalk.json",
+    "declarations_changed_from_previous_wheel": false,
+    "pinned_file_delta": "inventory/r5-pinned-file-delta.json"
+  },
+  "scope": "Board severity settings through REST preview and actual Bug start, including disabled and below-threshold cases. A16 remains partial and A92 remains pending."
+}

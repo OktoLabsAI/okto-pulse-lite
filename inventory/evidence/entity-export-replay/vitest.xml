@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="21" failures="0" errors="0" time="2.1953107">
+    <testsuite name="src/components/export/EntityExportDialog.test.tsx" timestamp="2026-11-30T09:56:34.709Z" hostname="Alienware_m15" tests="7" failures="0" errors="0" skipped="0" time="2.0834501">
+        <testcase classname="src/components/export/EntityExportDialog.test.tsx" name="EntityExportDialog &gt; shows the permission-aware manifest and does not claim global completeness" time="0.3122531">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportDialog.test.tsx" name="EntityExportDialog &gt; blocks a false-complete download when selected sources are unavailable" time="0.4182348">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportDialog.test.tsx" name="EntityExportDialog &gt; uses a passive structural HTML preview and downloads with the preflight fence" time="0.4545222">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportDialog.test.tsx" name="EntityExportDialog &gt; seals the exact selected sections before issuing the attachment request" time="0.1872467">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportDialog.test.tsx" name="EntityExportDialog &gt; locks export choices while sealing and generating the attachment" time="0.4083257">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportDialog.test.tsx" name="EntityExportDialog &gt; surfaces preflight failures and retries without a silent fallback" time="0.0953989">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportDialog.test.tsx" name="EntityExportDialog &gt; traps initial focus, closes only the nested layer on Escape, and restores its opener" time="0.204473">
+            <system-err>
+Warning: An update to EntityExportButton inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at EntityExportButton (D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend/src/components/export/EntityExportButton.tsx:11:31)
+    at div
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/export/EntityExportWiring.test.ts" timestamp="2026-11-30T09:56:34.712Z" hostname="Alienware_m15" tests="5" failures="0" errors="0" skipped="0" time="0.01938">
+        <testcase classname="src/components/export/EntityExportWiring.test.ts" name="entity report export wiring &gt; stories/StoryModal.tsx uses the shared server-rendered report action" time="0.0053695">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportWiring.test.ts" name="entity report export wiring &gt; ideations/IdeationModal.tsx uses the shared server-rendered report action" time="0.0028131">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportWiring.test.ts" name="entity report export wiring &gt; refinements/RefinementModal.tsx uses the shared server-rendered report action" time="0.0021715">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportWiring.test.ts" name="entity report export wiring &gt; specs/SpecModal.tsx uses the shared server-rendered report action" time="0.0031306">
+        </testcase>
+        <testcase classname="src/components/export/EntityExportWiring.test.ts" name="entity report export wiring &gt; kanban/CardModal.tsx uses the shared server-rendered report action" time="0.0034467">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/entity-export/reportRenderers.test.ts" timestamp="2026-11-30T09:56:34.714Z" hostname="Alienware_m15" tests="9" failures="0" errors="0" skipped="0" time="0.0924806">
+        <testcase classname="src/lib/entity-export/reportRenderers.test.ts" name="canonical export report renderers &gt; renders passive, standalone HTML and escapes all report content" time="0.0532373">
+        </testcase>
+        <testcase classname="src/lib/entity-export/reportRenderers.test.ts" name="canonical export report renderers &gt; hardens Markdown tables, headings and dynamic code fences" time="0.0012892">
+        </testcase>
+        <testcase classname="src/lib/entity-export/reportRenderers.test.ts" name="canonical export report renderers &gt; provides one semantic identity for both renderers" time="0.0013177">
+        </testcase>
+        <testcase classname="src/lib/entity-export/reportRenderers.test.ts" name="canonical export report renderers &gt; renders Rejected as a human lifecycle state in canonical card reports" time="0.019532">
+        </testcase>
+        <testcase classname="src/lib/entity-export/reportRenderers.test.ts" name="canonical export report renderers &gt; blocks active server HTML: &lt;script&gt;alert(1)&lt;/script&gt;" time="0.0032699">
+        </testcase>
+        <testcase classname="src/lib/entity-export/reportRenderers.test.ts" name="canonical export report renderers &gt; blocks active server HTML: &lt;iframe sandbox src=&quot;data:text/html;base64,PGgxPk1vY2t1cDwvaDE+&quot;&gt;&lt;/iframe&gt;" time="0.0031396">
+        </testcase>
+        <testcase classname="src/lib/entity-export/reportRenderers.test.ts" name="canonical export report renderers &gt; blocks active server HTML: &lt;img src=&quot;https://example.invalid/a.png&quot;&gt;" time="0.0030012">
+        </testcase>
+        <testcase classname="src/lib/entity-export/reportRenderers.test.ts" name="canonical export report renderers &gt; blocks active server HTML: &lt;div onclick=&quot;alert(1)&quot;&gt;x&lt;/div&gt;" time="0.002197">
+        </testcase>
+        <testcase classname="src/lib/entity-export/reportRenderers.test.ts" name="canonical export report renderers &gt; blocks active server HTML: &lt;style&gt;@import &quot;https://example.invalid/a.css&quot;&lt;/style&gt;" time="0.0028433">
+        </testcase>
+    </testsuite>
+</testsuites>

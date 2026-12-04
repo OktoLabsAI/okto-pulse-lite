@@ -1,0 +1,7 @@
+baseline edited.initial allowed
+baseline control.initial allowed
+baseline edited.expired code_investigation_receipt_expired: The target resolution receipt is not current and compatible.
+baseline control.current allowed
+baseline edited.corroborated code_investigation_trust_insufficient: The target resolution receipt is not current and compatible.
+baseline edited.required_move allowed
+baseline persisted Card receipt gate qualified

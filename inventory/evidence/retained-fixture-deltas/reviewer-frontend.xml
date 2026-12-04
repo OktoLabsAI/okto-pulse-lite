@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="reviewer-frontend">
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Task Validation threshold labels &gt; announces Min Confidence and saves its value from the keyboard" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Task Validation threshold labels &gt; announces Min Completeness and saves its value from the keyboard" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Task Validation threshold labels &gt; announces Max Drift and saves its value from the keyboard" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — missing reference policy &gt; defaults to advisory without writing and saves only the human selection" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; shows the legacy default without writing and follows Board/template changes" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout " />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout 0" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout 30001" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — graph query policy &gt; does not save invalid timeout 1.5" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Bug Learning policy &gt; reads omission as advisory without writing a default" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Bug Learning policy &gt; patches only the selected policy and follows the current Board/template" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — Bug regression policy &gt; uses the native defaults and sends only the changed setting" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — coverage overrides &gt; configures the Board-wide Code Evidence Matrix skip independently" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — reviewer attribution &gt; shows a legacy enforce setting as a warning and offers both advisory modes" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — reviewer attribution &gt; patches reviewer_separation_mode when a policy is selected" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — reviewer attribution &gt; uses the creation default and refuses an unknown policy" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — requirement lint languages &gt; renders the five supported languages with none selected by default" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — requirement lint languages &gt; selecting a language patches lint_languages with the added code" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — requirement lint languages &gt; deselecting a language removes only that code, preserving order" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; renders the five canonical thresholds without the legacy completeness threshold" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_confidence on blur" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_clarity on blur" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_assertiveness on blur" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-min_spec_decidability on blur" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — spec validation metric gates &gt; commits bsf-num-max_spec_ambiguity on blur" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; defaults to off and offers the three modes" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; selecting a mode patches impact_evidence_mode" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; the shortcut toggle flips between require and off" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; refuses invalid Impact Evidence policy &quot;banana&quot; without editing" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — execution report evidence mode &gt; refuses invalid Impact Evidence policy null without editing" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; renders the permanent source-blind disclosure without repository controls" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; offers only Advisory and Blocking, with Advisory as the safe default" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible policy null without a write" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible policy {&quot;mode&quot;:&quot;off&quot;} without a write" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; explains the current-coverage requirement in Blocking mode" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits receipt resolution, freshness in minutes and minimum trust" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Accepted attestor policy and preserves the other saved policy values" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Evidence receipt requirement and preserves the other saved policy values" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Implementation overlap policy and preserves the other saved policy values" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Observed source state policy and preserves the other saved policy values" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; edits Receipt content retention and preserves the other saved policy values" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible Delivery Evidence null without a write" />
+    <testcase classname="src/components/board/__tests__/BoardSettingsForm.test.tsx" name="BoardSettingsForm — agent-mediated Code Traceability &gt; refuses incompatible Delivery Evidence &quot;off&quot; without a write" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; fails closed for guideline defaults while authority is 'loading' and keeps Help visible" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; fails closed for guideline defaults while authority is 'permission error' and keeps Help visible" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; fails closed for guideline defaults while authority is 'owner review' and keeps Help visible" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; fails closed for guideline defaults while authority is 'explicit deny' and keeps Help visible" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; loads exact pins for a read-only actor but disables every adoption affordance" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; enables guideline-default management only with both capabilities and opens canonical Help" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; renders active template, defaults, design system, and override diff from REAL api data" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; loads each administrative projection only through its exact read leaf" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; does not dispatch denied create, activate, or deactivate operations" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; allows ordinary version creation without granting Design System mutation" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; persists the Board-wide Code Evidence Matrix skip in a new default version" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; uses Lite authorship defaults when saving the first template" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; composes guideline edit authority with lifecycle actions that change exact pins" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; admin activate action hits the real API and reloads" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; paginates version history at 5 per page" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; hides version pagination when there are 5 or fewer versions" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; shows the native no-template state when the board has no applied snapshot" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; shows no-active-template state gracefully" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; stages guideline default changes and commits them in one version on Save" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; does not silently promote an existing default when its guideline has a newer head" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; shows pinned and latest versions separately and updates the pin only after explicit Use latest plus Save" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; requires a retired default to be unset before another default is added" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; unsetting a default stages an empty ref list, committed on Save" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; keeps the board settings UI visible when guideline candidates fail to load" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; preserves authoritative exact guideline pins when candidates are unavailable" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; creates the first template with the staged guideline default on Save when none exists" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; stages gate edits in a draft and creates ONE version only on Save" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses incompatible template policy null without saving" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses incompatible template policy {&quot;mode&quot;:&quot;off&quot;} without saving" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; versions the stored Bug regression policy and severity together in Global Default" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; versions the reviewer attribution setting in Global Default" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; versions the refinement ambiguity policy and bounded threshold in Global Default" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; versions the curated checklist default and applies it only on Save" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; opens contextual checklist help from Global Default" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; stages task requirement link gate skip in the default board config payload" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; discards staged gate edits without creating a version" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; commits a numeric gate default change on Save" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; keeps the Design System default ref gate mirrored when the default gate mode changes" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses invalid template Impact Evidence &quot;banana&quot;" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses invalid template Impact Evidence null" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; projects and preserves required Impact Evidence when saving another setting" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses invalid template Delivery Evidence null" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; refuses invalid template Delivery Evidence &quot;off&quot;" />
+    <testcase classname="src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx" name="DefaultBoardConfigPanel &gt; projects and preserves advisory Delivery Evidence when saving another setting" />
+  </testsuite>
+</testsuites>

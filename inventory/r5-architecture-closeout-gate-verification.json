@@ -1,0 +1,80 @@
+{
+  "scope": "Preserve separately the architecture findings refusal and the unresolved propagation refusal at native completion.",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "product_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel": {
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "resource_gate_sha256": "ac4171a186c38fd75be74599da23ecc8d307f5022fce334b3a0f1e5bf969bb85",
+  "gate_ids": [
+    "gate_contract:architecture_findings_closeout",
+    "gate_contract:architecture_propagation_closeout"
+  ],
+  "test_declarations": [
+    {
+      "id": "test_baseline:core:tests/test_architecture_finding_gate_fixes.py#test_spec_done_architecture_findings_gate_blocks_and_releases",
+      "name": "test_spec_done_architecture_findings_gate_blocks_and_releases",
+      "baseline_line": 97
+    },
+    {
+      "id": "test_baseline:core:tests/test_resource_gate_service.py#test_completion_fails_closed_on_architecture_propagation_block_without_findings",
+      "name": "test_completion_fails_closed_on_architecture_propagation_block_without_findings",
+      "baseline_line": 128
+    },
+    {
+      "id": "test_baseline:core:tests/test_resource_gate_service.py#test_architecture_finding_gate_blocks_level1_done_until_resolved",
+      "name": "test_architecture_finding_gate_blocks_level1_done_until_resolved",
+      "baseline_line": 1345
+    },
+    {
+      "id": "test_baseline:core:tests/test_resource_gate_service.py#test_architecture_finding_gate_blocks_all_level1_owner_types_with_same_remediation",
+      "name": "test_architecture_finding_gate_blocks_all_level1_owner_types_with_same_remediation",
+      "baseline_line": 1641
+    },
+    {
+      "id": "test_baseline:core:tests/test_resource_gate_service.py#test_architecture_finding_gate_visible_on_spec_validation_but_blocks_spec_done",
+      "name": "test_architecture_finding_gate_visible_on_spec_validation_but_blocks_spec_done",
+      "baseline_line": 1771
+    }
+  ],
+  "runs": {
+    "source": {
+      "passed": 5,
+      "junit": {
+        "path": "inventory/evidence/architecture-closeout/source.xml",
+        "sha256": "0bbf0e8b1a58b63334db51d9e465331ba63990d11e2d35bc28e0c615ab02864a"
+      },
+      "log": {
+        "path": "inventory/evidence/architecture-closeout/source.log",
+        "sha256": "f217b252b7629b3bc754a2ec3767c98b73a26490bdf9eb4a1f982b2e06b037b0"
+      }
+    },
+    "installed": {
+      "passed": 5,
+      "junit": {
+        "path": "inventory/evidence/architecture-closeout/installed.xml",
+        "sha256": "e177f419950789bc45d6fa217ca37f95389e23f1e1e9d8ba79903c4552d919dc"
+      },
+      "log": {
+        "path": "inventory/evidence/architecture-closeout/installed.log",
+        "sha256": "b45d82c6f0f4d2b06cea0646cc70cefac21be2fe41e677564e20050d3d3414b1"
+      }
+    }
+  },
+  "installed_harness": {
+    "runner": {
+      "path": "scripts/replay_lite_architecture_closeout.py",
+      "sha256": "23b1ac9de62b1a1ab258cc094225ee5f7414c3bedf928d8bf731b560f02358c4"
+    },
+    "conftest": {
+      "path": "upstream/core/tests/conftest.py",
+      "source_sha256": "47d101f16e4a68bf863d2bc028fb6a36ebabc0f3c4c940d7e700963bc138eedd",
+      "installed_sha256": "856553ded547cf328411855d8193d93ae75c1dd5953f026aa122064208c14d20"
+    },
+    "change": "Only the fixture's Core origin changes. The five test functions and fixture helpers are copied intact."
+  },
+  "original_stores_used": false
+}

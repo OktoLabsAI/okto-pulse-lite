@@ -1,0 +1,11 @@
+{
+  "review": "validation",
+  "group": "core",
+  "selectors": [
+    "upstream/core/tests/test_quality_assessment_currentness.py",
+    "upstream/core/tests/test_quality_assessment_lifecycle.py",
+    "upstream/core/tests/test_spec_validation_composition.py",
+    "upstream/core/tests/test_spec_validation_current_input.py",
+    "upstream/core/tests/test_validation_cycle_contract.py"
+  ]
+}

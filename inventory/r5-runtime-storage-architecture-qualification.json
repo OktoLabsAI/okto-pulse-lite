@@ -1,0 +1,1625 @@
+{
+  "scope": "Qualified startup, verified recovery and package boundary surfaces of the Windows Lite candidate.",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "source_parent": "d126c3cbf01fc8a723c708e39fbfa1415235f169",
+  "wheel": {
+    "path": "D:/tmp/r5-igr/runtime-architecture-d126/candidate/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8"
+  },
+  "isolated_run": {
+    "platform": "Windows",
+    "distribution_installation": "D:/tmp/r5-igr/runtime-architecture-d126/venv/Lib/site-packages",
+    "dependencies": "The isolated wheel reuses the existing qualified dependency installation to avoid duplicating its payload.",
+    "store_fixtures": "All runtime checks used disposable directories outside the source checkout."
+  },
+  "source_regression": {
+    "before_product_change": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/runtime-architecture-d126/before-link-regression.xml",
+        "sha256": "6783dcc7713446a0f396423761a8b1341b5d032e02c877cfa4081934351e8426"
+      },
+      "failing_link_variants": [
+        "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[database]",
+        "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[journal]",
+        "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[shm]",
+        "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[wal]"
+      ]
+    },
+    "passing_link_variants": [
+      "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[database]",
+      "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[journal]",
+      "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[shm]",
+      "tests/test_data_home_identity.py::test_claimed_home_refuses_shared_sqlite_files[wal]"
+    ]
+  },
+  "source_tests": {
+    "passing_cases": 528,
+    "test_files": 40,
+    "groups": {
+      "home": {
+        "count": 66,
+        "case_count_by_file": {
+          "tests/test_cli_init.py": 24,
+          "tests/test_cli_init_lock_capability.py": 2,
+          "tests/test_cli_serve.py": 3,
+          "tests/test_cli_status.py": 1,
+          "tests/test_cli_storage_guidance.py": 4,
+          "tests/test_data_home_identity.py": 22,
+          "tests/test_package_version_adapter.py": 2,
+          "tests/test_terms_acceptance_cli.py": 8
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/home-junit.xml",
+          "sha256": "4cda080c6e457227466d89f5fa644ea5c776f8fe4ee7d22791bfae6e3f57aea8"
+        },
+        "pytest_transcript": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/home-pytest.log",
+          "sha256": "a6db5cf675e97ceb2a1b3d1ebeeea646599343ba7ec9967a5914f58f395a3ab6"
+        }
+      },
+      "storage": {
+        "count": 182,
+        "case_count_by_file": {
+          "tests/test_amendment_storage_upgrade.py": 7,
+          "tests/test_current_relational_schema.py": 49,
+          "tests/test_migration_runtime_fence.py": 17,
+          "tests/test_recovery_storage_references.py": 20,
+          "tests/test_relational_schema_transaction.py": 13,
+          "tests/test_storage_recovery_snapshot.py": 23,
+          "tests/test_storage_upgrade_v043.py": 11,
+          "tests/test_verification_storage_upgrade.py": 42
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/storage-junit.xml",
+          "sha256": "1a32cb049ef9cf2a2d4b0efc369f0ac36770885f61863e3406dca8e1c8937b6d"
+        },
+        "pytest_transcript": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/storage-pytest.log",
+          "sha256": "d2c06e78e983bbe66f3a46549a3c67c913a9f9f0fcc1766ed77962e5011a4354"
+        }
+      },
+      "composition": {
+        "count": 116,
+        "case_count_by_file": {
+          "tests/test_af21_core_import_boundary.py": 23,
+          "tests/test_af27_rebuild_audit_storage_adapter.py": 24,
+          "tests/test_af29_s3r_rebuild_audit_artifact_adapter.py": 1,
+          "tests/test_af33_capstone_community_readiness.py": 5,
+          "tests/test_board_runtime_activation_api.py": 20,
+          "tests/test_global_discovery_recovery_runtime_composition.py": 19,
+          "tests/test_native_runtime_settings_startup.py": 2,
+          "tests/test_r01b_unit_of_work_parity.py": 15,
+          "tests/test_runtime_composition_builder.py": 7
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/composition-junit.xml",
+          "sha256": "269663e0aa460ba314403f22fd37d1efc7185ccb1e6a75aa836b2c5b4465a0a4"
+        },
+        "pytest_transcript": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/composition-pytest.log",
+          "sha256": "a1a8dae71e8dde268acb5d1319b64fa0c537c798c9a08005ed13f0c2320d4245"
+        }
+      },
+      "core": {
+        "count": 38,
+        "case_count_by_file": {
+          "upstream/core/tests/test_af20_import_boundary_governance.py": 6,
+          "upstream/core/tests/test_af33_capstone_conformance.py": 8,
+          "upstream/core/tests/test_r01c_startup_parity_runtime.py": 2,
+          "upstream/core/tests/test_repositories_unit_of_work_04.py": 10,
+          "upstream/core/tests/test_runtime_composition_scope.py": 12
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/core-junit.xml",
+          "sha256": "6f5d32f2c5917942e906cbb5199913a4a4afd5b6df76576d0646f0649aa748f6"
+        },
+        "pytest_transcript": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/core-pytest.log",
+          "sha256": "38724718a553eb86a9efde5a0f24f2d52c4e950478fcc5a71fc30df1319e447f"
+        }
+      },
+      "boundaries-community": {
+        "count": 17,
+        "case_count_by_file": {
+          "tests/test_distribution_compatibility.py": 7,
+          "tests/test_f13_adapter_provenance.py": 4,
+          "tests/test_seed_demo.py": 6
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/boundaries-community-junit.xml",
+          "sha256": "3dc87b02bc28f6f022753521c67d42f1bf0f88fbb62d25d51f4cca2f26fa30fb"
+        },
+        "pytest_transcript": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/boundaries-community-pytest.log",
+          "sha256": "494e6bfce9bc27fce32454c3b86eecc5ada408682202a6cea31b3dbc32d30567"
+        }
+      },
+      "boundaries-core": {
+        "count": 51,
+        "case_count_by_file": {
+          "upstream/core/tests/test_conformance_suite_15.py": 16,
+          "upstream/core/tests/test_f13_adapter_provenance.py": 6,
+          "upstream/core/tests/test_fcc07a_conformance_matrix.py": 12,
+          "upstream/core/tests/test_r05e_dependency_conformance.py": 17
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/boundaries-core-junit.xml",
+          "sha256": "547297b598bdeed766e3b3e1990cbeb4b204ef522f09a5aef59703d7f6524f42"
+        },
+        "pytest_transcript": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/boundaries-core-pytest.log",
+          "sha256": "761ac86b12ac784db043520840fd5b01c42b1c4a146407592040f174daaa8a1b"
+        }
+      },
+      "architecture-storage-runtime": {
+        "count": 58,
+        "case_count_by_file": {
+          "tests/test_code_traceability_rest.py": 17,
+          "tests/test_community_grafx_only.py": 16,
+          "tests/test_grafx_board_operational_providers.py": 25
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/architecture-storage-runtime-junit.xml",
+          "sha256": "3738785f202f499b3304dec3a3ed6efc016f0add36e3cca394a9cdc3eeae21c0"
+        },
+        "pytest_transcript": {
+          "path": "D:/tmp/r5-igr/runtime-architecture-d126/architecture-storage-runtime-pytest.log",
+          "sha256": "d3576a46edd9b0f7d9163fa3d1c3a5723724d52a265d47e39439f7c643a31c14"
+        }
+      }
+    }
+  },
+  "installed_evidence": {
+    "wheel_smoke": {
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "66aa15be-344e-4619-87de-20e3128ba0c8",
+          "77e017ae-301e-577b-b14d-7a04bc302b59"
+        ],
+        "html_sha256": "9bf70069e9515d6e090b1114bd2d97edac499aa1f1e311a7cf542344bb0e3252",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "77e017ae-301e-577b-b14d-7a04bc302b59",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "2501c6afd2977eb7beba47f8208cccad279d63cc0dd09291d9451cefc70d6b7c",
+        "wheel_sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+        "installed_member_count": 1486
+      }
+    },
+    "sqlite_file_aliases": {
+      "wheel_installation": "D:/tmp/r5-igr/runtime-architecture-d126/venv/Lib/site-packages",
+      "checks_passed": 12,
+      "all_fixture_bytes_and_tree_members_unchanged": true,
+      "case_results": {
+        "main": {
+          "commands": {
+            "init": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db."
+            },
+            "serve": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db."
+            },
+            "backup": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db."
+            }
+          },
+          "preserved_file_hashes": {
+            "claimed": null,
+            "original": null,
+            "claimed/.pulse-lite-store.json": "aa781cb80afb1c9e037253ccfe5898368c899e3eca3eefdbaec099b653a0e7e9",
+            "claimed/data": null,
+            "original/pulse.db": "6adc3a556a99521108e91f7d3733d092e84a1221bafbbb1a73cf2f069da5ef44",
+            "claimed/data/pulse.db": "6adc3a556a99521108e91f7d3733d092e84a1221bafbbb1a73cf2f069da5ef44"
+          }
+        },
+        "wal": {
+          "commands": {
+            "init": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db-wal."
+            },
+            "serve": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db-wal."
+            },
+            "backup": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db-wal."
+            }
+          },
+          "preserved_file_hashes": {
+            "claimed": null,
+            "original": null,
+            "claimed/.pulse-lite-store.json": "aa781cb80afb1c9e037253ccfe5898368c899e3eca3eefdbaec099b653a0e7e9",
+            "claimed/data": null,
+            "original/pulse.db": "6adc3a556a99521108e91f7d3733d092e84a1221bafbbb1a73cf2f069da5ef44",
+            "original/pulse.db-wal": "7042226784e5df7bc1283767fae98fe0a21ee8cccf8f235331febe05198ed679",
+            "claimed/data/pulse.db-wal": "7042226784e5df7bc1283767fae98fe0a21ee8cccf8f235331febe05198ed679"
+          }
+        },
+        "shm": {
+          "commands": {
+            "init": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db-shm."
+            },
+            "serve": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db-shm."
+            },
+            "backup": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db-shm."
+            }
+          },
+          "preserved_file_hashes": {
+            "claimed": null,
+            "original": null,
+            "claimed/.pulse-lite-store.json": "aa781cb80afb1c9e037253ccfe5898368c899e3eca3eefdbaec099b653a0e7e9",
+            "claimed/data": null,
+            "original/pulse.db": "6adc3a556a99521108e91f7d3733d092e84a1221bafbbb1a73cf2f069da5ef44",
+            "original/pulse.db-shm": "7042226784e5df7bc1283767fae98fe0a21ee8cccf8f235331febe05198ed679",
+            "claimed/data/pulse.db-shm": "7042226784e5df7bc1283767fae98fe0a21ee8cccf8f235331febe05198ed679"
+          }
+        },
+        "journal": {
+          "commands": {
+            "init": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db-journal."
+            },
+            "serve": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db-journal."
+            },
+            "backup": {
+              "exit_code": 2,
+              "message": "STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: pulse.db-journal."
+            }
+          },
+          "preserved_file_hashes": {
+            "claimed": null,
+            "original": null,
+            "claimed/.pulse-lite-store.json": "aa781cb80afb1c9e037253ccfe5898368c899e3eca3eefdbaec099b653a0e7e9",
+            "claimed/data": null,
+            "original/pulse.db": "6adc3a556a99521108e91f7d3733d092e84a1221bafbbb1a73cf2f069da5ef44",
+            "original/pulse.db-journal": "7042226784e5df7bc1283767fae98fe0a21ee8cccf8f235331febe05198ed679",
+            "claimed/data/pulse.db-journal": "7042226784e5df7bc1283767fae98fe0a21ee8cccf8f235331febe05198ed679"
+          }
+        }
+      }
+    },
+    "openapi_schema_ids": {
+      "installed_app": "D:\\tmp\\r5-igr\\runtime-architecture-d126\\venv\\Lib\\site-packages\\pulse_lite\\app.py",
+      "baseline_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
+      "installed_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+      "component_count": 819,
+      "unique_local_component_references": 818,
+      "retained_qualified_ids": [
+        "okto_pulse__community__api__policy_governance__GuidelineBindingProvenance",
+        "okto_pulse__community__api__policy_governance__GuidelineBindingState",
+        "okto_pulse__community__api__policy_governance__GuidelineContextScope",
+        "okto_pulse__community__api__policy_governance__GuidelineLifecycleStatus",
+        "okto_pulse__community__api__policy_governance__GuidelineMetricDirection",
+        "okto_pulse__community__api__policy_governance__PolicyEntityType",
+        "okto_pulse__core__domain__guideline_policy__GuidelineBindingProvenance",
+        "okto_pulse__core__domain__guideline_policy__GuidelineBindingState",
+        "okto_pulse__core__domain__guideline_policy__GuidelineContextScope",
+        "okto_pulse__core__domain__guideline_policy__GuidelineLifecycleStatus",
+        "okto_pulse__core__domain__guideline_policy__GuidelineMetricDirection",
+        "okto_pulse__core__domain__guideline_policy__PolicyEntityType"
+      ],
+      "retained_qualified_references": [
+        "okto_pulse__community__api__policy_governance__GuidelineBindingProvenance",
+        "okto_pulse__community__api__policy_governance__GuidelineBindingState",
+        "okto_pulse__community__api__policy_governance__GuidelineContextScope",
+        "okto_pulse__community__api__policy_governance__GuidelineLifecycleStatus",
+        "okto_pulse__community__api__policy_governance__GuidelineMetricDirection",
+        "okto_pulse__community__api__policy_governance__PolicyEntityType",
+        "okto_pulse__core__domain__guideline_policy__GuidelineBindingProvenance",
+        "okto_pulse__core__domain__guideline_policy__GuidelineBindingState",
+        "okto_pulse__core__domain__guideline_policy__GuidelineContextScope",
+        "okto_pulse__core__domain__guideline_policy__GuidelineLifecycleStatus",
+        "okto_pulse__core__domain__guideline_policy__GuidelineMetricDirection",
+        "okto_pulse__core__domain__guideline_policy__PolicyEntityType"
+      ],
+      "retained_route_references": {},
+      "baseline_qualified_ids_absent": [],
+      "dangling_local_component_references": [],
+      "internal_component_names_exposed": [],
+      "repeat_generation_cached": true,
+      "alias_collision_fails_closed": true
+    },
+    "storage_software_identity": {
+      "distribution": "0.4.3",
+      "grafx_board_storage": "0.4.3",
+      "rebuild_audit_storage": "0.4.3"
+    },
+    "probe_artifacts": [
+      {
+        "path": "D:/tmp/r5-igr/runtime-architecture-d126/wheel-smoke-verified.json",
+        "sha256": "4b947158ebcecc5ae5c65202eef1750b457070b834cba766e699d7a92697c052"
+      },
+      {
+        "path": "D:/tmp/r5-igr/runtime-architecture-d126/installed-alias-refusals.json",
+        "sha256": "f5fcd57eaf83d653fd37535b4ffa22e7bf60c8c01f636388682a88272f0842cd"
+      },
+      {
+        "path": "D:/tmp/r5-igr/runtime-architecture-d126/verify-installed-sqlite-alias-final.py",
+        "sha256": "8e81aa2844efbbf14d853239bf9efbe584729503e93af8ff0aac9935e4680c42"
+      },
+      {
+        "path": "D:/tmp/r5-igr/runtime-architecture-d126/installed-openapi-namespace-report.json",
+        "sha256": "cd478cc20392eb1af37918fa2cd9936736ce00e52a73fa7131889e6de800941d"
+      },
+      {
+        "path": "D:/tmp/r5-igr/runtime-architecture-d126/verify-installed-openapi-names.py",
+        "sha256": "1ae6f4fe4617ab2bcbf4a7e9d155edf23e1d8fe34c357e009316d228bb5f8a58"
+      },
+      {
+        "path": "D:/tmp/r5-igr/runtime-architecture-d126/installed-storage-version-proof.json",
+        "sha256": "1ab07083d970bffaae6ae65c93fa31dca6498de055b706e7d8120f0e4f04e636"
+      },
+      {
+        "path": "D:/tmp/r5-igr/runtime-architecture-d126/verify-installed-storage-versions.py",
+        "sha256": "e86202815ee3d21cd630b8977f5febaf07abfe8d03b059da0cabf584d51f6adb"
+      }
+    ]
+  },
+  "qualifications": {
+    "architecture:community:src/okto_pulse/community/data_home.py": {
+      "authority": "M12",
+      "baseline_blob": "a1e4eeb760f3bbf5763dba65da630065b3aa6091",
+      "candidate_path": "src/pulse_lite/data_home.py",
+      "candidate_blob": "892af6cc4fabcc0c9553a67323a482243405f7d6",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "replace",
+          "baseline_start": 1,
+          "baseline_lines": 1,
+          "candidate_start": 1,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 5,
+          "baseline_lines": 0,
+          "candidate_start": 5,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 6,
+          "baseline_lines": 0,
+          "candidate_start": 8,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 8,
+          "baseline_lines": 1,
+          "candidate_start": 12,
+          "candidate_lines": 5
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 11,
+          "baseline_lines": 2,
+          "candidate_start": 19,
+          "candidate_lines": 49
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 16,
+          "baseline_lines": 1,
+          "candidate_start": 71,
+          "candidate_lines": 36
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 18,
+          "baseline_lines": 6,
+          "candidate_start": 108,
+          "candidate_lines": 20
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 27,
+          "baseline_lines": 3,
+          "candidate_start": 131,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 31,
+          "baseline_lines": 7,
+          "candidate_start": 133,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Refuse a linked SQLite main file or sidecar before startup can mutate either home. Preserve the fresh claim, lock and incompatible-store contract.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_cli_init_lock_capability.py": 2,
+        "tests/test_data_home_identity.py": 22
+      },
+      "installed_checks": [
+        "wheel_smoke",
+        "sqlite_file_aliases"
+      ],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/data_home.py",
+        "files:community:src/okto_pulse/community/data_home.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/data_home.py",
+        "files:community:src/okto_pulse/community/data_home.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/cli.py": {
+      "authority": "M01/M11/M12",
+      "baseline_blob": "aa1d236d4a73aade11bff7236eb752bfeaab1010",
+      "candidate_path": "src/pulse_lite/cli.py",
+      "candidate_blob": "5bb92b8301855220adecb863254f2c79415d3b78",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "replace",
+          "baseline_start": 294,
+          "baseline_lines": 4,
+          "candidate_start": 294,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 309,
+          "baseline_lines": 4,
+          "candidate_start": 306,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 359,
+          "baseline_lines": 1,
+          "candidate_start": 353,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 620,
+          "baseline_lines": 1,
+          "candidate_start": 614,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 622,
+          "baseline_lines": 0,
+          "candidate_start": 616,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 624,
+          "baseline_lines": 0,
+          "candidate_start": 620,
+          "candidate_lines": 9
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 625,
+          "baseline_lines": 1,
+          "candidate_start": 630,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 657,
+          "baseline_lines": 1,
+          "candidate_start": 663,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 677,
+          "baseline_lines": 1,
+          "candidate_start": 683,
+          "candidate_lines": 5
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 763,
+          "baseline_lines": 7,
+          "candidate_start": 773,
+          "candidate_lines": 8
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 777,
+          "baseline_lines": 0,
+          "candidate_start": 788,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 816,
+          "baseline_lines": 1,
+          "candidate_start": 829,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 953,
+          "baseline_lines": 1,
+          "candidate_start": 966,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 955,
+          "baseline_lines": 0,
+          "candidate_start": 967,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 963,
+          "baseline_lines": 5,
+          "candidate_start": 976,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 989,
+          "baseline_lines": 0,
+          "candidate_start": 998,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 1013,
+          "baseline_lines": 1,
+          "candidate_start": 1023,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 1291,
+          "baseline_lines": 2,
+          "candidate_start": 1301,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 1304,
+          "baseline_lines": 1,
+          "candidate_start": 1314,
+          "candidate_lines": 3
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 1311,
+          "baseline_lines": 0,
+          "candidate_start": 1323,
+          "candidate_lines": 10
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 1316,
+          "baseline_lines": 0,
+          "candidate_start": 1338,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 1336,
+          "baseline_lines": 0,
+          "candidate_start": 1359,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 1530,
+          "baseline_lines": 0,
+          "candidate_start": 1554,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 1531,
+          "baseline_lines": 0,
+          "candidate_start": 1556,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 1533,
+          "baseline_lines": 0,
+          "candidate_start": 1560,
+          "candidate_lines": 3
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 1540,
+          "baseline_lines": 1,
+          "candidate_start": 1570,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 1545,
+          "baseline_lines": 2,
+          "candidate_start": 1575,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 1550,
+          "baseline_lines": 6,
+          "candidate_start": 1580,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 1586,
+          "baseline_lines": 0,
+          "candidate_start": 1612,
+          "candidate_lines": 49
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 1593,
+          "baseline_lines": 1,
+          "candidate_start": 1668,
+          "candidate_lines": 4
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 1611,
+          "baseline_lines": 1,
+          "candidate_start": 1689,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Exercise explicit init, locked auto-init, repeated serve, verified copy upgrade, typed refusal, SQLite and full backup, and opening a restored copy.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_cli_init.py": 24,
+        "tests/test_cli_init_lock_capability.py": 2,
+        "tests/test_cli_serve.py": 3,
+        "tests/test_cli_storage_guidance.py": 4,
+        "tests/test_data_home_identity.py": 22,
+        "tests/test_storage_recovery_snapshot.py": 23,
+        "tests/test_storage_upgrade_v043.py": 11
+      },
+      "installed_checks": [
+        "wheel_smoke",
+        "sqlite_file_aliases"
+      ],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/cli.py",
+        "files:community:src/okto_pulse/community/cli.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/cli.py",
+        "files:community:src/okto_pulse/community/cli.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/seed.py": {
+      "authority": "M11/M12",
+      "baseline_blob": "34b36b6306aa59ec81d6635e7452e36d3fc3f7db",
+      "candidate_path": "src/pulse_lite/seed.py",
+      "candidate_blob": "5ba3381b49879620ce1c33b8dedea43edf9f2d1f",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "insert",
+          "baseline_start": 16,
+          "baseline_lines": 0,
+          "candidate_start": 16,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 96,
+          "baseline_lines": 0,
+          "candidate_start": 97,
+          "candidate_lines": 9
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 119,
+          "baseline_lines": 0,
+          "candidate_start": 129,
+          "candidate_lines": 19
+        }
+      ],
+      "behavior_verified": "Commit starter Board bootstrap intent with the seeded Board and retain idempotency, rollback and credential delivery after cancellation.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_cli_init.py": 24,
+        "tests/test_runtime_composition_builder.py": 7,
+        "tests/test_seed_demo.py": 6
+      },
+      "installed_checks": [
+        "wheel_smoke"
+      ],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/seed.py",
+        "files:community:src/okto_pulse/community/seed.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/seed.py",
+        "files:community:src/okto_pulse/community/seed.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/app.py": {
+      "authority": "M01",
+      "baseline_blob": "fceb3cf873a3529309825f8d4de88e240e0f742c",
+      "candidate_path": "src/pulse_lite/app.py",
+      "candidate_blob": "a17afdd2237382b6342fca3aeef84bcc9c8b6c2d",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "insert",
+          "baseline_start": 647,
+          "baseline_lines": 0,
+          "candidate_start": 647,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 648,
+          "baseline_lines": 0,
+          "candidate_start": 649,
+          "candidate_lines": 42
+        }
+      ],
+      "behavior_verified": "Keep the published Core and Community schema IDs after relocation. Resolve all local schema references and fail on collisions.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_code_traceability_rest.py": 17,
+        "tests/test_runtime_composition_builder.py": 7
+      },
+      "installed_checks": [
+        "openapi_schema_ids"
+      ],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/app.py",
+        "files:community:src/okto_pulse/community/app.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/app.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py": {
+      "authority": "M01",
+      "baseline_blob": "457268e128e08efec96709dfee5ee7ab1e368752",
+      "candidate_path": "src/pulse_lite/adapters/amendment_storage_upgrade.py",
+      "candidate_blob": "5ba365255fb08b7802cc360268c80c6f2044d287",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "replace",
+          "baseline_start": 10,
+          "baseline_lines": 4,
+          "candidate_start": 10,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 61,
+          "baseline_lines": 1,
+          "candidate_start": 58,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 75,
+          "baseline_lines": 3,
+          "candidate_start": 72,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Use the frozen format 408 contract for the verified amendment copy and preserve existing authoritative rows, historical receipts and refusal behavior.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_amendment_storage_upgrade.py": 7,
+        "tests/test_storage_upgrade_v043.py": 11
+      },
+      "installed_checks": [],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py",
+        "files:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/current_relational_schema.py": {
+      "authority": "M01",
+      "baseline_blob": "cef1da6ec99361fb72f4aebcb856ba8434358a45",
+      "candidate_path": "src/pulse_lite/adapters/current_relational_schema.py",
+      "candidate_blob": "150fbc582934709d4a26dbb9da24d6b1fcb96fe5",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "replace",
+          "baseline_start": 23,
+          "baseline_lines": 1,
+          "candidate_start": 23,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 39,
+          "baseline_lines": 1,
+          "candidate_start": 39,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Inspect the v411 object fingerprint and identity, refuse incompatible schemas unchanged, and preserve idempotent initialization within the native transaction.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_current_relational_schema.py": 49,
+        "tests/test_relational_schema_transaction.py": 13
+      },
+      "installed_checks": [
+        "wheel_smoke"
+      ],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/adapters/current_relational_schema.py",
+        "files:community:src/okto_pulse/community/adapters/current_relational_schema.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/adapters/current_relational_schema.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/historical_relational_schema.py": {
+      "authority": "M01",
+      "baseline_blob": "bd03f5d55b4a2a3f5839248090a2b6808319913c",
+      "candidate_path": "src/pulse_lite/adapters/historical_relational_schema.py",
+      "candidate_blob": "4ebfaed1c9f27d02209cbbda16ece2d02c5282b5",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "insert",
+          "baseline_start": 12,
+          "baseline_lines": 0,
+          "candidate_start": 12,
+          "candidate_lines": 3
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 15,
+          "baseline_lines": 0,
+          "candidate_start": 18,
+          "candidate_lines": 10
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 16,
+          "baseline_lines": 10,
+          "candidate_start": 29,
+          "candidate_lines": 6
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 27,
+          "baseline_lines": 0,
+          "candidate_start": 36,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 30,
+          "baseline_lines": 3,
+          "candidate_start": 40,
+          "candidate_lines": 2
+        }
+      ],
+      "behavior_verified": "Load frozen historical fingerprints through the verified copy chain. Preserve old rows, sidecars and interrupted publication semantics.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_amendment_storage_upgrade.py": 7,
+        "tests/test_storage_upgrade_v043.py": 11,
+        "tests/test_verification_storage_upgrade.py": 42
+      },
+      "installed_checks": [],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/adapters/historical_relational_schema.py",
+        "files:community:src/okto_pulse/community/adapters/historical_relational_schema.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/adapters/historical_relational_schema.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/core_import_boundary.py": {
+      "authority": "M01/R07",
+      "baseline_blob": "df91af4e1fcb4491bc727b20f3932fff91c7853d",
+      "candidate_path": "src/pulse_lite/adapters/core_import_boundary.py",
+      "candidate_blob": "95aa53f8762a2c0f3861c9b64fd820ebaaa5a669",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "insert",
+          "baseline_start": 19,
+          "baseline_lines": 0,
+          "candidate_start": 19,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 448,
+          "baseline_lines": 4,
+          "candidate_start": 449,
+          "candidate_lines": 2
+        }
+      ],
+      "behavior_verified": "Find the actual relocated Community package and reject new private reach-ins, unledgered imports and stale boundary entries.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_af21_core_import_boundary.py": 23,
+        "tests/test_af33_capstone_community_readiness.py": 5
+      },
+      "installed_checks": [],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/adapters/core_import_boundary.py",
+        "files:community:src/okto_pulse/community/adapters/core_import_boundary.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/adapters/core_import_boundary.py",
+        "files:community:src/okto_pulse/community/adapters/core_import_boundary.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/distribution_compatibility.py": {
+      "authority": "M01",
+      "baseline_blob": "0d313323eae96ece1b2c10ab4200403b9aba41e6",
+      "candidate_path": "src/pulse_lite/adapters/distribution_compatibility.py",
+      "candidate_blob": "e6972180d9c58e6d81e5711fc447f0482a33f0ca",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "replace",
+          "baseline_start": 1,
+          "baseline_lines": 1,
+          "candidate_start": 1,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 7,
+          "baseline_lines": 0,
+          "candidate_start": 7,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 14,
+          "baseline_lines": 2,
+          "candidate_start": 15,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 21,
+          "baseline_lines": 2,
+          "candidate_start": 21,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 24,
+          "baseline_lines": 3,
+          "candidate_start": 23,
+          "candidate_lines": 3
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 32,
+          "baseline_lines": 1,
+          "candidate_start": 31,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Admit the matching unified distribution version and embedded Core contract. Fail before composition for an incompatible version or contract.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_distribution_compatibility.py": 7
+      },
+      "installed_checks": [
+        "wheel_smoke",
+        "storage_software_identity"
+      ],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/adapters/distribution_compatibility.py",
+        "files:community:src/okto_pulse/community/adapters/distribution_compatibility.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/adapters/distribution_compatibility.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/package_version.py": {
+      "authority": "M01",
+      "baseline_blob": "45a3f928dd13b1ccb60b840b98d1eed52638c7ba",
+      "candidate_path": "src/pulse_lite/adapters/package_version.py",
+      "candidate_blob": "f904975d64ea299294862b3933641fa49e13b4b4",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "insert",
+          "baseline_start": 6,
+          "baseline_lines": 0,
+          "candidate_start": 6,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 22,
+          "baseline_lines": 1,
+          "candidate_start": 23,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Resolve the renamed distribution and preserve the runtime composition override and unknown version fallback.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_package_version_adapter.py": 2
+      },
+      "installed_checks": [
+        "wheel_smoke"
+      ],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/adapters/package_version.py",
+        "files:community:src/okto_pulse/community/adapters/package_version.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/adapters/package_version.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/rebuild_audit_storage.py": {
+      "authority": "M01",
+      "baseline_blob": "99aa8b517e1a33a2aacb95164cd36c0bacf45463",
+      "candidate_path": "src/pulse_lite/adapters/rebuild_audit_storage.py",
+      "candidate_blob": "a91bab4cb2734e087fd2fba0dabd8088ec8b1dfa",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "replace",
+          "baseline_start": 1220,
+          "baseline_lines": 1,
+          "candidate_start": 1220,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Read the unified distribution version and preserve rooted storage layout, restart, receipt atomicity, fencing and recovery of a partial write.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_af27_rebuild_audit_storage_adapter.py": 24,
+        "tests/test_af29_s3r_rebuild_audit_artifact_adapter.py": 1
+      },
+      "installed_checks": [
+        "storage_software_identity"
+      ],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/adapters/rebuild_audit_storage.py",
+        "files:community:src/okto_pulse/community/adapters/rebuild_audit_storage.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/adapters/rebuild_audit_storage.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/grafx_board_storage.py": {
+      "authority": "M01",
+      "baseline_blob": "12d873157d2a68a46ffc7aa1fd6a4cb97b22908a",
+      "candidate_path": "src/pulse_lite/adapters/grafx_board_storage.py",
+      "candidate_blob": "f1b251cfeea114a3f28262656932737f5d0b5f05",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "replace",
+          "baseline_start": 562,
+          "baseline_lines": 1,
+          "candidate_start": 562,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Report the unified distribution version. Preserve the native schema, routing, storage lifecycle, privacy fences and recovery behavior.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_community_grafx_only.py": 16,
+        "tests/test_grafx_board_operational_providers.py": 25
+      },
+      "installed_checks": [
+        "storage_software_identity",
+        "wheel_smoke"
+      ],
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/adapters/grafx_board_storage.py",
+        "files:community:src/okto_pulse/community/adapters/grafx_board_storage.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:community:src/okto_pulse/community/adapters/grafx_board_storage.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/adapter_provenance.py": {
+      "authority": "M01/R07",
+      "baseline_blob": "c54fc0525c12a4c4aae082b815fac2ad0572ff94",
+      "candidate_path": "src/core/application/boundary/adapter_provenance.py",
+      "candidate_blob": "c2f8524ab1fecb6c5a172037cc83431ca35ba773",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "insert",
+          "baseline_start": 20,
+          "baseline_lines": 0,
+          "candidate_start": 20,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 257,
+          "baseline_lines": 2,
+          "candidate_start": 259,
+          "candidate_lines": 2
+        }
+      ],
+      "behavior_verified": "Scan the shared checkout without vendored dependency trees and preserve the classifications for explicit ports, residual bridges and private imports.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_af21_core_import_boundary.py": 23,
+        "tests/test_f13_adapter_provenance.py": 4,
+        "upstream/core/tests/test_f13_adapter_provenance.py": 6
+      },
+      "installed_checks": [],
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/application/boundary/adapter_provenance.py",
+        "files:core:src/okto_pulse/core/application/boundary/adapter_provenance.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:core:src/okto_pulse/core/application/boundary/adapter_provenance.py",
+        "files:core:src/okto_pulse/core/application/boundary/adapter_provenance.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/capstone_conformance.py": {
+      "authority": "M01/R07",
+      "baseline_blob": "486daf615418ee77d1f8ec324f1e9433d71f446b",
+      "candidate_path": "src/core/application/boundary/capstone_conformance.py",
+      "candidate_blob": "8e70d0f9a0d9a0d02210c558f896e5354da3ec20",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "replace",
+          "baseline_start": 540,
+          "baseline_lines": 7,
+          "candidate_start": 540,
+          "candidate_lines": 4
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 550,
+          "baseline_lines": 7,
+          "candidate_start": 547,
+          "candidate_lines": 4
+        }
+      ],
+      "behavior_verified": "Resolve both relocated packages, reproduce the published matrices and reject mutated integration gates and stale ownership ledgers.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_af33_capstone_community_readiness.py": 5,
+        "upstream/core/tests/test_af33_capstone_conformance.py": 8
+      },
+      "installed_checks": [],
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/application/boundary/capstone_conformance.py",
+        "files:core:src/okto_pulse/core/application/boundary/capstone_conformance.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:core:src/okto_pulse/core/application/boundary/capstone_conformance.py",
+        "files:core:src/okto_pulse/core/application/boundary/capstone_conformance.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/conformance_matrix.py": {
+      "authority": "M01/R07",
+      "baseline_blob": "853d2e8dedfb4649c34d3413853ce4b46fd22431",
+      "candidate_path": "src/core/application/boundary/conformance_matrix.py",
+      "candidate_blob": "1e6083de897ebf9a512e5b5c276d368c6e972282",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "insert",
+          "baseline_start": 31,
+          "baseline_lines": 0,
+          "candidate_start": 31,
+          "candidate_lines": 6
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 186,
+          "baseline_lines": 1,
+          "candidate_start": 192,
+          "candidate_lines": 4
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 194,
+          "baseline_lines": 0,
+          "candidate_start": 203,
+          "candidate_lines": 15
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 414,
+          "baseline_lines": 1,
+          "candidate_start": 438,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 478,
+          "baseline_lines": 5,
+          "candidate_start": 503,
+          "candidate_lines": 3
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 484,
+          "baseline_lines": 0,
+          "candidate_start": 507,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Distinguish monorepo package ownership and retained Core dependency violations. Preserve deterministic output and failure status.",
+      "full_passing_variant_count_by_test_file": {
+        "upstream/core/tests/test_fcc07a_conformance_matrix.py": 12,
+        "upstream/core/tests/test_r05e_dependency_conformance.py": 17
+      },
+      "installed_checks": [],
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/application/boundary/conformance_matrix.py",
+        "files:core:src/okto_pulse/core/application/boundary/conformance_matrix.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:core:src/okto_pulse/core/application/boundary/conformance_matrix.py",
+        "files:core:src/okto_pulse/core/application/boundary/conformance_matrix.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/conformance_suite.py": {
+      "authority": "M01",
+      "baseline_blob": "e597f15ca4be5c13dd2224efb3f0a1d18fdd7c17",
+      "candidate_path": "src/core/application/boundary/conformance_suite.py",
+      "candidate_blob": "c7f1691723d5a8ae5631f1da5387c0a0f24612f4",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "insert",
+          "baseline_start": 30,
+          "baseline_lines": 0,
+          "candidate_start": 30,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 65,
+          "baseline_lines": 2,
+          "candidate_start": 66,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 68,
+          "baseline_lines": 7,
+          "candidate_start": 68,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 281,
+          "baseline_lines": 1,
+          "candidate_start": 274,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Use the actual Core source package for settings, scheduler and singleton axes and retain fail-closed findings against real and synthetic trees.",
+      "full_passing_variant_count_by_test_file": {
+        "upstream/core/tests/test_af20_import_boundary_governance.py": 6,
+        "upstream/core/tests/test_conformance_suite_15.py": 16
+      },
+      "installed_checks": [],
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/application/boundary/conformance_suite.py",
+        "files:core:src/okto_pulse/core/application/boundary/conformance_suite.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:core:src/okto_pulse/core/application/boundary/conformance_suite.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/composition_gate.py": {
+      "authority": "M01",
+      "baseline_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+      "candidate_path": "src/core/application/boundary/composition_gate.py",
+      "candidate_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "insert",
+          "baseline_start": 27,
+          "baseline_lines": 0,
+          "candidate_start": 27,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 142,
+          "baseline_lines": 4,
+          "candidate_start": 143,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 162,
+          "baseline_lines": 2,
+          "candidate_start": 159,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 222,
+          "baseline_lines": 1,
+          "candidate_start": 218,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 224,
+          "baseline_lines": 3,
+          "candidate_start": 220,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 230,
+          "baseline_lines": 1,
+          "candidate_start": 223,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Scan process configuration and singleton boundaries in the relocated Core package while preserving canonical diagnostic paths.",
+      "full_passing_variant_count_by_test_file": {
+        "upstream/core/tests/test_af20_import_boundary_governance.py": 6,
+        "upstream/core/tests/test_conformance_suite_15.py": 16
+      },
+      "installed_checks": [],
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/application/boundary/composition_gate.py",
+        "files:core:src/okto_pulse/core/application/boundary/composition_gate.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "architecture:core:src/okto_pulse/core/application/boundary/composition_gate.py"
+      ]
+    },
+    "files:community:tests/test_data_home_identity.py": {
+      "authority": "M12",
+      "baseline_blob": "f1fb84cea6a17f2397165fe63fbf611bd6d1a2aa",
+      "candidate_path": "tests/test_data_home_identity.py",
+      "candidate_blob": "b9995dd14e687c80c2c7ea914dc393bb59876d45",
+      "source_delta_after_import_relocation": [
+        {
+          "operation": "replace",
+          "baseline_start": 14,
+          "baseline_lines": 1,
+          "candidate_start": 14,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 16,
+          "baseline_lines": 0,
+          "candidate_start": 17,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 18,
+          "baseline_lines": 0,
+          "candidate_start": 20,
+          "candidate_lines": 6
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 44,
+          "baseline_lines": 1,
+          "candidate_start": 52,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 56,
+          "baseline_lines": 1,
+          "candidate_start": 64,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 89,
+          "baseline_lines": 1,
+          "candidate_start": 97,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 99,
+          "baseline_lines": 1,
+          "candidate_start": 107,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 103,
+          "baseline_lines": 9,
+          "candidate_start": 111,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 118,
+          "baseline_lines": 1,
+          "candidate_start": 119,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 147,
+          "baseline_lines": 0,
+          "candidate_start": 149,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 148,
+          "baseline_lines": 0,
+          "candidate_start": 152,
+          "candidate_lines": 3
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 151,
+          "baseline_lines": 1,
+          "candidate_start": 158,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "insert",
+          "baseline_start": 154,
+          "baseline_lines": 0,
+          "candidate_start": 160,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 156,
+          "baseline_lines": 1,
+          "candidate_start": 163,
+          "candidate_lines": 40
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 163,
+          "baseline_lines": 1,
+          "candidate_start": 209,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 166,
+          "baseline_lines": 7,
+          "candidate_start": 211,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 175,
+          "baseline_lines": 1,
+          "candidate_start": 215,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 177,
+          "baseline_lines": 5,
+          "candidate_start": 217,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 187,
+          "baseline_lines": 1,
+          "candidate_start": 222,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 202,
+          "baseline_lines": 1,
+          "candidate_start": 237,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 205,
+          "baseline_lines": 1,
+          "candidate_start": 239,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 208,
+          "baseline_lines": 1,
+          "candidate_start": 242,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 213,
+          "baseline_lines": 1,
+          "candidate_start": 246,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 238,
+          "baseline_lines": 1,
+          "candidate_start": 272,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "delete",
+          "baseline_start": 243,
+          "baseline_lines": 2,
+          "candidate_start": 277,
+          "candidate_lines": 0
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 249,
+          "baseline_lines": 1,
+          "candidate_start": 281,
+          "candidate_lines": 1
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 257,
+          "baseline_lines": 1,
+          "candidate_start": 289,
+          "candidate_lines": 2
+        },
+        {
+          "operation": "replace",
+          "baseline_start": 276,
+          "baseline_lines": 1,
+          "candidate_start": 309,
+          "candidate_lines": 1
+        }
+      ],
+      "behavior_verified": "Run the full identity test file, including four new Windows hard-link regressions that failed before the correction.",
+      "full_passing_variant_count_by_test_file": {
+        "tests/test_data_home_identity.py": 22
+      },
+      "installed_checks": [
+        "sqlite_file_aliases"
+      ],
+      "inventory_ids": [
+        "files:community:tests/test_data_home_identity.py"
+      ],
+      "inventory_ids_with_first_evidence": [
+        "files:community:tests/test_data_home_identity.py"
+      ]
+    }
+  },
+  "remaining_behavior_evidence_gaps": {
+    "before": {
+      "architecture": 100,
+      "files": 203,
+      "test_baseline": 1,
+      "ui_components": 148
+    },
+    "after": {
+      "architecture": 83,
+      "files": 195,
+      "test_baseline": 1,
+      "ui_components": 148
+    }
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_decision_save:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "$ref": "#/$defs/Decision"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "supersedes": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decisions_total": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "decision",
+            "revision",
+            "supersedes"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "research_decision": {
+              "$ref": "#/$defs/LiteResearchDecision"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "research_decision",
+            "revision"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "Decision": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alternatives_considered": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supersedes_decision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked"
+          ],
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "rationale"
+      ],
+      "description": "A decision formalized on a spec — causal/contextual choice.\n\nDifferent from BusinessRule (which is prescriptive, \"system DEVE do X\"):\na Decision records *why* a choice was made, with alternatives and\nsupersedence. Formalized so the spec carries full traceability and the\nvalidation gate can optionally require linked tasks."
+    },
+    "DecisionInspection": {
+      "properties": {
+        "condition": {
+          "type": "string",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "scope_refs": {
+          "items": {
+            "$ref": "#/$defs/DecisionInspectionScope"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "condition",
+        "scope_refs"
+      ]
+    },
+    "DecisionInspectionScope": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "obligation"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^\\S+$"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind",
+        "id"
+      ]
+    },
+    "DecisionVerification": {
+      "properties": {
+        "obligation_refs": {
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(fr|tr|br|ir|or|ac|api):[^:\\s]+$"
+          },
+          "type": "array",
+          "maxItems": 100
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionInspection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "LiteResearchDecision": {
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "entry_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "head_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "unknown": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "open",
+                "investigating",
+                "resolved",
+                "deferred"
+              ]
+            },
+            "anchor": {
+              "type": "object",
+              "properties": {
+                "anchor_type": {
+                  "type": "string",
+                  "enum": [
+                    "refinement",
+                    "qa",
+                    "functional_requirement",
+                    "acceptance_criterion",
+                    "technical_requirement"
+                  ]
+                },
+                "anchor_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "anchor_type",
+                "anchor_ref"
+              ]
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "decision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rationale": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_absence_justification": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "unknown",
+            "status",
+            "anchor",
+            "evidence_refs",
+            "alternatives",
+            "decision",
+            "rationale",
+            "confidence",
+            "evidence_absence_justification"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "entry_id",
+        "head_revision",
+        "content"
+      ]
+    }
+  }
+}

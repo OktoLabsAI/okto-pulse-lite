@@ -1,0 +1,55 @@
+{
+  "scope": "README guidance for the unified source checkout, actual Lite CLI and separate Lite store",
+  "previous_source": "63e2b1aa07801f68a8116296acd113f919660d0a",
+  "readme_git_blob": "fc2fc240318ec7e674101af6ff5d927abfaeed62",
+  "before_wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "after_wheel_sha256": "b6eba48bff0724f096831ab3869b3f86369b7565438512af5d3a61b3d79e569b",
+  "identical_payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+  "changed_archive_members": [
+    "okto_pulse_lite-0.4.3.dist-info/METADATA",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD"
+  ],
+  "metadata_headers_changed": false,
+  "descriptions_match_readme": true,
+  "f16_closure": {
+    "ownership_rows": 9891,
+    "findings": 0,
+    "documentation_findings": 0,
+    "exit_code": 0
+  },
+  "installed_archive": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "1ba7f99a0f43420ff18feced0a9b88facec8e7b3f5d0dcc76eabef06c69b161c",
+    "wheel_sha256": "b6eba48bff0724f096831ab3869b3f86369b7565438512af5d3a61b3d79e569b",
+    "installed_member_count": 1489
+  },
+  "original_stores_used": false,
+  "external_checkout_smoke": {
+    "scope": "Ran the newly installed wheel outside the source tree on D: with the existing verified runtime dependency directory. That directory contains no Pulse distribution or package.",
+    "runner": "scripts/smoke_lite_wheel.py",
+    "runner_sha256": "f1ff121ee1ff88285c6eb63aa7f10e17f4ac9182c75a4fa3956e1779beffda0a",
+    "output_sha256": "cd6c97802395ab2259e31e5e4ae25719e29f26f8d94772e2af114f6de753313f",
+    "exit": 0,
+    "runtime": {
+      "html_sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "checks": {
+      "restart": true,
+      "init": true,
+      "cold_board_deletion_verified": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true
+    },
+    "backup_source_files": 1789
+  }
+}

@@ -1,0 +1,698 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_decision_save:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "context": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Context"
+            },
+            "alternatives_considered": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Alternatives Considered"
+            },
+            "supersedes_decision_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "linked_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Linked Requirements"
+            },
+            "linked_task_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Linked Task Ids"
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Notes"
+            },
+            "verification": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DecisionVerification"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "rationale"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "request_id",
+        "expected_revision",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "context": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Context"
+            },
+            "alternatives_considered": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Alternatives Considered"
+            },
+            "linked_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Linked Requirements"
+            },
+            "linked_task_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Linked Task Ids"
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Notes"
+            },
+            "verification": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DecisionVerification"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "request_id",
+        "expected_revision",
+        "decision_id",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "refinement"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "unknown": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "open",
+                "investigating",
+                "resolved",
+                "deferred"
+              ]
+            },
+            "anchor": {
+              "type": "object",
+              "properties": {
+                "anchor_type": {
+                  "type": "string",
+                  "enum": [
+                    "refinement",
+                    "qa",
+                    "functional_requirement",
+                    "acceptance_criterion",
+                    "technical_requirement"
+                  ]
+                },
+                "anchor_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "anchor_type",
+                "anchor_ref"
+              ]
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "decision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rationale": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_absence_justification": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "unknown",
+            "status"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "request_id",
+        "expected_revision",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "refinement"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "unknown": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "open",
+                "investigating",
+                "resolved",
+                "deferred"
+              ]
+            },
+            "anchor": {
+              "type": "object",
+              "properties": {
+                "anchor_type": {
+                  "type": "string",
+                  "enum": [
+                    "refinement",
+                    "qa",
+                    "functional_requirement",
+                    "acceptance_criterion",
+                    "technical_requirement"
+                  ]
+                },
+                "anchor_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "anchor_type",
+                "anchor_ref"
+              ]
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "decision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rationale": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_absence_justification": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "request_id",
+        "expected_revision",
+        "decision_id",
+        "patch"
+      ]
+    }
+  ],
+  "$defs": {
+    "DecisionInspection": {
+      "properties": {
+        "condition": {
+          "type": "string",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Condition"
+        },
+        "scope_refs": {
+          "items": {
+            "$ref": "#/$defs/DecisionInspectionScope"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Scope Refs"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "condition",
+        "scope_refs"
+      ],
+      "title": "DecisionInspection"
+    },
+    "DecisionInspectionScope": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "obligation"
+          ],
+          "title": "Kind"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "DecisionInspectionScope"
+    },
+    "DecisionVerification": {
+      "properties": {
+        "obligation_refs": {
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(fr|tr|br|ir|or|ac|api):[^:\\s]+$"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "title": "Obligation Refs"
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionInspection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "DecisionVerification"
+    }
+  }
+}

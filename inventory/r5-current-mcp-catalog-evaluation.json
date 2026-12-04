@@ -1,0 +1,107 @@
+{
+  "candidate_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "pinned_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "format": {
+    "serialization": "Compact UTF-8 JSON with sorted keys and tool name order",
+    "tokenizer": "cl100k_base",
+    "tokenizer_version": "0.14.0"
+  },
+  "baseline": {
+    "provenance": "Replay the pinned registry descriptions and published input schemas captured from v0.4.3.",
+    "sources": [
+      {
+        "path": "inventory/baseline-mcp-schemas.json",
+        "sha256_lf": "ec7f48a01751627f8e7955c9dea5e1a3d82b5f06fddecb1d94f97fb035996f17"
+      },
+      {
+        "path": "inventory/mcp_tools.csv",
+        "sha256_lf": "8a6d213a92f38288ddd1596376a0cae6c47a938113adabf4b9ef98fff3a87531"
+      }
+    ],
+    "counts": {
+      "tools": 290,
+      "resources": 54
+    },
+    "compact_input_schemas": {
+      "bytes": 183303,
+      "tokens": 42962,
+      "sha256": "73973fcf83f40b9db1ddeaf772e16d7468a143917d8180f660949ed5324991f3"
+    },
+    "tool_name_description_and_input_schema_json": {
+      "bytes": 230177,
+      "tokens": 52728,
+      "sha256": "5d2b9920043d3ebc31ab14a90442a3e9c8b94b5b4acd644d26eb1eec9940295b"
+    }
+  },
+  "candidate": {
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "1e0dd9446e7cc82cc48381cabd9934f1d797aca689c81b5a49968ff4a923b8d7",
+      "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+      "installed_member_count": 1486
+    },
+    "transport": "installed authenticated MCP Streamable HTTP on loopback",
+    "installed_registry": {
+      "tools": 19,
+      "resources": 8,
+      "all_input_and_output_schemas_match": true,
+      "tool_names": [
+        "pulse_card_save",
+        "pulse_criterion_save",
+        "pulse_decision_save",
+        "pulse_discovery_save",
+        "pulse_knowledge_propose",
+        "pulse_knowledge_search",
+        "pulse_list",
+        "pulse_message_post",
+        "pulse_next",
+        "pulse_project_save",
+        "pulse_read",
+        "pulse_relation_save",
+        "pulse_report_progress",
+        "pulse_requirement_save",
+        "pulse_resource_save",
+        "pulse_retire",
+        "pulse_scenario_save",
+        "pulse_spec_save",
+        "pulse_transition"
+      ],
+      "resource_uris": [
+        "pulse-lite://guides/bootstrap",
+        "pulse-lite://guides/discovery",
+        "pulse-lite://guides/execution",
+        "pulse-lite://guides/knowledge",
+        "pulse-lite://guides/progress",
+        "pulse-lite://guides/project-resources",
+        "pulse-lite://guides/recovery",
+        "pulse-lite://guides/specification"
+      ]
+    },
+    "measurements": {
+      "compact_input_schemas": {
+        "bytes": 221322,
+        "tokens": 52238,
+        "sha256": "c5a1bab1a16e511df3063b74c8a7c14b2c3a5d4096a856f7f4a2f4b74307e08d"
+      },
+      "tool_name_description_and_input_schema_json": {
+        "bytes": 223657,
+        "tokens": 52685,
+        "sha256": "c391d3afd9e9cbc676c91cc4da71d344326580acf157e964a87b4be2749a58c2"
+      },
+      "initialize_instruction_text": {
+        "bytes": 95,
+        "tokens": 19,
+        "sha256": "8df6248aff448402f6ab09ab8688808e9d39326834eb86930df4080648dcc205"
+      }
+    }
+  },
+  "limits": [
+    "The baseline is replayed from the pinned inventory.",
+    "Token counts cover serialized metadata. Model prompt templates and execution of workflows are outside this recount."
+  ]
+}

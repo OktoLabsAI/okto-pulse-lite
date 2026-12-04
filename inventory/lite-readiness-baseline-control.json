@@ -1,0 +1,27 @@
+{
+  "baseline": {
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_non_dist_blobs_matched": true,
+    "core_blobs_matched": true,
+    "isolated_store": true,
+    "test_files": [
+      "tests/test_delivery_readiness_authorization.py",
+      "tests/test_delivery_readiness_batch.py"
+    ],
+    "selected_cases": 8,
+    "failed_query_count_assertions": 8,
+    "log_sha256": "e66c5020683957a9dfb8585ddd64566778586d3c1d1a4f7742cc5a21fe0ef4ee"
+  },
+  "r5_control": {
+    "commit": "752c54ff4228b5b790c2e44a8807b3e6c3dc34f5",
+    "same_counts_for_all_eight_assertions": true,
+    "log_sha256": "de461efa262c2fa425df18b9fefd15b07244ce410e7dbee0b454d573a8202a3f"
+  },
+  "query_counts": [
+    {"scope": "authority batch without native gate", "cases": 1, "expected": 18, "observed": 22},
+    {"scope": "authority batch with native gate", "cases": 1, "expected": 20, "observed": 24},
+    {"scope": "batch with unbound negative results", "cases": 4, "expected": 14, "observed": 15},
+    {"scope": "batch at multiple card counts and near the native limit", "cases": 2, "expected": 17, "observed": 18}
+  ]
+}

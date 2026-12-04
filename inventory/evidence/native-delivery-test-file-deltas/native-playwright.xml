@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="native-playwright">
+    <testcase classname="delivery-evidence.spec.ts" name="native partial proof stays blocked in the read-only Spec rollup" />
+    <testcase classname="delivery-evidence.spec.ts" name="records authentic proof through the Card endpoint and reads it in the native interface" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,206 @@
+{
+  "scope": "Prepared reader selection while another Board opens a native Grafx participant.",
+  "authority": [
+    "M11",
+    "K15",
+    "K17",
+    "A39"
+  ],
+  "acceptance": {
+    "A62": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "source_commit": "d973dde8da4e176d3439115db85f5a05cf417581",
+  "previous_checkout_commit": "db3ab7eccc3524d9c8c70803c475059c6e0ab0ba",
+  "previous_wheel_source_commit": "db5e408fa94f68735bd9a77eef866cb7e302e12f",
+  "wheel_payload_changes": [
+    "pulse_lite/adapters/grafx_database_pool.py",
+    "pulse_lite/adapters/routed_board_graph_composition.py"
+  ],
+  "identical_embedded_frontend_members": 80,
+  "browser_timing_before_fix": {
+    "complete_activation_ms": 15038,
+    "initial_graph_open_and_reader_preparation_ms": 7834,
+    "fenced_durability_ms": 6945,
+    "result_sha256": "2b260cebc8d8e53e295fea436dc45e8185500dc5f7ad54278c385ffb9dff1853",
+    "scope_limit": "Elapsed stages in one installed Chromium run. Durations do not identify how much time was spent inside the native engine."
+  },
+  "installed_cross_board_replay": {
+    "fixture": "Two disposable Boards per wheel. One Board had prepared readers in both pools. A test launcher paused the other Board's first read-only open inside the real pool lock, until two warm requests had finished. Both Boards used the original REST handlers and native engine.",
+    "previous": {
+      "wheel": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1484,
+        "payload_sha256": "df5025cdc59df57efdea6539f7c7e8f13cc92b58ef49c3d503ef4ae67be6501a",
+        "wheel_sha256": "5e655307aa0138421fbc8de6d9281daa3e13c8b0846f08738671b66c15c5c93d",
+        "installed_member_count": 1488
+      },
+      "held_reader_pool": 2,
+      "warm_while_other_board_reader_opened": [
+        {
+          "http": 503,
+          "api_elapsed_ms": 1025,
+          "reader_attempts": [
+            {
+              "pool": 2,
+              "duration_ms": 1002,
+              "outcome": "GraphQueryTimeout"
+            }
+          ],
+          "writer_acquired": false
+        },
+        {
+          "http": 200,
+          "api_elapsed_ms": 39,
+          "reader_attempts": [
+            {
+              "pool": 3,
+              "duration_ms": 1,
+              "outcome": "leased"
+            }
+          ],
+          "writer_acquired": false
+        }
+      ],
+      "warm_before": {
+        "http": 200,
+        "api_elapsed_ms": 5156
+      },
+      "cold_after_release": {
+        "http": 200,
+        "writer_steps": [
+          "checkpoint",
+          "flush",
+          "fsync"
+        ]
+      },
+      "warm_after_release": {
+        "http": 200,
+        "api_elapsed_ms": 32
+      },
+      "raw_result_sha256": "83b1a67d135367317abe89280a3e82880dfb763bf51f8f7de6a9e920391acfd6"
+    },
+    "candidate": {
+      "wheel": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1484,
+        "payload_sha256": "9f4bd1303919137e12ed44a1d36efdd95be084097680072949d653be0c62a4c2",
+        "wheel_sha256": "04da59bb6c34d24b2577328ccd44ee8d057a82467323a28ae886f3faafdba4e6",
+        "installed_member_count": 1488
+      },
+      "held_reader_pool": 2,
+      "warm_while_other_board_reader_opened": [
+        {
+          "http": 200,
+          "api_elapsed_ms": 35,
+          "reader_attempts": [
+            {
+              "pool": 2,
+              "duration_ms": 1,
+              "outcome": "GraphLockContention"
+            },
+            {
+              "pool": 3,
+              "duration_ms": 1,
+              "outcome": "leased"
+            }
+          ],
+          "writer_acquired": false
+        },
+        {
+          "http": 200,
+          "api_elapsed_ms": 23,
+          "reader_attempts": [
+            {
+              "pool": 3,
+              "duration_ms": 1,
+              "outcome": "leased"
+            }
+          ],
+          "writer_acquired": false
+        }
+      ],
+      "warm_before": {
+        "http": 200,
+        "api_elapsed_ms": 6918
+      },
+      "cold_after_release": {
+        "http": 200,
+        "writer_steps": [
+          "checkpoint",
+          "flush",
+          "fsync"
+        ]
+      },
+      "warm_after_release": {
+        "http": 200,
+        "api_elapsed_ms": 30
+      },
+      "raw_result_sha256": "88008d1ee6e418a0ff82371b576408bee87adc3190bdaebae00592ad734c880f"
+    },
+    "trace_launcher_sha256": "d5939030dac2dee1e1e6cf5785a7ad2916dc62ce3208575a036d8d2730b5d0b1",
+    "previous_probe_sha256": "3d90d35c4ee9a7491356edd109f9523d3b2bd05f9589f0aaa0756192b6ca2458",
+    "candidate_probe_sha256": "efe3915dfa9bf52c33f0aea555773bce3757f61f0336bb071af8900d2a9c7b82"
+  },
+  "pytest": {
+    "previous_targeted": {
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "92ac023fd4f68c8ac3bf8cd3aec7866eacd73718a7837bad2478c494c65783fd"
+    },
+    "candidate_focused": {
+      "tests": 184,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "0a401b9f18e95dc4db5e635a593f2de3f374ed4d1ccc91ece49494932660b421"
+    },
+    "files": [
+      "tests/test_grafx_database_pool.py",
+      "tests/test_routed_board_graph_composition.py",
+      "tests/test_health_graph_open_observation.py",
+      "tests/test_board_runtime_activation_api.py",
+      "upstream/core/tests/test_board_runtime_activation.py"
+    ]
+  },
+  "scope_limit": "The change covers a busy reader pool with an alternate prepared lane. Full contention and cold activation keep their existing deadlines and fenced durability.",
+  "installed_candidate_browser": {
+    "viewport_widths": [
+      1440,
+      390
+    ],
+    "http": [
+      {
+        "timeMs": 690,
+        "http": 200,
+        "state": "ready",
+        "detail": null,
+        "retryAfter": null,
+        "board": "Navigation fixture"
+      },
+      {
+        "timeMs": 1708,
+        "http": 200,
+        "state": "ready",
+        "detail": null,
+        "retryAfter": null,
+        "board": "Navigation fixture"
+      },
+      {
+        "timeMs": 9876,
+        "http": 200,
+        "state": "ready",
+        "detail": null,
+        "retryAfter": null,
+        "board": "My Board"
+      }
+    ],
+    "served_frontend_assets": 79,
+    "result_sha256": "0b9f4ac9096babf48ec2ad138a23c0190ee628b47c3e56838cd6af2253a66a7d"
+  }
+}

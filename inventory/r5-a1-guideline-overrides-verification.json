@@ -1,0 +1,73 @@
+{
+  "authority": "A1-13",
+  "acceptance": "A90",
+  "status": "PASS",
+  "schema_diff": "r5-guideline-impact-schema-diff.json",
+  "baseline": {
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "browser_served_packaged_frontend_from_clean_tag_checkout": true,
+    "community_served_openapi_matches_lock": true
+  },
+  "backend": {
+    "passed": 118,
+    "main_suite_passed": 116,
+    "native_assessment_and_binding_persistence_passed": 2,
+    "native_assessment_log_sha256": "9b5dd8ea49b7755f3e8dab39326392149ba68662d51a637b8ba76df55758d4a8",
+    "suite_files": [
+      "tests/test_skb_b04_guideline_lifecycle_persistence.py",
+      "tests/test_skb_b08_guideline_impact_persistence.py",
+      "tests/test_skb_b13_policy_governance_rest.py",
+      "tests/test_skb3_semantic_policy_governance_rest.py",
+      "tests/test_lite_mcp_projects.py",
+      "tests/test_skb3_semantic_guideline_persistence.py (focused cases)"
+    ],
+    "compatible_legacy_override_inherited_across_revisions": true,
+    "removed_metric_override_preserved_in_prior_binding_and_receipt": true,
+    "unconsumed_legacy_receipt_that_changes_threshold_rejected": true,
+    "committed_before_and_after_receipts_replay_after_sqlite_reconnection": true,
+    "log_sha256": "ba78034826006f8361bd054d3a84c5be837a2abd9b3cf214cf6fe3c42203ea1c"
+  },
+  "frontend": {
+    "passed": 83,
+    "suite_paths": [
+      "frontend/src/components/guidelines",
+      "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx",
+      "frontend/src/services/policy-governance-api.test.ts"
+    ],
+    "log_sha256": "1a1852c57ce92320375589bd7addcf9a07bcbd513f0875696b76d14d071a19e6",
+    "packaged_files_verified": 79,
+    "packaged_tree_sha256": "75c08aa445b7ebf849dd33a93deb297bbc347bfcba647e7b12966149b0bd76db"
+  },
+  "installed_wheel": {
+    "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "a35835abac718d6f1786946f4183ef6295756778169a03633c1a4792f648afa7",
+    "served_spa_and_measured_closed_preview_schema": true,
+    "preview_threshold_map_with_null_empty_or_nonempty_values_returns_400": true,
+    "adopted_semantic_version_after_restart": "1.0.1",
+    "binding_revision_after_restart": 3,
+    "native_minimum_confidence_after_restart": 81,
+    "legacy_effective_threshold_after_restart": 76,
+    "original_and_revised_metric_definitions_equal": true
+  },
+  "browser": {
+    "engine": "Chromium (Microsoft Edge)",
+    "viewport": [
+      1440,
+      1220
+    ],
+    "theme": "light",
+    "baseline_legacy_metric_creator_and_board_threshold_fields_visible": true,
+    "lite_historical_metric_and_effective_threshold_read_only": true,
+    "lite_published_title_change_and_adopted_v1_0_1_after_impact_preview": true,
+    "lite_saved_native_confidence_and_retained_legacy_threshold": true,
+    "final_wheel_restarted_against_the_disposable_browser_database": true,
+    "capture_directory_relative_to_validation": "output/playwright/guideline-metrics",
+    "capture_sha256": {
+      "baseline-board-config.png": "0066bf6f853f25a760208ab8126692e1aeb26a0a2401d188a4c5622266235361",
+      "baseline-revision-metrics.png": "ea5af291bb2b54ea417936a6a00149035d4813b0c70998fba75b88595dbe2911",
+      "lite-board-config.png": "e2ac21de033acb8ff9e272c5751fefd3002069e028e2652cb31090149aeb285d",
+      "lite-revision-metrics.png": "bc38252bde7de0cb64a5afaa25f79e6e3dd0546a3a5753d839383c1f57055a78"
+    }
+  }
+}

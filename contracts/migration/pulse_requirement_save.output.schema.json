@@ -1,0 +1,956 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_requirement_save:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "requirement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiteTextRequirement"
+            },
+            {
+              "$ref": "#/$defs/BusinessRule"
+            },
+            {
+              "$ref": "#/$defs/ApiContract"
+            },
+            {
+              "$ref": "#/$defs/IntegrationRequirement"
+            },
+            {
+              "$ref": "#/$defs/ObservabilityRequirement"
+            }
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "saturation": {
+          "type": "object",
+          "properties": {
+            "pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "blocking": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "pct",
+            "blocking"
+          ]
+        },
+        "changed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "requirement",
+        "revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "ApiContract": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "contract_type": {
+          "type": "string",
+          "enum": [
+            "http",
+            "in_process",
+            "grpc",
+            "event"
+          ],
+          "default": "http"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "type": "string",
+          "default": ""
+        },
+        "request_body": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "response_success": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "response_errors": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_rules": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked",
+            "not_applicable"
+          ],
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "description": "Current API interaction contract, validated equally on read and write.\n\nNon-HTTP interactions select their contract_type explicitly. HTTP requires\na real verb and path. Request/success are objects; errors are a list."
+    },
+    "BusinessRule": {
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string"
+        },
+        "then": {
+          "type": "string"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked"
+          ],
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "rule",
+        "when",
+        "then"
+      ],
+      "description": "A business rule that governs system behavior."
+    },
+    "ImplementationContribution": {
+      "properties": {
+        "card_id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "whole_requirement",
+            "selected_criteria"
+          ]
+        },
+        "criterion_ids": {
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1
+          },
+          "type": "array",
+          "maxItems": 100
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "card_id",
+        "scope"
+      ]
+    },
+    "IntegrationRequirement": {
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "integration_type": {
+          "type": "string",
+          "enum": [
+            "api",
+            "queue",
+            "stored_procedure",
+            "data_contract",
+            "event",
+            "file",
+            "external_service",
+            "mcp_tool",
+            "other"
+          ],
+          "default": "api"
+        },
+        "description": {
+          "type": "string",
+          "default": ""
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consumer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "data_contract": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_api_contracts": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked",
+            "not_applicable"
+          ],
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "description": "An integration requirement for APIs, queues, SPs, MCP tools, events, or data contracts."
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "LiteTextRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "type": "object"
+    },
+    "ObservabilityRequirement": {
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "signal_type": {
+          "type": "string",
+          "enum": [
+            "metric",
+            "log",
+            "trace",
+            "dashboard",
+            "alert",
+            "slo",
+            "other"
+          ],
+          "default": "metric"
+        },
+        "description": {
+          "type": "string",
+          "default": ""
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metric_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_integration_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked",
+            "not_applicable"
+          ],
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "description": "An observability requirement for dashboards, metrics, alerts, and thresholds."
+    },
+    "RequirementImplementationPlan": {
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "implementation-plan/v1",
+          "default": "implementation-plan/v1"
+        },
+        "contributions": {
+          "items": {
+            "$ref": "#/$defs/ImplementationContribution"
+          },
+          "type": "array",
+          "maxItems": 50,
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "contributions"
+      ]
+    },
+    "RequirementVerification": {
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "explicit",
+            "inherited"
+          ]
+        },
+        "required_profiles": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "functional",
+              "integration",
+              "technical",
+              "operational"
+            ]
+          },
+          "type": "array",
+          "maxItems": 4,
+          "minItems": 1
+        },
+        "inheritance": {
+          "items": {
+            "$ref": "#/$defs/VerificationInheritanceSelection"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "default": []
+        },
+        "evidence_policy_ref": {
+          "type": "string",
+          "const": "pulse-verification/v1",
+          "default": "pulse-verification/v1"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "mode",
+        "required_profiles"
+      ]
+    },
+    "VerificationInheritanceSelection": {
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/VerificationRequirementRef"
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "criterion_ids": {
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "covered_aspect": {
+          "type": "string",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "source",
+        "source_digest",
+        "criterion_ids",
+        "covered_aspect"
+      ]
+    },
+    "VerificationRequirementRef": {
+      "properties": {
+        "requirement_type": {
+          "type": "string",
+          "enum": [
+            "functional_requirement",
+            "technical_requirement",
+            "integration_requirement",
+            "observability_requirement",
+            "business_rule"
+          ]
+        },
+        "requirement_id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "requirement_type",
+        "requirement_id"
+      ]
+    }
+  }
+}

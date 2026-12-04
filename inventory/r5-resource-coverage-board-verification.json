@@ -1,0 +1,241 @@
+{
+  "authority": [
+    "K06",
+    "A1-06",
+    "A1-07",
+    "A16",
+    "A17",
+    "A62",
+    "A68",
+    "A81",
+    "A83",
+    "A92"
+  ],
+  "runtime_source_commit": "c4676310fcde5cabb888f488df69045aece53dc2",
+  "workspace_validation_head": "96e59f4fa065e9849821f6adcffd21975645ab35",
+  "wheel_sha256": "5abc7e10ade3377b6f7af3636c1dba25e47c33645ec843cbc9be7b4b8dc4583f",
+  "upstream": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "isolated_home": true,
+  "original_stores_used": false,
+  "baseline_contract": {
+    "unchanged_board_setting_schemas": [
+      "require_spec_resource_task_coverage",
+      "auto_derive_spec_resources_enabled",
+      "auto_derive_spec_resource_types"
+    ],
+    "unchanged_coverage_openapi_operation": "GET /api/v1/resource-gate/specs/{spec_id}/task-coverage",
+    "unchanged_form_section_sha256": "566f5219ec9dcd95376ddc3e644ee06e5b76f89e35390c89307a0e6b90b9ed12"
+  },
+  "browser": {
+    "test_driver": "Playwright CLI with fresh Chromium sessions on both installed launches",
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-resource-coverage-gate/resource-coverage-disabled.png",
+        "sha256": "09b9314da16742bc0ec31d46c5bacaf783a33dec43dc09e4459ca1487bd5276b"
+      },
+      {
+        "path": "output/playwright/r5-resource-coverage-gate/resource-coverage-reopened.png",
+        "sha256": "4c06a269913116865366d26da66a2beca5d64fb74a6dfb1d9f723ff94300bcef"
+      },
+      {
+        "path": "output/playwright/r5-resource-coverage-gate/resource-coverage-automation.png",
+        "sha256": "95fc419cd147025e4d7b955212ad0da749ea8f3ffb3364c94ed2bb0100dbe6e1"
+      }
+    ],
+    "removed_kb_with_space_key": true,
+    "policy_types_added": [
+      "mockup",
+      "knowledge_base"
+    ],
+    "policy_types_restored": [
+      "mockup"
+    ]
+  },
+  "same_home_after_restart": {
+    "edit_pid": 40816,
+    "reopened_pid": 26504
+  },
+  "observed_policy_and_gate": {
+    "original": {
+      "allowed": false,
+      "enabled": true,
+      "required": [
+        [
+          "mockup",
+          "sm_db4a3712"
+        ]
+      ],
+      "uncovered": [
+        [
+          "sm_db4a3712",
+          "uncovered"
+        ]
+      ]
+    },
+    "disabled": {
+      "allowed": true,
+      "enabled": false,
+      "required": [
+        [
+          "mockup",
+          "sm_db4a3712"
+        ]
+      ],
+      "uncovered": []
+    },
+    "reenabled": {
+      "allowed": false,
+      "enabled": true,
+      "required": [
+        [
+          "mockup",
+          "sm_db4a3712"
+        ]
+      ],
+      "uncovered": [
+        [
+          "sm_db4a3712",
+          "uncovered"
+        ]
+      ]
+    },
+    "covered_by_existing_tasks_after_enable": {
+      "allowed": true,
+      "enabled": true,
+      "required": [
+        [
+          "mockup",
+          "sm_db4a3712"
+        ]
+      ],
+      "uncovered": []
+    },
+    "covered_after_new_task": {
+      "allowed": true,
+      "enabled": true,
+      "required": [
+        [
+          "mockup",
+          "sm_db4a3712"
+        ]
+      ],
+      "uncovered": []
+    },
+    "control": {
+      "allowed": false,
+      "enabled": true,
+      "required": [
+        [
+          "mockup",
+          "sm_52b584af"
+        ]
+      ],
+      "uncovered": [
+        [
+          "sm_52b584af",
+          "uncovered"
+        ]
+      ]
+    },
+    "target": {
+      "board_id": "7008a3b3-e3b9-4940-bf56-2f21c4ddba52",
+      "spec_id": "3bedd95d-0261-44a1-97ac-7c5e5360084f",
+      "initial_task_id": "d6e2d46e-f704-57c0-9399-326e1a7f5ded"
+    },
+    "derived_task_id": "62b62932-61c6-5f3d-bf18-40b559d76c31",
+    "persisted_before_reenabling": {
+      "require_spec_resource_task_coverage": false,
+      "auto_derive_spec_resources_enabled": false,
+      "auto_derive_spec_resource_types": [
+        "mockup"
+      ]
+    }
+  },
+  "verification": {
+    "installed_core": {
+      "passed": 50,
+      "junit_sha256": "862e35a4d0c9a8aedb1b452715a2d1640c2137e2503a2020af61357a382ca36b"
+    },
+    "installed_community": {
+      "passed": 20,
+      "junit_sha256": "3d17b64d716008092e24ed9641ba84c1285b2708077e2004944c3137fca4b99d"
+    },
+    "frontend": {
+      "passed": 121,
+      "junit_sha256": "f0a3e6cd87a9e9f85a0d598c69964504259ec27a3c5c4980e747ae4a73bf5272"
+    },
+    "public_resource_promotion_cases": 16
+  },
+  "runtime_logs": {
+    "edit": {
+      "sha256": "a7780f1a3b03ea96894c55d4b14d30f424734d1a10ac6e2acac3462a9b967e6c",
+      "runtime_activation_statuses": [
+        "200",
+        "200",
+        "200"
+      ],
+      "checklist_binding_statuses": [
+        "422"
+      ],
+      "exit_code": 0,
+      "forced": false
+    },
+    "reopened": {
+      "sha256": "31689a8412efaa64d6884d13525bf13b6c10f289c1b3cff6fcb043ccf3db8224",
+      "runtime_activation_statuses": [
+        "200",
+        "200",
+        "200",
+        "200",
+        "200"
+      ],
+      "checklist_binding_statuses": [
+        "422"
+      ],
+      "exit_code": 0,
+      "forced": false
+    }
+  },
+  "scope": "Resource-to-Task coverage and Spec resource automation. Aggregate A16 remains partial.",
+  "paired_native_resource_policies": {
+    "scope": "Installed v0.4.3 Community and current Lite author four Specs with identical mockups. Three Boards change a single resource setting. The first restart preserves three native denials and one control success. Restoring the three settings and restarting admits the same Specs without changing their mockups.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/spec-resource-policies-restart/resource-decisions.py",
+      "sha256": "0ec3731d6481817470f8e924dcc47fa2f5077a07c1673ec41fbe9a844cf43851"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/spec-resource-policies-restart/tagged/observed.json.gz",
+          "sha256": "251511b56a1e6fa09e7f30a9757c426e71e2b51234217bab85b946095cbed2c4"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-resource-policies-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-resource-policies-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/spec-resource-policies-restart/lite/observed.json.gz",
+          "sha256": "a70039689746a1d0c44c16382b082ada50437a46b1ac827c38f0dcdcac28da69"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-resource-policies-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-resource-policies-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  }
+}

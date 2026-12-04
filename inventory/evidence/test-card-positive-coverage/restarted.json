@@ -1,0 +1,237 @@
+{
+  "authored_scenarios": {
+    "control": {
+      "control_scenario_0": {
+        "evidence": null,
+        "status": "ready"
+      }
+    },
+    "edited": {
+      "edited_scenario_0": {
+        "evidence": null,
+        "status": "ready"
+      },
+      "edited_scenario_1": {
+        "evidence": null,
+        "status": "ready"
+      }
+    }
+  },
+  "control": {
+    "gate": {
+      "configuration": {
+        "criterion_links_required": false,
+        "implementation_results_required": false,
+        "scenario_results_required": true
+      },
+      "enabled": true,
+      "evaluation_reason": "Current scope has blocking progress items.",
+      "id": "card.done.scope_progress",
+      "origin": "lite_scope_progress",
+      "result": "fail",
+      "revision": 1,
+      "scope": {
+        "id": "fcf0cc80-6ae1-5e41-a7dd-46a1f39b24ce",
+        "type": "test"
+      },
+      "severity": "blocking"
+    },
+    "native_transition": {
+      "blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items).",
+      "gate": "completion",
+      "to_status": "done"
+    },
+    "policy_revision": "5b0f0abbc9fd6d5607de5f91845b9d7c643edc0e551fc6911cdbf231a8129538",
+    "recommended_actions": [
+      "report_scenario_result",
+      "resolve_gate",
+      "transition:validation"
+    ],
+    "scenario": {
+      "blocking": true,
+      "id": "control_scenario_0",
+      "kind": "scenario",
+      "label": "Check item 0",
+      "reason": "The current scenario has no recorded result.",
+      "status": "not_run"
+    },
+    "status": "in_progress",
+    "transition_revision": 3695512437691770,
+    "validation": {
+      "completed": 0,
+      "percent": 0,
+      "total": 1
+    }
+  },
+  "declared_scenario_results": {
+    "edited_scenario_0": "passed",
+    "edited_scenario_1": "passed"
+  },
+  "outcomes": {
+    "mcp": {
+      "after": {
+        "gate": {
+          "configuration": {
+            "criterion_links_required": false,
+            "implementation_results_required": false,
+            "scenario_results_required": true
+          },
+          "enabled": true,
+          "evaluation_reason": "Current scope satisfies the configured progress requirements.",
+          "id": "card.done.scope_progress",
+          "origin": "lite_scope_progress",
+          "result": "pass",
+          "revision": 2,
+          "scope": {
+            "id": "5dd70f70-fcc8-5fc4-ac62-d8979cb1fbcf",
+            "type": "test"
+          },
+          "severity": "blocking"
+        },
+        "policy_revision": "5b0f0abbc9fd6d5607de5f91845b9d7c643edc0e551fc6911cdbf231a8129538",
+        "scenario": {
+          "blocking": false,
+          "id": "edited_scenario_1",
+          "kind": "scenario",
+          "label": "Check item 1",
+          "reason": null,
+          "status": "passed"
+        },
+        "status": "done",
+        "transition_revision": 1388418694662344,
+        "validation": {
+          "completed": 1,
+          "percent": 100,
+          "total": 1
+        }
+      },
+      "transition": {
+        "decision": "done",
+        "status_after": "done"
+      }
+    },
+    "rest": {
+      "after": {
+        "gate": {
+          "configuration": {
+            "criterion_links_required": false,
+            "implementation_results_required": false,
+            "scenario_results_required": true
+          },
+          "enabled": true,
+          "evaluation_reason": "Current scope satisfies the configured progress requirements.",
+          "id": "card.done.scope_progress",
+          "origin": "lite_scope_progress",
+          "result": "pass",
+          "revision": 2,
+          "scope": {
+            "id": "bb2a9c68-8239-5e21-9f7b-a0fde42db799",
+            "type": "test"
+          },
+          "severity": "blocking"
+        },
+        "policy_revision": "5b0f0abbc9fd6d5607de5f91845b9d7c643edc0e551fc6911cdbf231a8129538",
+        "scenario": {
+          "blocking": false,
+          "id": "edited_scenario_0",
+          "kind": "scenario",
+          "label": "Check item 0",
+          "reason": null,
+          "status": "passed"
+        },
+        "status": "done",
+        "transition_revision": 3130673211692248,
+        "validation": {
+          "completed": 1,
+          "percent": 100,
+          "total": 1
+        }
+      },
+      "transition": {
+        "decision": "done",
+        "status": 200,
+        "status_after": "done"
+      }
+    }
+  },
+  "refusal": {
+    "decision": "POLICY_BLOCKED",
+    "reason": "scope_progress_incomplete",
+    "status_after": "in_progress"
+  },
+  "restored": [
+    {
+      "gate": {
+        "configuration": {
+          "criterion_links_required": false,
+          "implementation_results_required": false,
+          "scenario_results_required": true
+        },
+        "enabled": true,
+        "evaluation_reason": "Current scope satisfies the configured progress requirements.",
+        "id": "card.done.scope_progress",
+        "origin": "lite_scope_progress",
+        "result": "pass",
+        "revision": 2,
+        "scope": {
+          "id": "bb2a9c68-8239-5e21-9f7b-a0fde42db799",
+          "type": "test"
+        },
+        "severity": "blocking"
+      },
+      "policy_revision": "5b0f0abbc9fd6d5607de5f91845b9d7c643edc0e551fc6911cdbf231a8129538",
+      "scenario": {
+        "blocking": false,
+        "id": "edited_scenario_0",
+        "kind": "scenario",
+        "label": "Check item 0",
+        "reason": null,
+        "status": "passed"
+      },
+      "status": "in_progress",
+      "transition_revision": 2575937142868964,
+      "validation": {
+        "completed": 1,
+        "percent": 100,
+        "total": 1
+      }
+    },
+    {
+      "gate": {
+        "configuration": {
+          "criterion_links_required": false,
+          "implementation_results_required": false,
+          "scenario_results_required": true
+        },
+        "enabled": true,
+        "evaluation_reason": "Current scope satisfies the configured progress requirements.",
+        "id": "card.done.scope_progress",
+        "origin": "lite_scope_progress",
+        "result": "pass",
+        "revision": 2,
+        "scope": {
+          "id": "5dd70f70-fcc8-5fc4-ac62-d8979cb1fbcf",
+          "type": "test"
+        },
+        "severity": "blocking"
+      },
+      "policy_revision": "5b0f0abbc9fd6d5607de5f91845b9d7c643edc0e551fc6911cdbf231a8129538",
+      "scenario": {
+        "blocking": false,
+        "id": "edited_scenario_1",
+        "kind": "scenario",
+        "label": "Check item 1",
+        "reason": null,
+        "status": "passed"
+      },
+      "status": "in_progress",
+      "transition_revision": 3431122197043198,
+      "validation": {
+        "completed": 1,
+        "percent": 100,
+        "total": 1
+      }
+    }
+  ],
+  "sqlite_integrity": "ok"
+}

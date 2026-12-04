@@ -1,0 +1,64 @@
+{
+  "edited": {
+    "policy": "advisory",
+    "has_learning_precondition": false,
+    "rest_http": 200,
+    "rest_code": null,
+    "preview_reason": null,
+    "guide": {
+      "id": "card.done.task_validation",
+      "preconditions": [
+        "task_validation_approved_or_disabled",
+        "completion_ready",
+        "cognitive_gate_ready"
+      ],
+      "result": "pass"
+    },
+    "after": {
+      "status": "done",
+      "conclusions": 1
+    }
+  },
+  "control": {
+    "policy": "blocking",
+    "has_learning_precondition": true,
+    "rest_http": 409,
+    "rest_code": "bug_learning_capture_required",
+    "preview_reason": null,
+    "guide": {
+      "id": "card.done.task_validation",
+      "preconditions": [
+        "task_validation_approved_or_disabled",
+        "completion_ready",
+        "cognitive_gate_ready",
+        "valid_durable_learning_capture"
+      ],
+      "result": "pass"
+    },
+    "after": {
+      "status": "validation",
+      "conclusions": 0
+    }
+  },
+  "control_with_cognitive_skip": {
+    "policy": "blocking",
+    "has_learning_precondition": true,
+    "rest_http": 409,
+    "rest_code": "bug_learning_capture_required",
+    "preview_reason": null,
+    "guide": {
+      "id": "card.done.task_validation",
+      "preconditions": [
+        "task_validation_approved_or_disabled",
+        "completion_ready",
+        "cognitive_gate_ready",
+        "valid_durable_learning_capture"
+      ],
+      "result": "pass"
+    },
+    "after": {
+      "status": "validation",
+      "conclusions": 0
+    }
+  }
+}

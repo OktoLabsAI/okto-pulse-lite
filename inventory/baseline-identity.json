@@ -1,0 +1,71 @@
+{
+  "origins": {
+    "core": {
+      "repository": "OktoLabsAI/okto-pulse-core",
+      "git_ref": "refs/tags/upstream/core/v0.4.3",
+      "git_tag_object": "5fffe10ea295e871036f23db35d917c749b89a2a",
+      "git_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "git_tree": "f6b6b93c9809271aa3b4970cabcaf1e3962be857",
+      "files": 2649,
+      "project_name": "okto-pulse-core",
+      "version": "0.4.3",
+      "requires_python": ">=3.11",
+      "runtime_dependencies": [
+        "orjson>=3.11.0,<4.0.0",
+        "pydantic>=2.12.0,<2.14",
+        "pydantic-core>=2.14.1,<3.0.0",
+        "typing-extensions>=4.14.1,<5.0.0",
+        "PyYAML>=6.0.0,<7.0.0"
+      ],
+      "locked_packages": 159,
+      "sha256": {
+        "pyproject.toml": "26e75a709c218a49b6038fadf62cae2fcda54e9425aabc0261187fd764ff24d3",
+        "uv.lock": "5b0341acb91ce33fe877c79950c3070edec7fc3656331d0b5ceb3ee6bd2a9f5c"
+      }
+    },
+    "community": {
+      "repository": "OktoLabsAI/okto-pulse",
+      "git_ref": "refs/tags/upstream/community/v0.4.3",
+      "git_tag_object": "eadf46123dbeb1017e33b213cc9e2febeae83239",
+      "git_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "git_tree": "57b9a204414dbbaf015e63895bf7bdad27fb12ef",
+      "files": 2689,
+      "project_name": "okto-pulse",
+      "version": "0.4.3",
+      "requires_python": ">=3.11",
+      "runtime_dependencies": [
+        "okto-pulse-core==0.4.3",
+        "orjson>=3.11.0,<4.0.0",
+        "fastapi>=0.109.0,!=0.137.0,<1.0.0",
+        "starlette>=0.35.0,<2.0.0",
+        "pydantic>=2.12.0,<2.14",
+        "pydantic-core>=2.14.1,<3.0.0",
+        "pydantic-settings>=2.1.0,<3.0.0",
+        "python-multipart>=0.0.6,<1.0.0",
+        "sqlalchemy[asyncio]==2.0.49",
+        "aiosqlite>=0.19.0,<1.0.0",
+        "anyio>=4.0.0,<5.0.0",
+        "httpx>=0.27.0,<1.0.0",
+        "fastmcp>=2.0.0,<3.0.0",
+        "authlib>=1.9.1,<2.0.0",
+        "mcp>=1.20.0,<2.0.0",
+        "uvicorn[standard]>=0.27.0,<1.0.0",
+        "wsproto>=1.2.0,<2.0.0",
+        "apscheduler>=3.10.0,<4.0.0",
+        "okto-grafx[accel]==0.0.8",
+        "requests>=2.32.0,<3.0.0",
+        "filelock>=4.2.1,<5.0.0",
+        "chardet>=3.0.2,<6.0.0",
+        "sentence-transformers>=2.5.0,<6.0.0"
+      ],
+      "locked_packages": 156,
+      "sha256": {
+        "pyproject.toml": "58e00028307b1e8fbc241c70186fac9b1d0bdc823507d53413d89169de603444",
+        "uv.lock": "43590def778dfe8b70775104b41635b72dd791bd6b2a09d5200c8df361ee9163",
+        "frontend/package-lock.json": "c77f45d58691b5a76ca27638bac71c9b044f968231bc87329b21c1bc8096c62a",
+        "frontend/package.json": "fbd51ea1bf843ee428cb776358f7e596b205c2eebd8d29f608f9904f0c708d2c"
+      }
+    }
+  },
+  "previous_lite_snapshot": "6b88dcb4b267b16637ce4778e429a9c62ead5266"
+}

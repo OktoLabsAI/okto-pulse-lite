@@ -1,0 +1,6 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "selectors": [
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc27_safe_diagnostics"
+  ]
+}

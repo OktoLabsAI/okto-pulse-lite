@@ -1,0 +1,268 @@
+{
+  "scope": "Current installed wheel and the pinned source comparisons for UI, REST, MCP, storage and selected backend changes.",
+  "authority": [
+    "A02",
+    "A03",
+    "A04",
+    "A61",
+    "A68",
+    "A92"
+  ],
+  "source_commit": "35be5a5e6b5a87f2dfe709572c526dc99d6af13f",
+  "tested_checkout": "609d9e24185618599e28377e8ae03df99f7bc3c9",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "d28e3b34b0a2ebaf9e486fb13fe59546c782242140f70999e555f9e3d6b71688",
+    "wheel_sha256": "e7c598b1403e7379abc018314df3bfb7682a96b0cdbbbb372592819ebf611b04",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "non_frontend_unchanged_since_prior_aggregate": 1400,
+    "prior_aggregate_source_commit": "a20dcc481a2cbc38d4640e0129252ebd3f026ae9",
+    "non_frontend_changes": [
+      {
+        "member": "core/application/use_cases/delivery_evidence.py",
+        "before": "e5c08b65148ef8dfb6c32fd79baed9c154774458cde03689d15d35c1456655f0",
+        "after": "04e96d2d40530b402dcf36307f6d57940e63efad896dab96abec49cedf672354",
+        "matrix_id": "files:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py",
+        "authority": "M01/M02/R08/K17"
+      },
+      {
+        "member": "core/services/delivery_readiness.py",
+        "before": "1c01d7464df59c1ae65261089143144f34259d940147a41ebc580f03564478d7",
+        "after": "4635aa1d9f1b0c6436fa8af58d4d07413bee84e87000170e7f038e7f700e94ac",
+        "matrix_id": "files:core:src/okto_pulse/core/services/delivery_readiness.py",
+        "authority": "M01/M02/R08/K17"
+      },
+      {
+        "member": "pulse_lite/adapters/delivery_resume_reader.py",
+        "before": "66e80fa747e289d9b7522435bbfa176af62402ff8fb5230425e19d10319a9352",
+        "after": "43930be192b8a4f0d064450e9294c71efe3b43a51da47a9e654f7e43dc70e75f",
+        "matrix_id": "files:community:src/okto_pulse/community/adapters/delivery_resume_reader.py",
+        "authority": "M01/M02/R08/K15/K17"
+      },
+      {
+        "member": "pulse_lite/api/code_traceability.py",
+        "before": "04f8f6c6f888bd1c891ac97d91f7b199e471b594ea40f0142fb1a6cbc95c3d0a",
+        "after": "63280c8cf66438d82e53a6d74542cd4c98831ca5897cc8f8871af1ba046b4d47",
+        "matrix_id": "files:community:src/okto_pulse/community/api/code_traceability.py",
+        "authority": "M02/M14/A1-01/A1-02/R08/K17"
+      },
+      {
+        "member": "pulse_lite/delivery_resume_budget.py",
+        "before": null,
+        "after": "15d5d8df2cd0f7814dcd3ad3491b85287e4d0a9032896ba8e675d40e665f3b50",
+        "matrix_id": "files:lite:src/pulse_lite/delivery_resume_budget.py",
+        "authority": "M01/M02/R08/K15/K17"
+      },
+      {
+        "member": "pulse_lite/inbound/lite_mcp_progress.py",
+        "before": "2e49a681bd1544e61d241bc672cf47b9150370cc65cc68a754a1a20c8428aa0e",
+        "after": "714bc89d2ed98160742cde5b413d22ce0e60eade415449c2c6636312341ca486",
+        "matrix_id": "files:lite:src/pulse_lite/inbound/lite_mcp_progress.py",
+        "authority": "M02/M05/M09/R08/K15/K17/A16"
+      },
+      {
+        "member": "pulse_lite/inbound/readiness_rest_actions.py",
+        "before": null,
+        "after": "4a23f6d8ea9a4fcaf02a529dc5e910c7ca7b896c05fb5176623be4f7e48d37ed",
+        "matrix_id": "files:lite:src/pulse_lite/inbound/readiness_rest_actions.py",
+        "authority": "M02/R08/K17"
+      },
+      {
+        "member": "pulse_lite/inbound/rest_adapter.py",
+        "before": "b65c68e3b5d981ca4b6e7ed425c2885c7f3189cb68045f4bd72e22885d92f87b",
+        "after": "47df04f318f9e84be6ef6e940b82051bc00ed7d2bc5ee2d3518b71b355cec815",
+        "matrix_id": "files:community:src/okto_pulse/community/inbound/rest_adapter.py",
+        "authority": "M02/M10/M14/R08/K17"
+      }
+    ]
+  },
+  "frontend": {
+    "passed": 3161,
+    "skipped": [],
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/frontend.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/frontend.xml",
+      "sha256": "c89827ee40e23777612ce8b50aebc73141e12a4ae6f14d9c2dc3432fd2e04d6d"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/frontend.log",
+      "sha256": "3fe292b6715b6920fb68c54c2490a187a6922de1c0a5dfcdc87494eb99e778b7"
+    },
+    "files": 308,
+    "max_workers": 5,
+    "per_case_timeout_seconds": 20,
+    "baseline_passes": 3105,
+    "baseline_files": 305,
+    "baseline_junit": {
+      "path": "D:/tmp/r5q/frontend-v043-to-current/tag.xml",
+      "sha256": "f56722f3750a8159ab170ee007663ae369832f820db69e1fdfaee0f141f4d347"
+    },
+    "same_file_and_title": 3066,
+    "same_in_unchanged_files": 2324,
+    "same_in_changed_files": 742,
+    "baseline_only_titles": {
+      "authorized_change": 27,
+      "passing_counterpart": 12
+    },
+    "baseline_cases_without_disposition": 0,
+    "case_reviews": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-frontend-regression-fidelity-case-review.json",
+      "sha256": "003a481f641abfb78289b2d7cdba870921a6b94e2b8260f2a7865a4050cbb7cc"
+    },
+    "frontend_git_tree": "8736902342d4e19425ea0b86a977412eb8299f13",
+    "embedded_frontend_git_tree": "04388acd40e352d184b8e1d3c345cfb584abec78",
+    "shared_lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "source_paths": {
+      "original_paths": 736,
+      "unchanged_paths": 627,
+      "modified_paths": 109,
+      "added_paths": 6,
+      "removed_paths": 0
+    },
+    "source_delta": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/ui-files.json",
+      "sha256": "bbd51466b6276f9daa6d1f60ea39d5af22a7ac339921ab898797d7de02810d28"
+    },
+    "unchanged_keep_declarations_in_changed_modules": 969,
+    "diagram_modules": 27,
+    "served_manifest_assets": 79,
+    "installed_chromium": {
+      "passed": 2,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/browser-tests/test_installed_spa_preserves_n0/browser.xml",
+        "sha256": "308b83139e95a55a34960e7a7252f55dcee4b5a9c11ee7655ec3841aba050c1f"
+      },
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/browser-tests/test_installed_spa_preserves_n0/installed-browser-result.json",
+        "sha256": "e72db0a7955585e387ec49ffacb02838352089a6e34572724f4b8c8231ff6026"
+      }
+    },
+    "live_http": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/live.json",
+      "sha256": "466ee7f9ee8508647fa4cb0b2d7add431bb8f2bb0c2546be3ac9fd591b9c1d8a"
+    }
+  },
+  "backend_tests": {
+    "installed_community": {
+      "passed": 87,
+      "skipped": [],
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/python.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/python.xml",
+        "sha256": "7280e5e2f7cc9773c591fbd97a528217ad2b642880b5e84c0afc82125ae18dc8"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/python.log",
+        "sha256": "f6fa0e8c362b00df7f6f1d1e38c997e729aa6b7409685e4422b9b0d02749bdb3"
+      }
+    },
+    "core_source": {
+      "passed": 69,
+      "skipped": [],
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/core-src.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/core-src.xml",
+        "sha256": "4045e085d00b4f9824a490516d6beb84ebb940b15916a3f2afe95707ecf86eaf"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/core-src.log",
+        "sha256": "2dfdf9e01cbb3a916500790401825f734695d8b245c01a4a7b105f4dbd5c675b"
+      },
+      "launch_profile": "The retained Core conftest requires checkout imports. Installed package bytes are independently verified.",
+      "first_launch_rejected_by_source_guard": {
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/core.exit",
+          "sha256": "7c468f5e59f2871b946e051445493bbcace531d597edbbcc9935e7d02d025114"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/core.log",
+          "sha256": "c52589cb43a4afbe69a560a87e12059daf35f4e9cff3a05b7f2ddb7c349bb0c5"
+        }
+      }
+    }
+  },
+  "rest": {
+    "tagged_application_registrations": 425,
+    "installed_application_registrations": 464,
+    "removed_application_registrations": 0,
+    "framework_http_responses": 8,
+    "registration_and_openapi": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/rest-registry.json",
+      "sha256": "cffed7d579e352814e7a9076a0d2bd23ea42b24cd00c1811265fd67cd4763ae4"
+    }
+  },
+  "mcp": {
+    "pinned_names": 290,
+    "public_tools": 19,
+    "public_resources": 8,
+    "verified_tool_schema_directions": 38,
+    "registry_and_crosswalk": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/mcp-crosswalk.json",
+      "sha256": "db348428d941e6d5f030ad2f0d7040814d41088d5e4efbb14e3cfde5cc1421c1"
+    }
+  },
+  "storage": {
+    "verified_full_backup_files": 1681,
+    "restored_server_restarted": true,
+    "baseline_objects_preserved": 1043,
+    "new_registered_schema_objects": 15,
+    "public_copy_upgrades": [
+      [
+        408,
+        409
+      ],
+      [
+        409,
+        410
+      ],
+      [
+        410,
+        411
+      ]
+    ],
+    "user_databases_opened": false,
+    "smoke": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/smoke.json",
+      "sha256": "5f5c02fea701a97895c72d75c3c14c7247692a30cdfaef30c411064fff3ce532"
+    },
+    "schema": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/storage.json",
+      "sha256": "77c2b01538807e1bb7e3c2cc0a8de861c1aa901ea184477968690a5d0dbcd795"
+    },
+    "public_cli_upgrade": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/cli-upgrade.json",
+      "sha256": "8b00c9543caff3c6c9ba834cb918f108da7e6f51eec059d2d2ed912550784e81"
+    }
+  },
+  "inventory": {
+    "identities": 30614,
+    "file_delta": {
+      "path": "D:/tmp/r5qa-5ff971bc/aggregate-609d9e24/file-delta.json",
+      "sha256": "0283e805f0ccd2b0617e467ec93195200838c9551ff6122d8dd7b9c5becd3d5a"
+    },
+    "matrix_check": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/inventory-final.json",
+      "sha256": "3994a2694e5f5d805bcaa144c66b3ae6408e51758d704a8a869c8b6ed24744b3"
+    }
+  },
+  "open_scope": [
+    "Case-title equality in changed test files does not establish assertion equality.",
+    "The standard frozen Python run and its pinned case follow-ups remain separate evidence.",
+    "The installed Chromium replay covers Delivery and structured Spec navigation. Full current visual and workflow qualification remains open.",
+    "A02, A03, A04 and A68 remain partial. A92 remains pending."
+  ]
+}

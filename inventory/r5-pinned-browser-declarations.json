@@ -1,0 +1,1476 @@
+{
+  "scope": "Playwright declarations outside Vitest. Equal file and title establish identity. Runs record their own evidence and results.",
+  "baseline": {
+    "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "frontend_tree": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+    "lockfile_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "collection": {
+      "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/baseline.list.json",
+      "sha256": "de22d002cdfac4d2182db0fb1aaea8052bbb5742768de0d16d0a0177d1aa2b25"
+    }
+  },
+  "lite": {
+    "commit": "0f39d4c7620b09de86ccbe3ed6c21abb1d89fea7",
+    "frontend_tree": "7c0bd461003d638188bb525846e867edb163ce2f",
+    "lockfile_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "collection": {
+      "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/lite-current.list.json",
+      "sha256": "0e2737e0d59c07dd53b92872f9501f45c44f93500d6d7c0e59f90f1655547ef9"
+    }
+  },
+  "lite_before_help_locator_fix": {
+    "commit": "a81a624baa560c111f990d401624a0046bbfc5d1",
+    "frontend_tree": "893b45e9648a17105d2dc6b4476e3e2c59ba7315",
+    "lockfile_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "collection": {
+      "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/lite.list.json",
+      "sha256": "076ee667a124045b974cb11f739aab48db652d372bd8fad271635e4d71e598ff"
+    }
+  },
+  "installed_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+  },
+  "tagged_fixture_replay": {
+    "scope": "Standalone Vite uses the original test fixtures and has no running API backend.",
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/tag-retained.xml",
+      "sha256": "a281ea7f167b07647866c2d468ab1c0bf8e83ebe22ed89d53432ac98028d80d6"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/tag-retained.log",
+      "sha256": "b09f469c65737939817b988955a771e4bd53690ad2ec84bf6ed3da06b863f181"
+    },
+    "outcomes": {
+      "failure": 4,
+      "error": 4,
+      "passed": 5
+    }
+  },
+  "inputs": {
+    "r5-frontend-regression-fidelity-reconciliation.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-frontend-regression-fidelity-reconciliation.json",
+      "sha256": "d8d91616357dc18746e59649f3d8a355ed1f7462d3fd1bbc412b67babef2f8cd"
+    },
+    "r5-pinned-browser-evidence-sources.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-pinned-browser-evidence-sources.json",
+      "sha256": "4e931f5d6fb0a1baf6f62e86b6c06ad4f6fd9bd754afc42ce84d25e71631f45b"
+    },
+    "playwright_collection_config": {
+      "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/enumerate.cjs",
+      "sha256": "e6651234ce8eaccb88cf31916676a5852d19b863efb3b6319b97c53c7b506c10"
+    },
+    "r5-root-frontend-verification.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-root-frontend-verification.json",
+      "sha256": "f591e8563301bc63e8141514309abcfcb7f8d52ca3223f6fe00de777151c8428"
+    },
+    "r5-paired-playwright-results.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-paired-playwright-results.json",
+      "sha256": "241cb6acbfa83083bfe293ec9782302385ef025e913d102e2985be95100fb51f"
+    },
+    "r5-native-delivery-canvas-verification.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-native-delivery-canvas-verification.json",
+      "sha256": "d9be2c25c85270107893df519e59653424378af734802afe35e4aa7f93b6462b"
+    },
+    "r5-board-tab-navigation-verification.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-board-tab-navigation-verification.json",
+      "sha256": "62323bc5174d570fd1cbbe57ba1ae3c8a92ad29ba24c9b955a811a26a20034e2"
+    },
+    "r5-delivery-accessibility-verification.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-delivery-accessibility-verification.json",
+      "sha256": "66acf04de02cf2fe290db9631e2a4241bda1953825bc896f4de884aed2e50694"
+    },
+    "r5-graph-browser-and-registry-verification.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-graph-browser-and-registry-verification.json",
+      "sha256": "157c6991e740fbbd8fd0fde686a2e2eba39803d5405aa9684868dc5ae9859e8f"
+    },
+    "r5-mobile-knowledge-controls-verification.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-mobile-knowledge-controls-verification.json",
+      "sha256": "4f38659af0f933ab903f60e205f194b511503e335befd8526fe929194e4b0db5"
+    },
+    "r5-sigma-interactions-and-snapshots.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-sigma-interactions-and-snapshots.json",
+      "sha256": "8342cdff369f6830f9a78051efa48900e591d2c95e0b0ad6fe80fbd9bb01587d"
+    },
+    "r5-native-activity-preservation.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-native-activity-preservation.json",
+      "sha256": "0850c997700b3734b907bcb682806503f448088ac71043730d025304604bcebb"
+    },
+    "r5-release-opt-in-replay.json": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-release-opt-in-replay.json",
+      "sha256": "43c9a9559e9b343f669193054612e70d9bd42f25b400326e6faef1bbff65beb6"
+    }
+  },
+  "counts": {
+    "files": 25,
+    "original_declarations": 52,
+    "lite_declarations": 55,
+    "same_file_and_title": 39,
+    "reviewed_original_titles": 13,
+    "passed_in_current_replay": 52,
+    "not_in_baseline": 3
+  },
+  "not_in_baseline": {
+    "report": "r5-native-activity-preservation.json",
+    "tests": {
+      "frontend/tests/e2e/historical-archives.spec.ts": [
+        "packaged archive navigation, section access, revocation, responsive layout and accessibility"
+      ],
+      "frontend/tests/e2e/historical-context.spec.ts": [
+        "packaged spec historical context preserves provenance, safe text and revoked access",
+        "packaged card historical context preserves provenance, safe text and revoked access"
+      ]
+    }
+  },
+  "current_runs": {
+    "canvas": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/pinned-browser-canvas-audit/lite-junit.xml",
+        "sha256": "71d4fdbf076377ffa703d7236004b7982587d7c6701fb6694b3864154b70f8db"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/pinned-browser-canvas-audit/lite.log",
+        "sha256": "61fcd37eb1bc6ef1440fee407abcdd7529476b0f17bc12741002c4e8cc08d59d"
+      },
+      "outcomes": {
+        "passed": 7,
+        "skipped": 2
+      }
+    },
+    "native_canvas": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/pinned-browser-canvas-audit/native-temp/test_inherited_br_promoted_ir_0/browser.xml",
+        "sha256": "ee82066dca4ae69b6a77d7e3865a941ab2ac4e07838245179aaa9a8449812e0e"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/pinned-browser-canvas-audit/native-temp/test_inherited_br_promoted_ir_0/browser.log",
+        "sha256": "5caaa598fdf1ff45cd05f58376fecc8f06b25f2cd076ebf16c8b2fc5eb247785"
+      },
+      "outcomes": {
+        "passed": 2
+      }
+    },
+    "readiness": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/readiness-current.xml",
+        "sha256": "ebe26638f3d04696b902a5b553ee7e58638b5b6a04203bf9f71b1f8b3f348e54"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/readiness-current.log",
+        "sha256": "03a4e2e836377ee14731592d292069053fc7c13c8d9cb8d90adde8e73e8e3608"
+      },
+      "outcomes": {
+        "passed": 5
+      }
+    },
+    "installed_delivery": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-delivery/test_installed_spa_preserves_n0/browser.xml",
+        "sha256": "4c6f9015b85f418a928661d7abe7ae2b219e2c4840633e9fdaa3ff5bb618ce78"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-delivery/test_installed_spa_preserves_n0/browser.log",
+        "sha256": "eab00ff6214f074b6b54fabbe75536c8e724231cf6f6d58414b43f075ce504b5"
+      },
+      "outcomes": {
+        "passed": 1
+      }
+    },
+    "lite-retained": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/lite-retained.xml",
+        "sha256": "58e3eea802c1d24e7f668b26beeaa8da2e9521a702e7808d8d78027c29af4d01"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/lite-retained.log",
+        "sha256": "1fdb52dd373a89c6a98ad4c156e6662dd83de3294f420fecb16ed444ebcf5c07"
+      },
+      "outcomes": {
+        "passed": 10,
+        "error": 3
+      }
+    },
+    "installed-help-retest": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-help-retest.xml",
+        "sha256": "56e54a23156fa73a86ed96911b4e8031e05b9ab9b080edd0b647ffa1587a3529"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-help-retest.log",
+        "sha256": "57a95d7f85ff2b981610ee78154a059b7397c65867a02fb4f284631d7ce695bb"
+      },
+      "outcomes": {
+        "passed": 2
+      }
+    },
+    "installed_root": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-browser-graph/root.xml",
+        "sha256": "6c5ccf5dfc59dba240d1780fc0a9f52d93b843556e2b3a374848ccb7498291f4"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-browser-graph/root.log",
+        "sha256": "8a3b94bb68bb27e7702be875efc00b22c8703d7e8252b3ac36826f1623151ccb"
+      },
+      "outcomes": {
+        "passed": 4,
+        "failure": 2
+      }
+    },
+    "installed_graph": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-browser-graph/graph.xml",
+        "sha256": "6e80800096399434e732802237d2fd3882b77699d4cc66631ecae1d024a612f2"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-browser-graph/graph.log",
+        "sha256": "6bb0111275b4c6c750efaf6b351f9be5aef9167c3c95a3467162f504fde2aa91"
+      },
+      "outcomes": {
+        "passed": 17
+      }
+    },
+    "installed_visual": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-browser-graph/visual.xml",
+        "sha256": "16e34f809e266e068b3f59b154d326ba4a4641561879ff878eec554af64fa530"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/installed-browser-graph/visual.log",
+        "sha256": "f984382df9914451d965a4aff30002a2029a66475cbca3a9e262cf34dc323e11"
+      },
+      "outcomes": {
+        "passed": 4
+      }
+    }
+  },
+  "files": {
+    "frontend/explore.spec.ts": {
+      "tag_blob": "162f19ea47d7c04c0fd13b3d00bcf34ac76f95f1",
+      "lite_blob": "4ad18932fbc539823f80a76a76b2678e17deaa2c",
+      "prior_evidence": [
+        "r5-root-frontend-verification.json"
+      ],
+      "original": [
+        {
+          "title": "Explore page structure",
+          "line": 3,
+          "counterpart": {
+            "path": "frontend/explore.spec.ts",
+            "original": "Explore page structure",
+            "counterpart": "home opens the selected Board and exposes its five stage views",
+            "reason": "The exploratory page dump had no assertions. The new case verifies Board selection and all five labelled views through the same entry point."
+          },
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "home opens the selected Board and exposes its five stage views",
+          "line": 4,
+          "current_observations": [
+            {
+              "run": "installed_root",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/explore2.spec.ts": {
+      "tag_blob": "1bfe573392f5c18ad4dfb293204d8b56c06d2146",
+      "lite_blob": "75399aeb82cc037b74eabe5499a7549db0d52bc4",
+      "prior_evidence": [
+        "r5-root-frontend-verification.json"
+      ],
+      "original": [
+        {
+          "title": "Explore KG page",
+          "line": 3,
+          "counterpart": {
+            "path": "frontend/explore2.spec.ts",
+            "original": "Explore KG page",
+            "counterpart": "the Board menu opens the native Knowledge Graph and can return to Stories",
+            "reason": "The exploratory script used local addresses and an incidental toolbar index. The new case verifies the current Board menu, the graph, and the return to Stories."
+          },
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "the Board menu opens the native Knowledge Graph and can return to Stories",
+          "line": 4,
+          "current_observations": [
+            {
+              "run": "installed_root",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/test_kg.spec.ts": {
+      "tag_blob": "2de0331ea263be5f2f50c32d2f23f20371c66c8b",
+      "lite_blob": "cb676323160ed89449cac5424e09cf257055b9b6",
+      "prior_evidence": [
+        "r5-root-frontend-verification.json"
+      ],
+      "original": [
+        {
+          "title": "Knowledge Graph › should display KG help modal in English",
+          "line": 29,
+          "counterpart": {
+            "path": "frontend/test_kg.spec.ts",
+            "original": "Knowledge Graph › should display KG help modal in English",
+            "counterpart": "empty Board opens the English Knowledge Graph help",
+            "reason": "The pinned empty graph exposes Help through its native Board menu. The counterpart verifies current English headings, close behavior and the Help entry point."
+          },
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "Knowledge Graph › should have properly aligned section headers",
+          "line": 57,
+          "counterpart": {
+            "path": "frontend/test_kg.spec.ts",
+            "original": "Knowledge Graph › should have properly aligned section headers",
+            "counterpart": "Knowledge Graph help section headers share the same left edge",
+            "reason": "The pinned test counted legacy CSS step wrappers as a proxy. The counterpart measures the left positions of the five rendered section headings."
+          },
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "Knowledge Graph › should have consolidated graph nodes from historical specs",
+          "line": 83,
+          "counterpart": {
+            "path": "frontend/test_kg.spec.ts",
+            "original": "Knowledge Graph › should have consolidated graph nodes from historical specs",
+            "counterpart": "native consolidation projects a Card and its parent Spec into the Board graph",
+            "reason": "The old test assumed pre-existing data and a historical-consolidation worker. The verified counterpart creates a Spec and Card, waits for native projection, and reads their graph nodes and edge."
+          },
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "Knowledge Graph › should show progress bar when historical consolidation is running",
+          "line": 104,
+          "counterpart": {
+            "path": "frontend/test_kg.spec.ts",
+            "original": "Knowledge Graph › should show progress bar when historical consolidation is running",
+            "counterpart": "v0.4.3 historical-consolidation route assumptions are absent",
+            "reason": "NOT_IN_BASELINE. The pinned router and frontend lack the historical-consolidation start, cancel and progress paths. The paired probe verified the missing route and the empty graph Help state."
+          },
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "empty Board opens the English Knowledge Graph help",
+          "line": 14,
+          "current_observations": [
+            {
+              "run": "installed-help-retest",
+              "outcome": "passed"
+            },
+            {
+              "run": "installed_root",
+              "outcome": "failure"
+            }
+          ]
+        },
+        {
+          "title": "Knowledge Graph help section headers share the same left edge",
+          "line": 25,
+          "current_observations": [
+            {
+              "run": "installed-help-retest",
+              "outcome": "passed"
+            },
+            {
+              "run": "installed_root",
+              "outcome": "failure"
+            }
+          ]
+        },
+        {
+          "title": "v0.4.3 historical-consolidation route assumptions are absent",
+          "line": 46,
+          "current_observations": [
+            {
+              "run": "installed_root",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "native consolidation projects a Card and its parent Spec into the Board graph",
+          "line": 66,
+          "current_observations": [
+            {
+              "run": "installed_root",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/canvas/architecture-margins.spec.ts": {
+      "tag_blob": "5c44d00243e4e14db4cf8b9721082f0a3d04fbf3",
+      "lite_blob": "5c44d00243e4e14db4cf8b9721082f0a3d04fbf3",
+      "prior_evidence": [
+        "r5-paired-playwright-results.json"
+      ],
+      "original": [
+        {
+          "title": "negative nodes and connectors are visible after fit, without changing stored coordinates",
+          "line": 18,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "dragging left/top grows the canvas without jumping the other nodes or accumulating drift",
+          "line": 34,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "zoom, focus, fullscreen and read-only keep negative nodes reachable without writes",
+          "line": 57,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "negative nodes and connectors are visible after fit, without changing stored coordinates",
+          "line": 18,
+          "current_observations": [
+            {
+              "run": "canvas",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "dragging left/top grows the canvas without jumping the other nodes or accumulating drift",
+          "line": 34,
+          "current_observations": [
+            {
+              "run": "canvas",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "zoom, focus, fullscreen and read-only keep negative nodes reachable without writes",
+          "line": 57,
+          "current_observations": [
+            {
+              "run": "canvas",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/canvas/cognitive-center.spec.ts": {
+      "tag_blob": "00f64503b729a782e65c6b4a6f77c2ab1c2ae005",
+      "lite_blob": "00f64503b729a782e65c6b4a6f77c2ab1c2ae005",
+      "prior_evidence": [
+        "r5-paired-playwright-results.json"
+      ],
+      "original": [
+        {
+          "title": "explains next steps, opens artifacts, paginates and removes historical actions",
+          "line": 131,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "waiver requires an explicit decision and portal help never shifts the layout",
+          "line": 160,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "explains next steps, opens artifacts, paginates and removes historical actions",
+          "line": 131,
+          "current_observations": [
+            {
+              "run": "canvas",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "waiver requires an explicit decision and portal help never shifts the layout",
+          "line": 160,
+          "current_observations": [
+            {
+              "run": "canvas",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/canvas/delivery-evidence.spec.ts": {
+      "tag_blob": "4773a45d3249c848c4ba120fc58d021923708bb2",
+      "lite_blob": "fbc4134952c4f3408658d0e5647a06bf18d45d08",
+      "prior_evidence": [
+        "r5-native-delivery-canvas-verification.json",
+        "r5-paired-playwright-results.json"
+      ],
+      "original": [
+        {
+          "title": "native partial proof stays blocked in the read-only Spec rollup",
+          "line": 7,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "records authenticated proof on its Card and preserves partial Spec coverage",
+          "line": 43,
+          "counterpart": {
+            "path": "frontend/tests/canvas/delivery-evidence.spec.ts",
+            "original": "records authenticated proof on its Card and preserves partial Spec coverage",
+            "counterpart": "records authentic proof through the Card endpoint and reads it in the native interface",
+            "reason": "The pinned product has no dod-record-button locator. The disposable native REST fixture records the exact proof, verifies persisted Card history, and confirms the Spec still has only partial coverage."
+          },
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "native partial proof stays blocked in the read-only Spec rollup",
+          "line": 59,
+          "current_observations": [
+            {
+              "run": "canvas",
+              "outcome": "skipped"
+            },
+            {
+              "run": "native_canvas",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "records authentic proof through the Card endpoint and reads it in the native interface",
+          "line": 83,
+          "current_observations": [
+            {
+              "run": "canvas",
+              "outcome": "skipped"
+            },
+            {
+              "run": "native_canvas",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/canvas/evidence-matrix.spec.ts": {
+      "tag_blob": "061216c268ec3b70d8c2d98f427252b1e9d4a1aa",
+      "lite_blob": "061216c268ec3b70d8c2d98f427252b1e9d4a1aa",
+      "prior_evidence": [
+        "r5-paired-playwright-results.json"
+      ],
+      "original": [
+        {
+          "title": "contextual TR reference stays visible without becoming implementation coverage",
+          "line": 3,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "contextual TR reference stays visible without becoming implementation coverage",
+          "line": 3,
+          "current_observations": [
+            {
+              "run": "canvas",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/canvas/lineage-routing.spec.ts": {
+      "tag_blob": "2b92ec097387a644792c219c811ce00ead851082",
+      "lite_blob": "2b92ec097387a644792c219c811ce00ead851082",
+      "prior_evidence": [
+        "r5-paired-playwright-results.json"
+      ],
+      "original": [
+        {
+          "title": "React Flow uses the explicit right source, and every displayed status has a distinct node/minimap color",
+          "line": 3,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "React Flow uses the explicit right source, and every displayed status has a distinct node/minimap color",
+          "line": 3,
+          "current_observations": [
+            {
+              "run": "canvas",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/delivery-readiness.spec.ts": {
+      "tag_blob": "91b47d725192b56d4efdb0767b90ad1423c94bc5",
+      "lite_blob": "3393de696d544767deddccbe5f6122929cc3d3d2",
+      "prior_evidence": [
+        "r5-board-tab-navigation-verification.json",
+        "r5-delivery-accessibility-verification.json"
+      ],
+      "original": [
+        {
+          "title": "P08/U01/U04/U09: native board and Delivery show separate accessible metrics",
+          "line": 5,
+          "counterpart": null,
+          "tagged_fixture_replay": "failure"
+        }
+      ],
+      "lite": [
+        {
+          "title": "P08/U01/U04/U09: native board and Delivery show separate accessible metrics",
+          "line": 6,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/graph-empty-states.spec.ts": {
+      "tag_blob": "4715e939c6d3129f4aae40b6d73ad5d269f7d109",
+      "lite_blob": "2a01d687555e21665bbd8c2ccaf92866b5217e02",
+      "prior_evidence": [
+        "r5-graph-browser-and-registry-verification.json",
+        "r5-mobile-knowledge-controls-verification.json"
+      ],
+      "original": [
+        {
+          "title": "filtered-empty state shows when every node is filtered out (AC-19)",
+          "line": 19,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "empty-yet state renders when the board has no nodes (AC-19)",
+          "line": 35,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "error state exposes Retry and re-runs the fetch (AC-20)",
+          "line": 43,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "filtered-empty state shows when every node is filtered out (AC-19)",
+          "line": 6,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "empty-yet state renders when the board has no nodes (AC-19)",
+          "line": 22,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "error state exposes Retry and re-runs the fetch (AC-20)",
+          "line": 35,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "installed mobile graph controls leave the empty state reachable in light mode",
+          "line": 56,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "installed mobile graph controls leave the empty state reachable in dark mode",
+          "line": 56,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/graph-filters.spec.ts": {
+      "tag_blob": "1fd1610db5c21b26287b434233bfa76918501f7d",
+      "lite_blob": "905cacc1ae656e4e9a93cc3c89cc836b3231fbe8",
+      "prior_evidence": [
+        "r5-graph-browser-and-registry-verification.json"
+      ],
+      "original": [
+        {
+          "title": "edge chip toggle hides only the targeted edge type (AC-5)",
+          "line": 12,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "confidence slider filters the graph in real time (AC-6)",
+          "line": 28,
+          "counterpart": {
+            "path": "frontend/tests/e2e/graph-filters.spec.ts",
+            "original": "confidence slider filters the graph in real time (AC-6)",
+            "counterpart": "minimum relevance filters nodes in real time (AC-6)",
+            "reason": "The tagged GraphControlsPanel exposes Minimum relevance filter. The native Board graph counterpart uses this control and checks node visibility."
+          },
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "edge chip toggle hides only the targeted edge type (AC-5)",
+          "line": 10,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "minimum relevance filters nodes in real time (AC-6)",
+          "line": 29,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/graph-layout.spec.ts": {
+      "tag_blob": "a18f79b7b876e10faf290d72e6eac0d261a8fea6",
+      "lite_blob": "b486b0e86aa96bc1ad02ebe2bcf98067c11fd4e3",
+      "prior_evidence": [
+        "r5-sigma-interactions-and-snapshots.json",
+        "r5-mobile-knowledge-controls-verification.json"
+      ],
+      "original": [
+        {
+          "title": "KG canvas renders a non-grid, force-directed layout (AC-1)",
+          "line": 35,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "KG canvas renders a non-grid, force-directed layout (AC-1)",
+          "line": 8,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "installed narrow Sigma canvas stays usable with controls and node details",
+          "line": 32,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/graph-pagination.spec.ts": {
+      "tag_blob": "a1e1f86cfe56647423a32c9196e728854b3476be",
+      "lite_blob": "73367e1e91399af585707ce095df47f95a7b76fa",
+      "prior_evidence": [
+        "r5-graph-browser-and-registry-verification.json"
+      ],
+      "original": [
+        {
+          "title": "changing node-limit dropdown refetches and updates node count (AC-9)",
+          "line": 12,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "Load More appends rows and vanishes when next_cursor is null (AC-17)",
+          "line": 31,
+          "counterpart": {
+            "path": "frontend/tests/e2e/graph-pagination.spec.ts",
+            "original": "Load More appends rows and vanishes when next_cursor is null (AC-17)",
+            "counterpart": "Load More appends a page once and hides when the cursor is exhausted (AC-17)",
+            "reason": "The native graph counterpart verifies one cursor request, repeated-boundary-node deduplication, and removal of Load More when the cursor is exhausted."
+          },
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "changing node-limit dropdown refetches and updates node count (AC-9)",
+          "line": 33,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Load More appends a page once and hides when the cursor is exhausted (AC-17)",
+          "line": 40,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/graph-selection.spec.ts": {
+      "tag_blob": "b8f420778f476230219fdc75d748c6d2738231d1",
+      "lite_blob": "fa6cce66cb412e3ec5d423ddc65d93eebb439cf1",
+      "prior_evidence": [
+        "r5-sigma-interactions-and-snapshots.json"
+      ],
+      "original": [
+        {
+          "title": "click selection highlights neighbours and paneClick clears it (AC-4)",
+          "line": 18,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "double-click opens the detail panel",
+          "line": 37,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "click selection highlights neighbours and paneClick clears it (AC-4)",
+          "line": 8,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "double-click opens the detail panel",
+          "line": 34,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/graph-tooltip.spec.ts": {
+      "tag_blob": "4f444591f2fa823b055a6425f6af8a2cf183ba86",
+      "lite_blob": "3f1cdcddb0c8c2f6a3e65e1a06995ceb994491d6",
+      "prior_evidence": [
+        "r5-sigma-interactions-and-snapshots.json"
+      ],
+      "original": [
+        {
+          "title": "hover on a node shows tooltip within 100ms (AC-7)",
+          "line": 12,
+          "counterpart": {
+            "path": "frontend/tests/e2e/graph-tooltip.spec.ts",
+            "original": "hover on a node shows tooltip within 100ms (AC-7)",
+            "counterpart": "hover on a node shows a delayed tooltip with title and confidence (AC-7)",
+            "reason": "The tagged Sigma GraphCanvas used a 500 ms hover timer. The paired counterpart checks initial absence, then the rendered title and confidence under that behavior."
+          },
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "tooltip disappears when the mouse leaves the node",
+          "line": 29,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "single-click opens the preview panel, close button clears it (AC-8)",
+          "line": 41,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "hover on a node shows a delayed tooltip with title and confidence (AC-7)",
+          "line": 16,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "tooltip disappears when the mouse leaves the node",
+          "line": 26,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "single-click opens the preview panel, close button clears it (AC-8)",
+          "line": 35,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/historical-archives.spec.ts": {
+      "tag_blob": "d38d72c7e5f0eef7c8563f7a16bc08015c3db43e",
+      "lite_blob": "d38d72c7e5f0eef7c8563f7a16bc08015c3db43e",
+      "prior_evidence": [
+        "r5-native-activity-preservation.json",
+        "r5-board-tab-navigation-verification.json"
+      ],
+      "original": [
+        {
+          "title": "packaged archive navigation, section access, revocation, responsive layout and accessibility",
+          "line": 4,
+          "counterpart": null,
+          "tagged_fixture_replay": "error"
+        }
+      ],
+      "lite": [
+        {
+          "title": "packaged archive navigation, section access, revocation, responsive layout and accessibility",
+          "line": 4,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "error"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/historical-context.spec.ts": {
+      "tag_blob": "7d8336177ea16cb8ff6cf77958cdf4e9c08eaaec",
+      "lite_blob": "7d8336177ea16cb8ff6cf77958cdf4e9c08eaaec",
+      "prior_evidence": [
+        "r5-native-activity-preservation.json",
+        "r5-board-tab-navigation-verification.json"
+      ],
+      "original": [
+        {
+          "title": "packaged spec historical context preserves provenance, safe text and revoked access",
+          "line": 5,
+          "counterpart": null,
+          "tagged_fixture_replay": "error"
+        },
+        {
+          "title": "packaged card historical context preserves provenance, safe text and revoked access",
+          "line": 5,
+          "counterpart": null,
+          "tagged_fixture_replay": "error"
+        }
+      ],
+      "lite": [
+        {
+          "title": "packaged spec historical context preserves provenance, safe text and revoked access",
+          "line": 5,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "error"
+            }
+          ]
+        },
+        {
+          "title": "packaged card historical context preserves provenance, safe text and revoked access",
+          "line": 5,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "error"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/installed-delivery.spec.ts": {
+      "tag_blob": "6a9cba54543da81cebc13d06f8e6c6564b277e4a",
+      "lite_blob": "a73632ec271762481654ca709256c547b010fd54",
+      "prior_evidence": [
+        "r5-release-opt-in-replay.json"
+      ],
+      "original": [
+        {
+          "title": "installed SPA shows accepted native proof without granting missing IR coverage",
+          "line": 3,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "installed SPA shows accepted native proof without granting missing IR coverage",
+          "line": 10,
+          "current_observations": [
+            {
+              "run": "installed_delivery",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
+      "tag_blob": "c1806546e407575bab81758ef22559825fda1b39",
+      "lite_blob": "a9876b1a8b0b274a3a2529512a635ff20344d86d",
+      "prior_evidence": [
+        "r5-sigma-interactions-and-snapshots.json"
+      ],
+      "original": [
+        {
+          "title": "canvas reacts to a kg.session.committed event within 2s",
+          "line": 17,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "canvas reacts to a kg.session.committed event within 2s",
+          "line": 5,
+          "current_observations": [
+            {
+              "run": "installed_graph",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/kg-health.spec.ts": {
+      "tag_blob": "296f0a90f113d7abb5ba7b692ea652c4b059af30",
+      "lite_blob": "296f0a90f113d7abb5ba7b692ea652c4b059af30",
+      "prior_evidence": [
+        "r5-paired-playwright-results.json"
+      ],
+      "original": [
+        {
+          "title": "KGHealthView passes accessibility, responsive navigation, help and maintenance absence",
+          "line": 89,
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
+        }
+      ],
+      "lite": [
+        {
+          "title": "KGHealthView passes accessibility, responsive navigation, help and maintenance absence",
+          "line": 89,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/lineage-without-sprints.spec.ts": {
+      "tag_blob": "5e4dc0dc722cfdb7a8e2dea581258c56da22110d",
+      "lite_blob": "cc6e419ac2d99cc36a821a3e43f36096df6f751a",
+      "prior_evidence": [
+        "r5-board-tab-navigation-verification.json",
+        "r5-paired-playwright-results.json"
+      ],
+      "original": [
+        {
+          "title": "packaged lineage connects Spec to task and opens its details without a Sprint stage",
+          "line": 3,
+          "counterpart": null,
+          "tagged_fixture_replay": "error"
+        }
+      ],
+      "lite": [
+        {
+          "title": "packaged lineage connects Spec to task and opens its details without a Sprint stage",
+          "line": 3,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/onboarding.spec.ts": {
+      "tag_blob": "9ee0d82fa2d9e12461690c5e03bf764f8a0eee78",
+      "lite_blob": "80130d56889f3fe3067ebee605625668744e14cd",
+      "prior_evidence": [
+        "r5-paired-playwright-results.json",
+        "r5-board-tab-navigation-verification.json"
+      ],
+      "original": [
+        {
+          "title": "OnboardingModal — TS-1 first-time user › mounts on slide 1 immediately after Terms accept",
+          "line": 27,
+          "counterpart": null,
+          "tagged_fixture_replay": "failure"
+        },
+        {
+          "title": "OnboardingModal — TS-2 returning user › does NOT mount when the completion flag is set",
+          "line": 38,
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
+        },
+        {
+          "title": "OnboardingModal — TS-7 keyboard navigation › Right + Right + Esc advances to slide 3 then closes with flag set",
+          "line": 49,
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
+        },
+        {
+          "title": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 3 sets flag + fires CustomEvent",
+          "line": 70,
+          "counterpart": {
+            "path": "frontend/tests/e2e/onboarding.spec.ts",
+            "original": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 3 sets flag + fires CustomEvent",
+            "counterpart": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 4 sets flag + fires CustomEvent",
+            "reason": "The tagged OnboardingModal renders a fourth slide. The paired repair checks the fourth-slide CTA, deferred focus, completion flag and native event."
+          },
+          "tagged_fixture_replay": "failure"
+        },
+        {
+          "title": "OnboardingModal — TS-10 dismissal paths › Close (X) button sets flag + fires CustomEvent",
+          "line": 91,
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
+        },
+        {
+          "title": "OnboardingModal — TS-10 dismissal paths › Esc key sets flag + fires CustomEvent",
+          "line": 109,
+          "counterpart": null,
+          "tagged_fixture_replay": "failure"
+        },
+        {
+          "title": "OnboardingModal — TS-10 dismissal paths › Backdrop click sets flag + fires CustomEvent",
+          "line": 127,
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
+        }
+      ],
+      "lite": [
+        {
+          "title": "OnboardingModal — TS-1 first-time user › mounts on slide 1 immediately after Terms accept",
+          "line": 27,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "OnboardingModal — TS-2 returning user › does NOT mount when the completion flag is set",
+          "line": 39,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "OnboardingModal — TS-7 keyboard navigation › Right + Right + Esc advances to slide 3 then closes with flag set",
+          "line": 50,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 4 sets flag + fires CustomEvent",
+          "line": 71,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "OnboardingModal — TS-10 dismissal paths › Close (X) button sets flag + fires CustomEvent",
+          "line": 97,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "OnboardingModal — TS-10 dismissal paths › Esc key sets flag + fires CustomEvent",
+          "line": 115,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "OnboardingModal — TS-10 dismissal paths › Backdrop click sets flag + fires CustomEvent",
+          "line": 134,
+          "current_observations": [
+            {
+              "run": "lite-retained",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/e2e/readiness-persisted.spec.ts": {
+      "tag_blob": "c67dde597b257862ac5154db5200bc71c885b46c",
+      "lite_blob": "8de7ef50d94f6e30dba2bc3f991a6a57627c5e76",
+      "prior_evidence": [
+        "r5-board-tab-navigation-verification.json",
+        "r5-paired-playwright-results.json"
+      ],
+      "original": [
+        {
+          "title": "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2",
+          "line": 7,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation",
+          "line": 50,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "SC20: a failing Spec retains its prior generation while another Spec remains current",
+          "line": 69,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology",
+          "line": 85,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "persisted panel renders percentages within one second in 100 warm openings",
+          "line": 106,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2",
+          "line": 12,
+          "current_observations": [
+            {
+              "run": "readiness",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation",
+          "line": 56,
+          "current_observations": [
+            {
+              "run": "readiness",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "SC20: a failing Spec retains its prior generation while another Spec remains current",
+          "line": 81,
+          "current_observations": [
+            {
+              "run": "readiness",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology",
+          "line": 100,
+          "current_observations": [
+            {
+              "run": "readiness",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "persisted panel renders percentages within one second in 100 warm openings",
+          "line": 122,
+          "current_observations": [
+            {
+              "run": "readiness",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/visual/architecture-visual-registry.spec.ts": {
+      "tag_blob": "9ad0eb1d22fefaae929ddb98d68fd44258663f65",
+      "lite_blob": "9ad0eb1d22fefaae929ddb98d68fd44258663f65",
+      "prior_evidence": [
+        "r5-graph-browser-and-registry-verification.json"
+      ],
+      "original": [
+        {
+          "title": "Architecture visual resolver screenshots › renders semantic matrix in light mode",
+          "line": 175,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "Architecture visual resolver screenshots › renders semantic matrix in dark mode",
+          "line": 175,
+          "counterpart": null,
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "Architecture visual resolver screenshots › renders semantic matrix in light mode",
+          "line": 175,
+          "current_observations": [
+            {
+              "run": "installed_visual",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "Architecture visual resolver screenshots › renders semantic matrix in dark mode",
+          "line": 175,
+          "current_observations": [
+            {
+              "run": "installed_visual",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "frontend/tests/visual/graph-canvas.spec.ts": {
+      "tag_blob": "a0ec625fcf736969fdab1bcbab5f68c953fc0b29",
+      "lite_blob": "5ad07474ce1d7e93960817014689fc699a7d5f15",
+      "prior_evidence": [
+        "r5-sigma-interactions-and-snapshots.json"
+      ],
+      "original": [
+        {
+          "title": "Graph canvas visual regression (AC-16) › baseline snapshot in light mode",
+          "line": 25,
+          "counterpart": {
+            "path": "frontend/tests/visual/graph-canvas.spec.ts",
+            "original": "Graph canvas visual regression (AC-16) › baseline snapshot in light mode",
+            "counterpart": "baseline snapshot in light mode",
+            "reason": "The original declares the older React Flow test entry point. The native Sigma counterpart uses the retained light snapshot comparison and a bounded pixel ratio."
+          },
+          "tagged_fixture_replay": null
+        },
+        {
+          "title": "Graph canvas visual regression (AC-16) › baseline snapshot in dark mode",
+          "line": 52,
+          "counterpart": {
+            "path": "frontend/tests/visual/graph-canvas.spec.ts",
+            "original": "Graph canvas visual regression (AC-16) › baseline snapshot in dark mode",
+            "counterpart": "baseline snapshot in dark mode",
+            "reason": "The original declares the older React Flow test entry point. The native Sigma counterpart uses the retained dark snapshot comparison and a bounded pixel ratio."
+          },
+          "tagged_fixture_replay": null
+        }
+      ],
+      "lite": [
+        {
+          "title": "baseline snapshot in light mode",
+          "line": 9,
+          "current_observations": [
+            {
+              "run": "installed_visual",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "title": "baseline snapshot in dark mode",
+          "line": 9,
+          "current_observations": [
+            {
+              "run": "installed_visual",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

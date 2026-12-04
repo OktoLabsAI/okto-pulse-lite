@@ -1,0 +1,31 @@
+{
+  "edition": "tagged",
+  "original_stores_used": false,
+  "cases": {
+    "desktop": {
+      "board": "686e4ec9-bbbc-4b18-a063-a8c22f2be568",
+      "board_name": "Guideline keyboard desktop",
+      "title": "Recovery procedure for desktop",
+      "guideline": "3902d09c-0304-4b15-b3dc-7547cc7e0c62",
+      "revision": "b2bf0b91-3a07-4afd-b5fd-f1c5f0c5a13a",
+      "binding": {
+        "revision": 1,
+        "enforcement": "advisory",
+        "content": "Record the recovery point before retrying."
+      }
+    },
+    "mobile": {
+      "board": "03aa1f9a-38ed-4dbb-8107-446245e02205",
+      "board_name": "Guideline keyboard mobile",
+      "title": "Recovery procedure for mobile",
+      "guideline": "2e75d069-f4e3-4875-aa47-0e764a6a19fd",
+      "revision": "b58e77a4-dba0-4070-bd26-720d93374f15",
+      "binding": {
+        "revision": 1,
+        "enforcement": "advisory",
+        "content": "Record the recovery point before retrying."
+      }
+    }
+  },
+  "sqlite_integrity": "ok"
+}

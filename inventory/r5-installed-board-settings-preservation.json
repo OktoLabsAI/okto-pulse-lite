@@ -1,0 +1,112 @@
+{
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "ce398c2b",
+  "wheel_sha256": "7ba256f68763126fe92783eda86efff337a7c36086b016a12f7c57a7b76f1801",
+  "scope": "Installed OpenAPI registration and TypeScript source comparison. No lifespan or route dispatch.",
+  "preserved_field_count": 58,
+  "frontend": {
+    "form": "frontend/src/components/board/BoardSettingsForm.tsx",
+    "exact_interfaces": [
+      "BoardSettings",
+      "CodeTraceabilitySettings"
+    ],
+    "baseline_setting_rows": 33,
+    "lite_setting_rows": 32,
+    "approved_removed_control": {
+      "label": "Allow agent self-answering",
+      "field": "allow_agent_self_answering",
+      "authority": "M03/R02"
+    }
+  },
+  "models": {
+    "BoardSettings": {
+      "preserved_fields": [
+        "allow_agent_self_answering",
+        "analytics",
+        "auto_derive_spec_resource_types",
+        "auto_derive_spec_resources_enabled",
+        "bug_learning_closeout",
+        "bug_test_gate_min_severity",
+        "code_traceability",
+        "delivery_evidence_gate",
+        "design_system_gate_mode",
+        "impact_evidence_mode",
+        "kg_query_timeout_ms",
+        "lint_languages",
+        "max_drift",
+        "max_ideation_ambiguity",
+        "max_refinement_ambiguity",
+        "max_scenarios_per_card",
+        "max_spec_ambiguity",
+        "min_completeness",
+        "min_confidence",
+        "min_spec_assertiveness",
+        "min_spec_clarity",
+        "min_spec_confidence",
+        "min_spec_decidability",
+        "missing_link_gate",
+        "require_full_context_for_critical_actions",
+        "require_ideation_ambiguity_gate",
+        "require_refinement_ambiguity_gate",
+        "require_spec_resource_task_coverage",
+        "require_spec_validation",
+        "require_task_validation",
+        "require_test_task_for_bug",
+        "reviewer_separation_mode",
+        "skip_code_evidence_coverage_global",
+        "skip_cognitive_consolidation",
+        "skip_contract_coverage_global",
+        "skip_decisions_coverage_global",
+        "skip_ir_coverage_global",
+        "skip_or_coverage_global",
+        "skip_rules_coverage_global",
+        "skip_task_requirement_link_gate_global",
+        "skip_test_coverage_global",
+        "skip_test_evidence_global",
+        "skip_trs_coverage_global"
+      ],
+      "approved_default_changes": {
+        "allow_agent_self_answering": {
+          "baseline_default": false,
+          "installed_default": true,
+          "authority": "M03/R02"
+        },
+        "reviewer_separation_mode": {
+          "baseline_default": "enforce",
+          "installed_default": "warn",
+          "authority": "M04/M08/R02"
+        }
+      }
+    },
+    "CodeTraceabilitySettings": {
+      "preserved_fields": [
+        "accepted_attestor_policy",
+        "evidence_attestation",
+        "minimum_trust",
+        "mode",
+        "observed_state_policy",
+        "overlap_policy",
+        "preflight_freshness_seconds",
+        "receipt_content",
+        "target_resolution"
+      ],
+      "approved_default_changes": {}
+    },
+    "AnalyticsSettings": {
+      "preserved_fields": [
+        "flow_health",
+        "version"
+      ],
+      "approved_default_changes": {}
+    },
+    "FlowHealthSettings": {
+      "preserved_fields": [
+        "general_stale_hours",
+        "overrides",
+        "rejected_stale_hours",
+        "version"
+      ],
+      "approved_default_changes": {}
+    }
+  }
+}

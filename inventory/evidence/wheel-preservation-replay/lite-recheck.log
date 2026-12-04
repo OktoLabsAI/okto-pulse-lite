@@ -1,0 +1,475 @@
+
+ RUN  v4.1.4 C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend
+
+ ✓ src/services/policy-governance-api.test.ts (8 tests) 39ms
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > uses semantic dark-mode tokens for AWS elements with light legacy fills
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > renders Mermaid in a sandboxed frame and surfaces a preview error
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > keeps non-Excalidraw raw payload edits in the original format
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > keeps all four canvas margins for coordinates -1200 without rewriting data
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > keeps all four canvas margins for coordinates 0 without rewriting data
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > keeps all four canvas margins for coordinates 2400 without rewriting data
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > allows dragging through zero into negative world coordinates
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > does not render diagram type tools or a connect toolbar action
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > shows edge settings only for selected edges
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > clears canvas selection when the empty canvas is clicked
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > creates connections using explicit node border anchors
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > deletes the selected element with the delete key
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+stderr | src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx > ArchitectureDiagramEditor > opens detail modals for entities and connections with double click
+Warning: An update to ArchitectureDiagramEditor inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at ArchitectureDiagramEditor (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/architecture/ArchitectureDiagramEditor.tsx:363:38)
+
+ ✓ src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx (16 tests) 1550ms
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ src/components/modals/__tests__/ModalStackRenderer.test.tsx (6 tests) 871ms
+     ✓ includes Back in the drill-down focus order and opens the previous node  316ms
+stderr | src/components/specs/__tests__/SpecsPanel.grouping.test.tsx > SpecsPanel grouping modes > scopes the saved grouping mode by board
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+
+stderr | src/components/specs/__tests__/SpecsPanel.grouping.test.tsx > SpecsPanel grouping modes > scopes the saved grouping mode by board
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+
+stderr | src/components/specs/__tests__/SpecsPanel.grouping.test.tsx > SpecsPanel grouping modes > falls back to parents and clears an invalid saved grouping mode
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+
+stderr | src/components/specs/__tests__/SpecsPanel.grouping.test.tsx > SpecsPanel grouping modes > falls back to parents and clears an invalid saved grouping mode
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+Warning: An update to SpecsPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at SpecsPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/source/frontend/src/components/specs/SpecsPanel.tsx:144:23)
+
+ ✓ src/components/specs/__tests__/SpecsPanel.grouping.test.tsx (11 tests) 2845ms
+     ✓ exposes the Spec title as a keyboard-operable control within the heading  1082ms
+     ✓ requests one new server page per paginator interaction  928ms
+ ✓ src/components/architecture/__tests__/ArchitectureTab.test.tsx (31 tests) 23760ms
+     ✓ keeps the authored draft after an external version and requires review before saving  7002ms
+     ✓ preserves a dirty selected design when the authoritative list removes it  1185ms
+     ✓ recovers only the read after a confirmed save whose detail request fails  6332ms
+     ✓ renders card architecture as a read-only snapshot with copy refresh  1087ms
+     ✓ refreshes a visible Card snapshot on revision without notifying a mutation  947ms
+     ✓ renders inherited effective architecture as read-only with provenance  1041ms
+     ✓ edits and saves boundaries as the same ordered array sent to validation  2321ms
+     ✓ shows backend architecture design warnings in the UI  529ms
+     ✓ requires explicit acknowledgement before saving structured architecture warnings  544ms
+     ✓ sends acknowledgement keys when saving reviewed structured warnings  645ms
+ ✓ src/components/__tests__/PaginatedEntityPanels.test.tsx (11 tests) 1452ms
+     ✓ sends ideation search and derivation filters to the server one interaction at a time  379ms
+     ✓ uses the board-wide refinement endpoint and debounces server search  353ms
+ ✓ src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx (7 tests) 4031ms
+     ✓ shows native recommendation and tradeoff in preview, answer and saved view without selecting it  1361ms
+     ✓ disables the submit button while the answer is in flight and re-enables it after  729ms
+     ✓ calls the API exactly once when the submit button is double clicked  452ms
+     ✓ reloads the Q&A list and retries once on a retryable 409 conflict  438ms
+     ✓ surfaces the server message when the single retry also conflicts  517ms
+     ✓ does not retry a non-retryable error and shows the server message  378ms
+ ✓ src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx (7 tests) 3839ms
+     ✓ shows native recommendation and tradeoff in preview, answer and saved view without selecting it  1305ms
+     ✓ disables the submit button while the answer is in flight and re-enables it after  623ms
+     ✓ calls the API exactly once when the submit button is double clicked  457ms
+     ✓ reloads the Q&A list and retries once on a retryable 409 conflict  431ms
+     ✓ surfaces the server message when the single retry also conflicts  488ms
+     ✓ does not retry a non-retryable error and shows the server message  384ms
+ ✓ src/components/specs/__tests__/SpecModalQaAnswer.test.tsx (7 tests) 3725ms
+     ✓ shows native recommendation and tradeoff in preview, answer and saved view without selecting it  1291ms
+     ✓ disables the submit button while the answer is in flight and re-enables it after  626ms
+     ✓ calls the API exactly once when the submit button is double clicked  422ms
+     ✓ reloads the Q&A list and retries once on a retryable 409 conflict  409ms
+     ✓ surfaces the server message when the single retry also conflicts  445ms
+     ✓ does not retry a non-retryable error and shows the server message  368ms
+ ✓ src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx (4 tests) 489ms
+
+ Test Files  10 passed (10)
+      Tests  108 passed (108)
+   Start at  07:58:25
+   Duration  42.84s (transform 9.04s, setup 4.51s, import 43.99s, tests 42.60s, environment 29.99s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/lite/collection-replay/recheck.xml

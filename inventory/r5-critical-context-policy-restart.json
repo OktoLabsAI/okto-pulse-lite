@@ -1,0 +1,118 @@
+{
+  "scope": "Persisted Board setting for full context on critical actions and native Spec Draft-to-Review admission.",
+  "authority": [
+    "K06",
+    "M08",
+    "A1-06",
+    "A16",
+    "A17"
+  ],
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_source_commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+  "wheel_sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+  "verified_source_members": [
+    "core/services/critical_context_guard.py",
+    "core/services/main.py",
+    "pulse_lite/adapters/sqlalchemy_critical_context.py",
+    "pulse_lite/api/specs.py",
+    "pulse_lite/inbound/lite_mcp_transition.py"
+  ],
+  "fixture": {
+    "store": "Fresh temporary SQLite home served by the installed Lite CLI.",
+    "setup": "Two Boards, matched Specs and an assigned agent were created over REST.",
+    "failure": "The launcher makes only the native Spec context reader raise a synthetic exception while a marker file exists. The normal reader is restored when the marker is removed.",
+    "setting_edit_surface": "PATCH /api/v1/boards/{board_id}",
+    "decision_surfaces": [
+      "pulse_transition",
+      "POST /api/v1/specs/{spec_id}/move (accepted path)"
+    ],
+    "audit_surface": "GET /api/v1/boards/{board_id}/activity (assigned agent)"
+  },
+  "gate_bindings": [
+    "board_setting:require_full_context_for_critical_actions",
+    "gate_contract:critical_context"
+  ],
+  "runner": {
+    "path": "inventory/evidence/critical-context-policy-restart/replay.py",
+    "sha256": "241af8e4e8be0875ded9160635c65d181b90f466872eddc18573e5e92b1be8e5"
+  },
+  "observations": {
+    "path": "D:/tmp/r5qa-5ff971bc/critical-context-policy-0d958ad8/candidate-bearer/raw.json",
+    "sha256": "515794e4087722cdb98373718728e115fe113535360e23ca6176c8e0e4eff737"
+  },
+  "source_tests": {
+    "core": {
+      "passed": 15,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/critical-context-policy-0d958ad8/source-core.xml",
+        "sha256": "559e3a3f759fea4f749816ae41db70e92c5b53255863354f403bcf1fb6a310c1"
+      }
+    },
+    "lite": {
+      "passed": 4,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/critical-context-policy-0d958ad8/source-lite.xml",
+        "sha256": "2a812cb4455372a97cdc60d94409c31f8524bcac019869c3f850a1bb6797139a"
+      }
+    }
+  },
+  "qualified_replay": {
+    "wheel": {
+      "path": "dist/historical/59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d"
+    },
+    "installation": {
+      "path": "inventory/evidence/critical-context-policy-restart/package-proof.json",
+      "sha256": "324dd12f87f3f7e56eb525d8099198d21b2d2d287ad8a616d5c683145dfa98f3"
+    },
+    "observations": {
+      "path": "inventory/evidence/critical-context-policy-restart/observations.json",
+      "sha256": "fcfa34b9687caf16375502d7720b32523244205553a1674cc465d83c79f7b373"
+    },
+    "source_test_runner": {
+      "path": "inventory/evidence/critical-context-policy-restart/source-tests.py",
+      "sha256": "48dbb31dd3a0ea2b6e1473332a332b2dbc3b9e5c138c387d8ed2b6bf36b88332"
+    },
+    "source_tests": {
+      "core": {
+        "junit": {
+          "path": "inventory/evidence/critical-context-policy-restart/source-core.xml",
+          "sha256": "b0ee678ee2961f7648e4be5b48a52448f64b0ea09dfafd61b1bf101dc020a2c8"
+        },
+        "selection": [
+          {
+            "path": "upstream/core/tests/test_board_governance_critical_context_guard.py",
+            "commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+            "sha256_lf": "952d84007eac7636120bd92b6ff8b0da5aa1cd745a59ca92b9988913404c436f"
+          },
+          {
+            "path": "upstream/core/tests/test_board_governance_critical_context_wiring.py",
+            "commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+            "sha256_lf": "f7a1af12eec13e42e7ccd8772e1c32c2a4d0e2f936351b6c542dc26d84a60c0a"
+          }
+        ]
+      },
+      "lite": {
+        "junit": {
+          "path": "inventory/evidence/critical-context-policy-restart/source-lite.xml",
+          "sha256": "591538f4cdd8d6a934f9baeb875c256961f2bc52eea94053c3a8bf3e08949b83"
+        },
+        "selection": [
+          {
+            "path": "tests/test_delivery_readiness_critical_context.py",
+            "commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+            "sha256_lf": "edc887b55a53e1a89eea01d4e042cbe048419efbe7fbe7c98cf152b263dd106b"
+          },
+          {
+            "path": "tests/test_lite_lifecycle_transition_transport.py",
+            "commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+            "sha256_lf": "383db199e3eefddcdb16611a8387c4c8f68f9f0a83531d97b30a20ad4d5fdfaa"
+          }
+        ]
+      }
+    }
+  }
+}

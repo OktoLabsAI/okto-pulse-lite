@@ -1,0 +1,22 @@
+{
+  "/health": {
+    "bytes": 38,
+    "sha256": "6410a300b3f280ff7fa0339ae357a24487ad6bc98087eb8d3c8cfe4dd115e345"
+  },
+  "/": {
+    "bytes": 2191,
+    "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+  },
+  "/openapi.json": {
+    "bytes": 1079457,
+    "sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378"
+  },
+  "mcp": {
+    "server": {
+      "name": "okto-pulse",
+      "version": "0.4.3"
+    },
+    "tools": 290,
+    "resources": 54
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "forced_expirations": 1,
+  "route_exceptions": [
+    {
+      "type": "GraphCapabilityUnavailable",
+      "reason": "graph_health_deadline_exceeded",
+      "probe": "graph_metrics",
+      "routed_graph": "r1i2-94d5d161a8"
+    }
+  ],
+  "health_responses": [
+    {
+      "graph": {
+        "status": "unavailable",
+        "reason": "GraphCapabilityUnavailable"
+      },
+      "parity": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded"
+      },
+      "mismatch_counts": []
+    },
+    {
+      "graph": {
+        "status": "unavailable",
+        "reason": "GraphCapabilityUnavailable"
+      },
+      "parity": {
+        "status": "available",
+        "reason": "ok"
+      },
+      "mismatch_counts": [
+        1
+      ]
+    },
+    {
+      "graph": {
+        "status": "unavailable",
+        "reason": "GraphCapabilityUnavailable"
+      },
+      "parity": {
+        "status": "available",
+        "reason": "ok"
+      },
+      "mismatch_counts": [
+        1
+      ]
+    },
+    {
+      "graph": {
+        "status": "unavailable",
+        "reason": "GraphCapabilityUnavailable"
+      },
+      "parity": {
+        "status": "available",
+        "reason": "ok"
+      },
+      "mismatch_counts": []
+    }
+  ]
+}

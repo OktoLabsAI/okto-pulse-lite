@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_criterion_save:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "criterion": {
+          "$ref": "#/$defs/LiteCriterion"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ownership": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiteEntityReference"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "criterion",
+        "revision",
+        "ownership"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "CriterionRequirementLink": {
+      "additionalProperties": false,
+      "description": "Same-Spec obligation identity and optional authored aspect of its condition.",
+      "properties": {
+        "requirement_type": {
+          "enum": [
+            "functional_requirement",
+            "technical_requirement",
+            "integration_requirement",
+            "observability_requirement",
+            "business_rule"
+          ],
+          "type": "string"
+        },
+        "requirement_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        },
+        "aspect": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "requirement_type",
+        "requirement_id"
+      ],
+      "type": "object"
+    },
+    "LiteCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "verification_profile": {
+          "anyOf": [
+            {
+              "enum": [
+                "functional",
+                "integration",
+                "technical",
+                "operational"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "requirement_links": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/CriterionRequirementLink"
+              },
+              "maxItems": 100,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "type": "object"
+    },
+    "LiteEntityReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    }
+  }
+}

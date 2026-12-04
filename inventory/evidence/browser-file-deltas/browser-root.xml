@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="browser-root">
+    <testcase classname="explore.spec.ts" name="home opens the selected Board and exposes its five stage views" />
+    <testcase classname="explore2.spec.ts" name="the Board menu opens the native Knowledge Graph and can return to Stories" />
+    <testcase classname="test_kg.spec.ts" name="empty Board opens the English Knowledge Graph help" />
+    <testcase classname="test_kg.spec.ts" name="Knowledge Graph help section headers share the same left edge" />
+    <testcase classname="test_kg.spec.ts" name="v0.4.3 historical-consolidation route assumptions are absent" />
+    <testcase classname="test_kg.spec.ts" name="native consolidation projects a Card and its parent Spec into the Board graph" />
+  </testsuite>
+</testsuites>

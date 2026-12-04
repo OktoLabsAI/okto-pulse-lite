@@ -1,0 +1,11 @@
+{
+  "health_status": 200,
+  "digest_diagnostic": {
+    "status": "unavailable",
+    "reason": "global_discovery_read_failed"
+  },
+  "tools": 19,
+  "resources": 8,
+  "openapi_operations": 463,
+  "packaged_spa": true
+}

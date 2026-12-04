@@ -1,0 +1,143 @@
+{
+  "scope": "Public discovery save, Story-to-Ideation link, Card dependency and task link receipts. The concurrency proof races two distinct discovery edits at one revision against the real SQLite fixture.",
+  "authority": [
+    "M02",
+    "M14",
+    "K15",
+    "A46",
+    "A47",
+    "A68"
+  ],
+  "pinned": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "candidate_commit": "3c370f178e657623e6dd1debc067df8439e21a8a",
+  "previous_commit": "8932bdfdb930b564487620a14f16a16652be48db",
+  "runtime_cases": {
+    "discovery_save": {
+      "read_basis": "The saved discovery entity. A Refinement creation receipt also requires its source Ideation.",
+      "story_replay": "Loss of current Story read authority returns POLICY_BLOCKED. The same principal with Story read access receives the exact stored response.",
+      "duplicate_ideation_edit": "Two concurrent identical requests return the same receipt and advance the saved version once. A different body with the same request ID returns CONFLICT.",
+      "different_ideation_edits": "Two distinct request IDs with one revision produce a single winner and one retryable CONFLICT with discovery_revision_changed. REST reads the winning field and exactly one version increment. The winner replays its exact response."
+    },
+    "feeds_ideation": "The receipt requires current reads for both endpoints. The Story-only reader receives POLICY_BLOCKED and the same principal with both read grants recovers the original result.",
+    "card_precedes": "The existing Card and Spec reads apply to both Card endpoints on exact retry. A reader missing Card access is refused and the authorized reader receives the original result.",
+    "link_task": "The existing native task link policy applies. The receipt also checks the current Card and each recorded impacted Spec. The fixture verifies refusal when Card read authority is absent and one unchanged stored receipt after an authorized retry.",
+    "compatibility": "The selected package cases include replay across Card and Spec dependency receipts, corrective Bug links and Spec child writes."
+  },
+  "source_tests": {
+    "passed": 5,
+    "junit_sha256": "ff057eff55f41a8c4ac13e8fc07e7dce98567b4df2775715742aab105f59e720",
+    "cases": [
+      "tests.test_lite_mcp_discovery::test_discovery_authoring_uses_native_records_scope_and_revisions",
+      "tests.test_lite_mcp_cards::test_card_save_uses_native_cards_dependencies_and_revisions",
+      "tests.test_lite_task_link_transport::test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]",
+      "tests.test_lite_task_link_transport::test_task_child_links_preserve_legacy_dispatch_and_coverage[validation-locked]",
+      "tests.test_lite_task_link_transport::test_task_spec_link_version_permissions_and_single_receipt"
+    ]
+  },
+  "installed_tests": {
+    "primary_fixture_cases": {
+      "passed": 5,
+      "junit_sha256": "667ba4a07022e0c317c3048a8ccecd3f383ef27525d4be6ba1793009377f4921",
+      "cases": [
+        "tests.test_lite_mcp_discovery::test_discovery_authoring_uses_native_records_scope_and_revisions",
+        "tests.test_lite_mcp_cards::test_card_save_uses_native_cards_dependencies_and_revisions",
+        "tests.test_lite_mcp_corrections::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+        "tests.test_lite_mcp_spec_children::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "tests.test_lite_mcp_spec_children::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+      ]
+    },
+    "task_link_cases": {
+      "passed": 3,
+      "junit_sha256": "40e4e021b0d122e83930f488ebeb4b0295291405aa4ccdf165a82062603c0992",
+      "cases": [
+        "tests.test_lite_task_link_transport::test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]",
+        "tests.test_lite_task_link_transport::test_task_child_links_preserve_legacy_dispatch_and_coverage[validation-locked]",
+        "tests.test_lite_task_link_transport::test_task_spec_link_version_permissions_and_single_receipt"
+      ]
+    },
+    "origins": {
+      "core": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\core\\__init__.py",
+      "pulse_lite": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+    },
+    "fixture_reconciliation": "The external test directory needed the repository's pytest asyncio settings. The three task link cases were rerun with asyncio_mode=auto and function-scope async fixtures."
+  },
+  "storage_scope": "Each functional test uses a disposable SQLite store.",
+  "wheel": {
+    "verification": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "005aa456601040d02d4a9bbb32b8b301d7b1accc22191a403ef76d2f163299ec",
+      "wheel_sha256": "43474820bf05b1481e9fde49944cf75d03f63d2058abdea1408ba518f0240d0a",
+      "installed_member_count": 1486
+    },
+    "previous_sha256": "b4b99dcdb5f475b6115f775dadce83399752510536f0622a52024766f08896ee",
+    "changed_members": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/inbound/lite_mcp_cards.py",
+      "pulse_lite/inbound/lite_mcp_discovery.py",
+      "pulse_lite/inbound/lite_mcp_relation.py",
+      "pulse_lite/inbound/lite_mcp_task_links.py"
+    ],
+    "byte_identical_members": 1482
+  },
+  "contracts": {
+    "exact_match": true,
+    "write_request_id_contract": {
+      "request_id_required": [
+        "pulse_card_save",
+        "pulse_criterion_save",
+        "pulse_decision_save",
+        "pulse_discovery_save",
+        "pulse_knowledge_propose",
+        "pulse_message_post",
+        "pulse_project_save",
+        "pulse_relation_save",
+        "pulse_report_progress",
+        "pulse_requirement_save",
+        "pulse_resource_save",
+        "pulse_retire",
+        "pulse_scenario_save",
+        "pulse_spec_save",
+        "pulse_transition"
+      ],
+      "other": [
+        "pulse_knowledge_search",
+        "pulse_list",
+        "pulse_next",
+        "pulse_read"
+      ]
+    },
+    "native_catalog_tools": 290,
+    "lite_public_tools": 19,
+    "lite_public_resources": 8,
+    "rest_openapi_operations": 463,
+    "sha256": {
+      "lite": "232ebe08978449a386b6bd543c63e0033f877f1e385a0b57d220c49ef54e98e1",
+      "native_tools": "badd55ad4fc6707372101c3067eab2b62c0ee4896cbdddf8ae31314716935356",
+      "rest": "b2750a7bdf34a874f2e929f7ad40350c4e680236ed0d973a49bb05b36621136b"
+    }
+  },
+  "f16": {
+    "report_sha256": "62c0e61bc98c1702bce2583e74873524c52fa8013b05bd2e9bd83f375019a733",
+    "ownership_rows": 9860,
+    "zero_budgets": [
+      "import_boundary_baseline",
+      "singleton_baseline",
+      "dependency_temporary_exceptions",
+      "graph_runtime_compatibility",
+      "rebuild_artifact_compatibility",
+      "community_private_reach_ins",
+      "community_adapter_bridges",
+      "af35_relational_residue"
+    ]
+  },
+  "file_audit": {
+    "report_sha256": "ecee62ef808328f2fb4868f8c6adaf4892ded5d1c37e4cacc8ecd96bebcd7701",
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 86
+  }
+}

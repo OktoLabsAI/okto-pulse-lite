@@ -1,0 +1,58 @@
+{
+  "direct": {
+    "attempts": 1,
+    "delays": [],
+    "final_http_error": null
+  },
+  "acquire-and-observe-busy": {
+    "attempts": 3,
+    "delays": [
+      1,
+      2
+    ],
+    "final_http_error": null
+  },
+  "last-allowed-retry": {
+    "attempts": 4,
+    "delays": [
+      1,
+      2,
+      4
+    ],
+    "final_http_error": null
+  },
+  "exhausted": {
+    "attempts": 4,
+    "delays": [
+      1,
+      2,
+      4
+    ],
+    "final_http_error": 503
+  },
+  "generic-unavailable": {
+    "attempts": 1,
+    "delays": [],
+    "final_http_error": 503
+  },
+  "busy-without-hint": {
+    "attempts": 1,
+    "delays": [],
+    "final_http_error": 503
+  },
+  "busy-without-retryable": {
+    "attempts": 1,
+    "delays": [],
+    "final_http_error": 503
+  },
+  "malformed": {
+    "attempts": 1,
+    "delays": [],
+    "final_http_error": 503
+  },
+  "non-503": {
+    "attempts": 1,
+    "delays": [],
+    "final_http_error": 401
+  }
+}

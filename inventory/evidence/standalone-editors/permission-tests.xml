@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="28" failures="0" errors="0" time="7.6348438">
+    <testsuite name="src/components/permissions/PermissionFlagsEditor.test.tsx" timestamp="2026-11-29T02:10:28.469Z" hostname="Alienware_m15" tests="15" failures="0" errors="0" skipped="0" time="3.4214049">
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="does not offer retired Sprint controls from an old permission document" time="0.3697818">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; labels Stories and Topics as native permission sections" time="0.0760635">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; renders Code Traceability as a friendly permission category" time="0.0483533">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; formats every canonical policy group with a friendly label" time="0.218223">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; formats unknown future policy groups instead of exposing snake_case" time="0.000615">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; renders nested Story flags and toggles them in custom presets" time="0.1601204">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; keeps toggles disabled in read-only mode" time="0.1367788">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; counts flat and nested Story/Topic flags together" time="0.0005974">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; renders and immutably toggles spec.structured_entity.&lt;type&gt;.&lt;action&gt;" time="0.366795">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; sets all boolean leaves in an arbitrary nested subtree" time="0.3637568">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; enforces read-only mode for leaves and controls at every depth" time="0.2585568">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; counts and recursively updates all 397 base-catalog leaves" time="0.0024594">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; never renders or updates an object as though it were a boolean leaf" time="0.3269125">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; renders and edits every SK-B3 guideline permission leaf generically" time="0.6551405">
+        </testcase>
+        <testcase classname="src/components/permissions/PermissionFlagsEditor.test.tsx" name="PermissionFlagsEditor &gt; keeps every SK-B guideline permission immutable in read-only mode" time="0.4304743">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/permissions/PresetEditorModal.lineage.test.tsx" timestamp="2026-11-29T02:10:28.478Z" hostname="Alienware_m15" tests="8" failures="0" errors="0" skipped="0" time="1.5871827">
+        <testcase classname="src/components/permissions/PresetEditorModal.lineage.test.tsx" name="PresetEditorModal lineage &gt; saves text without resubmitting policy (owner review: false)" time="0.5383951">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetEditorModal.lineage.test.tsx" name="PresetEditorModal lineage &gt; saves text without resubmitting policy (owner review: true)" time="0.1842056">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetEditorModal.lineage.test.tsx" name="PresetEditorModal lineage &gt; submits an explicit flag edit while review remains visible until the owner saves" time="0.3173451">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetEditorModal.lineage.test.tsx" name="PresetEditorModal lineage &gt; resets to base_preset_id, not the first built-in, when order is shuffled" time="0.1325616">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetEditorModal.lineage.test.tsx" name="PresetEditorModal lineage &gt; shows &apos;owner review&apos; without silently clearing review" time="0.1236343">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetEditorModal.lineage.test.tsx" name="PresetEditorModal lineage &gt; shows &apos;owner review&apos; without silently clearing review" time="0.094231">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetEditorModal.lineage.test.tsx" name="PresetEditorModal lineage &gt; shows &apos;dangling base&apos; without silently clearing review" time="0.0956194">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetEditorModal.lineage.test.tsx" name="PresetEditorModal lineage &gt; shows &apos;lineage cycle&apos; without silently clearing review" time="0.0959915">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/permissions/PresetListModal.lineage.test.tsx" timestamp="2026-11-29T02:10:28.482Z" hostname="Alienware_m15" tests="2" failures="0" errors="0" skipped="0" time="1.6838573">
+        <testcase classname="src/components/permissions/PresetListModal.lineage.test.tsx" name="PresetListModal lineage &gt; shows each custom base and malformed lineage state explicitly" time="0.1510602">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetListModal.lineage.test.tsx" name="PresetListModal lineage &gt; creates from the real Full Control shape when Executor is first" time="1.527026">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/permissions/PresetListModal.permissions.test.tsx" timestamp="2026-11-29T02:10:28.484Z" hostname="Alienware_m15" tests="3" failures="0" errors="0" skipped="0" time="0.9423989">
+        <testcase classname="src/components/permissions/PresetListModal.permissions.test.tsx" name="PresetListModal ADMIN-CATALOG permissions &gt; does not read the catalog without permission and keeps import/export independent" time="0.1152511">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetListModal.permissions.test.tsx" name="PresetListModal ADMIN-CATALOG permissions &gt; enables clone alone while create, edit, delete, import, and export stay denied" time="0.7085019">
+        </testcase>
+        <testcase classname="src/components/permissions/PresetListModal.permissions.test.tsx" name="PresetListModal ADMIN-CATALOG permissions &gt; renders every policy summary chip with the shared dark-mode palette" time="0.1129189">
+        </testcase>
+    </testsuite>
+</testsuites>

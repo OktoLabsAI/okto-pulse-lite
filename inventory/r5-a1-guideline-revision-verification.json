@@ -1,0 +1,37 @@
+{
+  "authority": "A1-13",
+  "acceptance": "A90",
+  "status": "PARTIAL",
+  "schema_diff": "r5-guideline-revision-schema-diff.json",
+  "backend": {
+    "passed": 59,
+    "suite_files": [
+      "tests/test_skb_b13_policy_governance_rest.py",
+      "tests/test_skb_b04_guideline_lifecycle_persistence.py"
+    ],
+    "legacy_revision_and_metric_definitions_preserved_after_sqlite_reconnect": true,
+    "metric_list_empty_list_and_null_rejected": true,
+    "replayed_revision_identical": true,
+    "log_sha256": "579aa0b75e805c99e2e584812b53d2caa3b85f30d43c561855c1f73e04d10162"
+  },
+  "frontend": {
+    "passed": 26,
+    "suite_files": [
+      "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+      "frontend/src/services/policy-governance-api.test.ts",
+      "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+      "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"
+    ],
+    "log_sha256": "9fdaf33bd239acce07a629c3d8ddfdfb496cefccd5a8d066f8445d681c66bdcf",
+    "packaged_files_verified": 79,
+    "packaged_tree_sha256": "9e7e6a03e9a73cc4ccd54a1f5bc186776f7f4146606cbf8fcbcb4d907d0023d9"
+  },
+  "installed_wheel": {
+    "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "6eff86ab84f6901e920eacb120e09c846db9735b57addd8058eea0b1fa9b555e",
+    "served_spa_and_verified_revision_contract": true,
+    "typed_rejection_then_create_and_replay_passed": true,
+    "log_sha256": "faa3260cc955eca3839e337a11a1b22746cdc8e8e80ad9109b16a144664f63a0"
+  },
+  "remaining": "Import, board-level override authoring, legacy adoption compatibility and browser comparison"
+}

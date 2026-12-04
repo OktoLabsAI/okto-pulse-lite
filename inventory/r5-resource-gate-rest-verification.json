@@ -1,0 +1,90 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_tests_commit": "21b3e4bdf5908e5fa658e953fc078658400e8b19",
+  "runtime_code_equivalent_to_verified_wheel_reference": "ea7f024e3a74400850ba70a70a8cddaf45a11075",
+  "original_stores_used": false,
+  "authority": [
+    "M02",
+    "M08",
+    "R08",
+    "K17",
+    "A44",
+    "A84",
+    "A92"
+  ],
+  "pinned_core": {
+    "passed": 7,
+    "seconds": 19.325,
+    "junit_sha256": "15933aa005fa469dfb50e2f432698cacf0fea27850bd96c74a5f785a42230342"
+  },
+  "r5_core": {
+    "passed": 7,
+    "seconds": 18.609,
+    "junit_sha256": "7b964f2975e387cad4706d0c4b3d17c47abca976a5a0b128819883a98278acba"
+  },
+  "verified_behavior": {
+    "full_summary_matches_native_after_excluding_native_success_flag": true,
+    "missing_justification_returns_same_code_message_and_details": true,
+    "native_and_rest_write_markers_with_same_warning_and_effective_state": true,
+    "clearing_returns_exact_summary_and_count": true,
+    "persisted_marker_provenance_clear_reason_and_actor": true,
+    "board_read_share_does_not_grant_write": true
+  },
+  "installed_openapi": {
+    "wheel_sha256": "e697de70b0e064d62f475bc5d17c6ba7e3fb67255ac7e7dd6e940bc37f108784",
+    "pinned_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
+    "raw_comparison_sha256": "91df1d72b6e74c18ef0b4954568fd9767a1319ddd56b37cbee176743331ffa19",
+    "operations": {
+      "GET /api/v1/resource-gate/{entity_type}/{entity_id}": {
+        "operation_identical": true,
+        "referenced_components_identical": true,
+        "canonical_operation_sha256": "be13cff29ca58dd18eae529d63a60c889d76dbb458b20987b0e917b4839cf07a"
+      },
+      "POST /api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable": {
+        "operation_identical": true,
+        "referenced_components_identical": true,
+        "canonical_operation_sha256": "6300ca569a6592e783969e74d94de85bad3756ad1a4977e7f42b3f1127e049c0"
+      },
+      "DELETE /api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable/{resource_type}": {
+        "operation_identical": true,
+        "referenced_components_identical": true,
+        "canonical_operation_sha256": "43642fb8b2466089820ae9de7267def9b23fb01e4874dc0b13f6df956cbb4039"
+      }
+    }
+  },
+  "destinations": {
+    "okto_pulse_clear_resource_not_applicable": {
+      "route": "DELETE /api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable/{resource_type}",
+      "input_field_mapping": {
+        "board_id": "required query.board_id",
+        "entity_type": "path.entity_type, limited to ideation, refinement, spec or card",
+        "entity_id": "path.entity_id within the named board",
+        "resource_type": "path.resource_type",
+        "reason": "optional body.reason. The internal clear reason defaults to cleared"
+      },
+      "paired_test": "upstream/core/tests/test_resource_gate_mcp.py::test_resource_gate_mcp_summary_mark_and_clear_na"
+    },
+    "okto_pulse_get_resource_gate_summary": {
+      "route": "GET /api/v1/resource-gate/{entity_type}/{entity_id}",
+      "input_field_mapping": {
+        "board_id": "required query.board_id",
+        "entity_type": "path.entity_type, limited to ideation, refinement, spec or card",
+        "entity_id": "path.entity_id within the named board"
+      },
+      "paired_test": "upstream/core/tests/test_resource_gate_mcp.py::test_resource_gate_mcp_summary_mark_and_clear_na"
+    },
+    "okto_pulse_mark_resource_not_applicable": {
+      "route": "POST /api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable",
+      "input_field_mapping": {
+        "board_id": "required query.board_id",
+        "entity_type": "path.entity_type, limited to ideation, refinement, spec or card",
+        "entity_id": "path.entity_id within the named board",
+        "resource_type": "body.resource_type",
+        "justification": "body.justification. Use body.source_channel=mcp to record native provenance and apply its mandatory-justification rule"
+      },
+      "paired_test": "upstream/core/tests/test_resource_gate_mcp.py::test_resource_gate_mcp_summary_mark_and_clear_na"
+    }
+  },
+  "coverage_matrix_rows_linked": 14
+}

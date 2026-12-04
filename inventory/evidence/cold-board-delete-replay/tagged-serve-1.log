@@ -1,0 +1,135 @@
+loaded C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\community\cli.py
+  Data home: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-cold-board-4187df09\captures\baseline\home
+  Source: DATA_DIR
+Terms-of-Use pre-accepted via --accept-terms (version 0.2.0).
+Starting Okto Pulse Community...
+  App:  http://127.0.0.1:61113  (API + Frontend)
+  MCP:  http://127.0.0.1:61114/mcp
+  Press Ctrl+C to stop.
+
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, JsonWebToken
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+  from ._compat import httpx2
+INFO:     Started server process [24888]
+INFO:     Waiting for application startup.
+INFO:     Started server process [24888]
+INFO:     Waiting for application startup.
+INFO:     Uvicorn running on http://127.0.0.1:61114 (Press CTRL+C to quit)
+INFO:     kg.native_runtime_budget effective={'board_buffer_pool_mb': 64, 'global_buffer_pool_mb': 64, 'read_participants': 2} process_envelope={'buffer_pool_per_board_mb': 192, 'global_buffer_pool_mb': 192, 'total_process_bound_available': False}
+INFO:     outbox.operation {"batch_id":"9a19440441f647ac8d5420d208840973","elapsed_ms":29.097,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"5651b710f92a4c5f7dc31bc67f49f0a9845c5c8ed1acc4ee1686d971bbc1a959","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     kg.tick.scheduler_started interval_minutes=1440
+INFO:     Uvicorn running on http://127.0.0.1:61113 (Press CTRL+C to quit)
+INFO:     API Server initialized successfully - http://127.0.0.1:61113/api/v1
+INFO:     UI Server initialized successfully - http://127.0.0.1:61113
+INFO:     MCP Server initialized successfully - http://127.0.0.1:61114/mcp
+INFO:     Startup complete - The application is ready
+INFO:     outbox.operation {"batch_id":"9a19440441f647ac8d5420d208840973","claimed_count":0,"elapsed_ms":884.797,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"5651b710f92a4c5f7dc31bc67f49f0a9845c5c8ed1acc4ee1686d971bbc1a959","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"9a19440441f647ac8d5420d208840973","elapsed_ms":9.769,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"5651b710f92a4c5f7dc31bc67f49f0a9845c5c8ed1acc4ee1686d971bbc1a959","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"9a19440441f647ac8d5420d208840973","elapsed_ms":21.137,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"5651b710f92a4c5f7dc31bc67f49f0a9845c5c8ed1acc4ee1686d971bbc1a959","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"9a19440441f647ac8d5420d208840973","elapsed_ms":963.128,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"5651b710f92a4c5f7dc31bc67f49f0a9845c5c8ed1acc4ee1686d971bbc1a959","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:60388 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60389 - "GET /api/v1/boards HTTP/1.1" 200 OK
+INFO:     outbox.operation {"batch_id":"c55824d8155e41d4b62d7da74fba0d51","elapsed_ms":31.426,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"333148028e05146f8688a543b8391fd7277452b82398ca86632ee3531312162b","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"c55824d8155e41d4b62d7da74fba0d51","claimed_count":0,"elapsed_ms":10.77,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"333148028e05146f8688a543b8391fd7277452b82398ca86632ee3531312162b","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"c55824d8155e41d4b62d7da74fba0d51","elapsed_ms":22.467,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"333148028e05146f8688a543b8391fd7277452b82398ca86632ee3531312162b","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     127.0.0.1:60390 - "POST /api/v1/boards HTTP/1.1" 201 Created
+INFO:     outbox.operation {"batch_id":"c55824d8155e41d4b62d7da74fba0d51","elapsed_ms":36.305,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"333148028e05146f8688a543b8391fd7277452b82398ca86632ee3531312162b","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"c55824d8155e41d4b62d7da74fba0d51","elapsed_ms":119.989,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"333148028e05146f8688a543b8391fd7277452b82398ca86632ee3531312162b","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+worker iteration failed family=community.event_dispatcher
+Traceback (most recent call last):
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\community\adapters\worker_runners.py", line 228, in run_forever
+    completed = await self.process_once()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\community\adapters\worker_runners.py", line 221, in process_once
+    return int(await operation())
+               ^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\core\application\domain_event_delivery.py", line 139, in process_batch
+    await self._process_one(execution_id, event_id)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\core\application\domain_event_delivery.py", line 143, in _process_one
+    execution = await self._store.begin_attempt(execution_id)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\community\adapters\sqlalchemy_domain_event_delivery.py", line 88, in begin_attempt
+    await session.commit()
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1000, in commit
+    await greenlet_spawn(self.sync_session.commit)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 203, in greenlet_spawn
+    result = context.switch(value)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+    import importlib, sys
+               ^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\session.py", line 1311, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+    import importlib, sys
+               ^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\session.py", line 1286, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\persistence.py", line 85, in save_obj
+    _emit_update_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        update,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\sqlalchemy\orm\persistence.py", line 948, in _emit_update_statements
+    raise orm_exc.StaleDataError(
+    ...<3 lines>...
+    )
+sqlalchemy.orm.exc.StaleDataError: UPDATE statement on table 'domain_event_handler_executions' expected to update 1 row(s); 0 were matched.
+INFO:     outbox.operation {"batch_id":"3fdddfa9e38c441a95117372ea831a45","elapsed_ms":5.409,"error_code":"writer_lease_contended","lease_acquire_attempts":1,"lease_ref":null,"lease_renew_attempts":0,"outcome":"contended","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"3fdddfa9e38c441a95117372ea831a45","elapsed_ms":5.739,"error_code":null,"lease_acquire_attempts":1,"lease_ref":null,"lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     outbox.operation {"batch_id":"1dc0e2865e454bb5959e8b360c3ed03a","elapsed_ms":12.052,"error_code":"writer_lease_contended","lease_acquire_attempts":1,"lease_ref":null,"lease_renew_attempts":0,"outcome":"contended","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"1dc0e2865e454bb5959e8b360c3ed03a","elapsed_ms":12.471,"error_code":null,"lease_acquire_attempts":1,"lease_ref":null,"lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:51932 - "DELETE /api/v1/boards/fa7d3cdd-e27c-4bc3-b8a4-7cb11906aa82 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:51969 - "DELETE /api/v1/boards/fa7d3cdd-e27c-4bc3-b8a4-7cb11906aa82 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51970 - "GET /api/v1/boards HTTP/1.1" 200 OK
+INFO:     shutdown signal received (signum=21) — starting ordered shutdown
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [24888]
+INFO:     kg.shutdown.graphs_closed {'boards_closed': 0, 'boards_failed': 0, 'global_failed': 0, 'duration_ms': 8}
+INFO:     KG graphs closed on shutdown (boards_closed=0 boards_failed=0 duration_ms=8)
+INFO:     Application shutdown complete.
+INFO:     Finished server process [24888]

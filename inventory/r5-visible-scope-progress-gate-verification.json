@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "scope": "Scope progress gate metadata and visibility in the existing REST and frontend scope projection",
+  "authority": [
+    "M05",
+    "M09",
+    "K17",
+    "A16"
+  ],
+  "source_base_commit": "b045b492a705e5dbead0c496e36ae77737793066",
+  "candidate_product_commit": "c11d3b194dccd414898aba98b43f3cd0c03983bd",
+  "wheel": {
+    "wheel_sha256": "385d42dc00d146add283c266019d274fe4b278d3e8543ea684eb44447ff25693",
+    "changed_wheel_members": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/api/scope_progress.py",
+      "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-CU-ErilD.js",
+      "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-qxgO4SX8.js",
+      "pulse_lite/frontend_dist/assets/chunk-727SXJPM--HZSvd9c.js",
+      "pulse_lite/frontend_dist/assets/chunk-727SXJPM-D7HIWXm4.js",
+      "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-BnmmWN3a.js",
+      "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-C9rReW7b.js",
+      "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-B51rTKoI.js",
+      "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-Boid_brr.js",
+      "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-B51rTKoI.js",
+      "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-Boid_brr.js",
+      "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-BQ7C7WuG.js",
+      "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-BrEusuH3.js",
+      "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-BAItmpnF.js",
+      "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-K0JWiHCF.js",
+      "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-Dl375kOQ.js",
+      "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-yBE6E9ge.js",
+      "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-B7iBcXqZ.js",
+      "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-QWRMrS3Y.js",
+      "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-BsyvVehD.js",
+      "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-CgceWXR8.js",
+      "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-CDnQhtu6.js",
+      "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-CNLL-6GM.js",
+      "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-B8T96LpW.js",
+      "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-DXtiRCp5.js",
+      "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-BRv-VsLA.js",
+      "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-BcnKcEEO.js",
+      "pulse_lite/frontend_dist/assets/index-BQKlWtTz.js",
+      "pulse_lite/frontend_dist/assets/index-BVmxel6y.js",
+      "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-CYUPDQWd.js",
+      "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-CbZaySIo.js",
+      "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-BQ_iUYMb.js",
+      "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-DaMOiC5e.js",
+      "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-CeGK9Nu1.js",
+      "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-OkGCoXLG.js",
+      "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-C4_6xwYH.js",
+      "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-mPNeVFJn.js",
+      "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-CLCs8Ewe.js",
+      "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-Nbqt1BaE.js",
+      "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-BZIzLf6V.js",
+      "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CW6ueuJm.js",
+      "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-BQjKl8WI.js",
+      "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-I4cT-nAh.js",
+      "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-BdJ0WWUQ.js",
+      "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-CjU4ir8t.js",
+      "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-BG7vd_c8.js",
+      "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DHW7mRcY.js",
+      "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-Q_Rjd_u_.js",
+      "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-bhqJOnQ7.js",
+      "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-Dpb-QmH1.js",
+      "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-P6lubOnx.js",
+      "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-1DTO-OxU.js",
+      "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-Cyjd7x7E.js",
+      "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-B39A9nZG.js",
+      "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-C0rtYjel.js",
+      "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-Duagknh1.js",
+      "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-NLzpbwDc.js",
+      "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-BYqNIOrE.js",
+      "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-DpRsSPie.js",
+      "pulse_lite/frontend_dist/index.html",
+      "pulse_lite/frontend_dist/pulse-frontend-contract.json",
+      "pulse_lite/inbound/lite_mcp_progress.py"
+    ],
+    "packaged_frontend_files": 80,
+    "embedded_frontend_git_tree": "a037b9e9143978f79409866c8544e6d1936a7955"
+  },
+  "published_routes": {
+    "added": [],
+    "extended": "GET /api/v1/boards/{board_id}/specs/{spec_id}/scope-progress"
+  },
+  "gate_configurations_checked": [
+    "blocking delivery",
+    "blocking criterion links",
+    "advisory",
+    "required scenario results"
+  ],
+  "outputs_checked": [
+    "blocked",
+    "passed",
+    "skipped"
+  ],
+  "frontend": {
+    "bundled_tree_sha256": "63f2d2d16946a9b8d5fadd37de661f0cce1ae7ec591a7d911d25742ae99ac1a0",
+    "component_tests_passed": 3,
+    "component_test_lf_sha256": {
+      "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": "715ac5c61158fedfb5adb94bb8c1683a64d4693ea138550c5c2f103f9b672df9"
+    },
+    "related_suite": {
+      "passed": 124,
+      "junit_sha256": "613fec2d501adc1bfc5a853a70096d27c5693aeef72bc2ad42b914ed500a457c",
+      "test_files_lf_sha256": {
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": "715ac5c61158fedfb5adb94bb8c1683a64d4693ea138550c5c2f103f9b672df9",
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": "40448800ebaf4f5030146f2482e6f1193809357a1a28464d41ae4b3ccb671e3b",
+        "frontend/src/components/specs/SpecCoveragePanel.test.tsx": "81c3c9e7151f3a5d20ee85f460ac753d8bf326c88c99128fb635406b2986f6c5",
+        "frontend/src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx": "81f91f30ae1696b1b883e4002db5dd5f88862d798ab01aec114b605235281830"
+      }
+    }
+  },
+  "installed_tests": {
+    "passed": 8,
+    "cases": [
+      "tests.test_lite_completion::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+      "tests.test_native_missing_link_gate::test_current_reference_gate_over_native_source_does_not_wait_on_graph[native_schema]",
+      "tests.test_lite_mcp_progress::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+      "tests.test_lite_mcp_host::test_lite_admission_saturation_uses_the_public_error_contract",
+      "tests.test_lite_mcp_host::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+      "tests.test_lite_mcp_host::test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+      "tests.test_lite_mcp_host::test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+      "tests.test_lite_mcp_host::test_lite_resource_list_uses_the_workspace_resolver_and_revision"
+    ],
+    "junit_sha256": "b7326adc26f3413538dde9e337f9d5eb2253a9a813c2fa6b390385c7d54a2567",
+    "case_lf_sha256": {
+      "tests/test_lite_completion.py": "e241638cb37043a9385f62e903acf823930384637b937957585acdb466fe179b",
+      "tests/test_native_missing_link_gate.py": "059a0e5d604d03bd986de7180833e3f388e867ee83089bb6ca9d9955b2dcbca7",
+      "tests/test_lite_mcp_progress.py": "0e8fb4a18185b00ba51702d9be734f0791bc869958d19b621a2ce80125810064",
+      "tests/test_lite_mcp_host.py": "34d8a6afb6bc88d15133646e74981073b7dce7c02faedd248571a5a3a5cd1fb9"
+    },
+    "runtime_modules_loaded_from_installation": true
+  },
+  "public_mcp": {
+    "tool_count": 19,
+    "resource_count": 8,
+    "registration_names_match_previous": true
+  }
+}

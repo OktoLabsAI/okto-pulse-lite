@@ -1,0 +1,101 @@
+{
+  "scope": "The retained SIGINT test and native Linux shutdown signal delivery.",
+  "baseline_community_source": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "test": {
+    "node": "tests/test_shutdown_signal_ownership.py::test_sigint_handler_is_owned_and_prior_handler_restored",
+    "community_git_blob": "abce3e5614ba5229c7a38a4ce2e74265cc6ab0e3",
+    "lite_git_blob": "b19a4fa1e759af84dad45b0862ae06d26fc4139f",
+    "namespace_only": true,
+    "windows_outcome": "passed",
+    "windows_junit_sha256": "1e13079c0cbd028a9ab3200d3dc14313558c8f1911c63ba19e46e8ed434b2c84"
+  },
+  "implementation_ast_sha256_both_editions": "6e454814fd9be80c76566e1fa29a23e8c2d726483b0190421f08d3514a2fe05b",
+  "hosted_community": {
+    "completed_selected_cases": 8001,
+    "outcomes": {
+      "PASSED": 7951,
+      "SKIPPED": 25,
+      "FAILED": 25
+    },
+    "failures_by_module": {
+      "tests/test_digest_reconciliation_acceptance.py": 19,
+      "tests/test_pulse_outbox_scenario_runner.py": 5,
+      "tests/test_shutdown_signal_ownership.py": 1
+    },
+    "same_failed_ids": true,
+    "sequential": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522669",
+    "four_jobs": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46633350920",
+    "signal_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46633350920/job/142593351020"
+  },
+  "linux_replay": {
+    "environment": "Linux in WSL with Python 3.12.16 and isolated wheel targets on D:",
+    "probe_sha256": "fa7c0f9f43a3b248a1bb2295ad870c3ed88a55d3601ee8eb652efe9c46ffd3b6",
+    "lite_wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+    "tagged_wheels": {
+      "core": {
+        "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      },
+      "community": {
+        "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      }
+    },
+    "installed_lite": {
+      "custom_prior": {
+        "manual_invocation": [],
+        "os_signals": [
+          2,
+          2
+        ],
+        "prior_handler_restored": false
+      },
+      "default_prior": {
+        "manual_invocation": [],
+        "os_signals": [
+          2,
+          2
+        ],
+        "prior_handler_restored": true
+      },
+      "module": "pulse_lite.main",
+      "wheel_member": "pulse_lite/main.py"
+    },
+    "installed_tagged": {
+      "custom_prior": {
+        "manual_invocation": [],
+        "os_signals": [
+          2,
+          2
+        ],
+        "prior_handler_restored": false
+      },
+      "default_prior": {
+        "manual_invocation": [],
+        "os_signals": [
+          2,
+          2
+        ],
+        "prior_handler_restored": true
+      },
+      "module": "okto_pulse.community.main",
+      "wheel_member": "okto_pulse/community/main.py"
+    }
+  },
+  "hosted_ubuntu24_community": {
+    "candidate": "e1444ec83f126e50f2a5893b002619bf55de16f3",
+    "run": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46640870816",
+    "exact_case_ids": 8001,
+    "outcomes": {
+      "PASSED": 7975,
+      "SKIPPED": 25,
+      "FAILED": 1
+    },
+    "recovered_cases_by_module": {
+      "tests/test_digest_reconciliation_acceptance.py": 19,
+      "tests/test_pulse_outbox_scenario_runner.py": 5
+    },
+    "remaining_failure": "tests/test_shutdown_signal_ownership.py::test_sigint_handler_is_owned_and_prior_handler_restored"
+  }
+}

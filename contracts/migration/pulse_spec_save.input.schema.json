@@ -1,0 +1,3624 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_spec_save:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "description": "Titulo da spec (1-500 chars).",
+              "not": {
+                "type": "null"
+              }
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Descricao resumida do que a spec cobre."
+            },
+            "context": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Context",
+              "description": "Contexto de negocio e tecnico para a spec."
+            },
+            "functional_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Functional Requirements",
+              "description": "Requisitos funcionais em objetos {text, id?, ...}; omitir id cria uma identidade nova."
+            },
+            "technical_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Technical Requirements",
+              "description": "Requisitos tecnicos em objetos {text, id?, linked_task_ids?, ...}."
+            },
+            "acceptance_criteria": {
+              "anyOf": [
+                {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Acceptance Criteria",
+              "description": "Criterios de aceite em objetos {text, id?, ...}."
+            },
+            "test_scenarios": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/TestScenarioWrite"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Test Scenarios",
+              "description": "Cenarios de teste vinculados a spec."
+            },
+            "screen_mockups": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/ScreenMockup"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Screen Mockups",
+              "description": "Mockups de tela associados a spec."
+            },
+            "business_rules": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/BusinessRule"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Business Rules",
+              "description": "Regras de negocio que governam o comportamento do sistema."
+            },
+            "api_contracts": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/ApiContract"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Api Contracts",
+              "description": "Contratos de API (endpoints, metodos, schemas)."
+            },
+            "integration_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/IntegrationRequirement"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Integration Requirements",
+              "description": "Requisitos de integracao com sistemas externos."
+            },
+            "observability_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/ObservabilityRequirement"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observability Requirements",
+              "description": "Requisitos de observabilidade (metricas, logs, alertas)."
+            },
+            "decisions": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/Decision"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decisions",
+              "description": "Decisoes de design formalizadas nesta spec."
+            },
+            "project_structure": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/ProjectStructureNode"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Structure",
+              "description": "Optional canonical project tree. null means not authored; [] means explicitly authored empty."
+            },
+            "status": {
+              "const": "draft"
+            },
+            "assignee_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assignee Id",
+              "description": "ID do responsavel pela spec."
+            },
+            "labels": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Labels",
+              "description": "Labels de categorizacao da spec."
+            },
+            "ideation_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "refinement_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "delivery_context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DeliveryContext"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Contexto de entrega explicitamente classificado. Omitido somente quando um Refinement contextual fornece o valor herdado."
+            },
+            "delivery_context_override_reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Delivery Context Override Reason",
+              "description": "Justificativa obrigatoria quando o contexto da Spec divergir do snapshot do Refinement."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "refinement_id": {
+                    "type": "null"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "delivery_context"
+                ],
+                "properties": {
+                  "delivery_context": {
+                    "not": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "expected_scenario_snapshot": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expected Scenario Snapshot",
+              "description": "scenario_snapshot from the same Spec read as the authored scenario collection; includes operational state.",
+              "not": {
+                "type": "null"
+              }
+            },
+            "expected_mockup_snapshot": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expected Mockup Snapshot",
+              "description": "mockup_snapshot from the same Spec read as the authored screen_mockups collection.",
+              "not": {
+                "type": "null"
+              }
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 500,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Title",
+              "description": "Novo titulo da spec (opcional).",
+              "not": {
+                "type": "null"
+              }
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Nova descricao resumida da spec (opcional)."
+            },
+            "context": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Context",
+              "description": "Novo contexto de negocio e tecnico da spec (opcional)."
+            },
+            "functional_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Functional Requirements",
+              "description": "Nova lista de requisitos funcionais (substitui a existente)."
+            },
+            "technical_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Technical Requirements",
+              "description": "Novos requisitos tecnicos em objetos {text, id?, linked_task_ids?, ...}."
+            },
+            "acceptance_criteria": {
+              "anyOf": [
+                {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Acceptance Criteria",
+              "description": "Novos criterios de aceite (substitui a lista existente)."
+            },
+            "test_scenarios": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/TestScenarioWrite"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Test Scenarios",
+              "description": "Novos cenarios de teste vinculados a spec.",
+              "not": {
+                "type": "null"
+              }
+            },
+            "screen_mockups": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/ScreenMockup"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Screen Mockups",
+              "description": "Novos mockups de tela associados a spec.",
+              "not": {
+                "type": "null"
+              }
+            },
+            "business_rules": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/BusinessRule"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Business Rules",
+              "description": "Novas regras de negocio (substitui a lista existente)."
+            },
+            "api_contracts": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/ApiContract"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Api Contracts",
+              "description": "Novos contratos de API (substitui a lista existente)."
+            },
+            "integration_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/IntegrationRequirement"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Integration Requirements",
+              "description": "Novos requisitos de integracao (substitui a lista existente)."
+            },
+            "observability_requirements": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/ObservabilityRequirement"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Observability Requirements",
+              "description": "Novos requisitos de observabilidade (substitui a lista existente)."
+            },
+            "decisions": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/Decision"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decisions",
+              "description": "Novas decisoes de design formalizadas (substitui a lista existente)."
+            },
+            "skip_test_coverage": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skip Test Coverage",
+              "description": "Se True, o gate de cobertura de test scenarios e ignorado."
+            },
+            "skip_rules_coverage": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skip Rules Coverage",
+              "description": "Se True, o gate de cobertura de business rules e ignorado."
+            },
+            "skip_trs_coverage": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skip Trs Coverage",
+              "description": "Se True, o gate de cobertura de technical requirements e ignorado."
+            },
+            "skip_contract_coverage": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skip Contract Coverage",
+              "description": "Se True, o gate de cobertura de API contracts e ignorado."
+            },
+            "skip_ir_coverage": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skip Ir Coverage",
+              "description": "Se True, o gate de cobertura de integration requirements e ignorado."
+            },
+            "skip_or_coverage": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skip Or Coverage",
+              "description": "Se True, o gate de cobertura de observability requirements e ignorado."
+            },
+            "skip_decisions_coverage": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skip Decisions Coverage",
+              "description": "Se True, o gate de cobertura de decisions e ignorado."
+            },
+            "skip_code_evidence_coverage": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skip Code Evidence Coverage",
+              "description": "Se True, o gate de cobertura da Code Evidence Matrix e ignorado."
+            },
+            "skip_delivery_evidence": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skip Delivery Evidence",
+              "description": "Se True, o gate de delivery evidence do spec→done e ignorado (override auditavel no padrao dos demais skip flags; o veredito continua visivel na projecao)."
+            },
+            "require_task_validation": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Require Task Validation",
+              "description": "Override da spec para exigir Task Validation; None herda do board."
+            },
+            "validation_min_confidence": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Validation Min Confidence",
+              "description": "Override 0-100 de confianca minima; None herda do board."
+            },
+            "validation_min_completeness": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Validation Min Completeness",
+              "description": "Override 0-100 de completude minima; None herda do board."
+            },
+            "validation_max_drift": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Validation Max Drift",
+              "description": "Override 0-100 de drift maximo; None herda do board."
+            },
+            "assignee_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assignee Id",
+              "description": "Novo ID do responsavel pela spec."
+            },
+            "labels": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Labels",
+              "description": "Novas labels de categorizacao da spec."
+            },
+            "ideation_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "refinement_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "delivery_context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DeliveryContext"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Valor efetivo do contexto da Spec. Quando divergir do valor herdado do snapshot, delivery_context_override_reason e obrigatorio."
+            },
+            "delivery_context_override_reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Delivery Context Override Reason",
+              "description": "Justificativa humana para um contexto efetivo diferente do snapshot herdado. Envie null ao reconciliar com o valor herdado."
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "test_scenarios"
+                ]
+              },
+              "then": {
+                "required": [
+                  "expected_scenario_snapshot"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "expected_scenario_snapshot"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "screen_mockups"
+                ]
+              },
+              "then": {
+                "required": [
+                  "expected_mockup_snapshot"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "expected_mockup_snapshot"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "spec_id",
+        "expected_revision",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "project_structure_batch": {
+          "type": "object",
+          "properties": {
+            "expected_structure_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "operations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ProjectStructureMutation"
+              },
+              "minItems": 1,
+              "maxItems": 500
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "expected_structure_revision",
+            "operations"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "spec_id",
+        "expected_revision",
+        "project_structure_batch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "code_evidence_link": {
+          "type": "object",
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "entity_type": {
+              "type": "string",
+              "enum": [
+                "spec",
+                "functional_requirement",
+                "technical_requirement",
+                "acceptance_criterion",
+                "business_rule",
+                "api_contract",
+                "integration_requirement",
+                "observability_requirement",
+                "decision",
+                "test_scenario"
+              ]
+            },
+            "entity_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "relation_type": {
+              "type": "string",
+              "enum": [
+                "supports",
+                "constrains",
+                "motivates",
+                "implements",
+                "tests",
+                "contradicts"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "pattern": "\\S"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "evidence_id",
+            "entity_type",
+            "entity_id",
+            "relation_type",
+            "rationale"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "spec_id",
+        "expected_revision",
+        "code_evidence_link"
+      ]
+    }
+  ],
+  "$defs": {
+    "ApiContract": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "contract_type": {
+          "type": "string",
+          "enum": [
+            "http",
+            "in_process",
+            "grpc",
+            "event"
+          ],
+          "title": "Contract Type",
+          "default": "http"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Path"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "default": ""
+        },
+        "request_body": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Body"
+        },
+        "response_success": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Response Success"
+        },
+        "response_errors": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Response Errors"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_rules": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Rules"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked",
+            "not_applicable"
+          ],
+          "title": "Status",
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "title": "ApiContract",
+      "description": "Current API interaction contract, validated equally on read and write.\n\nNon-HTTP interactions select their contract_type explicitly. HTTP requires\na real verb and path. Request/success are objects; errors are a list."
+    },
+    "BusinessRule": {
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "rule": {
+          "type": "string",
+          "title": "Rule"
+        },
+        "when": {
+          "type": "string",
+          "title": "When"
+        },
+        "then": {
+          "type": "string",
+          "title": "Then"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked"
+          ],
+          "title": "Status",
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "rule",
+        "when",
+        "then"
+      ],
+      "title": "BusinessRule",
+      "description": "A business rule that governs system behavior."
+    },
+    "Decision": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "rationale": {
+          "type": "string",
+          "title": "Rationale"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Context"
+        },
+        "alternatives_considered": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Alternatives Considered"
+        },
+        "supersedes_decision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supersedes Decision Id"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked"
+          ],
+          "title": "Status",
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "rationale"
+      ],
+      "title": "Decision",
+      "description": "A decision formalized on a spec — causal/contextual choice.\n\nDifferent from BusinessRule (which is prescriptive, \"system DEVE do X\"):\na Decision records *why* a choice was made, with alternatives and\nsupersedence. Formalized so the spec carries full traceability and the\nvalidation gate can optionally require linked tasks."
+    },
+    "DecisionInspection": {
+      "properties": {
+        "condition": {
+          "type": "string",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Condition"
+        },
+        "scope_refs": {
+          "items": {
+            "$ref": "#/$defs/DecisionInspectionScope"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Scope Refs"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "condition",
+        "scope_refs"
+      ],
+      "title": "DecisionInspection"
+    },
+    "DecisionInspectionScope": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "obligation"
+          ],
+          "title": "Kind"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "DecisionInspectionScope"
+    },
+    "DecisionVerification": {
+      "properties": {
+        "obligation_refs": {
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(fr|tr|br|ir|or|ac|api):[^:\\s]+$"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "title": "Obligation Refs"
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionInspection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "DecisionVerification"
+    },
+    "DeliveryContext": {
+      "type": "string",
+      "enum": [
+        "brownfield",
+        "greenfield",
+        "hybrid"
+      ],
+      "title": "DeliveryContext",
+      "description": "Implementation context inherited by a Spec from its Refinement."
+    },
+    "DemonstrationReport": {
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "verification-report/v1",
+          "title": "Schema Version"
+        },
+        "report_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Report Id"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Observed At"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Sources"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/VerificationObservation"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Observations"
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Conclusion"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ],
+          "title": "Result"
+        },
+        "method": {
+          "type": "string",
+          "const": "demonstration",
+          "title": "Method"
+        },
+        "procedure": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        },
+        "environment": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "observed_at",
+        "sources",
+        "observations",
+        "conclusion",
+        "result",
+        "method",
+        "procedure",
+        "environment"
+      ],
+      "title": "DemonstrationReport"
+    },
+    "ImplementationContribution": {
+      "properties": {
+        "card_id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Card Id"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "whole_requirement",
+            "selected_criteria"
+          ],
+          "title": "Scope"
+        },
+        "criterion_ids": {
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1
+          },
+          "type": "array",
+          "maxItems": 100,
+          "title": "Criterion Ids"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Summary"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "card_id",
+        "scope"
+      ],
+      "title": "ImplementationContribution"
+    },
+    "InspectionReport": {
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "verification-report/v1",
+          "title": "Schema Version"
+        },
+        "report_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Report Id"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Observed At"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Sources"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/VerificationObservation"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Observations"
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Conclusion"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ],
+          "title": "Result"
+        },
+        "method": {
+          "type": "string",
+          "const": "inspection",
+          "title": "Method"
+        },
+        "inspection_procedure": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "observed_at",
+        "sources",
+        "observations",
+        "conclusion",
+        "result",
+        "method",
+        "inspection_procedure"
+      ],
+      "title": "InspectionReport"
+    },
+    "IntegrationRequirement": {
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "integration_type": {
+          "type": "string",
+          "enum": [
+            "api",
+            "queue",
+            "stored_procedure",
+            "data_contract",
+            "event",
+            "file",
+            "external_service",
+            "mcp_tool",
+            "other"
+          ],
+          "title": "Integration Type",
+          "default": "api"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "default": ""
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Provider"
+        },
+        "consumer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Consumer"
+        },
+        "contract_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Contract Ref"
+        },
+        "endpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Endpoint"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        },
+        "data_contract": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Data Contract"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_api_contracts": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Api Contracts"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked",
+            "not_applicable"
+          ],
+          "title": "Status",
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "IntegrationRequirement",
+      "description": "An integration requirement for APIs, queues, SPs, MCP tools, events, or data contracts."
+    },
+    "MockupAnnotation": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "text": {
+          "type": "string",
+          "title": "Text"
+        },
+        "author_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Author Id"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "MockupAnnotation",
+      "description": "A design note attached to a screen."
+    },
+    "ObservabilityRequirement": {
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "signal_type": {
+          "type": "string",
+          "enum": [
+            "metric",
+            "log",
+            "trace",
+            "dashboard",
+            "alert",
+            "slo",
+            "other"
+          ],
+          "title": "Signal Type",
+          "default": "metric"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "default": ""
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target"
+        },
+        "metric_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Metric Name"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Threshold"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Severity"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_integration_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Integration Requirements"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked",
+            "not_applicable"
+          ],
+          "title": "Status",
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "ObservabilityRequirement",
+      "description": "An observability requirement for dashboards, metrics, alerts, and thresholds."
+    },
+    "ProjectStructureClassification": {
+      "type": "string",
+      "enum": [
+        "as_is",
+        "to_be",
+        "reference_scaffold"
+      ],
+      "title": "ProjectStructureClassification"
+    },
+    "ProjectStructureMutation": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "enum": [
+            "create",
+            "update",
+            "revoke",
+            "restore",
+            "reorder",
+            "link_task",
+            "unlink_task",
+            "link_test",
+            "unlink_test",
+            "link_evidence",
+            "unlink_evidence"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity Id"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        },
+        "task_role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectStructureTaskRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "test_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Test Id"
+        },
+        "test_role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectStructureTestRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "title": "ProjectStructureMutation",
+      "type": "object"
+    },
+    "ProjectStructureNode": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Id"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Position"
+        },
+        "kind": {
+          "$ref": "#/$defs/ProjectStructureNodeKind"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 4000,
+          "title": "Note",
+          "default": ""
+        },
+        "classification": {
+          "$ref": "#/$defs/ProjectStructureClassification"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectStructureNodeState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interpretation_limit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4000,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Interpretation Limit"
+        },
+        "status": {
+          "$ref": "#/$defs/ProjectStructureNodeStatus",
+          "default": "active"
+        },
+        "task_references": {
+          "items": {
+            "$ref": "#/$defs/ProjectStructureTaskReference"
+          },
+          "type": "array",
+          "title": "Task References"
+        },
+        "test_references": {
+          "items": {
+            "$ref": "#/$defs/ProjectStructureTestReference"
+          },
+          "type": "array",
+          "title": "Test References"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Evidence Ids"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "id",
+        "position",
+        "kind",
+        "name",
+        "classification"
+      ],
+      "title": "ProjectStructureNode",
+      "description": "Closed canonical node stored inside ``Spec.project_structure``."
+    },
+    "ProjectStructureNodeKind": {
+      "type": "string",
+      "enum": [
+        "folder",
+        "file",
+        "artifact"
+      ],
+      "title": "ProjectStructureNodeKind"
+    },
+    "ProjectStructureNodeState": {
+      "type": "string",
+      "enum": [
+        "existing",
+        "planned",
+        "modified",
+        "removed"
+      ],
+      "title": "ProjectStructureNodeState"
+    },
+    "ProjectStructureNodeStatus": {
+      "type": "string",
+      "enum": [
+        "active",
+        "revoked"
+      ],
+      "title": "ProjectStructureNodeStatus"
+    },
+    "ProjectStructureTaskReference": {
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "title": "Task Id"
+        },
+        "role": {
+          "$ref": "#/$defs/ProjectStructureTaskRole"
+        },
+        "classification_at_link": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectStructureClassification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "task_id",
+        "role"
+      ],
+      "title": "ProjectStructureTaskReference"
+    },
+    "ProjectStructureTaskRole": {
+      "type": "string",
+      "enum": [
+        "create",
+        "modify",
+        "read",
+        "remove"
+      ],
+      "title": "ProjectStructureTaskRole"
+    },
+    "ProjectStructureTestReference": {
+      "properties": {
+        "test_id": {
+          "type": "string",
+          "title": "Test Id"
+        },
+        "role": {
+          "$ref": "#/$defs/ProjectStructureTestRole"
+        },
+        "classification_at_link": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectStructureClassification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "test_id",
+        "role"
+      ],
+      "title": "ProjectStructureTestReference"
+    },
+    "ProjectStructureTestRole": {
+      "type": "string",
+      "enum": [
+        "target",
+        "test_file",
+        "fixture",
+        "integration_point"
+      ],
+      "title": "ProjectStructureTestRole"
+    },
+    "RequirementImplementationPlan": {
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "implementation-plan/v1",
+          "title": "Contract Version",
+          "default": "implementation-plan/v1"
+        },
+        "contributions": {
+          "items": {
+            "$ref": "#/$defs/ImplementationContribution"
+          },
+          "type": "array",
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Contributions"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "contributions"
+      ],
+      "title": "RequirementImplementationPlan"
+    },
+    "RequirementVerification": {
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "explicit",
+            "inherited"
+          ],
+          "title": "Mode"
+        },
+        "required_profiles": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "functional",
+              "integration",
+              "technical",
+              "operational"
+            ]
+          },
+          "type": "array",
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Required Profiles"
+        },
+        "inheritance": {
+          "items": {
+            "$ref": "#/$defs/VerificationInheritanceSelection"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "title": "Inheritance",
+          "default": []
+        },
+        "evidence_policy_ref": {
+          "type": "string",
+          "const": "pulse-verification/v1",
+          "title": "Evidence Policy Ref",
+          "default": "pulse-verification/v1"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "mode",
+        "required_profiles"
+      ],
+      "title": "RequirementVerification"
+    },
+    "ScreenMockup": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "screen_type": {
+          "type": "string",
+          "title": "Screen Type",
+          "default": "page"
+        },
+        "html_content": {
+          "type": "string",
+          "title": "Html Content",
+          "default": ""
+        },
+        "annotations": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MockupAnnotation"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Annotations"
+        },
+        "order": {
+          "type": "integer",
+          "title": "Order",
+          "default": 0
+        },
+        "design_system_ref": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Design System Ref"
+        },
+        "design_system_evidence": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Design System Evidence"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "ScreenMockup",
+      "description": "A single screen/view in the mockup set. Contains HTML+Tailwind content."
+    },
+    "StaticAnalysisReport": {
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "verification-report/v1",
+          "title": "Schema Version"
+        },
+        "report_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Report Id"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Observed At"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Sources"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/VerificationObservation"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Observations"
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Conclusion"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ],
+          "title": "Result"
+        },
+        "method": {
+          "type": "string",
+          "const": "static_analysis",
+          "title": "Method"
+        },
+        "tool_name": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Tool Name"
+        },
+        "tool_version": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Tool Version"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Rules"
+        },
+        "configuration": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        },
+        "analyzed_scope": {
+          "items": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Analyzed Scope"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/VerificationFinding"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "title": "Findings"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "observed_at",
+        "sources",
+        "observations",
+        "conclusion",
+        "result",
+        "method",
+        "tool_name",
+        "tool_version",
+        "rules",
+        "configuration",
+        "analyzed_scope",
+        "findings"
+      ],
+      "title": "StaticAnalysisReport"
+    },
+    "TestCompanionSourceRevision": {
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "community"
+          ],
+          "title": "Role"
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Source Ref"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+          "title": "Revision"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "role",
+        "source_ref",
+        "revision"
+      ],
+      "title": "TestCompanionSourceRevision",
+      "description": "A second immutable checkout exercised by a locally authorized runner."
+    },
+    "TestEvidenceAssertionV2": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Name"
+        },
+        "expected": {
+          "title": "Expected"
+        },
+        "observed": {
+          "title": "Observed"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed"
+          ],
+          "title": "Status"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Message"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "expected",
+        "observed",
+        "status"
+      ],
+      "title": "TestEvidenceAssertionV2",
+      "description": "One machine-checkable assertion observed during a product execution."
+    },
+    "TestEvidenceProvenanceV2": {
+      "properties": {
+        "producer": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Producer"
+        },
+        "producer_version": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Producer Version"
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Adapter"
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Environment"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "producer",
+        "producer_version",
+        "adapter",
+        "environment"
+      ],
+      "title": "TestEvidenceProvenanceV2",
+      "description": "Identity of the Community adapter that produced an attestation."
+    },
+    "TestExecutionAttestationV2": {
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2,
+          "title": "Schema Version",
+          "default": 2
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Run Id"
+        },
+        "executed_at": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Executed At"
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Scenario Id"
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Scenario Sha256"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed"
+          ],
+          "title": "Outcome"
+        },
+        "product_runtime_exercised": {
+          "type": "boolean",
+          "title": "Product Runtime Exercised"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Manifest Sha256"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/TestEvidenceAssertionV2"
+          },
+          "type": "array",
+          "minItems": 1,
+          "title": "Assertions"
+        },
+        "provenance": {
+          "$ref": "#/$defs/TestEvidenceProvenanceV2"
+        },
+        "execution_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TestExecutionBasis"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attestation_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Attestation Sha256"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "run_id",
+        "executed_at",
+        "scenario_id",
+        "scenario_sha256",
+        "outcome",
+        "product_runtime_exercised",
+        "manifest_sha256",
+        "assertions",
+        "provenance",
+        "attestation_sha256"
+      ],
+      "title": "TestExecutionAttestationV2",
+      "description": "Evidence V2 result emitted after exercising the real product runtime.\n\nThe CORE owns this transport-neutral contract and its pure verification\nrules.  Reading/running the manifest belongs to a concrete Community\nadapter; the adapter binds that execution to this payload with the manifest\ndigest and the deterministic ``attestation_sha256``."
+    },
+    "TestExecutionBasis": {
+      "properties": {
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Source Ref"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+          "title": "Revision"
+        },
+        "runner_ref": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Runner Ref"
+        },
+        "test_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Test Ids"
+        },
+        "companion_sources": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/TestCompanionSourceRevision"
+              },
+              "type": "array",
+              "maxItems": 1,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Companion Sources"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "source_ref",
+        "revision",
+        "runner_ref",
+        "test_ids"
+      ],
+      "title": "TestExecutionBasis",
+      "description": "Observed immutable source used by an authenticated external test run."
+    },
+    "TestScenarioEvidence": {
+      "properties": {
+        "verification_report": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/StaticAnalysisReport"
+                },
+                {
+                  "$ref": "#/$defs/InspectionReport"
+                },
+                {
+                  "$ref": "#/$defs/DemonstrationReport"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "method",
+                "mapping": {
+                  "demonstration": "#/components/schemas/DemonstrationReport",
+                  "inspection": "#/components/schemas/InspectionReport",
+                  "static_analysis": "#/components/schemas/StaticAnalysisReport"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verification Report"
+        },
+        "verification_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationContext"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "report_author_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Report Author Id"
+        },
+        "scenario_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scenario Sha256"
+        },
+        "test_file_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Test File Path"
+        },
+        "test_function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Test Function"
+        },
+        "last_run_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Run At"
+        },
+        "test_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Test Run Id"
+        },
+        "output_snippet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Output Snippet"
+        },
+        "evidence_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evidence Class"
+        },
+        "replay_command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Replay Command"
+        },
+        "manifest_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Manifest Ref"
+        },
+        "execution_attestation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TestExecutionAttestationV2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_receipt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Execution Receipt"
+        },
+        "manual_checklist_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Manual Checklist Ref"
+        },
+        "expected_output_snapshot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Output Snapshot"
+        },
+        "replay_should_exist": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Replay Should Exist"
+        },
+        "non_replayable_justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Non Replayable Justification"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "TestScenarioEvidence",
+      "description": "Current execution or observation evidence; admission remains governed."
+    },
+    "TestScenarioStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "ready",
+        "automated",
+        "passed",
+        "failed"
+      ],
+      "title": "TestScenarioStatus",
+      "description": "Operational lifecycle status of one executable test scenario."
+    },
+    "TestScenarioWrite": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "linked_criteria": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Criteria"
+        },
+        "scenario_type": {
+          "type": "string",
+          "enum": [
+            "unit",
+            "integration",
+            "e2e",
+            "manual",
+            "negative"
+          ],
+          "title": "Scenario Type",
+          "description": "Scenario kind: unit, integration, e2e, manual, or negative. Use negative for invalid, forbidden, or denial paths that the product is expected to reject.",
+          "default": "integration"
+        },
+        "verification_method": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "automated_test",
+                "static_analysis",
+                "inspection",
+                "demonstration"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verification Method"
+        },
+        "given": {
+          "type": "string",
+          "title": "Given",
+          "default": ""
+        },
+        "when": {
+          "type": "string",
+          "title": "When",
+          "default": ""
+        },
+        "then": {
+          "type": "string",
+          "title": "Then",
+          "default": ""
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        },
+        "status": {
+          "$ref": "#/$defs/TestScenarioStatus",
+          "default": "draft"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TestScenarioEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "TestScenarioWrite",
+      "description": "Write-facing scenario with a closed scenario-type interface.\n\nThe default remains visible to API schema consumers, while Pydantic tracks\nwhether it was omitted through ``model_fields_set``. Whole-list updates use\nthat distinction to default new scenarios and preserve existing scenarios."
+    },
+    "VerificationContext": {
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Board Id"
+        },
+        "spec_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Spec Id"
+        },
+        "spec_edition": {
+          "type": "integer",
+          "maximum": 9.223372036854776e+18,
+          "minimum": 1.0,
+          "title": "Spec Edition"
+        },
+        "scenario_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Scenario Id"
+        },
+        "contract_version": {
+          "type": "string",
+          "const": "verification-context/v1",
+          "title": "Contract Version",
+          "default": "verification-context/v1"
+        },
+        "reservation_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reservation Id"
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Scenario Sha256"
+        },
+        "verification_method": {
+          "type": "string",
+          "enum": [
+            "automated_test",
+            "static_analysis",
+            "inspection",
+            "demonstration"
+          ],
+          "title": "Verification Method"
+        },
+        "generation": {
+          "type": "integer",
+          "maximum": 9.223372036854776e+18,
+          "minimum": 1.0,
+          "title": "Generation"
+        },
+        "ordinal": {
+          "type": "integer",
+          "maximum": 9.223372036854776e+18,
+          "minimum": 1.0,
+          "title": "Ordinal"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "board_id",
+        "spec_id",
+        "spec_edition",
+        "scenario_id",
+        "reservation_id",
+        "scenario_sha256",
+        "verification_method",
+        "generation",
+        "ordinal"
+      ],
+      "title": "VerificationContext",
+      "description": "Server reservation identity included in the authenticated evidence hash."
+    },
+    "VerificationFinding": {
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Finding Id"
+        },
+        "rule_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rule Id"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Location"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "finding_id",
+        "rule_id",
+        "location",
+        "description",
+        "severity"
+      ],
+      "title": "VerificationFinding"
+    },
+    "VerificationInheritanceSelection": {
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/VerificationRequirementRef"
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Digest"
+        },
+        "criterion_ids": {
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Criterion Ids"
+        },
+        "covered_aspect": {
+          "type": "string",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Covered Aspect"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "source",
+        "source_digest",
+        "criterion_ids",
+        "covered_aspect"
+      ],
+      "title": "VerificationInheritanceSelection"
+    },
+    "VerificationObservation": {
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Observation Id"
+        },
+        "criterion_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Criterion Id"
+        },
+        "observation_ref": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Observation Ref"
+        },
+        "expected": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Expected"
+        },
+        "observed": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Observed"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ],
+          "title": "Outcome"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "observation_id",
+        "criterion_id",
+        "observation_ref",
+        "expected",
+        "observed",
+        "outcome"
+      ],
+      "title": "VerificationObservation"
+    },
+    "VerificationRequirementRef": {
+      "properties": {
+        "requirement_type": {
+          "type": "string",
+          "enum": [
+            "functional_requirement",
+            "technical_requirement",
+            "integration_requirement",
+            "observability_requirement",
+            "business_rule"
+          ],
+          "title": "Requirement Type"
+        },
+        "requirement_id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Requirement Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "requirement_type",
+        "requirement_id"
+      ],
+      "title": "VerificationRequirementRef"
+    },
+    "VersionedVerificationObject": {
+      "properties": {
+        "reference": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference"
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "reference",
+        "revision",
+        "sha256"
+      ],
+      "title": "VersionedVerificationObject"
+    }
+  }
+}

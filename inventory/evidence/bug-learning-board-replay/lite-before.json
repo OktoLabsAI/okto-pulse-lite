@@ -1,0 +1,49 @@
+{
+  "edited": {
+    "policy": "blocking",
+    "has_learning_precondition": true,
+    "rest_http": 409,
+    "rest_code": "bug_learning_capture_required",
+    "preview_reason": null,
+    "guide": {
+      "id": "card.done.task_validation",
+      "preconditions": [
+        "task_validation_approved_or_disabled",
+        "completion_ready",
+        "cognitive_gate_ready",
+        "valid_durable_learning_capture"
+      ],
+      "result": "pass"
+    },
+    "after": {
+      "status": "validation",
+      "conclusions": 0
+    }
+  },
+  "control": {
+    "policy": "blocking",
+    "has_learning_precondition": true,
+    "rest_http": 409,
+    "rest_code": "bug_learning_capture_required",
+    "preview_reason": null,
+    "guide": {
+      "id": "card.done.task_validation",
+      "preconditions": [
+        "task_validation_approved_or_disabled",
+        "completion_ready",
+        "cognitive_gate_ready",
+        "valid_durable_learning_capture"
+      ],
+      "result": "pass"
+    },
+    "after": {
+      "status": "validation",
+      "conclusions": 0
+    }
+  },
+  "edit": {
+    "invalid_http": 422,
+    "edited": "advisory",
+    "control": "blocking"
+  }
+}

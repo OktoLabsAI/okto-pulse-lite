@@ -1,0 +1,203 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K05",
+    "K12",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "ececf8a514c4734e0f30032d45d39d4832a5ccab8fc8beaaa52303a034f3beda",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_list.py",
+    "pulse_lite/resources/lite/specification.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_specification_guide": {
+    "name": "specification",
+    "uri": "pulse-lite://guides/specification",
+    "version": 7,
+    "sha256": "7c53e9a17869c166debe299dd8a090dc201b9b0dc9de13166f8681fd4162c50b",
+    "content_bytes": 2130,
+    "token_budget": 2130,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_native_spec_lists_in_preceding_wheel": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "9b5e98b2779060aeae2a1caed1f7ee5d72bdc8b45795a87731d35c31ab8b35b4"
+    },
+    "pinned_compaction_api_contract_and_scenario_coverage": {
+      "passed": 59,
+      "failed": 0,
+      "junit_sha256": "7b1d480ac269a01e6b23e344733ac8d68afcbc6cac4a2970f8125643a15bb18b"
+    },
+    "retained_native_compaction_api_contract_and_scenario_coverage": {
+      "passed": 59,
+      "failed": 0,
+      "junit_sha256": "0e3bdccdb6aedc08bd18aa98abd5833de8928b37be08aebbcfc243a8139d477b"
+    },
+    "source_native_lists_spec_authoring_and_host": {
+      "passed": 8,
+      "failed": 0,
+      "junit_sha256": "99bfe53819e0d66ebb96f80930dcd20ea776aa75b7410bc537a118a52db242e7"
+    },
+    "installed_native_lists_spec_authoring_host_and_guides": {
+      "passed": 12,
+      "failed": 0,
+      "junit_sha256": "c914411a308572203e0e32933a7b9e79eaa0797165b4749b305cd6216176e3f1"
+    }
+  },
+  "runtime_test": "tests/test_lite_mcp_spec_collections.py::test_native_spec_lists_keep_resolved_links_coverage_and_snapshot_pages",
+  "selector_schema_cases_verified": 15,
+  "observed": [
+    "Four typed requirement collections matched native MCP records in persisted order, including active-only defaults and paginated inactive records.",
+    "Business Rule and API Contract projections preserved canonical linked IDs, display text and unresolved references. API success and error shapes, integration contracts and observability data remained in the records.",
+    "Scenario filters, empty offset pages and coverage metadata matched native MCP. Exact criterion IDs resolved across all scenarios; numeric positions did not establish a link.",
+    "Scenario cursors resumed a page and refused replay after a criteria change. The legacy offset window and cursor were mutually exclusive.",
+    "Foreign Board Specs and unauthorized requirement leaves were rejected. Reads did not commit the Unit of Work."
+  ],
+  "fixture": "Disposable SQLite. No original stores used.",
+  "operations": {
+    "okto_pulse_list_api_contracts": {
+      "profile": {
+        "projection": "native",
+        "entity_type": "requirement"
+      },
+      "filters": {
+        "kind": "api_contract"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "filter.parent_id",
+        "include_inactive": "filter.include_inactive"
+      },
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id"
+      ],
+      "legacy_defaults": {
+        "include_inactive": false
+      },
+      "native_item_path": "items[].detail"
+    },
+    "okto_pulse_list_business_rules": {
+      "profile": {
+        "projection": "native",
+        "entity_type": "requirement"
+      },
+      "filters": {
+        "kind": "business_rule"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "filter.parent_id",
+        "include_inactive": "filter.include_inactive"
+      },
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id"
+      ],
+      "legacy_defaults": {
+        "include_inactive": false
+      },
+      "native_item_path": "items[].detail"
+    },
+    "okto_pulse_list_integration_requirements": {
+      "profile": {
+        "projection": "native",
+        "entity_type": "requirement"
+      },
+      "filters": {
+        "kind": "integration"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "filter.parent_id",
+        "include_inactive": "filter.include_inactive"
+      },
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id"
+      ],
+      "legacy_defaults": {
+        "include_inactive": false
+      },
+      "native_item_path": "items[].detail"
+    },
+    "okto_pulse_list_observability_requirements": {
+      "profile": {
+        "projection": "native",
+        "entity_type": "requirement"
+      },
+      "filters": {
+        "kind": "observability"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "filter.parent_id",
+        "include_inactive": "filter.include_inactive"
+      },
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id"
+      ],
+      "legacy_defaults": {
+        "include_inactive": false
+      },
+      "native_item_path": "items[].detail"
+    },
+    "okto_pulse_list_test_scenarios": {
+      "profile": {
+        "projection": "native",
+        "entity_type": "scenario"
+      },
+      "filters": {},
+      "field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "filter.parent_id",
+        "status": "filter.status",
+        "scenario_type": "filter.scenario_type",
+        "linked": "filter.linked",
+        "offset": "offset",
+        "limit": "limit"
+      },
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id"
+      ],
+      "legacy_defaults": {
+        "status": "",
+        "scenario_type": null,
+        "linked": "",
+        "offset": 0,
+        "limit": 50
+      },
+      "native_item_path": "items[].detail",
+      "native_coverage_path": "scenario_coverage"
+    }
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 231,
+    "PENDING": 51,
+    "PASS": 8
+  },
+  "qualification": "Selected native Spec collection coverage. Aggregate A44 and A92 remain open."
+}

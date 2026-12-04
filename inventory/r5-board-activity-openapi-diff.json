@@ -1,0 +1,270 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "M14",
+    "K17",
+    "K15"
+  ],
+  "source_commit": "e5b090b522e0a47731c44bad2f6c6b163cf619ba",
+  "wheel_sha256": "6bfda0a1178f7f6900cdcfd010b5f95d40f285bd55b7c8bb4be53f9cc30cdaba",
+  "before_wheel_source_commit": "a82779ca6e1026f142cdea317828ddcd1576534a",
+  "before_wheel_sha256": "f7aa4248c4c5221dc747421132ab95756d2939f95082ff4397a29fa8964c6f2c",
+  "unchanged_path_count": 369,
+  "unchanged_component_schema_count": 790,
+  "changed_existing_paths": [],
+  "changed_existing_component_schemas": [],
+  "added_operations": {
+    "GET /api/v1/boards/{board_id}/activity": {
+      "tags": [
+        "boards"
+      ],
+      "summary": "Get Board Activity",
+      "description": "List Board activity with optional Card and action filters and keyset pagination.",
+      "operationId": "get_board_activity_api_v1_boards__board_id__activity_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Values above 200 are clamped.",
+            "default": 50,
+            "title": "Limit"
+          },
+          "description": "Values above 200 are clamped."
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "",
+            "title": "Cursor"
+          }
+        },
+        {
+          "name": "envelope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false,
+            "title": "Envelope"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "default": 0,
+            "title": "Offset"
+          }
+        },
+        {
+          "name": "action",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "",
+            "title": "Action"
+          }
+        },
+        {
+          "name": "card_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "",
+            "title": "Card Id"
+          }
+        },
+        {
+          "name": "include_details",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false,
+            "title": "Include Details"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/BoardActivityRow"
+                    }
+                  },
+                  {
+                    "$ref": "#/components/schemas/BoardActivityPage"
+                  }
+                ],
+                "title": "Response Get Board Activity Api V1 Boards  Board Id  Activity Get"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_component_schemas": {
+    "BoardActivityPage": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/components/schemas/BoardActivityRow"
+          },
+          "type": "array",
+          "title": "Items"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Cursor"
+        }
+      },
+      "type": "object",
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "title": "BoardActivityPage"
+    },
+    "BoardActivityRow": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "action": {
+          "type": "string",
+          "title": "Action"
+        },
+        "card_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Card Id"
+        },
+        "created_at": {
+          "type": "string",
+          "title": "Created At"
+        },
+        "trigger": {
+          "title": "Trigger"
+        },
+        "summary": {
+          "type": "string",
+          "title": "Summary"
+        },
+        "actor_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Type"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Id"
+        },
+        "actor_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor Name"
+        },
+        "details": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Details"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "action",
+        "card_id",
+        "created_at",
+        "trigger",
+        "summary"
+      ],
+      "title": "BoardActivityRow"
+    }
+  }
+}

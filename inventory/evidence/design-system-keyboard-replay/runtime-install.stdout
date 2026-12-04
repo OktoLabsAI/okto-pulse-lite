@@ -1,0 +1,7 @@
+Using CPython 3.13.1 interpreter at: C:\Python313\python.exe
+Creating virtual environment at: C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/design-system/runtime
+Activate with: C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\design-system\runtime\Scripts\activate
+Using Python 3.13.1 environment at: C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\design-system\runtime
+Resolved 1 package in 7ms
+Installed 1 package in 738ms
+ + okto-pulse-lite==0.4.3 (from file:///D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/dist/historical/59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d/okto_pulse_lite-0.4.3-py3-none-any.whl)

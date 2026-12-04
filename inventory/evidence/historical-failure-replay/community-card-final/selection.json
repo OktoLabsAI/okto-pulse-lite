@@ -1,0 +1,10 @@
+{
+  "source_commit": "d74155d449cec2528d6db8db077bbc7c64069dfb",
+  "original_stores_used": false,
+  "selectors": [
+    "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc17_rejected_transition_and_refresh"
+  ],
+  "marker_expression": "not e2e and not stress",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0"
+}

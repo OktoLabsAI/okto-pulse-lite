@@ -1,0 +1,337 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "M11",
+    "K17",
+    "K15"
+  ],
+  "source_commit": "ad3c9e2dbbc3325fe99deb3327e2479592b9fa60",
+  "wheel_sha256": "02dd152544a779653eb06dc0881f21f98627fa7ab5ac72cff49e9af0196c4a0b",
+  "before_wheel_source_commit": "f9ca38c5e7f882df450bc6e609385a3e6c1d7d31",
+  "before_wheel_sha256": "07059070f01fd552b54649f9bd85134d08113784caaa20f68f8f8a629f7c77d7",
+  "unchanged_path_count": 355,
+  "unchanged_component_schema_count": 751,
+  "changed_existing_paths": [],
+  "changed_existing_component_schemas": [],
+  "added_operations": {
+    "GET /api/v1/kg/boards/{board_id}/audit/takedown": {
+      "tags": [
+        "knowledge-graph",
+        "knowledge-graph"
+      ],
+      "summary": "Get Takedown Status",
+      "description": "Read one takedown timeline by its deletion event ID or delivery key.",
+      "operationId": "get_takedown_status_api_v1_kg_boards__board_id__audit_takedown_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "delete_event_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delete Event Id"
+          }
+        },
+        {
+          "name": "delivery_key",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivery Key"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TakedownTimelineResponse"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "The Board or takedown timeline could not be found."
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/kg/boards/{board_id}/grounding": {
+      "tags": [
+        "knowledge-graph",
+        "knowledge-graph"
+      ],
+      "summary": "Verify Answer Grounding",
+      "description": "Check entities in an answer against the caller's retrieved graph rows.",
+      "operationId": "verify_answer_grounding_api_v1_kg_boards__board_id__grounding_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/EntityGroundingRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntityGroundingResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_component_schemas": {
+    "EntityGroundingRequest": {
+      "properties": {
+        "answer_text": {
+          "type": "string",
+          "title": "Answer Text"
+        },
+        "retrieved_rows": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Retrieved Rows"
+        },
+        "pre_extracted_entities": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pre Extracted Entities"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "answer_text",
+        "retrieved_rows"
+      ],
+      "title": "EntityGroundingRequest"
+    },
+    "EntityGroundingResponse": {
+      "properties": {
+        "overall_grounded": {
+          "type": "boolean",
+          "title": "Overall Grounded"
+        },
+        "confidence": {
+          "type": "number",
+          "title": "Confidence"
+        },
+        "hallucinated_entities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Hallucinated Entities"
+        },
+        "unsupported_claims": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Unsupported Claims"
+        },
+        "attribution_map": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Attribution Map"
+        },
+        "note": {
+          "type": "string",
+          "title": "Note",
+          "default": "MCP V1 does deterministic entity-check only. For full semantic grounding use the Python API with an LLM callable (see core.kg.grounding)."
+        }
+      },
+      "type": "object",
+      "required": [
+        "overall_grounded",
+        "confidence",
+        "hallucinated_entities",
+        "unsupported_claims",
+        "attribution_map"
+      ],
+      "title": "EntityGroundingResponse"
+    },
+    "TakedownTimelineResponse": {
+      "properties": {
+        "found": {
+          "type": "boolean",
+          "const": true,
+          "title": "Found"
+        },
+        "selector": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object",
+          "title": "Selector"
+        },
+        "observed_at": {
+          "type": "string",
+          "title": "Observed At"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "delete_event_id": {
+          "type": "string",
+          "title": "Delete Event Id"
+        },
+        "delivery_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Delivery Key"
+        },
+        "artifact_type": {
+          "type": "string",
+          "title": "Artifact Type"
+        },
+        "artifact_id": {
+          "type": "string",
+          "title": "Artifact Id"
+        },
+        "generation": {
+          "type": "integer",
+          "title": "Generation"
+        },
+        "states": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "States"
+        },
+        "aggregates": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Aggregates"
+        },
+        "slo": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Slo"
+        },
+        "e2e_health": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "E2E Health"
+        }
+      },
+      "type": "object",
+      "required": [
+        "found",
+        "selector",
+        "observed_at",
+        "board_id",
+        "delete_event_id",
+        "delivery_key",
+        "artifact_type",
+        "artifact_id",
+        "generation",
+        "states",
+        "aggregates",
+        "slo",
+        "e2e_health"
+      ],
+      "title": "TakedownTimelineResponse"
+    }
+  }
+}

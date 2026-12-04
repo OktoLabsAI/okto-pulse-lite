@@ -1,0 +1,79 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 62 items
+
+upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_done_spec_materializes_canonical_positive_control PASSED [  1%]
+upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[draft] PASSED [  3%]
+upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[review] PASSED [  4%]
+upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[approved] PASSED [  6%]
+upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[validated] PASSED [  8%]
+upstream/core/tests/test_learning_closeout_characterization.py::test_characterize_empty_queue_bug_done_without_learning[advisory-False] PASSED [  9%]
+upstream/core/tests/test_learning_closeout_characterization.py::test_characterize_empty_queue_bug_done_without_learning[advisory-True] PASSED [ 11%]
+upstream/core/tests/test_learning_closeout_characterization.py::test_characterize_empty_queue_bug_done_without_learning[blocking-False] PASSED [ 12%]
+upstream/core/tests/test_learning_closeout_characterization.py::test_characterize_empty_queue_bug_done_without_learning[blocking-True] PASSED [ 14%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[reconcile-target] PASSED [ 16%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[reconcile-reason] PASSED [ 17%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[reconcile-blocked] PASSED [ 19%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[reconcile-dlq] PASSED [ 20%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[detect-target] PASSED [ 22%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[detect-reason] PASSED [ 24%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[detect-blocked] PASSED [ 25%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[detect-dlq] PASSED [ 27%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[wrong_origin] PASSED [ 29%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[superseded_bug] PASSED [ 30%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[superseded_learning] PASSED [ 32%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[working_bug] PASSED [ 33%]
+upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[missing_version] PASSED [ 35%]
+upstream/core/tests/test_lifespan_replay_boundary_03b.py::test_boundary_gate_real_tree_has_no_new_blocking PASSED [ 37%]
+upstream/core/tests/test_lifespan_replay_boundary_03b.py::test_lifecycle_fallback_gate_real_tree_passes PASSED [ 38%]
+upstream/core/tests/test_lifespan_replay_boundary_03b.py::test_runtime_worker_boundary_gate_real_core_tree_passes PASSED [ 40%]
+upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_agent_instructions_do_not_reference_legacy_list_tools PASSED [ 41%]
+upstream/core/tests/test_mcp_gap_core_authorization.py::test_migrated_mcp_handlers_have_no_coarse_adapter_precheck PASSED [ 43%]
+upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_list_card_knowledge_is_bounded_no_content_leak PASSED [ 45%]
+upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_same_board_copy_mockup_crud_and_lists_remain_functional PASSED [ 46%]
+upstream/core/tests/test_mcp_payload_budget.py::test_agent_guidance_references_projection_and_keeps_full_context_rule PASSED [ 48%]
+upstream/core/tests/test_native_projection_preparation.py::test_declared_requirement_links_reach_live_admission[integration_requirements-integration_requirement-ir_requirement] PASSED [ 50%]
+upstream/core/tests/test_native_projection_preparation.py::test_declared_requirement_links_reach_live_admission[observability_requirements-observability_requirement-or_requirement] PASSED [ 51%]
+upstream/core/tests/test_native_projection_preparation.py::test_live_admission_preserves_source_dates_and_root_metadata PASSED [ 53%]
+upstream/core/tests/test_open_qa_count_badges.py::test_inherited_answered_qa_does_not_inflate_open_qa_count PASSED [ 54%]
+upstream/core/tests/test_permission_policy_port_contract.py::test_permission_domain_module_has_only_stdlib_and_canonical_domain_imports PASSED [ 56%]
+upstream/core/tests/test_permission_policy_port_contract.py::test_retired_permission_facade_and_constants_are_absent PASSED [ 58%]
+upstream/core/tests/test_presets.py::test_reporter_preset_exists PASSED  [ 59%]
+upstream/core/tests/test_project_metadata.py::test_dev_extra_contains_the_standard_contributor_tooling PASSED [ 61%]
+upstream/core/tests/test_project_metadata.py::test_public_project_urls_point_to_expected_https_destinations PASSED [ 62%]
+upstream/core/tests/test_quality_resources_proposed_questions_doc.py::test_quality_assessments_drops_never_materialize_claim PASSED [ 64%]
+upstream/core/tests/test_quality_resources_proposed_questions_doc.py::test_quality_tool_docs_drops_never_create_or_mutate_claim PASSED [ 66%]
+upstream/core/tests/test_quality_resources_proposed_questions_doc.py::test_resources_state_questions_are_materialized[path0] PASSED [ 67%]
+upstream/core/tests/test_quality_resources_proposed_questions_doc.py::test_resources_state_questions_are_materialized[path1] PASSED [ 69%]
+upstream/core/tests/test_r01a_cards_knowledge_activity_uow.py::test_download_knowledge_200_markdown PASSED [ 70%]
+upstream/core/tests/test_r01a_cards_knowledge_activity_uow.py::test_get_knowledge_200_and_404s PASSED [ 72%]
+upstream/core/tests/test_r01a_cards_knowledge_activity_uow.py::test_list_knowledge_200_envelope PASSED [ 74%]
+upstream/core/tests/test_r01a_mcp_card_uow.py::test_move_tool_forwards_typed_delivery_selection_to_report_writer PASSED [ 75%]
+upstream/core/tests/test_r01a_mcp_consolidation_uow.py::test_consolidation_commit_failure_persists_no_partial_node PASSED [ 77%]
+upstream/core/tests/test_r01a_mcp_ideation_uow.py::test_qa_ask_and_answer PASSED [ 79%]
+upstream/core/tests/test_r01a_mcp_refinement_uow.py::test_qa_ask_and_answer PASSED [ 80%]
+upstream/core/tests/test_r01a_mcp_spec_uow.py::test_spec_evaluation_same_board_read_and_delete PASSED [ 82%]
+upstream/core/tests/test_r01a_mcp_spec_uow.py::test_spec_knowledge_same_board_lifecycle PASSED [ 83%]
+upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete PASSED [ 85%]
+upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write PASSED [ 87%]
+upstream/core/tests/test_r01c_imp1_ownership_contracts.py::test_core_database_has_no_dormant_schema_lifecycle_sql_residue PASSED [ 88%]
+upstream/core/tests/test_r01c_imp2_core_orm_import_gate.py::test_gate_green_on_real_core_tree PASSED [ 90%]
+upstream/core/tests/test_r01c_imp2_core_orm_import_gate.py::test_new_consumer_outside_allowlist_fails PASSED [ 91%]
+upstream/core/tests/test_r01c_imp2_orm_consumer_split_inventory.py::test_verify_migrated_detects_still_coupled PASSED [ 93%]
+upstream/core/tests/test_r01c_imp2_relational_lifecycle_decomposition.py::test_parity_catches_concrete_runtime_reintroduction PASSED [ 95%]
+upstream/core/tests/test_r01c_imp2_relational_lifecycle_decomposition.py::test_parity_catches_missing_startup_api PASSED [ 96%]
+upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content SKIPPED [ 98%]
+upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_2411ba5b_real_core_has_no_new_credential_violations PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\replay\core-03\junit.xml -
+============ 61 passed, 1 skipped, 1 warning in 680.38s (0:11:20) =============

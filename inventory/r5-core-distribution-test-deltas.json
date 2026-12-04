@@ -1,0 +1,758 @@
+{
+  "tagged_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "review": {
+    "previous_reviews": {
+      "files:core:tests/test_af13_kg_scope_auth.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_af23_guidelines_scope.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_af29_durable_artifact_boundary.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_af29_s2_kg_local_mechanics_boundary.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_af31_s3_telemetry_effect_boundaries.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_af31_s4_core_settings_defaults.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_af35_s5_documentation_matrix.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_af35_s5_relational_final_gate.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_amendment_revision_api.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_analytics_card_type.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_analytics_contract_v2.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_analytics_coverage_boundary.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_api_contract_doc_drift_guard.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_architecture_propagation_report_and_gate.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_contextual_code_evidence_guidance.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_quality_resources_proposed_questions_doc.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_skb_b10_policy_transition_transport.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_contextual_code_traceability_mcp.py": "inventory/r5-core-test-source-path-review.json",
+      "files:core:tests/test_r01a_cards_crud_uow.py": "inventory/r5-core-uow-test-fixture-review.json",
+      "files:core:tests/test_r01a_ideations_uow.py": "inventory/r5-core-uow-test-fixture-review.json",
+      "files:core:tests/test_r01a_refinements_uow.py": "inventory/r5-core-uow-test-fixture-review.json"
+    },
+    "remaining_file_reviews": {
+      "upstream/core/tests/repository_checkout_testing.py": {
+        "matrix_id": "files:core:tests/repository_checkout_testing.py",
+        "baseline_blob": "f1168f5fd4a7f3a3b15d7a87ce4ce69ef1ce0102",
+        "candidate_blob": "08ebf7677b461553003542d4b259164fbdd810f0",
+        "review": "Resolve Community and Core package paths from the repository layout.",
+        "retained_test_declarations": 0,
+        "changed_test_declarations": {},
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": []
+      },
+      "upstream/core/tests/test_af03_llm_provider_bridge_cache.py": {
+        "matrix_id": "files:core:tests/test_af03_llm_provider_bridge_cache.py",
+        "baseline_blob": "111c350bfed4348348ef7b8ed3922468747d14e5",
+        "candidate_blob": "83a719797ea6bafd5429236edc8fb276007642f5",
+        "review": "Resolve bridge source paths from module names and require nonempty audited coverage.",
+        "retained_test_declarations": 7,
+        "changed_test_declarations": {
+          "test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper": {
+            "tagged": "453161962ea1b76f0a035b9062e7156c51ec5493c1e8d85494faffcc2dce152c",
+            "lite": "9db15e087c3339454b443a1c5d8f6da39e3112b7626c99ad50d92f333c3c9f8a"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_af03_bridge_cache_evicts_lru_only_when_small_test_limit_is_exceeded",
+          "test_af03_bridge_cache_registry_needs_no_singleton_exception",
+          "test_af03_bridge_cache_rejects_zero_entry_override",
+          "test_af03_bridge_cache_reuses_identity_by_namespace_realm_and_key",
+          "test_af03_bridge_wrappers_reset_only_their_namespace",
+          "test_af03_default_runtime_cache_does_not_evict_inventory_namespaces",
+          "test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper"
+        ]
+      },
+      "upstream/core/tests/test_af04_core_test_suite_import_gate.py": {
+        "matrix_id": "files:core:tests/test_af04_core_test_suite_import_gate.py",
+        "baseline_blob": "c81b1a425099078d5aa66b721a3cff37173f6ef1",
+        "candidate_blob": "8c729942356f011eba2f3f659b2b5434d0714c1c",
+        "review": "Verify checked-out packages take precedence and the boundary import does not load Community.",
+        "retained_test_declarations": 10,
+        "changed_test_declarations": {
+          "test_af04_boundary_gate_import_smoke_does_not_load_community_package": {
+            "tagged": "c7a3f9634e0a8a05672e52461636f7a712dbe5368acb194aaed77a7fe0acb9bc",
+            "lite": "19a243f599d3bc5dcde86d45feabfc36cbac6f624be81c87bd3abda4668b5dac"
+          },
+          "test_af04_checked_out_core_and_community_modules_win_over_site_packages": {
+            "tagged": "9b8caa5ae6e78ed79b0daff7752d776bc1c4274dc6468e1e8c32a2eabdba5d4d",
+            "lite": "b19cf52e39d1ea590852b62fcc5f3f49805eb3c2f9a40c84c1b7051c84414360"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_af04_boundary_gate_import_smoke_does_not_load_community_package",
+          "test_af04_checked_out_core_and_community_modules_win_over_site_packages",
+          "test_af04_conftest_prefers_checked_out_edition_source_trees",
+          "test_af04_gate_blocks_unclassified_indented_imports_and_importorskip",
+          "test_af04_gate_ignores_textual_community_mentions",
+          "test_af04_inventory_mode_classifies_every_real_community_import_site",
+          "test_af04_r17_is_the_only_default_allowlisted_conformance_import",
+          "test_af04_runtime_dependency_inventory_marks_whole_modules_and_mixed_nodes",
+          "test_af04_runtime_dependency_skip_reason_is_core_only_and_explicit",
+          "test_af04_strict_mode_blocks_inventory_until_migration_completes"
+        ]
+      },
+      "upstream/core/tests/test_af16_rebuild_audit_generation.py": {
+        "matrix_id": "files:core:tests/test_af16_rebuild_audit_generation.py",
+        "baseline_blob": "ed2dd2402e9c92181b7ce5e7e04be7af7efe2611",
+        "candidate_blob": "85a4dfa3b889ec2200e659ec2e553a093193d10b",
+        "review": "Read the same Core service and Community transport sources at their relocated paths.",
+        "retained_test_declarations": 6,
+        "changed_test_declarations": {
+          "test_af16_kg_health_current_generation_does_not_recreate_tempdir": {
+            "tagged": "5f9e1b6c15d539e33d05704a2c55a31022e091c87fa4832b71691088f3405aaa",
+            "lite": "1c0cb94f4d95f59f8955cbda81a9ea26ccdda136fa2c95a041eda35e155a6e55"
+          },
+          "test_af16_rest_mcp_health_wire_generation_through_artifact_store": {
+            "tagged": "ebbaa054983a3c34e10118dad2648a347670de03b68fcd54e16bd3cea3658bd0",
+            "lite": "ef4a16908da67e7d6e96d6c5e688e8d44ec9d6f10eb1086411ec781d31ca69cd"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_af16_generation_repository_promotes_via_rebuild_audit_store",
+          "test_af16_generation_repository_surfaces_unavailable_store",
+          "test_af16_kg_health_current_generation_does_not_recreate_tempdir",
+          "test_af16_kg_health_reads_current_generation_from_in_memory_store",
+          "test_af16_kg_health_surfaces_unavailable_generation_store",
+          "test_af16_rest_mcp_health_wire_generation_through_artifact_store"
+        ]
+      },
+      "upstream/core/tests/test_af21_public_facades.py": {
+        "matrix_id": "files:core:tests/test_af21_public_facades.py",
+        "baseline_blob": "3d7e8fe160586ba33cb0a056b980763b02786a86",
+        "candidate_blob": "5ed34fd78fcf2f008287d7988d8e96bbff57d9d9",
+        "review": "Scan the same public facades under the relocated Core package.",
+        "retained_test_declarations": 6,
+        "changed_test_declarations": {
+          "test_ts_72c34282_public_service_facades_import_internals_lazily_only": {
+            "tagged": "5905b0fcf51f11918a7e2d2773a2f4806038123c1a2305402b93e2cb849a9229",
+            "lite": "8eabe3ceba178063eb7e3a35d7b691330acb8aeac67c8105027302ba59b2feef"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_af41_provider_seams_stay_public_while_legacy_runner_stays_private",
+          "test_ts_72c34282_public_facade_signatures_do_not_expose_orm_internals",
+          "test_ts_72c34282_public_facade_symbols_are_importable",
+          "test_ts_72c34282_public_service_facades_import_internals_lazily_only",
+          "test_ts_a87cad8b_docs_do_not_bless_private_modules_as_public_api",
+          "test_ts_a87cad8b_docs_name_the_enforced_af21_boundary"
+        ]
+      },
+      "upstream/core/tests/test_af22_actor_query_scope.py": {
+        "matrix_id": "files:core:tests/test_af22_actor_query_scope.py",
+        "baseline_blob": "70b8198c74380a0e686f36b4778eab2388496e09",
+        "candidate_blob": "f67f7f157c038e9f8d8db21d88da9b40dda75813",
+        "review": "Run the query-scope gate at the relocated Core package root.",
+        "retained_test_declarations": 12,
+        "changed_test_declarations": {
+          "test_query_scope_policy_gate_accepts_current_tree": {
+            "tagged": "1571f45d5c40d329c4d7fb9aba75227121b739a39d890c6b2c56a4bcf86962e7",
+            "lite": "6f7a1c71520ea6c576cbc8d2da4d4fb5304c63e8bb09adc83fab2b21c23d5986"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_actor_scope_derives_normalized_query_scope",
+          "test_board_scope_clauses_fail_closed_for_non_owner_none",
+          "test_board_scope_clauses_preserve_owner_only_none",
+          "test_board_seed_inventory_uses_query_scope_helpers",
+          "test_board_seed_scope_guard_bites_raw_board_query",
+          "test_board_service_query_scope_filters_allowed_boards_and_realm",
+          "test_query_scope_default_is_not_all_boards",
+          "test_query_scope_empty_list_denies_without_fallback",
+          "test_query_scope_explicit_global_requires_capability",
+          "test_query_scope_policy_gate_accepts_current_tree",
+          "test_query_scope_policy_gate_blocks_non_owner_none",
+          "test_scope_contract_is_transport_and_persistence_free"
+        ]
+      },
+      "upstream/core/tests/test_af33_capstone_conformance.py": {
+        "matrix_id": "files:core:tests/test_af33_capstone_conformance.py",
+        "baseline_blob": "3ca49adc469b50b605d639934fec49e2c92867d3",
+        "candidate_blob": "c85dcaf75e4e6e1c8bfc649231cffabc8f35eeee",
+        "review": "Run capstone conformance over both resolved packages.",
+        "retained_test_declarations": 8,
+        "changed_test_declarations": {
+          "test_af33_real_tree_capstone_conformance_is_green": {
+            "tagged": "3b752c04c89b459f25e434015c31725f9d48319e300aeedfd1967516ce05405e",
+            "lite": "bd824e286f0e0ed5e5a9f32cd956754c0ec6184eb7eaa5471f1e044bc13fcaa1"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_af33_core_concrete_adapter_imports_fail_closed",
+          "test_af33_gate_status_helper_fails_closed_on_unknown_status",
+          "test_af33_integration_gate_mutations_fail_closed",
+          "test_af33_ledgers_require_owner_source_coverage_and_removal",
+          "test_af33_matrix_references_af29_af30_af31_integration_gates",
+          "test_af33_readme_matrices_are_byte_identical_and_generated",
+          "test_af33_readme_matrix_mismatch_fails_closed",
+          "test_af33_real_tree_capstone_conformance_is_green"
+        ]
+      },
+      "upstream/core/tests/test_af35_s1_service_facades.py": {
+        "matrix_id": "files:core:tests/test_af35_s1_service_facades.py",
+        "baseline_blob": "bc39533fc7b0515250c8cc02981129bbbf6ce491",
+        "candidate_blob": "cec0f83a04a4b8ae0a013f6dedb230c8bf497628",
+        "review": "Resolve the service and repository paths while preserving their historical allowlist keys.",
+        "retained_test_declarations": 2,
+        "changed_test_declarations": {
+          "test_af35_s1_relational_bodies_are_explicit_repository_adapters": {
+            "tagged": "acda8aa551f93c0be4bd5d415d5b9d7cef4b6103d7e28027deea36a9a5436ee8",
+            "lite": "272779a88bc96f362bbe7c0109b4e7ee4c5dd89a3a001a21fc54209dbe2dc7cd"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_af35_s1_relational_bodies_are_explicit_repository_adapters",
+          "test_af35_s1_service_facades_have_no_direct_relational_symbols"
+        ]
+      },
+      "upstream/core/tests/test_af41_mcp_runner_ownership.py": {
+        "matrix_id": "files:core:tests/test_af41_mcp_runner_ownership.py",
+        "baseline_blob": "5992fdc4a50838d526cbe5692e9aafedab11aca2",
+        "candidate_blob": "8e1a0bd9e50ada9b5e3d837de7827d0d379fb25c",
+        "review": "Read tagged manifests and inspect the standalone Core wheel alongside Lite source ownership checks.",
+        "retained_test_declarations": 8,
+        "changed_test_declarations": {
+          "test_af41_core_dist_wheel_metadata_does_not_require_server_runtime": {
+            "tagged": "8613284eedea5d6a56837aec04b600d6ac2993864293c0f99b4982fff5833a51",
+            "lite": "316ed8e70a22e634347bdda7e357560f6d8f0814fde0fe02dc306d1a0f09ba15"
+          },
+          "test_af41_core_manifest_and_lock_do_not_directly_declare_server_runtime": {
+            "tagged": "02be4cfe73d6c85365b033221a5821d5fc4b0bf35d89e879ceb70efacdf2277f",
+            "lite": "4392eaa4d43e81f5f8a855d06aa76e20304164ae37e49395f2c88d9c9196bf34"
+          },
+          "test_af41_core_mcp_server_does_not_import_uvicorn_at_module_load": {
+            "tagged": "bf8cc32a6dcc0092b5ebfaa9f6361852c840669dd406581465a2a21109bdaec7",
+            "lite": "1a277f904d25157969cb998ad0284049f38c9f964debad2ea72128690fa53357"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_af41_boundary_cli_exposes_mcp_runtime_ownership_gate",
+          "test_af41_core_dist_wheel_metadata_does_not_require_server_runtime",
+          "test_af41_core_manifest_and_lock_do_not_directly_declare_server_runtime",
+          "test_af41_core_mcp_facade_does_not_export_legacy_runner",
+          "test_af41_core_mcp_runtime_ownership_gate_passes_real_repo",
+          "test_af41_core_mcp_server_does_not_import_uvicorn_at_module_load",
+          "test_af41_legacy_runner_warns_and_rejects_core_listener_startup",
+          "test_af41_runtime_ownership_gate_fails_closed_on_core_packaging_and_source"
+        ]
+      },
+      "upstream/core/tests/test_agent_instructions_auto_copy.py": {
+        "matrix_id": "files:core:tests/test_agent_instructions_auto_copy.py",
+        "baseline_blob": "9c413a70e225aa8509fce6ee8406bc70a9ae72b2",
+        "candidate_blob": "69e26be76ca30cd495a3fcae17330100f38bb24f",
+        "review": "Resolve the same instruction and resource files under the relocated Core package.",
+        "retained_test_declarations": 21,
+        "changed_test_declarations": {},
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_bootstrap_explains_rejected_rework_handoff",
+          "test_card_kb_selection_documents_current_operations",
+          "test_cognitive_kg_closeout_distinguishes_operational_health",
+          "test_cognitive_kg_closeout_documents_required_mcp_flow",
+          "test_cognitive_kg_closeout_final_response_reports_result",
+          "test_cognitive_kg_closeout_forbids_deterministic_fabrication",
+          "test_cognitive_kg_closeout_section_is_mandatory_for_specs_and_bugs",
+          "test_common_errors_cover_resource_gate_and_story_topic_recoveries",
+          "test_knowledge_governance_resource_is_linked_and_authoritative",
+          "test_knowledge_selection_revision_and_replay_documented",
+          "test_pre_flight_marks_attach_steps_as_mandatory",
+          "test_pre_flight_mentions_copy_architecture_to_card",
+          "test_pre_flight_mentions_copy_mockups_to_card",
+          "test_pre_flight_mentions_native_knowledge_selection",
+          "test_resource_gate_documents_entity_matrix_and_kb_scope",
+          "test_resource_gate_na_playbook_is_reversible_and_auditable",
+          "test_resource_gate_resources_never_describe_kb_as_blocking",
+          "test_resource_gate_section_documents_mcp_tools_and_warning",
+          "test_single_knowledge_selection_contract_is_documented",
+          "test_stories_topics_preflight_and_link_semantics_are_documented",
+          "test_stories_topics_section_documents_full_mcp_tool_index"
+        ]
+      },
+      "upstream/core/tests/test_architecture_negative_wiring.py": {
+        "matrix_id": "files:core:tests/test_architecture_negative_wiring.py",
+        "baseline_blob": "d31b6ede3796670ee86a025ef522f551d1959a23",
+        "candidate_blob": "73a570a3730891bb88ea9baef5cd29d46a672c0b",
+        "review": "Scan the relocated Core package and report paths relative to it.",
+        "retained_test_declarations": 6,
+        "changed_test_declarations": {
+          "test_resource_gate_is_the_only_done_blocking_wiring_surface": {
+            "tagged": "36318bc7383d793dd1845f32f4d169c4481b38ed3cf69378fd0765397b3fc2e3",
+            "lite": "c944ca226fa77f5908e9eb4c5eea30993045c8d7a2d35977e85ef7fcb3772c1a"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_architecture_finding_gate_consumes_persisted_runs_not_topology_critic",
+          "test_architecture_finding_gate_runtime_follows_store_when_payload_would_diverge",
+          "test_architecture_metric_labels_exclude_raw_finding_or_diagram_fields",
+          "test_resource_gate_is_the_only_done_blocking_wiring_surface",
+          "test_rest_and_mcp_acknowledgement_required_payloads_share_source_contract",
+          "test_rest_and_mcp_done_blocker_payloads_preserve_same_remediation_details"
+        ]
+      },
+      "upstream/core/tests/test_boundary_audit_12.py": {
+        "matrix_id": "files:core:tests/test_boundary_audit_12.py",
+        "baseline_blob": "04d5e7243472c91bf194a402bfab1e586f09ad8c",
+        "candidate_blob": "78cf10671959ec5892accab83e5e08c6c0f2cc12",
+        "review": "Audit both layouts, reject incomplete scans and exercise the single-wheel manifest and Python import boundary.",
+        "retained_test_declarations": 34,
+        "changed_test_declarations": {
+          "test_import_boundary_blocks_community_import_nodes_but_ignores_literals": {
+            "tagged": "5024db4cd1ee5a6b4002cd89c5b07e070aef2a2c05898fb98da7f5dcbe0301c6",
+            "lite": "351765b6c6d500199ec8a00061c2e400a3eedffa5906707f119b0258cb9fc000"
+          },
+          "test_package_manifest_blocks_community_package_path_in_core_wheel": {
+            "tagged": "323955ecd52eb270b94622bdf76434a1805bdb1c61b0792599550fc28e9fa6f7",
+            "lite": "53dbd2e34ec8a85982e394316c318a6034723960155bc7d9d8160a6e83a70a12"
+          },
+          "test_package_manifest_force_includes_and_edition_tools_absent": {
+            "tagged": "b2b58cb3dfbf1d6fdae7a9365be606c29fef7ceb582a0e7e3356619c84bc2532",
+            "lite": "54a26c27e6f0d89a80605a4fc9f616fb7a54386563907aa4bd116478d27a7950"
+          },
+          "test_package_manifest_reads_record_and_reports_wheel_files": {
+            "tagged": "d97b7b749d4eb619dcd0ea80e6fadf80a86116e3f8154905c296695fd9301ad3",
+            "lite": "0d48d23631eeec5efb2f01698ddbcf2d6aa5fa2305ef66a66aecc438433732ef"
+          },
+          "test_package_manifest_reintroduced_edition_tools_block": {
+            "tagged": "32de4fafe809a22f32b5ec3aed82b842c52f358fa8da3fca4b70d4239976ec58",
+            "lite": "00b669ad9068d63d7feb9218980c3ace6a6f787d1988c4d667a6bb78ce70129b"
+          }
+        },
+        "added_test_declarations": [
+          "test_import_boundary_blocks_an_incomplete_source_scan",
+          "test_import_boundary_scans_both_checkout_layouts"
+        ],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_af11_application_import_ratchet_negative_fixture_reports_categories",
+          "test_af11_application_import_ratchet_real_tree_stays_zero",
+          "test_bootstrap_baseline_exception_preserves_owner_and_promotion",
+          "test_bootstrap_report_is_terminal_with_no_unknown_or_baseline",
+          "test_cli_audit_orchestrates_all_four_gates",
+          "test_cli_main_emits_json_with_four_gate_ids",
+          "test_dependency_audit_bootstrap_records_forbidden_as_baseline",
+          "test_dependency_audit_forbidden_dependency_reports_full_evidence",
+          "test_dependency_audit_forbidden_match_blocks",
+          "test_dependency_audit_missing_policy_blocks",
+          "test_gate_report_active_exception_is_honoured",
+          "test_gate_report_expired_exception_is_rejected",
+          "test_gate_report_status_expired_exception_rejects_with_full_governance",
+          "test_import_boundary_blocks_an_incomplete_source_scan",
+          "test_import_boundary_blocks_community_import_nodes_but_ignores_literals",
+          "test_import_boundary_is_terminal_in_bootstrap_and_blocking_modes",
+          "test_import_boundary_prohibited_import_reports_full_evidence",
+          "test_import_boundary_pure_layers_have_no_blocking_on_real_tree",
+          "test_import_boundary_scans_both_checkout_layouts",
+          "test_import_boundary_skips_type_checking_guarded_imports",
+          "test_layer_resolver_current_core_ports_is_not_future_governance",
+          "test_layer_resolver_current_tree_v2",
+          "test_package_manifest_blocks_community_package_path_in_core_wheel",
+          "test_package_manifest_force_includes_and_edition_tools_absent",
+          "test_package_manifest_loc_drift_blocks",
+          "test_package_manifest_missing_record_blocks_not_silently_passes",
+          "test_package_manifest_missing_required_source_resource_fails_closed",
+          "test_package_manifest_missing_required_wheel_resource_fails_closed",
+          "test_package_manifest_reads_record_and_reports_wheel_files",
+          "test_package_manifest_reintroduced_edition_tools_block",
+          "test_package_manifest_tools_loc_baseline_passes",
+          "test_package_manifest_unexpected_runtime_file_in_record_blocks",
+          "test_package_manifest_unreadable_record_blocks_when_wheel_verification_is_disabled",
+          "test_side_effect_smoke_detects_runtime_init_on_import",
+          "test_side_effect_smoke_known_debt_is_baseline_not_silent",
+          "test_side_effect_smoke_pure_module_starts_no_runtime"
+        ]
+      },
+      "upstream/core/tests/test_commit_coordinator.py": {
+        "matrix_id": "files:core:tests/test_commit_coordinator.py",
+        "baseline_blob": "acc5167ffc8940d7c2ebb07655bf31d4f7dd1b6d",
+        "candidate_blob": "d93f5aecfdfe3110042da8267868caad24156daa",
+        "review": "Read the relocated instruction assets and the owning manifest for the pinned version.",
+        "retained_test_declarations": 10,
+        "changed_test_declarations": {
+          "test_version_pinned_in_pyproject": {
+            "tagged": "4f91f036511c0ba02d92194d4e1576aba706cb3777b23138c190f39c1ae5d939",
+            "lite": "714b7c142d94afcc819c235fb30390e8dfc67289d2709273a1899fd27da2b2e3"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_acquire_commit_lock_returns_distinct_instances_for_distinct_boards",
+          "test_acquire_commit_lock_returns_same_instance_for_same_board",
+          "test_backoff_timings_follow_schedule",
+          "test_instructions_drop_manual_serialisation_line",
+          "test_non_lock_exception_is_not_retried",
+          "test_parallel_commits_on_distinct_boards_run_concurrently",
+          "test_parallel_commits_on_same_board_are_serialised",
+          "test_retry_absorbs_two_transient_lock_errors",
+          "test_retry_exhausts_after_four_attempts",
+          "test_version_pinned_in_pyproject"
+        ]
+      },
+      "upstream/core/tests/test_conformance_suite_15.py": {
+        "matrix_id": "files:core:tests/test_conformance_suite_15.py",
+        "baseline_blob": "07611077774c4f1c10c16fcab322acb85fac7cb9",
+        "candidate_blob": "4dd593d20422841b406466c034c88a613ee2e9d5",
+        "review": "Reject empty scans and missing selectors and detect unregistered singletons in the Lite layout.",
+        "retained_test_declarations": 15,
+        "changed_test_declarations": {
+          "test_anti_singleton_clean_tree_passes": {
+            "tagged": "495034771534cdb7f8e651dd144bce090a3fff2d3a32933bd68262ab1a822a69",
+            "lite": "e093b6abcfdefd2ef57a1e721331ba971c44c9430ea7573a407c315840244659"
+          }
+        },
+        "added_test_declarations": [
+          "test_anti_singleton_scans_lite_sources_and_refuses_missing_selectors"
+        ],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_anti_singleton_clean_tree_passes",
+          "test_anti_singleton_ledger_carries_register_before_remove_metadata",
+          "test_anti_singleton_module_constants_are_not_flagged",
+          "test_anti_singleton_new_global_singleton_blocks",
+          "test_anti_singleton_provider_bridge_cache_state_blocks",
+          "test_anti_singleton_provider_bridge_namespace_constant_is_not_flagged",
+          "test_anti_singleton_scans_lite_sources_and_refuses_missing_selectors",
+          "test_conformance_scheduler_signal_is_secret_free",
+          "test_conformance_settings_split_blocks_on_monolith",
+          "test_conformance_suite_reports_per_axis",
+          "test_conformance_suite_singleton_axis_honours_source_root",
+          "test_outbox_observation_registration_does_not_allow_other_contextvars",
+          "test_port_conformance_detects_nonconformant_class",
+          "test_port_conformance_passes_for_four_protocols",
+          "test_scheduler_control_symbol_gate_blocks_core_class_or_import",
+          "test_scheduler_control_symbol_gate_clean_tree_passes"
+        ]
+      },
+      "upstream/core/tests/test_consolidation_enqueuer_race.py": {
+        "matrix_id": "files:core:tests/test_consolidation_enqueuer_race.py",
+        "baseline_blob": "c5373295a1f28e7146fcfba0346ae156faee01c2",
+        "candidate_blob": "6585271c95938f1a1d274e1a3e59257a2407203d",
+        "review": "Scan the same consolidation handler in the relocated checkout.",
+        "retained_test_declarations": 7,
+        "changed_test_declarations": {
+          "test_legacy_select_then_insert_idiom_is_gone": {
+            "tagged": "810cba453ff08af3ed848ea0ee1cf67ab31153dd1f5aa53ca1231a8e87bd7ff8",
+            "lite": "44b145fa26b0c5244e39e2dcb544c3f72a42d34795aa9ccb8ca62f6ef69e66de"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_concurrent_enqueues_for_same_artifact_atomically_merge",
+          "test_in_flight_pending_row_left_untouched",
+          "test_legacy_select_then_insert_idiom_is_gone",
+          "test_pre_delete_event_drained_after_tombstone_is_suppressed",
+          "test_serial_events_on_same_artifact_produce_one_row",
+          "test_story_lifecycle_events_enqueue_story_artifact",
+          "test_terminal_state_row_reset_to_pending_under_new_event"
+        ]
+      },
+      "upstream/core/tests/test_degraded_kg_fallback.py": {
+        "matrix_id": "files:core:tests/test_degraded_kg_fallback.py",
+        "baseline_blob": "515d076b1c5e407089ff02aa4bdf39875aa0fa31",
+        "candidate_blob": "349ae60f4715e5279b2a269584bd87efd7317047",
+        "review": "Resolve the workflow files and verify the authorized Ideation version update alongside the unchanged KG version.",
+        "retained_test_declarations": 8,
+        "changed_test_declarations": {
+          "test_ts_dc56000c_files_remain_valid_resources": {
+            "tagged": "6fd2404075c46bd812a21ee09af642b3dc62f50229f027bc2aef426b3af8f31f",
+            "lite": "d7bb45d64337b63a5dbe2fc9342c44f6d23cd3663dd14fb97f7c79c5a67c9480"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_ts_13ab47d1_degrade_with_warning_not_a_violation",
+          "test_ts_22ba3c22_degraded_predicate_matches_backpressure",
+          "test_ts_47cc9fc7_ac1_check_is_negative_wired",
+          "test_ts_be456c60_ordered_forward_path_and_graph_unavailable_expected",
+          "test_ts_bfb501d5_ideations_references_without_duplication",
+          "test_ts_dc56000c_files_remain_valid_resources",
+          "test_ts_dcf3aadd_kg_rule_exists_graph_state_keyed_kg_health_first",
+          "test_ts_f3966e10_non_goal_fences"
+        ]
+      },
+      "upstream/core/tests/test_delivery_protocol_guidance.py": {
+        "matrix_id": "files:core:tests/test_delivery_protocol_guidance.py",
+        "baseline_blob": "34d2ff1260fa012df264c1aef86d5f32a186ec75",
+        "candidate_blob": "6da4f654488384a6025c6ed37d9d56c91253c7e7",
+        "review": "Resolve the same tool documents for closed-report and handoff checks.",
+        "retained_test_declarations": 3,
+        "changed_test_declarations": {
+          "test_documented_composed_handoff_uses_the_native_closed_report_contract": {
+            "tagged": "46a3f0a4e25fc26ef7330dbb3a7c5b8d75ee0f65ed72ebd54d8212b24956c136",
+            "lite": "07b44b0397066ed58f57fc42be5ac29ea12eb2056d770062b0615df43e970729"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_documented_composed_handoff_uses_the_native_closed_report_contract",
+          "test_documented_test_batch_cannot_assert_its_own_verification",
+          "test_documented_test_batch_preserves_independent_associations"
+        ]
+      },
+      "upstream/core/tests/test_doc_multivalue_drift_guard.py": {
+        "matrix_id": "files:core:tests/test_doc_multivalue_drift_guard.py",
+        "baseline_blob": "8d62bef3ea4aea12ccdaf4f16269d81f9d444a0e",
+        "candidate_blob": "57cc476f68065c1cde58a61a516f4f3cba1bf555",
+        "review": "Resolve the same resource and Python files for cross-document contracts.",
+        "retained_test_declarations": 6,
+        "changed_test_declarations": {},
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_ac1_strict_coercion_lines_reconciled",
+          "test_ac2_create_story_has_canonical_footer",
+          "test_ac3_link_task_prose_annotated",
+          "test_ac4_legitimate_usages_preserved",
+          "test_ac5_guard_is_load_bearing",
+          "test_ac6_production_code_byte_unchanged"
+        ]
+      },
+      "upstream/core/tests/test_f09_graph_neutral_ports.py": {
+        "matrix_id": "files:core:tests/test_f09_graph_neutral_ports.py",
+        "baseline_blob": "a1f22ca6bc11483bed33b45bed0f97ea0ee95cd5",
+        "candidate_blob": "1130b69ff1dccdeab4e5b1a5a7cdc8584cd823cc",
+        "review": "Scan the relocated public graph ports and report source-relative paths.",
+        "retained_test_declarations": 5,
+        "changed_test_declarations": {
+          "test_f09_public_core_graph_signatures_are_backend_neutral": {
+            "tagged": "4e55cd0d0d36a9c63d5d5f898049cedbcd5dd23bd0982738ae0ae128a84030b6",
+            "lite": "f35851134d054b9d4c2633f594b0fbb65fdd58e4675f63be8d58be68e504841d"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_f09_concrete_core_wrappers_are_physically_removed",
+          "test_f09_consumer_inventory_is_zero_and_has_no_allowance",
+          "test_f09_core_schema_contract_contains_no_ddl",
+          "test_f09_public_core_graph_signatures_are_backend_neutral",
+          "test_f09_transactions_return_materialized_core_results"
+        ]
+      },
+      "upstream/core/tests/test_f14_distribution_dependency_ownership.py": {
+        "matrix_id": "files:core:tests/test_f14_distribution_dependency_ownership.py",
+        "baseline_blob": "10cc62642589a7d4a17d7f6a22d5fc4a0329928d",
+        "candidate_blob": "4a2ee07ac9fed51bb15d131b9d205d6de4581fdf",
+        "review": "Audit the unified distribution and both source owners and retain coverage of malformed historical Core wheels.",
+        "retained_test_declarations": 9,
+        "changed_test_declarations": {
+          "test_f14_contract_and_all_distribution_surfaces_are_conformant": {
+            "tagged": "4e3082f7f5add413504224a8b806c2c7ed27f87fe704be827592401d160c2812",
+            "lite": "ec94438e9f357ab69a06a4147c90c1254b205e8d4b69cfda84412e490e78b078"
+          },
+          "test_f14_dependency_graph_rejects_core_to_community_edge": {
+            "tagged": "2c255d9b8db2f4c51e8b05b88470341b1da10813ad38844db81bffb703e2f123",
+            "lite": "44e4e65fcd507880724e09598d771e98930ac5ef1869ce9d19a67fb3b5534ee3"
+          },
+          "test_f14_gate_fails_closed_when_a_runtime_dependency_loses_ownership": {
+            "tagged": "5e2ee861944ee2cb0e0e1e7cc0b11d64fa255955aafbd889810b4f5f226f404d",
+            "lite": "e3927ba3bebc624102de965a05203355d2d54d4ec2d953eb5a1f84bebee08eb8"
+          },
+          "test_f14_graph_dependency_is_owned_only_by_community": {
+            "tagged": "12f4213f44d66f3a8ab9b5e84a877f9bf21702d03be0eec354772bd3930ac249",
+            "lite": "e423347691773e5d2df0c2de8469d36403bb99fa4dde22e4d5e25c74054f3b9a"
+          },
+          "test_f14_source_scan_detects_community_imports_without_literal_false_positives": {
+            "tagged": "61bdc6d7e6f1fe2d40c5c927dd50e04c2d0c8dcb88476bfa52a1ae7c5a7ca28e",
+            "lite": "4d97a04fe49ca5a2307b8029876ddb93a53d94cce51aabe9886964d8ccb2a8c3"
+          },
+          "test_f14_tampered_core_wheel_ast_rejects_imports_but_not_literals": {
+            "tagged": "385f6e2d072600a45f9032cd1829a3e017cebd073e414a3b5c876ca29c8d00ad",
+            "lite": "55c355a884d1cf8eeb83214154e9509e34b66fe79dd9a4f6156816ff397a7e04"
+          },
+          "test_f14_tampered_core_wheel_rejects_community_package_member": {
+            "tagged": "6f15ac0ed81bbdc6f4eb95a1d1894ef38ddea1a82e88a1486284179cffcee580",
+            "lite": "af3b607d0bf8ee350dca7022563e63fceb3237a77a446d80374fe56d39e52b00"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {
+          "test_core_wheel_imports_in_clean_environment_without_edition_runtimes": "test_packaged_core_imports_in_clean_environment_without_edition_runtimes"
+        },
+        "candidate_test_declarations": [
+          "test_f14_contract_and_all_distribution_surfaces_are_conformant",
+          "test_f14_dependency_graph_rejects_core_to_community_edge",
+          "test_f14_gate_fails_closed_when_a_runtime_dependency_loses_ownership",
+          "test_f14_graph_dependency_is_owned_only_by_community",
+          "test_f14_lock_preserves_requested_empty_extras_without_hiding_resolved_drift",
+          "test_f14_source_scan_detects_community_imports_without_literal_false_positives",
+          "test_f14_tampered_core_wheel_ast_rejects_imports_but_not_literals",
+          "test_f14_tampered_core_wheel_rejects_community_package_member",
+          "test_f14_wheel_surface_excludes_optional_dependency_groups",
+          "test_packaged_core_imports_in_clean_environment_without_edition_runtimes"
+        ]
+      },
+      "upstream/core/tests/test_lifespan_replay_boundary_03b.py": {
+        "matrix_id": "files:core:tests/test_lifespan_replay_boundary_03b.py",
+        "baseline_blob": "ce74095a243fa6313ee71d39dbb27fb396c406cb",
+        "candidate_blob": "1fc92d575ce0a703806f86913ed24fb1fb9ed754",
+        "review": "Exercise the relocated Core scan and the three tagged and Lite worker entrypoints.",
+        "retained_test_declarations": 28,
+        "changed_test_declarations": {
+          "test_runtime_worker_boundary_gate_blocks_private_tick_import": {
+            "tagged": "c07e50de2b9565308f8ac10c1fe205cec1bf3107f8f2967442533666e7e7e2ac",
+            "lite": "684aef6fef9286ce967c6205bca18f7eea3561c6f0bcb4e1cb2d3eded3116fb6"
+          },
+          "test_runtime_worker_boundary_gate_real_core_tree_passes": {
+            "tagged": "562e57d8c1913845368515e011174b40e7fd1d6d63d233f4780bdf1ada582d88",
+            "lite": "db64fda9d5135e0c9d2ea9b3744d8a4077bbcbbdbc1af0cb533d6509361ca305"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_boundary_gate_blocking_mode_real_tree_uses_versioned_catalogue",
+          "test_boundary_gate_blocking_mode_without_baseline_does_not_mask_new_wiring",
+          "test_boundary_gate_existing_debt_is_baseline",
+          "test_boundary_gate_kg_symbol_is_xfail_advisory",
+          "test_boundary_gate_new_concrete_wiring_blocks",
+          "test_boundary_gate_provider_catalog_missing_blocks",
+          "test_boundary_gate_real_tree_has_no_new_blocking",
+          "test_boundary_gate_register_before_remove",
+          "test_closed_baseline_constants",
+          "test_core_app_does_not_build_default_runtime_workers",
+          "test_lifecycle_fallback_gate_blocks_alias_import_evasion",
+          "test_lifecycle_fallback_gate_blocks_community_concrete_in_core_app",
+          "test_lifecycle_fallback_gate_real_tree_passes",
+          "test_replay_accepted_exclusion_is_not_unexpected_but_rogue_is",
+          "test_replay_golden_observes_all_required_events",
+          "test_replay_missing_required_event_is_flagged",
+          "test_replay_reports_community_replay_failed_on_hook_error",
+          "test_replay_scheduler_event_order_mismatch_is_flagged",
+          "test_replay_strict_runtime_empty_hooks_are_missing_provider",
+          "test_replay_strict_runtime_missing_provider_raises",
+          "test_runtime_worker_boundary_gate_blocks_core_direct_worker_start",
+          "test_runtime_worker_boundary_gate_blocks_private_tick_import",
+          "test_runtime_worker_boundary_gate_blocks_private_tick_module_alias",
+          "test_runtime_worker_boundary_gate_blocks_worker_module_alias",
+          "test_runtime_worker_boundary_gate_real_core_tree_passes",
+          "test_runtime_worker_registry_retains_handle_on_native_drain_timeout",
+          "test_runtime_worker_registry_start_stop_is_idempotent",
+          "test_runtime_worker_registry_stop_priority_preserves_dispatcher_first"
+        ]
+      },
+      "upstream/core/tests/test_r02_imp2_storage_bypass_gate_and_ledger.py": {
+        "matrix_id": "files:core:tests/test_r02_imp2_storage_bypass_gate_and_ledger.py",
+        "baseline_blob": "260c605701368fd311c861b04213b68294cd1cff",
+        "candidate_blob": "ba4ca0645a25fd50caa17f95e946c374aa5520df",
+        "review": "Run the storage allowlist check with both source layouts and assert the reported path.",
+        "retained_test_declarations": 16,
+        "changed_test_declarations": {
+          "test_occurrence_allowlist_survives_line_shift": {
+            "tagged": "f13ac4d15b621aa641e1860ffb183fe47b3afe1b4df4e532adc8f470562941e7",
+            "lite": "2662a09c93c5f6e700ca37e5725aa460ba64e547f2b693e5332e0d3e4f232149"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_gate_allowlist_ratchet_only_shrinks",
+          "test_gate_flags_aliased_fileresponse",
+          "test_gate_flags_aliased_shutil_and_pathlib",
+          "test_gate_flags_open_pathlib_shutil",
+          "test_gate_flags_reintroduced_fileresponse_path",
+          "test_gate_green_on_real_core_api",
+          "test_gate_passes_storageprovider_variant",
+          "test_generic_evaluate_adapter_readiness_storage_entry_blocks_until_complete",
+          "test_ledger_not_ready_when_any_oracle_op_missing",
+          "test_ledger_not_ready_when_oracle_op_failed",
+          "test_ledger_not_ready_without_bypass_gate",
+          "test_ledger_ready_only_with_full_oracle_and_gate",
+          "test_occurrence_allowlist_ratchet_only_shrinks",
+          "test_occurrence_allowlist_rejects_semantic_call_change",
+          "test_occurrence_allowlist_survives_line_shift",
+          "test_occurrence_fingerprint_distinguishes_identical_calls_by_scope"
+        ]
+      },
+      "upstream/core/tests/test_r05e_dependency_conformance.py": {
+        "matrix_id": "files:core:tests/test_r05e_dependency_conformance.py",
+        "baseline_blob": "50e104bb8079d88096ff60f499e07bb4c793d079",
+        "candidate_blob": "8388a7ac037a14e2a698bf4ce9297d0493baae10",
+        "review": "Check the Lite dependency manifests, wheel metadata and retained architecture documents.",
+        "retained_test_declarations": 17,
+        "changed_test_declarations": {
+          "test_af05_aiofiles_removed_from_core_runtime_surfaces": {
+            "tagged": "7618a59f9aa23533a8f0013583e614fb24a4f8e5127ccd101e04dd4989ff88c4",
+            "lite": "f00d15495cdfdc3e18d8810cc89fa80e0a716814959c103943b9681c781053d7"
+          },
+          "test_af05_readmes_document_dependency_owner_matrix": {
+            "tagged": "085060ff61390e10ee9c4b27acb364a6e7d57475fec0b4941c3287cd84613065",
+            "lite": "499f4af9eb6704ec79c05cc71ae87ce0258812618552b4f44caddcbe299190ce"
+          },
+          "test_ts_3a5d3275_explicit_wheel_metadata_with_removed_token_fails_closed": {
+            "tagged": "1bea872a6c44ca113a95fe74a1781aafab3445c8a02c8c4723714b96ece93bbe",
+            "lite": "9789453a25993b54b054501d5bc9bcebbfef0289676e0d7ca8d09595e01b6af7"
+          },
+          "test_ts_c2f39229_asyncpg_removed_from_core_default": {
+            "tagged": "0c2ca9622e5b37d8915977dbc68b1a20582c9c3f3eb3d9def2bf50c6a44d0dcf",
+            "lite": "573e2c17687142e8f663c50db23c71283c7f2400deb8741604d3e43f2eb170e1"
+          }
+        },
+        "added_test_declarations": [],
+        "renamed_test_declarations": {},
+        "candidate_test_declarations": [
+          "test_af05_aiofiles_reintroduction_fails_closed_on_all_runtime_surfaces",
+          "test_af05_aiofiles_removed_from_core_runtime_surfaces",
+          "test_af05_readmes_document_dependency_owner_matrix",
+          "test_af40_carry_forward_budget_is_terminal_zero",
+          "test_community_owned_ladybug_reintroduction_fails_closed",
+          "test_conformance_module_imports_in_isolation",
+          "test_ledger_module_is_stdlib_only_at_top_level",
+          "test_real_repo_is_conformant",
+          "test_report_is_actionable_and_serialisable",
+          "test_ts_3a5d3275_explicit_wheel_metadata_with_removed_token_fails_closed",
+          "test_ts_3a5d3275_fail_closed_on_reintroduced_removed_token",
+          "test_ts_3a5d3275_fail_closed_on_unledgered_dependency_and_import",
+          "test_ts_3a5d3275_incomplete_ledger_entry_fails_closed",
+          "test_ts_681ca6d4_ledger_covers_temporary_exceptions",
+          "test_ts_7068fa1e_ignores_non_executable_text_and_outside_files",
+          "test_ts_7068fa1e_transitive_only_lock_entry_does_not_reprove",
+          "test_ts_c2f39229_asyncpg_removed_from_core_default"
+        ]
+      }
+    }
+  },
+  "execution": {
+    "edition": "Lite checkout",
+    "standalone_core_wheel": {
+      "wheel": "okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "members": 948
+    },
+    "passed": 277,
+    "initial_outcomes": {
+      "passed": 276,
+      "skipped": 1
+    },
+    "selection": {
+      "path": "inventory/evidence/core-distribution-test-deltas/selection.txt",
+      "sha256_lf": "9a38f71882b1caf6c18b572e8483704090a517a671039165f2487b036cf8497e"
+    },
+    "junit": {
+      "path": "inventory/evidence/core-distribution-test-deltas/junit.xml",
+      "sha256": "8be68234d3dfae8e72317b3d54caf2d1f6fa7bca56d890513742f5accff7b430"
+    },
+    "tokenizer_recheck": {
+      "path": "inventory/evidence/core-distribution-test-deltas/tokenizer-junit.xml",
+      "sha256": "69b11a17b49cb30621b7f527beb75e1bfed9ad74bbd2d667783aa3263f143a31"
+    }
+  }
+}

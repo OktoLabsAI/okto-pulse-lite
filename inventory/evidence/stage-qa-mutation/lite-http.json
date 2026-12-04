@@ -1,0 +1,2442 @@
+{
+  "fixture.board": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+      "name": "Stage Q&A fixture",
+      "description": null,
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T03:42:41",
+      "updated_at": "2026-11-30T03:42:41",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    },
+    "request_path": "/boards"
+  },
+  "fixture.ideation.main": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "board_id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+      "title": "Ideation main",
+      "description": null,
+      "problem_statement": null,
+      "proposed_approach": null,
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:42:59",
+      "updated_at": "2026-11-30T03:42:59",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    },
+    "request_path": "/boards/f47318ee-540c-4cd1-8905-1ecfa183fecb/ideations"
+  },
+  "fixture.ideation.peer": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "627582c5-9d0d-465f-b0fc-2654c82c6fd0",
+      "board_id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+      "title": "Ideation peer",
+      "description": null,
+      "problem_statement": null,
+      "proposed_approach": null,
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:42:59",
+      "updated_at": "2026-11-30T03:42:59",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "627582c5-9d0d-465f-b0fc-2654c82c6fd0",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    },
+    "request_path": "/boards/f47318ee-540c-4cd1-8905-1ecfa183fecb/ideations"
+  },
+  "fixture.spec.main": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "missing_link_context": null,
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+        "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+      "board_id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+      "title": "Requirement Lint fixture.spec.main",
+      "description": null,
+      "context": null,
+      "functional_requirements": [
+        {
+          "id": "fr_note",
+          "text": "Persist a note.",
+          "status": "active"
+        }
+      ],
+      "technical_requirements": [],
+      "acceptance_criteria": [
+        {
+          "id": "ac_note",
+          "text": "The note can be retrieved.",
+          "status": "active"
+        }
+      ],
+      "test_scenarios": [],
+      "screen_mockups": null,
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [],
+      "project_structure": null,
+      "project_structure_revision": 0,
+      "project_structure_digest": null,
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "draft",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": null,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:42:59",
+      "updated_at": "2026-11-30T03:42:59",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "a43e17628686ed349aa6fa6e551201c49799c659fccd69ea9ef7f010433523a1",
+      "cards": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "4a1d13d02e33776614bfb10e2417fe905101ab4407c95cc3cec7aab87fb3595c",
+      "scenario_snapshot": "144784665cf6291632b14f9631b154ef1c27db938b5c3bd7d68b5d8a3f324191"
+    },
+    "request_path": "/boards/f47318ee-540c-4cd1-8905-1ecfa183fecb/specs"
+  },
+  "fixture.spec.peer": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "missing_link_context": null,
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+        "spec_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+      "board_id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+      "title": "Requirement Lint fixture.spec.peer",
+      "description": null,
+      "context": null,
+      "functional_requirements": [
+        {
+          "id": "fr_note",
+          "text": "Persist a note.",
+          "status": "active"
+        }
+      ],
+      "technical_requirements": [],
+      "acceptance_criteria": [
+        {
+          "id": "ac_note",
+          "text": "The note can be retrieved.",
+          "status": "active"
+        }
+      ],
+      "test_scenarios": [],
+      "screen_mockups": null,
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [],
+      "project_structure": null,
+      "project_structure_revision": 0,
+      "project_structure_digest": null,
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "draft",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": null,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:42:59",
+      "updated_at": "2026-11-30T03:42:59",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "5f8be8ede3cf4310e38f27716d695ed55f402835d651cd89a4491f11e6be5bc9",
+      "cards": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "a2f6ecd65608fe0a8ad98bd1d48274d966436ef29fc63727e0c8840891eb63a6",
+      "scenario_snapshot": "8a1589aa9d26a23be25014be0f9d62078256bef513ca12b3e8623928dbd4cc22"
+    },
+    "request_path": "/boards/f47318ee-540c-4cd1-8905-1ecfa183fecb/specs"
+  },
+  "ideations.title.patch": {
+    "method": "PATCH",
+    "route": "/api/v1/ideations/{ideation_id}",
+    "status": 200,
+    "body": {
+      "id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "board_id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+      "title": "Revised ideation title",
+      "description": null,
+      "problem_statement": null,
+      "proposed_approach": null,
+      "scope_assessment": null,
+      "complexity": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 2,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:42:59",
+      "updated_at": "2026-11-30T03:42:59",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "refinements": [
+        {
+          "active_spec_count": 0,
+          "id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+          "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+          "board_id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+          "title": "Refinement main",
+          "description": null,
+          "status": "draft",
+          "edition": 1,
+          "version": 1,
+          "delivery_context": null,
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T03:42:59",
+          "updated_at": "2026-11-30T03:42:59",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null
+        }
+      ],
+      "stories": [],
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "ideation",
+        "subject_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d"
+  },
+  "ideations.title.history": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/history",
+    "status": 200,
+    "body": [
+      {
+        "id": "8db35d6c-0e73-4136-990d-753794dd1f33",
+        "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+        "action": "updated",
+        "actor_type": "user",
+        "actor_id": "local-user",
+        "actor_name": "Owner",
+        "changes": [
+          {
+            "field": "title",
+            "old": "Ideation main",
+            "new": "Revised ideation title"
+          }
+        ],
+        "summary": "Updated: title",
+        "version": 2,
+        "created_at": "2026-11-30T03:42:59"
+      },
+      {
+        "id": "661d16b8-5b5e-48bb-b97f-08bce428aab2",
+        "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+        "action": "created",
+        "actor_type": "user",
+        "actor_id": "local-user",
+        "actor_name": "Owner",
+        "changes": [
+          {
+            "field": "title",
+            "old": null,
+            "new": "Ideation main"
+          },
+          {
+            "field": "status",
+            "old": null,
+            "new": "draft"
+          }
+        ],
+        "summary": "Ideation created: Ideation main",
+        "version": 1,
+        "created_at": "2026-11-30T03:42:59"
+      }
+    ],
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/history"
+  },
+  "ideations.title.history_missing": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/history",
+    "status": 404,
+    "body": {
+      "detail": "Ideation not found"
+    },
+    "request_path": "/ideations/00000000-0000-4000-8000-000000000089/history"
+  },
+  "fixture.ideations.choice": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "54797455-ec14-4f81-af90-efb461a34c45",
+      "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "question": "Which option should be selected?",
+      "question_type": "choice",
+      "choices": [
+        {
+          "id": "a",
+          "label": "First",
+          "recommended": false,
+          "tradeoff": null
+        },
+        {
+          "id": "b",
+          "label": "Second",
+          "recommended": false,
+          "tradeoff": null
+        }
+      ],
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:00",
+      "answered_at": null
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa"
+  },
+  "fixture.ideations.text": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "2e4f0ddc-7c84-45e7-8f94-36cfc7184f1e",
+      "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "question": "What should be done?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:00",
+      "answered_at": null
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa"
+  },
+  "fixture.ideations.peer_question": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "2d7e8922-2bda-4e84-a04d-1be08f9d2fde",
+      "ideation_id": "627582c5-9d0d-465f-b0fc-2654c82c6fd0",
+      "question": "Which sibling should survive?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:00",
+      "answered_at": null
+    },
+    "request_path": "/ideations/627582c5-9d0d-465f-b0fc-2654c82c6fd0/qa"
+  },
+  "ideations.answer.wrong_parent": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+    "status": 404,
+    "body": {
+      "detail": "Q&A item not found"
+    },
+    "request_path": "/ideations/627582c5-9d0d-465f-b0fc-2654c82c6fd0/qa/54797455-ec14-4f81-af90-efb461a34c45/answer"
+  },
+  "ideations.answer.invalid_option": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+    "status": 422,
+    "body": {
+      "detail": {
+        "error": "invalid_qa_selection",
+        "code": "invalid_qa_selection",
+        "message": "Unknown choice option id(s): ['missing'].",
+        "details": {
+          "selected": [
+            "missing"
+          ],
+          "allowed_option_ids": [
+            "a",
+            "b"
+          ]
+        },
+        "mutation_applied": false
+      }
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa/54797455-ec14-4f81-af90-efb461a34c45/answer"
+  },
+  "ideations.question.after_invalid": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "54797455-ec14-4f81-af90-efb461a34c45",
+        "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+        "question": "Which option should be selected?",
+        "question_type": "choice",
+        "choices": [
+          {
+            "id": "a",
+            "label": "First",
+            "recommended": false,
+            "tradeoff": null
+          },
+          {
+            "id": "b",
+            "label": "Second",
+            "recommended": false,
+            "tradeoff": null
+          }
+        ],
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:00",
+        "answered_at": null
+      },
+      {
+        "id": "2e4f0ddc-7c84-45e7-8f94-36cfc7184f1e",
+        "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+        "question": "What should be done?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:00",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa"
+  },
+  "ideations.answer.choice": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+    "status": 200,
+    "body": {
+      "id": "54797455-ec14-4f81-af90-efb461a34c45",
+      "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "question": "Which option should be selected?",
+      "question_type": "choice",
+      "choices": [
+        {
+          "id": "a",
+          "label": "First",
+          "recommended": false,
+          "tradeoff": null
+        },
+        {
+          "id": "b",
+          "label": "Second",
+          "recommended": false,
+          "tradeoff": null
+        }
+      ],
+      "allow_free_text": false,
+      "answer": null,
+      "selected": [
+        "a"
+      ],
+      "asked_by": "local-user",
+      "answered_by": "local-user",
+      "created_at": "2026-11-30T03:43:00",
+      "answered_at": "2026-11-30T03:43:00.466715Z"
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa/54797455-ec14-4f81-af90-efb461a34c45/answer"
+  },
+  "ideations.answer.text": {
+    "method": "POST",
+    "route": "/api/v1/ideations/{ideation_id}/qa/{qa_id}/answer",
+    "status": 200,
+    "body": {
+      "id": "2e4f0ddc-7c84-45e7-8f94-36cfc7184f1e",
+      "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "question": "What should be done?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": "This text answer is recorded.",
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": "local-user",
+      "created_at": "2026-11-30T03:43:00",
+      "answered_at": "2026-11-30T03:43:00.533424Z"
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa/2e4f0ddc-7c84-45e7-8f94-36cfc7184f1e/answer"
+  },
+  "ideations.question.delete_wrong_parent": {
+    "method": "DELETE",
+    "route": "/api/v1/ideations/{ideation_id}/qa/{qa_id}",
+    "status": 404,
+    "body": {
+      "detail": "Q&A item not found"
+    },
+    "request_path": "/ideations/627582c5-9d0d-465f-b0fc-2654c82c6fd0/qa/54797455-ec14-4f81-af90-efb461a34c45"
+  },
+  "ideations.question.delete": {
+    "method": "DELETE",
+    "route": "/api/v1/ideations/{ideation_id}/qa/{qa_id}",
+    "status": 204,
+    "body": null,
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa/54797455-ec14-4f81-af90-efb461a34c45"
+  },
+  "ideations.question.delete_again": {
+    "method": "DELETE",
+    "route": "/api/v1/ideations/{ideation_id}/qa/{qa_id}",
+    "status": 404,
+    "body": {
+      "detail": "Q&A item not found"
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa/54797455-ec14-4f81-af90-efb461a34c45"
+  },
+  "fixture.ideations.delete_text": {
+    "method": "DELETE",
+    "route": null,
+    "status": 204,
+    "body": null,
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa/2e4f0ddc-7c84-45e7-8f94-36cfc7184f1e"
+  },
+  "ideations.question.empty": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa"
+  },
+  "ideations.question.peer_survives": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "2d7e8922-2bda-4e84-a04d-1be08f9d2fde",
+        "ideation_id": "627582c5-9d0d-465f-b0fc-2654c82c6fd0",
+        "question": "Which sibling should survive?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:00",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/ideations/627582c5-9d0d-465f-b0fc-2654c82c6fd0/qa"
+  },
+  "fixture.ideations.main_knowledge": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "dada851c-ee04-48c6-81c3-fd568612d9ba",
+      "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "title": "ideation main Knowledge",
+      "description": null,
+      "content": "Synthetic note for ideation main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 8,
+      "source_kb_id": null,
+      "root_source_kb_id": "dada851c-ee04-48c6-81c3-fd568612d9ba",
+      "immediate_parent_kb_id": null,
+      "content_hash": "ae9f20b4409b4da32f3ce7caa0b1aa06f73976269fb8f9d4ab2ed1dbf334d323",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:00",
+      "updated_at": "2026-11-30T03:43:00",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/knowledge"
+  },
+  "fixture.ideations.peer_knowledge": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "1294c864-4652-44ad-ad34-dc33cfcc1663",
+      "ideation_id": "627582c5-9d0d-465f-b0fc-2654c82c6fd0",
+      "title": "ideation peer Knowledge",
+      "description": null,
+      "content": "Synthetic note for ideation peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 2,
+      "source_kb_id": null,
+      "root_source_kb_id": "1294c864-4652-44ad-ad34-dc33cfcc1663",
+      "immediate_parent_kb_id": null,
+      "content_hash": "122e83c61f58b352a1bf7be86a457f6a923ee9357df809b12f4eaa3c17ed49b8",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:01",
+      "updated_at": "2026-11-30T03:43:01",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/627582c5-9d0d-465f-b0fc-2654c82c6fd0/knowledge"
+  },
+  "ideations.knowledge.delete_wrong_parent": {
+    "method": "DELETE",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/ideations/627582c5-9d0d-465f-b0fc-2654c82c6fd0/knowledge/dada851c-ee04-48c6-81c3-fd568612d9ba"
+  },
+  "ideations.knowledge.delete": {
+    "method": "DELETE",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 204,
+    "body": null,
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/knowledge/dada851c-ee04-48c6-81c3-fd568612d9ba"
+  },
+  "ideations.knowledge.delete_again": {
+    "method": "DELETE",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/knowledge/dada851c-ee04-48c6-81c3-fd568612d9ba"
+  },
+  "ideations.knowledge.empty": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/knowledge"
+  },
+  "ideations.knowledge.absent": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/knowledge/dada851c-ee04-48c6-81c3-fd568612d9ba"
+  },
+  "ideations.knowledge.peer_detail": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "1294c864-4652-44ad-ad34-dc33cfcc1663",
+      "ideation_id": "627582c5-9d0d-465f-b0fc-2654c82c6fd0",
+      "title": "ideation peer Knowledge",
+      "description": null,
+      "content": "Synthetic note for ideation peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 2,
+      "source_kb_id": null,
+      "root_source_kb_id": "1294c864-4652-44ad-ad34-dc33cfcc1663",
+      "immediate_parent_kb_id": null,
+      "content_hash": "122e83c61f58b352a1bf7be86a457f6a923ee9357df809b12f4eaa3c17ed49b8",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:01",
+      "updated_at": "2026-11-30T03:43:01",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/627582c5-9d0d-465f-b0fc-2654c82c6fd0/knowledge/1294c864-4652-44ad-ad34-dc33cfcc1663"
+  },
+  "refinements.title.patch": {
+    "method": "PATCH",
+    "route": "/api/v1/refinements/{refinement_id}",
+    "status": 200,
+    "body": {
+      "id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+      "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "board_id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+      "title": "Revised refinement title",
+      "description": null,
+      "in_scope": null,
+      "out_of_scope": null,
+      "analysis": null,
+      "decisions": null,
+      "screen_mockups": null,
+      "status": "draft",
+      "edition": 1,
+      "version": 2,
+      "delivery_context": null,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:42:59",
+      "updated_at": "2026-11-30T03:43:01",
+      "labels": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "refinement",
+        "subject_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993"
+  },
+  "refinements.title.history": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/history",
+    "status": 200,
+    "body": [
+      {
+        "id": "af6976ff-bc5c-4cc2-bdb4-92740ed2ecba",
+        "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+        "action": "updated",
+        "actor_type": "user",
+        "actor_id": "local-user",
+        "actor_name": "Owner",
+        "changes": [
+          {
+            "field": "title",
+            "old": "Refinement main",
+            "new": "Revised refinement title"
+          }
+        ],
+        "summary": "Updated: title",
+        "version": 2,
+        "created_at": "2026-11-30T03:43:01"
+      }
+    ],
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/history"
+  },
+  "refinements.title.history_missing": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/history",
+    "status": 404,
+    "body": {
+      "detail": "Refinement not found"
+    },
+    "request_path": "/refinements/00000000-0000-4000-8000-000000000089/history"
+  },
+  "fixture.refinements.choice": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "ac819fcb-206e-4579-b315-fe9ef50a3082",
+      "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+      "question": "Which option should be selected?",
+      "question_type": "choice",
+      "choices": [
+        {
+          "id": "a",
+          "label": "First",
+          "recommended": false,
+          "tradeoff": null
+        },
+        {
+          "id": "b",
+          "label": "Second",
+          "recommended": false,
+          "tradeoff": null
+        }
+      ],
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:01",
+      "answered_at": null
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa"
+  },
+  "fixture.refinements.text": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "c596a9d8-c6dc-4ed3-bc28-2d446a28b0de",
+      "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+      "question": "What should be done?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:01",
+      "answered_at": null
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa"
+  },
+  "fixture.refinements.peer_question": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "5d26f949-6966-4c79-81a1-98349207f7e2",
+      "refinement_id": "c28082d6-69f7-4f88-91fb-32480e1bfed5",
+      "question": "Which sibling should survive?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:01",
+      "answered_at": null
+    },
+    "request_path": "/refinements/c28082d6-69f7-4f88-91fb-32480e1bfed5/qa"
+  },
+  "refinements.answer.wrong_parent": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+    "status": 404,
+    "body": {
+      "detail": "Q&A item not found"
+    },
+    "request_path": "/refinements/c28082d6-69f7-4f88-91fb-32480e1bfed5/qa/ac819fcb-206e-4579-b315-fe9ef50a3082/answer"
+  },
+  "refinements.answer.invalid_option": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+    "status": 422,
+    "body": {
+      "detail": {
+        "error": "invalid_qa_selection",
+        "code": "invalid_qa_selection",
+        "message": "Unknown choice option id(s): ['missing'].",
+        "details": {
+          "selected": [
+            "missing"
+          ],
+          "allowed_option_ids": [
+            "a",
+            "b"
+          ]
+        },
+        "mutation_applied": false
+      }
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa/ac819fcb-206e-4579-b315-fe9ef50a3082/answer"
+  },
+  "refinements.question.after_invalid": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "ac819fcb-206e-4579-b315-fe9ef50a3082",
+        "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+        "question": "Which option should be selected?",
+        "question_type": "choice",
+        "choices": [
+          {
+            "id": "a",
+            "label": "First",
+            "recommended": false,
+            "tradeoff": null
+          },
+          {
+            "id": "b",
+            "label": "Second",
+            "recommended": false,
+            "tradeoff": null
+          }
+        ],
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:01",
+        "answered_at": null
+      },
+      {
+        "id": "c596a9d8-c6dc-4ed3-bc28-2d446a28b0de",
+        "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+        "question": "What should be done?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:01",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa"
+  },
+  "refinements.answer.choice": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+    "status": 200,
+    "body": {
+      "id": "ac819fcb-206e-4579-b315-fe9ef50a3082",
+      "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+      "question": "Which option should be selected?",
+      "question_type": "choice",
+      "choices": [
+        {
+          "id": "a",
+          "label": "First",
+          "recommended": false,
+          "tradeoff": null
+        },
+        {
+          "id": "b",
+          "label": "Second",
+          "recommended": false,
+          "tradeoff": null
+        }
+      ],
+      "allow_free_text": false,
+      "answer": null,
+      "selected": [
+        "a"
+      ],
+      "asked_by": "local-user",
+      "answered_by": "local-user",
+      "created_at": "2026-11-30T03:43:01",
+      "answered_at": "2026-11-30T03:43:01.928620Z"
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa/ac819fcb-206e-4579-b315-fe9ef50a3082/answer"
+  },
+  "refinements.answer.text": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/qa/{qa_id}/answer",
+    "status": 200,
+    "body": {
+      "id": "c596a9d8-c6dc-4ed3-bc28-2d446a28b0de",
+      "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+      "question": "What should be done?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": "This text answer is recorded.",
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": "local-user",
+      "created_at": "2026-11-30T03:43:01",
+      "answered_at": "2026-11-30T03:43:01.986874Z"
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa/c596a9d8-c6dc-4ed3-bc28-2d446a28b0de/answer"
+  },
+  "refinements.question.delete_wrong_parent": {
+    "method": "DELETE",
+    "route": "/api/v1/refinements/{refinement_id}/qa/{qa_id}",
+    "status": 404,
+    "body": {
+      "detail": "Q&A item not found"
+    },
+    "request_path": "/refinements/c28082d6-69f7-4f88-91fb-32480e1bfed5/qa/ac819fcb-206e-4579-b315-fe9ef50a3082"
+  },
+  "refinements.question.delete": {
+    "method": "DELETE",
+    "route": "/api/v1/refinements/{refinement_id}/qa/{qa_id}",
+    "status": 204,
+    "body": null,
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa/ac819fcb-206e-4579-b315-fe9ef50a3082"
+  },
+  "refinements.question.delete_again": {
+    "method": "DELETE",
+    "route": "/api/v1/refinements/{refinement_id}/qa/{qa_id}",
+    "status": 404,
+    "body": {
+      "detail": "Q&A item not found"
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa/ac819fcb-206e-4579-b315-fe9ef50a3082"
+  },
+  "fixture.refinements.delete_text": {
+    "method": "DELETE",
+    "route": null,
+    "status": 204,
+    "body": null,
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa/c596a9d8-c6dc-4ed3-bc28-2d446a28b0de"
+  },
+  "refinements.question.empty": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa"
+  },
+  "refinements.question.peer_survives": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "5d26f949-6966-4c79-81a1-98349207f7e2",
+        "refinement_id": "c28082d6-69f7-4f88-91fb-32480e1bfed5",
+        "question": "Which sibling should survive?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:01",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/refinements/c28082d6-69f7-4f88-91fb-32480e1bfed5/qa"
+  },
+  "fixture.refinements.main_knowledge": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "d211230b-acba-4b80-88da-d2719cf2918d",
+      "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+      "title": "refinement main Knowledge",
+      "description": null,
+      "content": "Synthetic note for refinement main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 8,
+      "source_kb_id": null,
+      "root_source_kb_id": "d211230b-acba-4b80-88da-d2719cf2918d",
+      "immediate_parent_kb_id": null,
+      "content_hash": "9af4a0d03ef8566c95b0ce069071cf98f298318b074783c8eeddd6ff29c5ccf3",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:02",
+      "updated_at": "2026-11-30T03:43:02",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/knowledge"
+  },
+  "fixture.refinements.peer_knowledge": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "49f1debb-32df-4e0f-8feb-fc85a6d57680",
+      "refinement_id": "c28082d6-69f7-4f88-91fb-32480e1bfed5",
+      "title": "refinement peer Knowledge",
+      "description": null,
+      "content": "Synthetic note for refinement peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 2,
+      "source_kb_id": null,
+      "root_source_kb_id": "49f1debb-32df-4e0f-8feb-fc85a6d57680",
+      "immediate_parent_kb_id": null,
+      "content_hash": "1facfd17b7882ab0311d69cc33ed072d7e58d3add1560f39c22c9ff8ae582a45",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:02",
+      "updated_at": "2026-11-30T03:43:02",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/c28082d6-69f7-4f88-91fb-32480e1bfed5/knowledge"
+  },
+  "refinements.knowledge.delete_wrong_parent": {
+    "method": "DELETE",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/refinements/c28082d6-69f7-4f88-91fb-32480e1bfed5/knowledge/d211230b-acba-4b80-88da-d2719cf2918d"
+  },
+  "refinements.knowledge.delete": {
+    "method": "DELETE",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 204,
+    "body": null,
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/knowledge/d211230b-acba-4b80-88da-d2719cf2918d"
+  },
+  "refinements.knowledge.delete_again": {
+    "method": "DELETE",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/knowledge/d211230b-acba-4b80-88da-d2719cf2918d"
+  },
+  "refinements.knowledge.empty": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/knowledge"
+  },
+  "refinements.knowledge.absent": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/knowledge/d211230b-acba-4b80-88da-d2719cf2918d"
+  },
+  "refinements.knowledge.peer_detail": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "49f1debb-32df-4e0f-8feb-fc85a6d57680",
+      "refinement_id": "c28082d6-69f7-4f88-91fb-32480e1bfed5",
+      "title": "refinement peer Knowledge",
+      "description": null,
+      "content": "Synthetic note for refinement peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 2,
+      "source_kb_id": null,
+      "root_source_kb_id": "49f1debb-32df-4e0f-8feb-fc85a6d57680",
+      "immediate_parent_kb_id": null,
+      "content_hash": "1facfd17b7882ab0311d69cc33ed072d7e58d3add1560f39c22c9ff8ae582a45",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:02",
+      "updated_at": "2026-11-30T03:43:02",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/c28082d6-69f7-4f88-91fb-32480e1bfed5/knowledge/49f1debb-32df-4e0f-8feb-fc85a6d57680"
+  },
+  "fixture.specs.choice": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "35284135-4ac4-453d-b511-5ed6e9308901",
+      "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+      "question": "Which option should be selected?",
+      "question_type": "choice",
+      "choices": [
+        {
+          "id": "a",
+          "label": "First",
+          "recommended": false,
+          "tradeoff": null
+        },
+        {
+          "id": "b",
+          "label": "Second",
+          "recommended": false,
+          "tradeoff": null
+        }
+      ],
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:02",
+      "answered_at": null
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa"
+  },
+  "fixture.specs.text": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "722883b9-5719-4cd0-b54b-55644e373cd5",
+      "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+      "question": "What should be done?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:02",
+      "answered_at": null
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa"
+  },
+  "fixture.specs.peer_question": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "73c5eb35-b240-40ec-865a-e4d7aee10f53",
+      "spec_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+      "question": "Which sibling should survive?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:02",
+      "answered_at": null
+    },
+    "request_path": "/specs/1e239016-4140-4ed0-9f4f-7484522d2414/qa"
+  },
+  "specs.answer.wrong_parent": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/qa/{qa_id}/answer",
+    "status": 404,
+    "body": {
+      "detail": "Q&A item not found"
+    },
+    "request_path": "/specs/1e239016-4140-4ed0-9f4f-7484522d2414/qa/35284135-4ac4-453d-b511-5ed6e9308901/answer"
+  },
+  "specs.answer.invalid_option": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/qa/{qa_id}/answer",
+    "status": 422,
+    "body": {
+      "detail": {
+        "error": "invalid_qa_selection",
+        "code": "invalid_qa_selection",
+        "message": "Unknown choice option id(s): ['missing'].",
+        "details": {
+          "selected": [
+            "missing"
+          ],
+          "allowed_option_ids": [
+            "a",
+            "b"
+          ]
+        },
+        "mutation_applied": false
+      }
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa/35284135-4ac4-453d-b511-5ed6e9308901/answer"
+  },
+  "specs.question.after_invalid": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "35284135-4ac4-453d-b511-5ed6e9308901",
+        "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+        "question": "Which option should be selected?",
+        "question_type": "choice",
+        "choices": [
+          {
+            "id": "a",
+            "label": "First",
+            "recommended": false,
+            "tradeoff": null
+          },
+          {
+            "id": "b",
+            "label": "Second",
+            "recommended": false,
+            "tradeoff": null
+          }
+        ],
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:02",
+        "answered_at": null
+      },
+      {
+        "id": "722883b9-5719-4cd0-b54b-55644e373cd5",
+        "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+        "question": "What should be done?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:02",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa"
+  },
+  "specs.answer.choice": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/qa/{qa_id}/answer",
+    "status": 200,
+    "body": {
+      "id": "35284135-4ac4-453d-b511-5ed6e9308901",
+      "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+      "question": "Which option should be selected?",
+      "question_type": "choice",
+      "choices": [
+        {
+          "id": "a",
+          "label": "First",
+          "recommended": false,
+          "tradeoff": null
+        },
+        {
+          "id": "b",
+          "label": "Second",
+          "recommended": false,
+          "tradeoff": null
+        }
+      ],
+      "allow_free_text": false,
+      "answer": null,
+      "selected": [
+        "a"
+      ],
+      "asked_by": "local-user",
+      "answered_by": "local-user",
+      "created_at": "2026-11-30T03:43:02",
+      "answered_at": "2026-11-30T03:43:03.142233Z"
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa/35284135-4ac4-453d-b511-5ed6e9308901/answer"
+  },
+  "specs.answer.text": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/qa/{qa_id}/answer",
+    "status": 200,
+    "body": {
+      "id": "722883b9-5719-4cd0-b54b-55644e373cd5",
+      "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+      "question": "What should be done?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": "This text answer is recorded.",
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": "local-user",
+      "created_at": "2026-11-30T03:43:02",
+      "answered_at": "2026-11-30T03:43:03.224684Z"
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa/722883b9-5719-4cd0-b54b-55644e373cd5/answer"
+  },
+  "specs.question.delete_wrong_parent": {
+    "method": "DELETE",
+    "route": "/api/v1/specs/{spec_id}/qa/{qa_id}",
+    "status": 404,
+    "body": {
+      "detail": "Q&A item not found"
+    },
+    "request_path": "/specs/1e239016-4140-4ed0-9f4f-7484522d2414/qa/35284135-4ac4-453d-b511-5ed6e9308901"
+  },
+  "specs.question.delete": {
+    "method": "DELETE",
+    "route": "/api/v1/specs/{spec_id}/qa/{qa_id}",
+    "status": 204,
+    "body": null,
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa/35284135-4ac4-453d-b511-5ed6e9308901"
+  },
+  "specs.question.delete_again": {
+    "method": "DELETE",
+    "route": "/api/v1/specs/{spec_id}/qa/{qa_id}",
+    "status": 404,
+    "body": {
+      "detail": "Q&A item not found"
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa/35284135-4ac4-453d-b511-5ed6e9308901"
+  },
+  "fixture.specs.delete_text": {
+    "method": "DELETE",
+    "route": null,
+    "status": 204,
+    "body": null,
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa/722883b9-5719-4cd0-b54b-55644e373cd5"
+  },
+  "specs.question.empty": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa"
+  },
+  "specs.question.peer_survives": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "73c5eb35-b240-40ec-865a-e4d7aee10f53",
+        "spec_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+        "question": "Which sibling should survive?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:02",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/specs/1e239016-4140-4ed0-9f4f-7484522d2414/qa"
+  },
+  "fixture.specs.main_knowledge": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "82417bd7-e7f3-44e4-9983-0ea201165542",
+      "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+      "title": "spec main Knowledge",
+      "description": null,
+      "content": "Synthetic note for spec main.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 7,
+      "source_kb_id": null,
+      "root_source_kb_id": "82417bd7-e7f3-44e4-9983-0ea201165542",
+      "immediate_parent_kb_id": null,
+      "content_hash": "4dfc59a40325c474baa19b538a6d92b7a42e3369f83c8e4a7230c6e1fb25e70c",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:03.564828Z",
+      "updated_at": "2026-11-30T03:43:03",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/knowledge"
+  },
+  "fixture.specs.peer_knowledge": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "governance_metadata": null,
+      "id": "bb40fdda-2c09-41fc-b664-ab5b80558bc0",
+      "spec_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+      "title": "spec peer Knowledge",
+      "description": null,
+      "content": "Synthetic note for spec peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 2,
+      "source_kb_id": null,
+      "root_source_kb_id": "bb40fdda-2c09-41fc-b664-ab5b80558bc0",
+      "immediate_parent_kb_id": null,
+      "content_hash": "fec26a776385e6f945d87935476534cc9bcb5e6bd4063afefd68d547a692bcdc",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:03.619062Z",
+      "updated_at": "2026-11-30T03:43:03",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/1e239016-4140-4ed0-9f4f-7484522d2414/knowledge"
+  },
+  "specs.knowledge.delete_wrong_parent": {
+    "method": "DELETE",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/specs/1e239016-4140-4ed0-9f4f-7484522d2414/knowledge/82417bd7-e7f3-44e4-9983-0ea201165542"
+  },
+  "specs.knowledge.delete": {
+    "method": "DELETE",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 204,
+    "body": null,
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/knowledge/82417bd7-e7f3-44e4-9983-0ea201165542"
+  },
+  "specs.knowledge.delete_again": {
+    "method": "DELETE",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/knowledge/82417bd7-e7f3-44e4-9983-0ea201165542"
+  },
+  "specs.knowledge.empty": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/knowledge"
+  },
+  "specs.knowledge.absent": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/knowledge/82417bd7-e7f3-44e4-9983-0ea201165542"
+  },
+  "specs.knowledge.peer_detail": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "bb40fdda-2c09-41fc-b664-ab5b80558bc0",
+      "spec_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+      "title": "spec peer Knowledge",
+      "description": null,
+      "content": "Synthetic note for spec peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 2,
+      "source_kb_id": null,
+      "root_source_kb_id": "bb40fdda-2c09-41fc-b664-ab5b80558bc0",
+      "immediate_parent_kb_id": null,
+      "content_hash": "fec26a776385e6f945d87935476534cc9bcb5e6bd4063afefd68d547a692bcdc",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:03.619062",
+      "updated_at": "2026-11-30T03:43:03",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/1e239016-4140-4ed0-9f4f-7484522d2414/knowledge/bb40fdda-2c09-41fc-b664-ab5b80558bc0"
+  },
+  "ideations.title.history.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/history",
+    "status": 200,
+    "body": [
+      {
+        "id": "8db35d6c-0e73-4136-990d-753794dd1f33",
+        "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+        "action": "updated",
+        "actor_type": "user",
+        "actor_id": "local-user",
+        "actor_name": "Owner",
+        "changes": [
+          {
+            "field": "title",
+            "old": "Ideation main",
+            "new": "Revised ideation title"
+          }
+        ],
+        "summary": "Updated: title",
+        "version": 2,
+        "created_at": "2026-11-30T03:42:59"
+      },
+      {
+        "id": "661d16b8-5b5e-48bb-b97f-08bce428aab2",
+        "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+        "action": "created",
+        "actor_type": "user",
+        "actor_id": "local-user",
+        "actor_name": "Owner",
+        "changes": [
+          {
+            "field": "title",
+            "old": null,
+            "new": "Ideation main"
+          },
+          {
+            "field": "status",
+            "old": null,
+            "new": "draft"
+          }
+        ],
+        "summary": "Ideation created: Ideation main",
+        "version": 1,
+        "created_at": "2026-11-30T03:42:59"
+      }
+    ],
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/history"
+  },
+  "ideations.question.empty.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa"
+  },
+  "ideations.question.peer_survives.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "2d7e8922-2bda-4e84-a04d-1be08f9d2fde",
+        "ideation_id": "627582c5-9d0d-465f-b0fc-2654c82c6fd0",
+        "question": "Which sibling should survive?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:00",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/ideations/627582c5-9d0d-465f-b0fc-2654c82c6fd0/qa"
+  },
+  "ideations.knowledge.empty.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/knowledge"
+  },
+  "ideations.knowledge.absent.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/knowledge/dada851c-ee04-48c6-81c3-fd568612d9ba"
+  },
+  "ideations.knowledge.peer_detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "1294c864-4652-44ad-ad34-dc33cfcc1663",
+      "ideation_id": "627582c5-9d0d-465f-b0fc-2654c82c6fd0",
+      "title": "ideation peer Knowledge",
+      "description": null,
+      "content": "Synthetic note for ideation peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 2,
+      "source_kb_id": null,
+      "root_source_kb_id": "1294c864-4652-44ad-ad34-dc33cfcc1663",
+      "immediate_parent_kb_id": null,
+      "content_hash": "122e83c61f58b352a1bf7be86a457f6a923ee9357df809b12f4eaa3c17ed49b8",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:01",
+      "updated_at": "2026-11-30T03:43:01",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/ideations/627582c5-9d0d-465f-b0fc-2654c82c6fd0/knowledge/1294c864-4652-44ad-ad34-dc33cfcc1663"
+  },
+  "refinements.title.history.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/history",
+    "status": 200,
+    "body": [
+      {
+        "id": "af6976ff-bc5c-4cc2-bdb4-92740ed2ecba",
+        "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+        "action": "updated",
+        "actor_type": "user",
+        "actor_id": "local-user",
+        "actor_name": "Owner",
+        "changes": [
+          {
+            "field": "title",
+            "old": "Refinement main",
+            "new": "Revised refinement title"
+          }
+        ],
+        "summary": "Updated: title",
+        "version": 2,
+        "created_at": "2026-11-30T03:43:01"
+      }
+    ],
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/history"
+  },
+  "refinements.question.empty.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa"
+  },
+  "refinements.question.peer_survives.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "5d26f949-6966-4c79-81a1-98349207f7e2",
+        "refinement_id": "c28082d6-69f7-4f88-91fb-32480e1bfed5",
+        "question": "Which sibling should survive?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:01",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/refinements/c28082d6-69f7-4f88-91fb-32480e1bfed5/qa"
+  },
+  "refinements.knowledge.empty.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/knowledge"
+  },
+  "refinements.knowledge.absent.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/knowledge/d211230b-acba-4b80-88da-d2719cf2918d"
+  },
+  "refinements.knowledge.peer_detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "49f1debb-32df-4e0f-8feb-fc85a6d57680",
+      "refinement_id": "c28082d6-69f7-4f88-91fb-32480e1bfed5",
+      "title": "refinement peer Knowledge",
+      "description": null,
+      "content": "Synthetic note for refinement peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 2,
+      "source_kb_id": null,
+      "root_source_kb_id": "49f1debb-32df-4e0f-8feb-fc85a6d57680",
+      "immediate_parent_kb_id": null,
+      "content_hash": "1facfd17b7882ab0311d69cc33ed072d7e58d3add1560f39c22c9ff8ae582a45",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:02",
+      "updated_at": "2026-11-30T03:43:02",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/refinements/c28082d6-69f7-4f88-91fb-32480e1bfed5/knowledge/49f1debb-32df-4e0f-8feb-fc85a6d57680"
+  },
+  "specs.question.empty.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [],
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa"
+  },
+  "specs.question.peer_survives.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/qa",
+    "status": 200,
+    "body": [
+      {
+        "id": "73c5eb35-b240-40ec-865a-e4d7aee10f53",
+        "spec_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+        "question": "Which sibling should survive?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": null,
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": null,
+        "created_at": "2026-11-30T03:43:02",
+        "answered_at": null
+      }
+    ],
+    "request_path": "/specs/1e239016-4140-4ed0-9f4f-7484522d2414/qa"
+  },
+  "specs.knowledge.empty.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge",
+    "status": 200,
+    "body": [],
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/knowledge"
+  },
+  "specs.knowledge.absent.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 404,
+    "body": {
+      "detail": "Knowledge base item not found"
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/knowledge/82417bd7-e7f3-44e4-9983-0ea201165542"
+  },
+  "specs.knowledge.peer_detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "status": 200,
+    "body": {
+      "governance_metadata": null,
+      "id": "bb40fdda-2c09-41fc-b664-ab5b80558bc0",
+      "spec_id": "1e239016-4140-4ed0-9f4f-7484522d2414",
+      "title": "spec peer Knowledge",
+      "description": null,
+      "content": "Synthetic note for spec peer.",
+      "mime_type": "text/plain",
+      "source_type": null,
+      "source_id": null,
+      "source_title": null,
+      "source_version": 2,
+      "source_kb_id": null,
+      "root_source_kb_id": "bb40fdda-2c09-41fc-b664-ab5b80558bc0",
+      "immediate_parent_kb_id": null,
+      "content_hash": "fec26a776385e6f945d87935476534cc9bcb5e6bd4063afefd68d547a692bcdc",
+      "created_by": "local-user",
+      "created_at": "2026-11-30T03:43:03.619062",
+      "updated_at": "2026-11-30T03:43:03",
+      "governance": {
+        "authority": "advisory",
+        "metadata_status": "omitted",
+        "missing_fields": [
+          "governance_metadata"
+        ],
+        "metadata": null
+      }
+    },
+    "request_path": "/specs/1e239016-4140-4ed0-9f4f-7484522d2414/knowledge/bb40fdda-2c09-41fc-b664-ab5b80558bc0"
+  },
+  "disable_self_answering": {
+    "method": "PATCH",
+    "route": null,
+    "status": 200,
+    "body": {
+      "id": "f47318ee-540c-4cd1-8905-1ecfa183fecb",
+      "name": "Stage Q&A fixture",
+      "description": null,
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": false,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T03:42:41",
+      "updated_at": "2026-11-30T03:43:39",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    },
+    "request_path": "/boards/f47318ee-540c-4cd1-8905-1ecfa183fecb"
+  },
+  "ideations.policy_question": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "da1f89bc-dc62-4946-8a04-33743976a32e",
+      "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "question": "Can the original author answer this?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:39",
+      "answered_at": null
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa"
+  },
+  "ideations.policy_answer": {
+    "method": "POST",
+    "route": null,
+    "status": 200,
+    "body": {
+      "id": "da1f89bc-dc62-4946-8a04-33743976a32e",
+      "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+      "question": "Can the original author answer this?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": "Same author and responder.",
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": "local-user",
+      "created_at": "2026-11-30T03:43:39",
+      "answered_at": "2026-11-30T03:43:39.800068Z"
+    },
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa/da1f89bc-dc62-4946-8a04-33743976a32e/answer"
+  },
+  "ideations.policy_read": {
+    "method": "GET",
+    "route": null,
+    "status": 200,
+    "body": [
+      {
+        "id": "da1f89bc-dc62-4946-8a04-33743976a32e",
+        "ideation_id": "ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d",
+        "question": "Can the original author answer this?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": "Same author and responder.",
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": "local-user",
+        "created_at": "2026-11-30T03:43:39",
+        "answered_at": "2026-11-30T03:43:39.800068"
+      }
+    ],
+    "request_path": "/ideations/ce50e4c8-23e1-4795-bee8-7fc3b2b7ed9d/qa"
+  },
+  "refinements.policy_question": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "3dc0ce67-5e3c-4682-be16-588254748c6b",
+      "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+      "question": "Can the original author answer this?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:39",
+      "answered_at": null
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa"
+  },
+  "refinements.policy_answer": {
+    "method": "POST",
+    "route": null,
+    "status": 200,
+    "body": {
+      "id": "3dc0ce67-5e3c-4682-be16-588254748c6b",
+      "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+      "question": "Can the original author answer this?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": "Same author and responder.",
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": "local-user",
+      "created_at": "2026-11-30T03:43:39",
+      "answered_at": "2026-11-30T03:43:40.102485Z"
+    },
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa/3dc0ce67-5e3c-4682-be16-588254748c6b/answer"
+  },
+  "refinements.policy_read": {
+    "method": "GET",
+    "route": null,
+    "status": 200,
+    "body": [
+      {
+        "id": "3dc0ce67-5e3c-4682-be16-588254748c6b",
+        "refinement_id": "cbe2c6af-70d8-4f50-9a2d-03992719c993",
+        "question": "Can the original author answer this?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": "Same author and responder.",
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": "local-user",
+        "created_at": "2026-11-30T03:43:39",
+        "answered_at": "2026-11-30T03:43:40.102485"
+      }
+    ],
+    "request_path": "/refinements/cbe2c6af-70d8-4f50-9a2d-03992719c993/qa"
+  },
+  "specs.policy_question": {
+    "method": "POST",
+    "route": null,
+    "status": 201,
+    "body": {
+      "id": "1fba3e6b-1c05-41e9-8fb2-9540a0112f54",
+      "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+      "question": "Can the original author answer this?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": null,
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": null,
+      "created_at": "2026-11-30T03:43:40",
+      "answered_at": null
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa"
+  },
+  "specs.policy_answer": {
+    "method": "POST",
+    "route": null,
+    "status": 200,
+    "body": {
+      "id": "1fba3e6b-1c05-41e9-8fb2-9540a0112f54",
+      "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+      "question": "Can the original author answer this?",
+      "question_type": "text",
+      "choices": null,
+      "allow_free_text": false,
+      "answer": "Same author and responder.",
+      "selected": null,
+      "asked_by": "local-user",
+      "answered_by": "local-user",
+      "created_at": "2026-11-30T03:43:40",
+      "answered_at": "2026-11-30T03:43:40.386554Z"
+    },
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa/1fba3e6b-1c05-41e9-8fb2-9540a0112f54/answer"
+  },
+  "specs.policy_read": {
+    "method": "GET",
+    "route": null,
+    "status": 200,
+    "body": [
+      {
+        "id": "1fba3e6b-1c05-41e9-8fb2-9540a0112f54",
+        "spec_id": "0420c041-fe9f-4fe1-a938-c5d6e17d3106",
+        "question": "Can the original author answer this?",
+        "question_type": "text",
+        "choices": null,
+        "allow_free_text": false,
+        "answer": "Same author and responder.",
+        "selected": null,
+        "asked_by": "local-user",
+        "answered_by": "local-user",
+        "created_at": "2026-11-30T03:43:40",
+        "answered_at": "2026-11-30T03:43:40.386554"
+      }
+    ],
+    "request_path": "/specs/0420c041-fe9f-4fe1-a938-c5d6e17d3106/qa"
+  }
+}

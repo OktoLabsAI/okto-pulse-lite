@@ -1,0 +1,288 @@
+{
+  "pairs": [
+    {
+      "image": "desktop-about.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-analytics.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-board-settings.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-design-system.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 153473,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.10657847222222222
+    },
+    {
+      "image": "desktop-guidelines.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 248636,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.1726638888888889
+    },
+    {
+      "image": "desktop-header-menu.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 89004,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.06180833333333333
+    },
+    {
+      "image": "desktop-help.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-ideations.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 4,
+      "pixels_total": 1440000,
+      "fraction_changed": 2.777777777777778e-06
+    },
+    {
+      "image": "desktop-knowledge-graph.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-refinements.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-reviewer-policy.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 158571,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.11011875
+    },
+    {
+      "image": "desktop-specs.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-stories.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 109996,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.07638611111111111
+    },
+    {
+      "image": "desktop-tasks.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-about.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-analytics.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-board-settings.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-design-system.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 2636,
+      "pixels_total": 329160,
+      "fraction_changed": 0.008008263458500425
+    },
+    {
+      "image": "mobile-guidelines.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-header-menu.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-help.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-ideations.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-knowledge-graph.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 8043,
+      "pixels_total": 329160,
+      "fraction_changed": 0.02443492526430915
+    },
+    {
+      "image": "mobile-refinements.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 11904,
+      "pixels_total": 329160,
+      "fraction_changed": 0.036164783084214364
+    },
+    {
+      "image": "mobile-reviewer-policy.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 72388,
+      "pixels_total": 329160,
+      "fraction_changed": 0.21991736541499574
+    },
+    {
+      "image": "mobile-specs.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-stories.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-tasks.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    }
+  ],
+  "unpaired_baseline": [
+    "desktop-onboarding.png"
+  ],
+  "scope": "Raw screenshot differences, including data, transient notices and rendering variation."
+}

@@ -1,0 +1,119 @@
+"""Scheduler remains composition-owned; the startup settings facade has no concrete scheduler access."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from repository_checkout_testing import core_source_for
+
+from core.ports.scheduler import (
+    JobSpec,
+    SchedulerJobSnapshot,
+    SchedulerResult,
+)
+
+_SETTINGS_SERVICE = (
+    core_source_for(Path(__file__).resolve().parents[1]) / "services" / "settings_service.py"
+)
+
+
+class _FakeScheduler:
+    """Explicit test SchedulerControl — records the reschedule, no singleton."""
+
+    def __init__(self, *, available: bool = True) -> None:
+        self._available = available
+        self.calls: list[tuple[str, dict]] = []
+
+    def is_available(self) -> bool:
+        return self._available
+
+    async def reschedule_job(self, job_id: str, trigger) -> SchedulerResult:
+        self.calls.append((job_id, dict(trigger)))
+        return SchedulerResult(job_id=job_id, scheduled=True, audit_status="rescheduled")
+
+    async def register_job(self, job_spec: JobSpec, handler) -> SchedulerResult:
+        return SchedulerResult(
+            job_id=job_spec.job_id,
+            scheduled=True,
+            audit_status="rescheduled",
+        )
+
+    async def get_job_snapshot(self, job_id: str) -> SchedulerJobSnapshot:
+        return SchedulerJobSnapshot(job_id=job_id, exists=True)
+
+    async def shutdown(self, wait: bool = False) -> None:  # pragma: no cover - unused
+        ...
+
+
+# --- import / conformance audit ----------------------------------------------
+def test_settings_service_does_not_reach_singleton_or_adapter():
+    src = _SETTINGS_SERVICE.read_text(encoding="utf-8")
+    # No IMPORT of the concrete adapter module and no CONSTRUCTION of the
+    # singleton bridge (a doc-comment may still NAME it to explain the removal).
+    assert "scheduler_control_adapter" not in src
+    assert "SingletonSchedulerControl(" not in src
+    # And never the process-global scheduler singleton directly (conformance).
+    assert "kg.scheduler_singleton" not in src
+
+
+# --- service: port receives the reschedule -----------------------------------
+
+
+# --- service: absent port -> explicit skip, NO singleton ---------------------
+
+
+# --- app: composition preserved on app.state ---------------------------------
+def test_create_app_preserves_composition_on_app_state(monkeypatch):
+    from pulse_lite import app as app_mod
+    from core.composition import RuntimeComposition
+    from core.infra.config import (
+        CoreSettings,
+        configure_settings,
+        get_settings,
+    )
+
+    # This test only asserts composition preservation on app.state. The core
+    # app factory no longer opens a concrete database; it only verifies that an
+    # edition-owned relational runtime was configured before default lifespan.
+    runtime_checks: list[str] = []
+    monkeypatch.setattr(
+        app_mod,
+        "is_database_runtime_configured",
+        lambda: runtime_checks.append("is_database_runtime_configured") or True,
+    )
+
+    class _Auth:
+        async def get_current_user(self, *a, **k):  # pragma: no cover - unused
+            return None
+
+    class _Storage:
+        async def save(self, *a, **k):  # pragma: no cover - unused
+            return ""
+
+        async def load(self, *a, **k):  # pragma: no cover - unused
+            return b""
+
+        async def delete(self, *a, **k):  # pragma: no cover - unused
+            return False
+
+    composition = RuntimeComposition(
+        settings_provider=object(),
+        auth_provider=object(),
+        storage_provider=object(),
+        event_bus=object(),
+        uow_factory=object(),
+        scheduler_control=_FakeScheduler(),
+    )
+    original_settings = get_settings()
+    try:
+        app = app_mod.create_app(
+            settings=CoreSettings(),
+            auth_provider=_Auth(),
+            storage_provider=_Storage(),
+            composition=composition,
+        )
+    finally:
+        configure_settings(original_settings)
+    assert runtime_checks == ["is_database_runtime_configured"]
+    assert app.state.runtime_composition is composition
+    assert app.state.runtime_composition.scheduler_control is composition.scheduler_control

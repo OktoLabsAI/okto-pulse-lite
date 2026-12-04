@@ -1,0 +1,66 @@
+"""Canonical test-scenario type vocabulary.
+
+API, MCP and stored projections share :data:`ScenarioType`. The runtime
+tuple and static type keep transport and service validation aligned.
+"""
+
+from __future__ import annotations
+
+from typing import Literal, TypeAlias, get_args
+
+
+ScenarioType: TypeAlias = Literal[
+    "unit",
+    "integration",
+    "e2e",
+    "manual",
+    "negative",
+]
+
+VALID_SCENARIO_TYPES: tuple[str, ...] = get_args(ScenarioType)
+DEFAULT_SCENARIO_TYPE: ScenarioType = "integration"
+VerificationMethod: TypeAlias = Literal[
+    "automated_test", "static_analysis", "inspection", "demonstration"
+]
+VALID_VERIFICATION_METHODS: tuple[str, ...] = get_args(VerificationMethod)
+# Every admitted method still requires the concrete edition capability and an
+# authenticated result. Declaring an enum alone cannot grant credit.
+ADMITTED_VERIFICATION_METHODS = frozenset(VALID_VERIFICATION_METHODS)
+
+
+class ScenarioIdentityConflict(ValueError):
+    """A Spec write would reuse a Board-scoped test scenario identity."""
+
+    code = "test_scenario_identity_conflict"
+    public_message = "Test scenario IDs must be unique within a Board."
+
+    def __init__(self, detail: str) -> None:
+        super().__init__(f"{self.code}: {detail}")
+
+
+def validate_verification_method(value: object) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str) or value not in VALID_VERIFICATION_METHODS:
+        raise ValueError("verification_method_invalid")
+    return value
+
+
+SCENARIO_TYPE_DESCRIPTION = (
+    "Scenario kind: unit, integration, e2e, manual, or negative. "
+    "Use negative for invalid, forbidden, or denial paths that the product "
+    "is expected to reject."
+)
+
+
+__all__ = [
+    "DEFAULT_SCENARIO_TYPE",
+    "SCENARIO_TYPE_DESCRIPTION",
+    "ScenarioIdentityConflict",
+    "ScenarioType",
+    "VALID_SCENARIO_TYPES",
+    "VerificationMethod",
+    "VALID_VERIFICATION_METHODS",
+    "ADMITTED_VERIFICATION_METHODS",
+    "validate_verification_method",
+]

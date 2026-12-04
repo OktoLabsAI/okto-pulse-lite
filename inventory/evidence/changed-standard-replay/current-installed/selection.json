@@ -1,0 +1,15 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel": {
+    "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/qa-r5-file-delta-1796067833145/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e"
+  },
+  "fixture_sha256": "246ce89cbf552ca7ce5875d468b344a52de32e960128ad7894013c596f4e1e86",
+  "test_blobs": {
+    "tests/test_installed_delivery_browser.py": "0bbf604921ac51366f9da240778dc3c54dff2a26",
+    "frontend/playwright.installed-delivery.config.ts": "5f9f72388ddf51d430dbf6eeedc89293879a6663",
+    "frontend/tests/e2e/installed-delivery.spec.ts": "6fd0ec9dd431b01fd2cfc865cf47360a315440f8"
+  },
+  "original_stores_used": false,
+  "node": "tests/test_installed_delivery_browser.py::test_installed_spa_preserves_native_partial_delivery"
+}

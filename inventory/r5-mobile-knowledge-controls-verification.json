@@ -1,0 +1,1638 @@
+{
+  "scope": "Installed responsive Knowledge Graph controls, empty guidance and native Sigma renderer interactions.",
+  "desktop_capture_review": "Both light pairs match pixel for pixel. In both dark pairs the changed pixels are within the controls sidebar. The Lite capture shows zero-count badges for node types.",
+  "authority": [
+    "K01",
+    "K09",
+    "A59",
+    "A60",
+    "A62"
+  ],
+  "previous_candidate": "456e85135b56758323afe2d8906ae72d232bb81f",
+  "previous_source_blobs_equal_to_community_tag": {
+    "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": "793d4078aeeb960d1efcbbabadb59657b5ab7590",
+    "frontend/src/components/knowledge/EmptyState.tsx": "47b63544b7aebe077e437a5656fe22e7b5daf055"
+  },
+  "initial_paired_screenshot_scope": "inventory/r5-dark-theme-pair-verification.json",
+  "product_commit": "94e25810680247ca6ab0996104ef10944568efd1",
+  "compiled_package": {
+    "sources": {
+      "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": "24186960e4c68a4a40747d204d89fbb2e171d01d",
+      "frontend/tests/e2e/graph-empty-states.spec.ts": "c1a79e6eed0b5e29ee9e3faba7a70ea3e02ec597",
+      "frontend/tests/e2e/graph-layout.spec.ts": "1b69336d2781a9ac6d1a66d3350218a83e5e1bea",
+      "frontend/src/components/knowledge/EmptyState.tsx": "646ee376606e1e4ec29ac55e392db9f4e7eabfc0"
+    },
+    "embedded_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b",
+    "previous_embedded_git_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9",
+    "baseline_embedded_git_tree": "9a27b6a312f24c0a3ffef46d53f9eeae016478b3",
+    "baseline_tag_replacements": {
+      "assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
+        "path": "assets/architectureDiagram-3BPJPVTR-CU-ErilD.js",
+        "git_blob": "4ba5796a32c214d9d571ca0618f80e508d458d46",
+        "sha256": "59e550d2c6b071757cedf2d06c970c79ba13123b1f549db6f8f1a0755c207b70"
+      },
+      "assets/chunk-727SXJPM-rwA_xPQy.js": {
+        "path": "assets/chunk-727SXJPM-D7HIWXm4.js",
+        "git_blob": "863e81e599774d7ddb812d78cbe19f3ebcf31036",
+        "sha256": "0c03f28e66aa19b10f7a0fac29c0e90c221dfcddd9333313e91d4fd3157345fd"
+      },
+      "assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
+        "path": "assets/chunk-AQP2D5EJ-C9rReW7b.js",
+        "git_blob": "d0e950dc3f2ef8df9b9607c70c9d933c759e8b44",
+        "sha256": "f3d6bde87c82e364b2a731be3074648f56e20b07ef9eb5d2313561c45a475b20"
+      },
+      "assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
+        "path": "assets/classDiagram-4FO5ZUOK-Boid_brr.js",
+        "git_blob": "133c8b9de53a0715923c0833a015a187f886c0d8",
+        "sha256": "a958b1efbf828290f336e74efbbd2eb4110ee78150cdd1e5c97fe62776b9bd9b"
+      },
+      "assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
+        "path": "assets/classDiagram-v2-Q7XG4LA2-Boid_brr.js",
+        "git_blob": "133c8b9de53a0715923c0833a015a187f886c0d8",
+        "sha256": "a958b1efbf828290f336e74efbbd2eb4110ee78150cdd1e5c97fe62776b9bd9b"
+      },
+      "assets/dagre-BM42HDAG-zfBc0CPQ.js": {
+        "path": "assets/dagre-BM42HDAG-BQ7C7WuG.js",
+        "git_blob": "0878e745ac7de863fca7a5489f7d6a27de9fc908",
+        "sha256": "3f9d30939c6650e301ea26fae3ca9e873c8f64c2e956a68ff5462801921cef74"
+      },
+      "assets/diagram-2AECGRRQ-B7pSu2uE.js": {
+        "path": "assets/diagram-2AECGRRQ-BAItmpnF.js",
+        "git_blob": "2f7e3635237b245c69b8908f3268b7e6536e984e",
+        "sha256": "3aa332ffe0ef5d33d0f2907e6a3534e75c854e41beee472ba2f7d4df0473d51f"
+      },
+      "assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
+        "path": "assets/diagram-5GNKFQAL-yBE6E9ge.js",
+        "git_blob": "4d3094a78d4332bef48bdf3ee540892431c41104",
+        "sha256": "1716e88be6bab0c569993b3e0a0b6bdb6309c5fb1c0b1d92c4f10fd5b53d45cf"
+      },
+      "assets/diagram-LMA3HP47-DKEbqzxF.js": {
+        "path": "assets/diagram-LMA3HP47-QWRMrS3Y.js",
+        "git_blob": "48158238291357b008cbd1ad4e14c3001a99b865",
+        "sha256": "9b4a4bd6222593de1c592789c2a622bc23174442d692d099dc6a1168149bf239"
+      },
+      "assets/diagram-OG6HWLK6-CmRWw41p.js": {
+        "path": "assets/diagram-OG6HWLK6-BsyvVehD.js",
+        "git_blob": "91b1fb2ee693400664a53e9b97d572da53069192",
+        "sha256": "198324a95df6bcf31f82c160e52fccbe55b7bac80e8087e216b324cd6d5f7765"
+      },
+      "assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
+        "path": "assets/erDiagram-TEJ5UH35-CNLL-6GM.js",
+        "git_blob": "e4aa4d8ff3801a78debfc326ee63574a7b7e057e",
+        "sha256": "c388c55a47af55b7c25bdfd83c7689a18a58a6a57c63e4b4233da06d2bc4b635"
+      },
+      "assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
+        "path": "assets/flowDiagram-I6XJVG4X-B8T96LpW.js",
+        "git_blob": "70b36735dcc6f6cd6e3c1505e3f447bdf3ac7fdf",
+        "sha256": "726ccbc7c3a2aae6e4498aee18b8d5d34a283e5306e462933ca6f5d1e997640b"
+      },
+      "assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
+        "path": "assets/ganttDiagram-6RSMTGT7-BcnKcEEO.js",
+        "git_blob": "aa32ca27c8056626ea99ce7a44109e80f9451b4d",
+        "sha256": "4cde9ea2f62cb58c120a07c7c1d7c987817ee1d2d1cbe5d0497b7b8cd715659a"
+      },
+      "assets/index-ChlOiHX9.css": {
+        "path": "assets/index-DeVqBc2b.css",
+        "git_blob": "d21f5104ff7081d65916d1f7d85dc30bb5e577eb",
+        "sha256": "ddd425392641295fca2aea50b3cf6c29853699d9c6a91ed8d06559bfa9507c57"
+      },
+      "assets/index-gtAlzE4A.js": {
+        "path": "assets/index-BQKlWtTz.js",
+        "git_blob": "1f31fb082a5d9109a209700e367761d8b8df3fcd",
+        "sha256": "729523836d9d6457334e81baf18b0b9034c2c9fa083640b89fd7248fe5fb384c"
+      },
+      "assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
+        "path": "assets/infoDiagram-5YYISTIA-CYUPDQWd.js",
+        "git_blob": "e00333708b6930920df4746987ac7951a78a077f",
+        "sha256": "32ded52d696ba223aeaea3f71a070cfd816054d357257533f027c5ae9f1ffa16"
+      },
+      "assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
+        "path": "assets/ishikawaDiagram-YF4QCWOH-BQ_iUYMb.js",
+        "git_blob": "004974989765cfbd1c12b888292b96e95b202924",
+        "sha256": "4bfee2bdadb07256587b40b3fc0e6b57cc345e3f54308a6e1a108934fb78d5f7"
+      },
+      "assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": {
+        "path": "assets/kanban-definition-UN3LZRKU-CeGK9Nu1.js",
+        "git_blob": "4f98bb3b44ebf4813eb5b9dbe16d88e82c5f1498",
+        "sha256": "4dc99533f1b92ba988e8b762e13cd2b49307ea07535a64f7660d5d1a9f3548d8"
+      },
+      "assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": {
+        "path": "assets/mindmap-definition-RKZ34NQL-C4_6xwYH.js",
+        "git_blob": "2dd73f6de045f05339ca9f1c58147c619ae2adcf",
+        "sha256": "7c596898fcf35675709c9565eddc36e035e2f99eb03625e99593dd4cf87c5798"
+      },
+      "assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
+        "path": "assets/pieDiagram-4H26LBE5-CLCs8Ewe.js",
+        "git_blob": "004a60d21d5e105b10e1219fda2bd33861dfb2cc",
+        "sha256": "656042d929bbe327e3a916eb9fed7e183d72bb293e98eeb9f30e91b5aa51dc11"
+      },
+      "assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
+        "path": "assets/quadrantDiagram-W4KKPZXB-BZIzLf6V.js",
+        "git_blob": "5df0bc690827c78e42e7f980638849c556f3b31a",
+        "sha256": "ca2fd75495f18adafec1d490a6fb8cd7b5ce00001f8046a92f9fa7d536ae87e7"
+      },
+      "assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
+        "path": "assets/requirementDiagram-4Y6WPE33-BQjKl8WI.js",
+        "git_blob": "9264784f03ddb12ae7bdd7c78520e07af9f568c2",
+        "sha256": "b8d11b54ab54b526973b5db17fb38ebd932f56628dfa5c673d9187bbee8a6736"
+      },
+      "assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
+        "path": "assets/sankeyDiagram-5OEKKPKP-BdJ0WWUQ.js",
+        "git_blob": "8abde81bc366ee904912eb4d180df9aa89fce652",
+        "sha256": "778e29658627faa9f87e16af829696a0ec4fd39c5dffb105d891cd611a83d244"
+      },
+      "assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
+        "path": "assets/sequenceDiagram-3UESZ5HK-BG7vd_c8.js",
+        "git_blob": "e708c991cb35d749fb131dcf749f74690c06fd9e",
+        "sha256": "9c161f310d4425cb5939691b2439800ec811dd5663601275242e01336da1b603"
+      },
+      "assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
+        "path": "assets/stateDiagram-AJRCARHV-bhqJOnQ7.js",
+        "git_blob": "f5b38d1f401d9b9bfb5dc9d1e0c8a501e3400510",
+        "sha256": "88342dbc0deadf7677bbbd27c44ab472bf317d7de0a07a8f71efae900adbb633"
+      },
+      "assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
+        "path": "assets/stateDiagram-v2-BHNVJYJU-P6lubOnx.js",
+        "git_blob": "748bbb33ddcf40b3cc35a520dd7c35ee0daeb864",
+        "sha256": "04080a23c5ce523fed4872e13c3384d3715d6a8c3747960508fd36f00148a5f2"
+      },
+      "assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
+        "path": "assets/timeline-definition-PNZ67QCA-Cyjd7x7E.js",
+        "git_blob": "821084476f18157ef33b81a66457360601d3642c",
+        "sha256": "02d2a26975f1ebec6e7e5be4ecec6f825fa4196d79abcd0aedea0ab10fd99166"
+      },
+      "assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
+        "path": "assets/vennDiagram-CIIHVFJN-B39A9nZG.js",
+        "git_blob": "b8d616faf936b386d8323d6b52fe1496cab86bcb",
+        "sha256": "15882ba556a40e4f40df126dc91bf43d30e2c728768950e85c1b5f1ab43e3dc9"
+      },
+      "assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
+        "path": "assets/wardleyDiagram-YWT4CUSO-NLzpbwDc.js",
+        "git_blob": "73acfe3e391f28e55f41eb85afcd2cdda8f70a8b",
+        "sha256": "d2185db7f60086406bf1723a43bf94bd6b3f6b1b26959a5eae97acf5fc1f8d53"
+      },
+      "assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
+        "path": "assets/xychartDiagram-2RQKCTM6-DpRsSPie.js",
+        "git_blob": "24f674dced8c4cda79e083e49957c8b6048bb0fd",
+        "sha256": "7a202c86de562e566b8f65b2a78fa84b52a80998ad61725d1f8e2d439c988690"
+      }
+    },
+    "prior_wheel_replacements": {
+      "assets/architectureDiagram-3BPJPVTR-cT-7OuA-.js": {
+        "path": "assets/architectureDiagram-3BPJPVTR-CU-ErilD.js",
+        "git_blob": "4ba5796a32c214d9d571ca0618f80e508d458d46",
+        "sha256": "59e550d2c6b071757cedf2d06c970c79ba13123b1f549db6f8f1a0755c207b70"
+      },
+      "assets/chunk-727SXJPM-C0dvNITw.js": {
+        "path": "assets/chunk-727SXJPM-D7HIWXm4.js",
+        "git_blob": "863e81e599774d7ddb812d78cbe19f3ebcf31036",
+        "sha256": "0c03f28e66aa19b10f7a0fac29c0e90c221dfcddd9333313e91d4fd3157345fd"
+      },
+      "assets/chunk-AQP2D5EJ-CmNH3K3e.js": {
+        "path": "assets/chunk-AQP2D5EJ-C9rReW7b.js",
+        "git_blob": "d0e950dc3f2ef8df9b9607c70c9d933c759e8b44",
+        "sha256": "f3d6bde87c82e364b2a731be3074648f56e20b07ef9eb5d2313561c45a475b20"
+      },
+      "assets/classDiagram-4FO5ZUOK-B57pDkVu.js": {
+        "path": "assets/classDiagram-4FO5ZUOK-Boid_brr.js",
+        "git_blob": "133c8b9de53a0715923c0833a015a187f886c0d8",
+        "sha256": "a958b1efbf828290f336e74efbbd2eb4110ee78150cdd1e5c97fe62776b9bd9b"
+      },
+      "assets/classDiagram-v2-Q7XG4LA2-B57pDkVu.js": {
+        "path": "assets/classDiagram-v2-Q7XG4LA2-Boid_brr.js",
+        "git_blob": "133c8b9de53a0715923c0833a015a187f886c0d8",
+        "sha256": "a958b1efbf828290f336e74efbbd2eb4110ee78150cdd1e5c97fe62776b9bd9b"
+      },
+      "assets/dagre-BM42HDAG-B27lZm6H.js": {
+        "path": "assets/dagre-BM42HDAG-BQ7C7WuG.js",
+        "git_blob": "0878e745ac7de863fca7a5489f7d6a27de9fc908",
+        "sha256": "3f9d30939c6650e301ea26fae3ca9e873c8f64c2e956a68ff5462801921cef74"
+      },
+      "assets/diagram-2AECGRRQ-DKbVB5Pj.js": {
+        "path": "assets/diagram-2AECGRRQ-BAItmpnF.js",
+        "git_blob": "2f7e3635237b245c69b8908f3268b7e6536e984e",
+        "sha256": "3aa332ffe0ef5d33d0f2907e6a3534e75c854e41beee472ba2f7d4df0473d51f"
+      },
+      "assets/diagram-5GNKFQAL-DPcEF6l0.js": {
+        "path": "assets/diagram-5GNKFQAL-yBE6E9ge.js",
+        "git_blob": "4d3094a78d4332bef48bdf3ee540892431c41104",
+        "sha256": "1716e88be6bab0c569993b3e0a0b6bdb6309c5fb1c0b1d92c4f10fd5b53d45cf"
+      },
+      "assets/diagram-LMA3HP47-DYJAIarT.js": {
+        "path": "assets/diagram-LMA3HP47-QWRMrS3Y.js",
+        "git_blob": "48158238291357b008cbd1ad4e14c3001a99b865",
+        "sha256": "9b4a4bd6222593de1c592789c2a622bc23174442d692d099dc6a1168149bf239"
+      },
+      "assets/diagram-OG6HWLK6-D3Lgg_wU.js": {
+        "path": "assets/diagram-OG6HWLK6-BsyvVehD.js",
+        "git_blob": "91b1fb2ee693400664a53e9b97d572da53069192",
+        "sha256": "198324a95df6bcf31f82c160e52fccbe55b7bac80e8087e216b324cd6d5f7765"
+      },
+      "assets/erDiagram-TEJ5UH35-ccYvzh-q.js": {
+        "path": "assets/erDiagram-TEJ5UH35-CNLL-6GM.js",
+        "git_blob": "e4aa4d8ff3801a78debfc326ee63574a7b7e057e",
+        "sha256": "c388c55a47af55b7c25bdfd83c7689a18a58a6a57c63e4b4233da06d2bc4b635"
+      },
+      "assets/flowDiagram-I6XJVG4X-BFgtGhhZ.js": {
+        "path": "assets/flowDiagram-I6XJVG4X-B8T96LpW.js",
+        "git_blob": "70b36735dcc6f6cd6e3c1505e3f447bdf3ac7fdf",
+        "sha256": "726ccbc7c3a2aae6e4498aee18b8d5d34a283e5306e462933ca6f5d1e997640b"
+      },
+      "assets/ganttDiagram-6RSMTGT7-DZux4bdN.js": {
+        "path": "assets/ganttDiagram-6RSMTGT7-BcnKcEEO.js",
+        "git_blob": "aa32ca27c8056626ea99ce7a44109e80f9451b4d",
+        "sha256": "4cde9ea2f62cb58c120a07c7c1d7c987817ee1d2d1cbe5d0497b7b8cd715659a"
+      },
+      "assets/index-DrzXB-f4.js": {
+        "path": "assets/index-BQKlWtTz.js",
+        "git_blob": "1f31fb082a5d9109a209700e367761d8b8df3fcd",
+        "sha256": "729523836d9d6457334e81baf18b0b9034c2c9fa083640b89fd7248fe5fb384c"
+      },
+      "assets/index-DsLA6JOo.css": {
+        "path": "assets/index-DeVqBc2b.css",
+        "git_blob": "d21f5104ff7081d65916d1f7d85dc30bb5e577eb",
+        "sha256": "ddd425392641295fca2aea50b3cf6c29853699d9c6a91ed8d06559bfa9507c57"
+      },
+      "assets/infoDiagram-5YYISTIA-D57MoVVW.js": {
+        "path": "assets/infoDiagram-5YYISTIA-CYUPDQWd.js",
+        "git_blob": "e00333708b6930920df4746987ac7951a78a077f",
+        "sha256": "32ded52d696ba223aeaea3f71a070cfd816054d357257533f027c5ae9f1ffa16"
+      },
+      "assets/ishikawaDiagram-YF4QCWOH-CSbk8TQc.js": {
+        "path": "assets/ishikawaDiagram-YF4QCWOH-BQ_iUYMb.js",
+        "git_blob": "004974989765cfbd1c12b888292b96e95b202924",
+        "sha256": "4bfee2bdadb07256587b40b3fc0e6b57cc345e3f54308a6e1a108934fb78d5f7"
+      },
+      "assets/kanban-definition-UN3LZRKU-BaD6y4kg.js": {
+        "path": "assets/kanban-definition-UN3LZRKU-CeGK9Nu1.js",
+        "git_blob": "4f98bb3b44ebf4813eb5b9dbe16d88e82c5f1498",
+        "sha256": "4dc99533f1b92ba988e8b762e13cd2b49307ea07535a64f7660d5d1a9f3548d8"
+      },
+      "assets/mindmap-definition-RKZ34NQL-CVHmZPib.js": {
+        "path": "assets/mindmap-definition-RKZ34NQL-C4_6xwYH.js",
+        "git_blob": "2dd73f6de045f05339ca9f1c58147c619ae2adcf",
+        "sha256": "7c596898fcf35675709c9565eddc36e035e2f99eb03625e99593dd4cf87c5798"
+      },
+      "assets/pieDiagram-4H26LBE5-B1aBz8Vk.js": {
+        "path": "assets/pieDiagram-4H26LBE5-CLCs8Ewe.js",
+        "git_blob": "004a60d21d5e105b10e1219fda2bd33861dfb2cc",
+        "sha256": "656042d929bbe327e3a916eb9fed7e183d72bb293e98eeb9f30e91b5aa51dc11"
+      },
+      "assets/quadrantDiagram-W4KKPZXB-DLUtNhmK.js": {
+        "path": "assets/quadrantDiagram-W4KKPZXB-BZIzLf6V.js",
+        "git_blob": "5df0bc690827c78e42e7f980638849c556f3b31a",
+        "sha256": "ca2fd75495f18adafec1d490a6fb8cd7b5ce00001f8046a92f9fa7d536ae87e7"
+      },
+      "assets/requirementDiagram-4Y6WPE33-BQOBK2nc.js": {
+        "path": "assets/requirementDiagram-4Y6WPE33-BQjKl8WI.js",
+        "git_blob": "9264784f03ddb12ae7bdd7c78520e07af9f568c2",
+        "sha256": "b8d11b54ab54b526973b5db17fb38ebd932f56628dfa5c673d9187bbee8a6736"
+      },
+      "assets/sankeyDiagram-5OEKKPKP-DWCg7oGO.js": {
+        "path": "assets/sankeyDiagram-5OEKKPKP-BdJ0WWUQ.js",
+        "git_blob": "8abde81bc366ee904912eb4d180df9aa89fce652",
+        "sha256": "778e29658627faa9f87e16af829696a0ec4fd39c5dffb105d891cd611a83d244"
+      },
+      "assets/sequenceDiagram-3UESZ5HK-CbMk7-js.js": {
+        "path": "assets/sequenceDiagram-3UESZ5HK-BG7vd_c8.js",
+        "git_blob": "e708c991cb35d749fb131dcf749f74690c06fd9e",
+        "sha256": "9c161f310d4425cb5939691b2439800ec811dd5663601275242e01336da1b603"
+      },
+      "assets/stateDiagram-AJRCARHV-BQpXps9v.js": {
+        "path": "assets/stateDiagram-AJRCARHV-bhqJOnQ7.js",
+        "git_blob": "f5b38d1f401d9b9bfb5dc9d1e0c8a501e3400510",
+        "sha256": "88342dbc0deadf7677bbbd27c44ab472bf317d7de0a07a8f71efae900adbb633"
+      },
+      "assets/stateDiagram-v2-BHNVJYJU-BXr7bjYG.js": {
+        "path": "assets/stateDiagram-v2-BHNVJYJU-P6lubOnx.js",
+        "git_blob": "748bbb33ddcf40b3cc35a520dd7c35ee0daeb864",
+        "sha256": "04080a23c5ce523fed4872e13c3384d3715d6a8c3747960508fd36f00148a5f2"
+      },
+      "assets/timeline-definition-PNZ67QCA-BrWaKJuv.js": {
+        "path": "assets/timeline-definition-PNZ67QCA-Cyjd7x7E.js",
+        "git_blob": "821084476f18157ef33b81a66457360601d3642c",
+        "sha256": "02d2a26975f1ebec6e7e5be4ecec6f825fa4196d79abcd0aedea0ab10fd99166"
+      },
+      "assets/vennDiagram-CIIHVFJN-xYmSzY5a.js": {
+        "path": "assets/vennDiagram-CIIHVFJN-B39A9nZG.js",
+        "git_blob": "b8d616faf936b386d8323d6b52fe1496cab86bcb",
+        "sha256": "15882ba556a40e4f40df126dc91bf43d30e2c728768950e85c1b5f1ab43e3dc9"
+      },
+      "assets/wardleyDiagram-YWT4CUSO-Bl5bH58o.js": {
+        "path": "assets/wardleyDiagram-YWT4CUSO-NLzpbwDc.js",
+        "git_blob": "73acfe3e391f28e55f41eb85afcd2cdda8f70a8b",
+        "sha256": "d2185db7f60086406bf1723a43bf94bd6b3f6b1b26959a5eae97acf5fc1f8d53"
+      },
+      "assets/xychartDiagram-2RQKCTM6-6XAc-aW3.js": {
+        "path": "assets/xychartDiagram-2RQKCTM6-DpRsSPie.js",
+        "git_blob": "24f674dced8c4cda79e083e49957c8b6048bb0fd",
+        "sha256": "7a202c86de562e566b8f65b2a78fa84b52a80998ad61725d1f8e2d439c988690"
+      }
+    },
+    "bundle_member_count": 80,
+    "non_frontend_wheel_members_match_previous": true,
+    "installed_package": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "659112f3d9a4a2342d1eb20eb7f85604e9c7c9b0cb67e1f39e208dfcc6835817",
+      "wheel_sha256": "61dfa6015bbc9d3bcfeffabec734f98afb283ca4abcba063aa44946f6fbb2f1c",
+      "installed_member_count": 1486
+    },
+    "previous_wheel_sha256": "63093aa1015b5be87dd4af8b750328582d4ae8304652d1afa8ba3d14c31fd7ee",
+    "edge_logo_bytes_preserved": true,
+    "review_bindings": {
+      "files:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
+        "candidate_blob": null,
+        "candidate_mode": null,
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/index.html": {
+        "candidate_blob": "a7e47b9fcc72c3edbb512af376649797d62fdb1b",
+        "candidate_mode": "100644",
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      },
+      "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json": {
+        "candidate_blob": "959495613da5693a90c4c848e67eb102de01fb47",
+        "candidate_mode": "100644",
+        "generated_dist_git_tree": "9ef53caf34512f64e5d71619821f78da3b10454b"
+      }
+    }
+  },
+  "browser": {
+    "tests": {
+      "previous": {
+        "cases": [
+          "installed mobile graph controls leave the empty state reachable in light mode",
+          "installed mobile graph controls leave the empty state reachable in dark mode"
+        ],
+        "expected_clipping_failures": 2,
+        "passed": 0,
+        "junit_sha256": "dbe3d8835b408ec6e82c6893c014424f41df9e8036f16724ba3c9f3e3a7d7950",
+        "log_sha256": "39120bc68ec5687269ccaac4124a07cd8cac53e1f71bcc6027382b9d82bde55c"
+      },
+      "candidate": {
+        "cases": [
+          "installed mobile graph controls leave the empty state reachable in light mode",
+          "installed mobile graph controls leave the empty state reachable in dark mode"
+        ],
+        "expected_clipping_failures": 0,
+        "passed": 2,
+        "junit_sha256": "b6aece5156b6d1153a29d4f336ed36afc8a243f992162c70ee0e8ae14b6a93bc",
+        "log_sha256": "b0908ef534681ffb1cd87bb5f4fdd230a6a87f95e46a5644e4a923e305fc92ab"
+      },
+      "sigma_fixture": {
+        "passed": 2,
+        "cases": [
+          "KG canvas renders a non-grid, force-directed layout (AC-1)",
+          "installed narrow Sigma canvas stays usable with controls and node details"
+        ],
+        "junit_sha256": "ea28fb85d7cc4686bc372851580c4e2ba68a2c2cea0b9bfe9acdd0950315b967",
+        "log_sha256": "c651c33dd56c15ac86870ae3016f54e54f443a00ba1fa039afd736f132101179"
+      }
+    },
+    "pixels": {
+      "light": {
+        "1440": {
+          "dimensions": [
+            1440,
+            1000
+          ],
+          "changed_pixels": 0,
+          "difference_bounds": null,
+          "identical_control_geometry": true
+        },
+        "768": {
+          "dimensions": [
+            768,
+            900
+          ],
+          "changed_pixels": 0,
+          "difference_bounds": null,
+          "identical_control_geometry": true
+        }
+      },
+      "dark": {
+        "1440": {
+          "dimensions": [
+            1440,
+            1000
+          ],
+          "changed_pixels": 10589,
+          "difference_bounds": [
+            16,
+            574,
+            240,
+            766
+          ],
+          "identical_control_geometry": true
+        },
+        "768": {
+          "dimensions": [
+            768,
+            900
+          ],
+          "changed_pixels": 10621,
+          "difference_bounds": [
+            16,
+            283,
+            240,
+            766
+          ],
+          "identical_control_geometry": true
+        }
+      }
+    },
+    "geometry": {
+      "light": {
+        "previous": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 724.625,
+                "y": 493.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 626.5,
+                "y": 529.5,
+                "width": 448,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 774.21875,
+                "y": 601.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 1294.28125,
+                "y": 67,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 1396,
+                "y": 68,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 225,
+                "y": 63,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 768,
+            "height": 900,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 388.625,
+                "y": 443.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 293,
+                "y": 479.5,
+                "width": 443,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 438.21875,
+                "y": 551.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 622.28125,
+                "y": 67,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 724,
+                "y": 68,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 225,
+                "y": 63,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 293,
+                "y": 320.5,
+                "width": 104.609375,
+                "height": 84,
+                "fits": false
+              },
+              "guidance": {
+                "x": 293,
+                "y": 412.5,
+                "width": 104.609375,
+                "height": 192,
+                "fits": false
+              },
+              "learn": {
+                "x": 293,
+                "y": 628.5,
+                "width": 104.609375,
+                "height": 56,
+                "fits": false
+              },
+              "refresh": {
+                "x": 283.890625,
+                "y": 97,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 385.609375,
+                "y": 98,
+                "width": 32,
+                "height": 32,
+                "fits": false
+              },
+              "toggle": {
+                "x": 225,
+                "y": 93,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 293,
+                "y": 258.5,
+                "width": 104.609375,
+                "height": 84,
+                "fits": false
+              },
+              "guidance": {
+                "x": 293,
+                "y": 350.5,
+                "width": 104.609375,
+                "height": 192,
+                "fits": false
+              },
+              "learn": {
+                "x": 293,
+                "y": 566.5,
+                "width": 104.609375,
+                "height": 56,
+                "fits": false
+              },
+              "refresh": {
+                "x": 283.890625,
+                "y": 97,
+                "width": 93.71875,
+                "height": 34,
+                "fits": false
+              },
+              "help": {
+                "x": 385.609375,
+                "y": 98,
+                "width": 32,
+                "height": 32,
+                "fits": false
+              },
+              "toggle": {
+                "x": 225,
+                "y": 93,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "collapsed": true,
+            "controls": {
+              "heading": {
+                "x": 61,
+                "y": 342.5,
+                "width": 227,
+                "height": 56,
+                "fits": true
+              },
+              "guidance": {
+                "x": 61,
+                "y": 406.5,
+                "width": 227,
+                "height": 72,
+                "fits": true
+              },
+              "learn": {
+                "x": 98.21875,
+                "y": 502.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 174.28125,
+                "y": 97,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 276,
+                "y": 98,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 1,
+                "y": 85,
+                "width": 28,
+                "height": 635,
+                "fits": true
+              }
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 724.625,
+                "y": 493.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 626.5,
+                "y": 529.5,
+                "width": 448,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 774.21875,
+                "y": 601.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 1294.28125,
+                "y": 67,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 1396,
+                "y": 68,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 225,
+                "y": 63,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 768,
+            "height": 900,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 388.625,
+                "y": 443.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 293,
+                "y": 479.5,
+                "width": 443,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 438.21875,
+                "y": 551.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 622.28125,
+                "y": 67,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 724,
+                "y": 68,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 225,
+                "y": 63,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 69.125,
+                "y": 574.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 16,
+                "y": 610.5,
+                "width": 358,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 118.71875,
+                "y": 682.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 244.28125,
+                "y": 353,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 346,
+                "y": 354,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 360,
+                "y": 93,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 34.125,
+                "y": 499.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 16,
+                "y": 535.5,
+                "width": 288,
+                "height": 72,
+                "fits": true
+              },
+              "learn": {
+                "x": 83.71875,
+                "y": 631.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 174.28125,
+                "y": 351,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 276,
+                "y": 352,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 290,
+                "y": 93,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "collapsed": true,
+            "controls": {
+              "heading": {
+                "x": 34.125,
+                "y": 386.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 16,
+                "y": 422.5,
+                "width": 288,
+                "height": 72,
+                "fits": true
+              },
+              "learn": {
+                "x": 83.71875,
+                "y": 518.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 174.28125,
+                "y": 125,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 276,
+                "y": 126,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 0,
+                "y": 85,
+                "width": 320,
+                "height": 28,
+                "fits": true
+              }
+            }
+          }
+        ]
+      },
+      "dark": {
+        "previous": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 724.625,
+                "y": 493.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 626.5,
+                "y": 529.5,
+                "width": 448,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 774.21875,
+                "y": 601.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 1294.28125,
+                "y": 67,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 1396,
+                "y": 68,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 225,
+                "y": 63,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 768,
+            "height": 900,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 388.625,
+                "y": 443.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 293,
+                "y": 479.5,
+                "width": 443,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 438.21875,
+                "y": 551.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 622.28125,
+                "y": 67,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 724,
+                "y": 68,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 225,
+                "y": 63,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 293,
+                "y": 320.5,
+                "width": 104.609375,
+                "height": 84,
+                "fits": false
+              },
+              "guidance": {
+                "x": 293,
+                "y": 412.5,
+                "width": 104.609375,
+                "height": 192,
+                "fits": false
+              },
+              "learn": {
+                "x": 293,
+                "y": 628.5,
+                "width": 104.609375,
+                "height": 56,
+                "fits": false
+              },
+              "refresh": {
+                "x": 283.890625,
+                "y": 97,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 385.609375,
+                "y": 98,
+                "width": 32,
+                "height": 32,
+                "fits": false
+              },
+              "toggle": {
+                "x": 225,
+                "y": 93,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 293,
+                "y": 258.5,
+                "width": 104.609375,
+                "height": 84,
+                "fits": false
+              },
+              "guidance": {
+                "x": 293,
+                "y": 350.5,
+                "width": 104.609375,
+                "height": 192,
+                "fits": false
+              },
+              "learn": {
+                "x": 293,
+                "y": 566.5,
+                "width": 104.609375,
+                "height": 56,
+                "fits": false
+              },
+              "refresh": {
+                "x": 283.890625,
+                "y": 97,
+                "width": 93.71875,
+                "height": 34,
+                "fits": false
+              },
+              "help": {
+                "x": 385.609375,
+                "y": 98,
+                "width": 32,
+                "height": 32,
+                "fits": false
+              },
+              "toggle": {
+                "x": 225,
+                "y": 93,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "collapsed": true,
+            "controls": {
+              "heading": {
+                "x": 61,
+                "y": 342.5,
+                "width": 227,
+                "height": 56,
+                "fits": true
+              },
+              "guidance": {
+                "x": 61,
+                "y": 406.5,
+                "width": 227,
+                "height": 72,
+                "fits": true
+              },
+              "learn": {
+                "x": 98.21875,
+                "y": 502.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 174.28125,
+                "y": 97,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 276,
+                "y": 98,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 1,
+                "y": 85,
+                "width": 28,
+                "height": 635,
+                "fits": true
+              }
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 724.625,
+                "y": 493.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 626.5,
+                "y": 529.5,
+                "width": 448,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 774.21875,
+                "y": 601.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 1294.28125,
+                "y": 67,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 1396,
+                "y": 68,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 225,
+                "y": 63,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 768,
+            "height": 900,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 388.625,
+                "y": 443.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 293,
+                "y": 479.5,
+                "width": 443,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 438.21875,
+                "y": 551.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 622.28125,
+                "y": 67,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 724,
+                "y": 68,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 225,
+                "y": 63,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 69.125,
+                "y": 574.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 16,
+                "y": 610.5,
+                "width": 358,
+                "height": 48,
+                "fits": true
+              },
+              "learn": {
+                "x": 118.71875,
+                "y": 682.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 244.28125,
+                "y": 353,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 346,
+                "y": 354,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 360,
+                "y": 93,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "collapsed": false,
+            "controls": {
+              "heading": {
+                "x": 34.125,
+                "y": 499.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 16,
+                "y": 535.5,
+                "width": 288,
+                "height": 72,
+                "fits": true
+              },
+              "learn": {
+                "x": 83.71875,
+                "y": 631.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 174.28125,
+                "y": 351,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 276,
+                "y": 352,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 290,
+                "y": 93,
+                "width": 22,
+                "height": 22,
+                "fits": true
+              }
+            }
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "collapsed": true,
+            "controls": {
+              "heading": {
+                "x": 34.125,
+                "y": 386.5,
+                "width": 251.75,
+                "height": 28,
+                "fits": true
+              },
+              "guidance": {
+                "x": 16,
+                "y": 422.5,
+                "width": 288,
+                "height": 72,
+                "fits": true
+              },
+              "learn": {
+                "x": 83.71875,
+                "y": 518.5,
+                "width": 152.5625,
+                "height": 36,
+                "fits": true
+              },
+              "refresh": {
+                "x": 174.28125,
+                "y": 125,
+                "width": 93.71875,
+                "height": 34,
+                "fits": true
+              },
+              "help": {
+                "x": 276,
+                "y": 126,
+                "width": 32,
+                "height": 32,
+                "fits": true
+              },
+              "toggle": {
+                "x": 0,
+                "y": 85,
+                "width": 320,
+                "height": 28,
+                "fits": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    "screenshot_sha256": {
+      "output/playwright/r5-mobile-knowledge-controls/previous/light/graph-1440-open.png": "4da7db7ece3a99dcc2cbfbe742b47b1f7ac5c3d0831b0306a0e1c37f23636a8a",
+      "output/playwright/r5-mobile-knowledge-controls/previous/light/graph-320-hidden.png": "4dcb84974ac5db66f8b4561c3468fd3d0d857248022c70a57a05f462abc47eb3",
+      "output/playwright/r5-mobile-knowledge-controls/previous/light/graph-320-open.png": "234e55f5ce0054e249efda6bd602f59350516b1f65057ab2b5072c4abd2b00f0",
+      "output/playwright/r5-mobile-knowledge-controls/previous/light/graph-390-open.png": "3b8302b912fcbc3f156ac4703541df5dd3c2940bfc83bb27c843045c8ff3c864",
+      "output/playwright/r5-mobile-knowledge-controls/previous/light/graph-768-open.png": "3894456bc00650f8d31d7aaf62897a16c0acfb1e65e70c29cb4bc1d3d2d3a1c2",
+      "output/playwright/r5-mobile-knowledge-controls/previous/dark/graph-1440-open.png": "eeef9dffa9bf95083849fe74324dc563368cecac0808a09501c2186efb6a2c74",
+      "output/playwright/r5-mobile-knowledge-controls/previous/dark/graph-320-hidden.png": "030f4c02aa4067ed996bdb50df32259268e983f996c78f0791f5ae612cc0c86b",
+      "output/playwright/r5-mobile-knowledge-controls/previous/dark/graph-320-open.png": "14f092bbafa03cd0a1296b2652aeb3b5159544969acce369420dd8f6c62c358a",
+      "output/playwright/r5-mobile-knowledge-controls/previous/dark/graph-390-open.png": "25beb8a4427edf29eeee662fd8de1aa939fac52c2545513e25f1d72efdd7dd30",
+      "output/playwright/r5-mobile-knowledge-controls/previous/dark/graph-768-open.png": "d3ed412411c808ce5b5cdbcbc99145d4e7f997571d72d02068db18ce827c6b53",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/light/graph-1440-open.png": "4da7db7ece3a99dcc2cbfbe742b47b1f7ac5c3d0831b0306a0e1c37f23636a8a",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/light/graph-320-hidden.png": "e5df971505811c3ced0cf2bc2d11f7d01ca2b3f528426658f742cb1918c61070",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/light/graph-320-open.png": "4164e351cf67ffe86a5527c03ed084f9bc551df4b3f056594b3dd8b1b75b2508",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/light/graph-390-open.png": "fee27f0a0ba1687df0e3872b07acf7b6d3f45cb3b4522a97afd3d1115c9c4010",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/light/graph-768-open.png": "3894456bc00650f8d31d7aaf62897a16c0acfb1e65e70c29cb4bc1d3d2d3a1c2",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/dark/graph-1440-open.png": "b29ff61cfd2a4bec008b22e594c984eeec972825d9a4af26fd9bf223b0c151fc",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/dark/graph-320-hidden.png": "5502a34750da63e25e01c8c1a99b128703bdfe19d3dfdd4fa6c3f122bbdb24b8",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/dark/graph-320-open.png": "6af59bbcdc92dd3d10fd903e9e01201fabd45fafe37890d92237e7b2ec1a2d60",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/dark/graph-390-open.png": "ad8c811f67e6c7e0d9a88d6328b3d859562a4cbea207f7f2b8a38ef0053cd227",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/dark/graph-768-open.png": "9af75d918d9c01362ca4cda0424b8671362c146416773df75bb7aed06c05f0c4",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/sigma/sigma-force-layout.png": "94b74211062268841d146b5dbbfa9c8bbcda63fd6e4f9eb44144f15e11dc6aa1",
+      "output/playwright/r5-mobile-knowledge-controls/candidate/sigma/sigma-narrow-node-detail.png": "f57316749317f3345e478d088e696c383ab5cefa4ab47b24e1cbf78f9b9d1fe0"
+    }
+  },
+  "qualified_browser_fixture_git_blob": "2a01d687555e21665bbd8c2ccaf92866b5217e02",
+  "qualified_sigma_fixture_git_blob": "b486b0e86aa96bc1ad02ebe2bcf98067c11fd4e3",
+  "focused_frontend": {
+    "passed": 28,
+    "suites": 3,
+    "junit_sha256": "35b5b1d4f39a29ddea9eaedcde5a7e4ba3541d98b0d6c8d73bd777baafc52e2d"
+  },
+  "source_audit": {
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 86,
+    "removed_frontend_paths": 0
+  },
+  "fixture": {
+    "data": "Each installed server used a separate copy of the earlier disposable Board home.",
+    "empty_graph": "The installed application loads the empty Board through its actual runtime.",
+    "populated_graph": "Existing Playwright payloads supply fixed nodes and edges to the real packaged Sigma renderer.",
+    "screenshots": "A screenshot-only stylesheet hides transient notifications in both editions.",
+    "initial_attempt": "The first previous-wheel light case reached the five-second assertion limit while the graph loaded. The recorded comparison waits for the loaded empty state for up to 30 seconds and measures the completed sidebar transition.",
+    "accessibility_check": "The previous wheel reaches the same expected failure before the Chromium AX tree check. The final candidate reads Chromium's native accessibility tree after collapse.",
+    "sigma_attempt": "An initial mobile double-click opened the inline preview rather than the side detail panel. The final test checks desktop double-click and preserves the open panel at 390 px. It also exercises the mobile preview and the Show more action."
+  },
+  "candidate_checks": [
+    "Empty guidance, Learn How It Works, graph refresh, help and the sidebar toggle fit when open at 320 and 390 px in both themes.",
+    "Enter collapses the panel and transfers focus to the show button. Space reopens it and focuses the hide button.",
+    "The collapsed controls leave the accessible navigation and the existing preference persists.",
+    "The existing graph search receives focus inside the reopened narrow panel.",
+    "The Sigma renderer lays out its existing desktop fixture, keeps an open node panel and canvas visible after resizing to 390 px and opens the detail dialog from the mobile preview."
+  ]
+}

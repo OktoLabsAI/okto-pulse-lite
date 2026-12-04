@@ -1,0 +1,100 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A45",
+    "A46",
+    "A68",
+    "A80",
+    "A82",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M05",
+    "M10",
+    "R08",
+    "K15",
+    "K17",
+    "A1-07"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "db76c7cae9377630233b13896793157df052b83b97dceee8b5f14cc202df5efb",
+  "preceding_wheel_sha256": "8d0afc79411cff27975b20623ef0eff17aee022514068a12a0b3fc09ff965258",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/inbound/lite_mcp_progress.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "pulse_lite/resources/mcp-contracts/pulse_next.input.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_next.output.schema.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "rest_matches_preceding_installed_document": true,
+  "verification": {
+    "preceding_wheel_refuses_opt_in": {
+      "expected_failure": true,
+      "junit_sha256": "966ff7aa7aedee15ef6a1f202de4869a80d9766e4ba3c4111731e1f983b2ad35"
+    },
+    "source_sqlite": {
+      "passed": 1,
+      "failed": 0,
+      "junit_sha256": "8f84eb6bf415e84b9870a7381d422e5f8c00f514daae599415c27ca2789e22cb"
+    },
+    "installed_sqlite_and_controls": {
+      "passed": 9,
+      "failed": 0,
+      "junit_sha256": "2667150a6ebdf58926537ccf462780beec645c7e8cde1ff79e8b484dcf15807e"
+    }
+  },
+  "runtime_observations": [
+    "The opt-in Board payload matches native REST and the legacy MCP report with all eight categories, exact counts, linked references and stale threshold.",
+    "A finite threshold change affects stale selection. An empty filter uses the same default and an unrecognized category returns an empty bucket as before.",
+    "Supplying the Board-only option on a Spec, a nonpositive threshold or an unknown input field fails schema validation. A foreign target does not resolve.",
+    "The REST use case redacts the explanation and cause when the credential lacks Task Validation read permission. The native category and Card identity remain available.",
+    "The existing Board guide projection is identical with and without the optional diagnostics in the same fixture."
+  ],
+  "tool": "okto_pulse_list_blockers",
+  "categories": [
+    "dependency_blocked",
+    "on_hold",
+    "rework_required",
+    "stale",
+    "spec_pending_validation",
+    "spec_no_cards",
+    "spec_dependency_blocked",
+    "uncovered_scenario"
+  ],
+  "legacy_defaults": {
+    "stale_hours": 72,
+    "filter_type": ""
+  },
+  "lite_field_mapping": {
+    "board_id": "board_id and target_id with target_type=board",
+    "stale_hours": "board_blockers.stale_hours",
+    "filter_type": "board_blockers.filter_type"
+  },
+  "lite_result_mapping": {
+    "$": "board_blockers"
+  },
+  "rest": {
+    "method": "GET",
+    "path": "/api/v1/boards/{board_id}/analytics/blockers",
+    "field_mapping": {
+      "board_id": "path.board_id",
+      "stale_hours": "query.stale_hours",
+      "filter_type": "query.filter_type"
+    },
+    "compared_openapi_components": [
+      "#/components/schemas/HTTPValidationError",
+      "#/components/schemas/ValidationError"
+    ]
+  },
+  "crosswalk_counts": {
+    "CHECKPOINT": 280,
+    "PASS": 8,
+    "PENDING": 2
+  }
+}

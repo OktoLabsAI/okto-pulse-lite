@@ -1,0 +1,109 @@
+{
+  "scope": "Installed wheel execution of the pinned Core metric fixtures and the retained Community source-context, Project Structure and research-decision persistence tests.",
+  "authority": [
+    "A1-01",
+    "A1-02",
+    "A1-03",
+    "A1-04",
+    "A69",
+    "A70",
+    "A71",
+    "A72",
+    "A73",
+    "A74"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate_product_commit": "6ab0d5693c2a21abe2124d583039bdacf86e6e49",
+  "candidate_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "de0f5088c28c104719fa94f79500a8d84a0467549445338438e33fefa415ae92",
+    "wheel_sha256": "37dd4a52bc6d9a4317871d545053f2dfabc4716c9a906491c37be1b0cc75c468",
+    "installed_member_count": 1484,
+    "changed_package_members": [
+      "pulse_lite/inbound/lite_mcp_messages.py"
+    ]
+  },
+  "test_runtime": {
+    "executed_outside_checkout": true,
+    "core_and_community_modules_imported_from_candidate_site_packages": true,
+    "storage": "Fresh pytest databases in disposable fixture directories"
+  },
+  "original_metrics_paired_control": "inventory/r5-brownfield-decision-verification.json",
+  "metrics_and_source_context": {
+    "passed": 32,
+    "junit_sha256": "c952df3158772d8344a04043af2a4ed415d62bd1f313adf65d2905eee5f16bc7",
+    "cases": [
+      "test_contextual_code_evidence_contracts::test_baseline_must_match_receipt_workspace_identity_and_presence",
+      "test_contextual_code_evidence_contracts::test_contextual_enums_are_closed_and_legacy_role_is_rejected",
+      "test_contextual_code_evidence_contracts::test_contextual_event_metadata_is_required_and_bounded",
+      "test_contextual_code_evidence_contracts::test_delivery_context_contract_preserves_inherited_and_effective_values",
+      "test_contextual_code_evidence_contracts::test_direct_spec_context_has_typed_authorship_provenance",
+      "test_contextual_code_evidence_contracts::test_materialization_preserves_context_and_hashes_it_canonically",
+      "test_contextual_code_evidence_contracts::test_new_refinement_requires_explicit_delivery_context",
+      "test_contextual_code_evidence_contracts::test_no_relevant_outcome_rejects_current_implementation_count",
+      "test_contextual_code_evidence_contracts::test_refinement_source_context_manifest_digest_seals_exact_version",
+      "test_contextual_code_evidence_contracts::test_sanitization_preserves_the_v2_context_contract",
+      "test_contextual_code_evidence_contracts::test_source_context_summary_is_closed_coherent_and_human_oriented",
+      "test_contextual_code_evidence_contracts::test_v2_submission_requires_authored_role_and_interpretation_boundary",
+      "test_contextual_code_evidence_contracts::test_v2_supersession_carries_the_complete_context_instead_of_a_patch",
+      "test_contextual_code_evidence_contracts::test_worktree_baseline_requires_a_human_readable_provenance_note",
+      "test_contextual_code_lifecycle_projection::test_card_currentness_uses_effective_spec_provenance",
+      "test_contextual_code_lifecycle_projection::test_current_outcome_aggregation_has_closed_precedence[outcomes0-None]",
+      "test_contextual_code_lifecycle_projection::test_current_outcome_aggregation_has_closed_precedence[outcomes1-no_relevant_existing_implementation]",
+      "test_contextual_code_lifecycle_projection::test_current_outcome_aggregation_has_closed_precedence[outcomes2-evidence_applicable]",
+      "test_contextual_code_lifecycle_projection::test_current_outcome_aggregation_has_closed_precedence[outcomes3-partial]",
+      "test_contextual_code_lifecycle_projection::test_current_outcome_aggregation_has_closed_precedence[outcomes4-unavailable]",
+      "test_contextual_code_lifecycle_projection::test_empty_source_context_does_not_infer_unobserved_facts",
+      "test_contextual_code_lifecycle_projection::test_null_investigation_outcome_is_refused",
+      "test_contextual_code_lifecycle_projection::test_refinement_and_spec_provenance_are_subject_typed",
+      "test_contextual_code_lifecycle_projection::test_source_context_counts_only_active_factual_roles",
+      "test_contextual_code_lifecycle_projection::test_source_context_projection_is_profile_stable_for_every_subject[card-card-1-5]",
+      "test_contextual_code_lifecycle_projection::test_source_context_projection_is_profile_stable_for_every_subject[refinement-refinement-1-3]",
+      "test_contextual_code_lifecycle_projection::test_source_context_projection_is_profile_stable_for_every_subject[spec-spec-1-4]",
+      "test_contextual_code_lifecycle_projection::test_v2_receipt_with_changed_inherited_context_is_outdated",
+      "test_current_source_context_contract::test_native_manifest_roundtrip_is_exact_and_old_overlay_is_refused[classification_fence]",
+      "test_current_source_context_contract::test_native_manifest_roundtrip_is_exact_and_old_overlay_is_refused[classification_state]",
+      "test_current_source_context_contract::test_native_manifest_roundtrip_is_exact_and_old_overlay_is_refused[uncategorized_legacy_count]",
+      "test_current_source_context_contract::test_removed_classification_tool_has_no_permission_policy"
+    ],
+    "tested_files": {
+      "upstream/core/tests/test_contextual_code_lifecycle_projection.py": {
+        "baseline_sha256": "63a266207a7d68648940f17fb8c5d3dbd6870ebe80263a6bfb0de8f36b21d3eb",
+        "relocated_sha256": "c48e5b54c157229a06e559d8842fb6c60abcde5079ddd619c450bf1d105cdce9",
+        "only_core_import_relocation": true
+      },
+      "upstream/core/tests/test_contextual_code_evidence_contracts.py": {
+        "baseline_sha256": "25b1cfdb74a673136de1c07aff7293b2515bb5d40b2978e3ac555b7c214246b8",
+        "relocated_sha256": "ef7d8abb83a02d11d2acb2fe9de657bc51e3330df69a19e411d7dd7508374c06",
+        "only_core_import_relocation": true
+      },
+      "upstream/core/tests/test_current_source_context_contract.py": {
+        "baseline_sha256": "3873f36b5006f878bfa77b1490e85dd6c9b896f5e0bcd3f2c625c1905f879307",
+        "relocated_sha256": "6d3d09287f9b7d3224b74882ad4ba3589d028b29772156fe31a7e758a882f0f2",
+        "only_core_import_relocation": true
+      }
+    }
+  },
+  "project_structure_and_research_storage": {
+    "passed": 8,
+    "junit_sha256": "5a9bde04aa6eb21bc9a364b1c85b2c12b7d7d94d74d19274c552476991b16ffe",
+    "cases": [
+      "test_contextual_code_evidence_projection::test_current_refinement_and_frozen_spec_card_source_context",
+      "test_project_structure_community_persistence::test_atomic_project_structure_write_cas_and_exact_replay",
+      "test_project_structure_community_persistence::test_project_structure_orm_column_is_nullable_json_without_defaults",
+      "test_project_structure_community_persistence::test_reference_validation_accepts_normal_and_test_but_rejects_bug",
+      "test_sqlalchemy_research_decision_ledger::test_append_commits_complete_bundle_and_exact_replay",
+      "test_sqlalchemy_research_decision_ledger::test_snapshot_and_spec_derivation_are_version_bound_references_only",
+      "test_sqlalchemy_research_decision_ledger::test_stale_refinement_cas_produces_zero_delta",
+      "test_sqlalchemy_research_decision_ledger::test_supersede_inserts_successor_and_advances_head_cas"
+    ],
+    "tested_files": {
+      "tests/test_contextual_code_evidence_projection.py": "66c5e09df2ef2cc2ccbaa124d78e18319f3972cc406d3808b4c82fcbf47c7e62",
+      "tests/test_project_structure_community_persistence.py": "150966d983f290e8fb1e2c3c7bc30f66dfe78974b2e4cdb0adc2994f4fb01100",
+      "tests/test_sqlalchemy_research_decision_ledger.py": "cf0f6440ed0b7e9548df51edb6754628b3d66894ff4b1bba9be9da9cc6f69c25"
+    }
+  }
+}

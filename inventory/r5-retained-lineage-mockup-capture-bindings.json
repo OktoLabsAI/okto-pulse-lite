@@ -1,0 +1,128 @@
+{
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "scope": "Recheck pinned lineage and mockup capture bytes, viewport sizes and raw RGB differences from the archived pairs.",
+  "groups": {
+    "lineage": {
+      "recorded_run": "inventory/r5-a1-lineage-verification.json",
+      "pairs": {
+        "cycle.png": {
+          "baseline": {
+            "path": "output/playwright/r5-native-lineage-baseline/cycle.png",
+            "sha256": "e237401a5430efb26969422e552a348035474912a09c583442eb8c7c32590a71",
+            "width": 1280,
+            "height": 720
+          },
+          "lite": {
+            "path": "output/playwright/r5-native-lineage-lite/cycle.png",
+            "sha256": "91d6b7760dc8ba2cd3902b2ad5cea1f13182f51e175e874f5ef4d1f42d909263",
+            "width": 1280,
+            "height": 720
+          },
+          "pixels_changed": 418,
+          "pixels_total": 921600
+        },
+        "dependencies-fullscreen-430.png": {
+          "baseline": {
+            "path": "output/playwright/r5-native-lineage-baseline/dependencies-fullscreen-430.png",
+            "sha256": "a61c359e09fa285259d52dfbb110d92338166617de27494b67747ac0acd82f71",
+            "width": 430,
+            "height": 932
+          },
+          "lite": {
+            "path": "output/playwright/r5-native-lineage-lite/dependencies-fullscreen-430.png",
+            "sha256": "0959bf0e2c846981d81ee0935394b2746d6255e6c3050ded4c04d7c6c994d89a",
+            "width": 430,
+            "height": 932
+          },
+          "pixels_changed": 20,
+          "pixels_total": 400760
+        },
+        "origin-1440.png": {
+          "baseline": {
+            "path": "output/playwright/r5-native-lineage-baseline/origin-1440.png",
+            "sha256": "7654415780a621ae303b0586eb9e22ff0f80a786bd5eb0e2c532927b78578271",
+            "width": 1440,
+            "height": 900
+          },
+          "lite": {
+            "path": "output/playwright/r5-native-lineage-lite/origin-1440.png",
+            "sha256": "9fd813693affb561f4b7fe9d9d7fe75c6d00ead50967aa6f5524cdc3c587020a",
+            "width": 1440,
+            "height": 900
+          },
+          "pixels_changed": 1388,
+          "pixels_total": 1296000
+        },
+        "origin-430.png": {
+          "baseline": {
+            "path": "output/playwright/r5-native-lineage-baseline/origin-430.png",
+            "sha256": "31606022afb05740b605a5f9d15588980cfe771d5dd6b4cb88d40c3a7f729f47",
+            "width": 430,
+            "height": 932
+          },
+          "lite": {
+            "path": "output/playwright/r5-native-lineage-lite/origin-430.png",
+            "sha256": "a8731ce1ef6fb1569cee246d248bf91bd3d523821b31ea2f782827c00415a2f6",
+            "width": 430,
+            "height": 932
+          },
+          "pixels_changed": 53,
+          "pixels_total": 400760
+        }
+      }
+    },
+    "mockups": {
+      "recorded_run": "inventory/r5-a1-mockup-ancestry-verification.json",
+      "pairs": {
+        "refinement-mockups.png": {
+          "baseline": {
+            "path": "output/playwright/r5-mockup-ancestry-baseline/refinement-mockups.png",
+            "sha256": "2f6361730c99fc2111b60a0b8bdfe152f3befbb42b76d597938450f9a5c00f2a",
+            "width": 1440,
+            "height": 960
+          },
+          "lite": {
+            "path": "output/playwright/r5-mockup-ancestry-lite/refinement-mockups.png",
+            "sha256": "d5a687e5a0bf7676e9417560cf5cf70d70a1348b19287bcfaa25bffc2a0e18d4",
+            "width": 1440,
+            "height": 960
+          },
+          "pixels_changed": 254474,
+          "pixels_total": 1382400
+        },
+        "card-mockup-ancestry.png": {
+          "baseline": {
+            "path": "output/playwright/r5-mockup-ancestry-baseline/card-mockup-ancestry.png",
+            "sha256": "a0581419888ad387aab22db78915768b1c7b534c7e0579953674f6d7d18e592f",
+            "width": 1440,
+            "height": 960
+          },
+          "lite": {
+            "path": "output/playwright/r5-mockup-ancestry-lite/card-mockup-ancestry.png",
+            "sha256": "9d565edcaa93b7cb1e13e861249e5da5e96b580d2bc07346fb5e5fb1dc5040a2",
+            "width": 1440,
+            "height": 960
+          },
+          "pixels_changed": 41164,
+          "pixels_total": 1382400
+        },
+        "card-mockup-ancestry-mobile.png": {
+          "baseline": {
+            "path": "output/playwright/r5-mockup-ancestry-baseline/card-mockup-ancestry-mobile.png",
+            "sha256": "440641b2814e6874f70fc698c3af81cf03e363a2b61d75534a2556a334a52244",
+            "width": 430,
+            "height": 932
+          },
+          "lite": {
+            "path": "output/playwright/r5-mockup-ancestry-lite/card-mockup-ancestry-mobile.png",
+            "sha256": "a108f0ec8efb0b49e7932407375322725d60a69273652ee31dca5067550cce19",
+            "width": 430,
+            "height": 932
+          },
+          "pixels_changed": 17924,
+          "pixels_total": 400760
+        }
+      }
+    }
+  }
+}

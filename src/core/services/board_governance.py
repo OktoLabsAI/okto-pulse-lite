@@ -1,0 +1,139 @@
+"""Board-level governance settings resolution."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from core.application.board_policy import BoardGovernanceSettings as BoardGovernanceSettings
+from core.application.board_policy import normalize_board_settings
+from core.models.schemas import BoardSettings, CodeTraceabilitySettings
+from core.ports.domain_event_delivery import (
+    get_domain_event_fact_reader,
+)
+from core.services.governance_observability import (
+    METRIC_QA_SELF_ANSWER_DENIED,
+    build_qa_self_answer_denied_details as _build_qa_self_answer_denied_details,
+)
+
+
+GOVERNANCE_SETTING_KEYS = (
+    "allow_agent_self_answering",
+    "require_full_context_for_critical_actions",
+)
+QA_SELF_ANSWER_DENIED_ACTION = "qa_self_answer_denied"
+QA_SELF_ANSWER_DENIED_METRIC = METRIC_QA_SELF_ANSWER_DENIED
+SELF_ANSWERING_NOT_ALLOWED_REASON = "self_answering_not_allowed"
+
+
+class QASelfAnsweringNotAllowedError(ValueError):
+    """Raised when same-principal Q&A answering is not explicitly enabled."""
+
+    reason = SELF_ANSWERING_NOT_ALLOWED_REASON
+
+    def __init__(self) -> None:
+        super().__init__(
+            "self_answering_not_allowed: the same principal who asked this "
+            "question cannot answer it unless allow_agent_self_answering is "
+            "enabled on the board."
+        )
+
+
+class BoardGovernanceService:
+    """Resolve current board governance settings with safe defaults."""
+
+    def __init__(self, db: object | None = None):
+        self.db = db
+
+    normalize_settings = staticmethod(normalize_board_settings)
+
+    @classmethod
+    def from_settings(
+        cls,
+        settings: dict[str, Any] | BoardSettings | None,
+    ) -> BoardGovernanceSettings:
+        return BoardGovernanceSettings.from_normalized(cls.normalize_settings(settings))
+
+    @classmethod
+    def authorize_qa_answer(
+        cls,
+        settings: dict[str, Any] | BoardSettings | None,
+        *,
+        asked_by: str | None,
+        answered_by: str,
+    ) -> None:
+        """Resolve board policy for Q&A, allowing repeat authorship."""
+        resolved = cls.from_settings(settings)
+        if asked_by == answered_by and not resolved.allow_agent_self_answering:
+            raise QASelfAnsweringNotAllowedError()
+
+    @classmethod
+    def merge_settings_patch(
+        cls,
+        current: dict[str, Any] | BoardSettings | None,
+        patch: dict[str, Any] | BoardSettings | None,
+    ) -> dict[str, Any]:
+        current_raw = (
+            current.model_dump(mode="json")
+            if isinstance(current, BoardSettings)
+            else dict(current or {})
+        )
+        patch_raw = (
+            patch.model_dump(mode="json", exclude_unset=True)
+            if isinstance(patch, BoardSettings)
+            else dict(patch or {})
+        )
+        if "code_traceability" in patch_raw:
+            CodeTraceabilitySettings.model_validate(patch_raw["code_traceability"])
+        persisted = cls.normalize_settings(current_raw)
+        normalized = cls.normalize_settings({**persisted, **patch_raw})
+        # Keep legacy switches that the lifecycle reads from storage. The typed
+        # Board Settings patch authorizes changes only to its declared fields.
+        for key in ("cognitive_readiness_policy", "auto_validate", "validation_threshold_global"):
+            if key in current_raw:
+                normalized[key] = current_raw[key]
+        return normalized
+
+    async def resolve(self, board_id: str) -> BoardGovernanceSettings:
+        if self.db is None:
+            raise RuntimeError("BoardGovernanceService.resolve requires a read context")
+        settings = await get_domain_event_fact_reader().load_board_settings(
+            self.db,
+            board_id=board_id,
+        )
+        if settings is None:
+            raise ValueError("board_not_found")
+        return self.from_settings(settings)
+
+    @classmethod
+    def changed_governance_settings(
+        cls,
+        previous: dict[str, Any] | BoardSettings | None,
+        current: dict[str, Any] | BoardSettings | None,
+    ) -> list[tuple[str, bool, bool]]:
+        previous_effective = cls.from_settings(previous)
+        current_effective = cls.from_settings(current)
+        changes: list[tuple[str, bool, bool]] = []
+        for key in GOVERNANCE_SETTING_KEYS:
+            old_value = bool(getattr(previous_effective, key))
+            new_value = bool(getattr(current_effective, key))
+            if old_value != new_value:
+                changes.append((key, old_value, new_value))
+        return changes
+
+
+def build_qa_self_answer_denied_details(
+    *,
+    board_id: str,
+    actor_id: str,
+    entity_type: str,
+    question_id: str,
+    surface: str,
+) -> dict[str, Any]:
+    """Return the exact safe audit/metric payload for Q&A self-answer denials."""
+    return _build_qa_self_answer_denied_details(
+        board_id=board_id,
+        actor_id=actor_id,
+        entity_type=entity_type,
+        question_id=question_id,
+        surface=surface,
+    )

@@ -1,0 +1,205 @@
+{
+  "authority": [
+    "K14",
+    "M10",
+    "A1-05",
+    "A28",
+    "A29",
+    "A30",
+    "A31",
+    "A32",
+    "A54",
+    "A57",
+    "A58"
+  ],
+  "upstream": {
+    "tag": "v0.4.3",
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_wheel_sha256": "a1cb90d870c76ad96462d964bb164276648a1ea8c120c10e7f6d91a664811dab",
+  "isolation": "Two synthetic SQLite homes on loopback. Chromium exercised the shipped frontends and actual HTTP responses.",
+  "tagged": {
+    "windows": {
+      "30_days": {
+        "ideations": 1,
+        "refinements": 1,
+        "specs": 3,
+        "cards": 4,
+        "tests": 2,
+        "bugs": 1,
+        "done": 1
+      },
+      "7_days": {
+        "ideations": 1,
+        "refinements": 1,
+        "specs": 2,
+        "cards": 4,
+        "tests": 2,
+        "bugs": 1,
+        "done": 1
+      }
+    },
+    "recent_spec_titles": [
+      "Delivery progress fixture",
+      "Search regression fixture"
+    ],
+    "title_search_includes_historical_spec": "Empty delivery scope fixture",
+    "canonical_coverage": {
+      "ac": {
+        "state": "available",
+        "applicable": 3,
+        "covered": 3,
+        "uncovered": 0,
+        "value": 100.0
+      },
+      "test_scenario": {
+        "state": "available",
+        "applicable": 3,
+        "covered": 3,
+        "uncovered": 0,
+        "value": 100.0
+      },
+      "fr": {
+        "state": "not_applicable",
+        "applicable": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "value": null
+      }
+    },
+    "spec_detail_scenario_coverage": {
+      "covered": 2,
+      "total": 2
+    },
+    "spec_readiness": {
+      "progress-fixture-empty": "missing",
+      "progress-fixture-regression": "missing",
+      "progress-fixture-spec": "missing"
+    },
+    "contribution": {
+      "role": "Implementation agent",
+      "done_count": 1
+    },
+    "screenshots": {
+      "output/playwright/r5-analytics-preservation/baseline/overview.png": "3d29bdddc8b5df91d98bd5f5c8e2018e175c9f9e5a9fb2bc590e9bf26783cc6b",
+      "output/playwright/r5-analytics-preservation/baseline/spec-detail.png": "224e9cfbb466db929977b97b0d2a39c47f0ab50b263ce97364c6f95ea74f229a",
+      "output/playwright/r5-analytics-preservation/baseline/coverage.png": "6ffacf05467d97229e220df4904e2deb3e3abf323fd13da2dc8d967d8f1805a9",
+      "output/playwright/r5-analytics-preservation/baseline/readiness.png": "cbf0f7eb9d59301137ea361e32cb29de7afed63532492434e234b088c80c08c5"
+    }
+  },
+  "lite": {
+    "windows": {
+      "30_days": {
+        "ideations": 1,
+        "refinements": 1,
+        "specs": 3,
+        "cards": 4,
+        "tests": 2,
+        "bugs": 1,
+        "done": 1
+      },
+      "7_days": {
+        "ideations": 1,
+        "refinements": 1,
+        "specs": 2,
+        "cards": 4,
+        "tests": 2,
+        "bugs": 1,
+        "done": 1
+      }
+    },
+    "recent_spec_titles": [
+      "Delivery progress fixture",
+      "Search regression fixture"
+    ],
+    "title_search_includes_historical_spec": "Empty delivery scope fixture",
+    "canonical_coverage": {
+      "ac": {
+        "state": "available",
+        "applicable": 4,
+        "covered": 4,
+        "uncovered": 0,
+        "value": 100.0
+      },
+      "test_scenario": {
+        "state": "available",
+        "applicable": 3,
+        "covered": 3,
+        "uncovered": 0,
+        "value": 100.0
+      },
+      "fr": {
+        "state": "not_applicable",
+        "applicable": 0,
+        "covered": 0,
+        "uncovered": 0,
+        "value": null
+      }
+    },
+    "spec_detail_scenario_coverage": {
+      "covered": 2,
+      "total": 3
+    },
+    "spec_readiness": {
+      "progress-fixture-empty": "missing",
+      "progress-fixture-regression": "missing",
+      "progress-fixture-spec": "missing"
+    },
+    "contribution": {
+      "role": "Implementation agent",
+      "done_count": 1
+    },
+    "screenshots": {
+      "output/playwright/r5-analytics-preservation/lite/overview.png": "37d8f3c35d29f2c045c9af2d36c36b187cbd50ed59251a6ed7331841a941d5ce",
+      "output/playwright/r5-analytics-preservation/lite/spec-detail.png": "f4c11ebf4ebcc4234906caf9806c59851b05c1c9465880a67f0102dbd3dcee2b",
+      "output/playwright/r5-analytics-preservation/lite/coverage.png": "b0ac762c2a7d97288cad34d4d52c9980131817398a93af28c3938a7638f14636",
+      "output/playwright/r5-analytics-preservation/lite/readiness.png": "3540f867465349bbc9bf7b485eef98bba91a341ec85ca6fa347286448dbc4c35",
+      "output/playwright/r5-analytics-preservation/lite/recorded-progress.png": "d9257a663facc79aa6d3eed7e303a86a281403d5f6855db5bb12f075923794ff"
+    }
+  },
+  "lite_recorded_progress": {
+    "implementation": {
+      "completed": 2,
+      "total": 4,
+      "percent": 50
+    },
+    "validation": {
+      "completed": 1,
+      "total": 3,
+      "percent": 33
+    },
+    "blocking_bug_scenario": "failed",
+    "board_metrics_match_mcp": true
+  },
+  "coverage_semantics": "The extra Lite criterion is linked to an implementation Card and has no scenario. Native canonical coverage counts the eligible Card relation. The Spec detail reports scenario linkage and keeps the criterion uncovered there. Recorded delivery progress requires a separately recorded result.",
+  "completion_checks": {
+    "test": "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+    "stale_scenario": "REST denies Task and Test completion with scenario_stale. Reporting a pass for the new revision permits completion.",
+    "unplanned_card_pending": "The recorded progress screenshot shows a Card without an active criterion. The integration test also verifies a visible nonblocking pending item under advisory policy.",
+    "orphan_criterion": "REST denies Spec completion with criterion_unassigned and SQLite retains the in_progress state."
+  },
+  "browser": {
+    "spec": "frontend/tests/e2e/installed-analytics-preservation.spec.ts",
+    "passed_each": 2,
+    "drilldowns": [
+      "Spec",
+      "Bug",
+      "Ideation",
+      "Refinement deep link",
+      "canonical coverage by Spec"
+    ],
+    "reloads": [
+      "Spec detail",
+      "focused coverage",
+      "Delivery Intelligence role filter"
+    ]
+  },
+  "suite_observations": {
+    "frontend_passed": 160,
+    "lite_backend_after_test_correction_passed": 89,
+    "tagged_query_budget_failures": 6,
+    "original_lite_query_budget_failures": 6,
+    "cause": "The native amendment attribution SELECT is present in the tag and Lite. The observed count remains fixed as Cards are added. Lite tests now require the actual fixed count and the single amendment SELECT."
+  }
+}

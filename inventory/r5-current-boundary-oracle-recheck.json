@@ -1,0 +1,51 @@
+{
+  "scope": "Retest the executable Community-to-Core import inventory after refreshing the two documentation counts.",
+  "qualification_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "failure": {
+    "selector": "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+    "expected_executable_public_imports": 1615,
+    "stale_documented_public_imports": 1614,
+    "group": "community/001",
+    "group_result": {
+      "exit_code": 1,
+      "expected": 314,
+      "counts": {
+        "passed": 313,
+        "failure": 1
+      },
+      "all_variants_reported": true,
+      "seconds": 129.44,
+      "artifacts": {
+        "log": {
+          "path": "community/001.log",
+          "sha256": "0a88461e642972c7aa6fd71345f6d4fd563638edfbd7c486edaf22fd09031142"
+        },
+        "junit": {
+          "path": "community/001.xml",
+          "sha256": "f759bace0644b0afb9c52d15626bde6faabbc61b759fa74894e1ef81eaa6a0a7"
+        }
+      }
+    },
+    "artifact_root": "D:/tmp/r5qa-5ff971bc"
+  },
+  "correction": {
+    "doc": "docs/ARCHITECTURE.md",
+    "reviewed_blob": "8b967a67346ea2b1ffc421c86977746958276954",
+    "authority": "M01/R07",
+    "classified_public_imports": 1615,
+    "governed_private_imports": 0,
+    "boundary_oracle_succeeded": true
+  },
+  "recheck": {
+    "files": [
+      "tests/test_af25_docs_truthfulness.py",
+      "tests/test_af21_core_import_boundary.py"
+    ],
+    "passed": 27,
+    "exit_code": 0,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/boundary.xml",
+      "sha256": "9bce56876fa25b2251ba4228420a91e6cc426bb329bc1120eb99e99d15ce0ecb"
+    }
+  }
+}

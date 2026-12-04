@@ -1,0 +1,258 @@
+{
+  "edition": "baseline",
+  "origins": {
+    "discovery_params_schema.py": "C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/domain-replays/typing/baselines/okto-pulse-core/src/okto_pulse/core/discovery_params_schema.py",
+    "filters.py": "C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/domain-replays/typing/baselines/okto-pulse-core/src/okto_pulse/core/mcp/filters.py",
+    "traceability.py": "C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/domain-replays/typing/baselines/okto-pulse-core/src/okto_pulse/core/ports/traceability.py",
+    "architecture_classification.py": "C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/domain-replays/typing/baselines/okto-pulse-core/src/okto_pulse/core/domain/architecture_classification.py",
+    "global_discovery_bootstrap_marker.py": "C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/domain-replays/typing/baselines/okto-pulse/src/okto_pulse/community/adapters/global_discovery_bootstrap_marker.py",
+    "schemas.py": "C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/domain-replays/typing/baselines/okto-pulse-core/src/okto_pulse/core/models/schemas.py",
+    "graph_query_execution.py": "C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/domain-replays/typing/baselines/okto-pulse-core/src/okto_pulse/core/kg/interfaces/graph_query_execution.py",
+    "application_services.py": "C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/domain-replays/typing/baselines/okto-pulse-core/src/okto_pulse/core/ports/application_services.py",
+    "service_catalog.py": "C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/domain-replays/typing/baselines/okto-pulse-core/src/okto_pulse/core/application/service_catalog.py"
+  },
+  "typed_dicts": {
+    "DiscoveryParamSchema": {
+      "annotations": {
+        "type": "typing.Literal['text', 'entity_selector', 'spec_child_selector']",
+        "required": "<class 'bool'>",
+        "label": "<class 'str'>",
+        "entity_type": "<class 'str'>",
+        "child_types": "list[str]",
+        "depends_on": "list[str]",
+        "options_endpoint": "<class 'str'>"
+      },
+      "required": [],
+      "optional": [
+        "child_types",
+        "depends_on",
+        "entity_type",
+        "label",
+        "options_endpoint",
+        "required",
+        "type"
+      ],
+      "total": false
+    },
+    "SpecBoardFilters": {
+      "annotations": {
+        "status": "<class 'str'>",
+        "labels": "list[str]",
+        "assignee_id": "<class 'str'>",
+        "include_archived": "<class 'bool'>"
+      },
+      "required": [],
+      "optional": [
+        "assignee_id",
+        "include_archived",
+        "labels",
+        "status"
+      ],
+      "total": false
+    },
+    "TraceabilityReport": {
+      "annotations": {
+        "board_id": "<class 'str'>",
+        "filters": "dict[str, typing.Any]",
+        "summary": "dict[str, int]",
+        "ideations": "list[dict[str, typing.Any]]",
+        "orphan_specs": "list[dict[str, typing.Any]]",
+        "code_traceability": "<class 'okto_pulse.core.ports.traceability.CodeTraceabilityReportSummary'>"
+      },
+      "required": [],
+      "optional": [
+        "board_id",
+        "code_traceability",
+        "filters",
+        "ideations",
+        "orphan_specs",
+        "summary"
+      ],
+      "total": false
+    },
+    "AuthoredIntegrationRequirement": {
+      "annotations": {
+        "id": "typing.Annotated[str, StringConstraints(strip_whitespace=None, to_upper=None, to_lower=None, strict=True, min_length=1, max_length=None, pattern='\\\\S', ascii_only=None)]",
+        "title": "typing.Required[typing.Annotated[str, StringConstraints(strip_whitespace=None, to_upper=None, to_lower=None, strict=True, min_length=1, max_length=None, pattern='\\\\S', ascii_only=None)]]",
+        "integration_type": "typing.Required[typing.Literal['api', 'queue', 'stored_procedure', 'data_contract', 'event', 'file', 'external_service', 'mcp_tool', 'other']]",
+        "description": "<class 'str'>",
+        "provider": "str | None",
+        "consumer": "str | None",
+        "contract_ref": "str | None",
+        "endpoint": "str | None",
+        "method": "str | None",
+        "data_contract": "dict[str, JsonValue] | None",
+        "linked_requirements": "list[typing.Annotated[str, StringConstraints(strip_whitespace=None, to_upper=None, to_lower=None, strict=True, min_length=1, max_length=None, pattern='\\\\S', ascii_only=None)]] | None",
+        "linked_api_contracts": "list[typing.Annotated[str, StringConstraints(strip_whitespace=None, to_upper=None, to_lower=None, strict=True, min_length=1, max_length=None, pattern='\\\\S', ascii_only=None)]] | None",
+        "linked_task_ids": "list[typing.Annotated[str, StringConstraints(strip_whitespace=None, to_upper=None, to_lower=None, strict=True, min_length=1, max_length=None, pattern='\\\\S', ascii_only=None)]] | None",
+        "status": "typing.Literal['active']",
+        "notes": "str | None",
+        "verification": "okto_pulse.core.domain.requirement_verification.RequirementVerification | None"
+      },
+      "required": [],
+      "optional": [
+        "consumer",
+        "contract_ref",
+        "data_contract",
+        "description",
+        "endpoint",
+        "id",
+        "integration_type",
+        "linked_api_contracts",
+        "linked_requirements",
+        "linked_task_ids",
+        "method",
+        "notes",
+        "provider",
+        "status",
+        "title",
+        "verification"
+      ],
+      "total": false
+    }
+  },
+  "named_tuple": {
+    "fields": [
+      "nonce",
+      "directory_fsync_supported"
+    ],
+    "example": {
+      "nonce": "probe-only",
+      "directory_fsync_supported": true
+    }
+  },
+  "type_alias": {
+    "operational_card_status": [
+      "not_started",
+      "in_progress",
+      "validation",
+      "rejected",
+      "on_hold",
+      "done",
+      "cancelled"
+    ]
+  },
+  "signatures": {
+    "graph_scope": {
+      "self": {
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "required": true,
+        "default": null
+      },
+      "board_id": {
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "required": true,
+        "default": null
+      },
+      "timeout_ms": {
+        "kind": "KEYWORD_ONLY",
+        "required": true,
+        "default": null
+      }
+    },
+    "spec_resource_port": {
+      "self": {
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "required": true,
+        "default": null
+      },
+      "board_id": {
+        "kind": "KEYWORD_ONLY",
+        "required": true,
+        "default": null
+      },
+      "spec": {
+        "kind": "KEYWORD_ONLY",
+        "required": true,
+        "default": null
+      },
+      "refinement_id": {
+        "kind": "KEYWORD_ONLY",
+        "required": true,
+        "default": null
+      },
+      "user_id": {
+        "kind": "KEYWORD_ONLY",
+        "required": true,
+        "default": null
+      },
+      "mockup_ids": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": null
+      },
+      "kb_ids": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": null
+      },
+      "architecture_design_ids": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": null
+      },
+      "architecture_propagation_mode": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": "copy"
+      },
+      "resolved_lineage": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": null
+      }
+    },
+    "spec_resource_service": {
+      "self": {
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "required": true,
+        "default": null
+      },
+      "board_id": {
+        "kind": "KEYWORD_ONLY",
+        "required": true,
+        "default": null
+      },
+      "spec": {
+        "kind": "KEYWORD_ONLY",
+        "required": true,
+        "default": null
+      },
+      "refinement_id": {
+        "kind": "KEYWORD_ONLY",
+        "required": true,
+        "default": null
+      },
+      "user_id": {
+        "kind": "KEYWORD_ONLY",
+        "required": true,
+        "default": null
+      },
+      "mockup_ids": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": null
+      },
+      "kb_ids": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": null
+      },
+      "architecture_design_ids": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": null
+      },
+      "architecture_propagation_mode": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": "copy"
+      },
+      "resolved_lineage": {
+        "kind": "KEYWORD_ONLY",
+        "required": false,
+        "default": null
+      }
+    }
+  }
+}

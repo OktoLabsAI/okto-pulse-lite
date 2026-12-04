@@ -1,0 +1,30 @@
+{
+  "source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "installed": [
+    {
+      "wheel_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed": [
+      "test_operational_rest_access_hardening.py",
+      "test_af29_s3r_rebuild_audit_artifact_adapter.py",
+      "test_cognitive_closeout_source_observation.py"
+    ]
+  },
+  "inputs": {
+    "tests/test_operational_rest_access_hardening.py": {
+      "git_blob": "8a3a7b5c9c2f4b553bcb1ad72eb3baeafb07a51a",
+      "sha256_lf": "ccc76e830124255e8af1905821fce215f797625b734862871c967e17aa47f1f2"
+    },
+    "tests/test_af29_s3r_rebuild_audit_artifact_adapter.py": {
+      "git_blob": "b78002d24eaa802c97057ad6ad4eb05df73164ab",
+      "sha256_lf": "eb0013296e9917f0b301d32c3fb5e75c22260e64cd99659627c1ea77ae0f5431"
+    },
+    "tests/test_cognitive_closeout_source_observation.py": {
+      "git_blob": "f4ce20da9f0a742ef1e04e87910ab3be514cac34",
+      "sha256_lf": "6060b9ccf93611fa774b3e30d282e998be58e04fe902cc4f987fb69da11846bf"
+    }
+  }
+}

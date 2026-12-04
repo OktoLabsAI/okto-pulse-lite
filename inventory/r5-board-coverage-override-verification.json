@@ -1,0 +1,353 @@
+{
+  "authority": [
+    "K06",
+    "A1-06",
+    "A16",
+    "A17",
+    "A68",
+    "A81",
+    "A83",
+    "A92"
+  ],
+  "runtime_source_commit": "c4676310fcde5cabb888f488df69045aece53dc2",
+  "workspace_validation_head": "c9fe98c9dcf7af922126a1ff0f5cf13e6281ccb1",
+  "wheel_sha256": "5abc7e10ade3377b6f7af3636c1dba25e47c33645ec843cbc9be7b4b8dc4583f",
+  "isolated_home": true,
+  "original_stores_used": false,
+  "baseline_contract": {
+    "unchanged_board_setting_schemas": [
+      "skip_test_coverage_global",
+      "skip_rules_coverage_global",
+      "skip_trs_coverage_global",
+      "skip_code_evidence_coverage_global",
+      "skip_contract_coverage_global",
+      "skip_ir_coverage_global",
+      "skip_or_coverage_global"
+    ],
+    "unchanged_coverage_controls_sha256": "a5e611e8f030f8584f41e65fc7ea9884054cbac7681e681ea13e2b914648dbdd"
+  },
+  "browser": {
+    "driver": "Playwright CLI with fresh Chromium sessions for both installed launches",
+    "edited_board": "cb31e044-2294-481e-b42e-e0f974972c06",
+    "control_board": "90d289ec-22ac-4519-845c-5cdade5457b4",
+    "processes": {
+      "edit": {
+        "pid": 12552,
+        "exit_code": 0,
+        "forced": false
+      },
+      "reopened": {
+        "pid": 38044,
+        "exit_code": 0,
+        "forced": false
+      }
+    },
+    "persisted_observations": {
+      "initial": {
+        "edited": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_test_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_rules_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_trs_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_code_evidence_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_contract_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_ir_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": true,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_or_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": true,
+          "skip_or_coverage_global": true
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "restart-readback": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": true,
+          "skip_or_coverage_global": true
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "restored-rules": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": true,
+          "skip_or_coverage_global": true
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      }
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-board-coverage-overrides/coverage-overrides-enabled.png",
+        "sha256": "68b673c8b900cf0db81ea9064f78b2a9025635682c4afc36cc4c8d77ca97fa63"
+      },
+      {
+        "path": "output/playwright/r5-board-coverage-overrides/coverage-overrides-rules-restored.png",
+        "sha256": "31e8114194cc84d105df0ba609d5cf88f214b6b8fce4b86bf6a1df0ad68b87b5"
+      }
+    ],
+    "unconfigured_checklist_lookup_statuses": [
+      422,
+      422
+    ]
+  },
+  "verification": {
+    "installed_community": {
+      "passed": 29,
+      "failures": [],
+      "junit_sha256": "ea233c9de869a3980006f7641d835c4ccb1597de001fd8bd124cea73ec9fef12"
+    },
+    "installed_core": {
+      "passed": 130,
+      "failures": [
+        "test_prevalidation_status_never_becomes_validated_from_green_components[review]"
+      ],
+      "junit_sha256": "5b47828274ccf2b150529ce86692af77e1252ce759e6a3f27d8d9871bc8b22c8"
+    },
+    "core_baseline_difference": {
+      "authority": "M03/M04/M08/R01/A1-06",
+      "expected": "Review can reach ready_to_conclude under R5, while receiving no completion verdict or ungranted action.",
+      "prior_run": "inventory/r5-core-and-opt-in-qualification.json"
+    },
+    "direct_and_validation_gate_test": "tests/test_board_coverage_override_parity.py",
+    "code_evidence_gate_test": "upstream/core/tests/test_code_traceability_gate.py",
+    "code_evidence_persistence_test": "tests/test_code_evidence_board_skip_persistence.py"
+  },
+  "scope": "The seven original Coverage Overrides controls, apart from the previously qualified direct Task requirement-link option. Aggregate A16 remains partial.",
+  "installed_code_evidence_policy_regression": {
+    "scope": "Selected tests against the installed wheel. Policy persistence uses disposable SQLite. The planning matrix calls the retained REST and native MCP services.",
+    "wheel_source_commit": "6c99274d6181ccf91e026d39f08125027e0114c5",
+    "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+    "junit_sha256": "dd91336bf4662d523fc6d15368fc22e5c5f947faecddbe4688281b1484c04b6f",
+    "passed": 47,
+    "planning_matrix_cases": 36,
+    "test_source_sha256_lf": {
+      "tests/test_spec_planning_code_evidence_parity.py": "e753372850487de1d111a755c6334e2fb969515dac538fb9485b522f42bc2ab8",
+      "tests/test_code_evidence_board_skip_persistence.py": "6314e371b2ca3e46559cb5056a27b6c6feb745b775d52839abaccb234c9557ad",
+      "tests/test_code_evidence_coverage_gate_persistence.py": "61e50536945a9454d6cd34a1c728013dc4bd7a92b7ca6fc984cc8443df84f4b5"
+    },
+    "cases": [
+      "tests/test_code_evidence_board_skip_persistence.py::test_board_and_default_template_use_portable_json_schema",
+      "tests/test_code_evidence_board_skip_persistence.py::test_board_mapper_round_trips_explicit_code_evidence_skip_without_aliasing",
+      "tests/test_code_evidence_board_skip_persistence.py::test_board_rest_openapi_publishes_code_evidence_global_skip_default",
+      "tests/test_code_evidence_board_skip_persistence.py::test_board_rest_patch_accepts_and_returns_code_evidence_global_skip",
+      "tests/test_code_evidence_board_skip_persistence.py::test_legacy_board_and_default_template_payloads_resolve_flag_fail_closed",
+      "tests/test_code_evidence_board_skip_persistence.py::test_sqlite_round_trip_persists_board_and_default_template_skip",
+      "tests/test_code_evidence_coverage_gate_persistence.py::test_discovery_spec_fact_projects_code_evidence_coverage_skip[False-False]",
+      "tests/test_code_evidence_coverage_gate_persistence.py::test_discovery_spec_fact_projects_code_evidence_coverage_skip[None-False]",
+      "tests/test_code_evidence_coverage_gate_persistence.py::test_discovery_spec_fact_projects_code_evidence_coverage_skip[True-True]",
+      "tests/test_code_evidence_coverage_gate_persistence.py::test_spec_orm_declares_code_evidence_coverage_skip_fail_closed",
+      "tests/test_code_evidence_coverage_gate_persistence.py::test_spec_rest_patch_forwards_and_returns_code_evidence_skip",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-board-False-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-board-False-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-board-True-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-board-True-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-none-False-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-none-False-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-none-True-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-none-True-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-spec-False-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-spec-False-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-spec-True-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[complete-spec-True-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-False-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-False-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-True-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-True-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-False-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-False-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-True-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-True-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-False-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-False-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-True-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-True-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-False-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-False-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-True-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-True-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-False-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-False-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-True-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-True-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-False-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-False-rest]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-True-mcp]",
+      "tests/test_spec_planning_code_evidence_parity.py::test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-True-rest]"
+    ],
+    "assertions": [
+      "The Code Evidence coverage skip survives the Board and default template SQLite round trip and is accepted by the Board settings REST patch.",
+      "The Spec flag survives persistence and remains scoped to the Spec.",
+      "With a complete native projection, a Board or Spec skip resolves the coverage check to off. Without a skip it resolves to blocking.",
+      "Incomplete or unavailable native projections block validation and leave the stored Spec unchanged under both skip scopes, with or without the quality gate."
+    ]
+  }
+}

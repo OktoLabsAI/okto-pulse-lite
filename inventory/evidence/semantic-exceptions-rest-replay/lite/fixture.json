@@ -1,0 +1,67 @@
+{
+  "skip": {
+    "board_id": "8550ce06-995f-4b93-9e1c-7ca8ff7e5378",
+    "subject_id": "dac6fa4d-966e-482c-9bba-30bc05050d25",
+    "guideline_id": "eb792615-2c55-40d3-9fc2-5bc4c74e4d18",
+    "guideline_revision_id": "5427feab-e170-45f0-a3c1-417ce610f9cc",
+    "binding_id": "adbb17e3-6879-5139-a520-3e0e8d29a03c"
+  },
+  "history": {
+    "board_id": "e1daf8f4-4df1-4e90-a404-51e8f72ee220",
+    "subject_id": "04ca864a-3e30-4fdc-b742-e2f800bb203b",
+    "guideline_id": "2ecf417d-d2ea-4cf4-99ee-058ac9ea043d",
+    "guideline_revision_id": "51229f3d-a38e-4bfb-b995-cc6f31dc4036",
+    "binding_id": "3e8b5483-fa91-5c5e-bc85-e0c48f6bb6b6",
+    "skip_id": "f9269458e7be767c6951ac774c6950b19cb4a837675d161d260d7d8043bd14eb",
+    "replacement_skip_id": "f52ba0bdfe35e02ee9c292f473f55a19f1a7a45f0b9a25a1e559e9ffcb306d06",
+    "misc_ids": {
+      "0f2c2ea5485e082142726a48acbcb52a8c855427444dacf4f1be2510bdd84024": "historical.create",
+      "e3e65b7b3683592233c425c50ddd3145277d76be115a6659c404e062a8d671ec": "historical.revoke",
+      "9d62347190f5ec0b995c0dcedff58a952ce09ea24cfd4f9e9188f3dc048bf9a1": "historical.active"
+    }
+  },
+  "review": {
+    "board_id": "a7eefd2f-8bc6-4f46-bab8-ec12c237c75b",
+    "subject_id": "710b0cf5-d906-403b-bdcc-638d8fb80af2",
+    "guideline_id": "50f1dac6-b45d-4f5f-b804-15c073f7cc54",
+    "guideline_revision_id": "21b6b169-b211-4140-9dc3-ae13568dceb4",
+    "binding_id": "99a43ee8-f14f-5557-a0a5-38b603336f0e",
+    "waiver_id": "b24eec88-0413-5168-8571-2632c8005ab7",
+    "evidence_refs": [
+      {
+        "source_type": "ideation",
+        "source_id": "710b0cf5-d906-403b-bdcc-638d8fb80af2",
+        "source_version": 1,
+        "content_hash": "8233dc2f2c5c7dbe01e4959366166ccd52d8e46799b0d5422067731f1a8f8195"
+      }
+    ],
+    "misc_ids": {
+      "cbede67be3d4024a7f7824c95517df2449a6d75bddd4cd05e1bf500ade88c8a0": "review.finding",
+      "e9d038dc790e8ba1b19bd926a4483eecb967d8bdceb8919c9a53f8a3edb4cba1": "review.metric",
+      "c356a8b7104c95b6398ac533ff27b97476d7185c720f0288ce9eab4b93dc0048": "review.receipt",
+      "a3f07508-aec1-51a4-9a70-0b3544642b4b": "review.requested"
+    }
+  },
+  "reject": {
+    "board_id": "659394ae-a071-4637-841e-7e4e3b840fcc",
+    "subject_id": "aec6b1bb-7da6-463e-ad94-3c5808c65758",
+    "guideline_id": "a4098f7d-fe0e-4244-beca-685fcf09438b",
+    "guideline_revision_id": "0fcdf4de-308b-484e-a7d2-73a80cbc5c24",
+    "binding_id": "e03d15f3-5593-5828-ba73-5d428f494ecb",
+    "waiver_id": "717d120d-83b9-5bbb-a4a5-03c3cc8056a1",
+    "evidence_refs": [
+      {
+        "source_type": "ideation",
+        "source_id": "aec6b1bb-7da6-463e-ad94-3c5808c65758",
+        "source_version": 1,
+        "content_hash": "43a108bff2a04a76ccbe402c49042ac97f54dfaf464c60e2efbac32036c4d871"
+      }
+    ],
+    "misc_ids": {
+      "72f31cadd40c6bfe2a8cd069064fe4006f617a2fa6dd77c4358c82eed43b34c4": "reject.finding",
+      "f77e0cbc66fc915f86613f09f43416c0c057bfec16fcb1e327b49559b017774b": "reject.metric",
+      "fd60348423d995f122dfe149f8aafa58c96b752f3ea30c5110f9819a88809613": "reject.receipt",
+      "5a3c1f2f-4e4e-5739-9a85-5e53f9aa624b": "reject.requested"
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "authority": [
+    "A02",
+    "A68",
+    "A92"
+  ],
+  "scope": "Repeat the pinned source and registry census. Bind the HTTP inventory to OpenAPI and reviewed UI declarations to tagged evidence.",
+  "checked_candidate": "0d68368f27a6ed8c2a2fa4ae8c7e40d3eaac4771",
+  "pinned": {
+    "core": {
+      "commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "tree": "f6b6b93c9809271aa3b4970cabcaf1e3962be857"
+    },
+    "community": {
+      "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "tree": "57b9a204414dbbaf015e63895bf7bdad27fb12ef"
+    }
+  },
+  "source_census_python": "3.13.1",
+  "typescript_parser": "5.6.3",
+  "typescript_module_count": 772,
+  "frontend_test_declarations": 2614,
+  "runtime_probe": {
+    "python": "3.11.14",
+    "dependencies": {
+      "fastapi": "0.136.1",
+      "fastmcp": "2.14.7",
+      "mcp": "1.27.0",
+      "pydantic": "2.13.3"
+    },
+    "core_and_transport_tool_count": 290,
+    "community_resource_count": 54,
+    "http_route_method_count": 433,
+    "websocket_route_count": 0,
+    "scope": "Registration and contract introspection only. No app lifespan, store, or tools called."
+  },
+  "probe_setup": "The pinned paired wheels supply distribution metadata in a scratch dependency target. Source callbacks are imported from the byte-preserving Git archives.",
+  "replay_canonicalization": "CSV is an ordered sequence of parsed rows. JSON values are compared as parsed data and hashed with sorted keys.",
+  "independent_replay_matches": {
+    "inventory/architecture.csv": "c4c394a94d47f71ee85d0bdff34219c4097ba2eac737a3040fe8dff6928d71ca",
+    "inventory/baseline-identity.json": "c90896d37399054e5697c3da6466d1e4d8c10603042cdf9469a2a5d5dbfbb860",
+    "inventory/domain.csv": "69fc4c731416f1b122cf072b1f368b06b19b251fd61183f476083b523cabff10",
+    "inventory/files.csv": "695792fc5939a2bcedaf216557d94d06723bd47d00540598337d118cb4096b59",
+    "inventory/frontend_test_files.csv": "a39b0db6559c89f38aeac3e4d60d10985b852cb8e61b097d63806196b65d6e92",
+    "inventory/gate_candidates.csv": "d345b198205caf0b78998fc1731e306323e36fdeb07bea06fa1482b4fe5153ae",
+    "inventory/resource_candidates.csv": "c742f7e09c1fcc8f8a72f878f917694930207bf4fa8fd8994bd705dd6f8231e9",
+    "inventory/source-census.json": "8d589cc1af0b55ba07bb5d057d5b987b110ee9eeef57db625dd4aed8030bd068",
+    "inventory/SOURCE_CHANGE_MATRIX.csv": "bd6e4a5f6b8a8c97dee03963cdd27965f88c40ecdcfeb6c4f3c22d9bfcd2ca08",
+    "inventory/test_baseline.csv": "33a7bad81a77be1a8dc804f81b26b90bed5f2faf0abbbfee93f673184465b9a4",
+    "inventory/baseline-contract-counts.json": "63a9002a2ca0c034c0e79b17e41de587f2d05f3ba127033242588342080e66b0",
+    "inventory/baseline-mcp-resources.json": "4ae9567de596385875415b48a9037b82abb43996c309e0d13a6170ff3c7395c6",
+    "inventory/baseline-mcp-schemas.json": "df7a091ac0380c61b4f18ec15898cc6fd0e56b1a6e497d32f89089108114bbd1",
+    "inventory/baseline-openapi.json": "8ebddd5f40f2ecd649619d24fb3ff1f40865e561ba54110cf93d531305e9e0da",
+    "inventory/baseline-websockets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "inventory/mcp_tools.csv": "cef70272119fe11c3c457fe32413a15a3fca224ff60afc3d477b317f41d9ef22",
+    "inventory/frontend-api-by-module.json": "cc87f75642162a80e0999ce6b1146f34220d869bb433deb1ffd003d088be9920",
+    "inventory/frontend-api-reference-candidates.json": "95cb7600b3449aa6cd948e6d40a167ffb5dd3da7165f8aed702ea0601b822446",
+    "inventory/frontend_api_calls.csv": "900e74e621afd6e8d1cdbec2adf62474562d54cb05d3561543127c77a8723382",
+    "inventory/frontend_tests.csv": "97d4930016293442768b29b88ba3b688a08f49e58e2b7f25799593bdedf0c233",
+    "GATE_MATRIX.csv": "8064f48c8b6f1a60558a0037b5f6065b3ca8151e49ce529179c3c976ad5ea0c4"
+  },
+  "rest": {
+    "rest_openapi_operations": 424,
+    "rest_excluded_application_operations": [
+      "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
+    ],
+    "registered": 433,
+    "operations_with_documented_parameters": 401,
+    "operations_with_registered_dependencies": 421,
+    "dependency_names": [
+      "fastapi.security.http.HTTPBearer",
+      "okto_pulse.community.api.auth_deps.get_current_principal",
+      "okto_pulse.community.api.auth_deps.get_current_user",
+      "okto_pulse.community.api.auth_deps.get_current_user_id",
+      "okto_pulse.community.api.auth_deps.get_realm_id",
+      "okto_pulse.community.api.auth_deps.require_principal",
+      "okto_pulse.community.api.auth_deps.require_user",
+      "okto_pulse.community.api.cards_pagination.validate_card_list_query",
+      "okto_pulse.community.api.code_traceability._human_submission_size",
+      "okto_pulse.community.api.columns_pagination.parse_columns_parameters",
+      "okto_pulse.community.api.deps.get_read_unit_of_work",
+      "okto_pulse.community.api.deps.get_unit_of_work",
+      "okto_pulse.community.api.deps.get_unit_of_work_factory",
+      "okto_pulse.community.api.guidelines._require_board_guideline_adoption_manager",
+      "okto_pulse.community.api.kg_routes.require_kg_actor",
+      "okto_pulse.community.api.kg_routes.require_kg_board_actor",
+      "okto_pulse.community.api.kg_routes.require_kg_board_writer_actor",
+      "okto_pulse.community.api.kg_routes.require_kg_stream_board_actor",
+      "okto_pulse.community.api.lookups.validate_ideation_lookup_query",
+      "okto_pulse.community.api.lookups.validate_spec_lookup_query",
+      "okto_pulse.community.api.pagination.validate_ideation_pagination_query",
+      "okto_pulse.community.api.pagination.validate_pagination_query",
+      "okto_pulse.community.api.pagination.validate_story_pagination_query",
+      "okto_pulse.community.api.policy_governance.get_policy_governance_facade",
+      "okto_pulse.community.api.quality_assessments._assessment_kind_query_guard.<locals>.validate",
+      "okto_pulse.community.api.quality_assessments._preflight_reader",
+      "okto_pulse.community.api.quality_assessments._validate_rest_page_query",
+      "okto_pulse.community.api.refinements._validate_research_decision_pagination_query",
+      "okto_pulse.community.api.refinements_pagination.validate_board_refinement_query",
+      "okto_pulse.community.api.validation_cycles._reader"
+    ],
+    "published_inventory_canonical_sha256": "9e95f3536ec25489de0166bfb03ebd3ba6d7c7d3cb8b5c6176026321b30c6c01"
+  },
+  "ui": {
+    "ui_baseline_capture_bindings": 20,
+    "ui_baseline_capture_files": 16,
+    "declarations": 3762,
+    "published_inventory_canonical_sha256": "639a1270c108449a546d3cc819bc2426faeb3c3665af67acc9be92e64fe63f5e"
+  },
+  "rejected_in_memory_mutations": {
+    "public method/route omitted": "OpenAPI bindings: missing [('GET', '/api/v1/boards')], extra []",
+    "wrong operation ID": "api_routes:community:GET:/api/v1/boards disagrees with {'include_in_schema': 'true', 'operation_id': 'list_boards_api_v1_boards_get'}",
+    "missing documented parameters": "OpenAPI parameters disagrees with api_routes:community:GET:/api/v1/boards",
+    "wrong documented responses": "OpenAPI responses disagrees with api_routes:community:GET:/api/v1/boards",
+    "wrong hidden route status": "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue disagrees with {'include_in_schema': 'false', 'operation_id': '', 'parameters': '', 'request': '', 'responses': '', 'handler': 'requeue_persisted_delivery_readiness', 'status': '202'}",
+    "repeated dependency": "Noncanonical registered dependencies for api_routes:community:GET:/api/v1/boards",
+    "missing screenshot inventory binding": "UI capture bindings: missing ['ui_components:community:frontend/src/App.tsx#App::154'], extra []",
+    "wrong screenshot proof digest": "Baseline UI screenshot checksum disagrees with its report: output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
+    "wrong screenshot source commit": "UI capture report does not refer to the pinned Community commit: inventory\\r5-dark-theme-pair-verification.json"
+  },
+  "ci_inventory_result": {
+    "matrix_rows": 30393,
+    "replayed_classifications": 30393,
+    "source_inventory_counts": {
+      "architecture": 1234,
+      "domain": 2430,
+      "files": 5338,
+      "frontend_test_files": 330,
+      "gate_candidates": 1166,
+      "resource_candidates": 407,
+      "test_baseline": 14763
+    },
+    "derived_inventories": {
+      "rest_application_registrations": 425,
+      "rest_framework_registrations": [
+        "GET:/docs",
+        "GET:/docs/oauth2-redirect",
+        "GET:/openapi.json",
+        "GET:/redoc",
+        "HEAD:/docs",
+        "HEAD:/docs/oauth2-redirect",
+        "HEAD:/openapi.json",
+        "HEAD:/redoc"
+      ],
+      "rest_openapi_operations": 424,
+      "rest_excluded_application_operations": [
+        "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
+      ],
+      "mcp_tools": 290,
+      "mcp_resources": 54,
+      "ui_declarations": 3762,
+      "gate_contract_and_setting_rows": 77,
+      "ui_baseline_capture_bindings": 20,
+      "ui_baseline_capture_files": 16,
+      "addendum_rows": 15,
+      "lite_additions": 94
+    },
+    "full_report_sha256": "ce1f4a10eb1f2f72f13795347ae8fd1a2b65a8b9d9313873f4bf9061ba14f56c"
+  },
+  "remaining_scope": "The replay verifies the generated declaration and registration sets. Captures cover the reviewed rendered declarations. Domain and gate candidates still require semantic coverage review, and functional preservation has its own acceptance evidence.",
+  "domain_enum_replay": {
+    "candidate_runtime_commit": "529e05a82ec6374f94b8a4a7a089c1d1ad8d91b8",
+    "scope": "Module-level class declarations inheriting from standard-library Enum types and assignments using their factories. Replay from both pinned Git trees and compare with the R5 declarations.",
+    "results": {
+      "class_declarations": 368,
+      "factory_declarations": 2,
+      "preserved": 369,
+      "approved_rest_audit_addition": 1
+    },
+    "new_domain_inventory_rows": 101,
+    "new_keep_rows_with_whole_file_proof": 71,
+    "new_keep_rows_with_exact_declaration_proof": 30,
+    "domain_rows_after_replay": 2697,
+    "approved_delta": {
+      "id": "domain:core:src/okto_pulse/core/kg/rebuild_audit.py#CognitiveUnsafePayloadSurface",
+      "authority": "M02/M11/R08",
+      "additional_member": {
+        "REST_UPDATE": "rest_update"
+      }
+    },
+    "inventory_artifacts": [
+      {
+        "path": "inventory/domain.csv",
+        "sha256": "81b93fb54baa5ee30693f24da854a1b398408f79540875900753e28cbd9373bb"
+      },
+      {
+        "path": "inventory/SOURCE_CHANGE_MATRIX.csv",
+        "sha256": "3ed21faf819624cf8ad2d667b1385f5e423ec9b1d94954a6e0a9faf322ad517a"
+      },
+      {
+        "path": "inventory/source-census.json",
+        "sha256": "a0e277f7f5313f15f990d60b5593a42723d990236348f061ffcbfdd397990698"
+      },
+      {
+        "path": "inventory/r5-pinned-declaration-results.csv",
+        "sha256": "ad22b7c6b6c7188cc3e2b919236658bac4336f67e3ca84bf15bbe1fd673e1aad"
+      }
+    ],
+    "negative_controls": {
+      "rejected": [
+        "unindexed pinned enum",
+        "changed pinned member declarations"
+      ],
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/domain-enums-529e05a8/enum-negative-controls.log",
+        "sha256": "3eab341b1fca364c396ef7764cb5156d00173162b097b99e0feb16491f92f808"
+      }
+    },
+    "targeted_runtime": {
+      "passed": 8,
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_query_contract_v1": 7,
+        "tests.test_kg_agent_workflows_rest": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/domain-enums-529e05a8/enum-behavior.xml",
+        "sha256": "f845f19a6b5da5d5e5d8fa21c533f9c5b59072e81accf01a377ac7d9de51a744"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/domain-enums-529e05a8/enum-behavior.log",
+        "sha256": "ef38e4f4dcdc01903d533c8e30294ac9dcd9709d1bf0e72e7e35585c419582aa"
+      }
+    }
+  }
+}

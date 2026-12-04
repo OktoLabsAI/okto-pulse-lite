@@ -1,0 +1,245 @@
+{
+  "acceptance": [
+    "A20",
+    "A21",
+    "A44",
+    "A68",
+    "A91",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "R08",
+    "K08",
+    "K15",
+    "K17",
+    "A1-14"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "3cdec1a311ef0274c406908e5ce4d967c60ea566c3c45177815648e1bbc67d6f",
+  "packaged_members_verified": [
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_access.py",
+    "pulse_lite/inbound/lite_mcp_read.py",
+    "pulse_lite/api/design_systems.py",
+    "pulse_lite/api/default_board_config.py",
+    "pulse_lite/resources/lite/project-resources.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_guide": {
+    "name": "project-resources",
+    "uri": "pulse-lite://guides/project-resources",
+    "version": 8,
+    "sha256": "7b0b83affcb4d50e7238ba7cfcb6e4e850bd390bda9294e1c88326b666c42da7",
+    "content_bytes": 3135,
+    "token_budget": 3135,
+    "mime_type": "text/markdown"
+  },
+  "test_runs": {
+    "native_catalog_default_scope_and_mockup_regression": {
+      "passed": 44,
+      "failed": 0,
+      "junit_sha256": "a720856a18bf03f75da23d0e07cdcf811868da529f9b2d0613c1a842ae5ff734"
+    },
+    "initial_lite_design_system_and_project_regression": {
+      "passed": 28,
+      "failed": 0,
+      "junit_sha256": "6d0404d2e01506640c569ae527a643a3c97efddde84c1718db1b92d549f1cbef"
+    },
+    "catalog_read_before_lite_schema_binding": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "e1377e6aa767f0b50830ae041fe1abbde86f5dec247414efa43bdc69627a3f34"
+    },
+    "current_lite_wire_and_project_group": {
+      "passed": 10,
+      "failed": 0,
+      "junit_sha256": "5141f9e162753f940393258aa8bc060f7451b44a109de3025cc54a66b7509d6f"
+    },
+    "installed_lite_wire_and_project_group": {
+      "passed": 10,
+      "failed": 0,
+      "junit_sha256": "2abb34f72daa69e5f52473266101927ccd0f5c2b2b39b6bc164ac8042ae88e4c"
+    }
+  },
+  "runtime_test": "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state",
+  "catalog_read": {
+    "original_failure": "The public pulse_read input schema rejected the Design System target enum.",
+    "request_fields": [
+      "board_id",
+      "target_type=design_system",
+      "target_id",
+      "profile?"
+    ],
+    "profiles": [
+      "summary",
+      "detail",
+      "full",
+      "legacy"
+    ],
+    "result": "Native catalog item and version under the Lite revision and provenance envelope.",
+    "authorization": "Existing native catalog authorization plus local Board assignment and the Design System read capability.",
+    "observed": [
+      "Lite full output equals native REST detail on the same linked catalog item.",
+      "Summary exposes payload availability, detail and legacy preserve full structured content.",
+      "The item read rejects pagination arguments and an unrelated Board scope.",
+      "A native catalog update advances the catalog item to version 2. The Board context continues to report its version 1 pin and flags the drift."
+    ],
+    "fixture": "Disposable SQLite and scoped local graph storage."
+  },
+  "rest_write_models_verified_against_tag": {
+    "design_systems.py": [
+      "CreateDesignSystemRequest",
+      "UpdateDesignSystemRequest",
+      "LinkDesignSystemRequest"
+    ],
+    "default_board_config.py": [
+      "SetTemplateDesignSystemRequest"
+    ]
+  },
+  "operations": {
+    "okto_pulse_create_design_system": {
+      "rest": "POST:/api/v1/design-systems",
+      "mapping": "native structured payload, global or inline scope and initial catalog version",
+      "field_mapping": {
+        "board_id": "body.board_id for inline entries; the global catalog uses the local operator principal",
+        "title": "body.title",
+        "scope": "body.scope, defaults to global",
+        "payload": "body.payload, retains the native structured object or null",
+        "status": "body.status, defaults to active"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "title"
+      ],
+      "baseline_and_installed_operation_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_list_design_systems": {
+      "rest": "GET:/api/v1/design-systems",
+      "mapping": "summary-only owner- or Board-scoped catalog with bounded cursor pages",
+      "field_mapping": {
+        "board_id": "query.board_id selects the authorized Board for inline entries",
+        "scope": "query.scope, defaults to global",
+        "limit": "query.limit, defaults to 50",
+        "cursor": "query.cursor, omitted for the first page",
+        "profile": "query.profile accepts summary"
+      },
+      "required_legacy_fields": [
+        "board_id"
+      ],
+      "baseline_and_installed_operation_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_get_design_system": {
+      "rest": "GET:/api/v1/design-systems/{design_system_id}",
+      "mapping": "scoped summary and payload-bearing catalog profiles with the native version; Lite reads the same catalog record",
+      "field_mapping": {
+        "board_id": "query.board_id for the authorized Board; Lite requires board_id",
+        "design_system_id": "path.design_system_id; Lite pulse_read uses target_id with target_type=design_system",
+        "profile": "query.profile or Lite profile, defaults to full; summary omits payload"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "design_system_id"
+      ],
+      "baseline_and_installed_operation_signatures_match": true,
+      "destination": "pulse_read"
+    },
+    "okto_pulse_update_design_system": {
+      "rest": "PATCH:/api/v1/design-systems/{design_system_id}",
+      "mapping": "partial catalog edits and native version increments for payload or title changes",
+      "field_mapping": {
+        "board_id": "query.board_id for Board-scoped authorization",
+        "design_system_id": "path.design_system_id",
+        "title": "body.title",
+        "payload": "body.payload",
+        "status": "body.status"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "design_system_id"
+      ],
+      "baseline_and_installed_operation_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_delete_design_system": {
+      "rest": "DELETE:/api/v1/design-systems/{design_system_id}",
+      "mapping": "native scoped catalog deletion and indistinguishable missing or foreign records",
+      "field_mapping": {
+        "board_id": "query.board_id for Board-scoped authorization",
+        "design_system_id": "path.design_system_id"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "design_system_id"
+      ],
+      "baseline_and_installed_operation_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_link_board_design_system": {
+      "rest": "POST:/api/v1/boards/{board_id}/design-system",
+      "mapping": "one explicit active Board link pinned to the saved catalog version",
+      "field_mapping": {
+        "board_id": "path.board_id or Lite board_id",
+        "design_system_id": "body.design_system_id or Lite pulse_project_save patch.design_system"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "design_system_id"
+      ],
+      "baseline_and_installed_operation_signatures_match": true,
+      "destination": "pulse_project_save"
+    },
+    "okto_pulse_unlink_board_design_system": {
+      "rest": "DELETE:/api/v1/boards/{board_id}/design-system",
+      "mapping": "explicit link removal with the native default snapshot fallback",
+      "field_mapping": {
+        "board_id": "path.board_id or Lite board_id with patch.design_system=null"
+      },
+      "required_legacy_fields": [
+        "board_id"
+      ],
+      "baseline_and_installed_operation_signatures_match": true,
+      "destination": "pulse_project_save"
+    },
+    "okto_pulse_get_board_design_system": {
+      "rest": "GET:/api/v1/boards/{board_id}/design-system",
+      "mapping": "effective link or snapshot with distinct pinned and catalog versions, gate and resolvability",
+      "field_mapping": {
+        "board_id": "path.board_id or Lite board_id with target_type=context"
+      },
+      "required_legacy_fields": [
+        "board_id"
+      ],
+      "baseline_and_installed_operation_signatures_match": true,
+      "destination": "pulse_read"
+    },
+    "okto_pulse_set_default_design_system": {
+      "rest": "POST:/api/v1/default-board-configurations/{template_id}/design-system",
+      "mapping": "global active default and canonical gate with copy-on-write on an active template",
+      "field_mapping": {
+        "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+        "template_id": "path.template_id",
+        "design_system_id": "body.design_system_id",
+        "gate_mode": "body.gate_mode, defaults to off",
+        "version": "optional body.version",
+        "snapshot": "optional body.snapshot"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "template_id",
+        "design_system_id"
+      ],
+      "baseline_and_installed_operation_signatures_match": true,
+      "destination": "REST/UI-only"
+    }
+  },
+  "pending_mcp_crosswalk_rows": 84,
+  "qualification": "Selected transport coverage. Aggregate A44 and A92 remain open."
+}

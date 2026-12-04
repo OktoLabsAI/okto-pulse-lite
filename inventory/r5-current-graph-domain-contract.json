@@ -1,0 +1,1348 @@
+{
+  "scope": "Native graph schema, typed relationship query contract and directed endpoint resolution.",
+  "candidate": "d141a9658e5a5821bd745c662107c7ab6f4c7789",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "wheel_sha256": "ce1b9cc3c5323a2b59537a8a9a8c65ba872bb0882395423874df7acb4f7b1c9f",
+  "baseline_modules": {
+    "kg.schema_contract": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/validation/repos/okto-pulse-core/src/okto_pulse/core/kg/schema_contract.py",
+      "sha256": "16f1cb3c35e3bef77b21897cf9103d69bbc5a60e9a8c4e5748ad272d03c2f389"
+    },
+    "kg.query_contract": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/validation/repos/okto-pulse-core/src/okto_pulse/core/kg/query_contract.py",
+      "sha256": "dbb89ff44761e708758d77ab8edc1a71308bd9e926d24d9e6fe9af8bf2018d2f"
+    },
+    "domain.kg_ontology": {
+      "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/validation/repos/okto-pulse-core/src/okto_pulse/core/domain/kg_ontology.py",
+      "sha256": "e99896832bfcfd3a8a3804481e4ab24b0cf35826a42d77d23711e87f6e51b0e4"
+    }
+  },
+  "installed_modules": {
+    "kg.schema_contract": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/runtime/Lib/site-packages/core/kg/schema_contract.py",
+      "sha256": "828b368fcb9375617aed1a3c57f7929d2b383b9c685e2647af1e97a16fd2fbb4"
+    },
+    "kg.query_contract": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/runtime/Lib/site-packages/core/kg/query_contract.py",
+      "sha256": "047d9bdb3ec9a7ce9ef9ee0bb3f2fa68e032c0df6cdf2d827b35e6517ae73dd0"
+    },
+    "domain.kg_ontology": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/runtime/Lib/site-packages/core/domain/kg_ontology.py",
+      "sha256": "e99896832bfcfd3a8a3804481e4ab24b0cf35826a42d77d23711e87f6e51b0e4"
+    }
+  },
+  "complete_definitions": {
+    "schema_version": "0.8.0",
+    "edge_layers": [
+      "deterministic",
+      "cognitive",
+      "fallback",
+      "legacy"
+    ],
+    "edge_metadata_columns": [
+      [
+        "layer",
+        "STRING"
+      ],
+      [
+        "rule_id",
+        "STRING"
+      ],
+      [
+        "created_by",
+        "STRING"
+      ],
+      [
+        "fallback_reason",
+        "STRING"
+      ]
+    ],
+    "vector_index_node_types": [
+      "Decision",
+      "Criterion",
+      "Constraint",
+      "Requirement",
+      "Entity",
+      "APIContract",
+      "TestScenario",
+      "Bug",
+      "Learning"
+    ],
+    "declaration_groups": [
+      {
+        "name": "supersedes",
+        "from": "Decision",
+        "to": "Decision"
+      },
+      {
+        "name": "contradicts",
+        "from": "Decision",
+        "to": "Decision"
+      },
+      {
+        "name": "derives_from",
+        "from": "Decision",
+        "to": "Requirement"
+      },
+      {
+        "name": "relates_to",
+        "from": "Decision",
+        "to": "Alternative"
+      },
+      {
+        "name": "mentions",
+        "from": "Decision",
+        "to": "Entity"
+      },
+      {
+        "name": "depends_on",
+        "from": "Decision",
+        "to": "Decision"
+      },
+      {
+        "name": "violates",
+        "from": "Bug",
+        "to": "Constraint"
+      },
+      {
+        "name": "implements",
+        "from": "APIContract",
+        "to": "Requirement"
+      },
+      {
+        "name": "tests",
+        "from": "TestScenario",
+        "to": "Criterion"
+      },
+      {
+        "name": "validates",
+        "from": "Learning",
+        "to": "Bug"
+      },
+      {
+        "name": "precedes",
+        "from": "Entity",
+        "to": "Entity"
+      },
+      {
+        "name": "precedes",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Entity",
+            "to": "Bug"
+          },
+          {
+            "from": "Bug",
+            "to": "Entity"
+          },
+          {
+            "from": "Bug",
+            "to": "Bug"
+          }
+        ]
+      },
+      {
+        "name": "implements",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "APIContract",
+            "to": "Constraint"
+          }
+        ]
+      },
+      {
+        "name": "supports",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Entity",
+            "to": "Requirement"
+          },
+          {
+            "from": "Entity",
+            "to": "Constraint"
+          },
+          {
+            "from": "Entity",
+            "to": "Criterion"
+          },
+          {
+            "from": "Entity",
+            "to": "APIContract"
+          },
+          {
+            "from": "Entity",
+            "to": "Decision"
+          },
+          {
+            "from": "Entity",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Entity",
+            "to": "Entity"
+          },
+          {
+            "from": "Bug",
+            "to": "Requirement"
+          },
+          {
+            "from": "Bug",
+            "to": "Constraint"
+          },
+          {
+            "from": "Bug",
+            "to": "Criterion"
+          },
+          {
+            "from": "Bug",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Bug",
+            "to": "APIContract"
+          },
+          {
+            "from": "Bug",
+            "to": "Decision"
+          }
+        ]
+      },
+      {
+        "name": "derives_from",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Entity",
+            "to": "Entity"
+          },
+          {
+            "from": "Constraint",
+            "to": "Requirement"
+          },
+          {
+            "from": "Requirement",
+            "to": "Requirement"
+          },
+          {
+            "from": "Decision",
+            "to": "Constraint"
+          },
+          {
+            "from": "Constraint",
+            "to": "Constraint"
+          },
+          {
+            "from": "Requirement",
+            "to": "Constraint"
+          }
+        ]
+      },
+      {
+        "name": "violates",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Bug",
+            "to": "Requirement"
+          },
+          {
+            "from": "Bug",
+            "to": "Criterion"
+          }
+        ]
+      },
+      {
+        "name": "overlaps",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Entity",
+            "to": "Entity"
+          }
+        ]
+      },
+      {
+        "name": "supersedes",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Decision",
+            "to": "Decision"
+          },
+          {
+            "from": "Criterion",
+            "to": "Criterion"
+          },
+          {
+            "from": "Constraint",
+            "to": "Constraint"
+          },
+          {
+            "from": "Assumption",
+            "to": "Assumption"
+          },
+          {
+            "from": "Requirement",
+            "to": "Requirement"
+          },
+          {
+            "from": "Entity",
+            "to": "Entity"
+          },
+          {
+            "from": "APIContract",
+            "to": "APIContract"
+          },
+          {
+            "from": "TestScenario",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Bug",
+            "to": "Bug"
+          },
+          {
+            "from": "Learning",
+            "to": "Learning"
+          },
+          {
+            "from": "Alternative",
+            "to": "Alternative"
+          }
+        ]
+      },
+      {
+        "name": "relates_to",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Decision",
+            "to": "Entity"
+          },
+          {
+            "from": "Decision",
+            "to": "Bug"
+          },
+          {
+            "from": "Learning",
+            "to": "Entity"
+          },
+          {
+            "from": "Learning",
+            "to": "Decision"
+          },
+          {
+            "from": "Learning",
+            "to": "Requirement"
+          },
+          {
+            "from": "Learning",
+            "to": "Constraint"
+          },
+          {
+            "from": "Learning",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Learning",
+            "to": "APIContract"
+          },
+          {
+            "from": "Learning",
+            "to": "Criterion"
+          },
+          {
+            "from": "Alternative",
+            "to": "Entity"
+          },
+          {
+            "from": "Alternative",
+            "to": "Decision"
+          },
+          {
+            "from": "Alternative",
+            "to": "Requirement"
+          },
+          {
+            "from": "Alternative",
+            "to": "Constraint"
+          },
+          {
+            "from": "Alternative",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Alternative",
+            "to": "APIContract"
+          },
+          {
+            "from": "Alternative",
+            "to": "Criterion"
+          },
+          {
+            "from": "Assumption",
+            "to": "Entity"
+          },
+          {
+            "from": "Assumption",
+            "to": "Decision"
+          },
+          {
+            "from": "Assumption",
+            "to": "Requirement"
+          },
+          {
+            "from": "Assumption",
+            "to": "Constraint"
+          },
+          {
+            "from": "Assumption",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Assumption",
+            "to": "APIContract"
+          },
+          {
+            "from": "Assumption",
+            "to": "Criterion"
+          }
+        ]
+      },
+      {
+        "name": "belongs_to",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Entity",
+            "to": "Entity"
+          },
+          {
+            "from": "Entity",
+            "to": "Bug"
+          },
+          {
+            "from": "Requirement",
+            "to": "Entity"
+          },
+          {
+            "from": "Constraint",
+            "to": "Entity"
+          },
+          {
+            "from": "Criterion",
+            "to": "Entity"
+          },
+          {
+            "from": "TestScenario",
+            "to": "Entity"
+          },
+          {
+            "from": "APIContract",
+            "to": "Entity"
+          },
+          {
+            "from": "Decision",
+            "to": "Entity"
+          },
+          {
+            "from": "Bug",
+            "to": "Entity"
+          },
+          {
+            "from": "Alternative",
+            "to": "Entity"
+          },
+          {
+            "from": "Assumption",
+            "to": "Entity"
+          },
+          {
+            "from": "Learning",
+            "to": "Entity"
+          }
+        ]
+      },
+      {
+        "name": "originates_from",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Bug",
+            "to": "Entity"
+          }
+        ]
+      },
+      {
+        "name": "covered_by",
+        "from": "multiple",
+        "to": "multiple",
+        "multi": true,
+        "pairs": [
+          {
+            "from": "Bug",
+            "to": "Entity"
+          },
+          {
+            "from": "Bug",
+            "to": "TestScenario"
+          }
+        ]
+      }
+    ],
+    "query": {
+      "version": "1.0",
+      "typed_artifact_kinds": [
+        "spec",
+        "card"
+      ],
+      "node_types": [
+        "Decision",
+        "Criterion",
+        "Constraint",
+        "Assumption",
+        "Requirement",
+        "Entity",
+        "APIContract",
+        "TestScenario",
+        "Bug",
+        "Learning",
+        "Alternative"
+      ],
+      "edge_types": [
+        "supersedes",
+        "contradicts",
+        "derives_from",
+        "relates_to",
+        "mentions",
+        "depends_on",
+        "violates",
+        "implements",
+        "tests",
+        "validates",
+        "precedes",
+        "supports",
+        "overlaps",
+        "belongs_to",
+        "originates_from",
+        "covered_by"
+      ],
+      "edge_endpoints": {
+        "supersedes": [
+          {
+            "from": "Decision",
+            "to": "Decision"
+          },
+          {
+            "from": "Criterion",
+            "to": "Criterion"
+          },
+          {
+            "from": "Constraint",
+            "to": "Constraint"
+          },
+          {
+            "from": "Assumption",
+            "to": "Assumption"
+          },
+          {
+            "from": "Requirement",
+            "to": "Requirement"
+          },
+          {
+            "from": "Entity",
+            "to": "Entity"
+          },
+          {
+            "from": "APIContract",
+            "to": "APIContract"
+          },
+          {
+            "from": "TestScenario",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Bug",
+            "to": "Bug"
+          },
+          {
+            "from": "Learning",
+            "to": "Learning"
+          },
+          {
+            "from": "Alternative",
+            "to": "Alternative"
+          }
+        ],
+        "contradicts": [
+          {
+            "from": "Decision",
+            "to": "Decision"
+          }
+        ],
+        "derives_from": [
+          {
+            "from": "Decision",
+            "to": "Requirement"
+          },
+          {
+            "from": "Entity",
+            "to": "Entity"
+          },
+          {
+            "from": "Constraint",
+            "to": "Requirement"
+          },
+          {
+            "from": "Requirement",
+            "to": "Requirement"
+          },
+          {
+            "from": "Decision",
+            "to": "Constraint"
+          },
+          {
+            "from": "Constraint",
+            "to": "Constraint"
+          },
+          {
+            "from": "Requirement",
+            "to": "Constraint"
+          }
+        ],
+        "relates_to": [
+          {
+            "from": "Decision",
+            "to": "Alternative"
+          },
+          {
+            "from": "Decision",
+            "to": "Entity"
+          },
+          {
+            "from": "Decision",
+            "to": "Bug"
+          },
+          {
+            "from": "Learning",
+            "to": "Entity"
+          },
+          {
+            "from": "Learning",
+            "to": "Decision"
+          },
+          {
+            "from": "Learning",
+            "to": "Requirement"
+          },
+          {
+            "from": "Learning",
+            "to": "Constraint"
+          },
+          {
+            "from": "Learning",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Learning",
+            "to": "APIContract"
+          },
+          {
+            "from": "Learning",
+            "to": "Criterion"
+          },
+          {
+            "from": "Alternative",
+            "to": "Entity"
+          },
+          {
+            "from": "Alternative",
+            "to": "Decision"
+          },
+          {
+            "from": "Alternative",
+            "to": "Requirement"
+          },
+          {
+            "from": "Alternative",
+            "to": "Constraint"
+          },
+          {
+            "from": "Alternative",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Alternative",
+            "to": "APIContract"
+          },
+          {
+            "from": "Alternative",
+            "to": "Criterion"
+          },
+          {
+            "from": "Assumption",
+            "to": "Entity"
+          },
+          {
+            "from": "Assumption",
+            "to": "Decision"
+          },
+          {
+            "from": "Assumption",
+            "to": "Requirement"
+          },
+          {
+            "from": "Assumption",
+            "to": "Constraint"
+          },
+          {
+            "from": "Assumption",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Assumption",
+            "to": "APIContract"
+          },
+          {
+            "from": "Assumption",
+            "to": "Criterion"
+          }
+        ],
+        "mentions": [
+          {
+            "from": "Decision",
+            "to": "Entity"
+          }
+        ],
+        "depends_on": [
+          {
+            "from": "Decision",
+            "to": "Decision"
+          }
+        ],
+        "violates": [
+          {
+            "from": "Bug",
+            "to": "Constraint"
+          },
+          {
+            "from": "Bug",
+            "to": "Requirement"
+          },
+          {
+            "from": "Bug",
+            "to": "Criterion"
+          }
+        ],
+        "implements": [
+          {
+            "from": "APIContract",
+            "to": "Requirement"
+          },
+          {
+            "from": "APIContract",
+            "to": "Constraint"
+          }
+        ],
+        "tests": [
+          {
+            "from": "TestScenario",
+            "to": "Criterion"
+          }
+        ],
+        "validates": [
+          {
+            "from": "Learning",
+            "to": "Bug"
+          }
+        ],
+        "precedes": [
+          {
+            "from": "Entity",
+            "to": "Entity"
+          },
+          {
+            "from": "Entity",
+            "to": "Bug"
+          },
+          {
+            "from": "Bug",
+            "to": "Entity"
+          },
+          {
+            "from": "Bug",
+            "to": "Bug"
+          }
+        ],
+        "supports": [
+          {
+            "from": "Entity",
+            "to": "Requirement"
+          },
+          {
+            "from": "Entity",
+            "to": "Constraint"
+          },
+          {
+            "from": "Entity",
+            "to": "Criterion"
+          },
+          {
+            "from": "Entity",
+            "to": "APIContract"
+          },
+          {
+            "from": "Entity",
+            "to": "Decision"
+          },
+          {
+            "from": "Entity",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Entity",
+            "to": "Entity"
+          },
+          {
+            "from": "Bug",
+            "to": "Requirement"
+          },
+          {
+            "from": "Bug",
+            "to": "Constraint"
+          },
+          {
+            "from": "Bug",
+            "to": "Criterion"
+          },
+          {
+            "from": "Bug",
+            "to": "TestScenario"
+          },
+          {
+            "from": "Bug",
+            "to": "APIContract"
+          },
+          {
+            "from": "Bug",
+            "to": "Decision"
+          }
+        ],
+        "overlaps": [
+          {
+            "from": "Entity",
+            "to": "Entity"
+          }
+        ],
+        "belongs_to": [
+          {
+            "from": "Entity",
+            "to": "Entity"
+          },
+          {
+            "from": "Entity",
+            "to": "Bug"
+          },
+          {
+            "from": "Requirement",
+            "to": "Entity"
+          },
+          {
+            "from": "Constraint",
+            "to": "Entity"
+          },
+          {
+            "from": "Criterion",
+            "to": "Entity"
+          },
+          {
+            "from": "TestScenario",
+            "to": "Entity"
+          },
+          {
+            "from": "APIContract",
+            "to": "Entity"
+          },
+          {
+            "from": "Decision",
+            "to": "Entity"
+          },
+          {
+            "from": "Bug",
+            "to": "Entity"
+          },
+          {
+            "from": "Alternative",
+            "to": "Entity"
+          },
+          {
+            "from": "Assumption",
+            "to": "Entity"
+          },
+          {
+            "from": "Learning",
+            "to": "Entity"
+          }
+        ],
+        "originates_from": [
+          {
+            "from": "Bug",
+            "to": "Entity"
+          }
+        ],
+        "covered_by": [
+          {
+            "from": "Bug",
+            "to": "Entity"
+          },
+          {
+            "from": "Bug",
+            "to": "TestScenario"
+          }
+        ]
+      },
+      "graph_layers": [
+        "canonical",
+        "working",
+        "all"
+      ],
+      "related_context": {
+        "directions": [
+          "both",
+          "incoming",
+          "outgoing"
+        ],
+        "max_depths": [
+          1,
+          2
+        ]
+      },
+      "similarity": {
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "cognitive_outcome_types": [
+        "relation_created",
+        "candidate_created",
+        "formal_decision_promoted",
+        "existing_decision_linked",
+        "contradiction_dismissed",
+        "no_action_required"
+      ],
+      "cypher_read_subset": {
+        "root_operations": [
+          "MATCH",
+          "OPTIONAL",
+          "UNWIND",
+          "WITH",
+          "RETURN"
+        ],
+        "clauses": [
+          "MATCH",
+          "WHERE",
+          "RETURN",
+          "WITH",
+          "ORDER",
+          "BY",
+          "LIMIT",
+          "UNWIND",
+          "OPTIONAL",
+          "UNION",
+          "AS",
+          "AND",
+          "OR",
+          "NOT",
+          "IN",
+          "IS",
+          "NULL",
+          "TRUE",
+          "FALSE",
+          "CONTAINS",
+          "STARTS",
+          "ENDS",
+          "DISTINCT",
+          "COUNT",
+          "COLLECT",
+          "SUM",
+          "AVG",
+          "MIN",
+          "MAX",
+          "CASE",
+          "WHEN",
+          "THEN",
+          "ELSE",
+          "END",
+          "DESC",
+          "ASC"
+        ],
+        "unsupported_error": "unsupported_operation",
+        "write_error": "unsafe_cypher"
+      }
+    }
+  },
+  "measurements": {
+    "node_types": 11,
+    "relationship_names": 16,
+    "directed_endpoint_pairs": 85,
+    "resolver_cases": 2448,
+    "resolver_accepted": 92,
+    "resolver_denials": 2356
+  },
+  "precedes": [
+    {
+      "from": "Entity",
+      "to": "Entity"
+    },
+    {
+      "from": "Entity",
+      "to": "Bug"
+    },
+    {
+      "from": "Bug",
+      "to": "Entity"
+    },
+    {
+      "from": "Bug",
+      "to": "Bug"
+    }
+  ],
+  "depends_on": [
+    {
+      "from": "Decision",
+      "to": "Decision"
+    }
+  ],
+  "baseline_and_installed_resolver_equal": true,
+  "baseline_runtime_diagnostic_sha256": "f4ef33b6ddbfe006a56739cabd8297b65edc30eebf6e02fdb6d6db0b91b5b963",
+  "installed_runtime_diagnostic_sha256": "642c3a153c75dbcaaf137076f293492bc8d158a14e6fb6629f75fa53c93d0621",
+  "behavioral_replay": {
+    "candidate": "3f9602e5efdf36f40a184597a817a41729b3bf1f",
+    "selectors": [
+      "upstream/core/tests/test_kg_query_contract_v1.py",
+      "upstream/core/tests/test_card_dependency_projection.py",
+      "tests/test_grafx_card_dependency_projection.py",
+      "tests/test_kg_routes_grafx_relationship_layout.py",
+      "tests/test_grafx_related_context_filters.py",
+      "tests/test_native_spec_relationship_parity.py"
+    ],
+    "exit_code": 0,
+    "counts": {
+      "passed": 60
+    },
+    "artifacts": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-contract-focused-tests/junit.xml",
+        "sha256": "51d46a6ca4cb2055d86e0efc9d1ff9d882047efe5c7434cef570d0869137f526"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-contract-focused-tests/pytest.log",
+        "sha256": "c93e06b718f264bc32b07807dcb44309cedcffaa22c6ad47c148fc308eba19e6"
+      }
+    }
+  },
+  "authority": [
+    "K06",
+    "K09",
+    "A02",
+    "A10",
+    "A87"
+  ],
+  "limits": "This report qualifies the native graph vocabulary, endpoint resolver and selected graph operations. Earlier installed screenshots and UI journeys remain the evidence for rendering.",
+  "installed_endpoint_resolution": {
+    "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/graph-endpoint-resolution/resolve-installed.py",
+      "sha256": "a7bd25bd9c37f2aff2990db503d4056f4f1792f67a8efe457073851c5af5fa58"
+    },
+    "matrix": {
+      "path": "inventory/evidence/graph-endpoint-resolution/endpoint-matrix.json.gz",
+      "sha256": "47c6593e89e824fde63a03bc9bfc4cb94b153ee93b445b6b2818cbbe188168ff"
+    },
+    "runtimes": {
+      "tagged": {
+        "path": "inventory/evidence/graph-endpoint-resolution/tagged.json",
+        "sha256": "297bb614b78b4ef5bee01dd950beffbe07f7a0e516e672a05d484742a6826ce2"
+      },
+      "lite": {
+        "path": "inventory/evidence/graph-endpoint-resolution/lite.json",
+        "sha256": "4cf1ec159890fcb6c45e669e3b6f6c200fff0a1e684d1e075fa608ba583df0dc"
+      }
+    }
+  },
+  "installed_projection_suite": {
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "selectors": [
+      "tests/test_grafx_card_dependency_projection.py",
+      "tests/test_kg_routes_grafx_relationship_layout.py",
+      "tests/test_grafx_related_context_filters.py",
+      "tests/test_native_spec_relationship_parity.py",
+      "tests/test_projection_materialized_parity.py"
+    ],
+    "cases_by_module": {
+      "tests.test_grafx_card_dependency_projection": 4,
+      "tests.test_grafx_related_context_filters": 19,
+      "tests.test_kg_routes_grafx_relationship_layout": 14,
+      "tests.test_native_spec_relationship_parity": 2,
+      "tests.test_projection_materialized_parity": 21
+    },
+    "command": [
+      "python",
+      "-I",
+      "-B",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--basetemp",
+      "<disposable>/pytest-temp",
+      "--junitxml",
+      "<disposable>/pytest.xml",
+      "tests/test_grafx_card_dependency_projection.py",
+      "tests/test_kg_routes_grafx_relationship_layout.py",
+      "tests/test_grafx_related_context_filters.py",
+      "tests/test_native_spec_relationship_parity.py",
+      "tests/test_projection_materialized_parity.py"
+    ],
+    "execution_scope": "Current tagged Community and Lite test blobs, their installed packages and disposable storage. Pytest reported optional timeout marks and JUnit property warnings.",
+    "editions": {
+      "tagged": {
+        "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "installation": {
+          "path": "inventory/evidence/current-writer-authority/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        },
+        "test_inputs": {
+          "tests/test_grafx_card_dependency_projection.py": "8a6a3c6ce8e7b24ea26062c8fe4da3c4894b4338",
+          "tests/test_kg_routes_grafx_relationship_layout.py": "a593aa80c0471ae4c58edd971815400929669b23",
+          "tests/test_grafx_related_context_filters.py": "045c49cac0203a927803ccec6c965f0bcbe052d3",
+          "tests/test_native_spec_relationship_parity.py": "1d4870116efe2ad5b7639a193f74648fef04440a",
+          "tests/test_projection_materialized_parity.py": "fd11803275b9ae80e72ec0040e7a6234def7f2e5",
+          "tests/conftest.py": "baa45f0cbce4c2304cd07b359420d006fa3845e0"
+        },
+        "artifacts": {
+          "junit": {
+            "path": "inventory/evidence/graph-installed-projection-suite/tagged-pytest.xml",
+            "sha256": "e8ca75c724084c7845edcf34312bd2eb24109e8aceef1d917eeaa766c83ef8b3"
+          },
+          "log": {
+            "path": "inventory/evidence/graph-installed-projection-suite/tagged-pytest.log",
+            "sha256": "4278325d9219ef94c35f4dd00819dbc69e45b5db1c0db93e8f0a49fa74d567f1"
+          },
+          "terminal": {
+            "path": "inventory/evidence/graph-installed-projection-suite/tagged-pytest.exit",
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        }
+      },
+      "lite": {
+        "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+        "installation": {
+          "path": "inventory/evidence/current-writer-authority/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        },
+        "test_inputs": {
+          "tests/test_grafx_card_dependency_projection.py": "1153c88c5745ad2a9a2e95b51edc1ddeda447330",
+          "tests/test_kg_routes_grafx_relationship_layout.py": "7cfe2b287886bfaf707ddc1d8c930d2e4bf11ac4",
+          "tests/test_grafx_related_context_filters.py": "d6c019133572e1626a8b077460668dda66fdb49e",
+          "tests/test_native_spec_relationship_parity.py": "344abe6a62ec74183896bcb1cc5212d48f743a69",
+          "tests/test_projection_materialized_parity.py": "189f457b460dafe95599347865b570dac7c7d6bf",
+          "tests/conftest.py": "98d4c2a44fe12a5692ada79a6aaf1bf12d09a3b2"
+        },
+        "artifacts": {
+          "junit": {
+            "path": "inventory/evidence/graph-installed-projection-suite/lite-pytest.xml",
+            "sha256": "874e8b12b5a3bf41ddd0cd7e52cb73f246e001c5ae22d59dfa89369195eca832"
+          },
+          "log": {
+            "path": "inventory/evidence/graph-installed-projection-suite/lite-pytest.log",
+            "sha256": "e3a6c8405c7f2fe270681d13ac6e1f9c429f7e1eb666476f2b760b2bac32d59e"
+          },
+          "terminal": {
+            "path": "inventory/evidence/graph-installed-projection-suite/lite-pytest.exit",
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          }
+        }
+      }
+    }
+  },
+  "installed_physical_relationship_layout": {
+    "scope": "Installed adapter layout and bootstrap manifest, checked against the archived Grafx Board catalog. Every named and unknown relationship is tried in both endpoint directions.",
+    "runner": {
+      "path": "inventory/evidence/grafx-physical-relationship-layout/resolve-physical.py",
+      "sha256": "31452c3ac210264f6a70432d00da9461682b5989ec6497523ec677f144f8143d"
+    },
+    "catalog_links": {
+      "belongs_to": [
+        "grafx_schema:community:board:rel:belongs_to__APIContract__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Alternative__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Assumption__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Bug__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Constraint__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Criterion__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Decision__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Entity__Bug",
+        "grafx_schema:community:board:rel:belongs_to__Entity__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Learning__Entity",
+        "grafx_schema:community:board:rel:belongs_to__Requirement__Entity",
+        "grafx_schema:community:board:rel:belongs_to__TestScenario__Entity"
+      ],
+      "contradicts": [
+        "grafx_schema:community:board:rel:contradicts__Decision__Decision"
+      ],
+      "covered_by": [
+        "grafx_schema:community:board:rel:covered_by__Bug__Entity",
+        "grafx_schema:community:board:rel:covered_by__Bug__TestScenario"
+      ],
+      "depends_on": [
+        "grafx_schema:community:board:rel:depends_on__Decision__Decision"
+      ],
+      "derives_from": [
+        "grafx_schema:community:board:rel:derives_from__Constraint__Constraint",
+        "grafx_schema:community:board:rel:derives_from__Constraint__Requirement",
+        "grafx_schema:community:board:rel:derives_from__Decision__Constraint",
+        "grafx_schema:community:board:rel:derives_from__Decision__Requirement",
+        "grafx_schema:community:board:rel:derives_from__Entity__Entity",
+        "grafx_schema:community:board:rel:derives_from__Requirement__Constraint",
+        "grafx_schema:community:board:rel:derives_from__Requirement__Requirement"
+      ],
+      "implements": [
+        "grafx_schema:community:board:rel:implements__APIContract__Constraint",
+        "grafx_schema:community:board:rel:implements__APIContract__Requirement"
+      ],
+      "mentions": [
+        "grafx_schema:community:board:rel:mentions__Decision__Entity"
+      ],
+      "originates_from": [
+        "grafx_schema:community:board:rel:originates_from__Bug__Entity"
+      ],
+      "overlaps": [
+        "grafx_schema:community:board:rel:overlaps__Entity__Entity"
+      ],
+      "precedes": [
+        "grafx_schema:community:board:rel:precedes__Bug__Bug",
+        "grafx_schema:community:board:rel:precedes__Bug__Entity",
+        "grafx_schema:community:board:rel:precedes__Entity__Bug",
+        "grafx_schema:community:board:rel:precedes__Entity__Entity"
+      ],
+      "relates_to": [
+        "grafx_schema:community:board:rel:relates_to__Alternative__APIContract",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Constraint",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Criterion",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Decision",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Entity",
+        "grafx_schema:community:board:rel:relates_to__Alternative__Requirement",
+        "grafx_schema:community:board:rel:relates_to__Alternative__TestScenario",
+        "grafx_schema:community:board:rel:relates_to__Assumption__APIContract",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Constraint",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Criterion",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Decision",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Entity",
+        "grafx_schema:community:board:rel:relates_to__Assumption__Requirement",
+        "grafx_schema:community:board:rel:relates_to__Assumption__TestScenario",
+        "grafx_schema:community:board:rel:relates_to__Decision__Alternative",
+        "grafx_schema:community:board:rel:relates_to__Decision__Bug",
+        "grafx_schema:community:board:rel:relates_to__Decision__Entity",
+        "grafx_schema:community:board:rel:relates_to__Learning__APIContract",
+        "grafx_schema:community:board:rel:relates_to__Learning__Constraint",
+        "grafx_schema:community:board:rel:relates_to__Learning__Criterion",
+        "grafx_schema:community:board:rel:relates_to__Learning__Decision",
+        "grafx_schema:community:board:rel:relates_to__Learning__Entity",
+        "grafx_schema:community:board:rel:relates_to__Learning__Requirement",
+        "grafx_schema:community:board:rel:relates_to__Learning__TestScenario"
+      ],
+      "supersedes": [
+        "grafx_schema:community:board:rel:supersedes__APIContract__APIContract",
+        "grafx_schema:community:board:rel:supersedes__Alternative__Alternative",
+        "grafx_schema:community:board:rel:supersedes__Assumption__Assumption",
+        "grafx_schema:community:board:rel:supersedes__Bug__Bug",
+        "grafx_schema:community:board:rel:supersedes__Constraint__Constraint",
+        "grafx_schema:community:board:rel:supersedes__Criterion__Criterion",
+        "grafx_schema:community:board:rel:supersedes__Decision__Decision",
+        "grafx_schema:community:board:rel:supersedes__Entity__Entity",
+        "grafx_schema:community:board:rel:supersedes__Learning__Learning",
+        "grafx_schema:community:board:rel:supersedes__Requirement__Requirement",
+        "grafx_schema:community:board:rel:supersedes__TestScenario__TestScenario"
+      ],
+      "supports": [
+        "grafx_schema:community:board:rel:supports__Bug__APIContract",
+        "grafx_schema:community:board:rel:supports__Bug__Constraint",
+        "grafx_schema:community:board:rel:supports__Bug__Criterion",
+        "grafx_schema:community:board:rel:supports__Bug__Decision",
+        "grafx_schema:community:board:rel:supports__Bug__Requirement",
+        "grafx_schema:community:board:rel:supports__Bug__TestScenario",
+        "grafx_schema:community:board:rel:supports__Entity__APIContract",
+        "grafx_schema:community:board:rel:supports__Entity__Constraint",
+        "grafx_schema:community:board:rel:supports__Entity__Criterion",
+        "grafx_schema:community:board:rel:supports__Entity__Decision",
+        "grafx_schema:community:board:rel:supports__Entity__Entity",
+        "grafx_schema:community:board:rel:supports__Entity__Requirement",
+        "grafx_schema:community:board:rel:supports__Entity__TestScenario"
+      ],
+      "tests": [
+        "grafx_schema:community:board:rel:tests__TestScenario__Criterion"
+      ],
+      "validates": [
+        "grafx_schema:community:board:rel:validates__Learning__Bug"
+      ],
+      "violates": [
+        "grafx_schema:community:board:rel:violates__Bug__Constraint",
+        "grafx_schema:community:board:rel:violates__Bug__Criterion",
+        "grafx_schema:community:board:rel:violates__Bug__Requirement"
+      ]
+    },
+    "editions": {
+      "tagged": {
+        "observations": {
+          "path": "inventory/evidence/grafx-physical-relationship-layout/tagged.json.gz",
+          "sha256": "eb092ffd3679977d643e562d0cc147976f02839fd0dd29c33a012cb3608fd6df"
+        },
+        "terminal": {
+          "path": "inventory/evidence/grafx-physical-relationship-layout/tagged.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-writer-authority/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observations": {
+          "path": "inventory/evidence/grafx-physical-relationship-layout/lite.json.gz",
+          "sha256": "52b6e354cb054ead40153ddb00aba608c8a374c30847c835d2f921cc57dbbf7c"
+        },
+        "terminal": {
+          "path": "inventory/evidence/grafx-physical-relationship-layout/lite.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installation": {
+          "path": "inventory/evidence/current-writer-authority/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  }
+}

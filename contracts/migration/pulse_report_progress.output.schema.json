@@ -1,0 +1,2534 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_report_progress:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "committed_results": {
+          "type": "object",
+          "properties": {
+            "criteria": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LiteCriterionResult"
+              }
+            },
+            "scenarios": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LiteCommittedScenario"
+              }
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "checkpoint_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "criteria",
+            "scenarios"
+          ]
+        },
+        "card_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "next": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "$ref": "#/$defs/LiteEntityReference"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lifecycle": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "policy": {
+              "$ref": "#/$defs/BoardSettings"
+            },
+            "gates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LiteGateResult"
+              }
+            },
+            "policy_revision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "spec_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "transition_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "resources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "uri": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "uri",
+                  "revision",
+                  "sha256"
+                ]
+              }
+            },
+            "metrics": {
+              "type": "object",
+              "properties": {
+                "implementation": {
+                  "$ref": "#/$defs/LiteMetric"
+                },
+                "validation": {
+                  "$ref": "#/$defs/LiteMetric"
+                },
+                "verified": {
+                  "$ref": "#/$defs/LiteMetric"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "implementation",
+                "validation"
+              ]
+            },
+            "pending": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LitePending"
+              }
+            },
+            "total_pending": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "maxItems": 3
+            },
+            "related_bug": {
+              "$ref": "#/$defs/LiteEntityReference"
+            },
+            "spec_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "spec_edition": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "phase": {
+              "type": "string",
+              "enum": [
+                "planning",
+                "execution",
+                "closed"
+              ]
+            },
+            "completion": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "ready",
+                    "confirmed",
+                    "cancelled"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "state"
+              ]
+            },
+            "next_step": {
+              "$ref": "#/$defs/LiteNextStep"
+            },
+            "work": {
+              "$ref": "#/$defs/LiteWork"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "target",
+            "revision",
+            "lifecycle",
+            "policy",
+            "policy_revision",
+            "gates",
+            "metrics",
+            "pending",
+            "total_pending",
+            "next_cursor",
+            "next_actions",
+            "resources"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "committed_results",
+        "card_revision",
+        "next"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "LiteVerificationSetup": {
+      "additionalProperties": false,
+      "properties": {
+        "automated_scenario_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "instruction": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "runner_lookup": {
+          "enum": [
+            "checked",
+            "partial",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "scenarios_to_check": {
+          "items": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 25,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "automated_scenario_count",
+        "scenarios_to_check",
+        "runner_lookup",
+        "truncated",
+        "instruction"
+      ],
+      "type": "object"
+    },
+    "AnalyticsSettings": {
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1,
+          "default": 1
+        },
+        "flow_health": {
+          "$ref": "#/$defs/FlowHealthSettings"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Closed board-level Analytics policy envelope (schema version 1)."
+    },
+    "BoardSettings": {
+      "properties": {
+        "analytics": {
+          "$ref": "#/$defs/AnalyticsSettings"
+        },
+        "max_scenarios_per_card": {
+          "type": "integer",
+          "default": 3
+        },
+        "skip_test_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_rules_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_trs_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_code_evidence_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_contract_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_ir_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_or_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_task_requirement_link_gate_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_decisions_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_cognitive_consolidation": {
+          "type": "boolean",
+          "default": false
+        },
+        "bug_learning_closeout": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "default": "advisory"
+        },
+        "missing_link_gate": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "default": "advisory"
+        },
+        "kg_query_timeout_ms": {
+          "type": "integer",
+          "maximum": 30000.0,
+          "minimum": 1.0,
+          "default": 15000
+        },
+        "allow_agent_self_answering": {
+          "type": "boolean",
+          "default": false
+        },
+        "require_full_context_for_critical_actions": {
+          "type": "boolean",
+          "default": true
+        },
+        "reviewer_separation_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "warn",
+            "enforce"
+          ],
+          "default": "enforce"
+        },
+        "lint_languages": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "pt-BR",
+              "en-US",
+              "es-ES",
+              "de-DE",
+              "fr-FR"
+            ]
+          },
+          "type": "array"
+        },
+        "impact_evidence_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "advisory",
+            "require"
+          ],
+          "default": "off"
+        },
+        "design_system_gate_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "advisory",
+            "blocking"
+          ],
+          "default": "off"
+        },
+        "code_traceability": {
+          "$ref": "#/$defs/CodeTraceabilitySettings"
+        },
+        "delivery_evidence_gate": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "default": "blocking"
+        },
+        "require_task_validation": {
+          "type": "boolean",
+          "default": true
+        },
+        "min_confidence": {
+          "type": "integer",
+          "default": 70
+        },
+        "min_completeness": {
+          "type": "integer",
+          "default": 80
+        },
+        "max_drift": {
+          "type": "integer",
+          "default": 50
+        },
+        "require_spec_validation": {
+          "type": "boolean",
+          "default": true
+        },
+        "min_spec_confidence": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 70
+        },
+        "min_spec_clarity": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 80
+        },
+        "min_spec_assertiveness": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 80
+        },
+        "min_spec_decidability": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 80
+        },
+        "max_spec_ambiguity": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 30
+        },
+        "require_ideation_ambiguity_gate": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_ideation_ambiguity": {
+          "type": "integer",
+          "default": 3
+        },
+        "require_refinement_ambiguity_gate": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_refinement_ambiguity": {
+          "type": "integer",
+          "default": 3
+        },
+        "require_spec_resource_task_coverage": {
+          "type": "boolean",
+          "default": true
+        },
+        "auto_derive_spec_resources_enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "auto_derive_spec_resource_types": {
+          "items": {
+            "$ref": "#/$defs/SpecResourceType"
+          },
+          "type": "array"
+        },
+        "require_test_task_for_bug": {
+          "type": "boolean",
+          "default": true
+        },
+        "bug_test_gate_min_severity": {
+          "type": "string",
+          "default": "minor"
+        },
+        "skip_test_evidence_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "min_spec_planning_completeness": {
+          "default": 70,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object",
+      "description": "Board-level settings for governance rules."
+    },
+    "CodeTraceabilityEnforcement": {
+      "type": "string",
+      "enum": [
+        "advisory",
+        "blocking"
+      ],
+      "description": "Closed board-level enforcement for agent-mediated traceability.\n\nCode Traceability is always evaluated.  ``ADVISORY`` records actionable\nfindings without rejecting a lifecycle transition, while ``BLOCKING``\nturns the same findings into gate blockers.  Historical ``off`` values\nare a persistence compatibility concern and are deliberately not part of\nthis authored domain contract."
+    },
+    "CodeTraceabilitySettings": {
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/CodeTraceabilityEnforcement",
+          "default": "advisory"
+        },
+        "evidence_attestation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "preferred",
+            "required"
+          ],
+          "default": "preferred"
+        },
+        "target_resolution": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "required",
+            "required_current_receipt"
+          ],
+          "default": "advisory"
+        },
+        "accepted_attestor_policy": {
+          "type": "string",
+          "enum": [
+            "granular_permission",
+            "granular_permission_and_board_allowlist"
+          ],
+          "default": "granular_permission"
+        },
+        "minimum_trust": {
+          "type": "string",
+          "enum": [
+            "single_attestation",
+            "corroborated"
+          ],
+          "default": "single_attestation"
+        },
+        "preflight_freshness_seconds": {
+          "type": "integer",
+          "maximum": 86400.0,
+          "minimum": 60.0,
+          "default": 1800
+        },
+        "overlap_policy": {
+          "type": "string",
+          "enum": [
+            "off",
+            "warn",
+            "block_parallel"
+          ],
+          "default": "warn"
+        },
+        "observed_state_policy": {
+          "type": "string",
+          "enum": [
+            "allow_dirty_attestation",
+            "require_committed_attestation"
+          ],
+          "default": "allow_dirty_attestation"
+        },
+        "receipt_content": {
+          "type": "string",
+          "enum": [
+            "metadata_only",
+            "safe_excerpt"
+          ],
+          "default": "safe_excerpt"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Board policy for agent-attested code traceability.\n\nThis policy never grants Pulse permission to inspect a repository.  It\nonly governs bounded attestations submitted by an authenticated external\nagent and the projections derived from accepted receipts."
+    },
+    "DemonstrationReport": {
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "verification-report/v1"
+        },
+        "report_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/VerificationObservation"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "const": "demonstration"
+        },
+        "procedure": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        },
+        "environment": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "observed_at",
+        "sources",
+        "observations",
+        "conclusion",
+        "result",
+        "method",
+        "procedure",
+        "environment"
+      ]
+    },
+    "FlowHealthSettings": {
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "default": 1
+        },
+        "general_stale_hours": {
+          "type": "integer",
+          "minimum": 1.0,
+          "default": 72
+        },
+        "rejected_stale_hours": {
+          "type": "integer",
+          "minimum": 1.0,
+          "default": 96
+        },
+        "overrides": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "backlog",
+              "pending",
+              "in_progress",
+              "rejected",
+              "done"
+            ]
+          },
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Closed, revisioned board policy for Flow Health analytics.\n\n``version`` is the policy revision used by the governed settings write\ncontract.  It is deliberately distinct from the fixed Analytics settings\nschema version.  Thresholds are whole hours and match the canonical Flow\nHealth defaults published by Core."
+    },
+    "InspectionReport": {
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "verification-report/v1"
+        },
+        "report_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/VerificationObservation"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "const": "inspection"
+        },
+        "inspection_procedure": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "observed_at",
+        "sources",
+        "observations",
+        "conclusion",
+        "result",
+        "method",
+        "inspection_procedure"
+      ]
+    },
+    "LiteCommittedScenario": {
+      "type": "object",
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "blocked",
+            "not_run",
+            "stale"
+          ]
+        },
+        "validated_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Copy expected_spec_revision from this request."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "$ref": "#/$defs/TestScenarioEvidence"
+        },
+        "verification_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "verification_status": {
+          "enum": ["passed", "failed", "stale", "blocked"],
+          "description": "Current proof state. An acceptance ID can refer to proof that is stale for the latest checkpoint."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "status",
+        "validated_revision"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "evidence"
+                ]
+              },
+              {
+                "required": [
+                  "verification"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "passed",
+                  "failed"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiteCriterionResult": {
+      "type": "object",
+      "properties": {
+        "criterion_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "done",
+            "pending",
+            "blocked"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "criterion_id",
+        "status"
+      ]
+    },
+    "LiteEntityReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "LiteGateResult": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evaluation_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "skipped"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "lite_scope_progress",
+            "core_sdlc_registry_v1",
+            "relational_source",
+            "core_ambiguity_gate_v1"
+          ]
+        },
+        "configuration": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "enabled",
+        "scope",
+        "revision",
+        "evaluation_reason",
+        "result"
+      ],
+      "dependentRequired": {
+        "origin": [
+          "configuration"
+        ],
+        "configuration": [
+          "origin"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "lite_scope_progress"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "implementation_results_required": {
+                    "type": "boolean"
+                  },
+                  "criterion_links_required": {
+                    "type": "boolean"
+                  },
+                  "scenario_results_required": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "implementation_results_required",
+                  "criterion_links_required",
+                  "scenario_results_required"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "core_sdlc_registry_v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "registry_gate": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "preconditions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "policy_compliance": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "registry_gate",
+                  "preconditions",
+                  "policy_compliance"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "relational_source"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "advisory",
+                      "blocking"
+                    ]
+                  }
+                },
+                "required": [
+                  "mode"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "core_ambiguity_gate_v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "maximum_score": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "reason_code": {
+                    "type": "string",
+                    "enum": [
+                      "ambiguity_gate_disabled",
+                      "ambiguity_gate_skipped",
+                      "ambiguity_assessment_missing",
+                      "ambiguity_assessment_stale",
+                      "ambiguity_score_exceeds_threshold",
+                      "ambiguity_gate_ready"
+                    ]
+                  }
+                },
+                "required": [
+                  "maximum_score",
+                  "reason_code"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiteMetric": {
+      "type": "object",
+      "properties": {
+        "completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "percent": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "const": "unknown"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "completed",
+        "total",
+        "percent"
+      ]
+    },
+    "LitePending": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "source_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "repair": {
+          "$ref": "#/$defs/LitePendingRepair"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source_ref",
+        "blocking",
+        "reason",
+        "next_action"
+      ]
+    },
+    "LitePendingRepair": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "source_label": {
+          "type": "string"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "source_label",
+        "reason_codes",
+        "required_profiles",
+        "tool",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "LiteRequirementProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/LiteRequirementProgressItem"
+          },
+          "type": "array"
+        },
+        "truncated": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "LiteRequirementProgressItem": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "criterion_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "scenario_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "implementation": {
+          "enum": [
+            "pending",
+            "partial",
+            "reported",
+            "blocked",
+            "not_required"
+          ],
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "waiting",
+            "pending",
+            "verified",
+            "blocked",
+            "failed",
+            "stale",
+            "not_required"
+          ],
+          "type": "string"
+        },
+        "next_step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "label",
+        "criterion_ids",
+        "scenario_ids",
+        "implementation",
+        "verification",
+        "next_step"
+      ],
+      "type": "object"
+    },
+    "LiteNextStep": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "actionable",
+            "blocked",
+            "confirmed",
+            "no_action"
+          ]
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "required_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "example_fields": {
+          "type": "object",
+          "description": "Illustrative values. Replace the placeholders and supply the actual assessment or test result."
+        }
+      },
+      "required": [
+        "state",
+        "instruction"
+      ],
+      "additionalProperties": false
+    },
+    "LiteWork": {
+      "type": "object",
+      "properties": {
+        "verification_setup": {
+          "$ref": "#/$defs/LiteVerificationSetup"
+        },
+        "next_step": {
+          "$ref": "#/$defs/LiteNextStep"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "details": {},
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "description": "Current implementation outcome for this criterion."
+              },
+              "reported_status": {
+                "type": "string",
+                "description": "Latest reported criterion outcome."
+              }
+            }
+          }
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "description": "Current scenario outcome."
+              },
+              "reported_status": {
+                "type": "string",
+                "description": "Most recent declared scenario outcome."
+              },
+              "verification_method": {
+                "type": "string"
+              },
+              "verification_status": {
+                "type": "string",
+                "description": "Status of accepted evidence for the current work, when available."
+              },
+              "verification_id": {
+                "type": "string"
+              },
+              "external_runners": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "runner_ref": {
+                      "type": "string"
+                    },
+                    "source_ref": {
+                      "type": "string"
+                    },
+                    "test_selector": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Repository-relative file and test identifier supplied by a project runner for this scenario."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "runner_ref",
+                    "source_ref"
+                  ]
+                },
+                "maxItems": 10
+              },
+              "external_runners_truncated": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "action": {
+          "enum": [
+            "start",
+            "resume",
+            "reopen",
+            "continue",
+            "complete",
+            "validate",
+            "review"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "transition_revision": {
+          "type": "integer"
+        },
+        "pending": {
+          "type": "array"
+        },
+        "context_accessible": {
+          "type": "boolean"
+        },
+        "reporting": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "pulse_report_progress"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "board_id": {
+                  "type": "string"
+                },
+                "card_id": {
+                  "type": "string"
+                },
+                "expected_revision": {
+                  "type": "integer"
+                },
+                "expected_spec_revision": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "board_id",
+                "card_id",
+                "expected_revision",
+                "expected_spec_revision"
+              ]
+            },
+            "request_id": {
+              "type": "string"
+            },
+            "checkpoint": {
+              "type": "string"
+            },
+            "verification": {
+              "type": "string"
+            },
+            "finish": {
+              "type": "string"
+            },
+            "finalization": {
+              "type": "object",
+              "properties": {
+                "thresholds": {
+                  "type": "object",
+                  "properties": {
+                    "min_completeness": { "type": "integer", "minimum": 0, "maximum": 100 },
+                    "max_drift": { "type": "integer", "minimum": 0, "maximum": 100 }
+                  },
+                  "required": ["min_completeness", "max_drift"],
+                  "additionalProperties": false
+                },
+                "tool": {
+                  "const": "pulse_transition"
+                },
+                "arguments": {
+                  "type": "object",
+                  "properties": {
+                    "board_id": {
+                      "type": "string"
+                    },
+                    "entity_ref": {
+                      "$ref": "#/$defs/LiteEntityReference"
+                    },
+                    "action": {
+                      "enum": [
+                        "complete",
+                        "validate"
+                      ]
+                    },
+                    "expected_revision": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "board_id",
+                    "entity_ref",
+                    "action",
+                    "expected_revision"
+                  ]
+                },
+                "report_fields": {
+                  "type": "object",
+                  "properties": {
+                    "conclusion": {
+                      "type": "string"
+                    },
+                    "completeness": {
+                      "type": "string"
+                    },
+                    "completeness_justification": {
+                      "type": "string"
+                    },
+                    "drift": {
+                      "type": "string"
+                    },
+                    "drift_justification": {
+                      "type": "string"
+                    },
+                    "impact_evidence": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "conclusion",
+                    "completeness",
+                    "completeness_justification",
+                    "drift",
+                    "drift_justification"
+                  ]
+                },
+                "impact": {
+                  "type": "object",
+                  "properties": {
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "source": {
+                      "enum": [
+                        "checkpoint",
+                        "report"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "required",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "tool",
+                "arguments",
+                "report_fields"
+              ]
+            },
+            "implementation": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "tool",
+            "arguments",
+            "request_id",
+            "checkpoint",
+            "verification",
+            "finish"
+          ]
+        },
+        "resume": {
+          "type": "object",
+          "properties": {
+            "latest_checkpoint": {
+              "type": "object",
+              "properties": {
+                "progress": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "summary",
+                "remaining",
+                "progress"
+              ]
+            },
+            "accumulated_impact": {
+              "type": "object"
+            },
+            "recovery": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "latest_checkpoint",
+            "accumulated_impact",
+            "recovery"
+          ]
+        },
+        "completion_report": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "enum": [
+                    "move_to_done",
+                    "move_to_validation"
+                  ]
+                },
+                "author_id": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "completeness": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "completeness_justification": {
+                  "type": "string"
+                },
+                "drift": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "drift_justification": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "completeness",
+                "completeness_justification",
+                "drift",
+                "drift_justification"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requirement_progress": {
+          "$ref": "#/$defs/LiteRequirementProgress"
+        }
+      },
+      "description": "Prerequisites, requirements, decisions and expected results for this Task."
+    },
+    "SpecResourceType": {
+      "type": "string",
+      "enum": [
+        "knowledge_base",
+        "architecture",
+        "mockup"
+      ],
+      "description": "Resource types supported by Spec-to-card auto propagation."
+    },
+    "StaticAnalysisReport": {
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "verification-report/v1"
+        },
+        "report_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/VerificationObservation"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "const": "static_analysis"
+        },
+        "tool_name": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "tool_version": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "configuration": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        },
+        "analyzed_scope": {
+          "items": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/VerificationFinding"
+          },
+          "type": "array",
+          "maxItems": 100
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "observed_at",
+        "sources",
+        "observations",
+        "conclusion",
+        "result",
+        "method",
+        "tool_name",
+        "tool_version",
+        "rules",
+        "configuration",
+        "analyzed_scope",
+        "findings"
+      ]
+    },
+    "TestCompanionSourceRevision": {
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "community"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "role",
+        "source_ref",
+        "revision"
+      ],
+      "description": "A second immutable checkout exercised by a locally authorized runner."
+    },
+    "TestEvidenceAssertionV2": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {},
+        "observed": {},
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "expected",
+        "observed",
+        "status"
+      ],
+      "description": "One machine-checkable assertion observed during a product execution."
+    },
+    "TestEvidenceProvenanceV2": {
+      "properties": {
+        "producer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producer_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "producer",
+        "producer_version",
+        "adapter",
+        "environment"
+      ],
+      "description": "Identity of the Community adapter that produced an attestation."
+    },
+    "TestExecutionAttestationV2": {
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2,
+          "default": 2
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executed_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "product_runtime_exercised": {
+          "type": "boolean"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/TestEvidenceAssertionV2"
+          },
+          "type": "array",
+          "minItems": 1
+        },
+        "provenance": {
+          "$ref": "#/$defs/TestEvidenceProvenanceV2"
+        },
+        "execution_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TestExecutionBasis"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attestation_sha256": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "run_id",
+        "executed_at",
+        "scenario_id",
+        "scenario_sha256",
+        "outcome",
+        "product_runtime_exercised",
+        "manifest_sha256",
+        "assertions",
+        "provenance",
+        "attestation_sha256"
+      ],
+      "description": "Evidence V2 result emitted after exercising the real product runtime.\n\nThe CORE owns this transport-neutral contract and its pure verification\nrules.  Reading/running the manifest belongs to a concrete Community\nadapter; the adapter binds that execution to this payload with the manifest\ndigest and the deterministic ``attestation_sha256``."
+    },
+    "TestExecutionBasis": {
+      "properties": {
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+        },
+        "runner_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "companion_sources": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/TestCompanionSourceRevision"
+              },
+              "type": "array",
+              "maxItems": 1,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "source_ref",
+        "revision",
+        "runner_ref",
+        "test_ids"
+      ],
+      "description": "Observed immutable source used by an authenticated external test run."
+    },
+    "TestScenarioEvidence": {
+      "properties": {
+        "verification_report": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/StaticAnalysisReport"
+                },
+                {
+                  "$ref": "#/$defs/InspectionReport"
+                },
+                {
+                  "$ref": "#/$defs/DemonstrationReport"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "method",
+                "mapping": {
+                  "demonstration": "#/components/schemas/DemonstrationReport",
+                  "inspection": "#/components/schemas/InspectionReport",
+                  "static_analysis": "#/components/schemas/StaticAnalysisReport"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationContext"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "report_author_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scenario_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test_file_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test_function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_run_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_snippet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replay_command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manifest_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_attestation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TestExecutionAttestationV2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_receipt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manual_checklist_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_output_snapshot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replay_should_exist": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "non_replayable_justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Current execution or observation evidence; admission remains governed."
+    },
+    "VerificationContext": {
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "spec_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "spec_edition": {
+          "type": "integer",
+          "maximum": 9.223372036854776e+18,
+          "minimum": 1.0
+        },
+        "scenario_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "contract_version": {
+          "type": "string",
+          "const": "verification-context/v1",
+          "default": "verification-context/v1"
+        },
+        "reservation_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification_method": {
+          "type": "string",
+          "enum": [
+            "automated_test",
+            "static_analysis",
+            "inspection",
+            "demonstration"
+          ]
+        },
+        "generation": {
+          "type": "integer",
+          "maximum": 9.223372036854776e+18,
+          "minimum": 1.0
+        },
+        "ordinal": {
+          "type": "integer",
+          "maximum": 9.223372036854776e+18,
+          "minimum": 1.0
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "board_id",
+        "spec_id",
+        "spec_edition",
+        "scenario_id",
+        "reservation_id",
+        "scenario_sha256",
+        "verification_method",
+        "generation",
+        "ordinal"
+      ],
+      "description": "Server reservation identity included in the authenticated evidence hash."
+    },
+    "VerificationFinding": {
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "rule_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "finding_id",
+        "rule_id",
+        "location",
+        "description",
+        "severity"
+      ]
+    },
+    "VerificationObservation": {
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "criterion_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observation_ref": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "observation_id",
+        "criterion_id",
+        "observation_ref",
+        "expected",
+        "observed",
+        "outcome"
+      ]
+    },
+    "VersionedVerificationObject": {
+      "properties": {
+        "reference": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "reference",
+        "revision",
+        "sha256"
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="distribution-contracts">
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_public_allowlist_is_sourced_from_installed_core_manifest" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_ts_33e252d6_current_private_core_reach_ins_are_ledgered" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_board_kg_analytics_adapter_uses_only_the_public_analytics_facade" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_boundary_audits_scan_the_lite_package_and_preserve_private_import_checks" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_core_ownership_detects_policy_imports_in_relocated_core" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af42_full_inventory_classifies_every_core_import" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af42_governed_baseline_growth_fails_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af42_stale_or_incomplete_ledger_blocks_validation" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_ts_33e252d6_ledger_entries_have_withdrawal_criteria" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_ts_7cc90963_new_private_core_import_fails_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_ts_7cc90963_public_core_ports_are_not_private_reach_ins" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_ts_7cc90963_get_kg_registry_package_reexport_fails_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_ts_7cc90963_core_services_reexported_service_fails_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_ts_7cc90963_private_submodule_via_parent_package_fails_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_ts_7cc90963_core_infra_database_reexports_fail_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af28_private_core_symbol_import_fails_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af28_core_global_discovery_ddl_import_fails_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af42_private_mcp_server_and_kg_worker_imports_fail_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af28_dynamic_private_getattr_fails_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af28_dynamic_private_import_module_fails_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af28_s2_dynamic_internal_access_reports_structured_violations" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_af28_s2_tracked_af30_getattrs_and_broad_allowlist_fail_closed" />
+    <testcase classname="tests.test_af21_core_import_boundary" name="test_ts_7cc90963_core_infra_database_reexport_guard_matches_core" />
+    <testcase classname="tests.test_r05e_imp2_community_preservation" name="test_json_evidence_defaults_to_loaded_release_versions" />
+    <testcase classname="tests.test_r05e_imp2_community_preservation" name="test_community_functional_preservation_offline" />
+    <testcase classname="tests.test_release_projection_oracle" name="test_release_projection_oracle_runs_with_current_worker_contract" />
+    <testcase classname="tests.test_release_projection_oracle" name="test_release_projection_fingerprint_covers_all_active_set_families" />
+    <testcase classname="tests.test_r15b_community_smoke_evidence" name="test_community_runtime_smoke_evidence_passes_core_contract" />
+    <testcase classname="tests.test_r15b_community_smoke_evidence" name="test_community_runtime_smoke_evidence_surfaces_exact_diffs" />
+  </testsuite>
+</testsuites>

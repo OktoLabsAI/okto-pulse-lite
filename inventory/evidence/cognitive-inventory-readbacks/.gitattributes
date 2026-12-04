@@ -1,0 +1,2 @@
+* text eol=lf
+qualified-*.json -text whitespace=cr-at-eol

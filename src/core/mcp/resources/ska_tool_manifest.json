@@ -1,0 +1,125 @@
+{
+  "canonicalization": "json-utf8-lf-sort-keys-v1",
+  "manifest_sha256": "bbe0127a8b74362b6e797a8ddaa321d47a9e80950d6ca26a313139f0c8c7549f",
+  "manifest_version": "SK-A-tools/v1",
+  "tool_count": 13,
+  "tools": [
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/refinement",
+      "implementation_sha256": "8c2ab706a93cc29ee191da032b995b2cc48a9daff151906ca7b340a76d496e83",
+      "name": "okto_pulse_append_research_decision",
+      "permission_policy": [
+        "refinement.research_decisions.append"
+      ],
+      "schema_sha256": "5bca9ebd0837664149dc91e7fb34084173e8a9237649ff27266c520e5503631c"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/spec",
+      "implementation_sha256": "bf66c4cd66b2484386ea4b619395ded03dd273cae90a8a40cf06ec35dfaa553e",
+      "name": "okto_pulse_get_checklist_binding",
+      "permission_policy": [
+        "spec.checklist.read"
+      ],
+      "schema_sha256": "56d11dfca455b0e5b712e1ea5236fe784063f4f2c7cf4a60ffb843c1770aafb8"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/spec",
+      "implementation_sha256": "43ae3bddf3f88bd1341671833df8466277940d524c3391a68550ba795c061bc1",
+      "name": "okto_pulse_get_checklist_receipt",
+      "permission_policy": [
+        "spec.checklist.read"
+      ],
+      "schema_sha256": "291c3c7fa31456da88bbff6c56a9e395f26c05070b134a8d4b79d0cc4fcd5d35"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/quality",
+      "implementation_sha256": "3806580ab4697aec2c82ba3cc83cf50ea2a11d7855bc927225bc5eefaacf421e",
+      "name": "okto_pulse_get_current_quality_assessment",
+      "permission_policy": [
+        "{subject_type}.quality.read"
+      ],
+      "schema_sha256": "61c0de76cdb428e7920c4b459b77694efa5a805bafa5df33c171dcb5fe3d248f"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/quality",
+      "implementation_sha256": "6cda41834c7d2df890de890b14355de4c6ceb627ff0f08bd70dab143fdda4514",
+      "name": "okto_pulse_get_quality_assessment_receipt",
+      "permission_policy": [
+        "resolved receipt subject *.quality.read via preflight"
+      ],
+      "schema_sha256": "291c3c7fa31456da88bbff6c56a9e395f26c05070b134a8d4b79d0cc4fcd5d35"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/quality",
+      "implementation_sha256": "e8581536ef60b061e4de3acf5e27e92230c6f64f893c300aee8ee7da917835f2",
+      "name": "okto_pulse_get_requirement_lint_preflight",
+      "permission_policy": [
+        "spec.quality.read"
+      ],
+      "schema_sha256": "9f633d32d955cb9c68c9107cdcc23422f657940ac8753100910ad0399eb6e333"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/quality",
+      "implementation_sha256": "778c35a74a8372a062bee80b8cb652ac18ec5cf88e4ace015c51e93256f00375",
+      "name": "okto_pulse_list_quality_assessments",
+      "permission_policy": [
+        "{subject_type}.quality.read"
+      ],
+      "schema_sha256": "1e8e40d40e8c8aa6c312cdd27a5ff38ba3a3c950c2f87fbdbc346a19f023bedc"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/quality",
+      "implementation_sha256": "246e3a18190ff670ee66e4b41af52f48c8926cc6c3a53ea865f7ad97c5736dba",
+      "name": "okto_pulse_list_quality_findings",
+      "permission_policy": [
+        "{subject_type}.quality.read"
+      ],
+      "schema_sha256": "14741258bd331f184499e30f1f2d180ba27fe6b40278f59bc611d391a824ca92"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/refinement",
+      "implementation_sha256": "7aa7869e7c095eb3a030876bbda0ccaf3101e002b3ea1f5b33d699d345277714",
+      "name": "okto_pulse_list_research_decisions",
+      "permission_policy": [
+        "refinement.research_decisions.read"
+      ],
+      "schema_sha256": "7b6c99c7549d302e7bea837b5aaa2e534c6b03d08e9f5aaf3912da251f7fa3ee"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/quality",
+      "implementation_sha256": "ea82c71f3e1410375fead5414bdde05748006a183753f42774ea4dd7ee993a9a",
+      "name": "okto_pulse_record_ambiguity_assessment",
+      "permission_policy": [
+        "{subject_type}.quality.assess"
+      ],
+      "schema_sha256": "6abaa85d5adf4eec26b6cc46ed0d437a3ae3738292b997f213d6432a68d5754b"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/quality",
+      "implementation_sha256": "47fddfdffd7d1c7775ea55b9aac36a4902d28c3692725ace51261946af6035fb",
+      "name": "okto_pulse_record_requirement_lint",
+      "permission_policy": [
+        "spec.quality.assess"
+      ],
+      "schema_sha256": "6d94864d45a246ace00a91aec9f313bd73c1302c7b5c6a3dd149f2206494012f"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/spec",
+      "implementation_sha256": "1707c3bb5a0f11e0b54179257f7112a2e5178e1f8c37b887173c2b4e1db25030",
+      "name": "okto_pulse_start_checklist_execution",
+      "permission_policy": [
+        "spec.checklist.execute"
+      ],
+      "schema_sha256": "e68457f0cce2e3cbaa9d9818791ee7bdaadfa41b804f646d5cbea0bd14c75d8a"
+    },
+    {
+      "documentation_uri": "okto-pulse://reference/tool-docs/spec",
+      "implementation_sha256": "b42055151747f87c49e4081e42c7b5beb6c7e1b449e01fa7224bb4c809fc1392",
+      "name": "okto_pulse_submit_checklist_execution",
+      "permission_policy": [
+        "spec.checklist.execute"
+      ],
+      "schema_sha256": "90093481bf05fef69ab5cdecbd6899a486365b1b8958d7ef898f0cbcc9e076fc"
+    }
+  ]
+}

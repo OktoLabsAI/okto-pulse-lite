@@ -1,0 +1,31 @@
+{
+  "scope": "Installed Spec validation cycle projection in Review and Approved using the qualified Requirement Lint pair. Each case validates the response against the current stored Spec and checks that the read does not alter it.",
+  "route": "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle",
+  "authority": "M04",
+  "evidence": "inventory/r5-requirement-lint-edition-restart.json",
+  "captures": {
+    "tagged": {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/tagged-approved/http.json",
+      "sha256": "e07c52de12f38e7a356be8ce98cc2156ac92640afa756662a0f6d7be27742206"
+    },
+    "lite": {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/lite/http.json",
+      "sha256": "fdedaa0d4c9aafc8aaae1eb15f90d7c7eb1eb9f67110113f546f812d9b39d262"
+    }
+  },
+  "original_stores_used": false,
+  "review_cases": [
+    "control_still_off",
+    "disabled",
+    "missing",
+    "old_edition_missing"
+  ],
+  "eligible_cases": [
+    "current_after_restart",
+    "findings_accepted",
+    "new_edition_accepted",
+    "off_after_restart",
+    "override_off",
+    "restored_requires_current"
+  ]
+}

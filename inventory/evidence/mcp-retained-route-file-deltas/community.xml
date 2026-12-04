@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="community">
+    <testcase classname="tests.test_amendment_revision_rest" name="test_rest_preserves_amendment_revision_lifecycle_and_scope" />
+    <testcase classname="tests.test_af41_serving_boundary" name="test_af41_cmd_serve_sets_api_and_mcp_ports_before_runtime_import" />
+    <testcase classname="tests.test_af41_serving_boundary" name="test_af41_serve_dual_builds_two_uvicorn_servers_with_community_trace" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[cross_edition_collision_validation]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[instruction_freeze]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[resource_freeze_manifest_generation]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[post_freeze_app_assembly]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[module_app_wrapper]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[community_host_materialization]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[serve_configuration]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[shutdown_signal_setup]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[heartbeat_task_launch]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[api_listener_task_launch]" />
+    <testcase classname="tests.test_community_cold_start_atomic_publication" name="test_failed_community_cold_start_publishes_nothing_atomically[mcp_listener_task_launch]" />
+  </testsuite>
+</testsuites>

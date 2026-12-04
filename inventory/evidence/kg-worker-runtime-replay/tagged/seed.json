@@ -1,0 +1,36 @@
+{
+  "resources": {
+    "board_id": "1bf18d0f-96a9-4cc0-821f-7876e2588660",
+    "ideation_id": "71416b36-23b9-4c33-b7d2-105820da943e",
+    "spec_id": "19585b40-6b83-4cc3-ac59-6e425fecf8f1",
+    "control_spec_id": "d06d4ed7-9258-4948-93da-eac3a8324bfc",
+    "card_id": "a7c70ea7-427e-5b9c-888a-4e97dc15c1f0"
+  },
+  "state": {
+    "board_id": "1bf18d0f-96a9-4cc0-821f-7876e2588660",
+    "queue": [
+      {
+        "artifact_type": "spec",
+        "work_kind": "consolidate",
+        "status": "pending",
+        "attempts": 0,
+        "triggered_at": "2026-11-30 07:36:29",
+        "claimed_at": null,
+        "claim_timeout_at": null,
+        "last_error": null
+      },
+      {
+        "artifact_type": "spec",
+        "work_kind": "consolidate",
+        "status": "pending",
+        "attempts": 0,
+        "triggered_at": "2026-11-30 07:36:30",
+        "claimed_at": null,
+        "claim_timeout_at": null,
+        "last_error": null
+      }
+    ],
+    "outbox": [],
+    "dead_letters": 0
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_lite_scenario_card_coverage.py",
+    "test_lite_quality_assessment_transport.py",
+    "test_lite_architecture_mockup_migration.py",
+    "test_agent_self_profile_rest.py",
+    "test_admin_namespace_rest_permission_projection.py",
+    "test_entity_exports.py",
+    "test_code_traceability_rest.py",
+    "test_code_traceability_transport_parity.py",
+    "test_spec_lineage_design_system_conformance.py"
+  ],
+  "exit": 1,
+  "cases": {
+    "test_agent_self_profile_rest::test_agent_self_profile_preserves_native_fields_and_authentication": [
+      {
+        "operation": "GET:/api/v1/me/agent-profile",
+        "status": 200,
+        "module": "pulse_lite.api.me",
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/me/agent-profile",
+        "status": 401,
+        "module": "pulse_lite.api.me",
+        "requests": 3
+      },
+      {
+        "operation": "PATCH:/api/v1/me/agent-profile",
+        "status": 200,
+        "module": "pulse_lite.api.me",
+        "requests": 5
+      },
+      {
+        "operation": "PATCH:/api/v1/me/agent-profile",
+        "status": 401,
+        "module": "pulse_lite.api.me",
+        "requests": 3
+      },
+      {
+        "operation": "PATCH:/api/v1/me/agent-profile",
+        "status": 422,
+        "module": "pulse_lite.api.me",
+        "requests": 4
+      }
+    ],
+    "test_entity_exports::test_download_stale_and_secure_headers_and_render_after_materialization": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/download",
+        "status": 200,
+        "module": "pulse_lite.api.entity_exports",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/download",
+        "status": 409,
+        "module": "pulse_lite.api.entity_exports",
+        "requests": 1
+      }
+    ],
+    "test_entity_exports::test_preflight_wire_contract_supports_all_five_types[card]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight",
+        "status": 200,
+        "module": "pulse_lite.api.entity_exports",
+        "requests": 1
+      }
+    ],
+    "test_entity_exports::test_preflight_wire_contract_supports_all_five_types[ideation]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight",
+        "status": 200,
+        "module": "pulse_lite.api.entity_exports",
+        "requests": 1
+      }
+    ],
+    "test_entity_exports::test_preflight_wire_contract_supports_all_five_types[refinement]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight",
+        "status": 200,
+        "module": "pulse_lite.api.entity_exports",
+        "requests": 1
+      }
+    ],
+    "test_entity_exports::test_preflight_wire_contract_supports_all_five_types[spec]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight",
+        "status": 200,
+        "module": "pulse_lite.api.entity_exports",
+        "requests": 1
+      }
+    ],
+    "test_entity_exports::test_preflight_wire_contract_supports_all_five_types[story]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight",
+        "status": 200,
+        "module": "pulse_lite.api.entity_exports",
+        "requests": 1
+      }
+    ],
+    "test_entity_exports::test_retired_sprint_export_is_not_materialized[download]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/download",
+        "status": 404,
+        "module": "pulse_lite.api.entity_exports",
+        "requests": 1
+      }
+    ],
+    "test_entity_exports::test_retired_sprint_export_is_not_materialized[preflight]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight",
+        "status": 404,
+        "module": "pulse_lite.api.entity_exports",
+        "requests": 1
+      }
+    ],
+    "test_lite_architecture_mockup_migration::test_architecture_authoring_and_retained_reads_match_native_mcp": [
+      {
+        "operation": "DELETE:/api/v1/architecture/{design_id}",
+        "status": 204,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      },
+      {
+        "operation": "DELETE:/api/v1/architecture/{design_id}",
+        "status": 409,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/architecture/propagation-report",
+        "status": 200,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/architecture/{design_id}",
+        "status": 200,
+        "module": "pulse_lite.api.architecture",
+        "requests": 7
+      },
+      {
+        "operation": "GET:/api/v1/architecture/{design_id}",
+        "status": 404,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+        "status": 200,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/architecture/schema",
+        "status": 200,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/architecture",
+        "status": 200,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/architecture/validate",
+        "status": 200,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/architecture/{design_id}/diagrams/import-excalidraw",
+        "status": 200,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/architecture",
+        "status": 201,
+        "module": "pulse_lite.api.architecture",
+        "requests": 1
+      }
+    ],
+    "test_lite_architecture_mockup_migration::test_mockup_direct_pages_and_design_gate_match_native_mcp": [
+      {
+        "operation": "GET:/api/v1/ideations/{ideation_id}",
+        "status": 200,
+        "module": "pulse_lite.api.ideations",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/refinements/{refinement_id}",
+        "status": 200,
+        "module": "pulse_lite.api.refinements",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/stories/{story_id}",
+        "status": 200,
+        "module": "pulse_lite.api.stories",
+        "requests": 2
+      },
+      {
+        "operation": "PATCH:/api/v1/ideations/{ideation_id}",
+        "status": 200,
+        "module": "pulse_lite.api.ideations",
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/refinements/{refinement_id}",
+        "status": 200,
+        "module": "pulse_lite.api.refinements",
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/specs/{spec_id}",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/stories/{story_id}",
+        "status": 200,
+        "module": "pulse_lite.api.stories",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups",
+        "status": 200,
+        "module": "pulse_lite.api.resource_actions",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations",
+        "status": 201,
+        "module": "pulse_lite.api.resource_actions",
+        "requests": 1
+      }
+    ],
+    "test_lite_quality_assessment_transport::test_ideation_ambiguity_skip_remains_a_fenced_human_operation": [
+      {
+        "operation": "PATCH:/api/v1/ideations/{ideation_id}/ambiguity-gate-skip",
+        "status": 200,
+        "module": "pulse_lite.api.ideations",
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/ideations/{ideation_id}/ambiguity-gate-skip",
+        "status": 409,
+        "module": "pulse_lite.api.ideations",
+        "requests": 1
+      }
+    ],
+    "test_lite_quality_assessment_transport::test_publish_health_uses_the_edition_route_and_the_same_local_projection": [
+      {
+        "operation": "GET:/api/v1/metrics/publish-health",
+        "status": 200,
+        "module": "pulse_lite.api.metrics",
+        "requests": 1
+      }
+    ],
+    "test_lite_quality_assessment_transport::test_requirement_lint_keeps_native_scale_receipt_and_replay": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/quality-assessment-receipts/{receipt_id}",
+        "status": 200,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings",
+        "status": 200,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-assessments",
+        "status": 200,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-assessments",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-assessments/current",
+        "status": 200,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-assessments/preflight",
+        "status": 200,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-findings",
+        "status": 200,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/quality-findings",
+        "status": 400,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/specs/{spec_id}/requirement-lint/preflight",
+        "status": 200,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 2
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 1
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 422,
+        "module": "pulse_lite.api.boards",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/quality-assessments",
+        "status": 201,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/requirement-lint",
+        "status": 201,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/requirement-lint",
+        "status": 409,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/requirement-lint",
+        "status": 422,
+        "module": "pulse_lite.api.quality_assessments",
+        "requests": 4
+      }
+    ]
+  }
+}

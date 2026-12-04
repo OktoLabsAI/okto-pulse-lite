@@ -1,0 +1,927 @@
+{
+  "scope": "Horizontal fit of Global Default template actions in the installed Board panel.",
+  "authority": [
+    "K01",
+    "K06",
+    "A16",
+    "A59",
+    "A60",
+    "A61",
+    "A62",
+    "A68",
+    "A92",
+    "A1-15"
+  ],
+  "baseline": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "installed_tag_wheel_provenance": "inventory/r5-board-tab-navigation-verification.json"
+  },
+  "candidate_commit": "765d4be0e95aa1e61c651d9bfde2952a31803361",
+  "previous_commit": "b4f2904a34974e0fdbe9ddf5cc8a26a239fd5d02",
+  "browser": {
+    "installed_previous_regression": {
+      "outcomes": {
+        "passed": 1,
+        "failure": 1
+      },
+      "junit_sha256": "307e15473d131b769eae5d884a8089152f4867e445360c4e4cbc70c95db3ab96"
+    },
+    "installed_preservation": {
+      "outcomes": {
+        "passed": 20
+      },
+      "junit_sha256": "42592a52e27d5c5712e81f36c265731a99da5cde9e5941a405cb625c2de7b47f"
+    },
+    "engine": "147.0.7727.15",
+    "geometry": {
+      "baseline": {
+        "mode": "installed-pinned",
+        "browser": "147.0.7727.15",
+        "cleanWidths": {
+          "320": {
+            "panelWidth": 236,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 91.75,
+                "row": 105,
+                "width": 75.75
+              },
+              {
+                "id": "board_config-import",
+                "left": 99.75,
+                "right": 177.40625,
+                "row": 113,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 185.40625,
+                "right": 251.796875,
+                "row": 113,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 259.796875,
+                "right": 342.171875,
+                "row": 98,
+                "width": 82.375
+              }
+            ],
+            "clipped": [
+              "dbc-discard-template",
+              "dbc-save-template"
+            ]
+          },
+          "390": {
+            "panelWidth": 306,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 91.75,
+                "row": 89,
+                "width": 75.75
+              },
+              {
+                "id": "board_config-import",
+                "left": 99.75,
+                "right": 177.40625,
+                "row": 97,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 185.40625,
+                "right": 251.796875,
+                "row": 97,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 259.796875,
+                "right": 342.171875,
+                "row": 82,
+                "width": 82.375
+              }
+            ],
+            "clipped": [
+              "dbc-save-template"
+            ]
+          },
+          "768": {
+            "panelWidth": 684,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 107.578125,
+                "row": 66,
+                "width": 91.578125
+              },
+              {
+                "id": "board_config-import",
+                "left": 115.578125,
+                "right": 193.234375,
+                "row": 66,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 201.234375,
+                "right": 267.625,
+                "row": 66,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 275.625,
+                "right": 426.953125,
+                "row": 67,
+                "width": 151.328125
+              }
+            ],
+            "clipped": []
+          },
+          "1440": {
+            "panelWidth": 844,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 107.578125,
+                "row": 66,
+                "width": 91.578125
+              },
+              {
+                "id": "board_config-import",
+                "left": 115.578125,
+                "right": 193.234375,
+                "row": 66,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 201.234375,
+                "right": 267.625,
+                "row": 66,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 275.625,
+                "right": 426.953125,
+                "row": 67,
+                "width": 151.328125
+              }
+            ],
+            "clipped": []
+          }
+        }
+      },
+      "previous": {
+        "mode": "installed-previous",
+        "browser": "147.0.7727.15",
+        "cleanWidths": {
+          "320": {
+            "panelWidth": 236,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 91.75,
+                "row": 105,
+                "width": 75.75
+              },
+              {
+                "id": "board_config-import",
+                "left": 99.75,
+                "right": 177.40625,
+                "row": 113,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 185.40625,
+                "right": 251.796875,
+                "row": 113,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 259.796875,
+                "right": 342.171875,
+                "row": 98,
+                "width": 82.375
+              }
+            ],
+            "clipped": [
+              "dbc-discard-template",
+              "dbc-save-template"
+            ]
+          },
+          "390": {
+            "panelWidth": 306,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 91.75,
+                "row": 89,
+                "width": 75.75
+              },
+              {
+                "id": "board_config-import",
+                "left": 99.75,
+                "right": 177.40625,
+                "row": 97,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 185.40625,
+                "right": 251.796875,
+                "row": 97,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 259.796875,
+                "right": 342.171875,
+                "row": 82,
+                "width": 82.375
+              }
+            ],
+            "clipped": [
+              "dbc-save-template"
+            ]
+          },
+          "768": {
+            "panelWidth": 684,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 107.578125,
+                "row": 66,
+                "width": 91.578125
+              },
+              {
+                "id": "board_config-import",
+                "left": 115.578125,
+                "right": 193.234375,
+                "row": 66,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 201.234375,
+                "right": 267.625,
+                "row": 66,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 275.625,
+                "right": 426.953125,
+                "row": 67,
+                "width": 151.328125
+              }
+            ],
+            "clipped": []
+          },
+          "1440": {
+            "panelWidth": 844,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 107.578125,
+                "row": 66,
+                "width": 91.578125
+              },
+              {
+                "id": "board_config-import",
+                "left": 115.578125,
+                "right": 193.234375,
+                "row": 66,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 201.234375,
+                "right": 267.625,
+                "row": 66,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 275.625,
+                "right": 426.953125,
+                "row": 67,
+                "width": 151.328125
+              }
+            ],
+            "clipped": []
+          }
+        }
+      },
+      "lite": {
+        "mode": "installed-final",
+        "browser": "147.0.7727.15",
+        "cleanWidths": {
+          "320": {
+            "panelWidth": 236,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 107.578125,
+                "row": 98,
+                "width": 91.578125
+              },
+              {
+                "id": "board_config-import",
+                "left": 115.578125,
+                "right": 193.234375,
+                "row": 98,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 16,
+                "right": 82.390625,
+                "row": 136,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 16,
+                "right": 167.328125,
+                "row": 174,
+                "width": 151.328125
+              }
+            ],
+            "clipped": []
+          },
+          "390": {
+            "panelWidth": 306,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 107.578125,
+                "row": 82,
+                "width": 91.578125
+              },
+              {
+                "id": "board_config-import",
+                "left": 115.578125,
+                "right": 193.234375,
+                "row": 82,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 201.234375,
+                "right": 267.625,
+                "row": 82,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 16,
+                "right": 167.328125,
+                "row": 120,
+                "width": 151.328125
+              }
+            ],
+            "clipped": []
+          },
+          "768": {
+            "panelWidth": 684,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 107.578125,
+                "row": 66,
+                "width": 91.578125
+              },
+              {
+                "id": "board_config-import",
+                "left": 115.578125,
+                "right": 193.234375,
+                "row": 66,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 201.234375,
+                "right": 267.625,
+                "row": 66,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 275.625,
+                "right": 426.953125,
+                "row": 67,
+                "width": 151.328125
+              }
+            ],
+            "clipped": []
+          },
+          "1440": {
+            "panelWidth": 844,
+            "positions": [
+              {
+                "id": "board_config-export",
+                "left": 16,
+                "right": 107.578125,
+                "row": 66,
+                "width": 91.578125
+              },
+              {
+                "id": "board_config-import",
+                "left": 115.578125,
+                "right": 193.234375,
+                "row": 66,
+                "width": 77.65625
+              },
+              {
+                "id": "dbc-discard-template",
+                "left": 201.234375,
+                "right": 267.625,
+                "row": 66,
+                "width": 66.390625
+              },
+              {
+                "id": "dbc-save-template",
+                "left": 275.625,
+                "right": 426.953125,
+                "row": 67,
+                "width": 151.328125
+              }
+            ],
+            "clipped": []
+          }
+        },
+        "dirty": {
+          "panelWidth": 236,
+          "positions": [
+            {
+              "id": "board_config-export",
+              "left": 16,
+              "right": 107.578125,
+              "row": 98,
+              "width": 91.578125
+            },
+            {
+              "id": "board_config-import",
+              "left": 115.578125,
+              "right": 193.234375,
+              "row": 98,
+              "width": 77.65625
+            },
+            {
+              "id": "dbc-discard-template",
+              "left": 110.578125,
+              "right": 176.96875,
+              "row": 136,
+              "width": 66.390625
+            },
+            {
+              "id": "dbc-save-template",
+              "left": 16,
+              "right": 167.328125,
+              "row": 174,
+              "width": 151.328125
+            },
+            {
+              "id": "dbc-template-dirty",
+              "left": 16,
+              "right": 102.578125,
+              "row": 142.75,
+              "width": 86.578125
+            }
+          ],
+          "clipped": []
+        },
+        "saved": {
+          "httpStatus": 200,
+          "version": 1,
+          "persistedRequireTaskValidation": false
+        }
+      }
+    },
+    "desktop_control_strip_matches_previous_and_baseline": [
+      768,
+      1440
+    ],
+    "scope_of_write": "Only the candidate test created a version on its disposable store."
+  },
+  "screenshots": {
+    "baseline_320": {
+      "path": "output/playwright/r5-global-default-responsive/baseline/template-actions-320.png",
+      "sha256": "1cb0288b543694052a79b92b0ff11350b5c5d01d6bb78277a5e9bcd4096f3ef3"
+    },
+    "lite_320": {
+      "path": "output/playwright/r5-global-default-responsive/lite/template-actions-320.png",
+      "sha256": "c342cec52f3a863e638e839f14ed3ff239a27f6cf39c26006cfefa8cd7df6ad7"
+    },
+    "baseline_390": {
+      "path": "output/playwright/r5-global-default-responsive/baseline/template-actions-390.png",
+      "sha256": "7ef7b67d5694270036c08b0172593db6c6eef12d9cc9fc732d5d98d5c2f64ceb"
+    },
+    "lite_390": {
+      "path": "output/playwright/r5-global-default-responsive/lite/template-actions-390.png",
+      "sha256": "edf5f062179afdc6156ee35e073f57e5eb315fddd6f2ec1e841078597b024044"
+    },
+    "baseline_1440": {
+      "path": "output/playwright/r5-global-default-responsive/baseline/template-actions-1440.png",
+      "sha256": "88a62b9bf715ecf555d678ce3a9a9e0f42c475c0c6f64e3498ddae091c3bc08e"
+    },
+    "lite_1440": {
+      "path": "output/playwright/r5-global-default-responsive/lite/template-actions-1440.png",
+      "sha256": "88a62b9bf715ecf555d678ce3a9a9e0f42c475c0c6f64e3498ddae091c3bc08e"
+    },
+    "lite_320_dirty": {
+      "path": "output/playwright/r5-global-default-responsive/lite/template-actions-320-dirty.png",
+      "sha256": "0666133352342f83a5a6b83760d0fbca16f85d763304f428ae022039d6e5edb3"
+    }
+  },
+  "focused_frontend": {
+    "outcomes": {
+      "passed": 129
+    },
+    "junit_sha256": "d5c5018adcdc9dc95361709d31572f8d4c0da9f83bab4d9229491287121bc5e4"
+  },
+  "embedded_bundle": {
+    "sources": {
+      "frontend/src/components/board/DefaultBoardConfigPanel.tsx": "a9c42589ba114e9427dd7d0ab7413554b75ef7da",
+      "frontend/tests/visual/r5-preservation.spec.ts": "951c4f63813fd807e5614b3558f08aa9b174dca3"
+    },
+    "embedded_git_tree": "d8f83dab59830b025264fb5c4b9867e4ed13153a",
+    "previous_embedded_git_tree": "6fff8773b37c72b433390c024571d85affbda8a4",
+    "baseline_embedded_git_tree": "9a27b6a312f24c0a3ffef46d53f9eeae016478b3",
+    "baseline_tag_replacements": {
+      "assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
+        "path": "assets/architectureDiagram-3BPJPVTR-D0FuZxV9.js",
+        "git_blob": "bb48535d069a61290f37948b1f20b77d0c793544",
+        "sha256": "e99a34848168aa88f54f99a211a2991e6f6a8cde0eeb9adaf3a8c4d4b6225aef"
+      },
+      "assets/chunk-727SXJPM-rwA_xPQy.js": {
+        "path": "assets/chunk-727SXJPM-C-YpSOoH.js",
+        "git_blob": "6685ca0281ecdcd4198238223a66f75a0fbbb748",
+        "sha256": "6bbdd420ae789e78970e21d9557b77d14c1a4b15c1ed71eb841870f45f8db712"
+      },
+      "assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
+        "path": "assets/chunk-AQP2D5EJ-BAp2Om0b.js",
+        "git_blob": "533110819c3a0151389bcb126259eba3cab4c531",
+        "sha256": "e4f2be9b3d3ad89710f33417ed80521d62fa4cc4427ccca9300aa93122b772c3"
+      },
+      "assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
+        "path": "assets/classDiagram-4FO5ZUOK-Ciiw9ekF.js",
+        "git_blob": "b8b9ebf6b389b4563a1e1ebfd61421f78b15d81f",
+        "sha256": "8d3b9403f0e2d65ff7cc0123c1a4de5c5f1a1edf76252b45047faa7f7079ed11"
+      },
+      "assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
+        "path": "assets/classDiagram-v2-Q7XG4LA2-Ciiw9ekF.js",
+        "git_blob": "b8b9ebf6b389b4563a1e1ebfd61421f78b15d81f",
+        "sha256": "8d3b9403f0e2d65ff7cc0123c1a4de5c5f1a1edf76252b45047faa7f7079ed11"
+      },
+      "assets/dagre-BM42HDAG-zfBc0CPQ.js": {
+        "path": "assets/dagre-BM42HDAG-V8Z4FR-P.js",
+        "git_blob": "8b9fcedf0df74d611100df07e4214b57550183f6",
+        "sha256": "f63218fc47311f9513f1695731f5c3268243243768ee72c4cba61db6d562c54c"
+      },
+      "assets/diagram-2AECGRRQ-B7pSu2uE.js": {
+        "path": "assets/diagram-2AECGRRQ-BpbYd5W2.js",
+        "git_blob": "f7cd2a80ee5a4ef87532dda8b4555e2ce97dcb2e",
+        "sha256": "5076653aca3b871605a0675306f93ddb72d66464be2091d3cd5a3a694ed89151"
+      },
+      "assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
+        "path": "assets/diagram-5GNKFQAL-Brv5IpWi.js",
+        "git_blob": "712b44513f6948418dbcdfad67e8d39b025bfcaa",
+        "sha256": "0f6bad037095d92bd168afc95b0d19636905b23032e23061c70b9edec77200bf"
+      },
+      "assets/diagram-LMA3HP47-DKEbqzxF.js": {
+        "path": "assets/diagram-LMA3HP47-C9ZISvy3.js",
+        "git_blob": "180a87a81cc10fd6af274aaf346b7acf673c23cd",
+        "sha256": "03de6fa4f1cd68739409b219be0e6b2c9632a67d801b00f7352c526a3a75c699"
+      },
+      "assets/diagram-OG6HWLK6-CmRWw41p.js": {
+        "path": "assets/diagram-OG6HWLK6-DushDmxd.js",
+        "git_blob": "ed78d84a064c0d2ec127c55b9b55db8a8148d291",
+        "sha256": "45f6b0afe5c56c227b8244644bb5e0e6fc79eb187dd9e0c4269b9c40437b32ed"
+      },
+      "assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
+        "path": "assets/erDiagram-TEJ5UH35-0i5jh8hw.js",
+        "git_blob": "517232599d60fbe6e73694e85a0bd7c5c91d8f44",
+        "sha256": "4898c282f71e66317267352435a4c1c038b3b455545f4c3a144fbef122a0d2a9"
+      },
+      "assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
+        "path": "assets/flowDiagram-I6XJVG4X-CKofC6EW.js",
+        "git_blob": "e41c53aa924848aad61c82a002193f83e829cb42",
+        "sha256": "8587a59aa5a14d4cc52f0c7fa5d2c90a1fe4e995b55479ded0ba2bd2d3d4e3ea"
+      },
+      "assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
+        "path": "assets/ganttDiagram-6RSMTGT7-7XsQQ2CB.js",
+        "git_blob": "ff18d3894cb8bc3500a1646300201c3ff524297f",
+        "sha256": "e01cb09513affe9c887f579988831e1c716e1636af8c662fe2eec17dfb5f5829"
+      },
+      "assets/index-ChlOiHX9.css": {
+        "path": "assets/index-CAQzSKmv.css",
+        "git_blob": "16238151e3075e26d77fcfdd48403ec99127af65",
+        "sha256": "5b7494da1b187758072ccae792777fb82f5de2e9a6e4ac0c1834cb236d9de736"
+      },
+      "assets/index-gtAlzE4A.js": {
+        "path": "assets/index-Con-Y76N.js",
+        "git_blob": "3b1adb59bbcf2897bb2730016133135bfeb57594",
+        "sha256": "42f6ea085ae9ecd480f9d2d65adbf2ed71cf03615e0625a3c1e88656d1dd4184"
+      },
+      "assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
+        "path": "assets/infoDiagram-5YYISTIA-B7YghX5v.js",
+        "git_blob": "6ca49953dd457b5d5def9861f7d090b36ef9079b",
+        "sha256": "430f4a2e3255c6f6fa78249859eeccbbc526e644a85321c0c95e477e595c0b60"
+      },
+      "assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
+        "path": "assets/ishikawaDiagram-YF4QCWOH-BaEWJZXJ.js",
+        "git_blob": "e6afb4577e49832e66f690f368b727135791e2fd",
+        "sha256": "aab477f39c070617527d1bfcdb31618bdca220366804e242ae90a82f4d01f23c"
+      },
+      "assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": {
+        "path": "assets/kanban-definition-UN3LZRKU-FgVHh0yO.js",
+        "git_blob": "5c007f54bce4961e1339d25273259013cbe0b744",
+        "sha256": "785446942bd9eb7b65e02328a4c26ea68ffe28392c978e0cb6fd51d48a75f48e"
+      },
+      "assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": {
+        "path": "assets/mindmap-definition-RKZ34NQL-DtOYsbp8.js",
+        "git_blob": "908dc28019b8743765b31691ca10b7d89b2dae22",
+        "sha256": "0ab7af9984aecb598a0b745223a718a90344bc6c0a01593c2f4c45b4a0496ef9"
+      },
+      "assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
+        "path": "assets/pieDiagram-4H26LBE5-B2vWdr_T.js",
+        "git_blob": "90b0f0265551e8779cd02d90fe104d901fd2bd10",
+        "sha256": "30a5897ab6528319ef5c3a24e9b82653cf387bae9a02d1d26be99aefd39c8f16"
+      },
+      "assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
+        "path": "assets/quadrantDiagram-W4KKPZXB-BCjAElre.js",
+        "git_blob": "5088e3bd3edc0391a9c186f07a82ce881a35cf9c",
+        "sha256": "eeea6654e0650919c8309c10ec453be276d4ff28390a799269503b76670d791c"
+      },
+      "assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
+        "path": "assets/requirementDiagram-4Y6WPE33-zWwjZZkX.js",
+        "git_blob": "6a44330b469bd0516f9ab292eb34c12071f6e412",
+        "sha256": "6f1140a1e5f879fd36397d5b196d1f05248c9a93b0a08f8335052c1a9ab15920"
+      },
+      "assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
+        "path": "assets/sankeyDiagram-5OEKKPKP-Dbp3Z73B.js",
+        "git_blob": "3a93397243ac3bd4f311ae2f7f69936f3d20caf3",
+        "sha256": "85431f5ddbdf64fa7e9997086718d294d1ab0e5df172223b6eae9a47a69f6d7a"
+      },
+      "assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
+        "path": "assets/sequenceDiagram-3UESZ5HK-p6suEbFt.js",
+        "git_blob": "9749f0164bf3ecb021d7e8933f9e8193d1ad224e",
+        "sha256": "be78b7b68067d57738d3d5abb993f37a320ab546502b1f1c67ada52aad4cc674"
+      },
+      "assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
+        "path": "assets/stateDiagram-AJRCARHV-DIL6yjbR.js",
+        "git_blob": "352737b436b31c36bc6d17d5f39dcfbe61cda6b7",
+        "sha256": "80a995e4bcc2d8c83c6869ee71fe358040c486e311d1350001a1d69ccb3914ab"
+      },
+      "assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
+        "path": "assets/stateDiagram-v2-BHNVJYJU-C0N-IJJV.js",
+        "git_blob": "73551fb2944cae88ec305bd5858691d41d2db1d9",
+        "sha256": "3de0d4a85493048333d850fca248e21380aadfd2bad3aa110cc35b5137a2b810"
+      },
+      "assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
+        "path": "assets/timeline-definition-PNZ67QCA-BVevLwM9.js",
+        "git_blob": "fcd753d292acb3aaf4596d2d80d71080dcee5c6c",
+        "sha256": "e20e34df8dea95a72dd00eee02321baea0b9fe52e99c1a1e30e16e8b84da6e28"
+      },
+      "assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
+        "path": "assets/vennDiagram-CIIHVFJN-DFuD0Ewu.js",
+        "git_blob": "2fa428692280efe8459b179546e7cd8eef4abec5",
+        "sha256": "1466b5e00996295986744b80567fc15077e29a5d24f91757a2d729e0059880db"
+      },
+      "assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
+        "path": "assets/wardleyDiagram-YWT4CUSO-CP7kOfCr.js",
+        "git_blob": "99d86502e558880e468e3ee38969e315695c25fe",
+        "sha256": "20bdcc01854782dc84bcb688b481591c7950171324bf7c9a9edb34d432a33a10"
+      },
+      "assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
+        "path": "assets/xychartDiagram-2RQKCTM6-B1KoCG3u.js",
+        "git_blob": "e0842ef65d315051789d4092c35f0c8a9bcb2af5",
+        "sha256": "96efcf64fc5d25f1d58bd102e3ef8f36d1eaac1cf7ec166fbd579a7842392a30"
+      }
+    },
+    "prior_wheel_replacements": {
+      "assets/architectureDiagram-3BPJPVTR-y1RTMPY_.js": {
+        "path": "assets/architectureDiagram-3BPJPVTR-D0FuZxV9.js",
+        "git_blob": "bb48535d069a61290f37948b1f20b77d0c793544",
+        "sha256": "e99a34848168aa88f54f99a211a2991e6f6a8cde0eeb9adaf3a8c4d4b6225aef"
+      },
+      "assets/chunk-727SXJPM-DdmRLmXI.js": {
+        "path": "assets/chunk-727SXJPM-C-YpSOoH.js",
+        "git_blob": "6685ca0281ecdcd4198238223a66f75a0fbbb748",
+        "sha256": "6bbdd420ae789e78970e21d9557b77d14c1a4b15c1ed71eb841870f45f8db712"
+      },
+      "assets/chunk-AQP2D5EJ-D8L1TG0D.js": {
+        "path": "assets/chunk-AQP2D5EJ-BAp2Om0b.js",
+        "git_blob": "533110819c3a0151389bcb126259eba3cab4c531",
+        "sha256": "e4f2be9b3d3ad89710f33417ed80521d62fa4cc4427ccca9300aa93122b772c3"
+      },
+      "assets/classDiagram-4FO5ZUOK-GWo8WFgL.js": {
+        "path": "assets/classDiagram-4FO5ZUOK-Ciiw9ekF.js",
+        "git_blob": "b8b9ebf6b389b4563a1e1ebfd61421f78b15d81f",
+        "sha256": "8d3b9403f0e2d65ff7cc0123c1a4de5c5f1a1edf76252b45047faa7f7079ed11"
+      },
+      "assets/classDiagram-v2-Q7XG4LA2-GWo8WFgL.js": {
+        "path": "assets/classDiagram-v2-Q7XG4LA2-Ciiw9ekF.js",
+        "git_blob": "b8b9ebf6b389b4563a1e1ebfd61421f78b15d81f",
+        "sha256": "8d3b9403f0e2d65ff7cc0123c1a4de5c5f1a1edf76252b45047faa7f7079ed11"
+      },
+      "assets/dagre-BM42HDAG-CIGmvB6s.js": {
+        "path": "assets/dagre-BM42HDAG-V8Z4FR-P.js",
+        "git_blob": "8b9fcedf0df74d611100df07e4214b57550183f6",
+        "sha256": "f63218fc47311f9513f1695731f5c3268243243768ee72c4cba61db6d562c54c"
+      },
+      "assets/diagram-2AECGRRQ-BzaDrjsR.js": {
+        "path": "assets/diagram-2AECGRRQ-BpbYd5W2.js",
+        "git_blob": "f7cd2a80ee5a4ef87532dda8b4555e2ce97dcb2e",
+        "sha256": "5076653aca3b871605a0675306f93ddb72d66464be2091d3cd5a3a694ed89151"
+      },
+      "assets/diagram-5GNKFQAL-BeJNmNhQ.js": {
+        "path": "assets/diagram-5GNKFQAL-Brv5IpWi.js",
+        "git_blob": "712b44513f6948418dbcdfad67e8d39b025bfcaa",
+        "sha256": "0f6bad037095d92bd168afc95b0d19636905b23032e23061c70b9edec77200bf"
+      },
+      "assets/diagram-LMA3HP47-C235sY5-.js": {
+        "path": "assets/diagram-LMA3HP47-C9ZISvy3.js",
+        "git_blob": "180a87a81cc10fd6af274aaf346b7acf673c23cd",
+        "sha256": "03de6fa4f1cd68739409b219be0e6b2c9632a67d801b00f7352c526a3a75c699"
+      },
+      "assets/diagram-OG6HWLK6-CgsFAXvB.js": {
+        "path": "assets/diagram-OG6HWLK6-DushDmxd.js",
+        "git_blob": "ed78d84a064c0d2ec127c55b9b55db8a8148d291",
+        "sha256": "45f6b0afe5c56c227b8244644bb5e0e6fc79eb187dd9e0c4269b9c40437b32ed"
+      },
+      "assets/erDiagram-TEJ5UH35-BVw8Rwsd.js": {
+        "path": "assets/erDiagram-TEJ5UH35-0i5jh8hw.js",
+        "git_blob": "517232599d60fbe6e73694e85a0bd7c5c91d8f44",
+        "sha256": "4898c282f71e66317267352435a4c1c038b3b455545f4c3a144fbef122a0d2a9"
+      },
+      "assets/flowDiagram-I6XJVG4X-Dp_AydSl.js": {
+        "path": "assets/flowDiagram-I6XJVG4X-CKofC6EW.js",
+        "git_blob": "e41c53aa924848aad61c82a002193f83e829cb42",
+        "sha256": "8587a59aa5a14d4cc52f0c7fa5d2c90a1fe4e995b55479ded0ba2bd2d3d4e3ea"
+      },
+      "assets/ganttDiagram-6RSMTGT7-Dy-1d3LN.js": {
+        "path": "assets/ganttDiagram-6RSMTGT7-7XsQQ2CB.js",
+        "git_blob": "ff18d3894cb8bc3500a1646300201c3ff524297f",
+        "sha256": "e01cb09513affe9c887f579988831e1c716e1636af8c662fe2eec17dfb5f5829"
+      },
+      "assets/index-DmVEsnMc.js": {
+        "path": "assets/index-Con-Y76N.js",
+        "git_blob": "3b1adb59bbcf2897bb2730016133135bfeb57594",
+        "sha256": "42f6ea085ae9ecd480f9d2d65adbf2ed71cf03615e0625a3c1e88656d1dd4184"
+      },
+      "assets/infoDiagram-5YYISTIA-CZr8fRoj.js": {
+        "path": "assets/infoDiagram-5YYISTIA-B7YghX5v.js",
+        "git_blob": "6ca49953dd457b5d5def9861f7d090b36ef9079b",
+        "sha256": "430f4a2e3255c6f6fa78249859eeccbbc526e644a85321c0c95e477e595c0b60"
+      },
+      "assets/ishikawaDiagram-YF4QCWOH-yS7yuvk3.js": {
+        "path": "assets/ishikawaDiagram-YF4QCWOH-BaEWJZXJ.js",
+        "git_blob": "e6afb4577e49832e66f690f368b727135791e2fd",
+        "sha256": "aab477f39c070617527d1bfcdb31618bdca220366804e242ae90a82f4d01f23c"
+      },
+      "assets/kanban-definition-UN3LZRKU-CK75achv.js": {
+        "path": "assets/kanban-definition-UN3LZRKU-FgVHh0yO.js",
+        "git_blob": "5c007f54bce4961e1339d25273259013cbe0b744",
+        "sha256": "785446942bd9eb7b65e02328a4c26ea68ffe28392c978e0cb6fd51d48a75f48e"
+      },
+      "assets/mindmap-definition-RKZ34NQL-DSssA88W.js": {
+        "path": "assets/mindmap-definition-RKZ34NQL-DtOYsbp8.js",
+        "git_blob": "908dc28019b8743765b31691ca10b7d89b2dae22",
+        "sha256": "0ab7af9984aecb598a0b745223a718a90344bc6c0a01593c2f4c45b4a0496ef9"
+      },
+      "assets/pieDiagram-4H26LBE5-Ct1rXqEE.js": {
+        "path": "assets/pieDiagram-4H26LBE5-B2vWdr_T.js",
+        "git_blob": "90b0f0265551e8779cd02d90fe104d901fd2bd10",
+        "sha256": "30a5897ab6528319ef5c3a24e9b82653cf387bae9a02d1d26be99aefd39c8f16"
+      },
+      "assets/quadrantDiagram-W4KKPZXB-DDXCU2_F.js": {
+        "path": "assets/quadrantDiagram-W4KKPZXB-BCjAElre.js",
+        "git_blob": "5088e3bd3edc0391a9c186f07a82ce881a35cf9c",
+        "sha256": "eeea6654e0650919c8309c10ec453be276d4ff28390a799269503b76670d791c"
+      },
+      "assets/requirementDiagram-4Y6WPE33-CkjKHS6Y.js": {
+        "path": "assets/requirementDiagram-4Y6WPE33-zWwjZZkX.js",
+        "git_blob": "6a44330b469bd0516f9ab292eb34c12071f6e412",
+        "sha256": "6f1140a1e5f879fd36397d5b196d1f05248c9a93b0a08f8335052c1a9ab15920"
+      },
+      "assets/sankeyDiagram-5OEKKPKP-vP_hLYXT.js": {
+        "path": "assets/sankeyDiagram-5OEKKPKP-Dbp3Z73B.js",
+        "git_blob": "3a93397243ac3bd4f311ae2f7f69936f3d20caf3",
+        "sha256": "85431f5ddbdf64fa7e9997086718d294d1ab0e5df172223b6eae9a47a69f6d7a"
+      },
+      "assets/sequenceDiagram-3UESZ5HK-EMJivIKQ.js": {
+        "path": "assets/sequenceDiagram-3UESZ5HK-p6suEbFt.js",
+        "git_blob": "9749f0164bf3ecb021d7e8933f9e8193d1ad224e",
+        "sha256": "be78b7b68067d57738d3d5abb993f37a320ab546502b1f1c67ada52aad4cc674"
+      },
+      "assets/stateDiagram-AJRCARHV-SkG4abcz.js": {
+        "path": "assets/stateDiagram-AJRCARHV-DIL6yjbR.js",
+        "git_blob": "352737b436b31c36bc6d17d5f39dcfbe61cda6b7",
+        "sha256": "80a995e4bcc2d8c83c6869ee71fe358040c486e311d1350001a1d69ccb3914ab"
+      },
+      "assets/stateDiagram-v2-BHNVJYJU-CM1DNgHT.js": {
+        "path": "assets/stateDiagram-v2-BHNVJYJU-C0N-IJJV.js",
+        "git_blob": "73551fb2944cae88ec305bd5858691d41d2db1d9",
+        "sha256": "3de0d4a85493048333d850fca248e21380aadfd2bad3aa110cc35b5137a2b810"
+      },
+      "assets/timeline-definition-PNZ67QCA-CyOEkeKA.js": {
+        "path": "assets/timeline-definition-PNZ67QCA-BVevLwM9.js",
+        "git_blob": "fcd753d292acb3aaf4596d2d80d71080dcee5c6c",
+        "sha256": "e20e34df8dea95a72dd00eee02321baea0b9fe52e99c1a1e30e16e8b84da6e28"
+      },
+      "assets/vennDiagram-CIIHVFJN-DtgG1mBw.js": {
+        "path": "assets/vennDiagram-CIIHVFJN-DFuD0Ewu.js",
+        "git_blob": "2fa428692280efe8459b179546e7cd8eef4abec5",
+        "sha256": "1466b5e00996295986744b80567fc15077e29a5d24f91757a2d729e0059880db"
+      },
+      "assets/wardleyDiagram-YWT4CUSO-BZZaTbpu.js": {
+        "path": "assets/wardleyDiagram-YWT4CUSO-CP7kOfCr.js",
+        "git_blob": "99d86502e558880e468e3ee38969e315695c25fe",
+        "sha256": "20bdcc01854782dc84bcb688b481591c7950171324bf7c9a9edb34d432a33a10"
+      },
+      "assets/xychartDiagram-2RQKCTM6-BJlEvpJo.js": {
+        "path": "assets/xychartDiagram-2RQKCTM6-B1KoCG3u.js",
+        "git_blob": "e0842ef65d315051789d4092c35f0c8a9bcb2af5",
+        "sha256": "96efcf64fc5d25f1d58bd102e3ef8f36d1eaac1cf7ec166fbd579a7842392a30"
+      }
+    },
+    "bundle_member_count": 80,
+    "non_frontend_wheel_members_match_previous": true,
+    "installed_package": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "5470a0984b2b17d1900c53678b1846e72cda34dd7ae8ab1f08d380b8cf4b374c",
+      "wheel_sha256": "e5751b675c1fbaf5c4c9e381d99fef19d27990b1d70d6a90fd38ddf9e817bc57",
+      "installed_member_count": 1486
+    },
+    "previous_wheel_sha256": "a1ad1d7eb2c35d6b55f553e1a3fa814fa2137f3e6fc143f96f7053295f52f95d",
+    "served": {
+      "previous": {
+        "served_files_verified": 79,
+        "served_index_sha256": "fadefd769427733b654a1ac3000e02046cb8dfbc6a4e74f92953c27e72116930"
+      },
+      "candidate": {
+        "served_files_verified": 79,
+        "served_index_sha256": "57c844314673c4567b787be6442eaa0095a93468d2fe63055c7aad6cbd219189"
+      }
+    }
+  },
+  "public_contracts": {
+    "native_tools": 290,
+    "lite_tools": 19,
+    "lite_resources": 8,
+    "openapi_operations": 463,
+    "sha256": {
+      "lite": "ef8194ab7597dd26f20a59913bfe6a19259b2e25c1f4a405576c9b9120ff7216",
+      "native_tools": "07731c9bd585b0ae80d11b79af4037f9f5b6fd57c8a664b55c735d138cd2b636",
+      "rest": "2cedac696f5dd69d9c30980aa83e1c84beb4aa5b64f950f73b0b066fa994d58e"
+    },
+    "exact_match": true
+  },
+  "f16": {
+    "report_sha256": "02384823d8b00b518e114dbc8fdb8dc40576113dfb196be42c6a9b19b13511b5",
+    "ownership_rows": 9860,
+    "zero_budgets": [
+      "import_boundary_baseline",
+      "singleton_baseline",
+      "dependency_temporary_exceptions",
+      "graph_runtime_compatibility",
+      "rebuild_artifact_compatibility",
+      "community_private_reach_ins",
+      "community_adapter_bridges",
+      "af35_relational_residue"
+    ]
+  },
+  "source_and_files": {
+    "frontend_audit": "inventory/ui-preservation-source.json",
+    "pinned_files": 5338,
+    "verified_file_reviews": 86,
+    "audit_sha256": "011de7d96f5422e11624af596663710178cf238b75249a7765caf72abf97dc32",
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review_beyond_namespace_rewrite": 0,
+    "stale_file_review_ids": 0
+  }
+}

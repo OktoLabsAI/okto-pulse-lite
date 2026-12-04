@@ -1,0 +1,1019 @@
+{
+  "scope": "Source review of Spec validation, checklist and quality assessment declarations with focused regression suites and an installed Review projection witness.",
+  "source_commit": "ede3b6cb67ba01dcff3828c5b918f27b12499cda",
+  "review": {
+    "counts": {
+      "previously_without_direct_binding_or_review": 553,
+      "modules": 22,
+      "declarations": 108,
+      "changes": 5,
+      "remaining": 445
+    },
+    "installed_review": {
+      "report": "inventory/r5-spec-validation-cycle-review-projection.json",
+      "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+      "identical_modules": [
+        "src/core/domain/spec_planning_readiness.py",
+        "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py"
+      ]
+    },
+    "declarations": {
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py#CommunitySqlAlchemyChecklist._apply_receipt_bundle": {
+        "role": "checklist_persistence",
+        "git_blob": "689defec44e896c5be809ce5aedf3afbb1807ade",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_checklist.py",
+        "lite_blob": "9cdc880241018b9c737f7ab2190d5cf85eaedd2a",
+        "lite_line": 731,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py#CommunitySqlAlchemyChecklist._receipt": {
+        "role": "checklist_persistence",
+        "git_blob": "689defec44e896c5be809ce5aedf3afbb1807ade",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_checklist.py",
+        "lite_blob": "9cdc880241018b9c737f7ab2190d5cf85eaedd2a",
+        "lite_line": 1045,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py#CommunitySqlAlchemyChecklist._receipt_from_rows": {
+        "role": "checklist_persistence",
+        "git_blob": "689defec44e896c5be809ce5aedf3afbb1807ade",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_checklist.py",
+        "lite_blob": "9cdc880241018b9c737f7ab2190d5cf85eaedd2a",
+        "lite_line": 1006,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py#CommunitySqlAlchemyChecklist._require_validation_binding": {
+        "role": "checklist_persistence",
+        "git_blob": "689defec44e896c5be809ce5aedf3afbb1807ade",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_checklist.py",
+        "lite_blob": "9cdc880241018b9c737f7ab2190d5cf85eaedd2a",
+        "lite_line": 324,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py#CommunitySqlAlchemyChecklist.freeze_validation_binding": {
+        "role": "checklist_persistence",
+        "git_blob": "689defec44e896c5be809ce5aedf3afbb1807ade",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_checklist.py",
+        "lite_blob": "9cdc880241018b9c737f7ab2190d5cf85eaedd2a",
+        "lite_line": 332,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py#CommunitySqlAlchemyChecklist.get_receipt": {
+        "role": "checklist_persistence",
+        "git_blob": "689defec44e896c5be809ce5aedf3afbb1807ade",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_checklist.py",
+        "lite_blob": "9cdc880241018b9c737f7ab2190d5cf85eaedd2a",
+        "lite_line": 989,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py#CommunitySqlAlchemyChecklist.get_validation_binding": {
+        "role": "checklist_persistence",
+        "git_blob": "689defec44e896c5be809ce5aedf3afbb1807ade",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_checklist.py",
+        "lite_blob": "9cdc880241018b9c737f7ab2190d5cf85eaedd2a",
+        "lite_line": 283,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#CommunitySqlAlchemyQualityAssessment._receipt_by_idempotency": {
+        "role": "quality_assessment_persistence",
+        "git_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+        "lite_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+        "lite_line": 1378,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#CommunitySqlAlchemyQualityAssessment._receipt_row": {
+        "role": "quality_assessment_persistence",
+        "git_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+        "lite_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+        "lite_line": 1792,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#CommunitySqlAlchemyQualityAssessment.get_receipt": {
+        "role": "quality_assessment_persistence",
+        "git_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+        "lite_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+        "lite_line": 2202,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#CommunitySqlAlchemyQualityAssessment.get_receipt_detail": {
+        "role": "quality_assessment_persistence",
+        "git_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+        "lite_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+        "lite_line": 2218,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#CommunitySqlAlchemyQualityAssessmentPreflightReader.resolve_receipt_read_context": {
+        "role": "quality_assessment_persistence",
+        "git_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+        "lite_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+        "lite_line": 1256,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#_gate_inputs_for": {
+        "role": "quality_assessment_persistence",
+        "git_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+        "lite_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+        "lite_line": 786,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#_receipt_from_row": {
+        "role": "quality_assessment_persistence",
+        "git_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+        "lite_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+        "lite_line": 602,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#_receipt_replay_signature": {
+        "role": "quality_assessment_persistence",
+        "git_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+        "lite_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+        "lite_line": 718,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#freeze_requirement_lint_validation_snapshot": {
+        "role": "quality_assessment_persistence",
+        "git_blob": "26cee0443a68a9a20c07ea8d8625b6febed55e21",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+        "lite_blob": "c0eea403fd5430c8c8d1e9a58b82e1c901894d14",
+        "lite_line": 227,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_spec_validation_receipts.py#CommunitySpecValidationReceiptStore.__init__": {
+        "role": "validation_receipt_persistence",
+        "git_blob": "ad6f7daa0d2101cf23cac60e4ccaae33ee9e4e62",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_spec_validation_receipts.py",
+        "lite_blob": "3e86e06629ef1eb59de58305df9fa69c7d2e6787",
+        "lite_line": 17,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_spec_validation_receipts.py#CommunitySpecValidationReceiptStore._require_scope": {
+        "role": "validation_receipt_persistence",
+        "git_blob": "ad6f7daa0d2101cf23cac60e4ccaae33ee9e4e62",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_spec_validation_receipts.py",
+        "lite_blob": "3e86e06629ef1eb59de58305df9fa69c7d2e6787",
+        "lite_line": 21,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_spec_validation_receipts.py#CommunitySpecValidationReceiptStore.get": {
+        "role": "validation_receipt_persistence",
+        "git_blob": "ad6f7daa0d2101cf23cac60e4ccaae33ee9e4e62",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_spec_validation_receipts.py",
+        "lite_blob": "3e86e06629ef1eb59de58305df9fa69c7d2e6787",
+        "lite_line": 31,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_spec_validation_receipts.py#CommunitySpecValidationReceiptStore.save": {
+        "role": "validation_receipt_persistence",
+        "git_blob": "ad6f7daa0d2101cf23cac60e4ccaae33ee9e4e62",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_spec_validation_receipts.py",
+        "lite_blob": "3e86e06629ef1eb59de58305df9fa69c7d2e6787",
+        "lite_line": 43,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader.__init__": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 1426,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._ambiguity_cycle": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 1982,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._batch_spec_checks": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 2185,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._exceptions": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 2781,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._get_validation_cycles_in_session": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 1689,
+        "comparison": "changed_declaration",
+        "authority": "M02/M03/M08/R01",
+        "prior_evidence": [
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-lifecycle-declaration-review.json"
+        ]
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._require_local": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 1463,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._spec_checks": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 2452,
+        "comparison": "changed_declaration",
+        "authority": "M01/M02",
+        "prior_evidence": [
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-lifecycle-declaration-review.json"
+        ]
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._spec_cycle": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 2093,
+        "comparison": "changed_declaration",
+        "authority": "M02/M03/M08/R01",
+        "prior_evidence": [
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-lifecycle-declaration-review.json"
+        ]
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._subject": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 1470,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader.get_result_technical_audit": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 2601,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader.get_validation_cycle": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 1582,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader.get_validation_cycles": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 1640,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader.get_workspace_revisions": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 1524,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess.can": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 125,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess.has": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 128,
+        "comparison": "changed_declaration",
+        "authority": "M02/M14",
+        "prior_evidence": [
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-lifecycle-declaration-review.json"
+        ]
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess.visible_exception_types": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 133,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_current_spec_validation_record": {
+        "role": "validation_cycle_projection",
+        "git_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+        "lite_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+        "lite_line": 1338,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlite_validation_revisions.py#install_validation_revision_triggers": {
+        "role": "validation_revision_tracking",
+        "git_blob": "47cf382ff98c7a7f670ad39afd4b6024e1e6ac08",
+        "lite_path": "src/pulse_lite/adapters/sqlite_validation_revisions.py",
+        "lite_blob": "47cf382ff98c7a7f670ad39afd4b6024e1e6ac08",
+        "lite_line": 211,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlite_validation_revisions.py#validation_revision_sources": {
+        "role": "validation_revision_tracking",
+        "git_blob": "47cf382ff98c7a7f670ad39afd4b6024e1e6ac08",
+        "lite_path": "src/pulse_lite/adapters/sqlite_validation_revisions.py",
+        "lite_blob": "47cf382ff98c7a7f670ad39afd4b6024e1e6ac08",
+        "lite_line": 40,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlite_validation_revisions.py#validation_revision_trigger_manifest": {
+        "role": "validation_revision_tracking",
+        "git_blob": "47cf382ff98c7a7f670ad39afd4b6024e1e6ac08",
+        "lite_path": "src/pulse_lite/adapters/sqlite_validation_revisions.py",
+        "lite_blob": "47cf382ff98c7a7f670ad39afd4b6024e1e6ac08",
+        "lite_line": 159,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/api/checklists.py#_receipt_view_payload": {
+        "role": "checklist_http_boundary",
+        "git_blob": "09481da8631cbef7abb5bba4ec6e30b17b2599b3",
+        "lite_path": "src/pulse_lite/api/checklists.py",
+        "lite_blob": "74f1848b01c477ce48291c562ef77ff3071f2235",
+        "lite_line": 465,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/quality_assessment.py#QualityAssessmentReadUseCases._receipt_context": {
+        "role": "quality_assessment",
+        "git_blob": "6f5210448df71e8058c41aa1116353ebb3cf030d",
+        "lite_path": "src/core/application/use_cases/quality_assessment.py",
+        "lite_blob": "36350fabacfaae9802bc4d9b03de6972684ece60",
+        "lite_line": 822,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/quality_assessment.py#QualityAssessmentReadUseCases.get_receipt": {
+        "role": "quality_assessment",
+        "git_blob": "6f5210448df71e8058c41aa1116353ebb3cf030d",
+        "lite_path": "src/core/application/use_cases/quality_assessment.py",
+        "lite_blob": "36350fabacfaae9802bc4d9b03de6972684ece60",
+        "lite_line": 659,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/quality_assessment.py#QualityAssessmentReadUseCases.list_receipt_findings": {
+        "role": "quality_assessment",
+        "git_blob": "6f5210448df71e8058c41aa1116353ebb3cf030d",
+        "lite_path": "src/core/application/use_cases/quality_assessment.py",
+        "lite_blob": "36350fabacfaae9802bc4d9b03de6972684ece60",
+        "lite_line": 763,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py#SubmitSpecValidationCommand.__init__": {
+        "role": "validation_commands",
+        "git_blob": "4b036c0ac504dae33b070ecaae3e9842a93467ed",
+        "lite_path": "src/core/application/use_cases/submit_spec_validation.py",
+        "lite_blob": "0b7ac681e6d4457e90f03f3c35c228160ca473dc",
+        "lite_line": 122,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py#SubmitSpecValidationCommand.validate": {
+        "role": "validation_commands",
+        "git_blob": "4b036c0ac504dae33b070ecaae3e9842a93467ed",
+        "lite_path": "src/core/application/use_cases/submit_spec_validation.py",
+        "lite_blob": "0b7ac681e6d4457e90f03f3c35c228160ca473dc",
+        "lite_line": 126,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py#SubmitSpecValidationResult.__init__": {
+        "role": "validation_commands",
+        "git_blob": "4b036c0ac504dae33b070ecaae3e9842a93467ed",
+        "lite_path": "src/core/application/use_cases/submit_spec_validation.py",
+        "lite_blob": "0b7ac681e6d4457e90f03f3c35c228160ca473dc",
+        "lite_line": 197,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/validation_cycle.py#GetValidationCycleCommand.__post_init__": {
+        "role": "validation_commands",
+        "git_blob": "627b7f4772a31e8e82405c5278f8500d660f7855",
+        "lite_path": "src/core/application/use_cases/validation_cycle.py",
+        "lite_blob": "a63a8c06bd155501e4701ff27a57ddbad257ed8e",
+        "lite_line": 34,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/validation_cycle.py#GetValidationCyclesCommand.__post_init__": {
+        "role": "validation_commands",
+        "git_blob": "627b7f4772a31e8e82405c5278f8500d660f7855",
+        "lite_path": "src/core/application/use_cases/validation_cycle.py",
+        "lite_blob": "a63a8c06bd155501e4701ff27a57ddbad257ed8e",
+        "lite_line": 66,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/validation_cycle.py#GetValidationTechnicalAuditCommand.__post_init__": {
+        "role": "validation_commands",
+        "git_blob": "627b7f4772a31e8e82405c5278f8500d660f7855",
+        "lite_path": "src/core/application/use_cases/validation_cycle.py",
+        "lite_blob": "a63a8c06bd155501e4701ff27a57ddbad257ed8e",
+        "lite_line": 85,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/validation_cycle.py#ValidationCycleReadUseCases.__init__": {
+        "role": "validation_commands",
+        "git_blob": "627b7f4772a31e8e82405c5278f8500d660f7855",
+        "lite_path": "src/core/application/use_cases/validation_cycle.py",
+        "lite_blob": "a63a8c06bd155501e4701ff27a57ddbad257ed8e",
+        "lite_line": 103,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/validation_cycle.py#ValidationCycleReadUseCases.get_cycle": {
+        "role": "validation_commands",
+        "git_blob": "627b7f4772a31e8e82405c5278f8500d660f7855",
+        "lite_path": "src/core/application/use_cases/validation_cycle.py",
+        "lite_blob": "a63a8c06bd155501e4701ff27a57ddbad257ed8e",
+        "lite_line": 122,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/validation_cycle.py#ValidationCycleReadUseCases.get_many": {
+        "role": "validation_commands",
+        "git_blob": "627b7f4772a31e8e82405c5278f8500d660f7855",
+        "lite_path": "src/core/application/use_cases/validation_cycle.py",
+        "lite_blob": "a63a8c06bd155501e4701ff27a57ddbad257ed8e",
+        "lite_line": 151,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/validation_cycle.py#ValidationCycleReadUseCases.get_technical_audit": {
+        "role": "validation_commands",
+        "git_blob": "627b7f4772a31e8e82405c5278f8500d660f7855",
+        "lite_path": "src/core/application/use_cases/validation_cycle.py",
+        "lite_blob": "a63a8c06bd155501e4701ff27a57ddbad257ed8e",
+        "lite_line": 177,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/checklist.py#ChecklistGateDecision.__post_init__": {
+        "role": "checklist",
+        "git_blob": "ec43f3d8f8e58ba28880e93e9d9088121b48ec72",
+        "lite_path": "src/core/domain/checklist.py",
+        "lite_blob": "0023f7f51009c7137cf663764ddef15391160485",
+        "lite_line": 1200,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/checklist.py#ChecklistReceipt.__post_init__": {
+        "role": "checklist",
+        "git_blob": "ec43f3d8f8e58ba28880e93e9d9088121b48ec72",
+        "lite_path": "src/core/domain/checklist.py",
+        "lite_blob": "0023f7f51009c7137cf663764ddef15391160485",
+        "lite_line": 823,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/checklist.py#ChecklistReceipt.blocking_satisfied": {
+        "role": "checklist",
+        "git_blob": "ec43f3d8f8e58ba28880e93e9d9088121b48ec72",
+        "lite_path": "src/core/domain/checklist.py",
+        "lite_blob": "0023f7f51009c7137cf663764ddef15391160485",
+        "lite_line": 935,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/checklist.py#ChecklistReceipt.replayable": {
+        "role": "checklist",
+        "git_blob": "ec43f3d8f8e58ba28880e93e9d9088121b48ec72",
+        "lite_path": "src/core/domain/checklist.py",
+        "lite_blob": "0023f7f51009c7137cf663764ddef15391160485",
+        "lite_line": 931,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/checklist.py#ChecklistReceipt.verified": {
+        "role": "checklist",
+        "git_blob": "ec43f3d8f8e58ba28880e93e9d9088121b48ec72",
+        "lite_path": "src/core/domain/checklist.py",
+        "lite_blob": "0023f7f51009c7137cf663764ddef15391160485",
+        "lite_line": 927,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/checklist.py#ChecklistReceiptView.__post_init__": {
+        "role": "checklist",
+        "git_blob": "ec43f3d8f8e58ba28880e93e9d9088121b48ec72",
+        "lite_path": "src/core/domain/checklist.py",
+        "lite_blob": "0023f7f51009c7137cf663764ddef15391160485",
+        "lite_line": 1225,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/human_validation_cycle.py#HumanValidationCycleRef.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "113e15a597ce4a254d8a62eb27fdb31f531f87e8",
+        "lite_path": "src/core/domain/human_validation_cycle.py",
+        "lite_blob": "113e15a597ce4a254d8a62eb27fdb31f531f87e8",
+        "lite_line": 118,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/quality_assessment.py#AssessmentReceipt.__post_init__": {
+        "role": "quality_assessment",
+        "git_blob": "8e7da86c99c00f533a4de701a71fabd04c60883c",
+        "lite_path": "src/core/domain/quality_assessment.py",
+        "lite_blob": "9d1ee73faf965e4c2c844b1c5f83e9f60b832a2a",
+        "lite_line": 1022,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/quality_assessment.py#AssessmentReceiptDetail.__post_init__": {
+        "role": "quality_assessment",
+        "git_blob": "8e7da86c99c00f533a4de701a71fabd04c60883c",
+        "lite_path": "src/core/domain/quality_assessment.py",
+        "lite_blob": "9d1ee73faf965e4c2c844b1c5f83e9f60b832a2a",
+        "lite_line": 1235,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/quality_assessment.py#AssessmentReceiptView.__post_init__": {
+        "role": "quality_assessment",
+        "git_blob": "8e7da86c99c00f533a4de701a71fabd04c60883c",
+        "lite_path": "src/core/domain/quality_assessment.py",
+        "lite_blob": "9d1ee73faf965e4c2c844b1c5f83e9f60b832a2a",
+        "lite_line": 1396,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/quality_assessment.py#project_assessment_receipt_view": {
+        "role": "quality_assessment",
+        "git_blob": "8e7da86c99c00f533a4de701a71fabd04c60883c",
+        "lite_path": "src/core/domain/quality_assessment.py",
+        "lite_blob": "9d1ee73faf965e4c2c844b1c5f83e9f60b832a2a",
+        "lite_line": 2208,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleReceipt.__post_init__": {
+        "role": "quality_assessment",
+        "git_blob": "7d66218f3166ae0b4d8f9eaec32ba958686b23fd",
+        "lite_path": "src/core/domain/quality_assessment_lifecycle.py",
+        "lite_blob": "630eeee3ad97aab32a695f3861ca81e544d2f3ec",
+        "lite_line": 343,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_planning_readiness.py#SpecPlanningReadiness.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "990104c2c7031b40e6d0310d05ef355b11ce709e",
+        "lite_path": "src/core/domain/spec_planning_readiness.py",
+        "lite_blob": "b8260ca2d0381a01df58f1718f9f44bfcd079399",
+        "lite_line": 61,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_planning_readiness.py#SpecPlanningReadiness.state": {
+        "role": "validation_domain",
+        "git_blob": "990104c2c7031b40e6d0310d05ef355b11ce709e",
+        "lite_path": "src/core/domain/spec_planning_readiness.py",
+        "lite_blob": "b8260ca2d0381a01df58f1718f9f44bfcd079399",
+        "lite_line": 66,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_planning_readiness.py#SpecPlanningReadiness.to_dict": {
+        "role": "validation_domain",
+        "git_blob": "990104c2c7031b40e6d0310d05ef355b11ce709e",
+        "lite_path": "src/core/domain/spec_planning_readiness.py",
+        "lite_blob": "b8260ca2d0381a01df58f1718f9f44bfcd079399",
+        "lite_line": 73,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_planning_readiness.py#SpecValidationSummary.to_dict": {
+        "role": "validation_domain",
+        "git_blob": "990104c2c7031b40e6d0310d05ef355b11ce709e",
+        "lite_path": "src/core/domain/spec_planning_readiness.py",
+        "lite_blob": "b8260ca2d0381a01df58f1718f9f44bfcd079399",
+        "lite_line": 104,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_planning_readiness.py#build_spec_validation_summary": {
+        "role": "validation_domain",
+        "git_blob": "990104c2c7031b40e6d0310d05ef355b11ce709e",
+        "lite_path": "src/core/domain/spec_planning_readiness.py",
+        "lite_blob": "b8260ca2d0381a01df58f1718f9f44bfcd079399",
+        "lite_line": 117,
+        "comparison": "changed_declaration",
+        "authority": "M03/M08/R01",
+        "prior_evidence": [
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-lifecycle-declaration-review.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_validation.py#SpecValidationAnchorSnapshot.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+        "lite_path": "src/core/domain/spec_validation.py",
+        "lite_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+        "lite_line": 73,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_validation.py#SpecValidationAnchorSnapshot.seal": {
+        "role": "validation_domain",
+        "git_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+        "lite_path": "src/core/domain/spec_validation.py",
+        "lite_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+        "lite_line": 133,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_validation.py#SpecValidationAnchorSnapshot.to_dict": {
+        "role": "validation_domain",
+        "git_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+        "lite_path": "src/core/domain/spec_validation.py",
+        "lite_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+        "lite_line": 187,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_validation.py#SpecValidationConflictError.__init__": {
+        "role": "validation_domain",
+        "git_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+        "lite_path": "src/core/domain/spec_validation.py",
+        "lite_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+        "lite_line": 296,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_validation.py#SpecValidationConflictError.to_error_dict": {
+        "role": "validation_domain",
+        "git_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+        "lite_path": "src/core/domain/spec_validation.py",
+        "lite_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+        "lite_line": 302,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_validation.py#SpecValidationPinpoint.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+        "lite_path": "src/core/domain/spec_validation.py",
+        "lite_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+        "lite_line": 220,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_validation.py#SpecValidationPinpoint.seal": {
+        "role": "validation_domain",
+        "git_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+        "lite_path": "src/core/domain/spec_validation.py",
+        "lite_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+        "lite_line": 276,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_validation.py#SpecValidationPinpoint.to_dict": {
+        "role": "validation_domain",
+        "git_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+        "lite_path": "src/core/domain/spec_validation.py",
+        "lite_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+        "lite_line": 279,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/spec_validation.py#require_spec_validation_edition": {
+        "role": "validation_domain",
+        "git_blob": "b71f9176b0d0ea41930d6ac22d1cfd0b589f1d36",
+        "lite_path": "src/core/domain/spec_validation.py",
+        "lite_blob": "89068e435dc451dbc5c008d38aa7ba382a96ee2f",
+        "lite_line": 23,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationCycleCheckSummary.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+        "lite_path": "src/core/domain/validation_cycle.py",
+        "lite_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+        "lite_line": 339,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationCycleContractError.__init__": {
+        "role": "validation_domain",
+        "git_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+        "lite_path": "src/core/domain/validation_cycle.py",
+        "lite_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+        "lite_line": 52,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationCycleResultSummary.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+        "lite_path": "src/core/domain/validation_cycle.py",
+        "lite_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+        "lite_line": 299,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationCycleSubjectRef.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+        "lite_path": "src/core/domain/validation_cycle.py",
+        "lite_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+        "lite_line": 208,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationCycleSummary.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+        "lite_path": "src/core/domain/validation_cycle.py",
+        "lite_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+        "lite_line": 388,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationEditionExceptionAudit.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+        "lite_path": "src/core/domain/validation_cycle.py",
+        "lite_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+        "lite_line": 591,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationSubmissionFence.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+        "lite_path": "src/core/domain/validation_cycle.py",
+        "lite_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+        "lite_line": 262,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationTechnicalAudit.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+        "lite_path": "src/core/domain/validation_cycle.py",
+        "lite_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+        "lite_line": 725,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/validation_cycle.py#ValidationTechnicalAuditDetails.__post_init__": {
+        "role": "validation_domain",
+        "git_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+        "lite_path": "src/core/domain/validation_cycle.py",
+        "lite_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+        "lite_line": 641,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/quality_assessment.py#project_quality_gate_preview": {
+        "role": "quality_assessment",
+        "git_blob": "b1514e858d6839d0236f2dac398e602c8973f046",
+        "lite_path": "src/core/models/quality_assessment.py",
+        "lite_blob": "a2caed5f09ecbd1ed85d932564d23183db8a8bfa",
+        "lite_line": 170,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/quality_assessment.py#project_quality_receipt_view": {
+        "role": "quality_assessment",
+        "git_blob": "b1514e858d6839d0236f2dac398e602c8973f046",
+        "lite_path": "src/core/models/quality_assessment.py",
+        "lite_blob": "a2caed5f09ecbd1ed85d932564d23183db8a8bfa",
+        "lite_line": 260,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/validation_cycle.py#project_validation_check_summary": {
+        "role": "validation_contract",
+        "git_blob": "d46005dddc43975d6b6db7c6b0afe468c7ec19d7",
+        "lite_path": "src/core/models/validation_cycle.py",
+        "lite_blob": "9bf64aeaf6fbf2a5bbe0c9fbb3e2f3ae1d5df749",
+        "lite_line": 49,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/validation_cycle.py#project_validation_cycle": {
+        "role": "validation_contract",
+        "git_blob": "d46005dddc43975d6b6db7c6b0afe468c7ec19d7",
+        "lite_path": "src/core/models/validation_cycle.py",
+        "lite_blob": "9bf64aeaf6fbf2a5bbe0c9fbb3e2f3ae1d5df749",
+        "lite_line": 60,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/validation_cycle.py#project_validation_result_summary": {
+        "role": "validation_contract",
+        "git_blob": "d46005dddc43975d6b6db7c6b0afe468c7ec19d7",
+        "lite_path": "src/core/models/validation_cycle.py",
+        "lite_blob": "9bf64aeaf6fbf2a5bbe0c9fbb3e2f3ae1d5df749",
+        "lite_line": 37,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/validation_cycle.py#project_validation_submission_fence": {
+        "role": "validation_contract",
+        "git_blob": "d46005dddc43975d6b6db7c6b0afe468c7ec19d7",
+        "lite_path": "src/core/models/validation_cycle.py",
+        "lite_blob": "9bf64aeaf6fbf2a5bbe0c9fbb3e2f3ae1d5df749",
+        "lite_line": 27,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/models/validation_cycle.py#project_validation_technical_audit": {
+        "role": "validation_contract",
+        "git_blob": "d46005dddc43975d6b6db7c6b0afe468c7ec19d7",
+        "lite_path": "src/core/models/validation_cycle.py",
+        "lite_blob": "9bf64aeaf6fbf2a5bbe0c9fbb3e2f3ae1d5df749",
+        "lite_line": 110,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/quality_assessment.py#QualityGateInput.__post_init__": {
+        "role": "quality_assessment",
+        "git_blob": "cf1ea0ef070f8df4e76cd16d81bc80341d504ba8",
+        "lite_path": "src/core/ports/quality_assessment.py",
+        "lite_blob": "36f9430eb50331d5efcb9e44bbf55201dc007b93",
+        "lite_line": 140,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/validation_cycle.py#ValidationCycleReadError.__init__": {
+        "role": "validation_contract",
+        "git_blob": "9d31e3fc58d1baa083ab2a67acee142d51852075",
+        "lite_path": "src/core/ports/validation_cycle.py",
+        "lite_blob": "ab797522b6037c6616dac06805283339ba76e729",
+        "lite_line": 26,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/validation_cycle.py#get_validation_cycle_reader": {
+        "role": "validation_contract",
+        "git_blob": "9d31e3fc58d1baa083ab2a67acee142d51852075",
+        "lite_path": "src/core/ports/validation_cycle.py",
+        "lite_blob": "ab797522b6037c6616dac06805283339ba76e729",
+        "lite_line": 114,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/validation_cycle.py#register_validation_cycle_reader": {
+        "role": "validation_contract",
+        "git_blob": "9d31e3fc58d1baa083ab2a67acee142d51852075",
+        "lite_path": "src/core/ports/validation_cycle.py",
+        "lite_blob": "ab797522b6037c6616dac06805283339ba76e729",
+        "lite_line": 110,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/validation_cycle.py#reset_validation_cycle_reader_for_tests": {
+        "role": "validation_contract",
+        "git_blob": "9d31e3fc58d1baa083ab2a67acee142d51852075",
+        "lite_path": "src/core/ports/validation_cycle.py",
+        "lite_blob": "ab797522b6037c6616dac06805283339ba76e729",
+        "lite_line": 118,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/checklist.py#ChecklistValidationError.__init__": {
+        "role": "checklist",
+        "git_blob": "42cdfba25b9e022b9e14968bf419c0467de70675",
+        "lite_path": "src/core/services/checklist.py",
+        "lite_blob": "08cd1751a036ec121cb3de947116a58e0efb4779",
+        "lite_line": 105,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService.currentness_for_receipt": {
+        "role": "quality_assessment",
+        "git_blob": "4a225af7ec23595107022768dc7b15d05e9c5ac1",
+        "lite_path": "src/core/services/quality_assessment.py",
+        "lite_blob": "8d9e75bd4e55f8a53e16d10f7a5c87ed8b5ccf55",
+        "lite_line": 996,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService.get_receipt": {
+        "role": "quality_assessment",
+        "git_blob": "4a225af7ec23595107022768dc7b15d05e9c5ac1",
+        "lite_path": "src/core/services/quality_assessment.py",
+        "lite_blob": "8d9e75bd4e55f8a53e16d10f7a5c87ed8b5ccf55",
+        "lite_line": 1018,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService.get_receipt_detail": {
+        "role": "quality_assessment",
+        "git_blob": "4a225af7ec23595107022768dc7b15d05e9c5ac1",
+        "lite_path": "src/core/services/quality_assessment.py",
+        "lite_blob": "8d9e75bd4e55f8a53e16d10f7a5c87ed8b5ccf55",
+        "lite_line": 1041,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentValidationError.__init__": {
+        "role": "quality_assessment",
+        "git_blob": "4a225af7ec23595107022768dc7b15d05e9c5ac1",
+        "lite_path": "src/core/services/quality_assessment.py",
+        "lite_blob": "8d9e75bd4e55f8a53e16d10f7a5c87ed8b5ccf55",
+        "lite_line": 112,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/quality_assessment.py#QualityGatePreview.__post_init__": {
+        "role": "quality_assessment",
+        "git_blob": "4a225af7ec23595107022768dc7b15d05e9c5ac1",
+        "lite_path": "src/core/services/quality_assessment.py",
+        "lite_blob": "8d9e75bd4e55f8a53e16d10f7a5c87ed8b5ccf55",
+        "lite_line": 197,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/quality_assessment.py#_quality_gate_preview": {
+        "role": "quality_assessment",
+        "git_blob": "4a225af7ec23595107022768dc7b15d05e9c5ac1",
+        "lite_path": "src/core/services/quality_assessment.py",
+        "lite_blob": "8d9e75bd4e55f8a53e16d10f7a5c87ed8b5ccf55",
+        "lite_line": 1272,
+        "comparison": "unchanged_declaration"
+      }
+    }
+  },
+  "permission_probe": {
+    "runner": {
+      "path": "inventory/evidence/gate-reviews/validation/permissions.py",
+      "sha256": "28295a159ac1248912d31a5701f26014ca3b1d136f826a8ce5891a6fbcb97e2a"
+    },
+    "source": {
+      "path": "inventory/evidence/gate-reviews/validation/permissions-source.json",
+      "sha256": "44c1aaef823adefb42fbd13e386c2cd7bd280c89d84d9cac02a1b09329180a21"
+    },
+    "installed": {
+      "path": "inventory/evidence/gate-reviews/validation/permissions-installed.json",
+      "sha256": "287bc639b7c31d40d343390c57d0a4bf37596f038a75e0242e50737efa0f00a4"
+    },
+    "decisions": {
+      "native_permissions": [
+        true,
+        false
+      ],
+      "callable_permissions": [
+        true,
+        false
+      ],
+      "unknown_permissions": [
+        false,
+        false
+      ],
+      "native_method_takes_precedence": [
+        false,
+        false
+      ],
+      "invalid_native_method": [
+        false,
+        false
+      ]
+    }
+  },
+  "distribution_metadata": {
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "tests": {
+    "core": {
+      "counts": {
+        "upstream.core.tests.test_quality_assessment_currentness": 53,
+        "upstream.core.tests.test_quality_assessment_lifecycle": 19,
+        "upstream.core.tests.test_spec_validation_composition": 83,
+        "upstream.core.tests.test_spec_validation_current_input": 13,
+        "upstream.core.tests.test_validation_cycle_contract": 44
+      },
+      "log": {
+        "path": "inventory/evidence/gate-reviews/validation/core-pytest.log",
+        "sha256": "e68eaac9e607ec6fb40a2b64ed754eb4f895846faf6ba4e1e513fb3f3abd452c"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/validation/core-junit.xml",
+        "sha256": "337b1ecc39723c0e4a8f50f9eef984a9b20d21ba3d9b0fc3fcdb930436f1416f"
+      },
+      "terminal": {
+        "path": "inventory/evidence/gate-reviews/validation/core-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/validation/core-selection.json",
+        "sha256": "311253c9c2aa686d5c6ded0aa371e9f6f9572f73123aafe2344f0dd64ff91a36"
+      }
+    },
+    "community": {
+      "counts": {
+        "tests.test_checklist_routes_contract": 36,
+        "tests.test_lite_quality_assessment_transport": 3,
+        "tests.test_spec_validation_lifecycle_gate": 67,
+        "tests.test_spec_validation_native_gate": 3,
+        "tests.test_sqlalchemy_quality_assessment": 29,
+        "tests.test_sqlalchemy_validation_cycle": 52,
+        "tests.test_validation_cycle_routes_authorization": 16
+      },
+      "log": {
+        "path": "inventory/evidence/gate-reviews/validation/community-pytest.log",
+        "sha256": "4ec1ef1a62bea92d6a64f9dae2107133651887d06447691989ebf3087803d669"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/validation/community-junit.xml",
+        "sha256": "ec4d8a3094c5c6388f03dde96415799265c5f74da97207166e0c7513d8433f53"
+      },
+      "terminal": {
+        "path": "inventory/evidence/gate-reviews/validation/community-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/validation/community-selection.json",
+        "sha256": "1fa6f3744a76e9ea1bf50376d90e549df722dd37e2a9ee9994e1922787ca63bc"
+      }
+    }
+  },
+  "test_replay": {
+    "review": "validation",
+    "runner": "scripts/replay_lite_gate_reviews.py",
+    "installation": {
+      "path": "inventory/evidence/gate-reviews/installation.json",
+      "sha256": "17137faf13c58393e27b437d3b1781ae211bb602aa3ab112fd64a94b5a59489e"
+    }
+  }
+}

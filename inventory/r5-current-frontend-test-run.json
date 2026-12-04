@@ -1,0 +1,36 @@
+{
+  "scope": "Complete current Vitest selection bound to the frontend Git tree and installed bundle.",
+  "product_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+  "frontend_tree": "3a80c1289f21680864f3fac97df7a5b0b8a300f1",
+  "unit_tests": {
+    "full": {
+      "files": 309,
+      "counts": {
+        "passed": 3175
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend.xml",
+        "sha256": "8f11e968753208b96801e6d4e1e8c21c48999e98eab1a3a85507b48ad6bfdac0"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend.log",
+        "sha256": "c88ff1d95140c1f890532e72c81d20cad2e36b7514a376cf7e537b6bb0417948"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "runner_input": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend-input.json",
+        "sha256": "9ddd12b095efa49b19fd56665f40337bdd265af1ef179467d5638b492cd25748"
+      }
+    }
+  },
+  "installed_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0"
+  },
+  "embedded_bundle_equivalence": {
+    "embedded_frontend_git_tree": "4baccdebbb84471f0672641fd3cda5755d3166e9"
+  }
+}

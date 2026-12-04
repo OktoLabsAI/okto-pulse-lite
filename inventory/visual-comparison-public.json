@@ -1,0 +1,326 @@
+{
+  "pairs": [
+    {
+      "image": "desktop-about.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-analytics.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-board-settings.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-dark-board.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-dark-header-menu.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-design-system.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 7891,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.005479861111111111
+    },
+    {
+      "image": "desktop-guidelines.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-header-menu.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-help.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-ideations.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-knowledge-graph.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-refinements.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-reviewer-policy.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 158571,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.11011875
+    },
+    {
+      "image": "desktop-specs.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-stories.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "desktop-tasks.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 1440000,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-about.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-analytics.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-board-settings.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-dark-board.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-dark-header-menu.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-design-system.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-guidelines.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-header-menu.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-help.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-ideations.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-knowledge-graph.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 8043,
+      "pixels_total": 329160,
+      "fraction_changed": 0.02443492526430915
+    },
+    {
+      "image": "mobile-refinements.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-reviewer-policy.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 72388,
+      "pixels_total": 329160,
+      "fraction_changed": 0.21991736541499574
+    },
+    {
+      "image": "mobile-specs.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-stories.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 0,
+      "pixels_total": 329160,
+      "fraction_changed": 0.0
+    },
+    {
+      "image": "mobile-tasks.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels_changed": 7424,
+      "pixels_total": 329160,
+      "fraction_changed": 0.022554380848219712
+    }
+  ],
+  "unpaired_baseline": [],
+  "scope": "Raw screenshot differences, including data, transient notices and rendering variation."
+}

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="browser-graph-empty-isolated">
+    <testcase classname="graph-empty-states.spec.ts" name="empty-yet state renders when the board has no nodes (AC-19)" />
+  </testsuite>
+</testsuites>

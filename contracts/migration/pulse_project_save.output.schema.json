@@ -1,0 +1,522 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_project_save:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board": {
+          "$ref": "#/$defs/BoardSummary"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "changed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "effective_policy": {
+          "$ref": "#/$defs/BoardSettings"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board",
+        "revision",
+        "changed_fields",
+        "effective_policy"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "AnalyticsSettings": {
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1,
+          "default": 1
+        },
+        "flow_health": {
+          "$ref": "#/$defs/FlowHealthSettings"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Closed board-level Analytics policy envelope (schema version 1)."
+    },
+    "BoardSettings": {
+      "properties": {
+        "analytics": {
+          "$ref": "#/$defs/AnalyticsSettings"
+        },
+        "max_scenarios_per_card": {
+          "type": "integer",
+          "default": 3
+        },
+        "skip_test_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_rules_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_trs_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_code_evidence_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_contract_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_ir_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_or_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_task_requirement_link_gate_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_decisions_coverage_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "skip_cognitive_consolidation": {
+          "type": "boolean",
+          "default": false
+        },
+        "bug_learning_closeout": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "default": "advisory"
+        },
+        "missing_link_gate": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "default": "advisory"
+        },
+        "kg_query_timeout_ms": {
+          "type": "integer",
+          "maximum": 30000.0,
+          "minimum": 1.0,
+          "default": 15000
+        },
+        "allow_agent_self_answering": {
+          "type": "boolean",
+          "default": false
+        },
+        "require_full_context_for_critical_actions": {
+          "type": "boolean",
+          "default": true
+        },
+        "reviewer_separation_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "warn",
+            "enforce"
+          ],
+          "default": "enforce"
+        },
+        "lint_languages": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "pt-BR",
+              "en-US",
+              "es-ES",
+              "de-DE",
+              "fr-FR"
+            ]
+          },
+          "type": "array"
+        },
+        "impact_evidence_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "advisory",
+            "require"
+          ],
+          "default": "off"
+        },
+        "design_system_gate_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "advisory",
+            "blocking"
+          ],
+          "default": "off"
+        },
+        "code_traceability": {
+          "$ref": "#/$defs/CodeTraceabilitySettings"
+        },
+        "delivery_evidence_gate": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "default": "blocking"
+        },
+        "require_task_validation": {
+          "type": "boolean",
+          "default": true
+        },
+        "min_confidence": {
+          "type": "integer",
+          "default": 70
+        },
+        "min_completeness": {
+          "type": "integer",
+          "default": 80
+        },
+        "max_drift": {
+          "type": "integer",
+          "default": 50
+        },
+        "require_spec_validation": {
+          "type": "boolean",
+          "default": true
+        },
+        "min_spec_confidence": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 70
+        },
+        "min_spec_clarity": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 80
+        },
+        "min_spec_assertiveness": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 80
+        },
+        "min_spec_decidability": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 80
+        },
+        "max_spec_ambiguity": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "default": 30
+        },
+        "require_ideation_ambiguity_gate": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_ideation_ambiguity": {
+          "type": "integer",
+          "default": 3
+        },
+        "require_refinement_ambiguity_gate": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_refinement_ambiguity": {
+          "type": "integer",
+          "default": 3
+        },
+        "require_spec_resource_task_coverage": {
+          "type": "boolean",
+          "default": true
+        },
+        "auto_derive_spec_resources_enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "auto_derive_spec_resource_types": {
+          "items": {
+            "$ref": "#/$defs/SpecResourceType"
+          },
+          "type": "array"
+        },
+        "require_test_task_for_bug": {
+          "type": "boolean",
+          "default": true
+        },
+        "bug_test_gate_min_severity": {
+          "type": "string",
+          "default": "minor"
+        },
+        "skip_test_evidence_global": {
+          "type": "boolean",
+          "default": false
+        },
+        "min_spec_planning_completeness": {
+          "default": 70,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object",
+      "description": "Board-level settings for governance rules."
+    },
+    "BoardSummary": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner_id": {
+          "type": "string"
+        },
+        "realm_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoardSettings"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "owner_id",
+        "created_at",
+        "updated_at"
+      ],
+      "description": "Schema for board summary (without nested items)."
+    },
+    "CodeTraceabilityEnforcement": {
+      "type": "string",
+      "enum": [
+        "advisory",
+        "blocking"
+      ],
+      "description": "Closed board-level enforcement for agent-mediated traceability.\n\nCode Traceability is always evaluated.  ``ADVISORY`` records actionable\nfindings without rejecting a lifecycle transition, while ``BLOCKING``\nturns the same findings into gate blockers.  Historical ``off`` values\nare a persistence compatibility concern and are deliberately not part of\nthis authored domain contract."
+    },
+    "CodeTraceabilitySettings": {
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/CodeTraceabilityEnforcement",
+          "default": "advisory"
+        },
+        "evidence_attestation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "preferred",
+            "required"
+          ],
+          "default": "preferred"
+        },
+        "target_resolution": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "required",
+            "required_current_receipt"
+          ],
+          "default": "advisory"
+        },
+        "accepted_attestor_policy": {
+          "type": "string",
+          "enum": [
+            "granular_permission",
+            "granular_permission_and_board_allowlist"
+          ],
+          "default": "granular_permission"
+        },
+        "minimum_trust": {
+          "type": "string",
+          "enum": [
+            "single_attestation",
+            "corroborated"
+          ],
+          "default": "single_attestation"
+        },
+        "preflight_freshness_seconds": {
+          "type": "integer",
+          "maximum": 86400.0,
+          "minimum": 60.0,
+          "default": 1800
+        },
+        "overlap_policy": {
+          "type": "string",
+          "enum": [
+            "off",
+            "warn",
+            "block_parallel"
+          ],
+          "default": "warn"
+        },
+        "observed_state_policy": {
+          "type": "string",
+          "enum": [
+            "allow_dirty_attestation",
+            "require_committed_attestation"
+          ],
+          "default": "allow_dirty_attestation"
+        },
+        "receipt_content": {
+          "type": "string",
+          "enum": [
+            "metadata_only",
+            "safe_excerpt"
+          ],
+          "default": "safe_excerpt"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Board policy for agent-attested code traceability.\n\nThis policy never grants Pulse permission to inspect a repository.  It\nonly governs bounded attestations submitted by an authenticated external\nagent and the projections derived from accepted receipts."
+    },
+    "FlowHealthSettings": {
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "default": 1
+        },
+        "general_stale_hours": {
+          "type": "integer",
+          "minimum": 1.0,
+          "default": 72
+        },
+        "rejected_stale_hours": {
+          "type": "integer",
+          "minimum": 1.0,
+          "default": 96
+        },
+        "overrides": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "backlog",
+              "pending",
+              "in_progress",
+              "rejected",
+              "done"
+            ]
+          },
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Closed, revisioned board policy for Flow Health analytics.\n\n``version`` is the policy revision used by the governed settings write\ncontract.  It is deliberately distinct from the fixed Analytics settings\nschema version.  Thresholds are whole hours and match the canonical Flow\nHealth defaults published by Core."
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "SpecResourceType": {
+      "type": "string",
+      "enum": [
+        "knowledge_base",
+        "architecture",
+        "mockup"
+      ],
+      "description": "Resource types supported by Spec-to-card auto propagation."
+    }
+  }
+}

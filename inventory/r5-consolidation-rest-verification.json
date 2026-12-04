@@ -1,0 +1,52 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "M11",
+    "M14",
+    "K17",
+    "K15"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "5129bf4125260e8e2a78c0922ced935fdd2ec39f",
+  "wheel_sha256": "cf14f4bafae4c95853d2c75aa8f534ee17312a2728bebad1b3e82aaa99f66e59",
+  "source_tests": {
+    "rest_test": "upstream/core/tests/test_r01a_mcp_consolidation_uow.py::test_rest_consolidation_session_persists_and_hides_foreign_sessions",
+    "rest_test_commit": "956767bc3c10f1e4182d1fc258251abf572fd940",
+    "rest_test_stubs": [
+      "authenticated principal",
+      "graph health verdict",
+      "embedding provider"
+    ],
+    "scratch_grafx_and_sqlite": true,
+    "foreign_board_and_owner_status": 404,
+    "forged_edge_provenance_status": 422,
+    "similar_nodes_and_reconciliation": true,
+    "committed_canonical_decision": true,
+    "persisted_requested_depends_on_edge": true,
+    "unchanged_artifact_replay": true,
+    "separate_session_aborted": true,
+    "consolidation_tests_passed": 11,
+    "writer_guard_durability_and_compensation_passed": 137
+  },
+  "installed_runtime": {
+    "missing_key_status": 401,
+    "unassigned_board_status": 404,
+    "began_owned_session": true,
+    "staged_candidate": true,
+    "aborted_without_graph_delete": true,
+    "aborted_session_commit_status": 404,
+    "scratch_store": true
+  },
+  "installed_package_manifest": {
+    "wheel_files": 1481,
+    "required_resource_files": 46,
+    "missing_required_resources": [],
+    "simulated_missing_record_file_rejected": "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "status": "passed",
+    "synthetic_removal_status": "blocking"
+  },
+  "installed_openapi_diff": "inventory/r5-consolidation-openapi-diff.json",
+  "installed_mcp_crosswalk": "inventory/r5-installed-mcp-crosswalk.json"
+}

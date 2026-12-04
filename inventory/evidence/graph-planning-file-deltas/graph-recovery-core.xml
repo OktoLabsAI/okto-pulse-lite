@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="graph-recovery-core">
+    <testcase classname="upstream.core.tests.test_card5_worker_snapshot_lifecycle" name="test_source_snapshot_incomplete_skips_graph_lifecycle" />
+    <testcase classname="upstream.core.tests.test_card5_worker_snapshot_lifecycle" name="test_partial_type_failure_keeps_graph_lifecycle" />
+    <testcase classname="upstream.core.tests.test_card5_worker_snapshot_lifecycle" name="test_exception_after_graph_callback_runs_lifecycle_before_reraise" />
+    <testcase classname="upstream.core.tests.test_card5_worker_snapshot_lifecycle" name="test_cancelled_graph_scan_drains_before_lifecycle_and_reraise" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_spec_worker_emits_explicit_clear_intent_only_for_persisted_unlink" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_relink_creates_new_before_delete_and_compensation_restores_old" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_missing_new_parent_fails_before_deleting_old" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_retry_is_idempotent_and_keeps_unrelated_belongs_to_edges" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_explicit_clear_is_compensable_idempotent_and_preserves_ambiguity" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_partial_failure_carries_receipt_and_never_leaves_zero_parent" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_outer_compensation_preserves_bounded_reconciliation_progress" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_graph_commit_preserves_lineage_error_and_avoids_double_compensation" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_legacy_ambiguous_edge_is_signaled_and_preserved" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_commit_audit_failure_restores_old_parent_before_removing_new" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_clear_audit_failure_restores_old_parent_and_retry_converges" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_commit_restore_failure_aborts_generic_cleanup_and_keeps_new_parent" />
+    <testcase classname="upstream.core.tests.test_spec_lineage_graph_reconciliation" name="test_real_worker_lifecycle_explicit_clear_removes_only_spec_parent" />
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts17_ts27" name="test_ts18_controlled_normal_and_sweep_recovery_slo_use_delivered_parity" />
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts17_ts27" name="test_ts24_post_recheck_stale_publication_is_observable_then_converges" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,139 @@
+{
+  "authority": [
+    "M01",
+    "M11",
+    "A39",
+    "A68"
+  ],
+  "source_commit": "a31f501b9bd7050934928504645d8b47d0e3d023",
+  "preservation_candidate": "cb9f99e40e09e15acdee1483dbed9f1c2a24513a",
+  "native_entry_points": {
+    "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R8PopulationAcceptance.test_real_population_boundaries_and_invariance": {
+      "status": "passed",
+      "seconds": 264.391
+    },
+    "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R9AcknowledgementAcceptance.test_real_provider_acknowledgement_boundaries": {
+      "status": "passed",
+      "seconds": 1115.297
+    },
+    "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R8ReproducibilityAcceptance.test_complete_results_and_bounded_operational_logs": {
+      "status": "passed",
+      "seconds": 1410.015
+    }
+  },
+  "stage_counts": {
+    "population": 1,
+    "events": 1,
+    "faults": 16,
+    "commit-fence": 8,
+    "logs": 9
+  },
+  "all_stages_passed": true,
+  "acknowledged_events": 50,
+  "worker_results": {
+    "unittest": {
+      "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/result.json",
+      "sha256": "fe02c268ecc3300fde86cf9edc85de0a16b6d94b8ba653319e17168b33f05437"
+    },
+    "stage_diagnostics": {
+      "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/summary.json",
+      "sha256": "2e6438422528db8e158ba71d988223f4cde6b13f098bd5bfc8504f74c63f72a9"
+    },
+    "junit": {
+      "population": {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/population/results.xml",
+        "sha256": "6401022f6a5eec28ef3c561a6e5c19ab9d922bfcb1d5b2f4f3e9a5bcb4f291ca"
+      },
+      "events": {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/events/results.xml",
+        "sha256": "64ce7afafef16aab48a7eca91d35ab1db1a02f4f0409523cb4f177e20a6c38aa"
+      },
+      "faults": {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/results.xml",
+        "sha256": "f700b7dc067a425094b3bedd795272d494d10a4469e36e7fb4db1a7aa202e507"
+      },
+      "commit-fence": {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/commit-fence/results.xml",
+        "sha256": "e307a6146e0e49bc78c692b4517e8f98457e1ca8b0338ddeff454e473d6198fc"
+      },
+      "logs": {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/logs/results.xml",
+        "sha256": "c002adc7fa2e085aa9bf585ace9a2eb81090f535c4f81427790b2ae861026a1e"
+      }
+    },
+    "population": {
+      "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/population/r8-native-populations.json",
+      "sha256": "6e032a80d0014371d2b73362721ee2b0c2d0428ceea3fd5f14d0960269615d73"
+    },
+    "events": {
+      "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/events/r8-fifty-events.json",
+      "sha256": "9fe490ddca776b7ccb2318538678d604b8b74da4aed6ddf64727c436ed3d7e35"
+    },
+    "faults": [
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-checkpoint.json",
+        "sha256": "c08ae39a1e58caa4a888cb2ef7593f99f736cc975867867f076dc618b5c33b88"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-duplicate.json",
+        "sha256": "3e8bf54c26fe6814ef1247045800e7e9ecccce5403f1df519c855cbf35441c0b"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-flush.json",
+        "sha256": "9eaa4d03aa43ec2b5b89f2e799d6ff68b6e144fa1ab065e71e6559714386b077"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-foreign_owner.json",
+        "sha256": "9ff85d000fb07a796339f4f2bcd6550571514b974a150a999dc5f64ce74c207e"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-fsync.json",
+        "sha256": "260c98b5b1df4f1fe12bd5b284983cca50a03bbeebb197e4d8a4b532c04f4bee"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-ledger_cancel.json",
+        "sha256": "50de8ba43b784e09476c3bf759163d5d62d76ee4ee15c0199a8a723c923616fe"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-ledger_failure.json",
+        "sha256": "220f23c3a3410778ba05b5a302061a376804e4300ac72f52958806409935a6c9"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-owner_loss.json",
+        "sha256": "09de4dfcdca608507f063c9370d8b3e233423aeea0a27fdf9147b5442d5fdade"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-owner_loss_after_ledger.json",
+        "sha256": "591df5256373d1a1e9f25c3eb90c3cf7babdd8ff4b7cc62fdd8937402d1697a0"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-owner_loss_after_save.json",
+        "sha256": "f58ea7c0356b6ff68676fa4bf4e607f612e15d431aa1dead812a26af17df2062"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-owner_loss_at_ack.json",
+        "sha256": "60bc8929135e3a118a8d6af1e5e8c3449cc5c6bfa87baddd0aeb03e705d529dc"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-owner_loss_at_commit.json",
+        "sha256": "9620fb37ea6cbd1202e3f39367179462781a3701fe8300374db40eda90ad43a3"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-owner_loss_before_ack.json",
+        "sha256": "b6b9b2645afe7b9c0c4cda25f3421dc8bd408092f5b97401c7769c1f84aa35b8"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-revoked.json",
+        "sha256": "dde432881e0e5e0d72944936ec9d037c11babf0edcfc6d7c9417c0cd8b1a3b7c"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-source_change.json",
+        "sha256": "fc7a7eb95cf89864dc87b61175757de35dcc1e9390089fb65f4e073eb1894ca4"
+      },
+      {
+        "path": "D:/tmp/r5-igr/r8-native-acceptance-a31f501b/temp/pulse-r8-acceptance-artifacts-burywnxi/faults/r8-fault-terminal_fsync.json",
+        "sha256": "d68a67b512f8b644ca8d41018201abdc00d44210a40f0b4c7fc82ddd8d8c5f21"
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "scope": "Configure native Bug regression coverage and its severity threshold from current Board and Global Default settings.",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate": {
+    "source_commit": "968759341fe59559aa05528f0b10de40315a1cdf",
+    "wheel": {
+      "path": "D:/tmp/r5-bug-settings-ade3/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "1f4777be122ec5253820a50c52895c4734b30c572799d689da932ef7cb12e6ec"
+    },
+    "installed": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "ff57220883f65afad23e73e1a73d3904512717c7d60d4920b911082b60423761",
+      "wheel_sha256": "1f4777be122ec5253820a50c52895c4734b30c572799d689da932ef7cb12e6ec",
+      "installed_member_count": 1486
+    }
+  },
+  "package_delta": {
+    "previous_wheel_sha256": "83d7ff7787faf1c0bc46359481f7c2759654f3c3ca6ea5edd75d15a75183b610",
+    "identical_members_outside_generated_frontend_and_record": 1406
+  },
+  "gate_id": "gate_contract:bug_regression",
+  "native_board_fields": [
+    "require_test_task_for_bug",
+    "bug_test_gate_min_severity"
+  ],
+  "installed_replay": {
+    "candidate_commit": "968759341fe59559aa05528f0b10de40315a1cdf",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "ff57220883f65afad23e73e1a73d3904512717c7d60d4920b911082b60423761",
+      "wheel_sha256": "1f4777be122ec5253820a50c52895c4734b30c572799d689da932ef7cb12e6ec",
+      "installed_member_count": 1486
+    },
+    "catalog": {
+      "tools": 19,
+      "resources": 8
+    },
+    "fixture": "Two disposable Specs start in execution. Board settings and Bug operations use installed public routes.",
+    "initial_blockers": {
+      "edited_major": "missing_regression_test_task: zero eligible existing scenarios; use Path B to resolve the semantic gap before starting this bug.",
+      "edited_critical": "missing_regression_test_task: zero eligible existing scenarios; use Path B to resolve the semantic gap before starting this bug.",
+      "control_major": "missing_regression_test_task: zero eligible existing scenarios; use Path B to resolve the semantic gap before starting this bug."
+    },
+    "after_restart": {
+      "edited_policy": {
+        "require_test_task_for_bug": false,
+        "bug_test_gate_min_severity": "critical"
+      },
+      "control_policy": {
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "major"
+      },
+      "bug_states": {
+        "edited_major": "in_progress",
+        "edited_critical": "in_progress",
+        "control_major": "not_started"
+      },
+      "control_blocker": "missing_regression_test_task",
+      "template_version": 1,
+      "template_policy": {
+        "require_test_task_for_bug": false,
+        "bug_test_gate_min_severity": "major"
+      },
+      "new_board_policy": {
+        "require_test_task_for_bug": false,
+        "bug_test_gate_min_severity": "major"
+      }
+    },
+    "raw_report": {
+      "path": "D:/tmp/r5-bug-settings-ade3/installed.json",
+      "sha256": "bfb689902de7b11a55d68fdb586070861bf0e7c70745254f60c63d8a8723c940"
+    }
+  },
+  "browser": {
+    "edited": {
+      "enabled": false,
+      "minimum": "critical"
+    },
+    "control": {
+      "enabled": true,
+      "minimum": "major"
+    },
+    "states": {
+      "edited_major": "in_progress",
+      "edited_critical": "in_progress",
+      "control_major": "not_started"
+    },
+    "template": {
+      "version": 1,
+      "enabled": false,
+      "minimum": "major",
+      "http_status": 200
+    },
+    "desktop_board_patch_statuses": [
+      200,
+      200
+    ],
+    "desktop_bug_move_statuses": {
+      "edited_major": [
+        200
+      ],
+      "edited_critical": [
+        200
+      ],
+      "control_major": [
+        409
+      ]
+    },
+    "desktop_browser_output": {
+      "path": "D:/tmp/r5-bug-settings-ade3/browser-desktop.log",
+      "sha256": "35492c0c683511870d1bf9892bf3a0b65222697179e1279187f7994e5ca74b34"
+    },
+    "mobile_browser_output": {
+      "path": "D:/tmp/r5-bug-settings-ade3/browser-checks.log",
+      "sha256": "2a1866f0e8859744e82447dceff0b430ea2d2d1fb112a11af05e56b99460529e"
+    },
+    "mobile_replay": "Dismissed the guided tour after it covered the Global Default tab during the first pointer attempt.",
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-bug-regression-settings/board-major-1440.png",
+        "sha256": "4a3ce4419146268a4a95fe08edcda74150896f44a5ba4150247d1ffb5c7e2e11"
+      },
+      {
+        "path": "output/playwright/r5-bug-regression-settings/template-draft-390.png",
+        "sha256": "9e0b022ace4233926e319e5a4e705514265751205d3ea05acc49b0c92ae7a367"
+      }
+    ]
+  },
+  "tests": {
+    "native": {
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-bug-settings-ade3/backend.xml",
+        "sha256": "96f7b05e5eda4287e0d435d1d81f1189cdb23b6428754faf30daf5346dfe67b9"
+      }
+    },
+    "frontend_before": {
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 128,
+      "junit": {
+        "path": "D:/tmp/r5-bug-settings-ade3/frontend-red.xml",
+        "sha256": "97cb39616b6a3432420d69d1811292e034c56d5bbcddbf7bab071e36838f0274"
+      }
+    },
+    "frontend_after": {
+      "passed": 131,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-bug-settings-ade3/frontend.xml",
+        "sha256": "821ef1ee2f6d2301e63dcf66ad6f08dd70fffe5c13427eb860dbab5921052145"
+      }
+    }
+  },
+  "acceptance": {
+    "A02": "PARTIAL",
+    "A16": "PARTIAL",
+    "A17": "PASS",
+    "A68": "PARTIAL",
+    "A82": "PASS",
+    "A83": "PASS",
+    "A92": "PENDING"
+  }
+}

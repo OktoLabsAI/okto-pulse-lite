@@ -1,0 +1,235 @@
+{
+  "source_commit": "3166d831feeea0db7b946bf862ebcf76ea8602e9",
+  "control_source_commit": "1056054da4cd5070278e958bd636300251c2e3fc",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "authority": [
+    "M02",
+    "M03",
+    "M08",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "native_and_rest_routes": {
+    "okto_pulse_add_spec_dependency": [
+      "POST /api/v1/boards/{board_id}/specs/{spec_id}/dependencies"
+    ],
+    "okto_pulse_list_spec_dependencies": [
+      "GET /api/v1/boards/{board_id}/specs/{spec_id}/dependencies"
+    ],
+    "okto_pulse_remove_spec_dependency": [
+      "DELETE /api/v1/boards/{board_id}/specs/{spec_id}/dependencies/{dependency_id}"
+    ]
+  },
+  "lite_destinations": {
+    "okto_pulse_add_spec_dependency": "pulse_relation_save",
+    "okto_pulse_remove_spec_dependency": "pulse_relation_save",
+    "okto_pulse_list_spec_dependencies": "pulse_read"
+  },
+  "transports": {
+    "rest": "Existing authenticated local-operator routes used by the Community UI.",
+    "native": "Retained Board-scoped agent handlers.",
+    "success": "Native mutation responses wrap accepted commands with success=true. REST reports accepted commands via 201 for addition and 200 for removal.",
+    "timestamps": "Equivalent instants retain the transport's existing serialized representation.",
+    "legacy_nullability": "Optional snapshots appear only when present in the ledger. Existing required-null fields remain present."
+  },
+  "verified_behavior": [
+    "Version- and edition-bound additions and removals, exact replay per actor ID and type, and one ledger receipt per accepted request.",
+    "Two-way filtered and cursor-paginated dependency lists, readiness blockers, incoming read-only capabilities and closed typed conflicts.",
+    "Historical source and target title and edition snapshots remain attached to creation and removal receipts and removed dependency rows.",
+    "Starting execution from Review applies the native dependency gate."
+  ],
+  "tests": {
+    "before_feature_control": {
+      "test": "test_rest_spec_dependency_ledger_matches_native",
+      "passed": 0,
+      "failed": 1,
+      "exception": "KeyError: source_title_on_create"
+    },
+    "four_module_control": {
+      "passed": 118,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 84.334,
+      "junit_sha256": "03fa4e8c4b2f7395c8df21477789e2fcc534a40d080a6519dcf03c4bf43ffa7a",
+      "failed_case": "test_validated_and_done_specs_can_enter_execution"
+    },
+    "four_module_qualified": {
+      "passed": 120,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 91.638,
+      "junit_sha256": "34196ae96f765f45cf948948436b626d4e98a831f87dce1aa6a9f37cd83e29ed"
+    },
+    "legacy_shape_and_import_boundaries": {
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 24.254,
+      "junit_sha256": "436d6fc98ed3c79913d99ef67cdbe854956f42a2f3357a1036948538fcf4edf3"
+    },
+    "same_previous_case_identities": 119
+  },
+  "openapi_paths": 375,
+  "openapi_schemas": 801,
+  "only_openapi_changes": {
+    "SpecDependencyRecordResponse": {
+      "source_edition_on_create": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Edition On Create"
+      },
+      "source_edition_on_remove": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Edition On Remove"
+      },
+      "source_title_on_create": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Title On Create"
+      },
+      "source_title_on_remove": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Title On Remove"
+      },
+      "target_edition_on_remove": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Target Edition On Remove"
+      },
+      "target_title_on_remove": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Target Title On Remove"
+      }
+    },
+    "SpecDependencyListItemResponse": {
+      "source_edition_on_create": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Edition On Create"
+      },
+      "source_edition_on_remove": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Edition On Remove"
+      },
+      "source_title_on_create": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Title On Create"
+      },
+      "source_title_on_remove": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Source Title On Remove"
+      },
+      "target_edition_on_remove": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Target Edition On Remove"
+      },
+      "target_title_on_remove": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Target Title On Remove"
+      }
+    }
+  },
+  "wheel_sha256": "2ac6dbf9f0010bf699be4a6e722c6646466cdecb42843234158cd330ae096574",
+  "wheel_runtime_sources_compared": [
+    "core/domain/spec_dependency.py",
+    "core/mcp/server.py",
+    "pulse_lite/api/specs.py"
+  ],
+  "installed_smoke": {
+    "disposable_home": true,
+    "installed_create_list_remove": true,
+    "initial_and_removed_snapshots": true,
+    "incoming_read_only": true,
+    "readiness_counts": true,
+    "stale_version_status": 409,
+    "immutable_replays": true
+  },
+  "installed_verified_rest_mappings": 87,
+  "previous_verified_rest_mappings_identical": true,
+  "original_stores_used": false
+}

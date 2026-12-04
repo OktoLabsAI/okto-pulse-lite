@@ -1,0 +1,22 @@
+{
+  "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "wheel_sha256": "d22e8435e9763d1d965847bccb6d033205065098eb80a04b73b9f7792cb7d4e5",
+  "runtime": {
+    "board_count": 1,
+    "html_sha256": "8772eda3db4a6a675f2ad627d589376c8270d9931215987c5a3e6987b4fd8862",
+    "tools": 19,
+    "resources": 8,
+    "authenticated_project_read": true
+  },
+  "restart": true,
+  "init": true,
+  "preserved_unmarked_store": true,
+  "sqlite_backup_verified": true,
+  "full_backup_verified": true,
+  "full_backup_restored_with_restore_copy": true,
+  "backup_source_files": 7,
+  "registered_attachment_path_rebased_in_packaged_test": true,
+  "focused_regressions_passed": 52,
+  "live_smoke_log_sha256": "b605ec37a1e9cb80495101bd1203e111bbc61f66fcc0ee2cdb0b22d793cd4203",
+  "packaged_attachment_test_log_sha256": "ad5204ec005a54b8f0bf0c156b0178aa6e10adb11f5eb33da3f7c9793280665a"
+}

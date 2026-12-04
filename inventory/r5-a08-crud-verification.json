@@ -1,0 +1,28 @@
+{
+  "acceptance": "A08",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "scope": "Native REST routers and Lite MCP transport with disposable SQLite databases.",
+  "native_rest_roundtrips": {
+    "ideation": "upstream/core/tests/test_r01a_ideations_uow.py",
+    "refinement": "upstream/core/tests/test_r01a_refinements_uow.py",
+    "spec": "upstream/core/tests/test_r01a_spec_crud_uow.py",
+    "task_read_update_delete": "upstream/core/tests/test_r01a_cards_crud_uow.py",
+    "task_create": "tests/test_test_card_creation_surfaces.py::test_public_create_enters_planning_once"
+  },
+  "native_task_create_variants": {
+    "selector": "rest and normal",
+    "parent_spec_status": ["approved", "in_progress"],
+    "initial_status": [null, "not_started"]
+  },
+  "lite_mcp_authoring_and_retirement": [
+    "tests/test_lite_mcp_discovery.py",
+    "tests/test_lite_mcp_specs.py",
+    "tests/test_lite_mcp_cards.py",
+    "tests/test_lite_mcp_retire.py"
+  ],
+  "runs": [
+    {"suite": "Native lifecycle and Lite MCP authoring and retirement", "passed": 59, "failed": 0},
+    {"suite": "Native REST normal Task creation", "passed": 4, "failed": 0, "deselected": 20}
+  ]
+}

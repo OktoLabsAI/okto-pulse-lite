@@ -1,0 +1,26 @@
+{
+  "baseline": "refs/tags/upstream/community/v0.4.3",
+  "original_paths": 736,
+  "changes": [
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/BoardSettingsForm.tsx",
+      "authority": "M08/R02"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+      "authority": "M08/R02"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+      "authority": "M08/R02"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/reviewerSeparationSettings.ts",
+      "authority": "M08/R02"
+    }
+  ]
+}

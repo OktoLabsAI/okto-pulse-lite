@@ -1,0 +1,132 @@
+{
+  "authority": [
+    "M08",
+    "K06",
+    "K15",
+    "A16",
+    "A39",
+    "A47",
+    "A68",
+    "A92"
+  ],
+  "scope": "Revisioned Flow Health save and restore on SQLite when an existing Board document has equivalent JSON with a different representation.",
+  "previous_checkout": "b037972113c802f4be5d9ecb61a86eda87874e1b",
+  "candidate_adapter_git_blob": "3f77640f634600ad0ffac85a397a2d51ef92471f",
+  "previous_observation": "inventory/r5-legacy-qualitative-threshold-verification.json",
+  "installed_replay": {
+    "previous_wheel_sha256": "279d57e075d7d55709d5527db7128eef27d5c424a4c454a3bdbf488cd7c87de1",
+    "installed_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "54ee45e24321a0d390485724ce01b059806316a5a97891cd8b0e3fb28bf9fdc5",
+      "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+      "installed_member_count": 1488
+    },
+    "changed_wheel_members": [
+      "pulse_lite/adapters/sqlalchemy_application_persistence.py"
+    ],
+    "identical_frontend_members": 80,
+    "previous_same_revision_conflict": {
+      "PATCH": {
+        "code": "flow_health_settings_version_conflict",
+        "expected_version": 1,
+        "current_version": 1
+      },
+      "POST": {
+        "code": "flow_health_settings_version_conflict",
+        "expected_version": 1,
+        "current_version": 1
+      }
+    },
+    "saved": {
+      "version": 2,
+      "general_stale_hours": 40,
+      "rejected_stale_hours": 24,
+      "overrides": {
+        "pending": 12
+      }
+    },
+    "stale": {
+      "code": "flow_health_settings_version_conflict",
+      "expected_version": 1,
+      "current_version": 2
+    },
+    "restored": {
+      "version": 3,
+      "general_stale_hours": 72,
+      "rejected_stale_hours": 96,
+      "overrides": {}
+    },
+    "readback_after_restart": true,
+    "preserved_board_fields": {
+      "validation_threshold_global": 95,
+      "historical_label": "Avaliação"
+    },
+    "start_decision": {
+      "reason": "spec_evaluation_below_threshold: Cannot move spec to 'in_progress': average approval score (90) is below threshold (95). Submit additional evaluations with higher scores or lower the threshold.",
+      "revision": 3728983009792656,
+      "spec": {
+        "status": "review",
+        "version": 7,
+        "edition": 1
+      }
+    },
+    "rest_refusal": "Cannot move spec to 'in_progress': average approval score (90) is below threshold (95). Submit additional evaluations with higher scores or lower the threshold.",
+    "mcp_refusal": {
+      "code": "POLICY_BLOCKED",
+      "reason": "spec_evaluation_below_threshold"
+    },
+    "refused_mcp_receipts": 0,
+    "original_user_stores_opened": false,
+    "runner_sha256": "1e63786fe1c70c0b73646c4b1caebf9a5f9de6939ad977bc460b917bddbae0a3",
+    "result_sha256": "febd9616cd4c41eccd81f6b6e7abee04d95b891a2a8da3723fa2e359bc20fcd2"
+  },
+  "adapter_regression_cases": [
+    "Accept compact or spaced JSON, differing object key order, and UTF-8 without escaped characters.",
+    "Treat absent settings, SQL NULL and JSON null, as the empty policy used by the caller.",
+    "Refuse a different decoded threshold and preserve the existing storage on a read fence.",
+    "Reject a competing settings write between the comparison and fence, including an explicit SQLite WAL read snapshot."
+  ],
+  "tests": {
+    "installed_isolated": {
+      "previous-installed-tests": {
+        "tests": 7,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "408a75494d7e064d525e604694bd06835cfaa9a0b7bbaf9eb295f6933b3c95ce"
+      },
+      "candidate-installed-tests": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "68385cda187338c4947584dd4aac328f6faf4227989ec9089390458f45fe8780"
+      }
+    },
+    "checkout": {
+      "source": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "271309d11beaa1f8307cfa5135c77c56b5126018c241c76969394cc45aeff145"
+      },
+      "adapter": {
+        "tests": 58,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "d0f9692bc6fc221f594bc28054c5504a13da974ca3043812977cba0ea05ccd34"
+      },
+      "core": {
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "a7e39e2a361f81d62435cc1f311ca790651a497887080a8a400b7b491b19ab0e"
+      }
+    }
+  }
+}

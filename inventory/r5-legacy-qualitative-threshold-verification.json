@@ -1,0 +1,367 @@
+{
+  "authority": [
+    "K06",
+    "K15",
+    "M08",
+    "A16",
+    "A1-06",
+    "A68",
+    "A92"
+  ],
+  "scope": "Native Spec decomposition threshold across typed Board settings edits and revisioned Flow Health save and restore.",
+  "previous_commit": "3ab44920cc7acf6a8a08747167f0dfe219a91d71",
+  "candidate_core_git_tree": "09cbdebfdba4ee767d1333a7b69fd8e6cc0f191d",
+  "installed_artifact": {
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "d6ee771f6f7cbc3c4b56f8eeb14bf0655ede525f0f2e9ab889cb01d542f4339e",
+      "wheel_sha256": "279d57e075d7d55709d5527db7128eef27d5c424a4c454a3bdbf488cd7c87de1",
+      "installed_member_count": 1488
+    },
+    "changed_members": [
+      "core/services/board_governance.py",
+      "core/services/main.py"
+    ],
+    "identical_frontend_members": 80
+  },
+  "previous_wheel_sha256": "28d948a476805147517344e66ffe6fd5ad4589485f2139345531ec412f373196",
+  "fixture": {
+    "authoring": "Three Boards and equivalent Specs were created through native REST. Each has a current approval scored 90.",
+    "legacy_storage": "The stopped disposable SQLite stores were seeded with the Board thresholds using the runtime's default JSON serialization.",
+    "decisions": "Native REST, pulse_read allowed transitions and pulse_next agreed before and after the writes and after restart.",
+    "board_patch": "Set max_scenarios_per_card to 6 and include an unsupported threshold edit. The stored threshold remains authoritative.",
+    "flow_health": "Verify the expected version, stale write conflict, restore defaults and the saved lifecycle threshold.",
+    "startup_and_io": "Public serve via installed wheel, independent homes, original user stores unopened.",
+    "fixture_limit": "The first exploratory seed used SQLite json_set and produced compact JSON. The existing revision fence refused that differently serialized fixture at the same version. The measured comparison used the normal writer's serialization.",
+    "runner_sha256": "ed98a0d9c190dc1e0bdb3b8d02f9dbc397729a7f945b9b1d13a31723512e8646",
+    "replay_sha256": {
+      "previous": "6f59abc6b52be1ac1b15ed8c5aaf497e0c3cd6209648078f87a808d8140318e0",
+      "candidate": "4162a2589fb6cb6177d3270573cbf776e7a067d7c2120301d54ec783c9a2ecba"
+    }
+  },
+  "observed": {
+    "previous": {
+      "seeded_thresholds": {
+        "board_patch": 95,
+        "flow_patch": 96,
+        "control": 85
+      },
+      "before": {
+        "board_patch": {
+          "blocked_reason": "spec_evaluation_below_threshold: Cannot move spec to 'in_progress': average approval score (90) is below threshold (95). Submit additional evaluations with higher scores or lower the threshold.",
+          "gate": "fail",
+          "revision": 793441909186947,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "flow_patch": {
+          "blocked_reason": "spec_evaluation_below_threshold: Cannot move spec to 'in_progress': average approval score (90) is below threshold (96). Submit additional evaluations with higher scores or lower the threshold.",
+          "gate": "fail",
+          "revision": 3606279924001732,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "control": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 3703003824339344,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        }
+      },
+      "after": {
+        "board_patch": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 793441909186947,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "flow_patch": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 3606279924001732,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "control": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 3703003824339344,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        }
+      },
+      "after_restart": {
+        "board_patch": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 793441909186947,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "flow_patch": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 3606279924001732,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "control": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 3703003824339344,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        }
+      },
+      "persisted_thresholds": {
+        "board_patch": null,
+        "flow_patch": null,
+        "control": 85
+      },
+      "refused": {},
+      "specs": {
+        "board_patch": {
+          "status": "review",
+          "version": 7,
+          "edition": 1
+        },
+        "flow_patch": {
+          "status": "review",
+          "version": 7,
+          "edition": 1
+        },
+        "control": {
+          "status": "in_progress",
+          "version": 8,
+          "edition": 1
+        }
+      },
+      "board_edit": 6,
+      "flow_edit": {
+        "version": 2,
+        "general_stale_hours": 40,
+        "rejected_stale_hours": 24,
+        "overrides": {
+          "pending": 12
+        }
+      },
+      "flow_stale": {
+        "code": "flow_health_settings_version_conflict",
+        "expected_version": 1,
+        "current_version": 2
+      }
+    },
+    "candidate": {
+      "seeded_thresholds": {
+        "board_patch": 95,
+        "flow_patch": 96,
+        "control": 85
+      },
+      "before": {
+        "board_patch": {
+          "blocked_reason": "spec_evaluation_below_threshold: Cannot move spec to 'in_progress': average approval score (90) is below threshold (95). Submit additional evaluations with higher scores or lower the threshold.",
+          "gate": "fail",
+          "revision": 3994143976520253,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "flow_patch": {
+          "blocked_reason": "spec_evaluation_below_threshold: Cannot move spec to 'in_progress': average approval score (90) is below threshold (96). Submit additional evaluations with higher scores or lower the threshold.",
+          "gate": "fail",
+          "revision": 1062715669204052,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "control": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 4046082840310517,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        }
+      },
+      "after": {
+        "board_patch": {
+          "blocked_reason": "spec_evaluation_below_threshold: Cannot move spec to 'in_progress': average approval score (90) is below threshold (95). Submit additional evaluations with higher scores or lower the threshold.",
+          "gate": "fail",
+          "revision": 3994143976520253,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "flow_patch": {
+          "blocked_reason": "spec_evaluation_below_threshold: Cannot move spec to 'in_progress': average approval score (90) is below threshold (96). Submit additional evaluations with higher scores or lower the threshold.",
+          "gate": "fail",
+          "revision": 1062715669204052,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "control": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 4046082840310517,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        }
+      },
+      "after_restart": {
+        "board_patch": {
+          "blocked_reason": "spec_evaluation_below_threshold: Cannot move spec to 'in_progress': average approval score (90) is below threshold (95). Submit additional evaluations with higher scores or lower the threshold.",
+          "gate": "fail",
+          "revision": 3994143976520253,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "flow_patch": {
+          "blocked_reason": "spec_evaluation_below_threshold: Cannot move spec to 'in_progress': average approval score (90) is below threshold (96). Submit additional evaluations with higher scores or lower the threshold.",
+          "gate": "fail",
+          "revision": 1062715669204052,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        },
+        "control": {
+          "blocked_reason": null,
+          "gate": "pass",
+          "revision": 4046082840310517,
+          "state": {
+            "status": "review",
+            "version": 7,
+            "edition": 1
+          }
+        }
+      },
+      "persisted_thresholds": {
+        "board_patch": 95,
+        "flow_patch": 96,
+        "control": 85
+      },
+      "refused": {
+        "board_patch": {
+          "rest_detail": "Cannot move spec to 'in_progress': average approval score (90) is below threshold (95). Submit additional evaluations with higher scores or lower the threshold.",
+          "mcp_code": "POLICY_BLOCKED",
+          "mcp_reason": "spec_evaluation_below_threshold"
+        },
+        "flow_patch": {
+          "rest_detail": "Cannot move spec to 'in_progress': average approval score (90) is below threshold (96). Submit additional evaluations with higher scores or lower the threshold.",
+          "mcp_code": "POLICY_BLOCKED",
+          "mcp_reason": "spec_evaluation_below_threshold"
+        }
+      },
+      "specs": {
+        "board_patch": {
+          "status": "review",
+          "version": 7,
+          "edition": 1
+        },
+        "flow_patch": {
+          "status": "review",
+          "version": 7,
+          "edition": 1
+        },
+        "control": {
+          "status": "in_progress",
+          "version": 8,
+          "edition": 1
+        }
+      },
+      "board_edit": 6,
+      "flow_edit": {
+        "version": 2,
+        "general_stale_hours": 40,
+        "rejected_stale_hours": 24,
+        "overrides": {
+          "pending": 12
+        }
+      },
+      "flow_stale": {
+        "code": "flow_health_settings_version_conflict",
+        "expected_version": 1,
+        "current_version": 2
+      },
+      "flow_restored": {
+        "version": 3,
+        "general_stale_hours": 72,
+        "rejected_stale_hours": 96,
+        "overrides": {}
+      }
+    }
+  },
+  "refused_mcp_receipts": 0,
+  "tests": {
+    "red": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "ead48e3b6b98c4a70ba0ba21d63d974ab2cf727ebedb3930af80c839fd7214dd"
+    },
+    "native": {
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "351b49ddb1b4a6679285a94c176a5fb6929580be29003906c5985781ec231152"
+    },
+    "edition": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "e352f07c0217a20de7bb3200e67fbef328396844e82c2c609e89d088e88f0db0"
+    }
+  }
+}

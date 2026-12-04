@@ -1,0 +1,165 @@
+{
+  "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+  "evidence_root": "D:/tmp/r5qa-5ff971bc",
+  "selection_inputs": {
+    "core": {
+      "manifest": {
+        "path": "D:/tmp/r5qa-5ff971bc/core/manifest.json",
+        "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
+      },
+      "collection": {
+        "path": "D:/tmp/r5qa-5ff971bc/core/collection.json",
+        "sha256": "86288402720a6216f28eaa2872fe813501d77b82bae560a1c1e28146f6e8549c"
+      }
+    },
+    "community": {
+      "manifest": {
+        "path": "D:/tmp/r5qa-5ff971bc/community/manifest.json",
+        "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
+      },
+      "collection": {
+        "path": "D:/tmp/r5qa-5ff971bc/community/collection.json",
+        "sha256": "ac8d0deb838f337e9b311eaffbb6f9bc0d8b041673a4408b6450d658bae0a448"
+      }
+    }
+  },
+  "original_outcomes": {
+    "passed": 15,
+    "failure": 1
+  },
+  "verified_marked_cases": 16,
+  "groups": {
+    "pipeline": {
+      "original_junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/opt-in/pipeline.xml",
+        "sha256": "43661258d417cd92a9711b88fb43c7522100c0db378a139cba35cd3d8c789a47"
+      },
+      "original_outcomes": {
+        "upstream/core/tests/test_kg_pipeline_e2e.py::test_full_pipeline_commits_and_all_layers_report_healthy": "passed"
+      },
+      "original_terminal": {
+        "path": "opt-in/pipeline-terminal.json",
+        "sha256": "3cf5914e1b8fdd9722015825e8e66da3a2a9cbf5f3789aca293a0a38dd919118"
+      }
+    },
+    "traceability": {
+      "original_junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/opt-in/traceability.xml",
+        "sha256": "9c951d030e05cb170c89122e0530b142cecb94948857f04da5075f46ed5920b6"
+      },
+      "original_outcomes": {
+        "tests/test_code_traceability_kg_rebuild_e2e.py::test_rebuild_closes_historical_evidence_chain_without_counting_it_as_canonical": "passed",
+        "tests/test_code_traceability_kg_rebuild_e2e.py::test_full_rebuild_materializes_traceability_with_zero_orphan_endpoints": "passed",
+        "tests/test_code_traceability_transport_parity.py::test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity": "passed"
+      },
+      "original_terminal": {
+        "path": "opt-in/traceability-terminal.json",
+        "sha256": "ec04ac56a81c095518d0a1465fb96c67c62ee8ca3870fc1d0f7be2030805021a"
+      }
+    },
+    "stress": {
+      "original_junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/opt-in/stress.xml",
+        "sha256": "2c35f0d731f31c4517607195e4736b4b30536794b5439490ba749e27884ffcce"
+      },
+      "original_outcomes": {
+        "upstream/core/tests/stress/test_kg_ci_destructive_release.py::test_ci_destructive_release_evidence_against_primitives": "passed"
+      },
+      "captured_replay": {
+        "terminal": {
+          "path": "opt-in-stress-artifact-replay/terminal.json",
+          "sha256": "d1c38e71c7fe260de6996b6455709b1620a179894e04315eed9437e58918bdbd"
+        },
+        "junit": {
+          "path": "opt-in-stress-artifact-replay/stress.xml",
+          "sha256": "138ea0eadc329bb4d2d4cbdf2b9693e5d8a6565b2c8a08364357670dd108b248"
+        },
+        "raw_evidence": {
+          "path": "opt-in-stress-artifact-replay/pytest/test_ci_destructive_release_ev0/evidence/stress/stress_H5UaKKrdooZpp56n/evidence.json",
+          "sha256": "a793600cb010a7f90dd28083b5e4d2966fa83c70aa4225ca0e56251f9b166caf"
+        },
+        "iterations_per_mode": {
+          "memory_pressure": 200,
+          "oom_during_write": 200,
+          "restart_during_consolidation": 200,
+          "sigkill_during_write": 200,
+          "tick_consolidation_rebuild_concurrency": 200
+        },
+        "counters": {
+          "corruption_detected": 0,
+          "orphaned_lock": 0,
+          "purge_without_quarantine": 0,
+          "wal_truncated": 0
+        }
+      }
+    },
+    "browser": {
+      "original_junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-opt-in/junit.xml",
+        "sha256": "214ca9fd9849955703f22003704d8455f4048a9958611ffe21502d23519530d3"
+      },
+      "original_outcomes": {
+        "tests/test_installed_delivery_browser.py::test_installed_spa_preserves_native_partial_delivery": "passed"
+      },
+      "playwright_junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/browser-opt-in/pytest/test_installed_spa_preserves_n0/browser.xml",
+        "sha256": "b20e3e389c38dc800016e79bdfd466f163c013bd773f9469dd1ddaf1dbd57dc3"
+      }
+    },
+    "artifact": {
+      "original_junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/installed-opt-in-recheck/release.xml",
+        "sha256": "051e8864ceab4967bb2cd71404a3e68879769aa92e615a0abdf0083161b78ab2"
+      },
+      "original_outcomes": {
+        "tests/test_release_artifact_gate.py::test_fresh_wheels_install_and_serve_from_isolated_venv": "passed"
+      }
+    },
+    "postgresql": {
+      "original_junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/postgres-opt-in/junit.xml",
+        "sha256": "4b15c5de4a78108e1c905e61f47e903bd3226b67b984a89db9ff661b1f473cd8"
+      },
+      "original_outcomes": {
+        "tests/test_skm_spec_dependency_postgresql.py::test_skm_postgresql_uow_starts_repeatable_read_before_query": "passed"
+      }
+    },
+    "recovery": {
+      "original_junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/installed-opt-in-external/recovery.xml",
+        "sha256": "e8b8615940db058cb595ad15af8c36534dc7d685f66758f7f9a27e48e3d3fbb9"
+      },
+      "original_outcomes": {
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_runtime_paths_override_parent_campaign": "passed",
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install": "passed",
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_grafx_candidate_materializes_board_and_global_routes": "passed",
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http": "passed",
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_internal_recovery_and_public_dlq_retirement": "passed",
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_z2_unusable_worker_inputs_terminalize_failed[missing-recovery_worker_inputs_missing]": "passed",
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_z2_unusable_worker_inputs_terminalize_failed[corrupt-recovery_worker_inputs_invalid]": "passed",
+        "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_hard_kill_at_building_is_adopted_charged_and_completes": "failure"
+      },
+      "fixture_path_replay": {
+        "node": "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_hard_kill_at_building_is_adopted_charged_and_completes",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/installed-hard-kill-path-replay/recovery.xml",
+          "sha256": "56a359f47fba9096f57c1e065e3596168194635821de79ac39111175690e79f0"
+        },
+        "required_path_marker": "global-recovery-installed-e2e"
+      }
+    }
+  },
+  "verifier_negative_controls": {
+    "path": "opt-in-stress-artifact-replay/negative-controls.json",
+    "sha256": "c2e2c9cc4c4dc3e60de3d8ac2a73ce41cd15c4579cdfbe7d0af3d283439de135",
+    "outcomes": {
+      "changed JUnit digest": "rejected",
+      "unrelated passing selector": "rejected",
+      "wrong fault type at the same iteration total": "rejected",
+      "duplicate passing JUnit identity": "rejected"
+    }
+  },
+  "stress_capture_recovery": "The wrapper stopped after pytest exited successfully because it searched one directory above the stress run. Captured the retained report without rerunning pytest."
+}

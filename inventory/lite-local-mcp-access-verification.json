@@ -1,0 +1,28 @@
+{
+  "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "wheel_sha256": "612151add8b4359b3359afb5c709d572e5d11cd5298ba05630b8e459e78a4565",
+  "live_smoke_log_sha256": "3dfc6f139dbe86610432c0ba8e199096f723015848276b1a13be6b8f09534b1f",
+  "runtime": {
+    "fresh_install": true,
+    "startup_count": 3,
+    "default_api_bind": "127.0.0.1",
+    "default_mcp_bind": "127.0.0.1",
+    "advertised_tools": 19,
+    "advertised_schemas_verified": 38,
+    "advertised_resources": 8,
+    "authenticated_project_read": true,
+    "stored_test_agent_permission_flags": {"board": {"read": false, "admin": {"create": false}}},
+    "restart": true,
+    "full_backup_restored": true,
+    "preserved_unmarked_store": true
+  },
+  "regressions": {
+    "full_focused_suite_passed": 28,
+    "full_focused_suite_failed": 1,
+    "full_focused_suite_log_sha256": "6959a4041665a7ba878a583ff0a730224513caf03f5b8e16167be25562ad7976",
+    "project_and_discovery_after_scoping_test_owner": {
+      "passed": 2,
+      "log_sha256": "929ce3eef7b254434d86047725954238be5fe79982516b30d32626d1b87b9242"
+    }
+  }
+}

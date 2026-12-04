@@ -1,0 +1,113 @@
+{
+  "scope": "Board Config impact mode persistence, REST execution report gate and stored audit on an installed Pulse Lite server.",
+  "test_source_commit": "a8a65fc8cd7d6ec61a278a40906395645fb52ae8",
+  "wheel_sha256": "374b67525b16f114d7dbfa07deaffe74f65c44f0f74131fafbb37ec7aae8b66b",
+  "wheel_qualification": "inventory/r5-native-bootstrap-budget-verification.json",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "typed_board_setting_matches_pinned_tag": {
+    "type": "string",
+    "enum": [
+      "off",
+      "advisory",
+      "require"
+    ],
+    "title": "Impact Evidence Mode",
+    "default": "off"
+  },
+  "board_config_mode_controls_sha256": "9dc89883943bfec326fd73f526af7751708d9336fb1ed6bfcfeaceac90c3e06d",
+  "browser": {
+    "selected_then_saved": {
+      "primary": "require",
+      "control": "off"
+    },
+    "fresh_browser_after_process_restart": "Require",
+    "reopened_screenshot": {
+      "path": "output/playwright/r5-impact-evidence-board/require-reopened.png",
+      "sha256": "d673d2f22e33e991cf0cc325d08bf592fd85a95f8a410ac0719572748a0f94e9"
+    },
+    "subsequent_board_config_modes": [
+      "advisory",
+      "off"
+    ]
+  },
+  "after_restart_comparison": {
+    "primary": {
+      "status": 409,
+      "error": "impact_evidence_required",
+      "preserved_card": true
+    },
+    "control": {
+      "status": 200,
+      "card_status": "validation",
+      "stored_impact": null
+    }
+  },
+  "require_with_invalid_then_valid_impact": {
+    "observed_status_codes": [
+      409,
+      422,
+      200
+    ],
+    "with_evidence": {
+      "card_status": "validation",
+      "stored_impact": {
+        "schema_version": 1,
+        "files": [
+          {
+            "repo": "community",
+            "path": "src/notes.py",
+            "change_kind": "modified",
+            "previous_path": null,
+            "note": null
+          }
+        ],
+        "symbols": [],
+        "surfaces": [],
+        "tests": [],
+        "evidence_refs": []
+      }
+    }
+  },
+  "advisory_without_impact": {
+    "status": 200,
+    "card_status": "validation",
+    "stored_impact": null
+  },
+  "off_without_impact": {
+    "status": 200,
+    "card_status": "validation",
+    "stored_impact": null
+  },
+  "stored_audit": {
+    "action": "impact_evidence_missing",
+    "mode": "advisory",
+    "target_status": "validation",
+    "actor_type": "user",
+    "count_on_advisory_card": 1,
+    "count_elsewhere": 0
+  },
+  "focused_source_tests": {
+    "core": {
+      "passed": 59,
+      "junit_sha256": "ac72adce1d23e44238e657898bcab245323d703421e1a33be29b40abbb19f288"
+    },
+    "community": {
+      "passed": 37,
+      "junit_sha256": "78f5e7e9bdd2ee0151ce8ad91f1080a0c8e05f2e9f7f314e792bfb965a0cf105"
+    }
+  },
+  "isolated_fixture": {
+    "created_through_rest": {
+      "boards": 2,
+      "specs": 2,
+      "cards": 4
+    },
+    "execution_status_seeded_in_stopped_disposable_database": true,
+    "configuration_and_gate_changes": "Live browser and REST",
+    "stop_used_fallback_termination": [],
+    "installed_server_log_sha256": [
+      "35aad79990e8766593642a45921ec789973c7d714746ba0c351003b6aa07732c",
+      "39ccab2c7de507f1a9ec2e0521df2b6e78b271c27467f528d4046571bf79c466"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "review": "evidence",
+  "group": "core",
+  "selectors": [
+    "upstream/core/tests/test_code_traceability_application.py",
+    "upstream/core/tests/test_code_traceability_contracts.py",
+    "upstream/core/tests/test_code_traceability_gate.py",
+    "upstream/core/tests/test_cognitive_closeout_gate.py",
+    "upstream/core/tests/test_cognitive_readiness_s1_2.py",
+    "upstream/core/tests/test_contextual_code_investigation_outcomes.py"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_grafx_observations.py",
+    "test_grafx_ranked_search.py",
+    "test_lineage_dependency_graph.py",
+    "test_discovery_sprint_retirement.py",
+    "test_rest_board_scope_hardening.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_rest_board_scope_hardening::test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[evaluate]": [
+      {
+        "operation": "POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate",
+        "status": 404,
+        "module": "pulse_lite.api.bug_cognitive_closure",
+        "requests": 1
+      }
+    ],
+    "test_rest_board_scope_hardening::test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[no_action]": [
+      {
+        "operation": "POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate",
+        "status": 404,
+        "module": "pulse_lite.api.bug_cognitive_closure",
+        "requests": 1
+      }
+    ],
+    "test_rest_board_scope_hardening::test_bug_foreign_board_is_not_found_with_zero_cognitive_side_effects[skip]": [
+      {
+        "operation": "POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate",
+        "status": 404,
+        "module": "pulse_lite.api.bug_cognitive_closure",
+        "requests": 1
+      }
+    ],
+    "test_rest_board_scope_hardening::test_discovery_foreign_board_is_rejected_before_dispatch": [
+      {
+        "operation": "POST:/api/v1/discovery/intents/{intent_id}/execute",
+        "status": 404,
+        "module": "pulse_lite.api.discovery",
+        "requests": 1
+      }
+    ],
+    "test_rest_board_scope_hardening::test_lineage_graph_requires_authentication": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+        "status": 401,
+        "module": "pulse_lite.api.traceability",
+        "requests": 1
+      }
+    ],
+    "test_rest_board_scope_hardening::test_lineage_missing_and_foreign_board_are_indistinguishable[None]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+        "status": 404,
+        "module": "pulse_lite.api.traceability",
+        "requests": 1
+      }
+    ],
+    "test_rest_board_scope_hardening::test_lineage_missing_and_foreign_board_are_indistinguishable[board1]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+        "status": 404,
+        "module": "pulse_lite.api.traceability",
+        "requests": 1
+      }
+    ]
+  }
+}

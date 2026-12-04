@@ -1,0 +1,210 @@
+{
+  "scope": "Five numeric Board settings for native Spec validation. The browser exercise uses the installed Board Config and a disposable home reopened in a new server process. The native validation exercise uses disposable SQLite fixtures, real Board PATCH/GET and native REST submission, Requirement Lint, Checklist and decomposition authority. It keeps the full history of both decisions. Aggregate A16 remains partial.",
+  "authority": [
+    "M03",
+    "M08",
+    "A1-06",
+    "A16",
+    "A92"
+  ],
+  "wheel": {
+    "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+    "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
+  },
+  "settings_verification": {
+    "initial": {
+      "min_spec_confidence": 70,
+      "min_spec_clarity": 80,
+      "min_spec_assertiveness": 80,
+      "min_spec_decidability": 80,
+      "max_spec_ambiguity": 30
+    },
+    "edited": {
+      "min_spec_confidence": 89,
+      "min_spec_clarity": 84,
+      "min_spec_assertiveness": 85,
+      "min_spec_decidability": 83,
+      "max_spec_ambiguity": 20
+    },
+    "reopened": {
+      "min_spec_confidence": 89,
+      "min_spec_clarity": 84,
+      "min_spec_assertiveness": 85,
+      "min_spec_decidability": 83,
+      "max_spec_ambiguity": 20
+    },
+    "same_disposable_board": true,
+    "different_server_processes": true,
+    "edit_actions": {
+      "path": "D:/tmp/r5q/spec-threshold-browser/edit-actions.log",
+      "sha256": "a7c370bb06d31dafdbbf10e41f16c37d47da13a35f13a250c3090db9287b5118"
+    },
+    "reopen_actions": {
+      "path": "D:/tmp/r5q/spec-threshold-browser/reopen-actions.log",
+      "sha256": "ea022e753284ec405ba2d28ffdac336a326d0da5f4305b939094d2349189bfe3"
+    },
+    "controller": {
+      "path": "D:/tmp/r5q/spec-threshold-browser.log",
+      "sha256": "42e9a78c648d9dcd8b94a806677babddbdb002b54aefbe750e00b86e1eb6706d"
+    },
+    "edited_ui": {
+      "path": "D:/tmp/r5q/spec-threshold-browser/edited-live-ui.yml",
+      "sha256": "d1bd28e9e68b7e3fc150412342733863fc4362794bc3aa49c5c0b07aa9e5a9bf"
+    },
+    "reopened_ui": {
+      "path": "D:/tmp/r5q/spec-threshold-browser/reopened-live-ui.yml",
+      "sha256": "4d3ee0205b522d16541ae99c2a93408db84266aaa3659a7226ca2e78b0336eff"
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-spec-validation-thresholds/edited.png",
+        "sha256": "ba92cc819164e21fb4566f070e3ab8fe0438bf2f6e78c50dba6867b3cde23222"
+      },
+      {
+        "path": "output/playwright/r5-spec-validation-thresholds/reopened.png",
+        "sha256": "f96b18c577d7ab2e3aa1b724a933e6e3fbec95b9f90a3c558e660995225230e4"
+      }
+    ],
+    "other_observations": [
+      "The fresh Board's separate checklist-binding request returned 422 on both launches; the native validation fixtures supply an explicit Advisory binding."
+    ]
+  },
+  "native_validation": {
+    "test": "tests/test_spec_planning_lint_parity.py::test_edited_board_thresholds_govern_native_validation_and_preserve_its_history",
+    "test_file": {
+      "path": "tests/test_spec_planning_lint_parity.py",
+      "sha256": "4cadac0d63df3ae4d8ae98f91c5c987b990826ca49dcab1b7767795fa35248a6"
+    },
+    "score_is_same_in_both_submissions": true,
+    "rejection": {
+      "thresholds": {
+        "min_spec_confidence": 89,
+        "min_spec_clarity": 84,
+        "min_spec_assertiveness": 85,
+        "min_spec_decidability": 83,
+        "max_spec_ambiguity": 20
+      },
+      "violations": 5,
+      "head_revision": 1,
+      "initial_status_preserved": [
+        "review",
+        "approved"
+      ]
+    },
+    "validation": {
+      "thresholds": {
+        "min_spec_confidence": 88,
+        "min_spec_clarity": 83,
+        "min_spec_assertiveness": 84,
+        "min_spec_decidability": 82,
+        "max_spec_ambiguity": 21
+      },
+      "violations": 0,
+      "head_revision": 2,
+      "status": "validated"
+    },
+    "history": "The records retained the same edition, each decision's resolved thresholds and its original violations.",
+    "tagged_control": {
+      "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "initial_status": "approved",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5q/spec-threshold-tag/junit.xml",
+        "sha256": "90aae5920d06dd826f3e109ae391a7b1356bb60abddba87f58c2f567a2b3b7d0"
+      },
+      "log": {
+        "path": "D:/tmp/r5q/spec-threshold-tag/pytest.log",
+        "sha256": "f5a1e4e3a8cd7fdf4de5c7e6ea263d92bd12f4c897569e1ed5ed8568becae841"
+      }
+    },
+    "source_focused": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2,
+      "junit": {
+        "path": "D:/tmp/r5q/spec-threshold-board-rest2/junit.xml",
+        "sha256": "7d059f58c05e99aa9ef8cd8947e56c6c741893263d74a991166a061a938a1e6b"
+      },
+      "log": {
+        "path": "D:/tmp/r5q/spec-threshold-board-rest2/pytest.log",
+        "sha256": "ea1b971d4959e45740e3651708e86210d83fd1c3904615b3d44a53f280769e6f"
+      }
+    },
+    "source_regression": {
+      "tests": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 69,
+      "junit": {
+        "path": "D:/tmp/r5q/spec-threshold-regression/junit.xml",
+        "sha256": "c9b83c0aa0b487ead06a3360a632f316322955191e9d09361c41c37ba70e4ded"
+      },
+      "log": {
+        "path": "D:/tmp/r5q/spec-threshold-regression/pytest.log",
+        "sha256": "3ce128c8db0c527ad865286f12b1b5259d1a2c66d9db2e6bf231ef8d80394914"
+      }
+    },
+    "isolated_wheel": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2,
+      "junit": {
+        "path": "D:/tmp/r5q/spec-threshold-installed/junit.xml",
+        "sha256": "30517e37913e0448ec92abb7a4c67104398159145b5c8500fe3bb5b58ab1784a"
+      },
+      "log": {
+        "path": "D:/tmp/r5q/spec-threshold-installed/pytest.log",
+        "sha256": "cfa7c7d14360559aaa3d04287dbbb7e45885c1042939b41beeabfcffcaf4e378"
+      }
+    }
+  },
+  "independent_numeric_limits_replay": {
+    "scope": "Installed v0.4.3 Community and current Lite submit identical scores to six natively authored Specs per edition. Each strict Board changes one numeric limit, then restores equality and resubmits to the original Spec after restarting. The inclusive control accepts the first submission and keeps its history after both restarts.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/spec-thresholds-independent-restart/spec-thresholds.py",
+      "sha256": "bf3d3a3597864e6cf992b3dcd1df4a106b93a1cfc81dc798a23d556d98293cd3"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/tagged/observed.json.gz",
+          "sha256": "5f9f4316ce1961f7b5b66b06ee5ed4e29f71f6614c09e50e267ccabc9fb57b70"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/lite/observed.json.gz",
+          "sha256": "ab8498e72a6a44a9d2528bfe7f03b71718a120152e0e0274182992fc09273b33"
+        },
+        "terminal": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/spec-thresholds-independent-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  }
+}

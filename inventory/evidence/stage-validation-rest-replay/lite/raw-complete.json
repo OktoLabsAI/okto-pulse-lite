@@ -1,0 +1,791 @@
+{
+  "fixture.board.policy": {
+    "method": "PATCH",
+    "route": "/api/v1/boards/{board_id}",
+    "status": 200,
+    "body": {
+      "id": "8807de6a-9cf5-4e86-a172-fa04a29db228",
+      "name": "Installed stage preservation",
+      "description": null,
+      "owner_id": "local-user",
+      "realm_id": "local",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": true,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "warn",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      },
+      "default_config_snapshot": null,
+      "created_at": "2026-11-30T05:46:28",
+      "updated_at": "2026-11-30T05:46:28",
+      "cards": [],
+      "agents": [],
+      "counts": null
+    }
+  },
+  "fixture.refinement.current_state": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}",
+    "status": 200,
+    "body": {
+      "id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+      "ideation_id": "e17bd277-0cb2-4005-bd89-ca46daff9ca0",
+      "board_id": "8807de6a-9cf5-4e86-a172-fa04a29db228",
+      "title": "Qualified refinement",
+      "description": "Local review fixture.\n\n## Parent Ideation Context\n- Title: Durable validation shared path\n- Version: 6\n\n### Description\nFixture for installed validation.\n\n### Problem Statement\nA deterministic local comparison needs an authored problem.\n\n### Proposed Approach\nCompare immutable observations after restart.\n\n### Scope Assessment\n- Domains: 2/5\n- Ambiguity: 2/5\n- Dependencies: 3/5\n- Complexity: large",
+      "in_scope": [
+        "Compare durable draft metadata"
+      ],
+      "out_of_scope": null,
+      "analysis": null,
+      "decisions": null,
+      "screen_mockups": null,
+      "status": "review",
+      "edition": 1,
+      "version": 5,
+      "delivery_context": "greenfield",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:46:53",
+      "updated_at": "2026-11-30T05:46:54",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [
+        {
+          "id": "574cf45b-ea04-4dfe-9959-12da5fa2090e",
+          "refinement_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+          "question": "Which filter is retained?",
+          "question_type": "text",
+          "choices": null,
+          "allow_free_text": false,
+          "answer": "Keep the explicit filter.",
+          "selected": null,
+          "asked_by": "local-user",
+          "answered_by": "local-user",
+          "created_at": "2026-11-30T05:46:53",
+          "answered_at": "2026-11-30T05:46:54.241899"
+        }
+      ],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "refinement",
+        "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "refinement.quality.current": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/quality-assessments/current",
+    "status": 200,
+    "body": {
+      "receipt": {
+        "id": "qar_8438ee858f184ff5821e1b1998328ed7",
+        "board_id": "8807de6a-9cf5-4e86-a172-fa04a29db228",
+        "subject_type": "refinement",
+        "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+        "subject_version": 5,
+        "subject_edition": 1,
+        "assessment_kind": "ambiguity",
+        "origin": "human_or_agent",
+        "source": "native",
+        "channel": "rest:quality_assess",
+        "outcome": "recorded",
+        "scale": {
+          "kind": "ambiguity_score",
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "direction": "lower_better"
+        },
+        "score": 0.0,
+        "justification": "Independent fixture ambiguity review.",
+        "digests": {
+          "content_digest": "2c5f24cdac68af7cb0754fdf591ea64feca9f813bac518736092e909aeffbe7b",
+          "clarification_digest": "98fdaf1c5b0c1dd71e8c195a96d13e5f5f8a53ed6792f94bd1891c4e8623d8be",
+          "ruleset_digest": "e587d7ec90e9c652fcc9082e51c325d068c3638ffba3f8df8391272b98bd19d6",
+          "taxonomy_digest": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy_digest": "ba5a109358085ca8488814df0549cfebe9bc3c6dbe68246604e8b8365ea69375",
+          "input_digest": "331f1794da05b5af7be5e2976aa6fa9cdb2d4ab2527ee067c1884e09d67b925c",
+          "canonicalization_version": "canonical-json/v1"
+        },
+        "versions": {
+          "ruleset_version": "ambiguity-assessment-ruleset/v1",
+          "taxonomy_version": "ambiguity_taxonomy/v1",
+          "analyzer_version": "ambiguity-assessment-analyzer/v1",
+          "policy_version": "ambiguity-assessment-policy/v1"
+        },
+        "run_identity_digest": "c2b61927880bd69f747b496c4e5b62daabb0ef97c3681aff484ff97cc1e0bc10",
+        "authority_digest": "5fa8d5a4325a6796ba039f4d8eb45b22deb2859fa6aaa9fae8df9364219b0cd0",
+        "idempotency_key": "r5-refinement-first",
+        "request_digest": "38c5bbc66c768e0ff0b0166e8a37665aec718bb3ea85328f1bf9e440d1d0265b",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:46:54.582559+00:00",
+        "predecessor_receipt_id": null,
+        "contract_version": "quality-assessment/v1"
+      },
+      "edition": 1,
+      "lifecycle_state": "current",
+      "head_revision": 1,
+      "currentness": "current",
+      "stale_reasons": [],
+      "gate_preview": {
+        "applicable": true,
+        "enabled": false,
+        "allowed": true,
+        "reason_code": "ambiguity_gate_disabled",
+        "threshold": 3,
+        "score": 0.0,
+        "skipped": false
+      }
+    }
+  },
+  "refinement.audit.current": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+    "status": 200,
+    "body": {
+      "subject_type": "refinement",
+      "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+      "result_id": "qar_8438ee858f184ff5821e1b1998328ed7",
+      "result_type": "ambiguity_assessment",
+      "subject_edition": 1,
+      "technical_audit": {
+        "receipt_id": "qar_8438ee858f184ff5821e1b1998328ed7",
+        "subject_version": 5,
+        "head_revision": 1,
+        "digests": {
+          "content": "2c5f24cdac68af7cb0754fdf591ea64feca9f813bac518736092e909aeffbe7b",
+          "clarification": "98fdaf1c5b0c1dd71e8c195a96d13e5f5f8a53ed6792f94bd1891c4e8623d8be",
+          "ruleset": "e587d7ec90e9c652fcc9082e51c325d068c3638ffba3f8df8391272b98bd19d6",
+          "taxonomy": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy": "ba5a109358085ca8488814df0549cfebe9bc3c6dbe68246604e8b8365ea69375",
+          "input": "331f1794da05b5af7be5e2976aa6fa9cdb2d4ab2527ee067c1884e09d67b925c"
+        },
+        "visible_exception_types": [
+          "ambiguity_gate_skip",
+          "policy_waiver"
+        ],
+        "exceptions": []
+      }
+    }
+  },
+  "refinement.audit.missing": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+    "status": 404,
+    "body": {
+      "detail": {
+        "error_code": "validation_result_not_found",
+        "retryable": false
+      }
+    }
+  },
+  "fixture.refinement.review_state": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}",
+    "status": 200,
+    "body": {
+      "id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+      "ideation_id": "e17bd277-0cb2-4005-bd89-ca46daff9ca0",
+      "board_id": "8807de6a-9cf5-4e86-a172-fa04a29db228",
+      "title": "Qualified refinement",
+      "description": "Local review fixture.\n\n## Parent Ideation Context\n- Title: Durable validation shared path\n- Version: 6\n\n### Description\nFixture for installed validation.\n\n### Problem Statement\nA deterministic local comparison needs an authored problem.\n\n### Proposed Approach\nCompare immutable observations after restart.\n\n### Scope Assessment\n- Domains: 2/5\n- Ambiguity: 2/5\n- Dependencies: 3/5\n- Complexity: large",
+      "in_scope": [
+        "Compare durable draft metadata"
+      ],
+      "out_of_scope": null,
+      "analysis": null,
+      "decisions": null,
+      "screen_mockups": null,
+      "status": "review",
+      "edition": 1,
+      "version": 5,
+      "delivery_context": "greenfield",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:46:53",
+      "updated_at": "2026-11-30T05:46:54",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [
+        {
+          "id": "574cf45b-ea04-4dfe-9959-12da5fa2090e",
+          "refinement_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+          "question": "Which filter is retained?",
+          "question_type": "text",
+          "choices": null,
+          "allow_free_text": false,
+          "answer": "Keep the explicit filter.",
+          "selected": null,
+          "asked_by": "local-user",
+          "answered_by": "local-user",
+          "created_at": "2026-11-30T05:46:53",
+          "answered_at": "2026-11-30T05:46:54.241899"
+        }
+      ],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "refinement",
+        "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "refinement.skip.before_approval": {
+    "method": "PATCH",
+    "route": "/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+    "status": 409,
+    "body": {
+      "detail": {
+        "error_code": "refinement_ambiguity_skip_status_conflict",
+        "retryable": false
+      }
+    }
+  },
+  "fixture.refinement.approved": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/move",
+    "status": 200,
+    "body": {
+      "id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+      "ideation_id": "e17bd277-0cb2-4005-bd89-ca46daff9ca0",
+      "board_id": "8807de6a-9cf5-4e86-a172-fa04a29db228",
+      "title": "Qualified refinement",
+      "description": "Local review fixture.\n\n## Parent Ideation Context\n- Title: Durable validation shared path\n- Version: 6\n\n### Description\nFixture for installed validation.\n\n### Problem Statement\nA deterministic local comparison needs an authored problem.\n\n### Proposed Approach\nCompare immutable observations after restart.\n\n### Scope Assessment\n- Domains: 2/5\n- Ambiguity: 2/5\n- Dependencies: 3/5\n- Complexity: large",
+      "in_scope": [
+        "Compare durable draft metadata"
+      ],
+      "out_of_scope": null,
+      "analysis": null,
+      "decisions": null,
+      "screen_mockups": null,
+      "status": "approved",
+      "edition": 1,
+      "version": 6,
+      "delivery_context": "greenfield",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:46:53",
+      "updated_at": "2026-11-30T05:46:56",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": false,
+      "skip_ambiguity_gate_edition": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [
+        {
+          "id": "574cf45b-ea04-4dfe-9959-12da5fa2090e",
+          "refinement_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+          "question": "Which filter is retained?",
+          "question_type": "text",
+          "choices": null,
+          "allow_free_text": false,
+          "answer": "Keep the explicit filter.",
+          "selected": null,
+          "asked_by": "local-user",
+          "answered_by": "local-user",
+          "created_at": "2026-11-30T05:46:53",
+          "answered_at": "2026-11-30T05:46:54.241899"
+        }
+      ],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "refinement",
+        "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "refinement.skip.stale": {
+    "method": "PATCH",
+    "route": "/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+    "status": 409,
+    "body": {
+      "detail": {
+        "error_code": "version_conflict",
+        "retryable": true
+      }
+    }
+  },
+  "refinement.skip.enable": {
+    "method": "PATCH",
+    "route": "/api/v1/refinements/{refinement_id}/ambiguity-gate-skip",
+    "status": 200,
+    "body": {
+      "skipped": true,
+      "activity_id": "7f0b55a6-5e6f-44d6-b68b-abd19f6b85d5",
+      "version": 6,
+      "edition": 1
+    }
+  },
+  "refinement.cycle.after_override": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{subject_id}/validation-cycle",
+    "status": 200,
+    "body": {
+      "subject_type": "refinement",
+      "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+      "edition": 1,
+      "subject_status": "approved",
+      "visible_sections": [
+        "ambiguity_assessment"
+      ],
+      "cycle_state": "completed",
+      "current_result": {
+        "result_id": "qar_8438ee858f184ff5821e1b1998328ed7",
+        "result_type": "ambiguity_assessment",
+        "subject_edition": 1,
+        "status": "passed",
+        "summary": {
+          "score": 0.0,
+          "scale_minimum": 0.0,
+          "scale_maximum": 5.0,
+          "scale_direction": "lower_better",
+          "justification": "Independent fixture ambiguity review.",
+          "created_at": "2026-11-30T05:46:54.582559+00:00",
+          "enabled": false,
+          "allowed": true,
+          "reason_code": "ambiguity_gate_disabled",
+          "threshold": 3,
+          "skipped": true,
+          "headline": "Ambiguity gate is disabled",
+          "created_by": "local-user"
+        }
+      },
+      "previous_result_count": 0,
+      "previous_results": [],
+      "submission_fence": {
+        "expected_validation_edition": 1,
+        "expected_subject_version": 7,
+        "expected_head_revision": 1
+      }
+    }
+  },
+  "refinement.audit.with_override": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+    "status": 200,
+    "body": {
+      "subject_type": "refinement",
+      "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+      "result_id": "qar_8438ee858f184ff5821e1b1998328ed7",
+      "result_type": "ambiguity_assessment",
+      "subject_edition": 1,
+      "technical_audit": {
+        "receipt_id": "qar_8438ee858f184ff5821e1b1998328ed7",
+        "subject_version": 5,
+        "head_revision": 1,
+        "digests": {
+          "content": "2c5f24cdac68af7cb0754fdf591ea64feca9f813bac518736092e909aeffbe7b",
+          "clarification": "98fdaf1c5b0c1dd71e8c195a96d13e5f5f8a53ed6792f94bd1891c4e8623d8be",
+          "ruleset": "e587d7ec90e9c652fcc9082e51c325d068c3638ffba3f8df8391272b98bd19d6",
+          "taxonomy": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy": "ba5a109358085ca8488814df0549cfebe9bc3c6dbe68246604e8b8365ea69375",
+          "input": "331f1794da05b5af7be5e2976aa6fa9cdb2d4ab2527ee067c1884e09d67b925c"
+        },
+        "visible_exception_types": [
+          "ambiguity_gate_skip",
+          "policy_waiver"
+        ],
+        "exceptions": [
+          {
+            "exception_id": "7f0b55a6-5e6f-44d6-b68b-abd19f6b85d5",
+            "exception_type": "ambiguity_gate_skip",
+            "subject_edition": 1,
+            "status": "active",
+            "reason": "The review fixture is intentionally scoped.",
+            "actor_id": "local-user",
+            "recorded_at": "2026-11-30T05:46:56+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "refinement.snapshots.empty": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/snapshots",
+    "status": 200,
+    "body": []
+  },
+  "fixture.refinement.done": {
+    "method": "POST",
+    "route": "/api/v1/refinements/{refinement_id}/move",
+    "status": 200,
+    "body": {
+      "id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+      "ideation_id": "e17bd277-0cb2-4005-bd89-ca46daff9ca0",
+      "board_id": "8807de6a-9cf5-4e86-a172-fa04a29db228",
+      "title": "Qualified refinement",
+      "description": "Local review fixture.\n\n## Parent Ideation Context\n- Title: Durable validation shared path\n- Version: 6\n\n### Description\nFixture for installed validation.\n\n### Problem Statement\nA deterministic local comparison needs an authored problem.\n\n### Proposed Approach\nCompare immutable observations after restart.\n\n### Scope Assessment\n- Domains: 2/5\n- Ambiguity: 2/5\n- Dependencies: 3/5\n- Complexity: large",
+      "in_scope": [
+        "Compare durable draft metadata"
+      ],
+      "out_of_scope": null,
+      "analysis": null,
+      "decisions": null,
+      "screen_mockups": null,
+      "status": "done",
+      "edition": 1,
+      "version": 8,
+      "delivery_context": "greenfield",
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:46:53",
+      "updated_at": "2026-11-30T05:46:56",
+      "labels": [
+        "qualified"
+      ],
+      "archived": false,
+      "pre_archive_status": null,
+      "skip_ambiguity_gate": true,
+      "skip_ambiguity_gate_edition": 1,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "specs": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [
+        {
+          "id": "574cf45b-ea04-4dfe-9959-12da5fa2090e",
+          "refinement_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+          "question": "Which filter is retained?",
+          "question_type": "text",
+          "choices": null,
+          "allow_free_text": false,
+          "answer": "Keep the explicit filter.",
+          "selected": null,
+          "asked_by": "local-user",
+          "answered_by": "local-user",
+          "created_at": "2026-11-30T05:46:53",
+          "answered_at": "2026-11-30T05:46:54.241899"
+        }
+      ],
+      "qa_readiness": {
+        "contract_version": "planning-qa-readiness/v1",
+        "subject_type": "refinement",
+        "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+        "state": "ready",
+        "pending_count": 0,
+        "pending_ids": [],
+        "truncated": false,
+        "next_action": null
+      }
+    }
+  },
+  "refinement.snapshots": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/snapshots",
+    "status": 200,
+    "body": [
+      {
+        "id": "73b6f62f-8deb-4539-ab39-8814b8695d36",
+        "version": 8,
+        "delivery_context": "greenfield",
+        "title": "Qualified refinement",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:46:56"
+      }
+    ]
+  },
+  "refinement.cycle.completed": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{subject_id}/validation-cycle",
+    "status": 200,
+    "body": {
+      "subject_type": "refinement",
+      "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+      "edition": 1,
+      "subject_status": "done",
+      "visible_sections": [
+        "ambiguity_assessment"
+      ],
+      "cycle_state": "completed",
+      "current_result": {
+        "result_id": "qar_8438ee858f184ff5821e1b1998328ed7",
+        "result_type": "ambiguity_assessment",
+        "subject_edition": 1,
+        "status": "passed",
+        "summary": {
+          "score": 0.0,
+          "scale_minimum": 0.0,
+          "scale_maximum": 5.0,
+          "scale_direction": "lower_better",
+          "justification": "Independent fixture ambiguity review.",
+          "created_at": "2026-11-30T05:46:54.582559+00:00",
+          "enabled": false,
+          "allowed": true,
+          "reason_code": "ambiguity_gate_disabled",
+          "threshold": 3,
+          "skipped": true,
+          "headline": "Ambiguity gate is disabled",
+          "created_by": "local-user"
+        }
+      },
+      "previous_result_count": 0,
+      "previous_results": [],
+      "submission_fence": {
+        "expected_validation_edition": 1,
+        "expected_subject_version": 8,
+        "expected_head_revision": 1
+      }
+    }
+  },
+  "refinement.quality.after_done": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/quality-assessments/current",
+    "status": 200,
+    "body": {
+      "receipt": {
+        "id": "qar_8438ee858f184ff5821e1b1998328ed7",
+        "board_id": "8807de6a-9cf5-4e86-a172-fa04a29db228",
+        "subject_type": "refinement",
+        "subject_id": "e65de3aa-0ae0-42e4-859c-0f7c426ec422",
+        "subject_version": 5,
+        "subject_edition": 1,
+        "assessment_kind": "ambiguity",
+        "origin": "human_or_agent",
+        "source": "native",
+        "channel": "rest:quality_assess",
+        "outcome": "recorded",
+        "scale": {
+          "kind": "ambiguity_score",
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "direction": "lower_better"
+        },
+        "score": 0.0,
+        "justification": "Independent fixture ambiguity review.",
+        "digests": {
+          "content_digest": "2c5f24cdac68af7cb0754fdf591ea64feca9f813bac518736092e909aeffbe7b",
+          "clarification_digest": "98fdaf1c5b0c1dd71e8c195a96d13e5f5f8a53ed6792f94bd1891c4e8623d8be",
+          "ruleset_digest": "e587d7ec90e9c652fcc9082e51c325d068c3638ffba3f8df8391272b98bd19d6",
+          "taxonomy_digest": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy_digest": "ba5a109358085ca8488814df0549cfebe9bc3c6dbe68246604e8b8365ea69375",
+          "input_digest": "331f1794da05b5af7be5e2976aa6fa9cdb2d4ab2527ee067c1884e09d67b925c",
+          "canonicalization_version": "canonical-json/v1"
+        },
+        "versions": {
+          "ruleset_version": "ambiguity-assessment-ruleset/v1",
+          "taxonomy_version": "ambiguity_taxonomy/v1",
+          "analyzer_version": "ambiguity-assessment-analyzer/v1",
+          "policy_version": "ambiguity-assessment-policy/v1"
+        },
+        "run_identity_digest": "c2b61927880bd69f747b496c4e5b62daabb0ef97c3681aff484ff97cc1e0bc10",
+        "authority_digest": "5fa8d5a4325a6796ba039f4d8eb45b22deb2859fa6aaa9fae8df9364219b0cd0",
+        "idempotency_key": "r5-refinement-first",
+        "request_digest": "38c5bbc66c768e0ff0b0166e8a37665aec718bb3ea85328f1bf9e440d1d0265b",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:46:54.582559+00:00",
+        "predecessor_receipt_id": null,
+        "contract_version": "quality-assessment/v1"
+      },
+      "edition": 1,
+      "lifecycle_state": "current",
+      "head_revision": 1,
+      "currentness": "current",
+      "stale_reasons": [],
+      "gate_preview": {
+        "applicable": true,
+        "enabled": false,
+        "allowed": true,
+        "reason_code": "ambiguity_gate_disabled",
+        "threshold": 3,
+        "score": 0.0,
+        "skipped": true
+      }
+    }
+  },
+  "ideation.snapshots.readback": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/snapshots",
+    "status": 200,
+    "body": [
+      {
+        "id": "13ec8f6c-6cbd-43d5-9ce4-a688902826e9",
+        "version": 5,
+        "title": "Durable validation shared path",
+        "complexity": "large",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:46:53"
+      }
+    ]
+  },
+  "ideation.cycle.completed": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{subject_id}/validation-cycle",
+    "status": 200,
+    "body": {
+      "subject_type": "ideation",
+      "subject_id": "e17bd277-0cb2-4005-bd89-ca46daff9ca0",
+      "edition": 1,
+      "subject_status": "done",
+      "visible_sections": [
+        "ambiguity_assessment"
+      ],
+      "cycle_state": "completed",
+      "current_result": {
+        "result_id": "qar_24ba6350fbe74199a92cc8e496f0f012",
+        "result_type": "ambiguity_assessment",
+        "subject_edition": 1,
+        "status": "passed",
+        "summary": {
+          "score": 0.0,
+          "scale_minimum": 0.0,
+          "scale_maximum": 5.0,
+          "scale_direction": "lower_better",
+          "justification": "Independent fixture ambiguity review.",
+          "created_at": "2026-11-30T05:46:53.152089+00:00",
+          "enabled": false,
+          "allowed": true,
+          "reason_code": "ambiguity_gate_disabled",
+          "threshold": 3,
+          "skipped": false,
+          "headline": "Ambiguity gate is disabled",
+          "created_by": "local-user"
+        }
+      },
+      "previous_result_count": 0,
+      "previous_results": [],
+      "submission_fence": {
+        "expected_validation_edition": 1,
+        "expected_subject_version": 6,
+        "expected_head_revision": 1
+      }
+    }
+  },
+  "workspace.final": {
+    "method": "POST",
+    "route": "/api/v1/workspace-revisions/query",
+    "status": 200,
+    "body": {
+      "board_id": "8807de6a-9cf5-4e86-a172-fa04a29db228",
+      "authority": {
+        "incarnation": "4c0e76e4c7120f91de211c89314d5dd1",
+        "revision": 3
+      },
+      "subjects": [
+        {
+          "subject_type": "spec",
+          "subject_id": "d582a613-821e-4f17-bdbe-8bccb8a8160a",
+          "token": {
+            "incarnation": "81eae0391ebeeef769ab5a269cb6cfa8",
+            "revision": 11
+          }
+        },
+        {
+          "subject_type": "spec",
+          "subject_id": "8ddb72da-dff6-4086-b7ae-66f53d00288d",
+          "token": null
+        },
+        {
+          "subject_type": "spec_collection",
+          "subject_id": "8807de6a-9cf5-4e86-a172-fa04a29db228",
+          "token": {
+            "incarnation": "1c2ca9342093e348e8f4351b6652ac44",
+            "revision": 12
+          }
+        }
+      ]
+    }
+  }
+}

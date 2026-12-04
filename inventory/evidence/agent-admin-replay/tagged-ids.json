@@ -1,0 +1,12 @@
+{
+  "2c11c50f-8024-4862-9374-492121a6eab7": "work-board",
+  "4d930768-ca0e-4587-b267-c57dc5d50a8c": "control-board",
+  "42494467-152d-439a-8a94-5601a52a89cb": "builtin-full-control",
+  "c1682ae9-d250-4a8d-97cf-dfcb3eb99bac": "primary-agent",
+  "809472d0-fd67-4ba8-976b-63ed4199f9e5": "disposable-agent",
+  "70448907-3334-4430-aa86-ffba15949966": "primary_work-grant",
+  "0a9506d2-5e04-4c3f-92bb-e0600c5800b3": "primary_control-grant",
+  "1a14390d-5f1e-4a40-9f03-077a438f1aaf": "disposable_work-grant",
+  "75188b07-60f5-4943-a503-eb0916813b88": "primary-share",
+  "57b501cc-ac14-481e-8b5f-23d4148735be": "peer-share"
+}

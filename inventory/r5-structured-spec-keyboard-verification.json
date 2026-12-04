@@ -1,0 +1,103 @@
+{
+  "scope": "Installed Spec disclosures across six structured sections and current packaged frontend.",
+  "authority": [
+    "M01",
+    "K01",
+    "A62"
+  ],
+  "source_commit": "35be5a5e6b5a87f2dfe709572c526dc99d6af13f",
+  "test_commit": "35be5a5e6b5a87f2dfe709572c526dc99d6af13f",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "d28e3b34b0a2ebaf9e486fb13fe59546c782242140f70999e555f9e3d6b71688",
+    "wheel_sha256": "e7c598b1403e7379abc018314df3bfb7682a96b0cdbbbb372592819ebf611b04",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "non_frontend_members_byte_identical": 1408
+  },
+  "interaction": {
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "tested_keys": [
+      "Tab",
+      "Enter",
+      "Space"
+    ],
+    "focus_outline_and_state": true,
+    "independent_authoring_tab_stops": true,
+    "sections": [
+      "Integration",
+      "Observability",
+      "Business Rules",
+      "Contracts",
+      "Decisions",
+      "Test Scenarios"
+    ],
+    "native_spec_version_and_requirements_preserved": true,
+    "native_readiness_selectors_and_permission_separation_covered_by_unit_tests": true
+  },
+  "tests": {
+    "vitest": {
+      "passed": 707,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/vitest.xml",
+        "sha256": "2deb9aa44b38ad8ffdbf769604ad1cb89e187d864f357cf0560f9df62ba16b33"
+      },
+      "files": 43
+    },
+    "installed_harness": {
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/browser.xml",
+        "sha256": "3fbf671dfc092ad6d76c4860321dae1a525de60b4b8aebc586810b82b522119b"
+      }
+    },
+    "chromium": {
+      "passed": 2,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/browser-tests/test_installed_spa_preserves_n0/browser.xml",
+        "sha256": "308b83139e95a55a34960e7a7252f55dcee4b5a9c11ee7655ec3841aba050c1f"
+      }
+    },
+    "initial_regressions": {
+      "count": 4,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/before.xml",
+        "sha256": "617a374e9e81ed13c14fe30611398d7492b072345bdcd8a2531db75e0aef14a0"
+      }
+    }
+  },
+  "frontend": {
+    "embedded_git_tree": "04388acd40e352d184b8e1d3c345cfb584abec78",
+    "keep_ui_declarations": 969,
+    "keep_ui_modules": 12,
+    "diagram_modules": 27,
+    "served_manifest_assets": 79,
+    "live": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/live.json",
+      "sha256": "466ee7f9ee8508647fa4cb0b2d7add431bb8f2bb0c2546be3ac9fd591b9c1d8a"
+    },
+    "browser_observation": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-disclosure-d172b3b5/browser-tests/test_installed_spa_preserves_n0/installed-browser-result.json",
+      "sha256": "e72db0a7955585e387ec49ffacb02838352089a6e34572724f4b8c8231ff6026"
+    }
+  },
+  "mcp": {
+    "public_tools": 19,
+    "schemas": 38,
+    "public_resources": 8
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": "A62 remains partial and A92 remains pending."
+}

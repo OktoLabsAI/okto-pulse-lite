@@ -1,0 +1,103 @@
+{
+  "scope": "Readiness read errors and requeue conflicts in the installed Lite REST adapter.",
+  "source_commit": "246d9966b7f58428fda7f08dd44a914ff3836f4c",
+  "previous_installed_wheel_sha256": "5429140801ff71154b8abbbc117178acfe35cabf47aa013ff3a9f06df81f3147",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "bed12a75bfec2252b30ff7d7b0bd33b549ee2e72ee5d583401de8c466a5f6b97",
+    "wheel_sha256": "ae0dfbfeb156f77b0c355dfd866349e6b8e0675a9f6a85d0721f81aca7620eb2",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/readiness-recovery-b152a35a/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "changed_members_from_previous": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/api/code_traceability.py"
+    ]
+  },
+  "authority": [
+    "M02",
+    "R08",
+    "K17",
+    "A45",
+    "A46",
+    "A92"
+  ],
+  "before": {
+    "path": "D:/tmp/r5qa-5ff971bc/readiness-recovery-b152a35a/before.xml",
+    "sha256": "3cb1c70a5bbf9aebb5555cb8fecf58b8c7b33739f77cbe7a7a0a675cf0aaac1e"
+  },
+  "repairs": {
+    "native_pending_503": "Retry the same Card and verification phase with the same page size. The follow-up returned 200 after native publication.",
+    "stale_snapshot_409": "Start a current page without the old snapshot or snapshot-bound issue reference. The follow-up returned 200.",
+    "invalid_summary_or_projection_422": "Restart the respective endpoint with its valid filters. Both follow-ups returned 200.",
+    "stale_requeue_409": "Both requeue aliases link to the current persisted projection with GET. The terminal job and its requested revision remained intact."
+  },
+  "repaired_regression_cases": [
+    "test_pending_readiness_retries_same_card_and_filters_after_publication[native_schema]",
+    "test_stale_readiness_restarts_without_snapshot_or_issue_id[native_schema]",
+    "test_summary_and_projection_recovery_keep_their_own_valid_filters[native_schema]",
+    "test_requeue_conflict_recovers_to_read_and_never_retries_post[/readiness/requeue-native_schema]",
+    "test_requeue_conflict_recovers_to_read_and_never_retries_post[/delivery-readiness-projection/requeue-native_schema]"
+  ],
+  "installed_tests": {
+    "passed": 50,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/readiness-recovery-b152a35a/after.xml",
+      "sha256": "dbb5e2b2cd2d413f68e28be003eec51e52e1e29833fad0afc7adcdd2f3f66407"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/readiness-recovery-b152a35a/after.log",
+      "sha256": "da2ad6c8b938326a790eefb76c8e5a3de2b919be8dad5f7cb4f8215e3a78895a"
+    },
+    "per_test_file": {
+      "tests.test_lite_readiness_recovery": 5,
+      "tests.test_delivery_readiness_error_routes": 8,
+      "tests.test_delivery_readiness_surfaces": 22,
+      "tests.test_delivery_summary_route": 11,
+      "tests.test_lite_delivery_transport": 4
+    }
+  },
+  "registry": {
+    "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "rest_registrations": 464,
+    "public_mcp_tools": 19,
+    "pinned_mcp_names": 290,
+    "rest_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/readiness-recovery-b152a35a/rest-registry.json",
+      "sha256": "5f935ecd98b5e6be3b8937e4839f96c40635e6b3ed7b6c75242dafe002c4ab85"
+    },
+    "mcp_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/readiness-recovery-b152a35a/mcp-crosswalk.json",
+      "sha256": "ec429374c2fc4e057c6299d225d58514a965ff2411b2590221238a7e2c81179c"
+    }
+  },
+  "authority_reconciliation": {
+    "reviewed_identities": [
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-summary",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-summary",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/readiness/requeue",
+      "architecture:community:src/okto_pulse/community/api/code_traceability.py",
+      "files:community:src/okto_pulse/community/api/code_traceability.py"
+    ],
+    "operations": [
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence",
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection",
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-summary",
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-summary",
+      "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue",
+      "POST:/api/v1/boards/{board_id}/specs/{spec_id}/readiness/requeue"
+    ],
+    "authorized_declarations": [
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_delivery_readiness_summary",
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_persisted_delivery_readiness",
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#requeue_persisted_delivery_readiness"
+    ],
+    "refreshed_declarations": 7
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": "A92 remains open."
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\Projetos\Techridy\okto-pulse-lite\.worktrees\qa-r5-relational-navigation-87\replay.py", line 210, in <module>
+    main()
+    ~~~~^^
+  File "D:\Projetos\Techridy\okto-pulse-lite\.worktrees\qa-r5-relational-navigation-87\replay.py", line 202, in main
+    result = run(arguments.edition, catalog)
+  File "D:\Projetos\Techridy\okto-pulse-lite\.worktrees\qa-r5-relational-navigation-87\replay.py", line 162, in run
+    "cases": replay_relationship(navigation_engine, mapper, relation, definition),
+             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projetos\Techridy\okto-pulse-lite\.worktrees\qa-r5-relational-navigation-87\replay.py", line 62, in replay_relationship
+    assert [[str(local), str(remote)]] == definition["local_remote"], (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Pinned join mismatch: Agent.board_grants

@@ -1,0 +1,1132 @@
+{
+  "legacy_empty": {
+    "board": "cbc67120-90ec-4c7f-b03f-0b04bd4fb2dd",
+    "health": {
+      "status": 200,
+      "body": {
+        "board_id": "cbc67120-90ec-4c7f-b03f-0b04bd4fb2dd",
+        "graph_state": "healthy",
+        "discovery_state": "healthy",
+        "overall_state": "healthy",
+        "current_kg_generation_id": null,
+        "metric_status": "available",
+        "classification_reason": "empty_board_not_materialized",
+        "materialization_state": "not_materialized",
+        "materialization_generation": "unmaterialized-v1",
+        "probe_reason_codes": {
+          "board_graph": "board_graph_canonical_storage_absent",
+          "board_census": "board_census_available",
+          "global_discovery": "global_discovery_anchor_primary_present"
+        },
+        "correlation_id": "ed8de6e204c3426bb09f567c2c55f1db",
+        "recent_events": [],
+        "checked_at": "2026-11-30T06:58:50.777103+00:00",
+        "queue_depth": 0,
+        "oldest_pending_age_s": null,
+        "dead_letter_count": 0,
+        "global_outbox_dead_letter_count": 0,
+        "total_nodes": 0,
+        "default_score_count": 0,
+        "default_score_ratio": 0.0,
+        "avg_relevance": 0.0,
+        "health_schema_version": "1.3",
+        "graph_schema_version": null,
+        "source_count": 0,
+        "contradict_warn_count": 0,
+        "last_decay_tick_at": null,
+        "last_tick_status": null,
+        "last_tick_error": null,
+        "nodes_recomputed_in_last_tick": 0,
+        "tick_in_progress": false,
+        "boards_processed_in_last_tick": 0,
+        "boards_failed_in_last_tick": 0,
+        "state": "healthy",
+        "memory_pressure_status": "unconfirmed",
+        "classification_reasons": [
+          "empty_board_not_materialized"
+        ],
+        "dlq_auto_drain_last_run_at": null,
+        "dlq_auto_drain_requeued_count": 0,
+        "decay_scheduler_diagnostics": {
+          "status": "never_run",
+          "severity": "warning",
+          "last_success_at": null,
+          "last_failure_at": null,
+          "last_error": null,
+          "next_scheduled_at": "2026-11-30T07:00:13.476454+00:00",
+          "stale_tolerance_seconds": 86400,
+          "recommended_action": "run_tick_now",
+          "operational_debt": true,
+          "graph_recovery_required": false,
+          "reason": "no_tick_run",
+          "running_started_at": null,
+          "source": "kg_tick_runs"
+        },
+        "storage_footprint_proxy": {
+          "source": "runtime_capability",
+          "status": "available",
+          "percentage": null,
+          "percentage_status": "unavailable",
+          "percentage_reason": "board_graph_canonical_storage_absent",
+          "high_water_mark_pct": null,
+          "graph_primary_bytes": 0,
+          "primary_bytes": 0,
+          "sidecar_bytes": 0,
+          "total_bytes": 0,
+          "configured_max_db_size_bytes": null,
+          "configured_max_db_size_gb": null,
+          "is_direct_memory_telemetry": false,
+          "description": "Storage footprint projection derived from the graph runtime adapter.",
+          "tooltip": "This is not live graph memory telemetry. It is an adapter-provided early warning signal.",
+          "unavailable_reason": null
+        },
+        "native_runtime_budget": {
+          "source": "runtime_capability",
+          "status": "available",
+          "requested": {
+            "read_participants": 2,
+            "board_buffer_pool_mb": 64,
+            "global_buffer_pool_mb": 64,
+            "max_db_size_gb": null,
+            "connection_pool_size": null
+          },
+          "normalized": {
+            "board_buffer_pool_cap_mb": null,
+            "max_db_size_cap_gb": null,
+            "resident_board_slots": null
+          },
+          "effective": {
+            "read_participants": 2,
+            "board_buffer_pool_mb": 64,
+            "global_buffer_pool_mb": 64,
+            "max_db_size_gb": null,
+            "resident_board_slots": null
+          },
+          "sources": {
+            "board_buffer_pool_cap": null,
+            "max_db_size_cap": null,
+            "resident_board_slots": null
+          },
+          "process_envelope": {
+            "buffer_pool_per_board_mb": 192,
+            "total_process_bound_available": false,
+            "resident_board_slots": null,
+            "resident_board_count": null,
+            "board_buffer_pool_total_mb": null,
+            "global_buffer_pool_mb": 192,
+            "max_derived_buffer_envelope_mb": null
+          },
+          "is_direct_memory_telemetry": false,
+          "description": "Derived native graph runtime budget from configured limits and edition operational caps.",
+          "tooltip": "This is a deterministic, non-live capacity envelope; it is not process RSS or direct allocator telemetry.",
+          "unavailable_reason": null
+        },
+        "probe_diagnostics": {
+          "graph_snapshot": {
+            "status": "available",
+            "reason": "board_graph_canonical_storage_absent",
+            "age_seconds": 0.0,
+            "refresh_in_progress": false
+          },
+          "artifact_snapshot": {
+            "status": "available",
+            "reason": "board_not_materialized",
+            "age_seconds": 0.0,
+            "refresh_in_progress": false
+          },
+          "parity_snapshot": {
+            "status": "available",
+            "reason": "board_graph_not_opened",
+            "age_seconds": 0.0,
+            "refresh_in_progress": false
+          },
+          "discovery_snapshot": {
+            "status": "available",
+            "reason": "global_discovery_anchor_primary_present",
+            "age_seconds": 0.0,
+            "refresh_in_progress": false
+          },
+          "graph_metrics": {
+            "status": "available",
+            "reason": "confirmed_empty_known_zero"
+          },
+          "schema_version": {
+            "status": "not_applicable",
+            "reason": "board_not_materialized"
+          },
+          "discovery_telemetry": {
+            "status": "available",
+            "reason": "global_discovery_anchor_primary_present"
+          },
+          "current_generation": {
+            "status": "available",
+            "reason": "board_not_materialized",
+            "source_status": "available",
+            "snapshot_freshness": {
+              "status": "available",
+              "reason": "board_not_materialized",
+              "age_seconds": 0.0,
+              "refresh_in_progress": false,
+              "is_stale": false,
+              "max_age_seconds": 30.0
+            }
+          },
+          "storage_footprint": {
+            "status": "available",
+            "reason": "confirmed_empty_known_zero"
+          },
+          "native_runtime_budget": {
+            "status": "available",
+            "reason": null
+          },
+          "layer_counts": {
+            "status": "available",
+            "reason": "confirmed_empty_known_zero"
+          },
+          "cognitive_items": {
+            "status": "available",
+            "reason": "ok",
+            "source_status": "available",
+            "snapshot_freshness": {
+              "status": "available",
+              "reason": "board_not_materialized",
+              "age_seconds": 0.0,
+              "refresh_in_progress": false,
+              "is_stale": false,
+              "max_age_seconds": 30.0
+            }
+          },
+          "rebuild_source_diagnostics": {
+            "status": "available",
+            "reason": "ok",
+            "source_status": "available",
+            "snapshot_freshness": {
+              "status": "available",
+              "reason": "board_not_materialized",
+              "age_seconds": 0.0,
+              "refresh_in_progress": false,
+              "is_stale": false,
+              "max_age_seconds": 30.0
+            }
+          },
+          "stale_canonical_parity": {
+            "status": "available",
+            "reason": "ok"
+          },
+          "digest_layer_parity": {
+            "status": "available",
+            "reason": "board_not_materialized"
+          }
+        },
+        "orphan_integrity": {
+          "classification_delta": "none",
+          "integrity_warning": false,
+          "orphan_count": 0,
+          "orphan_count_by_type": {},
+          "unresolved_reasons": {},
+          "allowlisted_root_count": 0,
+          "generation_id": null,
+          "correlation_id": null,
+          "zero_orphan_validation": "not_applicable",
+          "reason": "board_not_materialized"
+        },
+        "kg_layer_counts": {
+          "status": "ok",
+          "by_layer": {
+            "canonical": 0,
+            "working": 0,
+            "none": 0,
+            "legacy_unknown": 0,
+            "unclassified": 0
+          },
+          "by_maturity_status": {
+            "canonical_eligible": 0,
+            "working_immature": 0,
+            "cancelled": 0
+          }
+        },
+        "canonical_debt": {
+          "open_count": 0,
+          "retryable_count": 0,
+          "blocked_count": 0,
+          "retry_scheduled_count": 0,
+          "terminal_count": 0,
+          "by_state": {},
+          "status": "available"
+        },
+        "rebuild_diagnostics": {
+          "last_outcome": "no_generation",
+          "canonical_open_debt_count": 0,
+          "layer_counts_status": "ok",
+          "operator_action": "run_tick_now"
+        },
+        "graph_storage": {
+          "board": {
+            "scope": "board",
+            "backend": null,
+            "binding_status": "missing",
+            "generation": null,
+            "page_size": null
+          },
+          "global_graph": {
+            "scope": "global",
+            "backend": "grafx",
+            "binding_status": "bound",
+            "generation": "generation-1",
+            "page_size": 8192
+          }
+        },
+        "active_queue": {
+          "board_id": "cbc67120-90ec-4c7f-b03f-0b04bd4fb2dd",
+          "worker_mode": "running",
+          "worker_modes": {
+            "consolidation_queue": "running",
+            "global_update_outbox": "running"
+          },
+          "total_active_depth": 0,
+          "classification": "empty",
+          "next_action": "none",
+          "diagnostic": {
+            "bounded": true,
+            "worst_source": "global_update_outbox",
+            "classification": "idle",
+            "worker_mode": "running",
+            "reason": "no_active_work"
+          },
+          "alert_threshold": 5000,
+          "stuck_age_seconds": 300,
+          "drill_down_tool": null,
+          "sources": [
+            {
+              "source": "consolidation_queue",
+              "worker_family": "consolidation_worker",
+              "worker_mode": "running",
+              "queue_depth": 0,
+              "by_status": {
+                "pending": 0,
+                "claimed": 0
+              },
+              "by_category": {},
+              "oldest_age_seconds": 0.0,
+              "oldest_actionable_age_seconds": 0.0,
+              "state_counts": {
+                "ready": 0,
+                "scheduled_retry": 0,
+                "claimed": 0,
+                "overdue_claimed": 0
+              },
+              "by_work_kind": {},
+              "max_attempts": 0,
+              "next_retry_at": null,
+              "items": [],
+              "items_truncated": false,
+              "classification": "idle",
+              "reason": "no_active_work",
+              "next_action": "none"
+            },
+            {
+              "source": "global_update_outbox",
+              "worker_family": "outbox_worker",
+              "worker_mode": "running",
+              "queue_depth": 0,
+              "by_status": {
+                "pending": 0
+              },
+              "by_category": {},
+              "oldest_age_seconds": 0.0,
+              "classification": "idle",
+              "reason": "no_active_work",
+              "next_action": "none"
+            }
+          ]
+        },
+        "operational_domains": {
+          "active_queue": {
+            "domain": "active_queue",
+            "semantics": "transient_operational",
+            "count": 0,
+            "classification": "empty",
+            "drill_down_tool": null
+          },
+          "dead_letter": {
+            "domain": "dead_letter",
+            "semantics": "terminal_failure",
+            "count": 0,
+            "drill_down_tool": null
+          },
+          "global_outbox_dead_letter": {
+            "domain": "global_outbox_dead_letter",
+            "semantics": "terminal_global_discovery_delivery_failure",
+            "count": 0,
+            "oldest_age_seconds": null,
+            "drill_down_tool": null,
+            "drill_down_signal": "global_outbox_dead_letter"
+          },
+          "canonical_debt": {
+            "domain": "canonical_debt",
+            "semantics": "semantic_canonicality_pending",
+            "count": 0,
+            "status": "available",
+            "drill_down_tool": null
+          },
+          "policy_constraint_projection": {
+            "domain": "policy_constraint_projection",
+            "semantics": "policy_constraint_event_delivery",
+            "handler_name": "PolicyConstraintProjectionHandler",
+            "pending_count": 0,
+            "processing_count": 0,
+            "retry_scheduled_count": 0,
+            "dlq_count": 0,
+            "active_count": 0,
+            "max_attempt_count": 0,
+            "oldest_pending_at": null,
+            "oldest_processing_at": null,
+            "oldest_retry_scheduled_at": null,
+            "oldest_retry_due_at": null,
+            "oldest_dlq_at": null,
+            "oldest_pending_age_seconds": 0.0,
+            "oldest_processing_age_seconds": 0.0,
+            "oldest_retry_scheduled_age_seconds": 0.0,
+            "retry_overdue_age_seconds": 0.0,
+            "oldest_dlq_age_seconds": 0.0,
+            "stuck_after_seconds": 300,
+            "classification": "idle",
+            "severity": "info",
+            "drill_down_tool": "okto_pulse_kg_health_readiness",
+            "drill_down_signal": "policy_constraint_projection_dlq"
+          }
+        },
+        "root_cause": {
+          "scope": "graph",
+          "classification_reasons": [],
+          "materialized_node_count": 0,
+          "source_count": 0,
+          "queue_state": {
+            "queue_depth": 0,
+            "active_classification": "empty",
+            "active_depth": 0,
+            "dead_letter_count": 0
+          },
+          "last_safe_write_outcome": "unknown",
+          "categories": {
+            "wal_or_commit_errors": {
+              "present": false,
+              "scope": "graph",
+              "present_scopes": []
+            },
+            "empty_after_materialized_history": {
+              "present": false,
+              "scope": "graph",
+              "applicable": true,
+              "materialized_node_count": 0,
+              "source_count": 0
+            },
+            "source_enumeration_failure": {
+              "present": false,
+              "scope": "graph",
+              "applicable": true,
+              "error": null
+            },
+            "safe_write_drain_failure": {
+              "present": false,
+              "scope": "graph",
+              "applicable": true,
+              "outcomes": {}
+            }
+          },
+          "drilldown_unavailable": false,
+          "present_categories": []
+        },
+        "graph_read_status": "not_materialized_or_unreadable",
+        "board_graph_queryable": false,
+        "board_graph_recovery_required": false,
+        "discovery_recovery_required": false,
+        "discovery_health_cause": "healthy",
+        "primary_health_cause": "decay_scheduler_debt",
+        "operator_action": "run_tick_now",
+        "health_issues": [
+          {
+            "code": "decay_scheduler_never_run",
+            "component": "decay_scheduler",
+            "severity": "warning",
+            "reason": "decay_scheduler:no_tick_run",
+            "description": "Decay scheduler has operational debt. This does not imply board graph corruption or require KG rebuild by itself.",
+            "operator_action": "run_tick_now",
+            "drill_down_tool": null,
+            "probes": null
+          }
+        ]
+      }
+    },
+    "inventory": {
+      "status": 200,
+      "body": {
+        "board_id": "cbc67120-90ec-4c7f-b03f-0b04bd4fb2dd",
+        "generated_at": "2026-11-30T06:58:50.922112+00:00",
+        "read_only": true,
+        "graph_layer": "canonical",
+        "artifact_filter": null,
+        "kg_projection_available": true,
+        "cognitively_effective": true,
+        "effectiveness_blockers": [],
+        "totals": {
+          "extracted_candidate": 0,
+          "persisted_or_consolidated": 0,
+          "dlq": 0,
+          "skipped": 0,
+          "no_action_required": 0,
+          "not_applicable": 0,
+          "no_material": 0,
+          "extractor_triggered_but_not_persisted": 0,
+          "attempted": 0
+        },
+        "cognitive_graph": {
+          "node_type_counts": {
+            "Decision": 0,
+            "Alternative": 0,
+            "Assumption": 0,
+            "Learning": 0
+          },
+          "edge_type_counts": {
+            "relates_to": 0,
+            "validates": 0,
+            "supersedes": 0,
+            "contradicts": 0,
+            "derives_from": 0,
+            "depends_on": 0
+          }
+        },
+        "artifacts": []
+      }
+    }
+  },
+  "filter_absent": {
+    "status": 200,
+    "body": {
+      "board_id": "cbc67120-90ec-4c7f-b03f-0b04bd4fb2dd",
+      "generated_at": "2026-11-30T06:58:51.035476+00:00",
+      "read_only": true,
+      "graph_layer": "canonical",
+      "artifact_filter": "spec:c5fe2e56-7ca0-479f-a6df-abe5e7638860",
+      "kg_projection_available": true,
+      "cognitively_effective": true,
+      "effectiveness_blockers": [],
+      "totals": {
+        "extracted_candidate": 0,
+        "persisted_or_consolidated": 0,
+        "dlq": 0,
+        "skipped": 0,
+        "no_action_required": 0,
+        "not_applicable": 0,
+        "no_material": 0,
+        "extractor_triggered_but_not_persisted": 0,
+        "attempted": 0
+      },
+      "cognitive_graph": {
+        "node_type_counts": {
+          "Decision": 0,
+          "Alternative": 0,
+          "Assumption": 0,
+          "Learning": 0
+        },
+        "edge_type_counts": {
+          "relates_to": 0,
+          "validates": 0,
+          "supersedes": 0,
+          "contradicts": 0,
+          "derives_from": 0,
+          "depends_on": 0
+        }
+      },
+      "artifacts": []
+    }
+  },
+  "working": {
+    "status": 200,
+    "body": {
+      "board_id": "cbc67120-90ec-4c7f-b03f-0b04bd4fb2dd",
+      "generated_at": "2026-11-30T06:58:51.125366+00:00",
+      "read_only": true,
+      "graph_layer": "working",
+      "artifact_filter": null,
+      "kg_projection_available": true,
+      "cognitively_effective": true,
+      "effectiveness_blockers": [],
+      "totals": {
+        "extracted_candidate": 0,
+        "persisted_or_consolidated": 0,
+        "dlq": 0,
+        "skipped": 0,
+        "no_action_required": 0,
+        "not_applicable": 0,
+        "no_material": 0,
+        "extractor_triggered_but_not_persisted": 0,
+        "attempted": 0
+      },
+      "cognitive_graph": {
+        "node_type_counts": {
+          "Decision": 0,
+          "Alternative": 0,
+          "Assumption": 0,
+          "Learning": 0
+        },
+        "edge_type_counts": {
+          "relates_to": 0,
+          "validates": 0,
+          "supersedes": 0,
+          "contradicts": 0,
+          "derives_from": 0,
+          "depends_on": 0
+        }
+      },
+      "artifacts": []
+    }
+  },
+  "graph_stats": {
+    "status": 200,
+    "body": {
+      "schema_version": "0.8.0",
+      "graph_schema_version": "0.8.0",
+      "node_counts_by_type": {
+        "Decision": 0,
+        "Criterion": 0,
+        "Constraint": 0,
+        "Assumption": 0,
+        "Requirement": 0,
+        "Entity": 0,
+        "APIContract": 0,
+        "TestScenario": 0,
+        "Bug": 0,
+        "Learning": 0,
+        "Alternative": 0
+      },
+      "edge_counts_by_type": {},
+      "avg_confidence": 0.0,
+      "avg_relevance": 0.0,
+      "pending_queue_count": 0,
+      "last_consolidation_at": null,
+      "min_relevance": 0.0,
+      "graph_layer": "canonical",
+      "edge_count_status": "ok",
+      "edge_count_tables_scanned": 85,
+      "edge_count_tables_failed": 0,
+      "edge_count_errors": []
+    }
+  },
+  "query": {
+    "status": 200,
+    "body": {
+      "rows": [],
+      "columns": [
+        "n.relevance_score"
+      ],
+      "row_count": 0,
+      "truncated": false,
+      "execution_time_ms": 9.7,
+      "query_state": "canonical_only",
+      "layers_included": [
+        "canonical"
+      ],
+      "canonical_filter_enforced": true,
+      "canonical_filter_mode": "cypher_rewrite",
+      "layer_counts": null,
+      "working_row_count": null,
+      "working_omitted_count": 0,
+      "working_omitted_count_exact": true,
+      "working_omitted_count_source": "paired_query",
+      "working_omitted_count_scope": "returned_window",
+      "omitted_layer_counts": null
+    }
+  },
+  "second_materialized_check": {
+    "board": "7e2516ed-08b1-4a38-b20f-ef1a24c3fc79",
+    "health": {
+      "status": 200,
+      "body": {
+        "board_id": "7e2516ed-08b1-4a38-b20f-ef1a24c3fc79",
+        "graph_state": "at_risk",
+        "discovery_state": "healthy",
+        "overall_state": "at_risk",
+        "current_kg_generation_id": null,
+        "metric_status": "unavailable",
+        "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity",
+        "materialization_state": "materialized",
+        "materialization_generation": "unmaterialized-v1",
+        "probe_reason_codes": {
+          "board_graph": "board_graph_metadata_present",
+          "board_census": "board_census_available",
+          "global_discovery": "global_discovery_anchor_primary_present"
+        },
+        "correlation_id": "ed27c51d315a4a278ed3c2f6526f0a29",
+        "recent_events": [],
+        "checked_at": "2026-11-30T06:58:52.867777+00:00",
+        "queue_depth": 0,
+        "oldest_pending_age_s": 0.0,
+        "dead_letter_count": 0,
+        "global_outbox_dead_letter_count": 0,
+        "total_nodes": null,
+        "default_score_count": null,
+        "default_score_ratio": null,
+        "avg_relevance": null,
+        "health_schema_version": "1.3",
+        "graph_schema_version": null,
+        "source_count": 0,
+        "contradict_warn_count": 0,
+        "last_decay_tick_at": null,
+        "last_tick_status": null,
+        "last_tick_error": null,
+        "nodes_recomputed_in_last_tick": 0,
+        "tick_in_progress": false,
+        "boards_processed_in_last_tick": 0,
+        "boards_failed_in_last_tick": 0,
+        "state": "at_risk",
+        "memory_pressure_status": "unconfirmed",
+        "classification_reasons": [
+          "board_graph_metadata_present",
+          "graph:metric.unavailable",
+          "graph_metrics_observation_incomplete",
+          "health_probe_unavailable:digest_layer_parity"
+        ],
+        "dlq_auto_drain_last_run_at": null,
+        "dlq_auto_drain_requeued_count": 0,
+        "decay_scheduler_diagnostics": {
+          "status": "never_run",
+          "severity": "warning",
+          "last_success_at": null,
+          "last_failure_at": null,
+          "last_error": null,
+          "next_scheduled_at": "2026-11-30T07:00:13.476454+00:00",
+          "stale_tolerance_seconds": 86400,
+          "recommended_action": "run_tick_now",
+          "operational_debt": true,
+          "graph_recovery_required": false,
+          "reason": "no_tick_run",
+          "running_started_at": null,
+          "source": "kg_tick_runs"
+        },
+        "storage_footprint_proxy": {
+          "source": "runtime_capability",
+          "status": "unavailable",
+          "percentage": null,
+          "percentage_status": "unavailable",
+          "percentage_reason": "footprint_unavailable",
+          "high_water_mark_pct": null,
+          "graph_primary_bytes": null,
+          "primary_bytes": null,
+          "sidecar_bytes": null,
+          "total_bytes": null,
+          "configured_max_db_size_bytes": null,
+          "configured_max_db_size_gb": null,
+          "is_direct_memory_telemetry": false,
+          "description": "Storage footprint projection derived from the graph runtime adapter.",
+          "tooltip": "This is not live graph memory telemetry. It is an adapter-provided early warning signal.",
+          "unavailable_reason": "footprint_unavailable"
+        },
+        "native_runtime_budget": {
+          "source": "runtime_capability",
+          "status": "available",
+          "requested": {
+            "read_participants": 2,
+            "board_buffer_pool_mb": 64,
+            "global_buffer_pool_mb": 64,
+            "max_db_size_gb": null,
+            "connection_pool_size": null
+          },
+          "normalized": {
+            "board_buffer_pool_cap_mb": null,
+            "max_db_size_cap_gb": null,
+            "resident_board_slots": null
+          },
+          "effective": {
+            "read_participants": 2,
+            "board_buffer_pool_mb": 64,
+            "global_buffer_pool_mb": 64,
+            "max_db_size_gb": null,
+            "resident_board_slots": null
+          },
+          "sources": {
+            "board_buffer_pool_cap": null,
+            "max_db_size_cap": null,
+            "resident_board_slots": null
+          },
+          "process_envelope": {
+            "buffer_pool_per_board_mb": 192,
+            "total_process_bound_available": false,
+            "resident_board_slots": null,
+            "resident_board_count": null,
+            "board_buffer_pool_total_mb": null,
+            "global_buffer_pool_mb": 192,
+            "max_derived_buffer_envelope_mb": null
+          },
+          "is_direct_memory_telemetry": false,
+          "description": "Derived native graph runtime budget from configured limits and edition operational caps.",
+          "tooltip": "This is a deterministic, non-live capacity envelope; it is not process RSS or direct allocator telemetry.",
+          "unavailable_reason": null
+        },
+        "probe_diagnostics": {
+          "graph_snapshot": {
+            "status": "available",
+            "reason": "ok",
+            "age_seconds": 17.326,
+            "refresh_in_progress": false
+          },
+          "artifact_snapshot": {
+            "status": "available",
+            "reason": "ok",
+            "age_seconds": 17.675,
+            "refresh_in_progress": false
+          },
+          "parity_snapshot": {
+            "status": "stale",
+            "reason": "cache_expired_refresh_scheduled",
+            "age_seconds": 4.404,
+            "refresh_in_progress": true
+          },
+          "discovery_snapshot": {
+            "status": "available",
+            "reason": "global_discovery_anchor_primary_present",
+            "age_seconds": 0.0,
+            "refresh_in_progress": false
+          },
+          "graph_metrics": {
+            "status": "unavailable",
+            "reason": "graph_metrics_query_unavailable"
+          },
+          "schema_version": {
+            "status": "unavailable",
+            "reason": "ok"
+          },
+          "discovery_telemetry": {
+            "status": "available",
+            "reason": "global_discovery_anchor_primary_present"
+          },
+          "current_generation": {
+            "status": "available",
+            "reason": "ok",
+            "source_status": "available",
+            "snapshot_freshness": {
+              "status": "available",
+              "reason": "ok",
+              "age_seconds": 17.675,
+              "refresh_in_progress": false,
+              "is_stale": false,
+              "max_age_seconds": 30.0
+            }
+          },
+          "storage_footprint": {
+            "status": "unavailable",
+            "reason": "footprint_unavailable"
+          },
+          "native_runtime_budget": {
+            "status": "available",
+            "reason": null
+          },
+          "layer_counts": {
+            "status": "unavailable",
+            "reason": "layer_columns_unavailable"
+          },
+          "cognitive_items": {
+            "status": "available",
+            "reason": "ok",
+            "source_status": "available",
+            "snapshot_freshness": {
+              "status": "available",
+              "reason": "ok",
+              "age_seconds": 17.675,
+              "refresh_in_progress": false,
+              "is_stale": false,
+              "max_age_seconds": 30.0
+            }
+          },
+          "rebuild_source_diagnostics": {
+            "status": "available",
+            "reason": "ok",
+            "source_status": "available",
+            "snapshot_freshness": {
+              "status": "available",
+              "reason": "ok",
+              "age_seconds": 17.675,
+              "refresh_in_progress": false,
+              "is_stale": false,
+              "max_age_seconds": 30.0
+            }
+          },
+          "stale_canonical_parity": {
+            "status": "available",
+            "reason": "ok"
+          },
+          "digest_layer_parity": {
+            "status": "unavailable",
+            "reason": "global_discovery_read_failed"
+          }
+        },
+        "orphan_integrity": {
+          "classification_delta": "none",
+          "integrity_warning": false,
+          "orphan_count": 0,
+          "orphan_count_by_type": {},
+          "unresolved_reasons": {},
+          "allowlisted_root_count": 0,
+          "generation_id": null,
+          "correlation_id": "kg-orphan-scan-5cd1c553f34a4296",
+          "zero_orphan_validation": "passed",
+          "reason": "zero_non_allowlisted_orphans"
+        },
+        "kg_layer_counts": {
+          "status": "unavailable",
+          "by_layer": {},
+          "by_maturity_status": {},
+          "reason": "layer_columns_unavailable",
+          "failed_node_types": 11
+        },
+        "canonical_debt": {
+          "open_count": 0,
+          "retryable_count": 0,
+          "blocked_count": 0,
+          "retry_scheduled_count": 0,
+          "terminal_count": 0,
+          "by_state": {},
+          "status": "available"
+        },
+        "rebuild_diagnostics": {
+          "last_outcome": "no_generation",
+          "canonical_open_debt_count": 0,
+          "layer_counts_status": "unavailable",
+          "operator_action": "inspect_telemetry"
+        },
+        "graph_storage": {
+          "board": {
+            "scope": "board",
+            "backend": "grafx",
+            "binding_status": "bound",
+            "generation": "generation-1",
+            "page_size": 8192
+          },
+          "global_graph": {
+            "scope": "global",
+            "backend": "grafx",
+            "binding_status": "bound",
+            "generation": "generation-1",
+            "page_size": 8192
+          }
+        },
+        "active_queue": {
+          "board_id": "7e2516ed-08b1-4a38-b20f-ef1a24c3fc79",
+          "worker_mode": "running",
+          "worker_modes": {
+            "consolidation_queue": "running",
+            "global_update_outbox": "running"
+          },
+          "total_active_depth": 0,
+          "classification": "idle",
+          "next_action": "none",
+          "diagnostic": {
+            "bounded": true,
+            "worst_source": "global_update_outbox",
+            "classification": "idle",
+            "worker_mode": "running",
+            "reason": "no_active_work"
+          },
+          "alert_threshold": 5000,
+          "stuck_age_seconds": 300,
+          "drill_down_tool": null,
+          "sources": [
+            {
+              "source": "consolidation_queue",
+              "worker_family": "consolidation_worker",
+              "worker_mode": "running",
+              "queue_depth": 0,
+              "by_status": {
+                "pending": 0,
+                "claimed": 0
+              },
+              "by_category": {},
+              "oldest_age_seconds": 0.0,
+              "oldest_actionable_age_seconds": 0.0,
+              "state_counts": {
+                "ready": 0,
+                "scheduled_retry": 0,
+                "claimed": 0,
+                "overdue_claimed": 0
+              },
+              "by_work_kind": {},
+              "max_attempts": 0,
+              "next_retry_at": null,
+              "items": [],
+              "items_truncated": false,
+              "classification": "idle",
+              "reason": "no_active_work",
+              "next_action": "none"
+            },
+            {
+              "source": "global_update_outbox",
+              "worker_family": "outbox_worker",
+              "worker_mode": "running",
+              "queue_depth": 0,
+              "by_status": {
+                "pending": 0
+              },
+              "by_category": {},
+              "oldest_age_seconds": 0.0,
+              "classification": "idle",
+              "reason": "no_active_work",
+              "next_action": "none"
+            }
+          ]
+        },
+        "operational_domains": {
+          "active_queue": {
+            "domain": "active_queue",
+            "semantics": "transient_operational",
+            "count": 0,
+            "classification": "idle",
+            "drill_down_tool": null
+          },
+          "dead_letter": {
+            "domain": "dead_letter",
+            "semantics": "terminal_failure",
+            "count": 0,
+            "drill_down_tool": null
+          },
+          "global_outbox_dead_letter": {
+            "domain": "global_outbox_dead_letter",
+            "semantics": "terminal_global_discovery_delivery_failure",
+            "count": 0,
+            "oldest_age_seconds": 0.0,
+            "drill_down_tool": null,
+            "drill_down_signal": "global_outbox_dead_letter"
+          },
+          "canonical_debt": {
+            "domain": "canonical_debt",
+            "semantics": "semantic_canonicality_pending",
+            "count": 0,
+            "status": "available",
+            "drill_down_tool": null
+          },
+          "policy_constraint_projection": {
+            "domain": "policy_constraint_projection",
+            "semantics": "policy_constraint_event_delivery",
+            "handler_name": "PolicyConstraintProjectionHandler",
+            "pending_count": 0,
+            "processing_count": 0,
+            "retry_scheduled_count": 0,
+            "dlq_count": 0,
+            "active_count": 0,
+            "max_attempt_count": 0,
+            "oldest_pending_at": null,
+            "oldest_processing_at": null,
+            "oldest_retry_scheduled_at": null,
+            "oldest_retry_due_at": null,
+            "oldest_dlq_at": null,
+            "oldest_pending_age_seconds": 0.0,
+            "oldest_processing_age_seconds": 0.0,
+            "oldest_retry_scheduled_age_seconds": 0.0,
+            "retry_overdue_age_seconds": 0.0,
+            "oldest_dlq_age_seconds": 0.0,
+            "stuck_after_seconds": 300,
+            "classification": "idle",
+            "severity": "info",
+            "drill_down_tool": "okto_pulse_kg_health_readiness",
+            "drill_down_signal": "policy_constraint_projection_dlq"
+          }
+        },
+        "root_cause": {
+          "scope": "graph",
+          "classification_reasons": [
+            "graph:metric.unavailable"
+          ],
+          "materialized_node_count": null,
+          "source_count": 0,
+          "queue_state": {
+            "queue_depth": 0,
+            "active_classification": "idle",
+            "active_depth": 0,
+            "dead_letter_count": 0
+          },
+          "last_safe_write_outcome": "applied",
+          "categories": {
+            "wal_or_commit_errors": {
+              "present": false,
+              "scope": "graph",
+              "present_scopes": []
+            },
+            "empty_after_materialized_history": {
+              "present": false,
+              "scope": "graph",
+              "applicable": true,
+              "materialized_node_count": null,
+              "source_count": 0
+            },
+            "source_enumeration_failure": {
+              "present": false,
+              "scope": "graph",
+              "applicable": true,
+              "error": null
+            },
+            "safe_write_drain_failure": {
+              "present": false,
+              "scope": "graph",
+              "applicable": true,
+              "outcomes": {
+                "applied": 1
+              }
+            }
+          },
+          "drilldown_unavailable": false,
+          "present_categories": []
+        },
+        "graph_read_status": "not_materialized_or_unreadable",
+        "board_graph_queryable": false,
+        "board_graph_recovery_required": false,
+        "discovery_recovery_required": false,
+        "discovery_health_cause": "healthy",
+        "primary_health_cause": "telemetry_unavailable",
+        "operator_action": "inspect_telemetry",
+        "health_issues": [
+          {
+            "code": "telemetry_unavailable",
+            "component": "health_telemetry",
+            "severity": "warning",
+            "reason": "metric_status:unavailable",
+            "description": "Health sensors are unavailable, so canonical state remains at_risk by policy even when the graph is queryable.",
+            "operator_action": "inspect_telemetry",
+            "drill_down_tool": null,
+            "probes": null
+          },
+          {
+            "code": "decay_scheduler_never_run",
+            "component": "decay_scheduler",
+            "severity": "warning",
+            "reason": "decay_scheduler:no_tick_run",
+            "description": "Decay scheduler has operational debt. This does not imply board graph corruption or require KG rebuild by itself.",
+            "operator_action": "run_tick_now",
+            "drill_down_tool": null,
+            "probes": null
+          },
+          {
+            "code": "health_probe_unavailable",
+            "component": "kg_health",
+            "severity": "warning",
+            "reason": "health_probe_unavailable:digest_layer_parity",
+            "description": "One or more bounded KG Health probes did not complete within the read budget; the endpoint returned fail-safe projections.",
+            "operator_action": "inspect_probe_diagnostics",
+            "drill_down_tool": null,
+            "probes": [
+              "digest_layer_parity"
+            ]
+          }
+        ]
+      }
+    },
+    "inventory": {
+      "status": 503,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    }
+  }
+}

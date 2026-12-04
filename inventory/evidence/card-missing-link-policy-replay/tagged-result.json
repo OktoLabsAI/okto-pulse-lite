@@ -1,0 +1,85 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      },
+      "package_members": 948
+    },
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      },
+      "package_members": 432
+    }
+  ],
+  "original_stores_used": false,
+  "before": {
+    "edited": {
+      "preview_blocked": true,
+      "reason": "missing_links_open",
+      "move_http": 409,
+      "status": "validation",
+      "status_history": 0,
+      "mode": "blocking",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    },
+    "control": {
+      "preview_blocked": true,
+      "reason": "missing_links_open",
+      "move_http": 409,
+      "status": "validation",
+      "status_history": 0,
+      "mode": "blocking",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    }
+  },
+  "after_restart": {
+    "edited": {
+      "preview_blocked": false,
+      "reason": null,
+      "move_http": 200,
+      "status": "done",
+      "status_history": 1,
+      "mode": "advisory",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    },
+    "control": {
+      "preview_blocked": true,
+      "reason": "missing_links_open",
+      "move_http": 409,
+      "status": "validation",
+      "status_history": 0,
+      "mode": "blocking",
+      "authority": "relational_source",
+      "findings": 1,
+      "source_ref_preserved": true
+    }
+  },
+  "restored": {
+    "preview_blocked": true,
+    "reason": "missing_links_open",
+    "move_http": 409,
+    "status": "validation",
+    "status_history": 0,
+    "mode": "blocking",
+    "authority": "relational_source",
+    "findings": 1,
+    "source_ref_preserved": true
+  },
+  "settings": {
+    "initial": "blocking",
+    "edited_after_restart": "advisory",
+    "control_after_restart": "blocking",
+    "restored": "blocking",
+    "unrelated_preserved": true
+  }
+}

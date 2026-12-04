@@ -1,0 +1,64 @@
+{
+  "authority": [
+    "M01",
+    "K15",
+    "A1-07",
+    "A31",
+    "A39",
+    "A46",
+    "A54",
+    "A68",
+    "A79",
+    "A92"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "r5_control_commit": "1ed4bb3bf9b7bd2f8266ec24325d4f64f3aabe58",
+  "r5_fixed_commit": "d90248e7f19039beada89754f535a1faedd1e13d",
+  "pinned_37_case_group": {
+    "passed": 21,
+    "failed": 16,
+    "seconds": 125.417,
+    "junit_sha256": "3b18c04c5c4adc573ba1b7bf72b72b3aee870d156d58108a5bd839e66b7b478b"
+  },
+  "r5_pre_correction_37_case_group": {
+    "passed": 25,
+    "failed": 12,
+    "seconds": 148.231,
+    "junit_sha256": "30dd1ca673ccba3a3d80cdaf00b908dead8e36045839b71890de0e01b306c929"
+  },
+  "r5_fixed_37_cases_plus_three_native_ledger_cases": {
+    "passed": 40,
+    "failed": 0,
+    "seconds": 138.712,
+    "junit_sha256": "930ab6ef2917b36c13e1e1f547eaf3ab723433fe519bebd0d00b6f1dfc2c7ba0"
+  },
+  "shared_failed_nodes": [
+    "tests.test_delivery_incremental_tests::test_failed_result_uses_atomic_batch_and_same_replay_contract",
+    "tests.test_delivery_incremental_tests::test_failed_signed_result_survives_successor_without_ever_receiving_credit",
+    "tests.test_delivery_incremental_tests::test_later_failed_run_removes_passing_credit_before_new_binding",
+    "tests.test_delivery_incremental_tests::test_successor_execution_never_inherits_prior_bindings_or_test_credit[True]",
+    "tests.test_delivery_progress_currentness::test_progress_recomputes_exact_sets_candidates_and_pre_done_gate[none-composed0]",
+    "tests.test_delivery_progress_currentness::test_progress_recomputes_exact_sets_candidates_and_pre_done_gate[targets-composed0]",
+    "tests.test_delivery_progress_currentness::test_progress_recomputes_exact_sets_candidates_and_pre_done_gate[unknown-composed0]",
+    "tests.test_delivery_reused_impact::test_current_impact_changes_without_rewriting_report_or_delivery_verdict[conflict]",
+    "tests.test_delivery_reused_impact::test_current_impact_changes_without_rewriting_report_or_delivery_verdict[identity]",
+    "tests.test_delivery_reused_impact::test_current_impact_changes_without_rewriting_report_or_delivery_verdict[revision]",
+    "tests.test_delivery_reused_impact::test_current_impact_changes_without_rewriting_report_or_delivery_verdict[revocation]",
+    "tests.test_delivery_reused_impact::test_real_report_satisfies_require_from_selected_claims_without_manual_block"
+  ],
+  "pinned_only_failed_nodes": [
+    "tests.test_native_delivery_impact_conflict::test_outside_plan_impact_is_not_approval_and_conflicting_receipt_cannot_be_reused[False-mcp-native_schema]",
+    "tests.test_native_delivery_impact_conflict::test_outside_plan_impact_is_not_approval_and_conflicting_receipt_cannot_be_reused[False-rest-native_schema]",
+    "tests.test_native_delivery_impact_conflict::test_outside_plan_impact_is_not_approval_and_conflicting_receipt_cannot_be_reused[True-mcp-native_schema]",
+    "tests.test_native_delivery_impact_conflict::test_outside_plan_impact_is_not_approval_and_conflicting_receipt_cannot_be_reused[True-rest-native_schema]"
+  ],
+  "runtime_delivery_and_currentness_adapters_equal_after_namespace_relocation": true,
+  "fixture_corrections": [
+    "Compose the native SQLite verification currentness store and its source-state triggers.",
+    "Reserve, sign and publish through the native authority with the controlled execution's source and revision.",
+    "Confirm that superseded runs lose current credit and retain their exact outcomes in the ledger."
+  ],
+  "coverage_matrix_rows_linked": 25,
+  "original_stores_used": false
+}

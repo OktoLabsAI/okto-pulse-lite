@@ -1,0 +1,144 @@
+{
+  "scope": "Coverage in the actual Spec modal. Chromium used both packaged SPAs and their native REST services on independent disposable stores.",
+  "baseline": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "frontend_files_from_git": 79,
+    "frontend_index_sha256": "91036b9a8eb90ea4d25a84909dd9026cad790ede647ecf618f8b87fbe99d2123",
+    "frontend_git_tree": "9a27b6a312f24c0a3ffef46d53f9eeae016478b3",
+    "served_entry": "/assets/index-gtAlzE4A.js",
+    "served_entry_sha256": "e79bd20160ab59ffe62295bf619bc791fd7c93c75a8f3f287bb81a4537358128",
+    "served_index_sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5",
+    "served_index_matches_with_runtime_config": false,
+    "spec_title": "Spec Coverage audit fixture",
+    "requirement": "Show the saved delivery result",
+    "native_rest_persisted": true,
+    "served_index_matches_after_runtime_loader_and_indentation_normalization": true
+  },
+  "lite": {
+    "wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+    "product_commit": "531baf5b5df0b6a83729b17654988df3c9852ff4",
+    "frontend_files_from_git": 80,
+    "frontend_index_sha256": "874258ecdc802da164204ce6d13d9193f3bec4dbcb16f76dda26a933206daa6e",
+    "frontend_git_tree": "376b133e45a840795581377cf220dfe5a1cc25f4",
+    "served_entry": "/assets/index-DF3vOeLB.js",
+    "served_entry_sha256": "18f68aae7ce22998f358596d9436e3cbadc47fcb5844ff79a9e6b2ba44cc2814",
+    "served_index_sha256": "bd4c2d03af3ad3ac0d44434eca0bccfaa8f1c4565e8c18cb9b4bece429aa78f4",
+    "served_index_matches_with_runtime_config": true,
+    "spec_title": "Spec Coverage audit fixture",
+    "requirement": "Show the saved delivery result",
+    "native_rest_persisted": true
+  },
+  "fixture": "One functional requirement and one acceptance criterion on a newly persisted Spec.",
+  "browser": {
+    "cli": "Playwright CLI 0.1.25",
+    "lite_activation": "Enter on the Coverage tab",
+    "baseline_desktop_snapshot_sha256": "ed9cd776ca0efa64f6cfd162aa442d77a78432777ff3797f48fc968a8549d637",
+    "baseline_mobile_snapshot_sha256": "55f3f5fd118b80aaa931f01ed3f717e1d9df2b543a8ca8f9a1f99f891111e821",
+    "lite_browser_result_sha256": "6364bc717fb2dbaab5a630123e6865747bb3fdc25a152ffa198651009c4905c3"
+  },
+  "screenshots": {
+    "baseline": {
+      "desktop": {
+        "path": "output/playwright/r5-spec-modal-coverage/baseline/spec-coverage-desktop.png",
+        "sha256": "9ba7cd0c563186c1359adebf7c635a1b0bb3c492497b8c0c8c358ade021cf0a0",
+        "image_size": [
+          768,
+          864
+        ],
+        "viewport": [
+          1440,
+          960
+        ],
+        "accessibility_observation": {
+          "planning_coverage_progressbar": true,
+          "fixture_requirement_in_matrix": true,
+          "graph_details_unavailable": true,
+          "delivery_status_unconfirmed": true
+        }
+      },
+      "mobile": {
+        "path": "output/playwright/r5-spec-modal-coverage/baseline/spec-coverage-mobile.png",
+        "sha256": "be41967e996efdcb2e12af8144430eff55a5639e9616087656f30c1569b2e4d3",
+        "image_size": [
+          358,
+          760
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "accessibility_observation": {
+          "planning_coverage_progressbar": true,
+          "fixture_requirement_in_matrix": true,
+          "graph_details_unavailable": true,
+          "delivery_status_unconfirmed": true
+        }
+      }
+    },
+    "lite": {
+      "desktop": {
+        "path": "output/playwright/r5-spec-modal-coverage/lite/spec-coverage-desktop.png",
+        "sha256": "eac12738de6c7c4daae33f5b0fda63a308129654607c1d14e17175e648e6678a",
+        "image_size": [
+          768,
+          864
+        ],
+        "viewport": [
+          1440,
+          960
+        ],
+        "accessibility_observation": {
+          "planning_coverage_progressbar": true,
+          "fixture_requirement_in_matrix": true,
+          "graph_details_unavailable": true,
+          "delivery_status_unconfirmed": true
+        }
+      },
+      "mobile": {
+        "path": "output/playwright/r5-spec-modal-coverage/lite/spec-coverage-mobile.png",
+        "sha256": "6e98770b16e8feef4d3b2d87277eff2f4c015d5307a9d830c703c3ade7f8e62a",
+        "image_size": [
+          358,
+          760
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "accessibility_observation": {
+          "planning_coverage_progressbar": true,
+          "fixture_requirement_in_matrix": true,
+          "graph_details_unavailable": true,
+          "delivery_status_unconfirmed": true
+        }
+      }
+    }
+  },
+  "comparison": {
+    "desktop": {
+      "baseline_size": [
+        768,
+        864
+      ],
+      "lite_size": [
+        768,
+        864
+      ],
+      "equal_image_geometry": true,
+      "different_rgba_pixels": 61809
+    },
+    "mobile": {
+      "baseline_size": [
+        358,
+        760
+      ],
+      "lite_size": [
+        358,
+        760
+      ],
+      "equal_image_geometry": true,
+      "different_rgba_pixels": 28404
+    }
+  }
+}

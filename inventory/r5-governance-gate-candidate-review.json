@@ -1,0 +1,1627 @@
+{
+  "scope": "Semantic source review of conformance tooling, selected catalog and relational adapter implementations, and test doubles. The regression evidence applies to the executed suites.",
+  "source_commit": "05c807ed6307900642a7dc08ab32909ac07a0cdc",
+  "review": {
+    "counts": {
+      "previously_without_direct_binding_or_review": 700,
+      "modules": 45,
+      "declarations": 147,
+      "remaining": 553,
+      "comparisons": {
+        "changed_declaration": 23,
+        "missing_declaration": 2,
+        "unchanged_declaration": 122
+      },
+      "with_port_declaration": 33
+    },
+    "declarations": {
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityAgentAuthenticationGateway.__init__": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 370,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityAgentAuthenticationGateway.agent_has_board_access": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 421,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "AgentAuthenticationGateway.agent_has_board_access",
+          "line": 139,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityAgentAuthenticationGateway.authenticate_agent_by_api_key": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 378,
+        "comparison": "changed_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "AgentAuthenticationGateway.authenticate_agent_by_api_key",
+          "line": 133,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        },
+        "authority": "M14/R04",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityAgentAuthenticationGateway.list_accessible_board_ids_for_agent": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 412,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "AgentAuthenticationGateway.list_accessible_board_ids_for_agent",
+          "line": 137,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityAgentAuthenticationGateway.resolve_agent_permission_context": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 430,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "AgentAuthenticationGateway.resolve_agent_permission_context",
+          "line": 141,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.__init__": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 111,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.clone_preset": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 213,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.clone_preset",
+          "line": 105,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.create_preset": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 182,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.create_preset",
+          "line": 95,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.delete_preset": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 336,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.delete_preset",
+          "line": 126,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.get_effective_permissions": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 119,
+        "comparison": "changed_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.get_effective_permissions",
+          "line": 87,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        },
+        "authority": "M14/R04",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.get_preset": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 178,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.get_preset",
+          "line": 93,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.list_presets": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 153,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.list_presets",
+          "line": 91,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.update_preset": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 272,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.update_preset",
+          "line": 115,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityRelationalApplicationAdapter.delivery_readiness_cursor": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 671,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "RelationalApplicationAdapter.delivery_readiness_cursor",
+          "line": 218,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityRelationalApplicationAdapter.delivery_readiness_read": {
+        "role": "relational_adapter",
+        "git_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+        "lite_path": "src/pulse_lite/adapters/relational_application.py",
+        "lite_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+        "lite_line": 663,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "RelationalApplicationAdapter.delivery_readiness_read",
+          "line": 214,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py#AdapterReadinessVerdict.is_ready": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "85f208d703094b943c6852f67a37e3e893abb943",
+        "lite_path": "src/core/application/boundary/adapter_readiness_inventory.py",
+        "lite_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+        "lite_line": 132,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py#StorageProviderReadinessEvidence.oracle_map": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "85f208d703094b943c6852f67a37e3e893abb943",
+        "lite_path": "src/core/application/boundary/adapter_readiness_inventory.py",
+        "lite_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+        "lite_line": 687,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py#evaluate_adapter_readiness": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "85f208d703094b943c6852f67a37e3e893abb943",
+        "lite_path": "src/core/application/boundary/adapter_readiness_inventory.py",
+        "lite_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+        "lite_line": 600,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py#evaluate_storage_provider_readiness": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "85f208d703094b943c6852f67a37e3e893abb943",
+        "lite_path": "src/core/application/boundary/adapter_readiness_inventory.py",
+        "lite_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+        "lite_line": 695,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py#run_deferred_reconciliation_gate": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "85f208d703094b943c6852f67a37e3e893abb943",
+        "lite_path": "src/core/application/boundary/adapter_readiness_inventory.py",
+        "lite_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+        "lite_line": 762,
+        "comparison": "changed_declaration",
+        "authority": "M01",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/af35_s2_relational_residue_gate.py#AF35S2RelationalResidueReport.as_gate_report": {
+        "role": "imports_and_package_layout",
+        "git_blob": "8f71c48ad0754d54001a77eb4d50a52f90e90e2e",
+        "lite_path": "src/core/application/boundary/af35_s2_relational_residue_gate.py",
+        "lite_blob": "a42f5dddf703182a93ff181a6b0c23ca142730f5",
+        "lite_line": 113,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/af35_s2_relational_residue_gate.py#run_af35_s2_relational_residue_gate": {
+        "role": "imports_and_package_layout",
+        "git_blob": "8f71c48ad0754d54001a77eb4d50a52f90e90e2e",
+        "lite_path": "src/core/application/boundary/af35_s2_relational_residue_gate.py",
+        "lite_blob": "a42f5dddf703182a93ff181a6b0c23ca142730f5",
+        "lite_line": 308,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/af35_s3_rest_residual_manifest.py#AF35S3RestResidualReport.as_gate_report": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "e1282e9923790f608598831d8cca1d2c1ee03e34",
+        "lite_path": "src/core/application/boundary/af35_s3_rest_residual_manifest.py",
+        "lite_blob": "cf98640a5235861975018f17338882d679557890",
+        "lite_line": 237,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/af35_s3_rest_residual_manifest.py#run_af35_s3_rest_residual_gate": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "e1282e9923790f608598831d8cca1d2c1ee03e34",
+        "lite_path": "src/core/application/boundary/af35_s3_rest_residual_manifest.py",
+        "lite_blob": "cf98640a5235861975018f17338882d679557890",
+        "lite_line": 498,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/af35_s5_relational_final_gate.py#AF35S5RelationalFinalReport.as_gate_report": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "4c93f47d6add576e7586d17907567436c1043406",
+        "lite_path": "src/core/application/boundary/af35_s5_relational_final_gate.py",
+        "lite_blob": "127b780589615d9a9080be2a35f5c5cf4175103c",
+        "lite_line": 219,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/af35_s5_relational_final_gate.py#run_af35_s5_relational_final_gate": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "4c93f47d6add576e7586d17907567436c1043406",
+        "lite_path": "src/core/application/boundary/af35_s5_relational_final_gate.py",
+        "lite_blob": "127b780589615d9a9080be2a35f5c5cf4175103c",
+        "lite_line": 759,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/agent_secret_surface_gate.py#AgentSecretSurfaceGateReport.as_dict": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "792294f730b985833b57d2a5f061e891fe7c42bc",
+        "lite_path": "src/core/application/boundary/agent_secret_surface_gate.py",
+        "lite_blob": "792294f730b985833b57d2a5f061e891fe7c42bc",
+        "lite_line": 40,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/agent_secret_surface_gate.py#run_agent_secret_surface_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "792294f730b985833b57d2a5f061e891fe7c42bc",
+        "lite_path": "src/core/application/boundary/agent_secret_surface_gate.py",
+        "lite_blob": "792294f730b985833b57d2a5f061e891fe7c42bc",
+        "lite_line": 201,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/capstone_conformance.py#_gate_report_ok": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "486daf615418ee77d1f8ec324f1e9433d71f446b",
+        "lite_path": "src/core/application/boundary/capstone_conformance.py",
+        "lite_blob": "8e70d0f9a0d9a0d02210c558f896e5354da3ec20",
+        "lite_line": 559,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/capstone_conformance.py#audit_capstone_integration_gates": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "486daf615418ee77d1f8ec324f1e9433d71f446b",
+        "lite_path": "src/core/application/boundary/capstone_conformance.py",
+        "lite_blob": "8e70d0f9a0d9a0d02210c558f896e5354da3ec20",
+        "lite_line": 401,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/community_boundary_evidence.py#CommunityBoundaryEvidenceGate.run": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "2e4d70b0ed786c03b919c20d9d95df704fe0577f",
+        "lite_path": "src/core/application/boundary/community_boundary_evidence.py",
+        "lite_blob": "573420433fa9314c6852b6555293ad2b1f12fd14",
+        "lite_line": 263,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/community_smoke.py#CommunityRebuildReinstallSmokeGate._fail": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_path": "src/core/application/boundary/community_smoke.py",
+        "lite_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_line": 713,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/community_smoke.py#CommunityRebuildReinstallSmokeGate.run": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_path": "src/core/application/boundary/community_smoke.py",
+        "lite_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_line": 626,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/community_smoke.py#CommunityRebuildReinstallSmokeGate.run_evidence": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_path": "src/core/application/boundary/community_smoke.py",
+        "lite_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_line": 324,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/community_smoke.py#CoreSmokeInstallGate._fail": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_path": "src/core/application/boundary/community_smoke.py",
+        "lite_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_line": 190,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/community_smoke.py#CoreSmokeInstallGate.run": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_path": "src/core/application/boundary/community_smoke.py",
+        "lite_blob": "076e3b07d864a08af8d1903ec8711d85fe172dba",
+        "lite_line": 136,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._call_name": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+        "lite_path": "src/core/application/boundary/composition_gate.py",
+        "lite_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+        "lite_line": 248,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._classify": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+        "lite_path": "src/core/application/boundary/composition_gate.py",
+        "lite_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+        "lite_line": 266,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._raw": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+        "lite_path": "src/core/application/boundary/composition_gate.py",
+        "lite_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+        "lite_line": 256,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._register_before_remove_findings": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+        "lite_path": "src/core/application/boundary/composition_gate.py",
+        "lite_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+        "lite_line": 307,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._resolve_baseline": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+        "lite_path": "src/core/application/boundary/composition_gate.py",
+        "lite_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+        "lite_line": 198,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._scan": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+        "lite_path": "src/core/application/boundary/composition_gate.py",
+        "lite_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+        "lite_line": 218,
+        "comparison": "changed_declaration",
+        "authority": "M01",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._scan_tree": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+        "lite_path": "src/core/application/boundary/composition_gate.py",
+        "lite_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+        "lite_line": 233,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate.run": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+        "lite_path": "src/core/application/boundary/composition_gate.py",
+        "lite_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+        "lite_line": 148,
+        "comparison": "changed_declaration",
+        "authority": "M01",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py#CommunitySettingsParityReport.as_gate_report": {
+        "role": "imports_and_package_layout",
+        "git_blob": "7ad120bbd32bf09252f6c4a5ab3d49b5363fe1fd",
+        "lite_path": "src/core/application/boundary/core_settings_defaults_gate.py",
+        "lite_blob": "64f58f3fc012a1f984442b65a514266d7db60215",
+        "lite_line": 511,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py#CoreSettingsDefaultsReport.as_gate_report": {
+        "role": "imports_and_package_layout",
+        "git_blob": "7ad120bbd32bf09252f6c4a5ab3d49b5363fe1fd",
+        "lite_path": "src/core/application/boundary/core_settings_defaults_gate.py",
+        "lite_blob": "64f58f3fc012a1f984442b65a514266d7db60215",
+        "lite_line": 466,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py#run_core_settings_defaults_gate": {
+        "role": "imports_and_package_layout",
+        "git_blob": "7ad120bbd32bf09252f6c4a5ab3d49b5363fe1fd",
+        "lite_path": "src/core/application/boundary/core_settings_defaults_gate.py",
+        "lite_blob": "64f58f3fc012a1f984442b65a514266d7db60215",
+        "lite_line": 962,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py#run_public_config_stability_gate": {
+        "role": "imports_and_package_layout",
+        "git_blob": "7ad120bbd32bf09252f6c4a5ab3d49b5363fe1fd",
+        "lite_path": "src/core/application/boundary/core_settings_defaults_gate.py",
+        "lite_blob": "64f58f3fc012a1f984442b65a514266d7db60215",
+        "lite_line": 989,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/core_test_suite_import_gate.py#CoreTestCommunityImportReport.as_gate_report": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1e38b853808409b065f43d9557306e8503b5fbdf",
+        "lite_path": "src/core/application/boundary/core_test_suite_import_gate.py",
+        "lite_blob": "b93b4c45ee9e751487dba9511d3d0c2241b4c399",
+        "lite_line": 561,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/core_test_suite_import_gate.py#run_core_test_community_import_gate": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1e38b853808409b065f43d9557306e8503b5fbdf",
+        "lite_path": "src/core/application/boundary/core_test_suite_import_gate.py",
+        "lite_blob": "b93b4c45ee9e751487dba9511d3d0c2241b4c399",
+        "lite_line": 730,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/final_clean_core_orchestrator.py#map_readiness": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "ff5f77d2870752e0cc48d07db3f961b85d4801ca",
+        "lite_path": "src/core/application/boundary/final_clean_core_orchestrator.py",
+        "lite_blob": "e0deaaad5d35d72f124313ad7dbfa32e67e43c9b",
+        "lite_line": 179,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/final_clean_core_runner.py#RunnerGateResult.as_dict": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "0fd79b5060f66e1032f1c76c8b1d7b3a8abf9cae",
+        "lite_path": "src/core/application/boundary/final_clean_core_runner.py",
+        "lite_blob": "4e8bf52fdfc0051cdcc8a309b746f285475d1be2",
+        "lite_line": 128,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/final_clean_core_runner.py#RunnerGateResult.is_blocking": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "0fd79b5060f66e1032f1c76c8b1d7b3a8abf9cae",
+        "lite_path": "src/core/application/boundary/final_clean_core_runner.py",
+        "lite_blob": "4e8bf52fdfc0051cdcc8a309b746f285475d1be2",
+        "lite_line": 108,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/final_clean_core_runner.py#RunnerGateResult.sort_key": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "0fd79b5060f66e1032f1c76c8b1d7b3a8abf9cae",
+        "lite_path": "src/core/application/boundary/final_clean_core_runner.py",
+        "lite_blob": "4e8bf52fdfc0051cdcc8a309b746f285475d1be2",
+        "lite_line": 111,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/final_clean_core_runner.py#_resolve_gate": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "0fd79b5060f66e1032f1c76c8b1d7b3a8abf9cae",
+        "lite_path": "src/core/application/boundary/final_clean_core_runner.py",
+        "lite_blob": "4e8bf52fdfc0051cdcc8a309b746f285475d1be2",
+        "lite_line": 225,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#DependencyAuditGate._dependency_names": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 878,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#DependencyAuditGate.run": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 803,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate.__init__": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 159,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._baseline_key": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 473,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._bootstrap_downgrade": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 365,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._check_module": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 347,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._forbidden_core_edition_import_from": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 312,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._is_forbidden_core_edition_import": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 305,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._is_type_checking_test": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 340,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._scan_file": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 236,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._type_checking_import_nodes": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 328,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._violation": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 432,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._violation_category": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 477,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._violation_dict": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 451,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate.run": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 162,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportSideEffectSmokeGate._probe": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 982,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportSideEffectSmokeGate.run": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 919,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate._count_loc": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 734,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate._parse_record": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 751,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate._unexpected_runtime_files": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 761,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate.run": {
+        "role": "imports_and_package_layout",
+        "git_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+        "lite_path": "src/core/application/boundary/gates.py",
+        "lite_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+        "lite_line": 516,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py#GlobalDiscoveryConsumerGate.run": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "e78e232c77cffc9c0b41587ab52f91de65e26e27",
+        "lite_path": "src/core/application/boundary/global_discovery_consumer_gate.py",
+        "lite_blob": "254aff83d3ac91bb2e6aa44ed64e589282720b74",
+        "lite_line": 50,
+        "comparison": "changed_declaration",
+        "authority": "M01",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._record_identifier_fragment": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "9f3f8369968582ea1a9ed46302cc6918d876a38a",
+        "lite_path": "src/core/application/boundary/graph_runtime_surface_gate.py",
+        "lite_blob": "f202d63bba5ece9dcd7af8be22bcfa86c03f1ac1",
+        "lite_line": 259,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._rel": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "9f3f8369968582ea1a9ed46302cc6918d876a38a",
+        "lite_path": "src/core/application/boundary/graph_runtime_surface_gate.py",
+        "lite_blob": "f202d63bba5ece9dcd7af8be22bcfa86c03f1ac1",
+        "lite_line": null,
+        "comparison": "missing_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-source-preservation-verification.json"
+        ],
+        "replacement": {
+          "symbol": "GraphRuntimeSurfaceGate._scan_targets",
+          "line": 275
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._scan_file": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "9f3f8369968582ea1a9ed46302cc6918d876a38a",
+        "lite_path": "src/core/application/boundary/graph_runtime_surface_gate.py",
+        "lite_blob": "f202d63bba5ece9dcd7af8be22bcfa86c03f1ac1",
+        "lite_line": 180,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-source-preservation-verification.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._scan_targets": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "9f3f8369968582ea1a9ed46302cc6918d876a38a",
+        "lite_path": "src/core/application/boundary/graph_runtime_surface_gate.py",
+        "lite_blob": "f202d63bba5ece9dcd7af8be22bcfa86c03f1ac1",
+        "lite_line": 275,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-source-preservation-verification.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._source_root": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "9f3f8369968582ea1a9ed46302cc6918d876a38a",
+        "lite_path": "src/core/application/boundary/graph_runtime_surface_gate.py",
+        "lite_blob": "f202d63bba5ece9dcd7af8be22bcfa86c03f1ac1",
+        "lite_line": null,
+        "comparison": "missing_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-source-preservation-verification.json"
+        ],
+        "replacement": {
+          "symbol": "GraphRuntimeSurfaceGate._core_root",
+          "line": 266
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate.run": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "9f3f8369968582ea1a9ed46302cc6918d876a38a",
+        "lite_path": "src/core/application/boundary/graph_runtime_surface_gate.py",
+        "lite_blob": "f202d63bba5ece9dcd7af8be22bcfa86c03f1ac1",
+        "lite_line": 125,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-source-preservation-verification.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate.run": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "9ff7b4d8d2e4b864936529e9897e2b068bfbd89e",
+        "lite_path": "src/core/application/boundary/lifecycle_fallback_gate.py",
+        "lite_blob": "bc1618eaefb78374d60d5d8537e325ee8b031c36",
+        "lite_line": 54,
+        "comparison": "changed_declaration",
+        "authority": "M01",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py#run_mcp_credential_usage_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "4b96c885930ce0db04d7b9a883064aa514c17fcb",
+        "lite_path": "src/core/application/boundary/mcp_credential_usage_gate.py",
+        "lite_blob": "7787736667394558311379dabfc47fd799516695",
+        "lite_line": 146,
+        "comparison": "changed_declaration",
+        "authority": "M01/K17",
+        "prior_evidence": [
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-retained-pytest-execution.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py#McpRuntimeOwnershipReport.to_gate_report": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "bd65e9a5c3f990f6e9c2701f9ce41cca9f806ad2",
+        "lite_path": "src/core/application/boundary/mcp_runtime_ownership_gate.py",
+        "lite_blob": "684c20e32d47c851c49cc32af8bcc46196301189",
+        "lite_line": 75,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py#run_mcp_runtime_ownership_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "bd65e9a5c3f990f6e9c2701f9ce41cca9f806ad2",
+        "lite_path": "src/core/application/boundary/mcp_runtime_ownership_gate.py",
+        "lite_blob": "684c20e32d47c851c49cc32af8bcc46196301189",
+        "lite_line": 277,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/packaging_ownership_gate.py#PackagingOwnershipGate.run": {
+        "role": "imports_and_package_layout",
+        "git_blob": "a00b826766e7ec1692f9cab26b00123c44fb691d",
+        "lite_path": "src/core/application/boundary/packaging_ownership_gate.py",
+        "lite_blob": "a00b826766e7ec1692f9cab26b00123c44fb691d",
+        "lite_line": 280,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/packaging_ownership_gate.py#PackagingOwnershipReport.to_gate_report": {
+        "role": "imports_and_package_layout",
+        "git_blob": "a00b826766e7ec1692f9cab26b00123c44fb691d",
+        "lite_path": "src/core/application/boundary/packaging_ownership_gate.py",
+        "lite_blob": "a00b826766e7ec1692f9cab26b00123c44fb691d",
+        "lite_line": 167,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/packaging_ownership_gate.py#run_packaging_ownership_gate": {
+        "role": "imports_and_package_layout",
+        "git_blob": "a00b826766e7ec1692f9cab26b00123c44fb691d",
+        "lite_path": "src/core/application/boundary/packaging_ownership_gate.py",
+        "lite_blob": "a00b826766e7ec1692f9cab26b00123c44fb691d",
+        "lite_line": 355,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py#PersistenceEditionNeutralityGate.run": {
+        "role": "imports_and_package_layout",
+        "git_blob": "18aa44dc7db6b1fb6391b63acefd6034d8f26814",
+        "lite_path": "src/core/application/boundary/persistence_edition_gate.py",
+        "lite_blob": "5bd912e8c947871aa18c30b95940344cd704df34",
+        "lite_line": 34,
+        "comparison": "changed_declaration",
+        "authority": "M01",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/port_conformance.py#PortConformanceGate.run": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "940f7269e2ca20782148d9c22200b6a91cff7d5f",
+        "lite_path": "src/core/application/boundary/port_conformance.py",
+        "lite_blob": "d783427fb5455eb84426d117c7c1f6767070a12a",
+        "lite_line": 79,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/provider_backstop_matrix.py#ProviderBackstopAuditReport.as_gate_report": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "aa2aa52c4db44cfeb8e0908aa4fab10f38464b32",
+        "lite_path": "src/core/application/boundary/provider_backstop_matrix.py",
+        "lite_blob": "7c31a744aa531150b7ea9f3b743541cf6dfa3e98",
+        "lite_line": 149,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/provider_backstop_matrix.py#run_provider_backstop_gate": {
+        "role": "adapter_composition_and_conformance",
+        "git_blob": "aa2aa52c4db44cfeb8e0908aa4fab10f38464b32",
+        "lite_path": "src/core/application/boundary/provider_backstop_matrix.py",
+        "lite_blob": "7c31a744aa531150b7ea9f3b743541cf6dfa3e98",
+        "lite_line": 380,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/query_scope_gate.py#run_query_scope_policy_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "2bdd984f3fa876d690784e2f87ab2a69135ae975",
+        "lite_path": "src/core/application/boundary/query_scope_gate.py",
+        "lite_blob": "2bdd984f3fa876d690784e2f87ab2a69135ae975",
+        "lite_line": 98,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/readiness_aggregator.py#ReadinessAggregateReport.as_dict": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "fff342178d3068546d2c91bca798a8d16fb2c148",
+        "lite_path": "src/core/application/boundary/readiness_aggregator.py",
+        "lite_blob": "b68dbf267cce9b6245e8bfbe7c06382cc715ad42",
+        "lite_line": 129,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/readiness_aggregator.py#ReadinessAggregateReport.row_for": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "fff342178d3068546d2c91bca798a8d16fb2c148",
+        "lite_path": "src/core/application/boundary/readiness_aggregator.py",
+        "lite_blob": "b68dbf267cce9b6245e8bfbe7c06382cc715ad42",
+        "lite_line": 123,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/readiness_aggregator.py#ReadinessAggregateReport.status_counts": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "fff342178d3068546d2c91bca798a8d16fb2c148",
+        "lite_path": "src/core/application/boundary/readiness_aggregator.py",
+        "lite_blob": "b68dbf267cce9b6245e8bfbe7c06382cc715ad42",
+        "lite_line": 117,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/readiness_aggregator.py#ReadinessAggregateRow.as_dict": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "fff342178d3068546d2c91bca798a8d16fb2c148",
+        "lite_path": "src/core/application/boundary/readiness_aggregator.py",
+        "lite_blob": "b68dbf267cce9b6245e8bfbe7c06382cc715ad42",
+        "lite_line": 87,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/readiness_aggregator.py#ReadinessAggregator.aggregate": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "fff342178d3068546d2c91bca798a8d16fb2c148",
+        "lite_path": "src/core/application/boundary/readiness_aggregator.py",
+        "lite_blob": "b68dbf267cce9b6245e8bfbe7c06382cc715ad42",
+        "lite_line": 248,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/readiness_aggregator.py#aggregate_adapter_readiness": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "fff342178d3068546d2c91bca798a8d16fb2c148",
+        "lite_path": "src/core/application/boundary/readiness_aggregator.py",
+        "lite_blob": "b68dbf267cce9b6245e8bfbe7c06382cc715ad42",
+        "lite_line": 211,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/rebuild_audit_storage_gate.py#run_rebuild_audit_storage_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "f1fcc4aa30900ebec25f52698da5f4d64b144134",
+        "lite_path": "src/core/application/boundary/rebuild_audit_storage_gate.py",
+        "lite_blob": "4aa8df475ae38c9ffd96b431323836852f0c791a",
+        "lite_line": 531,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/relational_adapter_import_gate.py#run_relational_adapter_import_gate": {
+        "role": "imports_and_package_layout",
+        "git_blob": "bda170d2dda74ff948d7b08eb610c3b69fe86975",
+        "lite_path": "src/core/application/boundary/relational_adapter_import_gate.py",
+        "lite_blob": "5324e88b34561bd857cd3dfe18eb10b42547044a",
+        "lite_line": 241,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/relational_residue_gate.py#RelationalResidueReport.as_gate_report": {
+        "role": "imports_and_package_layout",
+        "git_blob": "72dd3925ec26d116357058603a1d6279d75892c7",
+        "lite_path": "src/core/application/boundary/relational_residue_gate.py",
+        "lite_blob": "3402802f998ecb0a5c56946f3286c1f5a66bf209",
+        "lite_line": 70,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/relational_residue_gate.py#run_relational_residue_gate": {
+        "role": "imports_and_package_layout",
+        "git_blob": "72dd3925ec26d116357058603a1d6279d75892c7",
+        "lite_path": "src/core/application/boundary/relational_residue_gate.py",
+        "lite_blob": "3402802f998ecb0a5c56946f3286c1f5a66bf209",
+        "lite_line": 327,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/report.py#GateException.as_dict": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "2bb236caa7f3f970ff1d8ef6be03f8cd6a878ae7",
+        "lite_path": "src/core/application/boundary/report.py",
+        "lite_blob": "2bb236caa7f3f970ff1d8ef6be03f8cd6a878ae7",
+        "lite_line": 53,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/report.py#GateException.is_expired": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "2bb236caa7f3f970ff1d8ef6be03f8cd6a878ae7",
+        "lite_path": "src/core/application/boundary/report.py",
+        "lite_blob": "2bb236caa7f3f970ff1d8ef6be03f8cd6a878ae7",
+        "lite_line": 43,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/report.py#GateReport.as_dict": {
+        "role": "audit_reporting_and_execution",
+        "git_blob": "2bb236caa7f3f970ff1d8ef6be03f8cd6a878ae7",
+        "lite_path": "src/core/application/boundary/report.py",
+        "lite_blob": "2bb236caa7f3f970ff1d8ef6be03f8cd6a878ae7",
+        "lite_line": 79,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py#RuntimeWorkerBoundaryGate.run": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "0d7c871d948b6cfee5f647543c7183905d85ac6c",
+        "lite_path": "src/core/application/boundary/runtime_worker_gate.py",
+        "lite_blob": "a61d66e85b2a0853f55ae7e2f463c7888ad5d193",
+        "lite_line": 75,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-community-sharded-qualification.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py#SchedulerControlSymbolGate.run": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "d210a666536fc740a1a0314319f9b7587644e51a",
+        "lite_path": "src/core/application/boundary/scheduler_control_symbol_gate.py",
+        "lite_blob": "258d69b15d387780055ff96bf744db4f2b03c2bc",
+        "lite_line": 53,
+        "comparison": "changed_declaration",
+        "authority": "M01",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/singleton_gate.py#AntiSingletonGate.run": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "10e668be76b131b1f218948938f005dcfe19917e",
+        "lite_path": "src/core/application/boundary/singleton_gate.py",
+        "lite_blob": "2bd6dd5431b0db3aa9dc0e723d5b7f5f555766dd",
+        "lite_line": 312,
+        "comparison": "changed_declaration",
+        "authority": "M01/R07",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py#SourceReadConsumerGate.run": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "01b860df952fe82de62f29b56b4bda44470751dc",
+        "lite_path": "src/core/application/boundary/source_read_consumer_gate.py",
+        "lite_blob": "392deef297908788e887f5791d3bbaf6f15b8b90",
+        "lite_line": 70,
+        "comparison": "changed_declaration",
+        "authority": "M01",
+        "prior_evidence": [
+          "inventory/r5-boundary-declaration-review.json",
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py#StorageBypassGateReport.as_dict": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "6a46e44aef1486a04da05c489b9c37ec1ce2fee4",
+        "lite_path": "src/core/application/boundary/storage_bypass_gate.py",
+        "lite_blob": "96a1e26416cee5d5f43a6c66b192e046f3976401",
+        "lite_line": 401,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py#run_storage_bypass_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "6a46e44aef1486a04da05c489b9c37ec1ce2fee4",
+        "lite_path": "src/core/application/boundary/storage_bypass_gate.py",
+        "lite_blob": "96a1e26416cee5d5f43a6c66b192e046f3976401",
+        "lite_line": 433,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/telemetry_edition_gate.py#run_telemetry_edition_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "7a3df38e0453dbf24a01aa110ee4d6a22a2a7d17",
+        "lite_path": "src/core/application/boundary/telemetry_edition_gate.py",
+        "lite_blob": "7a3df38e0453dbf24a01aa110ee4d6a22a2a7d17",
+        "lite_line": 68,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/telemetry_import_gate.py#run_telemetry_import_gate": {
+        "role": "imports_and_package_layout",
+        "git_blob": "cf8ffe55c83218252e717f54c5645ce66fed3137",
+        "lite_path": "src/core/application/boundary/telemetry_import_gate.py",
+        "lite_blob": "445a117ee97d7e7026728e410345958d7bbc0500",
+        "lite_line": 133,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/telemetry_product_ownership_gate.py#run_telemetry_product_ownership_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "ac52ba60dcd5f92cc2624fa769c0bc1b3b29a4cc",
+        "lite_path": "src/core/application/boundary/telemetry_product_ownership_gate.py",
+        "lite_blob": "f75d0d987871f23e0b7bdb48ca5c52a9d4041f78",
+        "lite_line": 132,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/telemetry_sender_ownership_gate.py#run_telemetry_sender_ownership_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "271c935f42f19e9c04a6f5680981228b2f0f5fd0",
+        "lite_path": "src/core/application/boundary/telemetry_sender_ownership_gate.py",
+        "lite_blob": "95af872db63a90dab50eaf1b881e60307e6ca701",
+        "lite_line": 152,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/telemetry_store_ownership_gate.py#run_telemetry_store_ownership_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "95c0429c739ce9ccbeb9e0d1694411f62c1df1a5",
+        "lite_path": "src/core/application/boundary/telemetry_store_ownership_gate.py",
+        "lite_blob": "549ea5042e7fb3794f635de10184253f2cff8217",
+        "lite_line": 134,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/transport_session_factory_gate.py#run_transport_session_factory_gate": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "104c7df2b8b19f26af228dbac9f8da048cbb8202",
+        "lite_path": "src/core/application/boundary/transport_session_factory_gate.py",
+        "lite_blob": "f183ec9517519c2b9b1b6880c160d0ab1c4cb18a",
+        "lite_line": 226,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/boundary/uow_session_gate.py#UowSessionBoundaryGate.run": {
+        "role": "runtime_ownership_and_isolation",
+        "git_blob": "42939827b4f7e7ff626f7e0d134e6ac9d0ba759f",
+        "lite_path": "src/core/application/boundary/uow_session_gate.py",
+        "lite_blob": "3f873311ba05b1b786ec96531953f4d4e8b2c7ff",
+        "lite_line": 133,
+        "comparison": "changed_declaration",
+        "authority": "M01/K17",
+        "prior_evidence": [
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-retained-pytest-execution.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreAnalyticsOperations.canonical_policy_resource_readiness": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 375,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/application_services.py",
+          "symbol": "AnalyticsOperations.canonical_policy_resource_readiness",
+          "line": 513,
+          "git_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreAnalyticsOperations.canonical_spec_readiness": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 359,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/application_services.py",
+          "symbol": "AnalyticsOperations.canonical_spec_readiness",
+          "line": 506,
+          "git_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreAnalyticsOperations.validations": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 485,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/application_services.py",
+          "symbol": "AnalyticsOperations.validations",
+          "line": 547,
+          "git_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.delivery_readiness": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 749,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/application_services.py",
+          "symbol": "ApplicationServiceCatalog.delivery_readiness",
+          "line": 149,
+          "git_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.delivery_readiness_lifecycle": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 741,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/application_services.py",
+          "symbol": "ApplicationServiceCatalog.delivery_readiness_lifecycle",
+          "line": 146,
+          "git_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.mockup_design_gate": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 834,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/application_services.py",
+          "symbol": "ApplicationServiceCatalog.mockup_design_gate",
+          "line": 185,
+          "git_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.propagate_effective_resources_to_spec": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 1130,
+        "comparison": "changed_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/application_services.py",
+          "symbol": "ApplicationServiceCatalog.propagate_effective_resources_to_spec",
+          "line": 296,
+          "git_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb"
+        },
+        "authority": "M02/M11/K09/A1-08",
+        "prior_evidence": [
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-resource-declaration-review.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.resource_gate": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 929,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/application_services.py",
+          "symbol": "ApplicationServiceCatalog.resource_gate",
+          "line": 215,
+          "git_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.update_resource_gate_board_settings": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 1252,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/application_services.py",
+          "symbol": "ApplicationServiceCatalog.update_resource_gate_board_settings",
+          "line": 352,
+          "git_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreKnowledgePropagationOperations.result_from_receipt": {
+        "role": "application_service_catalog",
+        "git_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+        "lite_path": "src/core/application/service_catalog.py",
+        "lite_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+        "lite_line": 604,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/providers/testing/memory_graph_store.py#InMemoryGraphStore.increment_attestation": {
+        "role": "graph_test_double",
+        "git_blob": "bd5caab32925a574765424426e38ea423b607f4d",
+        "lite_path": "src/core/kg/providers/testing/memory_graph_store.py",
+        "lite_blob": "70510ca774c7cdfe4a2c97b00260ba6320d125d1",
+        "lite_line": 179,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/providers/testing/memory_graph_store.py#InMemoryGraphTransaction.projection_commit_receipt": {
+        "role": "graph_test_double",
+        "git_blob": "bd5caab32925a574765424426e38ea423b607f4d",
+        "lite_path": "src/core/kg/providers/testing/memory_graph_store.py",
+        "lite_blob": "70510ca774c7cdfe4a2c97b00260ba6320d125d1",
+        "lite_line": 1728,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/providers/testing/memory_graph_store.py#_InMemoryGraphTransactionScope.increment_attestation": {
+        "role": "graph_test_double",
+        "git_blob": "bd5caab32925a574765424426e38ea423b607f4d",
+        "lite_path": "src/core/kg/providers/testing/memory_graph_store.py",
+        "lite_blob": "70510ca774c7cdfe4a2c97b00260ba6320d125d1",
+        "lite_line": 1686,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakeAgentAuthenticationGateway.__init__": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 310,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakeAgentAuthenticationGateway.agent_has_board_access": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 333,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "AgentAuthenticationGateway.agent_has_board_access",
+          "line": 139,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakeAgentAuthenticationGateway.authenticate_agent_by_api_key": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 313,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "AgentAuthenticationGateway.authenticate_agent_by_api_key",
+          "line": 133,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakeAgentAuthenticationGateway.list_accessible_board_ids_for_agent": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 329,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "AgentAuthenticationGateway.list_accessible_board_ids_for_agent",
+          "line": 137,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakeAgentAuthenticationGateway.resolve_agent_permission_context": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 339,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "AgentAuthenticationGateway.resolve_agent_permission_context",
+          "line": 141,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.__init__": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 105,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.clone_preset": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 202,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.clone_preset",
+          "line": 105,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.create_preset": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 174,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.create_preset",
+          "line": 95,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.delete_preset": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 297,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.delete_preset",
+          "line": 126,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.get_effective_permissions": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 108,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.get_effective_permissions",
+          "line": 87,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.get_preset": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 170,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.get_preset",
+          "line": 93,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.list_presets": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 149,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.list_presets",
+          "line": 91,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      },
+      "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.update_preset": {
+        "role": "relational_test_double",
+        "git_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+        "lite_path": "src/core/testing/fake_saas_relational.py",
+        "lite_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+        "lite_line": 252,
+        "comparison": "unchanged_declaration",
+        "baseline_port": {
+          "path": "src/okto_pulse/core/ports/relational_application.py",
+          "symbol": "PermissionPresetGateway.update_preset",
+          "line": 115,
+          "git_blob": "8748d36698904b889363d7695a1a520e31afd499"
+        }
+      }
+    }
+  },
+  "distribution_metadata": {
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "tests": {
+    "core": {
+      "counts": {
+        "upstream.core.tests.test_af20_import_boundary_governance": 6,
+        "upstream.core.tests.test_boundary_audit_12": 55,
+        "upstream.core.tests.test_fcc07b_readiness_aggregator": 23,
+        "upstream.core.tests.test_r05a_adapter_readiness_inventory": 11,
+        "upstream.core.tests.test_r15a_boundary_evidence": 6
+      },
+      "log": {
+        "path": "inventory/evidence/gate-reviews/governance/core-pytest.log",
+        "sha256": "143e442f15a2837eeb8246d9635f0cfe7bf94df99d4f3746230e17e721705f20"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/governance/core-junit.xml",
+        "sha256": "5855d3a54f94a203a974b62c144b113c7e9559d5f2da3ea0642e3ab8ba763019"
+      },
+      "terminal": {
+        "path": "inventory/evidence/gate-reviews/governance/core-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/governance/core-selection.json",
+        "sha256": "78ff688efef63df20f7b2f589b3cfc6a3e7812be08674c4e5348ffbcae7e6ce7"
+      }
+    },
+    "community": {
+      "counts": {
+        "tests.test_af21_core_import_boundary": 23,
+        "tests.test_c3_adapter_contract": 9,
+        "tests.test_r05b_community_adapters": 13
+      },
+      "log": {
+        "path": "inventory/evidence/gate-reviews/governance/community-pytest.log",
+        "sha256": "ca0fe2ca81b92dda31afad0b23ec60744f1abe0d3b7701f3fc90d8ca007141b1"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/governance/community-junit.xml",
+        "sha256": "91b5d8c6ddaef7265cb27397c6facc4fe081db848b824ac033e6092f04ff2fdd"
+      },
+      "terminal": {
+        "path": "inventory/evidence/gate-reviews/governance/community-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/governance/community-selection.json",
+        "sha256": "fa4a1f29b0e4f352db54e81bf014286307813abf023800270f989f35d0707f27"
+      }
+    },
+    "graph": {
+      "counts": {
+        "upstream.core.tests.test_af17_graph_runtime_store": 7
+      },
+      "log": {
+        "path": "inventory/evidence/gate-reviews/governance/graph-pytest.log",
+        "sha256": "5afcf585b7b26188740106979b3d0b36006fc410cd0891105100934f6848322d"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/governance/graph-junit.xml",
+        "sha256": "6f063a2b6e3e856433b90c50312609cbccac1ebd1099cb1dfc9b7d32d009861f"
+      },
+      "terminal": {
+        "path": "inventory/evidence/gate-reviews/governance/graph-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/governance/graph-selection.json",
+        "sha256": "7c319f2d2a5b51a7ea6e8551a24dab93223bc4fbfef9518e9f0e95d206d6094c"
+      }
+    }
+  },
+  "test_replay": {
+    "review": "governance",
+    "runner": "scripts/replay_lite_gate_reviews.py",
+    "installation": {
+      "path": "inventory/evidence/gate-reviews/installation.json",
+      "sha256": "17137faf13c58393e27b437d3b1781ae211bb602aa3ab112fd64a94b5a59489e"
+    }
+  }
+}

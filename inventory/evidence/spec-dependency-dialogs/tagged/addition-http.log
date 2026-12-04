@@ -1,0 +1,2 @@
+POST /api/v1/boards/ef46b6a2-5c4a-4270-bbf6-15659590353e/specs/d02821a3-283e-421b-b646-fee17708a150/dependencies HTTP/1.1" 201 Created
+POST /api/v1/boards/ef46b6a2-5c4a-4270-bbf6-15659590353e/specs/5ae9c300-a726-4319-a4b9-81891ca25cc7/dependencies HTTP/1.1" 201 Created

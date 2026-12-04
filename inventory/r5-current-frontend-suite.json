@@ -1,0 +1,298 @@
+{
+  "frontend_checkout_at_launch": "96f18466",
+  "wheel_source_commit": "ee0c7774c065659d5976712d139b74289ddf3821",
+  "wheel_sha256": "d4fe052664479ada1fabf61d4a962fa8203e2d7203d975d9f28bb3913653672c",
+  "source_scope": "The committed frontend source and bundled frontend assets were identical across these revisions.",
+  "frontend_contract_sha256": "6e48031ecad5c363b1adc3d3d445b877b26c42b77747cfa4c9b03b4f4804e0e2",
+  "node_version": "24.15.0",
+  "complete_run": {
+    "workers": 4,
+    "test_timeout_ms": 5000,
+    "files": 307,
+    "tests": 3105,
+    "results": {
+      "passed": 3100,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "4c74fe825a3872d426881990bdf028d5d4ff4e276d2a8b2f2ae948843ee75570",
+    "log_sha256": "973f4d70f6164db78169c14612e5cd1505f7ce25982ed6ed519ce9ab398f936f"
+  },
+  "timed_out_tests": [
+    {
+      "file": "src/components/kanban/__tests__/CardModal.test.tsx",
+      "test": "CardModal > clears foreign Spec context during a pending or failed card switch",
+      "seconds_until_failure": 6.7121259
+    },
+    {
+      "file": "src/components/kanban/__tests__/CardModal.test.tsx",
+      "test": "CardModal > clears foreign Spec context during a pending or failed header refresh",
+      "seconds_until_failure": 5.2664291
+    },
+    {
+      "file": "src/components/specs/__tests__/SpecModal.dependencies.test.tsx",
+      "test": "SpecModal Dependencies workspace > submits add with CAS/idempotency and requires a reason before removal",
+      "seconds_until_failure": 5.6403848
+    },
+    {
+      "file": "src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+      "test": "SpecModal validation navigation > refreshes Project Structure through the watcher without replacing its authored base",
+      "seconds_until_failure": 5.0663336
+    },
+    {
+      "file": "src/components/specs/__tests__/TextRequirementsTab.test.tsx",
+      "test": "structured FR and AC cards > distinguishes native version_conflict from a generic HTTP conflict",
+      "seconds_until_failure": 5.0579616
+    }
+  ],
+  "serial_retest": {
+    "workers": 1,
+    "test_timeout_ms": 5000,
+    "files": 4,
+    "tests": 210,
+    "results": {
+      "passed": 210,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "fc4d9cdea667ee848857b1f854753869b70cd4cb9fd33ab6bfbb077ca76a03fc",
+    "log_sha256": "1ddeabd301fcb77dc70354609ded8203de04263164c9cf3eb3a2ee7f6cbc467e"
+  },
+  "scope": "Complete Vitest selection. The serial retest passed the four initially affected files at the original timeout, and the complete rerun passed with two workers and a 15-second command-line test timeout. The complete run on the source bundled by the current wheel passed all 3,111 tests in 307 files.",
+  "complete_rerun": {
+    "workers": 2,
+    "test_timeout_ms": 15000,
+    "files": 307,
+    "tests": 3105,
+    "results": {
+      "passed": 3105,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "6db170231c59e9bab952bc0e1f3e07376282f9adcf8649c386f4d5026c844c5a",
+    "log_sha256": "49aea16502af38100389415dae77fbb43ad696427dc23d1f3c89f4c32767b7d9"
+  },
+  "current_run": {
+    "frontend_source_commit": "647bb1f6a38ce92a7d892ff504fa1961a2981f13",
+    "wheel_source_commit": "647bb1f6a38ce92a7d892ff504fa1961a2981f13",
+    "wheel": {
+      "path": "D:/tmp/r5q/about-scroll-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f8d57b5c760320c4f63b4ebb156bd09c8503437821619b88ad21406985a59d10"
+    },
+    "node_version": "24.15.0",
+    "vitest_version": "4.1.4",
+    "workers": 2,
+    "test_timeout_ms": 15000,
+    "files": 307,
+    "tests": 3111,
+    "results": {
+      "passed": 3111,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exit_code": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/about-scroll-frontend-full/junit.xml",
+      "sha256": "fd35ddcea7509540a5395e77c7db891c1bbb9e38568ee2f1e0f64b2f907b794f"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/about-scroll-frontend-full/vitest.log",
+      "sha256": "723e3c7d242715b438a36e4b274dc5f185a4251b3b5265fe3fdcd2650de1b50a"
+    },
+    "wheel_revalidated_with_same_frontend": {
+      "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+      "wheel": {
+        "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
+      },
+      "identical_bundled_frontend_files": 80,
+      "comparison": {
+        "path": "D:/tmp/r5q/shard21-pkg/bundled-frontend-comparison.json",
+        "sha256": "ad20c87384d3ee9e01e7f82f2c115893719db54ad28f45bf1ac6d29d9441d5c3"
+      }
+    }
+  },
+  "board_tabs_full_run_and_kanban_reconciliation": {
+    "full_run": {
+      "files": 307,
+      "outcomes": {
+        "passed": 3111,
+        "failure": 1
+      },
+      "junit_sha256": "e3dbe8f61aa09f0030fdc3b70c690744c26eb6318405ef64fc93287d0f5646f5",
+      "frontend_source_commit": "0e172dfca7affd1d1df2165181577273d6d352d0",
+      "frontend_tree": "de463e5fed4457f629a5344a5e274d44a8b56260",
+      "workers": 2,
+      "test_timeout_ms": 15000,
+      "log_sha256": "c38a325a19a787b451cb79ff24d1b8ba904a0dc33ba98d1ca7113c2c87e150eb"
+    },
+    "failed_case": {
+      "path": "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx",
+      "name": "suspends background delivery reads while a task modal is open and resumes after closing",
+      "cause": "The assertion expected four arguments. The hook already receives a fifth boolean for modal suspension and keeps the authorization argument true."
+    },
+    "focused_before": {
+      "files": 1,
+      "outcomes": {
+        "passed": 12,
+        "failure": 1
+      },
+      "junit_sha256": "8b2d055c90442434339be1d506ac953b69a3ca91a9cf3f52aafc07a7a1c0c479"
+    },
+    "focused_after": {
+      "files": 1,
+      "outcomes": {
+        "passed": 13
+      },
+      "junit_sha256": "9c0483c784b81785e440ce5031c3810b213d94189e2b362c7cc03a97f883c23d",
+      "commit": "03e8bae788ba6dde144fcb1369187af2abdd7cc6",
+      "expected_suspension_sequence": [
+        false,
+        true,
+        false
+      ],
+      "read_authority_in_all_three_states": true
+    },
+    "runtime_behavior_reference": "inventory/r5-delivery-accessibility-verification.json"
+  },
+  "responsive_kanban_full_run": {
+    "outcomes": {
+      "passed": 3112
+    },
+    "junit_sha256": "4b21986191134d689dd43a4cf040c47696ff564b2e59586d8979c4f5c67a507b",
+    "suites": 307,
+    "frontend_source_commit": "03e8bae788ba6dde144fcb1369187af2abdd7cc6",
+    "frontend_tree": "189ccbfea83d8a599620e53812046ac6b58d9ab1",
+    "embedded_frontend_tree": "d8f83dab59830b025264fb5c4b9867e4ed13153a",
+    "workers": 2,
+    "test_timeout_ms": 15000,
+    "junit_path": "D:/tmp/r5-board-template-responsive/frontend-full-current.xml",
+    "log_path": "D:/tmp/r5-board-template-responsive/frontend-full-current.log",
+    "log_sha256": "b71c51fabc30ebd0603e003bd28ecd5e869aac08c9e445049d1974ff368942b3"
+  },
+  "analytics_date_controls_full_run_and_serial_retest": {
+    "scope": "The attached full-run and serial evidence qualify the earlier Analytics layout source.",
+    "frontend_source_commit": "ca74be55ff58eaacaecd8f651c36605f39cba010",
+    "frontend_tree": "a5814e3d844b83437bea6932bab971079244843e",
+    "embedded_frontend_tree": "1421e3648511a31ee67c9d5539e50b1abec90f9f",
+    "complete_run": {
+      "suites": 307,
+      "results": {
+        "passed": 3107,
+        "failure": 5
+      },
+      "exit_code": 1,
+      "workers": 2,
+      "global_test_timeout_ms": 15000,
+      "junit": {
+        "path": "D:/tmp/r5-analytics-date-layout/frontend-full.xml",
+        "sha256": "a0738aae3ef81f12d0ebb2a5cda0f4f8d9dad9cffe502ecaa389c6df0e7b7dbd"
+      },
+      "log": {
+        "path": "D:/tmp/r5-analytics-date-layout/frontend-full.log",
+        "sha256": "719422084e91713369d0ca3b90798305c43961cc422ab9b7d7b635ad63e2a391"
+      }
+    },
+    "timed_out": [
+      {
+        "file": "src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+        "test": "ArchitectureTab > keeps the authored draft after an external version and requires review before saving"
+      },
+      {
+        "file": "src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+        "test": "ArchitectureTab > recovers only the read after a confirmed save whose detail request fails"
+      },
+      {
+        "file": "src/components/kanban/__tests__/CardModal.test.tsx",
+        "test": "CardModal > applies the Done Spec content restriction only to bug normal work"
+      },
+      {
+        "file": "src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "test": "SpecModal validation navigation > refreshes Resources without replacing hidden drafts and saves mockups on the reviewed snapshot"
+      },
+      {
+        "file": "src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "test": "SpecModal validation navigation > refreshes real Coverage in the Spec modal and opens the shared English Help through the application Header"
+      }
+    ],
+    "serial_retest": {
+      "suites": 3,
+      "results": {
+        "passed": 5,
+        "skipped": 204
+      },
+      "exit_code": 0,
+      "workers": 1,
+      "global_test_timeout_ms": 30000,
+      "junit": {
+        "path": "D:/tmp/r5-analytics-date-layout/frontend-five-timeouts-serial.xml",
+        "sha256": "529de3474c83f631f8d16a361a3b29f2212447e82b15bc58c18f3d36a0204d66"
+      },
+      "log": {
+        "path": "D:/tmp/r5-analytics-date-layout/frontend-five-timeouts-serial.log",
+        "sha256": "e870106b12f414f6cdbfd42edf4406d3a657c95b548aeb8c2c0f4deefd83ef87"
+      }
+    }
+  },
+  "guidelines_layout_full_run": {
+    "frontend_source_commit": "456e85135b56758323afe2d8906ae72d232bb81f",
+    "frontend_tree": "87357843e763d9687263ef699766c4ab7a4d230c",
+    "embedded_frontend_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9",
+    "suites": 307,
+    "results": {
+      "passed": 3112
+    },
+    "exit_code": 0,
+    "workers": 2,
+    "global_test_timeout_ms": 15000,
+    "junit": {
+      "path": "D:/tmp/r5-guidelines-layout/frontend-full.xml",
+      "sha256": "ff40a1d5a6f178cb0b549c9d2a1d7ab34e97639e46bdf532ebdf0cb3b2a33f5b"
+    },
+    "log": {
+      "path": "D:/tmp/r5-guidelines-layout/frontend-full.log",
+      "sha256": "ef172adf0e87a921a5a07daa54f488aacd38fa186e94aad4a8d3eeb6e79e206e"
+    }
+  },
+  "mobile_knowledge_graph_full_run_and_serial_retest": {
+    "frontend_source_commit": "0d68368f27a6ed8c2a2fa4ae8c7e40d3eaac4771",
+    "frontend_tree": "faeafe2c2cae10eed6d95b3f703b007cab5eb9a9",
+    "embedded_frontend_tree": "9ef53caf34512f64e5d71619821f78da3b10454b",
+    "full_run": {
+      "suites": 307,
+      "cases": 3112,
+      "passed": 3110,
+      "timeouts": 2,
+      "timeout_ms": 15000,
+      "exit_code": 1,
+      "junit": {
+        "path": "D:/tmp/r5-mobile-knowledge-controls/frontend-full.xml",
+        "sha256": "b852770509242f4c629950b92cf3a61cbfa80949b3617925847b1e3d44d8c494"
+      },
+      "log": {
+        "path": "D:/tmp/r5-mobile-knowledge-controls/frontend-full.log",
+        "sha256": "0c1bac907701e37c7bc0e57ccc8d2ba53870fa7625a7c38cd7b5d9c44db89f01"
+      }
+    },
+    "serial_retest": {
+      "suite": "src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+      "passed": 31,
+      "exit_code": 0,
+      "workers": 1,
+      "file_parallelism": false,
+      "timeout_cases": [
+        {"case": "ArchitectureTab > keeps the authored draft after an external version and requires review before saving", "passed_in_seconds": 6.6429726},
+        {"case": "ArchitectureTab > recovers only the read after a confirmed save whose detail request fails", "passed_in_seconds": 6.459034}
+      ],
+      "junit": {
+        "path": "D:/tmp/r5-mobile-knowledge-controls/frontend-architecture-serial.xml",
+        "sha256": "a4d6812b937b2040df2fb380b93edfb5677f107b2c535b94ca3514d5b839ef1a"
+      }
+    },
+    "distinct_cases_with_a_passing_result_across_both_runs": 3112
+  }
+}

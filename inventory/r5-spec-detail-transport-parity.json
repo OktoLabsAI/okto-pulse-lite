@@ -1,0 +1,135 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A68",
+    "A72",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K12",
+    "K15",
+    "K17",
+    "A1-03"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "6ec65163004bc6ea62e2c6093c8cd312626d27ac8308183ad2bbc2862be6e314",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "core/application/use_cases/spec_crud.py",
+    "core/models/schemas.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/api/specs.py",
+    "pulse_lite/inbound/lite_mcp_read.py",
+    "pulse_lite/resources/lite/specification.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "duplicate_schema_bytes_removed": 14962,
+  "installed_specification_guide": {
+    "name": "specification",
+    "uri": "pulse-lite://guides/specification",
+    "version": 8,
+    "sha256": "e5015000aee72f8d634b6024c9a9619fae9b0a6afa7fbeec7c859a163f3f315e",
+    "content_bytes": 2321,
+    "token_budget": 2321,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_native_detail_in_preceding_wheel": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "df5157d7c41008567d468341b781273aa862447111f92e96e03494e4e07b9a67"
+    },
+    "pinned_native_spec_projection_and_snapshot_controls": {
+      "passed": 3,
+      "failed": 1,
+      "junit_sha256": "99b4c3bf4b3fad18b389f488b8d570cf59a71199e7955e0e93bdf6b5ceb7fd41"
+    },
+    "retained_native_snapshot_controls": {
+      "passed": 2,
+      "failed": 1,
+      "junit_sha256": "d0d739c31644410338a4b3280bd9ff50a113ddd8df2b336334cc6543a19dfd49"
+    },
+    "source_native_spec_detail_full_and_snapshot": {
+      "passed": 1,
+      "failed": 0,
+      "junit_sha256": "80c5072ab1ea3e2ac56d1fe562bc44ad13fd4b6db2df9f054d58518cf2cd2fbc"
+    },
+    "installed_spec_detail_related_reads_host_and_guides": {
+      "passed": 12,
+      "failed": 0,
+      "junit_sha256": "9bec423403f3e9337039ff79b863d59e34c586aa1524648d16a4ce32966ded71"
+    },
+    "release_spec_detail_schema_and_guide": {
+      "passed": 3,
+      "failed": 0,
+      "junit_sha256": "7c576dc97d2f0d744b6a7716f8181ea05ce957cbdf0cb6f6a5520a680c59f4ca"
+    }
+  },
+  "known_control_failure": "The pinned and retained test_get_spec_starts_snapshot_before_every_composite_projection_read fixtures return a projected SimpleNamespace missing board_id. The real SQLite fixture verifies snapshot isolation across a concurrent Board and Card update.",
+  "runtime_test": "tests/test_lite_mcp_spec_detail.py::test_spec_detail_preserves_native_families_cards_and_policy_with_legacy_storage",
+  "schema_cases_verified": {
+    "inputs": 13,
+    "outputs": 10
+  },
+  "preceding_wheel_full_probes": {
+    "missing_execution_contract": "The generic full read failed while validating the absent execution contract.",
+    "established_execution_contract": {
+      "error": null,
+      "absent_legacy_fields": [
+        "skip_code_evidence_coverage_effective",
+        "skip_code_evidence_coverage_global"
+      ],
+      "changed_legacy_fields": [
+        "api_contracts",
+        "business_rules",
+        "cards",
+        "decisions",
+        "integration_requirements",
+        "observability_requirements",
+        "test_scenarios"
+      ]
+    }
+  },
+  "observed": [
+    "The native detail returned exact Spec metadata, structured families, archive state, compact derived Cards and project structure.",
+    "Board and Spec coverage overrides both contributed to the effective flag. A Board change updated the detail digest.",
+    "A credential missing the observability read permission did not see that family. Another Board's Spec was unavailable.",
+    "The full profile returned a historical null execution contract and the typed stored contract for a current Spec.",
+    "A concurrent Board and Card update between Board lookup and Spec lookup appeared on the next call. The earlier call retained one snapshot and did not commit."
+  ],
+  "fixture": "Disposable SQLite with native Spec, Knowledge, scope and dependency adapters and real FastMCP transport.",
+  "operation": {
+    "source": "okto_pulse_get_spec",
+    "destination": "pulse_read",
+    "selectors": {
+      "target_type": "spec",
+      "profile": "detail"
+    },
+    "field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "target_id"
+    },
+    "result_mapping": {
+      "$": "result"
+    },
+    "native_use_cases": [
+      "GetSpecUseCase"
+    ]
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 258,
+    "PENDING": 24,
+    "PASS": 8
+  },
+  "qualification": "Selected Spec detail coverage. Aggregate A44 and A92 remain open."
+}

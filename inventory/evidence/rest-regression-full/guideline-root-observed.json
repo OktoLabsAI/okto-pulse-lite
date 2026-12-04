@@ -1,0 +1,32 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-story-intake-8a3c6f8d\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_skb_b12_guideline_import_export_persistence.py::test_lite_text_import_preserves_existing_metric_definitions"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_skb_b12_guideline_import_export_persistence::test_lite_text_import_preserves_existing_metric_definitions": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/guidelines/export",
+        "status": 200,
+        "module": "pulse_lite.api.policy_governance",
+        "requests": 4
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/guidelines/import",
+        "status": 200,
+        "module": "pulse_lite.api.policy_governance",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/guidelines/import",
+        "status": 400,
+        "module": "pulse_lite.api.policy_governance",
+        "requests": 2
+      }
+    ]
+  }
+}

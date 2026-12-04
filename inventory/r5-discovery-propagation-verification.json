@@ -1,0 +1,116 @@
+{
+  "authority": [
+    "K09",
+    "M02",
+    "R08",
+    "A44",
+    "A84"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "9ad8f4517516db9a65f43fa0d9a2a6398407eae4",
+  "schema_checks": {
+    "legacy_fields_mapped": {
+      "okto_pulse_create_story": {
+        "actor": "/patch/actor",
+        "benefit": "/patch/benefit",
+        "board_id": "/board_id",
+        "description": "/patch/description",
+        "goal": "/patch/goal",
+        "labels": "/patch/labels",
+        "status": "/patch/status",
+        "title": "/patch/title",
+        "topic_id": "/patch/topic_id"
+      },
+      "okto_pulse_update_story": {
+        "actor": "/patch/actor",
+        "benefit": "/patch/benefit",
+        "board_id": "/board_id",
+        "description": "/patch/description",
+        "goal": "/patch/goal",
+        "labels": "/patch/labels",
+        "story_id": "/entity_id",
+        "title": "/patch/title",
+        "topic_id": "/patch/topic_id"
+      },
+      "okto_pulse_create_ideation": {
+        "assignee_id": "/patch/assignee_id",
+        "board_id": "/board_id",
+        "description": "/patch/description",
+        "labels": "/patch/labels",
+        "problem_statement": "/patch/problem_statement",
+        "proposed_approach": "/patch/proposed_approach",
+        "title": "/patch/title"
+      },
+      "okto_pulse_update_ideation": {
+        "assignee_id": "/patch/assignee_id",
+        "board_id": "/board_id",
+        "description": "/patch/description",
+        "ideation_id": "/entity_id",
+        "labels": "/patch/labels",
+        "problem_statement": "/patch/problem_statement",
+        "proposed_approach": "/patch/proposed_approach",
+        "title": "/patch/title"
+      },
+      "okto_pulse_create_refinement": {
+        "analysis": "/patch/analysis",
+        "architecture_design_ids": "/patch/architecture_design_ids",
+        "architecture_propagation_mode": "/patch/architecture_propagation_mode",
+        "assignee_id": "/patch/assignee_id",
+        "board_id": "/board_id",
+        "decisions": "/patch/decisions",
+        "delivery_context": "/patch/delivery_context",
+        "description": "/patch/description",
+        "ideation_id": "/patch/ideation_id",
+        "in_scope": "/patch/in_scope",
+        "kb_ids": "/patch/kb_ids",
+        "labels": "/patch/labels",
+        "mockup_ids": "/patch/mockup_ids",
+        "out_of_scope": "/patch/out_of_scope",
+        "title": "/patch/title"
+      },
+      "okto_pulse_update_refinement": {
+        "analysis": "/patch/analysis",
+        "assignee_id": "/patch/assignee_id",
+        "board_id": "/board_id",
+        "decisions": "/patch/decisions",
+        "delivery_context": "/patch/delivery_context",
+        "description": "/patch/description",
+        "in_scope": "/patch/in_scope",
+        "labels": "/patch/labels",
+        "out_of_scope": "/patch/out_of_scope",
+        "refinement_id": "/entity_id",
+        "title": "/patch/title"
+      }
+    },
+    "legacy_input_fields_mapped_count": 59,
+    "unchanged_output_model_definitions": 26,
+    "unchanged_error_contract": true,
+    "accepts_previous_success_shape": true,
+    "reference_only_projection_validates": true,
+    "invalid_negative_count_rejected": true
+  },
+  "source_tests": {
+    "passed": 7,
+    "files": [
+      "tests/test_lite_mcp_discovery.py",
+      "tests/test_lite_mcp_host.py",
+      "tests/test_lite_mcp_resources.py"
+    ],
+    "selected_kb_copies": 1,
+    "copied_content_hash_matches_source": true,
+    "refinement_replay_returns_same_response": true,
+    "summary_persisted_in_replay_receipt": true,
+    "refinement_edit_has_no_propagation_summary": true,
+    "scratch_sqlite": true
+  },
+  "installed_package_manifest": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1473,
+    "payload_sha256": "3f0280eb2557dda832a960ed221d3a9b62002f2083774d4a6ce2aa915fa7b524",
+    "wheel_sha256": "48f47ace5046c98ec984cab951657d317cc2ecb971b67a026de8aa2a98c2958b",
+    "installed_member_count": 1477
+  },
+  "original_stores_used": false
+}

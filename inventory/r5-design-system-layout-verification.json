@@ -1,0 +1,189 @@
+{
+  "authority": [
+    "K01",
+    "K08",
+    "A1-14",
+    "A60",
+    "A62",
+    "A91"
+  ],
+  "scope": "Reachability of the existing Design System controls at 320 and 390 px on an installed wheel.",
+  "candidate_package": {
+    "embedded_frontend_git_tree": "5248f52d92e3ff94b03509b04a6de30a25a22ed7",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "777ab03f18e5f32022e8753130cf9908d84e5e06fce220cee4b8423f25268661",
+    "previous_wheel_sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+    "regenerated_content_addressed_chunks": {
+      "assets/architectureDiagram-3BPJPVTR-Bt72i_LD.js": "assets/architectureDiagram-3BPJPVTR-D778sbhh.js",
+      "assets/chunk-727SXJPM-BNlDbtcL.js": "assets/chunk-727SXJPM-L7xcLhgt.js",
+      "assets/chunk-AQP2D5EJ-BHdfjfVr.js": "assets/chunk-AQP2D5EJ-DNVa67Nv.js",
+      "assets/classDiagram-4FO5ZUOK-CeAzL-e5.js": "assets/classDiagram-4FO5ZUOK-CThS1EdY.js",
+      "assets/classDiagram-v2-Q7XG4LA2-CeAzL-e5.js": "assets/classDiagram-v2-Q7XG4LA2-CThS1EdY.js",
+      "assets/dagre-BM42HDAG-CcLw7AN9.js": "assets/dagre-BM42HDAG-DHY8k6kx.js",
+      "assets/diagram-2AECGRRQ-nmtvyHjQ.js": "assets/diagram-2AECGRRQ-DwPKqfoC.js",
+      "assets/diagram-5GNKFQAL-BQYA_67Z.js": "assets/diagram-5GNKFQAL-Du5CRGFZ.js",
+      "assets/diagram-LMA3HP47-CAMuIuGe.js": "assets/diagram-LMA3HP47-CMyHdnBv.js",
+      "assets/diagram-OG6HWLK6-Eg-D7gbO.js": "assets/diagram-OG6HWLK6-BML4e4bT.js",
+      "assets/erDiagram-TEJ5UH35-DkwmUVUK.js": "assets/erDiagram-TEJ5UH35-BB_lnsNR.js",
+      "assets/flowDiagram-I6XJVG4X-DMPsz160.js": "assets/flowDiagram-I6XJVG4X-BbQ71kom.js",
+      "assets/ganttDiagram-6RSMTGT7--_9Nozik.js": "assets/ganttDiagram-6RSMTGT7-D3RuHxln.js",
+      "assets/index-CMuCL9AJ.js": "assets/index-KG60kOSF.js",
+      "assets/index-DeVqBc2b.css": "assets/index-eJtpKzxR.css",
+      "assets/infoDiagram-5YYISTIA-CrD-p4Yk.js": "assets/infoDiagram-5YYISTIA-DB-NUYbv.js",
+      "assets/ishikawaDiagram-YF4QCWOH-Boeweveu.js": "assets/ishikawaDiagram-YF4QCWOH-Er1PfxdX.js",
+      "assets/kanban-definition-UN3LZRKU-BSykq0ot.js": "assets/kanban-definition-UN3LZRKU-BWSiREI7.js",
+      "assets/mindmap-definition-RKZ34NQL-D9QQFJY0.js": "assets/mindmap-definition-RKZ34NQL-BjWllTWq.js",
+      "assets/pieDiagram-4H26LBE5-COkvlB_z.js": "assets/pieDiagram-4H26LBE5-CeGPD4GW.js",
+      "assets/quadrantDiagram-W4KKPZXB-wnp3kEkX.js": "assets/quadrantDiagram-W4KKPZXB-vZ0wZdqu.js",
+      "assets/requirementDiagram-4Y6WPE33-CpBmO8E0.js": "assets/requirementDiagram-4Y6WPE33-pSLLleDp.js",
+      "assets/sankeyDiagram-5OEKKPKP-DHNBqCdN.js": "assets/sankeyDiagram-5OEKKPKP-CGW29YWM.js",
+      "assets/sequenceDiagram-3UESZ5HK-h9dnZ8Rw.js": "assets/sequenceDiagram-3UESZ5HK-C2YTFE3n.js",
+      "assets/stateDiagram-AJRCARHV-DSu9rGwR.js": "assets/stateDiagram-AJRCARHV-C4kP4g_S.js",
+      "assets/stateDiagram-v2-BHNVJYJU-U0ZIB3hf.js": "assets/stateDiagram-v2-BHNVJYJU-DS2pAa-s.js",
+      "assets/timeline-definition-PNZ67QCA-BlFM8cbl.js": "assets/timeline-definition-PNZ67QCA-B4AAdmpr.js",
+      "assets/vennDiagram-CIIHVFJN-0ENu_fc0.js": "assets/vennDiagram-CIIHVFJN-3ncp2CwV.js",
+      "assets/wardleyDiagram-YWT4CUSO-Bu9cr76Q.js": "assets/wardleyDiagram-YWT4CUSO-Bvv57vgD.js",
+      "assets/xychartDiagram-2RQKCTM6-CiDZAzce.js": "assets/xychartDiagram-2RQKCTM6-tVry50QQ.js"
+    }
+  },
+  "desktop_screens": {
+    "light": {
+      "before": {
+        "path": "D:/tmp/r5-design-narrow/control/candidate-captures/light/desktop-design-system.png",
+        "sha256": "1cc865e6d8260ddcd5f3de7031c826d976d4b017a3e12cffeb978864a01e43c9"
+      },
+      "after": {
+        "path": "D:/tmp/r5-design-narrow/responsive-final/candidate-captures/light/desktop-design-system.png",
+        "sha256": "1cc865e6d8260ddcd5f3de7031c826d976d4b017a3e12cffeb978864a01e43c9"
+      },
+      "pixels_changed": 0,
+      "size": [
+        1440,
+        1000
+      ]
+    },
+    "dark": {
+      "before": {
+        "path": "D:/tmp/r5-design-narrow/control/candidate-captures/dark/desktop-design-system.png",
+        "sha256": "d2ab2c7d19d8e99663337a480ff017e13be96397875494358eb2088b07c45018"
+      },
+      "after": {
+        "path": "D:/tmp/r5-design-narrow/responsive-final/candidate-captures/dark/desktop-design-system.png",
+        "sha256": "d2ab2c7d19d8e99663337a480ff017e13be96397875494358eb2088b07c45018"
+      },
+      "pixels_changed": 0,
+      "size": [
+        1440,
+        1000
+      ]
+    }
+  },
+  "control": {
+    "light": {
+      "passed": 1,
+      "failed": 1,
+      "junit": {
+        "path": "D:/tmp/r5-design-narrow/control/candidate-light-junit.xml",
+        "sha256": "c16f84737b4860966694b9cf3ebc65da2614e12c1dd0ad7baa0a5b5cf2f07729"
+      },
+      "log": {
+        "path": "D:/tmp/r5-design-narrow/control/candidate-light-playwright.log",
+        "sha256": "9b240e976ecdc1d4e6263fd62d9051e5ae1c3584ef4a90746b067697f2979e0e"
+      }
+    },
+    "dark": {
+      "passed": 1,
+      "failed": 1,
+      "junit": {
+        "path": "D:/tmp/r5-design-narrow/control/candidate-dark-junit.xml",
+        "sha256": "c07288abf5fe91da58fc81ec4ae4316bb5e10af2ba9ec0d17eca4b36c1454fba"
+      },
+      "log": {
+        "path": "D:/tmp/r5-design-narrow/control/candidate-dark-playwright.log",
+        "sha256": "2b0c847cd2033d8d56575ac975a8195373ecd266b391e05d216a2289cad3f684"
+      }
+    }
+  },
+  "candidate_visual": {
+    "light": {
+      "passed": 20,
+      "failed": 0,
+      "junit": {
+        "path": "D:/tmp/r5-design-narrow/responsive-final/candidate-light-junit.xml",
+        "sha256": "480d8d5646154cd3e13fea862e97628342284647ef73a7d3897b329fab15fe3c"
+      }
+    },
+    "dark": {
+      "passed": 20,
+      "failed": 0,
+      "junit": {
+        "path": "D:/tmp/r5-design-narrow/responsive-final/candidate-dark-junit.xml",
+        "sha256": "0b29bf67af69780b62ebdbec68f6355bc89168730f970abdc6c94c884d97d7e7"
+      }
+    }
+  },
+  "runtime_asset_proofs": {
+    "visual": {
+      "path": "D:/tmp/r5-design-narrow/responsive-final/candidate-frontend-proof.json",
+      "sha256": "a4c9a7c2bb3a7147320293a77bc9f085a5a0e2eeb7ab5d4e2f61b4626f3365df"
+    },
+    "native": {
+      "path": "D:/tmp/r5-design-narrow/native-final/candidate-frontend-proof.json",
+      "sha256": "a4c9a7c2bb3a7147320293a77bc9f085a5a0e2eeb7ab5d4e2f61b4626f3365df"
+    }
+  },
+  "native_browser": {
+    "passed": 3,
+    "failed": 0,
+    "junit": {
+      "path": "D:/tmp/r5-design-narrow/native-final/native-junit.xml",
+      "sha256": "12bff49cb4d2db6a759193410e59957c5317ea27778c1e29a6d7bc2723d1aa47"
+    },
+    "log": {
+      "path": "D:/tmp/r5-design-narrow/native-final/native-browser.log",
+      "sha256": "5aa7cd553202546e1875590709f4a63f7881aa6bf06f6b5c686f153c6262bc59"
+    }
+  },
+  "vitest": {
+    "passed": 20,
+    "failed": 0,
+    "junit": {
+      "path": "D:/tmp/r5-design-narrow/design-system-vitest.xml",
+      "sha256": "7f281439c1a862ce13864068f120c4d4b5f37390ba399ce9ba1c529a6fbb61f6"
+    }
+  },
+  "checks": [
+    "At 320 and 390 px the search field has nonzero width and fits inside the viewport.",
+    "Tab moves from New design system into Search. Typing shows the filtered empty state, and clearing restores the original catalog.",
+    "The native catalog creates a structured item, records a default and a board association, edits the payload, updates its version, and supports inline creation and deletion at 320 px.",
+    "The mockup still applies the current Design System version and its structured token."
+  ],
+  "aggregate_accessibility": "PARTIAL",
+  "screenshots": [
+    {
+      "path": "output/playwright/r5-design-system-layout/board-320.png",
+      "sha256": "f2c7a31d3cc4f3c5b4363c5c8f1dc03b1c1ca5a0468f120900d4d5022ac58d33"
+    },
+    {
+      "path": "output/playwright/r5-design-system-layout/catalog-320.png",
+      "sha256": "b2c333c4b6fa53233d485b4a267f9f508d6d3403279f1d5625ca2e9ce8daac8a"
+    },
+    {
+      "path": "output/playwright/r5-design-system-layout/dark/search-390.png",
+      "sha256": "1cc0be04db65d3cde0f02ec32791a8faf8f25c9faf8e65cbbeb857c860743d91"
+    },
+    {
+      "path": "output/playwright/r5-design-system-layout/light/search-390.png",
+      "sha256": "c1be44ec6f8b3eaec8572957a0a89141d641c71c90f1eb82e71cb3c6baa327e7"
+    },
+    {
+      "path": "output/playwright/r5-design-system-layout/previous-search-320.png",
+      "sha256": "885381920c9ad48c5dd406cea4b285f484809701d4541f3c024242936f4cf966"
+    }
+  ],
+  "implementation_commit": "a5d724c1ad4a99272c79f689ecc3f638f4472d8a",
+  "source_component_git_blob": "bdeee57771acd23c33451b0bfd4e326f88e0fe5b"
+}

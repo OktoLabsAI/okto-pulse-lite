@@ -1,0 +1,55 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "M11",
+    "M14",
+    "K17",
+    "K15"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "a82779ca6e1026f142cdea317828ddcd1576534a",
+  "wheel_sha256": "f7aa4248c4c5221dc747421132ab95756d2939f95082ff4397a29fa8964c6f2c",
+  "source_tests": {
+    "native_tests_passed": 125,
+    "deadline_budget_policy_tests_passed": 19,
+    "rest_parity_tests_passed": 2,
+    "adapter_and_rest_tests_passed": 10,
+    "five_second_native_graph_fixture_timeout_reproduced_on_prior_wheel": true,
+    "native_graph_fixture_deadline_ms": 25000,
+    "reflective": "tests/test_kg_agent_workflows_rest.py::test_reflective_rest_matches_native_graph_loop",
+    "cognitive": "tests/test_kg_agent_workflows_rest.py::test_cognitive_pending_rest_matches_native_validation_and_persists_one_item",
+    "scratch_grafx_sqlite_and_filesystem": true,
+    "embeddings": "deterministic stub",
+    "board_deadline_ms": 25000,
+    "rejected_corrective_actions": [
+      "retry_with_rewrite",
+      "fallback_semantic",
+      "reject"
+    ],
+    "accepted_canonical_decision": true,
+    "protected_hold_http_status": 403,
+    "outcome_evidence_and_actor_persisted_on_one_item": true
+  },
+  "installed_runtime": {
+    "missing_key_status": 401,
+    "unassigned_board_status": 404,
+    "reflective_terminal_reason": "max_iterations",
+    "reflective_used_budget_units": 1,
+    "oversize_rejected_before_embedding": true,
+    "persisted_cognitive_status": "skipped",
+    "authorized_agent_attribution": true,
+    "scratch_store": true
+  },
+  "installed_package_manifest": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1472,
+    "payload_sha256": "33191738d4dc0127474e4790e385938befe3b500f3d6e1f664eb9491385659d6",
+    "wheel_sha256": "f7aa4248c4c5221dc747421132ab95756d2939f95082ff4397a29fa8964c6f2c",
+    "installed_member_count": 1476
+  },
+  "installed_openapi_diff": "inventory/r5-agent-graph-workflows-openapi-diff.json",
+  "installed_mcp_crosswalk": "inventory/r5-installed-mcp-crosswalk.json"
+}

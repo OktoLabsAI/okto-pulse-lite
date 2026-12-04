@@ -1,0 +1,40 @@
+
+ RUN  v4.1.4 C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/lineage-disclosure/red-source/frontend
+
+ ❯ src/hooks/__tests__/useDialogFocusTrap.test.tsx (3 tests | 1 failed) 856ms
+     × includes a native disclosure in Tab wrapping and skips its collapsed content 566ms
+     ✓ preserves focus deliberately set inside the dialog before the initial frame 106ms
+     ✓ sets initial focus, wraps Tab in both directions, and restores the opener 178ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hooks/__tests__/useDialogFocusTrap.test.tsx > useDialogFocusTrap > includes a native disclosure in Tab wrapping and skips its collapsed content
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <summary>
+  Source path
+</summary>
+Received element with focus:
+  <button
+  type="button"
+>
+  Continue from source
+</button>
+ ❯ src/hooks/__tests__/useDialogFocusTrap.test.tsx:43:24
+     41|     first.focus();
+     42|     fireEvent.keyDown(first, { key: 'Tab', shiftKey: true });
+     43|     expect(disclosure).toHaveFocus();
+       |                        ^
+     44|     fireEvent.keyDown(disclosure, { key: 'Tab' });
+     45|     expect(first).toHaveFocus();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  10:03:26
+   Duration  6.14s (transform 130ms, setup 575ms, import 531ms, tests 856ms, environment 3.41s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/lineage-disclosure/red.xml

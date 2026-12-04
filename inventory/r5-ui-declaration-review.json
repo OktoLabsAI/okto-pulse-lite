@@ -1,0 +1,189 @@
+{
+  "community_baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "product_source_commit": "944a3ff4a437a41302bb7b46b9758a296db849fd",
+  "scope": "Named declarations previously classified KEEP in changed frontend/src TypeScript files, matched by pinned path, symbol, export alias and census line.",
+  "method": "Compare git blobs with the TypeScript compiler printer, excluding comments. Include declaration and export modifiers and const/let binding flags. Review each changed declaration against the authorized scope.",
+  "typescript": "5.6.3",
+  "comparison": {
+    "files": 28,
+    "named_declarations": 743,
+    "unchanged": 740,
+    "changed": 3
+  },
+  "reviewed_declarations": {
+    "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditorProps:GuidelineRevisionEditorProps:73": {
+      "state": "changed",
+      "path": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+      "symbol": "GuidelineRevisionEditorProps",
+      "baseline_line": "73",
+      "candidate_lines": [
+        50
+      ],
+      "baseline_blob": "cee64efe1a923062da3745ab809e0b4771baea88",
+      "candidate_blob": "4b891b782dfc7e770a67ee64e041497439b39135",
+      "authority": "A1-13",
+      "justification": "Remove the deep link to the custom metric authoring section. The editor retains ordinary guideline revision authoring and the legacy metric history."
+    },
+    "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#CoverageContent::117": {
+      "state": "changed",
+      "path": "frontend/src/components/specs/SpecCoveragePanel.tsx",
+      "symbol": "CoverageContent",
+      "baseline_line": "117",
+      "candidate_lines": [
+        118
+      ],
+      "baseline_blob": "c0aa6d8f26af254fcd0ce60ff7f5a67aeae8f61d",
+      "candidate_blob": "6fddbc62a3adc903670f31b5f1829b747beadbdf",
+      "authority": "M05/A1-05",
+      "justification": "Insert ScopeProgressPanel in the existing implementation coverage area. Pass the board, spec and active read revision, and keep DeliveryEvidenceDetails in that area."
+    },
+    "ui_components:community:frontend/src/types/index.ts#SpecValidationSubmitResponse:SpecValidationSubmitResponse:3439": {
+      "state": "changed",
+      "path": "frontend/src/types/index.ts",
+      "symbol": "SpecValidationSubmitResponse",
+      "baseline_line": "3439",
+      "candidate_lines": [
+        3439
+      ],
+      "baseline_blob": "704f9df37151581b1a76ad163c828fcb4e2a990e",
+      "candidate_blob": "6b0378908ddc3cacda22424fc70124a7e2191747",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "justification": "Extend the response status union with review for the approved lifecycle semantics. Preserve approved, validated and the rest of the response shape."
+    }
+  },
+  "vitest": {
+    "passed": 68,
+    "per_file_passed": {
+      "src/components/specs/SpecCoveragePanel.test.tsx": 23,
+      "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": 7,
+      "src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx": 4,
+      "src/components/specs/__tests__/SpecValidationPanel.test.tsx": 20,
+      "src/components/specs/__tests__/SpecValidationSummary.test.tsx": 14
+    },
+    "report": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-ui-declaration-vitest.json",
+      "sha256": "859d416c13ac6e16646f5c71acd0c6d3b54a1a08f83ebfb9587e59e717a47a42"
+    }
+  },
+  "comparison_artifacts": [
+    {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-ui-keep-input.json",
+      "sha256": "e7a12e47745d3231bd945b4ff2b790298e83374c94f90d824f3d8550899a367f"
+    },
+    {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-ui-keep-diagnostics.json",
+      "sha256": "068cac142e02b327439e07c7b3426728e36e9ba7b71eafd2635d27eede89d1c1"
+    }
+  ],
+  "remaining": "The comparison is scoped to the inventoried named TypeScript declarations. Wider run-time frontend, REST and persistence acceptance remains open.",
+  "ci_replay": {
+    "command": "node scripts/verify_lite_ui_declarations.mjs HEAD",
+    "workflow": ".github/workflows/ci.yml",
+    "verified_scripts_sha256_lf": {
+      "scripts/lite_baseline_ui.mjs": "6f57a59aee82450c948d2e9f4eac4c16f8de8036f58b42a2632b87bf719ebc9b",
+      "scripts/lite_ui_symbols.mjs": "a52554debf02063b82925e0920a569b11eab225c1bdd734fd2aba85426973912",
+      "scripts/verify_lite_ui_declarations.mjs": "f2aeb1cca84c3e2c2d001547613d91613b430dc817c8ea55e1ef73c639f3d9b8"
+    },
+    "census_replay": {
+      "ui_components.csv": {
+        "comparison": "identical parsed CSV rows",
+        "rows": 3762,
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/ui_components.csv",
+        "sha256": "afcb94ff682bef2ff68055a363e9f82b3ecfea9dc7be2e7634a1efcf50940f16"
+      },
+      "frontend_tests.csv": {
+        "comparison": "identical Git blob bytes",
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/frontend_tests.csv",
+        "sha256": "a66a05d61c7fedc0076b30bdb8c1e1977c0913a608f393baa2e43ae6db0ab20c"
+      },
+      "frontend_api_calls.csv": {
+        "comparison": "identical Git blob bytes",
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/frontend_api_calls.csv",
+        "sha256": "2bae6d3e7bf2c5c9c91c05110633d7c49c4757cdd393acdf7b0373cb4f6c94c2"
+      },
+      "frontend-api-reference-candidates.json": {
+        "comparison": "identical Git blob bytes",
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/frontend-api-reference-candidates.json",
+        "sha256": "ee7c26be3e5942726e5c596359eefea122da280ac09fedd017621a9302153628"
+      },
+      "frontend-api-by-module.json": {
+        "comparison": "identical Git blob bytes",
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/frontend-api-by-module.json",
+        "sha256": "6f397bd522df2e6a7e9f93c5aa2a47cf4416549d4a3b49bba562c8f4ede8c7d8"
+      }
+    },
+    "controls": {
+      "changed-keep": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "7aed84b5fae44e90af32be9ca75f0677df1f30c4",
+        "typescript": "5.6.3",
+        "checkedFiles": 28,
+        "checkedDeclarations": 740,
+        "differences": [
+          "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34"
+        ],
+        "exit_code": 1,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/changed-keep.json",
+          "sha256": "693e61c2605dd6600a092e4e42f1d6de6a0e93f61e8ec48e901fd07ef325dbc8"
+        }
+      },
+      "missing-keep": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "805c363ff29d6222923f204aae684d48fbe2cb31",
+        "typescript": "5.6.3",
+        "checkedFiles": 28,
+        "checkedDeclarations": 740,
+        "differences": [
+          "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34"
+        ],
+        "exit_code": 1,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/missing-keep.json",
+          "sha256": "1087c1fe11a659f5705522e9f3b9e799bec57681c3662d4931bedd20b380f39e"
+        }
+      },
+      "changed-re-export-source": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "5e3000f80081b94587a90b5db494665507fe304d",
+        "typescript": "5.6.3",
+        "checkedFiles": 29,
+        "checkedDeclarations": 742,
+        "differences": [
+          "ui_components:community:frontend/src/components/export/index.ts#EntityExportButton:EntityExportButton:1"
+        ],
+        "exit_code": 1,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/changed-re-export-source.json",
+          "sha256": "52afd7f87284ecf93bb19c4d7679e637abc8840b221407eeebff714859e20760"
+        }
+      },
+      "comment-only": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "d1201e60bbdab405fd4b7409b981f3f0e0d9914b",
+        "typescript": "5.6.3",
+        "checkedFiles": 28,
+        "checkedDeclarations": 740,
+        "differences": [],
+        "exit_code": 0,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/comment-only.json",
+          "sha256": "6107b2f2bbf614728a3bc078289537a20e522c1c0fccc896192cb737eebf1c37"
+        }
+      },
+      "current": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "cf1acc2a178992ebe3a4dddb68426916be39d910",
+        "typescript": "5.6.3",
+        "checkedFiles": 28,
+        "checkedDeclarations": 740,
+        "differences": [],
+        "exit_code": 0,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/current.json",
+          "sha256": "a49f1520ff3f43dcc825941b1bc9481340f3ed649bb62dc09900f62151e31023"
+        }
+      }
+    }
+  }
+}

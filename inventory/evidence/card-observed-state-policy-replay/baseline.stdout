@@ -1,0 +1,7 @@
+baseline edited.before_patch allowed
+baseline control.before_patch allowed
+baseline committed.before_patch allowed
+baseline edited.reopened code_investigation_unavailable: The target resolution receipt is not current and compatible.
+baseline control.reopened allowed
+baseline committed.reopened allowed
+baseline edited.recovered allowed

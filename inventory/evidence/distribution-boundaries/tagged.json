@@ -1,0 +1,267 @@
+{
+  "capstone_integration": {
+    "SchedulerControlSymbolGate": {
+      "detail": "status=passed",
+      "ok": true
+    },
+    "run_core_settings_defaults_gate": {
+      "detail": "status=passed",
+      "ok": true
+    },
+    "run_public_config_stability_gate": {
+      "detail": "status=passed",
+      "ok": true
+    },
+    "run_rebuild_audit_storage_gate": {
+      "detail": "violations=0",
+      "ok": true
+    },
+    "run_relational_residue_gate": {
+      "detail": "findings=0",
+      "ok": true
+    },
+    "run_telemetry_product_ownership_gate": {
+      "detail": "violations=0",
+      "ok": true
+    },
+    "run_telemetry_sender_ownership_gate": {
+      "detail": "violations=0",
+      "ok": true
+    },
+    "run_telemetry_store_ownership_gate": {
+      "detail": "violations=0",
+      "ok": true
+    },
+    "scheduler_signal_conformance": {
+      "detail": "status=baseline",
+      "ok": true
+    }
+  },
+  "distributions": {
+    "okto-pulse": "0.4.3",
+    "okto-pulse-core": "0.4.3"
+  },
+  "edition": "tagged",
+  "fixture_gates": {
+    "graph": {
+      "invalid": {
+        "error": null,
+        "findings": 2,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    },
+    "import": {
+      "invalid": {
+        "error": null,
+        "findings": 1,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    },
+    "scheduler": {
+      "invalid": {
+        "error": "core_scheduler_concrete_symbol",
+        "findings": 1,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    },
+    "singleton": {
+      "invalid": {
+        "error": "new_singleton",
+        "findings": 1,
+        "scanned": null,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": null,
+        "status": "passed"
+      }
+    },
+    "storage": {
+      "invalid": {
+        "error": null,
+        "findings": 1,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    },
+    "worker": {
+      "invalid": {
+        "error": "direct_worker_start_boundary",
+        "findings": 1,
+        "scanned": 1,
+        "status": "blocking"
+      },
+      "valid": {
+        "error": null,
+        "findings": 0,
+        "scanned": 1,
+        "status": "passed"
+      }
+    }
+  },
+  "installed_gates": {
+    "graph": {
+      "error": null,
+      "findings": 0,
+      "scanned": 800,
+      "status": "passed"
+    },
+    "import": {
+      "error": null,
+      "findings": 0,
+      "scanned": 887,
+      "status": "passed"
+    },
+    "scheduler": {
+      "error": null,
+      "findings": 0,
+      "scanned": 887,
+      "status": "passed"
+    },
+    "singleton": {
+      "error": null,
+      "findings": 0,
+      "scanned": null,
+      "status": "passed"
+    },
+    "storage": {
+      "error": null,
+      "findings": 11,
+      "scanned": 30,
+      "status": "blocking",
+      "violation_fingerprints": [
+        "12155f61490413b43dfdb4a5dc731c6a94896510ca7c9d49ee20e7d9ca94a3b2",
+        "1282e30272b96288ddb4a60250bad9669559501fc1658875b6f7a31bd051849e",
+        "1382022ee7733fc064a70c392ca86e329985c9dcfe26d040199cea8c6c18dbf9",
+        "18f59714457241886c904bae366c94e84a83d014002df51224e0e48e7b68b0a8",
+        "1b569d70946316c202c41d36d934c0d1be02a1c7730c66f856052eb0766e52af",
+        "3b072f8805e6af6eeee62d040af97298ab8847358d5b18dba4a4ea3a0874f0fe",
+        "3b2d1c742b799ee3ce3b4940e78b23298d2fa2d00e603dde151fdbe07c828530",
+        "7f85eaa6f2787909c29ca9c22e3a6df5292b093a531121fbbacf091735d4d5f3",
+        "e4286ee2b4b13c65cb47351f27b24bb702b5a0a7ba0f0eb6d570e9f552f8c1a6",
+        "e88e5c8e6c28ec57d180aea650a19cded2dc35d958ab5a900135dfc2ddacdf91",
+        "ff56ed9711f51ba68bdbcb87102b2954d30a9a017ab15a49dfb72a82b8d5863e"
+      ]
+    },
+    "worker": {
+      "error": null,
+      "findings": 0,
+      "scanned": 14,
+      "status": "passed"
+    }
+  },
+  "installed_source_sha256": {
+    "okto_pulse/community/__init__.py": "7b2dfdeb2b08e605073c00fc756832aeb809baa11b83f85518a32e723ea08353",
+    "okto_pulse/community/acceptance.py": "b73cf0139fa54fc4cd0415672132089a33dabfef43a05505600f0effcd4c2172",
+    "okto_pulse/community/adapters/core_import_boundary.py": "d5d2a82902ddbaec76d72b63dbf6a683d0bcfb14571fc6da8ce5ebc3e64515ff",
+    "okto_pulse/community/app.py": "a4f97cb2e63b4a8104902d13fbf3e8f756b232067e26e2d07b3550afe395e9f8",
+    "okto_pulse/community/auth.py": "19706712278b43023f560c0299324029e7ee88a17a999b5dd10f9433c99a7f5d",
+    "okto_pulse/community/cli.py": "285c303f658afc8561fc5ed14a40530f4c8df16f7bf2a4c3e6e2047bc28545fb",
+    "okto_pulse/community/config.py": "ad1899d2373a47cb665387f02cb75259e13f8ba3d269ff3311ba8e8434c8aa29",
+    "okto_pulse/community/data_home.py": "86cf2e5f8328e1a714de467b3d7665ab583be001ed65496d7f317990f3a583cf",
+    "okto_pulse/community/local_secrets.py": "534525f11c195869349a5cf56987f1069378118ddba24277f7fec975bc49694e",
+    "okto_pulse/community/main.py": "1c57cd62d247146061fd0b5e132d2225a7e30789014de825c356556f08caee6a",
+    "okto_pulse/community/metrics_limits.py": "c9822d00d5cdbc55c78e0ae54c6a2303c8806175c1ece3db13289db10a209faa",
+    "okto_pulse/community/runtime.py": "24d4c805f9b35c4fce078f23aa1a6b93d270a6f6a8b374ff8fc8afa61d82a5da",
+    "okto_pulse/community/saas_closure.py": "154a295c063363fde16b1966794ed41378bda644b463075da90e91e4a759cc1d",
+    "okto_pulse/community/seed.py": "463f0cca185a44a0c24678a19d63472683e076a48510f1e048c82a19856e3746",
+    "okto_pulse/community/serve_lock.py": "6a7b46a30d42797fe7adcc61615609567cf12422970b3aef6aa0500d59350a93",
+    "okto_pulse/community/shutdown_ownership.py": "71225ec780dfca548f9134c909c564ccf1d671843d8072de32d3f65d9acc55b9",
+    "okto_pulse/community/sql_like.py": "b129aa64416a45038634b0da23de9088fb0ccb1158be8cffe47d4abad5986449",
+    "okto_pulse/core/application/boundary/__init__.py": "dc5128ec4bbdff2e98c0572162335708f81a5e3cdf9bb22a66cf5211762c16fe",
+    "okto_pulse/core/application/boundary/adapter_provenance.py": "62c9fcfb944c81e109a8f22c04bf10ff4d5aa2ab3d1a2e7c9273ee8b8498cd99",
+    "okto_pulse/core/application/boundary/adapter_readiness_inventory.py": "19f998f352b833ff6660e98f961cf82075834eaf478db3557865c8ee97233a63",
+    "okto_pulse/core/application/boundary/af35_s2_relational_residue_gate.py": "ffb8be7b75d9dc1d7d17d9028e21d7ea62020958624ac3f94f55acce757445d7",
+    "okto_pulse/core/application/boundary/af35_s3_rest_residual_manifest.py": "0f60fa1bf1dd48902cf175a84dc0d2f80a239523e9842c83f715207bd4f6d347",
+    "okto_pulse/core/application/boundary/af35_s5_relational_final_gate.py": "d8afe9722b2356cfdf32199aa6ddbd85d0e7fcccfca51c92725e7de9e68ecc61",
+    "okto_pulse/core/application/boundary/agent_secret_surface_gate.py": "d16fc3b8ba74fc74ade7f1bab1fe69094c0c0bbe88f94d6715ce7973be43038a",
+    "okto_pulse/core/application/boundary/capstone_conformance.py": "46ac507630a2d0e70db3a4b244673a2d3e8e91b04f50f2d3c98a6f94287cee1a",
+    "okto_pulse/core/application/boundary/cli.py": "b5174f988b83fb90e9c3aff310d5052b68ec7e84b6bd0968bb4eaf12ba302eef",
+    "okto_pulse/core/application/boundary/community_boundary_evidence.py": "177104da9c3c14c440d23eb5e9ba248e932ceaf946609e7b51c19ad21cd76234",
+    "okto_pulse/core/application/boundary/community_packaging_audit.py": "8c2a871906df64572258095103cfcb0fb4bae0298591ff4e0e32a56d56fe9ade",
+    "okto_pulse/core/application/boundary/community_smoke.py": "2e9368adc7391ce8b8b379e8b4555d97efdc8de36e7b4b03927c6dec9b61f901",
+    "okto_pulse/core/application/boundary/composition_gate.py": "ed33603232a5a095bededa24464f1089b0d931ce8396fbab9e500250a636a37d",
+    "okto_pulse/core/application/boundary/conformance_matrix.py": "7c013eec2478af0bba61c0647c17754a63c5d74aee1d7e0bce23e87684f51112",
+    "okto_pulse/core/application/boundary/conformance_suite.py": "e51a0d2a873f08637d803ea2d221a4705fc541c75fa285bd42334e34818e50e7",
+    "okto_pulse/core/application/boundary/core_settings_defaults_gate.py": "3909018a1f4ca22049022b03d485a20977bf21cd1d7d4b2b64e0493a8319ead6",
+    "okto_pulse/core/application/boundary/core_test_suite_import_gate.py": "dd878b2b8984648975202f998ec7a1aa89a9c2d21d16dff83a5f87d6103d432c",
+    "okto_pulse/core/application/boundary/dependency_conformance.py": "203dc500099f16454898c9337f0857ef97c208985b3f926892ceeb6285f9469d",
+    "okto_pulse/core/application/boundary/dependency_ledger.py": "f848589f49b329b253e2d8f008804160f03066f41bfd2b7fc7e0f553feac228b",
+    "okto_pulse/core/application/boundary/distribution_dependency_ownership.py": "99249f327b4f34c003c7f96b7ff6d5b1e2af3a53d7ddba4b647b3db5256befa5",
+    "okto_pulse/core/application/boundary/final_clean_core_focused_suites.py": "2c33ad8abb8eabda42e74f8bf963cd458a126f72f95a1c575ddb8914d5659952",
+    "okto_pulse/core/application/boundary/final_clean_core_full_smoke.py": "b0b9ef924bb39700a7f222f089510996bc7f2e362c3981263e21ba3a51be9ed1",
+    "okto_pulse/core/application/boundary/final_clean_core_orchestrator.py": "a415296ecdbe40b456e299b9eed48da8d6717b5c3e9122b7616ca4d2f6c6bb6e",
+    "okto_pulse/core/application/boundary/final_clean_core_runner.py": "4ef310a76dc2369ac01076982e1feabf9b9a04f1e990028ed119156cebc457e4",
+    "okto_pulse/core/application/boundary/gates.py": "ccb1ce9c0e6795123e6ea67287119907e8b64ecad79b582658d39a0f38edec57",
+    "okto_pulse/core/application/boundary/global_discovery_consumer_gate.py": "a2fde3717a138373853b688bacd70889ddd013176b7cc3eaea5cbc4eb3b68501",
+    "okto_pulse/core/application/boundary/graph_runtime_surface_gate.py": "fc47ccb944deb81f53cc8b20c3a0f80c3e15efe8cc41b0e0fca8e39261365fda",
+    "okto_pulse/core/application/boundary/import_matrix.py": "a80e09a512b16b706a808bba88b1ee2c7cd15579fa2437500cbab193e038ee53",
+    "okto_pulse/core/application/boundary/inbound_adapter_gate.py": "69bbd064935bcc9abd0fb060c5c60696ca41278779689d2d86ccbe4c7e40aa83",
+    "okto_pulse/core/application/boundary/layer_resolver.py": "817b5e15c234dcc68aea0b7c8c9e9ce7511d64c889fd965788e4e04a308055ab",
+    "okto_pulse/core/application/boundary/lifecycle_fallback_gate.py": "d0619431d90c78781de7363e2d1fc73bffa0dafc9952a3973d948d0596629fe8",
+    "okto_pulse/core/application/boundary/lifespan_replay.py": "a1e4b55095de71f76c6df96cba0c1be9d9bea926cc393a218de208d427386def",
+    "okto_pulse/core/application/boundary/mcp_credential_usage_gate.py": "9f72d883d8e5f5bb994b6250bd630ad172534f3261ef87db4d813f5763b37bd1",
+    "okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py": "bfe847dceb8a340c046aa5233dc31e0ec0f43a71e0b95f98d8e82b9d5b051a48",
+    "okto_pulse/core/application/boundary/packaging_ownership_gate.py": "34b8e6018c622a7a1a35ba7a9f27d17a32eec55b84a11154517271be312c8315",
+    "okto_pulse/core/application/boundary/persistence_edition_gate.py": "76e33f66440e23e352f012f873e194c443f4968a7ea43101d0cee26a53a264af",
+    "okto_pulse/core/application/boundary/port_conformance.py": "055bad352e8d948c30a8ee207195c024fc07b7f48a6fd860a7a64aab8efe9d10",
+    "okto_pulse/core/application/boundary/provider_backstop_matrix.py": "2e42184caad5c1dd822fc4dbaba0bf0bb9ecfdb89e15a96a2720925ced7c99fa",
+    "okto_pulse/core/application/boundary/public_contract_manifest.py": "34c0c92523565a53fb9a765f69df01b529b61a19db3471c6c96a5fe35bd1f75d",
+    "okto_pulse/core/application/boundary/query_scope_gate.py": "5bff70ff01132eec783fd6a72c4e7f048d65e1098bf8c493e3dc174edb5f9213",
+    "okto_pulse/core/application/boundary/readiness_aggregator.py": "403d23c326fcd5425ab56489b8a1ceda168022257c4ace2ceaf84630d68dad9d",
+    "okto_pulse/core/application/boundary/rebuild_audit_storage_gate.py": "248673a399ea3a2115bd6427705095eba725e426ea49985c58fa7dd6fc627077",
+    "okto_pulse/core/application/boundary/relational_adapter_import_gate.py": "43d2651159c952e9efb4a2bc5f1d3e1d9124aa8fa0691464a403905b98c5173b",
+    "okto_pulse/core/application/boundary/relational_residue_gate.py": "7697a75d7386ffca5eef2a3863a80891b53ded437ce5845366d64bfd73b0aa1f",
+    "okto_pulse/core/application/boundary/removal_evidence_binding.py": "c3a224f02ee30c557212af2d9e7742fed8a3ef154f895aa489ad71a13067c9d8",
+    "okto_pulse/core/application/boundary/report.py": "b1725ed6cf7dd8e07a18878e252effaa4afa0d93595ea3b1022007b550a08b01",
+    "okto_pulse/core/application/boundary/repository_checkout.py": "2c1ffd1f98463bffaea0f38ff48795fa130cf1e01bab46f547c84875284b32f8",
+    "okto_pulse/core/application/boundary/runtime_composition_guard.py": "bdd7549710d801be14a1b668058bf6a2fcc3fa87c7e9599119dbbbb876f63c17",
+    "okto_pulse/core/application/boundary/runtime_worker_gate.py": "306d2f3be0b94797f39783a0cef380eae130d7a08a2a5adba8d0226944a0acdc",
+    "okto_pulse/core/application/boundary/saas_closure_report.py": "a6864976f4a2c2a14d5f942e8ff2e3263a8c0706a3872064eda1c37ee13da8ce",
+    "okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py": "d712d4d95fa57d1ec98b4f79670c0394858c4a6f7861d1296a023b4ae9fff390",
+    "okto_pulse/core/application/boundary/service_ownership.py": "ba02c93ed6d002a2df323ac36ebf58caf77aa3a30622a38ac6468fb4882c7cdd",
+    "okto_pulse/core/application/boundary/singleton_gate.py": "916055f88de68e5c51a4e82a43880f6b33b0164bd689f321e1d3c27ac09c1f20",
+    "okto_pulse/core/application/boundary/source_read_consumer_gate.py": "74f6c6f50294c0ac7c8d07c8a7bc8d60e7fda920fe444a023928ee7df95fa93b",
+    "okto_pulse/core/application/boundary/storage_bypass_gate.py": "aaf58ee7b7eabfbb9c1b58c3874be324e2e36dd3e2162920d823b0613b29df0b",
+    "okto_pulse/core/application/boundary/telemetry_dependency_audit.py": "ce84a534d0c7f0db30f259f6a07a3e70743a792e314ab8f426230366dfc2718e",
+    "okto_pulse/core/application/boundary/telemetry_edition_gate.py": "21bc3846e800064285a9c22dc8197d91844a3ca73832c4c7ca3c3c9c3daeba2e",
+    "okto_pulse/core/application/boundary/telemetry_import_gate.py": "050d8ec1bc141b2edd6a4cf6ebdd360eb0fc9579b091159cd013b3658273ab75",
+    "okto_pulse/core/application/boundary/telemetry_product_ownership_gate.py": "53248c503f3776455b6ec329fd390e0bf1dab2afc42be698ef1d4b1ea393d588",
+    "okto_pulse/core/application/boundary/telemetry_sender_ownership_gate.py": "35b9c27e60820072ea964a64c49317371514942dfce0fd202d5c5ff5177249f1",
+    "okto_pulse/core/application/boundary/telemetry_state_boundary_gate.py": "c45e26d0e609aae6ef3a5e765aff0d005824c9d25d2f99ecca55cac8d0881960",
+    "okto_pulse/core/application/boundary/telemetry_store_ownership_gate.py": "7ed5e920c0d90820dd20957dcab0df5aba1d5000d6c9a347acdbc3cd5acb583e",
+    "okto_pulse/core/application/boundary/testing_provider_policy.py": "9d50c24edf00dfb83aca30cc62098df67defe6bffe1dc29bb578c93fcb6cce0b",
+    "okto_pulse/core/application/boundary/transport_session_factory_gate.py": "3810054845ab213f1cd0103a6af19a105c7479960319ca8f9d6c344b93737d2b",
+    "okto_pulse/core/application/boundary/uow_session_gate.py": "c60f7c369cd71e334f256f61bc95ea1f16870a04794e3cd559de010e4ee3991e",
+    "okto_pulse/core/application/boundary/wheel_metadata.py": "4ceaf5c8be9c2060eccaf9d6736ef298f7f8f6985f681107a61ba120c16b6bfb"
+  }
+}

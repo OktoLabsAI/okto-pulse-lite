@@ -1,0 +1,167 @@
+{
+  "status": "Focused coverage for A44, A46 and A47",
+  "control_source": "caeba5f7",
+  "candidate_source": "7e354610637901092c0d31df175dc20da061e533",
+  "control": {
+    "tests": 6,
+    "failures": 5,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 1,
+    "junit": {
+      "path": "D:/tmp/r5q/archive-replay-control-confirmed/junit.xml",
+      "sha256": "d3c2a0af7be854a1a726e0245b82f689ccc14bf457e89939e68723c3b78f18ab"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/archive-replay-control-confirmed/pytest.log",
+      "sha256": "4791511ee57b438bc6a1464998f9ca925c605d757405c1f28cca7611217560a4"
+    },
+    "unexpected_retry_responses": {
+      "tests.test_lite_mcp_progress::test_report_commits_the_same_guide_as_next_and_preserves_scope": "NOT_FOUND",
+      "tests.test_lite_mcp_corrections::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin": "NOT_FOUND",
+      "tests.test_lite_mcp_spec_children::test_mcp_authors_spec_children_with_revision_and_atomic_replay": "NOT_FOUND",
+      "tests.test_lite_mcp_spec_children::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain": "NOT_FOUND",
+      "tests.test_lite_mcp_resources::test_lite_resource_saves_use_native_storage_and_revisions": "NOT_FOUND"
+    }
+  },
+  "candidate": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 22,
+    "junit": {
+      "path": "D:/tmp/r5q/archive-replay-extended/junit.xml",
+      "sha256": "e44c1d4b53347a1b7dd51da099ba5a03ddda2d0bc2d1877a31623187c309bd24"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/archive-replay-extended/pytest.log",
+      "sha256": "cf54eede91de725a7a4f7c3355e49040c2bb5d3e5a29cc8e9adbe450511e8ef1"
+    }
+  },
+  "operations": [
+    "pulse_report_progress",
+    "pulse_relation_save.corrects",
+    "pulse_criterion_save",
+    "pulse_scenario_save",
+    "pulse_requirement_save",
+    "pulse_decision_save",
+    "pulse_resource_save"
+  ],
+  "checks": [
+    "Exact committed response remains available after archiving its scoped target.",
+    "Native Spec retirement cascades to the Card with the attachment; its committed retry still succeeds.",
+    "Fresh writes against archived targets return NOT_FOUND.",
+    "A changed request returns request_id_reused for tested progress, corrective and resource operations.",
+    "Revoking scenario execution permission denies progress replay.",
+    "Existing competing mutations and revision conflicts retain their prior responses."
+  ],
+  "installed": {
+    "wheel": {
+      "path": "D:/tmp/r5q/archive-replay-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "9948bd6f4add933bc382ea1c4017d517e47a4bce82708397f522ac304adb9968"
+    },
+    "smoke_path": "D:/tmp/r5q/archive-replay-pkg/smoke.json",
+    "status": "PASS",
+    "smoke": {
+      "path": "D:/tmp/r5q/archive-replay-pkg/smoke.json",
+      "sha256": "c71fa4f1395ceee03316da10d342b6867e918dce4c93bc86d1a2643d3203a2db"
+    },
+    "results": {
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "06271695-c4ed-5d2f-9c26-950551feb90c",
+          "6f9c971e-0ed5-400e-9f00-e5f293aaadf2"
+        ],
+        "html_sha256": "f7ab4979d36e06b75ab2f6ce8dba49cffa0a812539f85a052e5ac289b3d7f1d8",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "06271695-c4ed-5d2f-9c26-950551feb90c",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1474,
+        "payload_sha256": "1780f58fffd38473c384daf46f90063fd4709456086c44b56efcfa2fa7d4701f",
+        "wheel_sha256": "9948bd6f4add933bc382ea1c4017d517e47a4bce82708397f522ac304adb9968",
+        "installed_member_count": 1478
+      }
+    },
+    "contract_registry": {
+      "mcp_crosswalk": {
+        "path": "D:/tmp/r5q/archive-replay-pkg/mcp-crosswalk.json",
+        "sha256": "8f9b63e83654bb03b8a61a3aafa1cb97d9cb99a428dbc649c7939d6a3ea804b3"
+      },
+      "rest_registry": {
+        "path": "D:/tmp/r5q/archive-replay-pkg/rest-contract.json",
+        "sha256": "c060268c8ae75a235ab4594429ff66f364cd568c4cf3f2599bff28dd01054f1a"
+      },
+      "probe_log": {
+        "path": "D:/tmp/r5q/archive-replay-pkg/crosswalk-retest.log",
+        "sha256": "d2867695b81eb939bca17bbb6058b287b50587950f5f5e7aa17b494838f994a3"
+      },
+      "baseline_mcp_names": 290,
+      "public_mcp_tools": 19,
+      "rest_registrations": 457,
+      "removed_openapi_operations": []
+    }
+  },
+  "data_isolation": "All SQLite and graph writes occurred under disposable D:/tmp/r5q run directories.",
+  "tagged_core": {
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 35,
+    "junit": {
+      "path": "D:/tmp/r5q/structured-mcp-upstream/junit.xml",
+      "sha256": "6b8d63f8c8a566b7887248881c761c36010430d6f2a0e7a5ebfcff9d42e676ff"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/structured-mcp-upstream/pytest.log",
+      "sha256": "054926654f9f4e79ed66e5a6ea22890fa710a4a605dc8fcc34c6c51c10968948"
+    },
+    "commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+  },
+  "retained_core": {
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 35,
+    "junit": {
+      "path": "D:/tmp/r5q/structured-mcp-retained/junit.xml",
+      "sha256": "8d8b19b2c55f3d5c67b8ef3e67e220f5c68ccfaefcbd2d92a239942600bb372f"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/structured-mcp-retained/pytest.log",
+      "sha256": "49b2540c61ddfacb1a7eca6ff4b0b1125aaf1532d748ac08ff4324fd464c990a"
+    }
+  },
+  "structured_tool_crosswalk": {
+    "status": "CHECKPOINT",
+    "legacy_tools": [
+      "okto_pulse_add_api_contract",
+      "okto_pulse_update_spec_api_contract",
+      "okto_pulse_add_business_rule",
+      "okto_pulse_add_integration_requirement",
+      "okto_pulse_add_observability_requirement",
+      "okto_pulse_add_test_scenario",
+      "okto_pulse_update_test_scenario",
+      "okto_pulse_add_decision"
+    ],
+    "scope": "Same 35 native cases passed on tagged Core and retained Core. Lite exercises structured storage and committed retries. Full field-level transport equivalence is pending."
+  }
+}

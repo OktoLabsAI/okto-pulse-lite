@@ -1,0 +1,315 @@
+{
+  "acceptance": [
+    "A07",
+    "A08",
+    "A29",
+    "A30",
+    "A41",
+    "A42",
+    "A43",
+    "A44",
+    "A45",
+    "A46",
+    "A48",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M03",
+    "M10",
+    "M14",
+    "R02",
+    "R04",
+    "R08",
+    "K12",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "2bcdd70f87aef886ca76573e72fbf8a3e298bd134ff0f1e56e46d3db85a98ea6",
+    "wheel_sha256": "4fb10ecf8b24e728f60d366dcdf773edf68f3a6d2b20d66ed46f7bad65325ed5",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "a15ffd288d676fbb227117050d2009535ac10b1dbaf12f3537d83c0843ff8c12",
+  "wheel_members_changed": [
+    "core/application/use_cases/base.py",
+    "core/application/use_cases/board_access.py",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/analytics.py",
+    "pulse_lite/inbound/rest_adapter.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "public_mcp_contract_schemas_unchanged": 38,
+  "operation_mappings": {
+    "okto_pulse_archive_topic": {
+      "operations": [
+        {
+          "method": "PATCH",
+          "path": "/api/v1/topics/{topic_id}"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "Immutable parent Board. Verify the Topic in GET /api/v1/boards/{board_id}/topics?include_archived=true.",
+        "topic_id": "path.topic_id"
+      },
+      "result_mapping": {
+        "success": "HTTP 200",
+        "topic": "REST response body",
+        "impact": "Use body.id as topic_id and copy the four Story count fields.",
+        "message": "Legacy informational prose from the archived state and body.name."
+      },
+      "transport_rules": [
+        "The local operator must have write access to the Topic's Board. The Topic write preserves its Stories."
+      ],
+      "fixed_body_fields": {
+        "body.archived": true
+      }
+    },
+    "okto_pulse_convert_stories_to_ideation": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/boards/{board_id}/stories/convert-to-ideation"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "description": "body.description",
+        "ideation_id": "body.ideation_id",
+        "mockup_ids": "body.mockup_ids",
+        "problem_statement": "body.problem_statement",
+        "proposed_approach": "body.proposed_approach",
+        "story_ids": "body.story_ids",
+        "title": "body.title"
+      },
+      "result_mapping": {
+        "success": "body.success",
+        "ideation": "body.ideation.id, title and status",
+        "links": "body.links projected to id, story_id and ideation_id",
+        "propagated_mockups": "body.propagated_mockups"
+      },
+      "transport_rules": [
+        "Trim Story and mockup IDs and discard blank items. Send at least one Story ID.",
+        "Omit an empty raw mockup array to keep the legacy all-mockups default. Send an empty normalized array for an explicit list reduced to zero items.",
+        "Omit empty optional strings and convert literal backslash-n sequences in the three text fields to newlines.",
+        "Omit ideation_id to create a new Ideation. Supply it to link the Stories to an existing editable Ideation in the Board.",
+        "The native service limits each Story to one Ideation and rejects a link to a different one."
+      ],
+      "fixed_body_fields": {
+        "body.mark_converted": true
+      }
+    },
+    "okto_pulse_copy_qa_to_card": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "card_id": "path.card_id",
+        "spec_id": "path.spec_id"
+      },
+      "result_mapping": {
+        "success": "body.success",
+        "copied": "body.copied",
+        "reason": "body.reason when no answered Q&A exists"
+      },
+      "transport_rules": [
+        "Both parents must belong to the selected Board. Answered items become one Card comment per successful copy."
+      ]
+    },
+    "okto_pulse_get_analytics": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/boards/{board_id}/analytics/metrics"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "from_date": "query.from_date",
+        "metric_type": "query.metric_type",
+        "to_date": "query.to_date"
+      },
+      "result_mapping": {
+        "data": "REST response body"
+      },
+      "transport_rules": [
+        "An active local bearer key must be assigned to the selected Board.",
+        "Overview is the default. Projections use the native dispatcher for all eleven metric types.",
+        "Date-only upper bounds include the selected UTC day. Timestamp upper bounds are exclusive. Empty or unparseable dates retain native optional bounds.",
+        "Unknown metrics and inverted canonical windows return HTTP 400. Inaccessible Boards return the missing-Board HTTP 404."
+      ]
+    },
+    "okto_pulse_list_agents": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/agents/board/{board_id}"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id"
+      },
+      "result_mapping": {
+        "agents": "REST response array with identity, description, objective, active state and timestamps.",
+        "role_summary": "Legacy effective role summary retired under M14/R04."
+      },
+      "transport_rules": [
+        "Use the local operator's Board access for the existing administration list."
+      ]
+    },
+    "okto_pulse_list_board_members": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/boards/{board_id}"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id"
+      },
+      "result_mapping": {
+        "owner": "body.owner_id and type=user",
+        "agents": "body.agents projected to id, name, description, objective, is_active and type=agent"
+      },
+      "transport_rules": [
+        "Use the local operator's Board access for the existing Board detail."
+      ]
+    },
+    "okto_pulse_list_snapshots": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/ideations/{ideation_id}/snapshots"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/refinements/{refinement_id}/snapshots"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "Immutable parent Board. Verify board_id using the corresponding parent detail route.",
+        "entity_id": "path.ideation_id or path.refinement_id",
+        "entity_type": "Select the ideations or refinements route."
+      },
+      "result_mapping": {
+        "entity_type": "Selected route family",
+        "entity_id": "Parent path ID",
+        "count": "Length of the REST snapshot array",
+        "snapshots": "REST snapshot array"
+      },
+      "transport_rules": []
+    },
+    "okto_pulse_restore_topic": {
+      "operations": [
+        {
+          "method": "PATCH",
+          "path": "/api/v1/topics/{topic_id}"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "Immutable parent Board. Verify the Topic in GET /api/v1/boards/{board_id}/topics?include_archived=true.",
+        "topic_id": "path.topic_id"
+      },
+      "result_mapping": {
+        "success": "HTTP 200",
+        "topic": "REST response body",
+        "impact": "Use body.id as topic_id and copy the four Story count fields.",
+        "message": "Legacy informational prose from the archived state and body.name."
+      },
+      "transport_rules": [
+        "The local operator must have write access to the Topic's Board. The Topic write preserves its Stories."
+      ],
+      "fixed_body_fields": {
+        "body.archived": false
+      }
+    }
+  },
+  "input_bindings_verified": 24,
+  "pending_full_crosswalk": {
+    "before": 34,
+    "after": 26
+  },
+  "preceding_wheel_regression": {
+    "assigned_board_metrics": 404,
+    "junit_sha256": "f5ad4681a04cf242453ad617156f6ed002d17bcdbcbab8d26140dd41421de489"
+  },
+  "source_tests": {
+    "retained_collaboration_and_analytics": {
+      "passed": 174,
+      "junit_sha256": "114343816ece8fd7f77d2c6382adb7b027e14365505918412d657c0725108d95"
+    },
+    "topic_archive_restore_and_story_conversion_with_final_state_fence": {
+      "passed": 2,
+      "junit_sha256": "e36aaf0635bbace41f95ac748c73be1f5156b50c2e1404c90d30a283149c1252"
+    },
+    "assigned_agent_metrics": {
+      "passed": 1,
+      "junit_sha256": "c3725c3a2e5a24862584bd780f1b118efb9a15791d325a86dec740bf7e082e22"
+    },
+    "initial_tagged_self_answer_expectation": {
+      "failed": [
+        "test_qa_ask_and_answer"
+      ],
+      "junit_sha256": "067563f2dbd848023fe2e3b0ec9b54af45eb45543ee81ac60348705518efe441",
+      "resolution": "M03/R02 allows the same agent to ask and answer. The retained Ideation and Refinement tests check option validity, persisted selection and both actor fields."
+    }
+  },
+  "installed_tests": {
+    "retained_collaboration_and_analytics": {
+      "passed": 174,
+      "junit_sha256": "67f7d9118b3b8ad10bf8fde52b0007ff20960e2ca563c0b0fd2e8b86098d1760"
+    },
+    "assigned_agent_metrics_and_existing_agent_reads": {
+      "passed": 3,
+      "junit_sha256": "712c07048214b14b2dd2ad5decc8fd5664f609408eb26582443ca67a333e0855"
+    },
+    "public_mcp_host_and_resources": {
+      "passed": 5,
+      "junit_sha256": "038f4a175206231146cd7f31f1acf036e850bba810046ecdc172e2a981ea4696"
+    },
+    "core_fixture_origin_guard": "Retained conftest with its origin assertion pointed to the candidate wheel site-packages.",
+    "scratch_sqlite": true
+  },
+  "metrics_behavior": {
+    "native_metric_types": [
+      "overview",
+      "funnel",
+      "quality",
+      "velocity",
+      "coverage",
+      "agents",
+      "board_kg",
+      "canonical_coverage",
+      "flow_health",
+      "spec_readiness",
+      "policy_resource_readiness"
+    ],
+    "native_response_comparison": "Exact decoded JSON parity for the eleven types with a fixed canonical as-of instant.",
+    "utc_timestamp_and_date_boundaries_verified": true,
+    "absent_or_unknown_bearer": 401,
+    "missing_or_unassigned_board": 404,
+    "unknown_metric_and_invalid_canonical_window": 400
+  },
+  "preceding_openapi_comparison": {
+    "before_sha256": "12cf399b137b6a49fccbd40e6cf40411df4ef66355ff9e9bb6b91bb61fe4a03a",
+    "after_sha256": "d13f20fb67046d70a9aceac2274a6771c062ff41cbecd86131d2f9dfc84298ff",
+    "added_operations": [
+      "GET /api/v1/boards/{board_id}/analytics/metrics"
+    ],
+    "all_preexisting_paths_components_and_security_unchanged": true,
+    "before_paths": 374,
+    "before_component_schemas": 811
+  }
+}

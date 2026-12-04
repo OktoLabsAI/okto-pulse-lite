@@ -1,0 +1,7 @@
+{
+  "omitted_declaration": "ui_components:community:frontend/src/components/code-traceability/TraceabilityDisclosure.tsx#TraceabilityEmptyState:TraceabilityEmptyState:79",
+  "positive_exit": 0,
+  "omission_exit": 1,
+  "positive_sha256": "01f521f00faadcb24e9bb8dd11e9515bc4746c58f0e7c6e374a32ea50f65299a",
+  "omission_sha256": "5cfafca0c434512def447be5281e689b8a6bbe4bb3b4d0e06042bc0e4300566f"
+}

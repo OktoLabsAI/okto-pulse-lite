@@ -1,0 +1,603 @@
+{
+  "cases": {
+    "final.card": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}",
+      "status": 200,
+      "body": {
+        "missing_link_context": {
+          "status": "available",
+          "mode": "advisory",
+          "authority": "relational_source",
+          "would_block_done": false,
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "id": "0dc023c1-9804-5125-b8b1-8df3e01032e1",
+        "board_id": "f0442c94-e29d-4558-a2f4-7d5678fc25eb",
+        "spec_id": "d7c2444b-8d37-43f2-9b9b-8c740d86ddb2",
+        "scenario_reference_context": {
+          "contract_version": "card-scenario-reference-context/v1",
+          "status": "available",
+          "source_fingerprint": "a5bce59908b52d06980e0e35d8fea70aa1c183020206dedf4ead4523c7017195",
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "validation_config": {
+          "required": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "resolved_from": "board",
+          "resolved_sources": {
+            "required": "board",
+            "min_confidence": "board",
+            "min_completeness": "board",
+            "max_drift": "board"
+          }
+        },
+        "title": "Record effort on the fixture",
+        "description": null,
+        "details": null,
+        "status": "in_progress",
+        "subject_version": 1,
+        "priority": "none",
+        "position": 0,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T07:22:07",
+        "updated_at": "2026-11-30T07:22:19",
+        "due_date": null,
+        "labels": null,
+        "test_scenario_ids": null,
+        "screen_mockups": null,
+        "knowledge_bases": [],
+        "conclusions": null,
+        "architecture_designs": [],
+        "attachments": [],
+        "qa_items": [],
+        "comments": [],
+        "card_type": "normal",
+        "origin_task_id": null,
+        "severity": null,
+        "expected_behavior": null,
+        "observed_behavior": null,
+        "steps_to_reproduce": null,
+        "action_plan": null,
+        "linked_test_task_ids": null,
+        "skip_task_requirement_link_gate": false,
+        "validations": null,
+        "rejection_records": [],
+        "current_rejection_kind": null,
+        "current_rejection_id": null,
+        "current_rejection_code": null,
+        "current_rejection_summary": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null
+      }
+    },
+    "human.restart_replay": {
+      "method": "POST",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 200,
+      "body": {
+        "contract_version": "human-task-submission-result/v1",
+        "submission_id": "human_submission_146ddc2b1a044de49f9cb85fc1e0e469",
+        "receipt_id": "human_receipt_883f07f4f7e44309accbc5034cfa7fdd",
+        "card_version": 1,
+        "spec_edition": 1,
+        "status": "in_progress",
+        "replayed": true,
+        "summary": {
+          "contract_version": "task-delivery-summary/v1",
+          "board_id": "f0442c94-e29d-4558-a2f4-7d5678fc25eb",
+          "spec_id": "d7c2444b-8d37-43f2-9b9b-8c740d86ddb2",
+          "card_id": "0dc023c1-9804-5125-b8b1-8df3e01032e1",
+          "spec_edition": 1,
+          "card_version": 1,
+          "snapshot_id": null,
+          "population_known": false,
+          "evaluation_complete": false,
+          "state": "updating_or_unknown",
+          "reason_code": "updating",
+          "reason": "Updating delivery status. Please wait for confirmation.",
+          "next_action": null,
+          "pending_count": null,
+          "historical_status": "in_progress",
+          "last_update": null
+        }
+      }
+    },
+    "final.spec": {
+      "method": "GET",
+      "route": "/api/v1/specs/{spec_id}",
+      "status": 200,
+      "body": {
+        "missing_link_context": {
+          "status": "available",
+          "mode": "advisory",
+          "authority": "relational_source",
+          "would_block_done": false,
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "execution_contract": {
+          "contract_version": "spec-execution-contract/v1",
+          "board_id": "f0442c94-e29d-4558-a2f4-7d5678fc25eb",
+          "spec_id": "45521010-17d1-49c8-b783-aee621c6e730",
+          "adopted_in_edition": 1,
+          "actor_id": "local-user",
+          "origin": "new_spec"
+        },
+        "id": "45521010-17d1-49c8-b783-aee621c6e730",
+        "board_id": "f0442c94-e29d-4558-a2f4-7d5678fc25eb",
+        "title": "Retain the note boundary",
+        "description": null,
+        "context": null,
+        "functional_requirements": [
+          {
+            "id": "fr_note",
+            "text": "Keep the note readable.",
+            "status": "active"
+          }
+        ],
+        "technical_requirements": [],
+        "acceptance_criteria": [],
+        "test_scenarios": [],
+        "screen_mockups": null,
+        "business_rules": [],
+        "api_contracts": [],
+        "integration_requirements": [],
+        "observability_requirements": [],
+        "decisions": [],
+        "project_structure": null,
+        "project_structure_revision": 0,
+        "project_structure_digest": null,
+        "skip_test_coverage": false,
+        "skip_rules_coverage": false,
+        "skip_decisions_coverage": false,
+        "skip_trs_coverage": false,
+        "skip_contract_coverage": false,
+        "skip_ir_coverage": false,
+        "skip_or_coverage": false,
+        "skip_code_evidence_coverage": false,
+        "skip_delivery_evidence": false,
+        "require_task_validation": null,
+        "validation_min_confidence": null,
+        "validation_min_completeness": null,
+        "validation_max_drift": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "status": "draft",
+        "edition": 1,
+        "last_started_edition": null,
+        "dependency_readiness": {
+          "spec_id": "45521010-17d1-49c8-b783-aee621c6e730",
+          "board_id": "f0442c94-e29d-4558-a2f4-7d5678fc25eb",
+          "can_start": true,
+          "ready": true,
+          "reason_code": null,
+          "current_edition": 1,
+          "last_started_edition": null,
+          "active_dependency_count": 0,
+          "unmet_count": 0,
+          "blocking_count": 0,
+          "archived_blocking_count": 0,
+          "unfinished_blocking_count": 0,
+          "blockers_truncated": false,
+          "current_edition_started": false,
+          "blockers": []
+        },
+        "version": 1,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T07:23:59",
+        "updated_at": "2026-11-30T07:23:59",
+        "labels": null,
+        "ideation_id": null,
+        "refinement_id": "00000000-0000-4000-a000-000000000171",
+        "source_refinement_snapshot_id": "71be82cc-3f56-4b1e-a48c-e2096bbbaf89",
+        "source_refinement_version": 1,
+        "delivery_context": "brownfield",
+        "delivery_context_provenance": {
+          "value": "brownfield",
+          "inherited_value": "brownfield",
+          "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+          "source_refinement_version": 1,
+          "override_reason": null
+        },
+        "source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "refinement",
+          "subject_id": "00000000-0000-4000-a000-000000000171",
+          "subject_version": 1,
+          "delivery_context": "brownfield",
+          "delivery_context_provenance": {
+            "value": "brownfield",
+            "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+            "source_refinement_version": 1
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_sha256": "34d50269fe2f1857bf189d4148f49f1395d8650ad7980659bf999e94e84db1fb",
+        "cards": [],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "mockup_snapshot": "04b1891af777efb8c5a6700edc173bcb6e6887ec9ff9ff1212b5d490b894ed40",
+        "scenario_snapshot": "013ce68393c1c9774b6e5d568b05e16cf9ab6ea92c7cbbe9904064a32dfe5a82"
+      }
+    },
+    "final.projection": {
+      "method": "GET",
+      "route": "/api/v1/boards/{board_id}/code-traceability-projection",
+      "status": 200,
+      "body": {
+        "subject_type": "spec",
+        "subject_id": "45521010-17d1-49c8-b783-aee621c6e730",
+        "subject_version": 1,
+        "profile": "summary",
+        "context_scope": "default",
+        "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+        "source_refinement_snapshot_id": "71be82cc-3f56-4b1e-a48c-e2096bbbaf89",
+        "source_refinement_version": 1,
+        "source_context": {
+          "delivery_context": "brownfield",
+          "delivery_context_provenance": {
+            "value": "brownfield",
+            "inherited_value": "brownfield",
+            "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+            "source_refinement_version": 1,
+            "override_reason": null
+          },
+          "investigation_outcome": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "evidence_applicable": null,
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "source_context_snapshot": null,
+        "current_source_context": null,
+        "refinement_source_compatibility": null,
+        "source_context_items": [],
+        "contextual_evidence_coverage": {
+          "total": 0,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 0,
+          "pending_ids": [],
+          "coverage_pct": null,
+          "projection_complete": true
+        },
+        "obligation_evidence_mappings": [],
+        "referenced_evidence_ids": [],
+        "gate_readiness": {
+          "mode": "advisory",
+          "phases": [
+            "spec_evidence_disposition"
+          ],
+          "allowed": true,
+          "passed": true,
+          "blockers": [],
+          "evidence_disposition_coverage": {
+            "total": 0,
+            "linked": 0,
+            "dispositioned": 0,
+            "pending": 0,
+            "pending_ids": [],
+            "coverage_pct": 100.0
+          },
+          "evidence_coverage_skipped": false,
+          "target_entity_coverage": {
+            "total": 0,
+            "covered": 0,
+            "pending": 0,
+            "pending_entity_ids": [],
+            "coverage_pct": 100.0
+          },
+          "receipt_currentness": {},
+          "resolution_freshness": {}
+        },
+        "heads": [],
+        "evidence": [],
+        "inherited_evidence_ids": [],
+        "direct_evidence_ids": [],
+        "links": [],
+        "dispositions": [],
+        "targets": [],
+        "target_spec_links": [],
+        "target_evidence_links": [],
+        "resolutions": [],
+        "overlaps": [],
+        "waivers": [],
+        "counts": {
+          "heads": 0,
+          "receipts": 0,
+          "evidence": 0,
+          "source_context_items": 0,
+          "links": 0,
+          "dispositions": 0,
+          "targets": 0,
+          "resolutions": 0,
+          "executions": 0,
+          "overlaps": 0,
+          "waivers": 0
+        },
+        "coverage": {
+          "total": 0,
+          "linked": 0,
+          "dispositioned": 0,
+          "pending": 0,
+          "pending_ids": [],
+          "coverage_pct": 100.0,
+          "skipped": false
+        },
+        "target_coverage": {
+          "total": 0,
+          "covered": 0,
+          "pending": 0,
+          "pending_entity_ids": [],
+          "coverage_pct": 100.0
+        },
+        "resolution_freshness": {}
+      }
+    },
+    "rebase.after_failed_preview": {
+      "method": "POST",
+      "route": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase/preview",
+      "status": 200,
+      "body": {
+        "operation": "spec_code_evidence_rebase",
+        "board_id": "f0442c94-e29d-4558-a2f4-7d5678fc25eb",
+        "spec_id": "45521010-17d1-49c8-b783-aee621c6e730",
+        "expected_spec_version": 1,
+        "resulting_spec_version": 2,
+        "current_refinement_snapshot_id": "71be82cc-3f56-4b1e-a48c-e2096bbbaf89",
+        "current_refinement_version": 1,
+        "target_refinement_snapshot_id": "23b30862-1cea-4d40-8c6d-2a8d6e0c5ae9",
+        "target_refinement_version": 3,
+        "current_delivery_context_provenance": {
+          "value": "brownfield",
+          "inherited_value": "brownfield",
+          "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+          "source_refinement_version": 1,
+          "override_reason": null
+        },
+        "target_delivery_context_provenance": {
+          "value": "hybrid",
+          "inherited_value": "hybrid",
+          "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+          "source_refinement_version": 3,
+          "override_reason": null
+        },
+        "resulting_delivery_context_provenance": {
+          "value": "hybrid",
+          "inherited_value": "hybrid",
+          "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+          "source_refinement_version": 3,
+          "override_reason": null
+        },
+        "delivery_context_delta": {
+          "effective_value_changed": true,
+          "inherited_value_changed": true,
+          "override_state_changed": false,
+          "override_reason_changed": false
+        },
+        "current_source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "refinement",
+          "subject_id": "00000000-0000-4000-a000-000000000171",
+          "subject_version": 1,
+          "delivery_context": "brownfield",
+          "delivery_context_provenance": {
+            "value": "brownfield",
+            "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+            "source_refinement_version": 1
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 0,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 0,
+          "technical_details_available": false
+        },
+        "current_source_context_sha256": "34d50269fe2f1857bf189d4148f49f1395d8650ad7980659bf999e94e84db1fb",
+        "target_source_context_manifest": {
+          "contract_version": 2,
+          "subject_type": "refinement",
+          "subject_id": "00000000-0000-4000-a000-000000000171",
+          "subject_version": 3,
+          "delivery_context": "hybrid",
+          "delivery_context_provenance": {
+            "value": "hybrid",
+            "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+            "source_refinement_version": 3
+          },
+          "current_receipts": [],
+          "investigation_outcome": null,
+          "evidence_applicable": null,
+          "role_counts": {
+            "current_implementation_count": 0,
+            "existing_scaffold_count": 0,
+            "existing_constraint_count": 1,
+            "reference_pattern_count": 0
+          },
+          "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+          "items_not_current_implementation_count": 1,
+          "technical_details_available": true
+        },
+        "target_source_context_sha256": "147b9e93db6ad32090976835b614714f476514b6ea7b5deb577772e4079a58a3",
+        "source_context_delta": {
+          "changed": true,
+          "investigation": {
+            "changed": false,
+            "head_changed_source_refs": [],
+            "current_receipt_changed_source_refs": [],
+            "outcome_changed": false,
+            "previous_outcome": null,
+            "next_outcome": null
+          },
+          "evidence": {
+            "changed": true,
+            "context_sha256_changed_evidence_ids": [
+              "code_evidence_67c199435698423cb518273996dc11e5"
+            ],
+            "role_counts_changed": true,
+            "previous_role_counts": {
+              "current_implementation_count": 0,
+              "existing_scaffold_count": 0,
+              "existing_constraint_count": 0,
+              "reference_pattern_count": 0
+            },
+            "next_role_counts": {
+              "current_implementation_count": 0,
+              "existing_scaffold_count": 0,
+              "existing_constraint_count": 1,
+              "reference_pattern_count": 0
+            }
+          }
+        },
+        "added_evidence_ids": [
+          "code_evidence_67c199435698423cb518273996dc11e5"
+        ],
+        "removed_evidence_ids": [],
+        "superseded_evidence_pairs": [],
+        "stale_link_ids": [],
+        "invalid_disposition_ids": [],
+        "superseded_evidence": [],
+        "preview_sha256": "cafea2a8f9c4a20bf4904a2969d8d17885f48829d27aae751748d714ba718e79"
+      }
+    }
+  },
+  "state": {
+    "peer_board_id": "0b2313de-a037-4600-9a49-9061551e118b",
+    "board_id": "f0442c94-e29d-4558-a2f4-7d5678fc25eb",
+    "human_spec_id": "d7c2444b-8d37-43f2-9b9b-8c740d86ddb2",
+    "card_id": "0dc023c1-9804-5125-b8b1-8df3e01032e1",
+    "human_intent": {
+      "contract_version": "human-task-submission/v1",
+      "action": "progress",
+      "content": "  Revise the note.\r\nKeep its boundary.  ",
+      "remaining": " Review the second format. ",
+      "expected_card_version": 1,
+      "expected_spec_edition": 1,
+      "idempotency_key": "human-review-notes-1"
+    },
+    "human_submission": "human_submission_146ddc2b1a044de49f9cb85fc1e0e469",
+    "human_receipt": "human_receipt_883f07f4f7e44309accbc5034cfa7fdd",
+    "human_correction": "human_submission_640081ed5b7845be9c2d7db7d35c49c1",
+    "correction_receipt": "human_receipt_c262381eae514090a7b4c7d4e3df9304",
+    "first": {
+      "snapshot_id": "71be82cc-3f56-4b1e-a48c-e2096bbbaf89",
+      "version": 1,
+      "manifest": {
+        "contract_version": 2,
+        "subject_type": "refinement",
+        "subject_id": "00000000-0000-4000-a000-000000000171",
+        "subject_version": 1,
+        "delivery_context": "brownfield",
+        "delivery_context_provenance": {
+          "value": "brownfield",
+          "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+          "source_refinement_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "sha256": "34d50269fe2f1857bf189d4148f49f1395d8650ad7980659bf999e94e84db1fb",
+      "evidence": []
+    },
+    "spec_id": "45521010-17d1-49c8-b783-aee621c6e730",
+    "evidence_id": "code_evidence_67c199435698423cb518273996dc11e5",
+    "receipt_id": "code_receipt_94d129d35afb4ac2b32c782aee108f03",
+    "source_ref": "source_ffc930823b004651ad4211787d461d41",
+    "request_id": "code_request_559e3da838fe4ecd95dbac35deeab1e9",
+    "agent_id": "f22aa0ae-2e9b-4c5d-9418-3858098e9931",
+    "target": {
+      "snapshot_id": "23b30862-1cea-4d40-8c6d-2a8d6e0c5ae9",
+      "version": 3,
+      "manifest": {
+        "contract_version": 2,
+        "subject_type": "refinement",
+        "subject_id": "00000000-0000-4000-a000-000000000171",
+        "subject_version": 3,
+        "delivery_context": "hybrid",
+        "delivery_context_provenance": {
+          "value": "hybrid",
+          "source_refinement_id": "00000000-0000-4000-a000-000000000171",
+          "source_refinement_version": 3
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 1,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 1,
+        "technical_details_available": true
+      },
+      "sha256": "147b9e93db6ad32090976835b614714f476514b6ea7b5deb577772e4079a58a3",
+      "evidence": [
+        {
+          "evidence_id": "code_evidence_67c199435698423cb518273996dc11e5",
+          "content_sha256": "08e807d20de6bae15f28aaaba2df76d0dbed01912d4cdac4f471ac81b0b574ca",
+          "lifecycle_status": "active",
+          "context_contract_version": 2,
+          "context_origin": "authored",
+          "context_sha256": "c1abed6df5b32e15c38d6b62f2be01ef7c773514c5b56a3f9afc7877924ff133"
+        }
+      ]
+    },
+    "projection_query": {
+      "subject_type": "spec",
+      "subject_id": "45521010-17d1-49c8-b783-aee621c6e730",
+      "subject_version": 1
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "baseline_control_commit": "38bc5158",
+  "authority": [
+    "M02",
+    "M07",
+    "K04",
+    "K15",
+    "K17",
+    "A46",
+    "A47"
+  ],
+  "scope": {
+    "before": "Two controls showed that one public request ID could commit a Card precedence and a Spec precedence, or commit both a Spec add and remove.",
+    "after": "The public relation writer checks existing Lite and native Spec receipts under the same SQLite write transaction. Cross-writer and cross-action reuse returns CONFLICT with request_id_reused when the ID is already held by another binding. Native permission, revision checks and audit records retain their existing ownership.",
+    "concurrency": "With the same new request ID, concurrent valid Card and Spec precedence requests produced one success and one typed conflict. The successful arguments reproduced the exact result and REST confirmed the winner's Card dependency state.",
+    "existing_data": "The compatibility fixture created an overlapping pair of historical receipts through the original mutation paths. The current writer still returned each exact original response. No data migration or schema change was needed.",
+    "public_contract": "The shared test host verified the published tool contract. A46 and A47 remain partial across the rest of the operation variants."
+  },
+  "pre_change_mcp_suite": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/mcp-revision-current/junit.xml",
+      "sha256": "6b8508bda3b619cf7058f129a7b79efe874520071515e8dec4d9a238c23409d4"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/mcp-revision-current/pytest.log",
+      "sha256": "c7c3e6fee1860a144dd5c60592f0608fc8d1f4b5a5bb429254fab6e8867ec49d"
+    }
+  },
+  "pre_change_reproduction": {
+    "tests": 2,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/relation-idempotency-red/junit.xml",
+      "sha256": "912ac646702bed306f1647c2241cd8268454d9b473f23c54f246fff80deee266"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/relation-idempotency-red/pytest.log",
+      "sha256": "c5ea4076240dbc2ca7b9ae919f141cf3c0bd26ffb90f7050bc10256f188434b2"
+    }
+  },
+  "source_regression": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/relation-idempotency-regression/junit.xml",
+      "sha256": "0218ee02a632e08d309396e9ca78349b8e871f44c6a7973a6512658e77c0387b"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/relation-idempotency-regression/pytest.log",
+      "sha256": "dd4e8b61a847420958fc7488b71df489d7006a9c40564ce655e8d4a1525d3529"
+    }
+  },
+  "installed_primary": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/relation-idempotency-installed/junit.xml",
+      "sha256": "a7e2010cde8a32e120c2d7ce16752b091c841a2d2318f6f4b8310b0e1b6d7053"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/relation-idempotency-installed/pytest.log",
+      "sha256": "c890086cdc7e70b27dbd9a08865710cfbbd953c2dce4d7d02df976df9f32f714"
+    }
+  },
+  "installed_concurrent_and_legacy_case": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/relation-idempotency-installed-race/junit.xml",
+      "sha256": "6df1aad208c4e236afef5e4b2b2935ed30be05d9a74eaf41645c99555d0e83a3"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/relation-idempotency-installed-race/pytest.log",
+      "sha256": "801c6f915d808da2638c0e62f2754c2817f5e646baa145b1e38a4cd73b1e3a3f"
+    }
+  },
+  "runtime_wheel": {
+    "path": "D:/tmp/r5q/relation-idempotency-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "1bcd6aedaed93caa808cc004121f15bf80ae2cfadd4681b62c76f8199d27af0c"
+  },
+  "production_sources": [
+    {
+      "path": "src/pulse_lite/adapters/sqlalchemy_lite_progress.py",
+      "sha256": "d791ab7b856c454aa2118c96cdd7a40ad2cc37d1a4689023a1a54351db1135ae"
+    },
+    {
+      "path": "src/pulse_lite/inbound/lite_mcp_cards.py",
+      "sha256": "5c030ef836b87e8c7a7f80c1ce4f1787f36761772c1641c715d59e9067534138"
+    },
+    {
+      "path": "src/pulse_lite/inbound/lite_mcp_corrections.py",
+      "sha256": "9f77dc14e912744fbf6c2b429e42f05b1b5a3ecdcba17d8cd1dc08d83ff3ef7e"
+    },
+    {
+      "path": "src/pulse_lite/inbound/lite_mcp_relation.py",
+      "sha256": "2b6cde4db73ac2933d7214835a159f96a7e57bf3e4292900e5c2dc228cdf3808"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/test_lite_mcp_cards.py",
+      "sha256": "ad9793d6b233501c02a556eff0696f7780d201e31282c95a6ec3bcd9be2a26ca"
+    },
+    {
+      "path": "tests/test_skm_spec_dependency_persistence.py",
+      "sha256": "bbfd2922dcf1f9077f4ba394852d48be319e6eab69659d90009488e18583ac40"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "pinned after restart": {
+    "source": "board_link",
+    "version": 1,
+    "pinned_version": 1,
+    "catalog_version": 2,
+    "version_is_current": false
+  },
+  "blocking rejects absent binding": {
+    "method": "POST",
+    "status": 422,
+    "gate": {
+      "mode": "blocking",
+      "outcome": "blocked",
+      "reason": "design_system_required",
+      "expected_design_system_version": 1
+    },
+    "version_delta": 0,
+    "mockups_delta": 0
+  },
+  "blocking rejects latest unpinned revision": {
+    "method": "POST",
+    "status": 422,
+    "gate": {
+      "mode": "blocking",
+      "outcome": "blocked",
+      "reason": "design_system_version_mismatch",
+      "expected_design_system_version": 1
+    },
+    "version_delta": 0,
+    "mockups_delta": 0
+  },
+  "blocking rejects another identity": {
+    "method": "POST",
+    "status": 422,
+    "gate": {
+      "mode": "blocking",
+      "outcome": "blocked",
+      "reason": "design_system_not_found",
+      "expected_design_system_version": 1
+    },
+    "version_delta": 0,
+    "mockups_delta": 0
+  },
+  "blocking rejects an edit without evidence": {
+    "method": "PATCH",
+    "status": 422,
+    "gate": {
+      "mode": "blocking",
+      "outcome": "blocked",
+      "reason": "design_system_evidence_missing",
+      "expected_design_system_version": 1
+    },
+    "version_delta": 0,
+    "mockups_delta": 0
+  },
+  "blocking accepts an evidence-backed edit": {
+    "method": "PATCH",
+    "status": 200,
+    "gate": {
+      "mode": "blocking",
+      "outcome": "pass",
+      "expected_design_system_version": 1
+    },
+    "version_delta": 1,
+    "mockups_delta": 0
+  },
+  "control still accepts an unbound mockup": {
+    "method": "POST",
+    "status": 201,
+    "gate": {
+      "mode": "off",
+      "outcome": "not_applicable"
+    },
+    "version_delta": 1,
+    "mockups_delta": 1
+  },
+  "audit after restart": [
+    {
+      "entity_type": "spec",
+      "mode": "advisory",
+      "outcome": "warning",
+      "reason": "design_system_required",
+      "expected_version": 1
+    }
+  ]
+}

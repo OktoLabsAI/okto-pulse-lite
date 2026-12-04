@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="installed-pytest">
+    <testcase classname="tests.test_installed_delivery_browser" name="test_installed_spa_preserves_native_partial_delivery" />
+  </testsuite>
+</testsuites>

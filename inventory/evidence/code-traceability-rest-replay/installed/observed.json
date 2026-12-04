@@ -1,0 +1,529 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_code_traceability_rest.py",
+    "test_code_traceability_persistence.py",
+    "test_human_task_submission_route.py",
+    "test_human_task_submissions.py",
+    "test_spec_planning_code_evidence_parity.py",
+    "test_native_target_overlap_projection.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_native_target_overlap_projection::test_board_overlap_policy_blocks_only_while_the_other_card_is_active": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 5
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 3
+      },
+      {
+        "operation": "POST:/api/v1/cards/{card_id}/move",
+        "status": 409,
+        "module": "pulse_lite.api.cards",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_board_receipt_policy_patch_reaches_the_card_start_gate[committed]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 5
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 4
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 5
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 422,
+        "module": "pulse_lite.api.boards",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/cards/{card_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.cards",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/cards/{card_id}/move",
+        "status": 409,
+        "module": "pulse_lite.api.cards",
+        "requests": 2
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_board_receipt_policy_patch_reaches_the_card_start_gate[dirty_worktree]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 3
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 2
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 3
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 422,
+        "module": "pulse_lite.api.boards",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/cards/{card_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.cards",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/cards/{card_id}/move",
+        "status": 409,
+        "module": "pulse_lite.api.cards",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_board_traceability_mode_patch_reaches_the_card_start_gate": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 3
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 2
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 422,
+        "module": "pulse_lite.api.boards",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-board-False-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-board-False-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-board-True-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-board-True-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 201,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-none-False-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-none-False-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-none-True-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-none-True-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 201,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-spec-False-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-spec-False-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 200,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-spec-True-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[complete-spec-True-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 201,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-False-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-False-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-True-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-board-True-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-False-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-False-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-True-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-none-True-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-False-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-False-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-True-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[incomplete-spec-True-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-False-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-False-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-True-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-board-True-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-False-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-False-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-True-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-none-True-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-False-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-False-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/move",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-True-mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      }
+    ],
+    "test_spec_planning_code_evidence_parity::test_native_code_evidence_integrity_matches_public_promotions[unavailable-spec-True-rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/specs/{spec_id}/validation",
+        "status": 409,
+        "module": "pulse_lite.api.specs",
+        "requests": 1
+      }
+    ]
+  }
+}

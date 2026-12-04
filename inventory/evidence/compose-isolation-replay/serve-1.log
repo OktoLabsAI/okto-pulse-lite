@@ -1,0 +1,68 @@
+
+            \u2588\u2557                   
+           \u2588\u2588\u2551                   
+          \u2588\u2588\u2588\u2551                   \u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2557  \u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2588\u2557     \u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2557   \u2588\u2588\u2557\u2588\u2588\u2557     \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557
+         \u2588\u2588\u2551 \u2588\u2557    \u2588\u2557           \u2588\u2588\u2554\u2550\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2551 \u2588\u2588\u2554\u255d\u255a\u2550\u2550\u2588\u2588\u2554\u2550\u2550\u255d\u2588\u2588\u2554\u2550\u2550\u2550\u2588\u2588\u2557    \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2551   \u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255d\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255d
+        \u2588\u2588\u2554\u255d \u2588\u2551   \u2588 \u2588\u2557          \u2588\u2588\u2551   \u2588\u2588\u2551\u2588\u2588\u2588\u2588\u2588\u2554\u255d    \u2588\u2588\u2551   \u2588\u2588\u2551   \u2588\u2588\u2551    \u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2551   \u2588\u2588\u2551\u2588\u2588\u2551     \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2557
+\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2554\u2550\u255d   \u2588\u2557  \u2588\u2551 \u2588\u2588\u2588\u2588\u2588\u2588\u2557    \u2588\u2588\u2551   \u2588\u2588\u2551\u2588\u2588\u2554\u2550\u2588\u2588\u2557    \u2588\u2588\u2551   \u2588\u2588\u2551   \u2588\u2588\u2551    \u2588\u2588\u2554\u2550\u2550\u2550\u255d \u2588\u2588\u2551   \u2588\u2588\u2551\u2588\u2588\u2551     \u255a\u2550\u2550\u2550\u2550\u2588\u2588\u2551\u2588\u2588\u2554\u2550\u2550\u255d
+\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d     \u2588\u2551 \u2588\u2554\u255d \u255a\u2550\u2550\u2550\u2550\u2550\u255d    \u255a\u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2551  \u2588\u2588\u2557   \u2588\u2588\u2551   \u255a\u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d    \u2588\u2588\u2551     \u255a\u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255d\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557
+               \u2588\u2588\u2554\u255d              \u255a\u2550\u2550\u2550\u2550\u2550\u255d \u255a\u2550\u255d  \u255a\u2550\u255d   \u255a\u2550\u255d    \u255a\u2550\u2550\u2550\u2550\u2550\u255d     \u255a\u2550\u255d      \u255a\u2550\u2550\u2550\u2550\u2550\u255d \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u255d\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u255d\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u255d
+               \u2588\u2588\u2551                                                                                 By OktoLabs
+               \u255a\u2550\u255d                
+               
+Version 0.4.3
+
+C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\compose-release-replay\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, JsonWebToken
+C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\compose-release-replay\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+  from ._compat import httpx2
+  Data home: C:\Users\jpamb\AppData\Local\Temp\p5target30\code-evidence-skip30\compose-release-replay\volume-data
+  Source: DATA_DIR
+Starting Pulse Lite...
+  App:  http://127.0.0.1:50196  (API + Frontend)
+  MCP:  http://127.0.0.1:50197/mcp
+  Press Ctrl+C to stop.
+
+INFO:     Started server process [8448]
+INFO:     Waiting for application startup.
+INFO:     Started server process [8448]
+INFO:     Waiting for application startup.
+INFO:     Uvicorn running on http://127.0.0.1:50197 (Press CTRL+C to quit)
+INFO:     kg.native_runtime_budget effective={'board_buffer_pool_mb': 64, 'global_buffer_pool_mb': 64, 'read_participants': 2} process_envelope={'buffer_pool_per_board_mb': 192, 'global_buffer_pool_mb': 192, 'total_process_bound_available': False}
+INFO:     kg.tick.scheduler_started interval_minutes=1440
+INFO:     Uvicorn running on http://127.0.0.1:50196 (Press CTRL+C to quit)
+INFO:     outbox.operation {"batch_id":"7b8d019da6bf423db1c03b8fc938c6be","elapsed_ms":515.176,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"90965f723a80bb39a2f779af8f85fc2376322cb2b0824690e55b3559d8b308a6","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"7b8d019da6bf423db1c03b8fc938c6be","claimed_count":0,"elapsed_ms":11.485,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"90965f723a80bb39a2f779af8f85fc2376322cb2b0824690e55b3559d8b308a6","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"7b8d019da6bf423db1c03b8fc938c6be","elapsed_ms":15.925,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"90965f723a80bb39a2f779af8f85fc2376322cb2b0824690e55b3559d8b308a6","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     API Server initialized successfully - http://127.0.0.1:50196/api/v1
+INFO:     UI Server initialized successfully - http://127.0.0.1:50196
+INFO:     MCP Server initialized successfully - http://127.0.0.1:50197/mcp
+INFO:     Startup complete - The application is ready
+INFO:     outbox.operation {"batch_id":"7b8d019da6bf423db1c03b8fc938c6be","elapsed_ms":24.91,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"90965f723a80bb39a2f779af8f85fc2376322cb2b0824690e55b3559d8b308a6","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"7b8d019da6bf423db1c03b8fc938c6be","elapsed_ms":588.642,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"90965f723a80bb39a2f779af8f85fc2376322cb2b0824690e55b3559d8b308a6","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+
+============================================================
+  Okto Pulse Community — First Boot Setup
+============================================================
+  Board created: My Board (87c99357-f3e1-4c40-9ebb-393490e5ed45)
+  Agent created: Local Agent
+  API Key: [redacted test credential]
+  MCP URL: http://localhost:50197/mcp?api_key=[redacted test credential]
+============================================================
+
+  Global Discovery: materialized
+INFO:     127.0.0.1:53370 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53371 - "GET /api/v1/me/system-flags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53372 - "GET / HTTP/1.1" 200 OK
+INFO:     shutdown signal received (signum=21) — starting ordered shutdown
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8448]
+INFO:     kg.shutdown.graphs_closed {'boards_closed': 1, 'boards_failed': 0, 'global_failed': 0, 'duration_ms': 60}
+INFO:     KG graphs closed on shutdown (boards_closed=1 boards_failed=0 duration_ms=60)
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8448]

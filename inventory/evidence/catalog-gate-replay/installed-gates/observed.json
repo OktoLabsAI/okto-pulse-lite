@@ -1,0 +1,151 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_checklist_routes_contract.py",
+    "test_sqlalchemy_checklist.py",
+    "test_skb_b11_default_guideline_community.py",
+    "test_resource_gate_metadata_only_adapter.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_checklist_routes_contract::test_checklist_history_invalid_pagination_is_typed_400[offset=-1&limit=25]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 400,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      }
+    ],
+    "test_checklist_routes_contract::test_checklist_history_invalid_pagination_is_typed_400[offset=0&limit=26]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 400,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      }
+    ],
+    "test_checklist_routes_contract::test_checklist_history_invalid_pagination_is_typed_400[offset=0&limit=foo]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 400,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      }
+    ],
+    "test_checklist_routes_contract::test_checklist_history_invalid_pagination_is_typed_400[offset=abc&limit=25]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 400,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      }
+    ],
+    "test_checklist_routes_contract::test_checklist_history_refuses_removed_history_only_filter": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 422,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      }
+    ],
+    "test_skb_b11_default_guideline_community::test_b11_candidate_rest_projection_is_closed_and_reasoned": [
+      {
+        "operation": "GET:/api/v1/guidelines/default-candidates",
+        "status": 200,
+        "module": "pulse_lite.api.default_board_config",
+        "requests": 1
+      }
+    ],
+    "test_sqlalchemy_checklist::test_checklist_retained_rest_matches_native_mcp_over_sqlite[mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 404,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 201,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 409,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      }
+    ],
+    "test_sqlalchemy_checklist::test_checklist_retained_rest_matches_native_mcp_over_sqlite[rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",
+        "status": 404,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 201,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+        "status": 409,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit",
+        "status": 200,
+        "module": "pulse_lite.api.checklists",
+        "requests": 1
+      }
+    ]
+  }
+}

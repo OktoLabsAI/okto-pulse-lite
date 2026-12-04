@@ -1,0 +1,190 @@
+{
+  "authority": [
+    "M02",
+    "M11",
+    "M14",
+    "R08",
+    "K15",
+    "K17",
+    "A44",
+    "A92"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "f070abfd3309720738a12f34e93372a58ddfbe04",
+  "old_tool": "okto_pulse_kg_export_jsonld",
+  "destination": "GET /api/v1/kg/boards/{board_id}/export/jsonld",
+  "schema_field_mapping": {
+    "board_id": "path.board_id within the authenticated agent's assigned boards",
+    "cursor": "query.cursor from the previous page's next_cursor. Omission starts at the first page",
+    "page_size": "query.page_size defaults to 200 and clamps to the native 1 to 1000 bounds"
+  },
+  "pinned_core": {
+    "passed": 6,
+    "seconds": 193.792,
+    "junit_sha256": "f74be57ff5a868f8447589fb1b48cdf37e886b36e11931f4d6cb728335452625"
+  },
+  "r5_core": {
+    "passed": 6,
+    "seconds": 192.58,
+    "junit_sha256": "0b485fc218d789bca0e952b8dbfce1fe711bad536b9e781f6af1d18eeddbe7e4"
+  },
+  "r5_agent_workflow_tests": {
+    "passed": 4,
+    "seconds": 88.132,
+    "junit_sha256": "cd290a31d1fc4f24f065da372536fb83af9baea38529dbdd268f11907ed0526b"
+  },
+  "paired_proof": {
+    "test": "tests/test_kg_agent_workflows_rest.py::test_jsonld_export_rest_matches_native_pages_and_provenance",
+    "rest_native_page_bytes_identical": true,
+    "boundaries_and_edge_attribution_match": true,
+    "graph_unchanged_after_exports": true,
+    "unreadable_graph_returns_typed_error_without_partial_document": true,
+    "code_evidence_provenance_under_the_existing_ct_guard": true
+  },
+  "installed": {
+    "wheel_sha256": "12726a2dbae61929f691707b211fa2d8d7b0b265214f4e53698ce55ef3c2887f",
+    "uncredentialed_status": 401,
+    "unassigned_status": 404,
+    "board_grant_then_export_status": 200,
+    "media_type": "application/ld+json",
+    "native_graph_nodes_and_edge_exported_as_two_pages": true,
+    "provenance_and_revision_link_read_from_persisted_graph": true,
+    "byte_identical_page_after_application_restart": true,
+    "original_stores_used": false
+  },
+  "openapi_diff": {
+    "paths_before": 370,
+    "paths_after": 371,
+    "schemas_before": 796,
+    "schemas_after": 797,
+    "existing_paths_and_schemas_identical": true,
+    "added_operation": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Export Jsonld",
+      "description": "Export one read-only JSON-LD page of the assigned Board with native provenance.",
+      "operationId": "export_jsonld_api_v1_kg_boards__board_id__export_jsonld_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "",
+            "title": "Cursor"
+          }
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 200,
+            "title": "Page Size"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/ld+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GraphExportPage"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "added_schema": {
+      "properties": {
+        "@context": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object",
+          "title": "@Context"
+        },
+        "pulse:board": {
+          "type": "string",
+          "title": "Pulse:Board"
+        },
+        "@graph": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "@Graph"
+        },
+        "nodes_exported": {
+          "type": "integer",
+          "title": "Nodes Exported"
+        },
+        "edges_exported": {
+          "type": "integer",
+          "title": "Edges Exported"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Cursor"
+        },
+        "last_page": {
+          "type": "boolean",
+          "title": "Last Page"
+        }
+      },
+      "type": "object",
+      "required": [
+        "@context",
+        "pulse:board",
+        "@graph",
+        "nodes_exported",
+        "edges_exported",
+        "next_cursor",
+        "last_page"
+      ],
+      "title": "GraphExportPage"
+    },
+    "before_sha256": "0be3ed2f0850028ac6824f2b5753b9ca2ead5910ce0505838090d74cabed42ef",
+    "after_sha256": "b7479543c2b7f0ae8d19c413a233423d0d319961495e9ba7af690978bc6f7c5c"
+  },
+  "coverage_matrix_rows_linked": 9,
+  "original_stores_used": false
+}

@@ -1,0 +1,610 @@
+{
+  "input_commit": "bbb3067e3d4e58ae82c7305cba8409202cf49abc",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "fixture": "Both installed apps authored Specs and precedes over REST. Saved-search and user-history rows use preexisting-data fixtures in isolated SQLite homes. Native history and lexical index were prepared while the disposable board graph was offline; the installed apps subsequently served every read.",
+  "comparison": "Complete responses with new identifiers, opaque source revision stamps and observation times mapped. Preserve commit sequence and cursor offset. Sort graph edges only after normalizing generated dependency IDs.",
+  "scope": "The paired lineage cases cover original read behavior. The installed Lite MCP correction suite independently exercises the declared M07 addition.",
+  "runners": [
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "inventory/evidence/exploration-historical-runners/explore.py",
+      "sha256": "5d5eab3200b0342b902cacec4e7fd4a8f843652023ae1de93aac49fb71cc671e"
+    },
+    {
+      "path": "inventory/evidence/exploration-historical-runners/analytics.py",
+      "sha256": "272a4f8fa64e6f8e28829d9d169b37f358e1bf604738fb7cf8cfc0eae2c91497"
+    },
+    {
+      "path": "inventory/evidence/exploration-historical-runners/native.py",
+      "sha256": "7df36881ff5ff2a32064a56467f9d5b56ec3be3d0e2af9397bdd591e975f1fbc"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/observe.py",
+      "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
+    }
+  ],
+  "observations": {
+    "tagged": {
+      "first": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/baseline/raw-before.json",
+        "sha256": "9afa2e2599da8e875f3a27ef77b30f0a94f6e15d38b7166d0d5f166025c1da26"
+      },
+      "first_completed": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/baseline/raw-resume.json",
+        "sha256": "5eb9951a8ef8feeffed3720782bc78801d2a424f2da9bd19d7a67ab1a226c52f"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/baseline/raw-after.json",
+        "sha256": "2054aa7b62c4894e390bc3c564b2061b133b7a0e72441921afc2e86e6ccfcef5"
+      },
+      "projected_graph": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/baseline/raw-analytics.json",
+        "sha256": "2e5263330a80b76d52550aebe2e4be3e74745bad26a77b76b0fa8d8b7ba1d699"
+      },
+      "native_fixture_reads": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/baseline/raw-native.json",
+        "sha256": "d8d228379ae6194306870788082feb2242d6bd8b3bb3f28cc03ce377b66f3a17"
+      },
+      "identifiers": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/baseline/ids-before.json",
+        "sha256": "4929d4697f5c7a70945fc33fa31bce2c85c544f72a95b622d4256389de01f2a5"
+      },
+      "native_fixture": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/baseline/native-fixture.json",
+        "sha256": "c5efb2d551705104a1be300f9c3c999e7abcb3bafbb2d3284defb55ba6787409"
+      }
+    },
+    "lite": {
+      "first": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/candidate/raw-before.json",
+        "sha256": "c82e474049ab8e820b94ade811e03bfbc97c1d8b69b6dd1f65e19355aa7d2574"
+      },
+      "first_completed": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/candidate/raw-resume.json",
+        "sha256": "1dcc06d920629fdfd703639a63043743cb6381d4bc7665cb758c056d04c01210"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/candidate/raw-after.json",
+        "sha256": "6af866e27c940c7518c3562d66a76c6fa7f595d83cd323cd43763f024d377732"
+      },
+      "projected_graph": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/candidate/raw-analytics.json",
+        "sha256": "159679712d9b0abf0eb96114ef0429624c51df99b8b0181cf62b88d08b12825d"
+      },
+      "native_fixture_reads": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/candidate/raw-native.json",
+        "sha256": "4971b7402fe95e46c0031a43c44605f9cc1b311d60fe08e49f756811cd2c8814"
+      },
+      "identifiers": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/candidate/ids-before.json",
+        "sha256": "da7f830791c6803fec115678af0426f15e327596a9a4ef4d55fbe3e8ba9c696f"
+      },
+      "native_fixture": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/candidate/native-fixture.json",
+        "sha256": "7dcc7f8cb0ac60a5e6d1d567e2500839842b08ca645bdb36a55bcca649072997"
+      }
+    }
+  },
+  "installed_tests": {
+    "retained": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/installed-tests/junit.xml",
+        "sha256": "dfd0a257b66b5c18c4d8d1aebc9446dda697a5f702dbafdad7c35cb96f640637"
+      },
+      "passed": 66,
+      "suite": [
+        "test_grafx_observations.py",
+        "test_grafx_ranked_search.py",
+        "test_lineage_dependency_graph.py",
+        "test_discovery_sprint_retirement.py",
+        "test_rest_board_scope_hardening.py"
+      ]
+    },
+    "lite_corrects": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/exploration-bbb3067e/installed-corrects/junit.xml",
+        "sha256": "cb2cca79f04b85f145ff79187e974c050e8ada5a181964abbdf91cfd62465285"
+      },
+      "passed": 1,
+      "suite": [
+        "test_lite_mcp_corrections.py"
+      ]
+    }
+  },
+  "paired_cases": {
+    "lineage.read": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 200,
+      "response_sha256": "538b52c97a43378f69b5acd580340545832db913f02b90469d463870bbe24bcb"
+    },
+    "lineage.first": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 200,
+      "response_sha256": "503c86ccbbc5e95b6b850c02fe1d87001663bf9de5bc77d120820ad2f546ba06"
+    },
+    "lineage.next": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 200,
+      "response_sha256": "5bf63ef483b7eedefea6937f5c3b3976a10e681bccf21208b7a43321ea9a567f"
+    },
+    "lineage.invalid_cursor": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 400,
+      "response_sha256": "2d3ff46139998c111464431ec402e8d4b1d3c1c66923a59094461597c13cf9e9"
+    },
+    "lineage.foreign": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 404,
+      "response_sha256": "8fa44ac492e24946cc153664e38dade40e94250c7762e3101804e0ff6bfa8ffd"
+    },
+    "lineage.graph.lineage": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+      "status": 200,
+      "response_sha256": "8725336f129f92e63f724cc0e3644fb51d27f5aad4b4ed32ba7a15767e07c063"
+    },
+    "discovery.intents": {
+      "operation": "GET:/api/v1/discovery/intents",
+      "status": 200,
+      "response_sha256": "b2f73b7f4d0e7b4a43f44591c4cbba6f41bc037f237c36f3cc4a97ae8eacda72"
+    },
+    "discovery.saved": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+      "status": 200,
+      "response_sha256": "05942ad208d62dbaf927ac66823bd5f18d3578c30a4826cf3a2199af36487fbf"
+    },
+    "discovery.history": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/search-history",
+      "status": 200,
+      "response_sha256": "b7502c25c0008fc8d0baf21da10cc005b841f30d275740bc5aa656a129698b6e"
+    },
+    "discovery.saved.peer": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+      "status": 200,
+      "response_sha256": "9c771b7f10bf43a02c6f556b5eeb2ff415c1a2bda36de4df9f171be5ca637fca"
+    },
+    "discovery.history.peer": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/search-history",
+      "status": 200,
+      "response_sha256": "77083982f77e8e8d023f0d3acdbff1ce5b5724f9eb1012a1385301b29a0b16cb"
+    },
+    "discovery.saved.missing": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+      "status": 404,
+      "response_sha256": "96fdbc0baead4dbff5adf02852c4be75954d8a7a1863f063b007fa417423e23e"
+    },
+    "discovery.history.missing": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/search-history",
+      "status": 404,
+      "response_sha256": "016e66141c41fd99ff41f7d2644a3758e609b891b5e8d7ad23294446683792ba"
+    },
+    "discovery.select.first": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+      "status": 200,
+      "response_sha256": "d981d1d895d63c48214f7f57f3384fce7388e025c425d0a293b30f0fe427a077"
+    },
+    "discovery.select.second": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+      "status": 200,
+      "response_sha256": "1fb6fd2f828b06a01610702330644786c4d087ac6d50b30521b3066ee96d205c"
+    },
+    "discovery.select.unsupported": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+      "status": 400,
+      "response_sha256": "d828bfc3af4545b6461c4508ad2515b00ca56777ff141c2bb06212e7e443d6cf"
+    },
+    "discovery.select.missing": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+      "status": 403,
+      "response_sha256": "b610cb9cb6564d24270207fb72f7d0f417c74d9fde495ae1d1c89bc9c7ecaed8"
+    },
+    "exploration.ready": {
+      "operation": "GET:/api/v1/kg/boards/{board_id}/exploration/search/readiness/{node_type}",
+      "status": 200,
+      "response_sha256": "6487ec5b9e1fed637f6376f85b990c9ac03ca4ee07da3df27bf84539d6843584"
+    },
+    "exploration.invalid_type": {
+      "operation": "GET:/api/v1/kg/boards/{board_id}/exploration/search/readiness/{node_type}",
+      "status": 500,
+      "response_sha256": "54bcb33b87f60e07080d6bfbecdf9c219927c78935f97851b99577d776338fca"
+    },
+    "lineage.graph.invalid_view": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+      "status": 422,
+      "response_sha256": "289fc6f0670c2435d5e9a9c21c945266fe799adb0741d0601ff4c89f6cc393bb"
+    },
+    "lineage.graph.dependencies": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+      "status": 200,
+      "response_sha256": "f67518293c1f8bf1f9af0ee12cfa9543fb185027a362aec8770e8dd1e28b9a5d"
+    },
+    "lineage.graph.foreign": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+      "status": 404,
+      "response_sha256": "6202d7a2d6849aa203fad216f97cf82601d373bbbcf519b14d3f662dee8c6adb"
+    },
+    "exploration.search.missing_index": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/search",
+      "status": 503,
+      "response_sha256": "5019285e8252677d689175e79191a237456f4ee0c85461ef972f2ad2bcf9c0bd"
+    },
+    "exploration.history.initial": {
+      "operation": "GET:/api/v1/kg/boards/{board_id}/exploration/history/commits",
+      "status": 200,
+      "response_sha256": "647d7de1c780efb0fffcb6e7499a873153dcc9957dfa71f72688764ae4574b98"
+    },
+    "lineage.read.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 200,
+      "response_sha256": "538b52c97a43378f69b5acd580340545832db913f02b90469d463870bbe24bcb"
+    },
+    "lineage.first.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 200,
+      "response_sha256": "503c86ccbbc5e95b6b850c02fe1d87001663bf9de5bc77d120820ad2f546ba06"
+    },
+    "lineage.next.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 200,
+      "response_sha256": "5bf63ef483b7eedefea6937f5c3b3976a10e681bccf21208b7a43321ea9a567f"
+    },
+    "lineage.invalid_cursor.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 400,
+      "response_sha256": "2d3ff46139998c111464431ec402e8d4b1d3c1c66923a59094461597c13cf9e9"
+    },
+    "lineage.foreign.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage",
+      "status": 404,
+      "response_sha256": "8fa44ac492e24946cc153664e38dade40e94250c7762e3101804e0ff6bfa8ffd"
+    },
+    "lineage.graph.lineage.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+      "status": 200,
+      "response_sha256": "8725336f129f92e63f724cc0e3644fb51d27f5aad4b4ed32ba7a15767e07c063"
+    },
+    "lineage.graph.dependencies.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+      "status": 200,
+      "response_sha256": "f67518293c1f8bf1f9af0ee12cfa9543fb185027a362aec8770e8dd1e28b9a5d"
+    },
+    "lineage.graph.foreign.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/lineage-graph",
+      "status": 404,
+      "response_sha256": "6202d7a2d6849aa203fad216f97cf82601d373bbbcf519b14d3f662dee8c6adb"
+    },
+    "discovery.intents.restart": {
+      "operation": "GET:/api/v1/discovery/intents",
+      "status": 200,
+      "response_sha256": "b2f73b7f4d0e7b4a43f44591c4cbba6f41bc037f237c36f3cc4a97ae8eacda72"
+    },
+    "discovery.saved.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+      "status": 200,
+      "response_sha256": "05942ad208d62dbaf927ac66823bd5f18d3578c30a4826cf3a2199af36487fbf"
+    },
+    "discovery.history.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/search-history",
+      "status": 200,
+      "response_sha256": "b7502c25c0008fc8d0baf21da10cc005b841f30d275740bc5aa656a129698b6e"
+    },
+    "discovery.saved.peer.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+      "status": 200,
+      "response_sha256": "9c771b7f10bf43a02c6f556b5eeb2ff415c1a2bda36de4df9f171be5ca637fca"
+    },
+    "discovery.history.peer.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/search-history",
+      "status": 200,
+      "response_sha256": "77083982f77e8e8d023f0d3acdbff1ce5b5724f9eb1012a1385301b29a0b16cb"
+    },
+    "discovery.saved.missing.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/saved-searches",
+      "status": 404,
+      "response_sha256": "96fdbc0baead4dbff5adf02852c4be75954d8a7a1863f063b007fa417423e23e"
+    },
+    "discovery.history.missing.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/search-history",
+      "status": 404,
+      "response_sha256": "016e66141c41fd99ff41f7d2644a3758e609b891b5e8d7ad23294446683792ba"
+    },
+    "discovery.select.first.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+      "status": 200,
+      "response_sha256": "d981d1d895d63c48214f7f57f3384fce7388e025c425d0a293b30f0fe427a077"
+    },
+    "discovery.select.second.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+      "status": 200,
+      "response_sha256": "1fb6fd2f828b06a01610702330644786c4d087ac6d50b30521b3066ee96d205c"
+    },
+    "discovery.select.unsupported.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+      "status": 400,
+      "response_sha256": "d828bfc3af4545b6461c4508ad2515b00ca56777ff141c2bb06212e7e443d6cf"
+    },
+    "discovery.select.missing.restart": {
+      "operation": "GET:/api/v1/discovery/boards/{board_id}/selector-options",
+      "status": 403,
+      "response_sha256": "b610cb9cb6564d24270207fb72f7d0f417c74d9fde495ae1d1c89bc9c7ecaed8"
+    },
+    "history.commits.projected": {
+      "operation": "GET:/api/v1/kg/boards/{board_id}/exploration/history/commits",
+      "status": 200,
+      "response_sha256": "647d7de1c780efb0fffcb6e7499a873153dcc9957dfa71f72688764ae4574b98"
+    },
+    "history.as_of.untracked": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/history/as-of",
+      "status": 500,
+      "response_sha256": "e13d758123d0401d09fbad967da8f6ab17775384f9d77fc33276bbe4611814c2"
+    },
+    "history.diff.untracked": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/history/diff",
+      "status": 500,
+      "response_sha256": "1673e75cbc45e93178d8d9b523f40df212dec2b4d9cce7cb7be96424ff2c8ff2"
+    },
+    "analytics.components": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/analytics",
+      "status": 200,
+      "response_sha256": "9465f9f4365e31b6e1cdee49ee795eead77ee14639f29f830ef5d3b320f8d582"
+    },
+    "analytics.cycles": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/analytics",
+      "status": 200,
+      "response_sha256": "0a7e2651f7d72de64314af33646341791c14b375f9d6df35bddb73b61b04841b"
+    },
+    "analytics.impact": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/analytics",
+      "status": 200,
+      "response_sha256": "3514414ddbe705a5c958838a4208dbc26ab8ce438988acacead047b46952936b"
+    },
+    "analytics.peer": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/analytics",
+      "status": 200,
+      "response_sha256": "dbf8669ded5323dfba4c1cf3780b279f843260cac6e77758baa8186e0eaa236c"
+    },
+    "native.commits": {
+      "operation": "GET:/api/v1/kg/boards/{board_id}/exploration/history/commits",
+      "status": 200,
+      "response_sha256": "c54afecc0c8c2b5e06098e770282fa571f4af6b79ca13c509674d77452fc4c87"
+    },
+    "native.as_of.initial": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/history/as-of",
+      "status": 200,
+      "response_sha256": "425a4317f47be6d09dc5dbe453d923f7d0bf1718f12a5961a96a46f8afc66fde"
+    },
+    "native.as_of.revised": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/history/as-of",
+      "status": 200,
+      "response_sha256": "b57f5b81cda3f02ec9d9c3979987450caab2b4c681f0ab4f568fdab4313e86b9"
+    },
+    "native.diff": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/history/diff",
+      "status": 200,
+      "response_sha256": "ca2eea0670c23c2832b2d1ba3e52759fcf8a75423f22d699c6d56cf5ee6984e6"
+    },
+    "native.readiness": {
+      "operation": "GET:/api/v1/kg/boards/{board_id}/exploration/search/readiness/{node_type}",
+      "status": 200,
+      "response_sha256": "2adaba797e819941d3d9208f756aaa858ea1bdaf789200b66996d3dd2fa987b0"
+    },
+    "native.search.cedar": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/search",
+      "status": 200,
+      "response_sha256": "822dbe1ea73d0d86711b856e4827b88459b77e4b724cc2b8d9027e66d89deb24"
+    },
+    "native.search.revised": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/search",
+      "status": 200,
+      "response_sha256": "bc474ac6a0b436d227a77e436d0e3d5f189eda9b590fe04f35ec59065099660f"
+    },
+    "native.search.none": {
+      "operation": "POST:/api/v1/kg/boards/{board_id}/exploration/search",
+      "status": 200,
+      "response_sha256": "f5b104a5a1323b775742af27f2a5495e4a9400450abd363f142b4d95735920a1"
+    }
+  },
+  "qualified_test_replay": {
+    "runner": {
+      "path": "inventory/evidence/exploration-installed-replay/observe.py",
+      "sha256": "0bff538af41f12d401a45b8417595cf93dae437757705f7b35fce7e43406b955"
+    },
+    "selection": {
+      "path": "inventory/evidence/exploration-installed-replay/selection.json",
+      "sha256": "43dfa97042883934e58d9ca038ec046df0d7e11595b796e99e0f668b16df8fe9"
+    },
+    "suites": {
+      "retained": {
+        "junit": {
+          "path": "inventory/evidence/exploration-installed-replay/retained/junit.xml",
+          "sha256": "de5e9fd74cfe4591b9391acb010a1abb1a34f7c93ef79557cbd17e2cc81c4b5f"
+        },
+        "observed": {
+          "path": "inventory/evidence/exploration-installed-replay/retained/observed.json",
+          "sha256": "edb1da382a21cf600031e2fbf61262711805009a7ec796199a69cc4d352c39de"
+        }
+      },
+      "lite_corrects": {
+        "junit": {
+          "path": "inventory/evidence/exploration-installed-replay/lite_corrects/junit.xml",
+          "sha256": "e3d4c47ee82aaf9c0d318ea8fa75c693b98e9ee5d7e8fb2cea48ea161bcb0304"
+        },
+        "observed": {
+          "path": "inventory/evidence/exploration-installed-replay/lite_corrects/observed.json",
+          "sha256": "c2fb04aced3fbc9ed510f8874d0ad2528c8a26f07a0f579100bba645b15805d2"
+        }
+      }
+    }
+  },
+  "fresh_projection_probe": {
+    "attempts_per_edition": 24,
+    "retry_interval_seconds": 4,
+    "observations": {
+      "tagged": {
+        "path": "inventory/evidence/exploration-installed-replay/tagged-projection-readiness.json",
+        "sha256": "b655e12505865db947244909746fd7cabb1a929b97df1c97105dd9cc9121e0e5"
+      },
+      "lite": {
+        "path": "inventory/evidence/exploration-installed-replay/lite-projection-readiness.json",
+        "sha256": "b655e12505865db947244909746fd7cabb1a929b97df1c97105dd9cc9121e0e5"
+      }
+    }
+  },
+  "fresh_native_probe": {
+    "observations": {
+      "tagged": {
+        "fixture": {
+          "path": "inventory/evidence/exploration-installed-replay/tagged-native-fixture.json",
+          "sha256": "ebf8dbe933940202cb585b36149ac1a05df8bbaff46fd885f440822f8b1bd29e"
+        },
+        "responses": {
+          "path": "inventory/evidence/exploration-installed-replay/tagged-raw-native.json",
+          "sha256": "6b5e09a1768bc920e052b79261c60b63e6a8a5b510b34759fe04f25e916f38e5"
+        }
+      },
+      "lite": {
+        "fixture": {
+          "path": "inventory/evidence/exploration-installed-replay/lite-native-fixture.json",
+          "sha256": "b53e10345dcf76ee9481b42215ee36c6ea0b5305cf15b50319ec92048c557b67"
+        },
+        "responses": {
+          "path": "inventory/evidence/exploration-installed-replay/lite-raw-native.json",
+          "sha256": "a5a79432b9fb7389c8eb1084e82cb90997bf704455ba20acca110d634c51de54"
+        }
+      }
+    },
+    "http_200_per_edition": 8,
+    "paired_differences": {
+      "native.commits": "body.snapshot",
+      "native.search.cedar": "body.snapshot",
+      "native.search.revised": "body.snapshot",
+      "native.search.none": "body.snapshot"
+    }
+  },
+  "qualified_rest_replay": {
+    "runners": [
+      {
+        "path": "inventory/evidence/exploration-rest-replay/check_projection.py",
+        "sha256": "01d217043145fcbac1a7687b75f25d3764b5d2f8f054d683f0f32f46a276a4af"
+      },
+      {
+        "path": "inventory/evidence/exploration-rest-replay/check_topology.py",
+        "sha256": "cd9d802848520e4f7d38775e4d4b6a3344c7817a018f616521fc7fd5ef2a2b1a"
+      },
+      {
+        "path": "inventory/evidence/exploration-rest-replay/explore_before.py",
+        "sha256": "fc7db79f9d30cb1cf2a24b836ad99fa07bdbc970745918fec5f364b8fa2c1f78"
+      }
+    ],
+    "timing_digests": {
+      "analytics.components": "5abd1d8038c01c60121f2d8ec2b26112f8c237cb492ebc80988e6cfe14a3ece9",
+      "exploration.history.initial": "8016edd6cc980bcbb026ef6890a1223b1272810aa38c50665ff3403d026b35a1"
+    },
+    "observations": {
+      "tagged": {
+        "first": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-before.json",
+          "sha256": "91ba5480070a87f418b97f4671b1e3fd34d79da246072604af16bf72f83502ee"
+        },
+        "first_completed": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-resume.json",
+          "sha256": "015613eeff8d3a6d6557d133f9032af63a16a4439f35dd12962c29bf6f9cf237"
+        },
+        "restart": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-after.json",
+          "sha256": "e3198108acf336520f39032627247a4f312dcb4af8c056210c744be58048ed55"
+        },
+        "projected_graph": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-analytics.json",
+          "sha256": "47daea01fa61cd78118c8d973b3d39504e19d16752815f685f186ebcf2adeeb8"
+        },
+        "native_fixture_reads": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/raw-native.json",
+          "sha256": "e0a17aae0e496781d05e830aed2109088c32f63163913ab3bfff2f426c34ebc4"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/ids-before.json",
+          "sha256": "5ac82cc7da4164f3cb302fe84fa88e0b4056f0c73fe26b110d5e75eedd716400"
+        },
+        "native_fixture": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/native-fixture.json",
+          "sha256": "773161aa2694c56f60e3bbe8b83c19d2c25c7758d6e5f0d242de1594d262be86"
+        }
+      },
+      "lite": {
+        "first": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-before.json",
+          "sha256": "eb984981c945bb73612ddb347f094bab8a5e756731c77a3246e5c1e9943ce787"
+        },
+        "first_completed": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-resume.json",
+          "sha256": "eb5f1ae05d4fb05692d2bc017a75fd21157f3b9c771216be7687c903d6591e68"
+        },
+        "restart": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-after.json",
+          "sha256": "10e54ddcc7cad88a6a83668b49872c52354edefdcbe46cec9fd9f9d0ea1675f0"
+        },
+        "projected_graph": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-analytics.json",
+          "sha256": "5999c6a46c97b2b88de3999ed9e72231c421a31f771bbf940665d852c08dd1e2"
+        },
+        "native_fixture_reads": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/raw-native.json",
+          "sha256": "65f44781e503da4556c294d9e1ee0f56e8787ba2c71e61b15cb5d77cdf4ab1b8"
+        },
+        "identifiers": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/ids-before.json",
+          "sha256": "5ebd6109100f903f09ea7ba925c56ee44cb61fd004533a30d734c95a237b3af9"
+        },
+        "native_fixture": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/native-fixture.json",
+          "sha256": "5aa740fe4c4eabd9de95ab25492ee6113987f7e071f474b600e2503652f75ddf"
+        }
+      }
+    },
+    "readiness": {
+      "tagged": {
+        "projection-progress.json": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/projection-progress.json",
+          "sha256": "4536a1d37d93e71068d88519e7379f090bd3ad0f49bfcfa61a90a984641803e3"
+        },
+        "topology-progress.json": {
+          "path": "inventory/evidence/exploration-rest-replay/tagged/topology-progress.json",
+          "sha256": "b2927e56d544b46be10a62b7701b63828a963940c20ad80dff9bd63226cfa5ac"
+        }
+      },
+      "lite": {
+        "projection-progress.json": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/projection-progress.json",
+          "sha256": "43db4d2e69d0ef3012e80c1940342d91e29d5b9fe870243a02593af1497c03d1"
+        },
+        "topology-progress.json": {
+          "path": "inventory/evidence/exploration-rest-replay/lite/topology-progress.json",
+          "sha256": "51833d0480ba68cee18e1eba4e33f82d1db97bbe7acad4c2868b7129a4ab115f"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "authority": [
+    "M02",
+    "M11",
+    "M14",
+    "R08",
+    "K15",
+    "K17",
+    "A44",
+    "A92"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "9e950700d813d90c25f3c34e1ae21d23f14e57ec",
+  "old_tool": "okto_pulse_kg_get_related_context",
+  "destination": "GET /api/v1/kg/boards/{board_id}/related-context",
+  "field_mapping": {
+    "board_id": "path.board_id within the active agent's assigned boards",
+    "artifact_id": "required query.artifact_id. Raw historical references and typed Spec or Card references follow the native contract",
+    "min_confidence": "query.min_confidence, defaults to 0.5",
+    "max_rows": "query.max_rows, defaults to 100",
+    "rel_types": "query.rel_types uses the native comma- or pipe-delimited first-hop relationship names",
+    "direction": "query.direction, defaults to both and filters the first hop",
+    "max_depth": "query.max_depth accepts 1 or 2 and defaults to 2",
+    "graph_layer": "query.graph_layer accepts canonical, working or all. The response reports the applied layer"
+  },
+  "pinned_core": {
+    "passed": 8,
+    "seconds": 7.292,
+    "junit_sha256": "a578eeac241f4e1310f1f7bdfcdc30cbbc7126040b44401616b7894026e927d9"
+  },
+  "r5_core": {
+    "passed": 8,
+    "seconds": 6.349,
+    "junit_sha256": "41e5135c19bd91afed20dae34196d4734d7f228cbc8ab109c5d29a0eae78397e"
+  },
+  "r5_rest_workflows": {
+    "passed": 5,
+    "seconds": 93.977,
+    "junit_sha256": "aff99bd6f6629385912cd499d90d686c23fcbc995c946b057fee97917dab28c0"
+  },
+  "pinned_cache_control": {
+    "default": {
+      "initial": 2,
+      "reduced_limit": 2,
+      "raised_confidence": 2
+    },
+    "filtered": {
+      "initial": 2,
+      "reduced_limit": 2,
+      "raised_confidence": 2
+    }
+  },
+  "corrected_cache_control": {
+    "default": {
+      "initial": 2,
+      "reduced_limit": 1,
+      "raised_confidence": 1
+    },
+    "filtered": {
+      "initial": 2,
+      "reduced_limit": 1,
+      "raised_confidence": 1
+    }
+  },
+  "paired_proof": {
+    "test": "tests/test_kg_agent_workflows_rest.py::test_related_context_rest_preserves_native_filters",
+    "equal_native_and_rest_payloads": true,
+    "type_direction_depth_and_layer_verified": true,
+    "cache_distinguishes_confidence_and_limits_for_both_paths": true,
+    "invalid_artifact_and_filter_errors_verified": true
+  },
+  "installed": {
+    "wheel_sha256": "a7342d73886c87bafc7994d3c49cbae351328018f4d24365d9e926e7bb23a710",
+    "uncredentialed_status": 401,
+    "unassigned_status": 404,
+    "grant_then_read_status": 200,
+    "raw_uuid_status": 422,
+    "filters": [
+      "relationship type",
+      "direction",
+      "depth",
+      "graph layer"
+    ],
+    "canonical_default_hides_working_neighbor": true,
+    "two_hop_relationships_returned": true,
+    "warm_cache_honors_reduced_row_cap": true,
+    "exact_same_context_after_application_restart": true,
+    "original_stores_used": false
+  },
+  "openapi_diff": {
+    "paths_before": 371,
+    "paths_after": 372,
+    "schemas_before": 797,
+    "schemas_after": 799,
+    "existing_paths_and_schemas_identical": true,
+    "added_operation": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Get Related Context",
+      "description": "Read the native bounded graph neighborhood of a Spec or Card reference.",
+      "operationId": "get_related_context_api_v1_kg_boards__board_id__related_context_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "artifact_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Artifact Id"
+          }
+        },
+        {
+          "name": "min_confidence",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "default": 0.5,
+            "title": "Min Confidence"
+          }
+        },
+        {
+          "name": "max_rows",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 100,
+            "title": "Max Rows"
+          }
+        },
+        {
+          "name": "rel_types",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "",
+            "title": "Rel Types"
+          }
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "both",
+            "title": "Direction"
+          }
+        },
+        {
+          "name": "max_depth",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 2,
+            "title": "Max Depth"
+          }
+        },
+        {
+          "name": "graph_layer",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "canonical",
+            "title": "Graph Layer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RelatedContextResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "added_schemas": {
+      "ContextHop": {
+        "properties": {
+          "center_id": {
+            "type": "string",
+            "title": "Center Id"
+          },
+          "center_title": {
+            "type": "string",
+            "title": "Center Title"
+          },
+          "hop1_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hop1 Id"
+          },
+          "hop1_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hop1 Title"
+          },
+          "hop2_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hop2 Id"
+          },
+          "hop2_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hop2 Title"
+          },
+          "rel1_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KGEdgeType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rel2_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KGEdgeType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "center_id",
+          "center_title"
+        ],
+        "title": "ContextHop"
+      },
+      "RelatedContextResponse": {
+        "properties": {
+          "context": {
+            "items": {
+              "$ref": "#/components/schemas/ContextHop"
+            },
+            "type": "array",
+            "title": "Context"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count",
+            "default": 0
+          },
+          "applied_graph_layer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Graph Layer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context"
+        ],
+        "title": "RelatedContextResponse"
+      }
+    },
+    "before_sha256": "b7479543c2b7f0ae8d19c413a233423d0d319961495e9ba7af690978bc6f7c5c",
+    "after_sha256": "e3b6d9bff18615110bad5d8446db14e5719e282db764ee1922b0f53634e1715d"
+  },
+  "coverage_matrix_rows_linked": 11,
+  "original_stores_used": false
+}

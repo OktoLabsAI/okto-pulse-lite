@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="native-bootstrap-budget-donly">
+    <testcase classname="tests.test_mcp_installed_inventory_smoke" name="test_initial_public_footprint_under_unchanged_budget" />
+  </testsuite>
+</testsuites>

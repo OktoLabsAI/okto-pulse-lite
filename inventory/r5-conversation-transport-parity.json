@@ -1,0 +1,84 @@
+{
+  "acceptance": [
+    "A44",
+    "A46",
+    "A47",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "K12",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "92f4ecbe8326f96ed8468449fc33e6ff4a68f129405150a2b62173e9410080f1",
+  "preceding_wheel_sha256": "c4c8a75878c0fc46ba4798d0ba53fdb24dba114a5d5c38716efed8bafefbb299",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/adapters/sqlalchemy_lite_progress.py",
+    "pulse_lite/inbound/lite_mcp_messages.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "pulse_lite/resources/mcp-contracts/pulse_message_post.input.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_read.input.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_read.output.schema.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "rest_matches_preceding_installed_document": true,
+  "rest_card_qa_answer_path": "POST /api/v1/qa/{qa_id}/answer",
+  "crosswalk_counts": {
+    "CHECKPOINT": 282,
+    "PASS": 8
+  },
+  "mapped_operations": [
+    "okto_pulse_add_choice_comment",
+    "okto_pulse_add_comment",
+    "okto_pulse_answer_ideation_question",
+    "okto_pulse_answer_question",
+    "okto_pulse_answer_refinement_question",
+    "okto_pulse_answer_spec_question",
+    "okto_pulse_ask",
+    "okto_pulse_ask_ideation_choice_question",
+    "okto_pulse_ask_refinement_choice_question",
+    "okto_pulse_ask_spec_choice_question",
+    "okto_pulse_get_choice_responses",
+    "okto_pulse_list_comments",
+    "okto_pulse_list_qa",
+    "okto_pulse_respond_to_choice"
+  ],
+  "pending_field_level_mappings": 120,
+  "verification": {
+    "preceding_wheel_rejects_generic_card_thread_and_single_option_poll": {
+      "expected_failures": 2,
+      "junit_sha256": "a7183e0c131431b92a7ee814b9daaf60baeaf32073953e9ebee5ffd1cbffa6eb"
+    },
+    "source": {
+      "passed": 2,
+      "failed": 0,
+      "junit_sha256": "5edd35cbd46c8bba6befdac7772e3be9b843c3e397fbe2881d080719e38bbd58"
+    },
+    "installed": {
+      "conversation": {
+        "passed": 3,
+        "failed": 0,
+        "junit_sha256": "8e75bb4243927dca29fe97ebbd11177106be23045fc4805fee28ca2c83f051e0"
+      },
+      "host": {
+        "passed": 5,
+        "failed": 0,
+        "junit_sha256": "d02f01a2e92b24ac1ea9b66f3e28aa973e21b5154e49fbcbc274b277c292c596"
+      }
+    }
+  },
+  "runtime_observations": [
+    "Card and all three planning subject types persisted migrated questions and answers with the native values. A one-option single_choice planning question and its selection matched native MCP.",
+    "Filtered planning questions matched native MCP and retained REST records for all three subject types. A choice with selected options and no text counts as answered. Filtered pages keep the full thread revision and reject pagination with a different filter.",
+    "Card comments and polls retained their contents, choices and responses. Choice-comment lookup matched native MCP by comment ID. Responses shared the revision of the subsequent discussion read, and unknown, text and foreign-Board comment IDs returned the same public error.",
+    "The installed listener advertised 19 public tools and eight operational resources."
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "scope": "Successful REST Card resume follow-up projection and the native response budget.",
+  "source_commit": "86635ead430183ec0bf1abb5abd931e02b8e48d6",
+  "previous_wheel_sha256": "ae0dfbfeb156f77b0c355dfd866349e6b8e0675a9f6a85d0721f81aca7620eb2",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1483,
+    "payload_sha256": "c342ca8096d011dbb0a16a83fa1366025504ddf63dbe47d6c4f0b0fe5a3c54a8",
+    "wheel_sha256": "7c7a15aa62839204f8af92188314a1b98f23c4be54afd11250dad474d70095af",
+    "installed_member_count": 1487,
+    "path": "D:/tmp/r5qa-5ff971bc/resume-follow-up-9a369054/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "changed_members_from_previous": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/adapters/delivery_resume_reader.py",
+      "pulse_lite/api/code_traceability.py"
+    ],
+    "added_members": [
+      "pulse_lite/delivery_resume_budget.py"
+    ]
+  },
+  "authority": [
+    "M01",
+    "M02",
+    "R08",
+    "K15",
+    "K17",
+    "A45",
+    "A92"
+  ],
+  "before": {
+    "path": "D:/tmp/r5qa-5ff971bc/resume-follow-up-9a369054/before.xml",
+    "sha256": "a1a86b014f011cc6adb5bcb2284de7e56c1e62b021ad9dd285d5a6dcb0ff9b5e"
+  },
+  "follow_up": {
+    "targets": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/implementation-targets?card_id={card_id}&lifecycle_status=active&limit=50"
+    },
+    "test_card_ledgers": {
+      "method": "GET",
+      "view": "ledger",
+      "scope": "Related Test Card identity from the native verification plan"
+    },
+    "ledger_and_progress": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence",
+      "http_status_from_each_link": 200
+    },
+    "spec_rollup": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence"
+    },
+    "transition_gates": {
+      "tool": "pulse_read",
+      "target_type": "card",
+      "profile": "context",
+      "context": {
+        "profile": "full",
+        "context_scope": "gate"
+      }
+    }
+  },
+  "checks": {
+    "native_payload_except_for_rest_follow_up": "Equal JSON data fields in the paired REST and native transport fixture.",
+    "multibyte_cap": {
+      "bytes": 131072,
+      "first_page_progress_items_preserved": 20,
+      "records_reached_through_cursor": 21
+    },
+    "native_transport_follow_up": "The retained catalog continues to use its original actions."
+  },
+  "installed_tests": {
+    "passed": 26,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/resume-follow-up-9a369054/after.xml",
+      "sha256": "dbcbbc4f882b104aa49c7a72378b3ae202e20f3cd83b7dc18996f514d0609fe3"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/resume-follow-up-9a369054/after.log",
+      "sha256": "4346831ae6567553e4205f2b74f068622de85a13350175c5f0b6c220dfb93242"
+    },
+    "per_test_file": {
+      "tests.test_delivery_progress_read": 11,
+      "tests.test_delivery_resume_read": 6,
+      "tests.test_delivery_resume_limits": 1,
+      "tests.test_delivery_resume_related_tests": 2,
+      "tests.test_lite_mcp_card_context": 1,
+      "tests.test_lite_readiness_recovery": 5
+    }
+  },
+  "registry": {
+    "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "rest_registrations": 464,
+    "public_mcp_tools": 19,
+    "pinned_mcp_names": 290,
+    "rest_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/resume-follow-up-9a369054/rest-registry.json",
+      "sha256": "3e44fa359089851893831e1aaf08cf7f76c9b32f4e84c0663e20c9c4d2342155"
+    },
+    "mcp_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/resume-follow-up-9a369054/mcp-crosswalk.json",
+      "sha256": "284fdbc234a0f9b8626121fc6c3d44134c84d5a51827bd3a1e0383b931b4f7f1"
+    }
+  },
+  "authority_reconciliation": {
+    "reviewed": [
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence",
+      "architecture:community:src/okto_pulse/community/adapters/delivery_resume_reader.py",
+      "architecture:community:src/okto_pulse/community/api/code_traceability.py",
+      "files:community:src/okto_pulse/community/adapters/delivery_resume_reader.py",
+      "files:community:src/okto_pulse/community/api/code_traceability.py",
+      "files:community:tests/test_delivery_progress_read.py",
+      "files:community:tests/test_delivery_resume_limits.py",
+      "files:community:tests/test_delivery_resume_related_tests.py",
+      "files:lite:src/pulse_lite/delivery_resume_budget.py",
+      "test_baseline:community:tests/test_delivery_progress_read.py#test_rest_mcp_read_parity_and_no_cache",
+      "test_baseline:community:tests/test_delivery_resume_limits.py#test_multibyte_manifest_is_capped_without_skipping_progress_cursor",
+      "test_baseline:community:tests/test_delivery_resume_related_tests.py#test_related_signed_tests_respect_split_contributions_and_inherited_rule"
+    ],
+    "withdrawn_whole_file_proofs": [
+      "files:community:src/okto_pulse/community/adapters/delivery_resume_reader.py",
+      "files:community:tests/test_delivery_progress_read.py",
+      "files:community:tests/test_delivery_resume_limits.py",
+      "files:community:tests/test_delivery_resume_related_tests.py"
+    ],
+    "withdrawn_source_links": [
+      "architecture:community:src/okto_pulse/community/adapters/delivery_resume_reader.py",
+      "files:community:src/okto_pulse/community/adapters/delivery_resume_reader.py",
+      "files:community:tests/test_delivery_progress_read.py",
+      "files:community:tests/test_delivery_resume_limits.py",
+      "files:community:tests/test_delivery_resume_related_tests.py"
+    ],
+    "refreshed_declarations": 7
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": "A92 remains open."
+}

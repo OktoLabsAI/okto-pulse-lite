@@ -1,0 +1,575 @@
+{
+  "scope": "Remaining Resource candidate modules with their original service and adapter boundaries.",
+  "source_commit": "c8c414808adbe9390def5473ffef16f7bd7532bd",
+  "qualified_modules": {
+    "resource_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py": {
+      "before": "3aa6bde55029b9147b1843c787004859bfd9cf2d",
+      "after": "c03f12d264602b75078452b5c632b6e8bbf1f2f4",
+      "normalized_diff_hunks": [
+        [
+          "insert",
+          5135,
+          5134,
+          5135,
+          5138
+        ]
+      ],
+      "path": "src/pulse_lite/adapters/sqlalchemy_guideline_policy.py",
+      "authority": "A1-12",
+      "groups": [
+        "core",
+        "guidelines"
+      ],
+      "runtime_lines": {
+        "binding_row.materialized_revision_number = current_row.materialized_revision_number": [
+          5136
+        ],
+        "binding_row.materialized_template_id = current_row.materialized_template_id": [
+          5137
+        ],
+        "binding_row.materialized_template_version = current_row.materialized_template_version": [
+          5138
+        ]
+      },
+      "verified_behavior": "Default Guideline unlink appends the inactive binding while preserving the default template proof.",
+      "inventory_ids": [
+        "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py",
+        "files:community:src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py",
+        "resource_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py"
+      ]
+    },
+    "resource_candidates:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py": {
+      "before": "338225d813de0bbd962179cf24d8cde94afaaccb",
+      "after": "7ebcac1cabaa303008184fedbadd5565adc95839",
+      "normalized_diff_hunks": [
+        [
+          "insert",
+          342,
+          341,
+          342,
+          342
+        ],
+        [
+          "replace",
+          360,
+          360,
+          361,
+          362
+        ]
+      ],
+      "path": "src/core/application/use_cases/guidelines_crud.py",
+      "authority": "M02/M09/R08/K07/K15",
+      "groups": [
+        "core",
+        "guidelines"
+      ],
+      "runtime_lines": {
+        "if commit_changes:": [
+          361
+        ],
+        "await commit(uow)": [
+          155,
+          304,
+          362
+        ]
+      },
+      "verified_behavior": "The standalone unlink still commits and pulse_project_save stages the unlink with board settings and its receipt.",
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py",
+        "files:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py",
+        "resource_candidates:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py"
+      ]
+    },
+    "resource_candidates:core:src/okto_pulse/core/application/use_cases/knowledge_propagation.py": {
+      "before": "6067ae04886784176685dec0ea843fd3701a9382",
+      "after": "702be6f21a36c522d2cced69a1c588a55bbad86a",
+      "normalized_diff_hunks": [
+        [
+          "insert",
+          442,
+          441,
+          442,
+          442
+        ],
+        [
+          "replace",
+          512,
+          512,
+          513,
+          514
+        ],
+        [
+          "replace",
+          539,
+          539,
+          541,
+          542
+        ]
+      ],
+      "path": "src/core/application/use_cases/knowledge_propagation.py",
+      "authority": "M02/M06/K09",
+      "groups": [
+        "creation",
+        "planning"
+      ],
+      "runtime_lines": {
+        "if commit_changes:": [
+          513,
+          541
+        ],
+        "return _mutation_result(uow.services, preflight)": [
+          372,
+          515
+        ],
+        "receipt = await uow.services.knowledge_propagation.mutate(preflight)": [
+          413,
+          540
+        ]
+      },
+      "verified_behavior": "Native Card Knowledge creation and replay retain their transaction boundary. Lite stages the native result with the Card mutation receipt.",
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/application/use_cases/knowledge_propagation.py",
+        "files:core:src/okto_pulse/core/application/use_cases/knowledge_propagation.py",
+        "resource_candidates:core:src/okto_pulse/core/application/use_cases/knowledge_propagation.py"
+      ]
+    },
+    "resource_candidates:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py": {
+      "before": "b674e704d6548432576ce0b92805870d09927226",
+      "after": "1160abd1fa450929e7fd7889d4dcb404e11d4e28",
+      "normalized_diff_hunks": [
+        [
+          "insert",
+          228,
+          227,
+          228,
+          255
+        ],
+        [
+          "insert",
+          492,
+          491,
+          520,
+          520
+        ],
+        [
+          "replace",
+          558,
+          558,
+          587,
+          588
+        ],
+        [
+          "insert",
+          576,
+          575,
+          606,
+          606
+        ],
+        [
+          "replace",
+          639,
+          639,
+          670,
+          671
+        ]
+      ],
+      "path": "src/core/application/use_cases/mcp_mockups_copy_lists.py",
+      "authority": "M02/R08/K09/K17/A1-09",
+      "groups": [
+        "core",
+        "mockups"
+      ],
+      "runtime_lines": {
+        "if self.empty_plan is None:": [
+          230
+        ],
+        "if commit_changes:": [
+          587,
+          670
+        ],
+        "\"reason\": \"not_applicable\"": [
+          242
+        ],
+        "\"reason\": \"no_resource_required\"": [
+          244
+        ],
+        "\"error\": \"resource_propagation_failed\"": [
+          246
+        ]
+      },
+      "verified_behavior": "Scope, fallback, source identity and copy outcomes match the native workflow. The new REST result adapter also passed the three empty-plan HTTP cases.",
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py",
+        "files:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py",
+        "resource_candidates:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py"
+      ]
+    },
+    "resource_candidates:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py": {
+      "before": "dfd4cc20d24b6e3672c0da3668e4ab750d1f203a",
+      "after": "4f82e3815c695584c008191b095034d674ca5e2b",
+      "normalized_diff_hunks": [
+        [
+          "replace",
+          222,
+          222,
+          222,
+          223
+        ],
+        [
+          "replace",
+          231,
+          231,
+          232,
+          233
+        ],
+        [
+          "replace",
+          239,
+          239,
+          241,
+          242
+        ],
+        [
+          "replace",
+          256,
+          256,
+          259,
+          260
+        ]
+      ],
+      "path": "src/core/application/use_cases/mcp_resource_stories.py",
+      "authority": "M02/M03",
+      "groups": [
+        "planning"
+      ],
+      "runtime_lines": {
+        "story = await service.update_story(command.story_id, actor.actor_id, command.data)": [
+          258
+        ],
+        "if commit_changes:": [
+          232,
+          259
+        ]
+      },
+      "verified_behavior": "Native Story creation and updates share revision and replay fences with aggregate Discovery.",
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py",
+        "files:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py",
+        "resource_candidates:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py"
+      ]
+    },
+    "resource_candidates:core:src/okto_pulse/core/domain/guideline_semantic_assessment.py": {
+      "before": "9a3c92953acbdab817183893226345d064db305b",
+      "after": "58f8403182e4ea2fc4ce1b906dcfbbe6e0d04c11",
+      "normalized_diff_hunks": [
+        [
+          "delete",
+          16,
+          16,
+          16,
+          15
+        ],
+        [
+          "replace",
+          285,
+          285,
+          284,
+          284
+        ],
+        [
+          "delete",
+          290,
+          300,
+          289,
+          288
+        ]
+      ],
+      "path": "src/core/domain/guideline_semantic_assessment.py",
+      "authority": "M03/M08/R02",
+      "groups": [
+        "core",
+        "guidelines"
+      ],
+      "runtime_lines": {
+        "if confidence < binding.minimum_confidence:": [
+          286
+        ],
+        "SemanticAssessmentInadmissibilityCause.CONFIDENCE_BELOW_MINIMUM": [
+          288
+        ]
+      },
+      "verified_behavior": "The subject editor can submit an assessment while the confidence threshold and assessor attribution remain enforced.",
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/domain/guideline_semantic_assessment.py",
+        "files:core:src/okto_pulse/core/domain/guideline_semantic_assessment.py",
+        "resource_candidates:core:src/okto_pulse/core/domain/guideline_semantic_assessment.py"
+      ]
+    },
+    "resource_candidates:core:src/okto_pulse/core/services/effective_resource_propagation.py": {
+      "before": "26dbf805b44b8863e9740ed1966edde0dadee32c",
+      "after": "040676655373d0b9b22fcf8be9cf5e7e88e6ec05",
+      "normalized_diff_hunks": [
+        [
+          "insert",
+          428,
+          427,
+          428,
+          447
+        ],
+        [
+          "insert",
+          440,
+          439,
+          460,
+          460
+        ],
+        [
+          "insert",
+          490,
+          489,
+          511,
+          514
+        ],
+        [
+          "replace",
+          494,
+          494,
+          519,
+          519
+        ],
+        [
+          "insert",
+          516,
+          515,
+          541,
+          544
+        ],
+        [
+          "replace",
+          520,
+          520,
+          549,
+          549
+        ],
+        [
+          "replace",
+          536,
+          536,
+          565,
+          565
+        ]
+      ],
+      "path": "src/core/services/effective_resource_propagation.py",
+      "authority": "M02/M03/K09",
+      "groups": [
+        "core",
+        "planning"
+      ],
+      "runtime_lines": {
+        "if native_knowledge:": [
+          511,
+          541
+        ],
+        "await _snapshot_spec_knowledge(": [
+          512,
+          542
+        ],
+        "selection=KnowledgeSelection.explicit_ids(": [
+          438
+        ]
+      },
+      "verified_behavior": "Native Spec propagation preserves direct and inherited Knowledge, scope checks and atomic rollback. Lite persists the same sources as native Snapshot assignments.",
+      "inventory_ids": [
+        "architecture:core:src/okto_pulse/core/services/effective_resource_propagation.py",
+        "files:core:src/okto_pulse/core/services/effective_resource_propagation.py",
+        "resource_candidates:core:src/okto_pulse/core/services/effective_resource_propagation.py"
+      ]
+    }
+  },
+  "test_groups": {
+    "core": {
+      "commit": "3bfabb5a91568f3a7184ea489815e9389d1379ea",
+      "passed": 164,
+      "test_paths": [
+        "upstream/core/tests/test_r01a_guidelines_uow.py",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py",
+        "upstream/core/tests/test_r3_imp1_create_spec_effective.py",
+        "upstream/core/tests/test_r3_imp2_copy_effective_fallback.py",
+        "upstream/core/tests/test_native_semantic_admission.py",
+        "upstream/core/tests/test_skb3_semantic_guideline_assessment_domain.py",
+        "upstream/core/tests/test_skb3_semantic_guideline_application.py",
+        "upstream/core/tests/test_knowledge_propagation_service.py",
+        "upstream/core/tests/test_knowledge_propagation_ledger_outcomes.py",
+        "upstream/core/tests/test_story_refinement_rest_regressions.py"
+      ],
+      "artifacts": {
+        "collection.log": {
+          "path": "D:/tmp/r5-igr/core-3bfabb5a-resource-module-qualification/collection.log",
+          "sha256": "2f164cb38d3ee0c137c370762ee08ba66f9fefe0377a417735ecf2e17bcd950e"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5-igr/core-3bfabb5a-resource-module-qualification/junit.xml",
+          "sha256": "0dd255dfeb00ceaee134265cf3e48182d0341267697105b6c610af1fede2a243"
+        },
+        "lines.json": {
+          "path": "D:/tmp/r5-igr/core-3bfabb5a-resource-module-qualification/lines.json",
+          "sha256": "1292369a2778ef7cdc0db69398acafd4d2ec926b4ff0a3f134cecd133d458e54"
+        },
+        "selection.json": {
+          "path": "D:/tmp/r5-igr/core-3bfabb5a-resource-module-qualification/selection.json",
+          "sha256": "b2127cfaf5cd7a8dd8f0b70cf041e4957f02ff190ae8c9e5cc0b24590f2707dd"
+        },
+        "exit.json": {
+          "path": "D:/tmp/r5-igr/core-3bfabb5a-resource-module-qualification/exit.json",
+          "sha256": "70a2f5d4a64014ba94c409ed4dc0a83c045b6effe04eddaf239986cea5919899"
+        }
+      }
+    },
+    "creation": {
+      "commit": "c8c414808adbe9390def5473ffef16f7bd7532bd",
+      "passed": 20,
+      "test_paths": [
+        "upstream/core/tests/test_imp4_knowledge_application.py"
+      ],
+      "artifacts": {
+        "collection.log": {
+          "path": "D:/tmp/r5-igr/creation-c8c41480-resource-module-qualification/collection.log",
+          "sha256": "0142fa0a08cda0def3020310cccaf422926cd27b54a18ba9756786b16a58653c"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5-igr/creation-c8c41480-resource-module-qualification/junit.xml",
+          "sha256": "bb08a576da88b631b1146fb6f9e84295ef45e834b91cd975ac732153bcf28122"
+        },
+        "lines.json": {
+          "path": "D:/tmp/r5-igr/creation-c8c41480-resource-module-qualification/lines.json",
+          "sha256": "0f229ead6ec4dffae4442da174663ac95f5808d44ea84295f3436f3997464dd3"
+        },
+        "selection.json": {
+          "path": "D:/tmp/r5-igr/creation-c8c41480-resource-module-qualification/selection.json",
+          "sha256": "6e039bed35229ef0035fd6521ca5d58ff9649176855f92a47f83b7e426c9e9b9"
+        },
+        "exit.json": {
+          "path": "D:/tmp/r5-igr/creation-c8c41480-resource-module-qualification/exit.json",
+          "sha256": "70a2f5d4a64014ba94c409ed4dc0a83c045b6effe04eddaf239986cea5919899"
+        }
+      }
+    },
+    "guidelines": {
+      "commit": "c8c414808adbe9390def5473ffef16f7bd7532bd",
+      "passed": 26,
+      "test_paths": [
+        "tests/test_skb_b11_default_guideline_community.py",
+        "tests/test_skb_b14_unlink_rest_authorization.py",
+        "tests/test_lite_mcp_projects.py",
+        "tests/test_native_semantic_admission.py"
+      ],
+      "artifacts": {
+        "collection.log": {
+          "path": "D:/tmp/r5-igr/guidelines-c8c41480-resource-module-qualification/collection.log",
+          "sha256": "39abdce9f61024c87fac503ca78d0450473629ba123b9685337b25ab6638b27b"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5-igr/guidelines-c8c41480-resource-module-qualification/junit.xml",
+          "sha256": "6c0a1b82c838b804b7c99a6919a4a0e7c661f99e3bec556eaf6ff351745167ed"
+        },
+        "lines.json": {
+          "path": "D:/tmp/r5-igr/guidelines-c8c41480-resource-module-qualification/lines.json",
+          "sha256": "4228055f8d72eede6d76066df5f6eb09711362851cff179d9332188816f5b2e5"
+        },
+        "selection.json": {
+          "path": "D:/tmp/r5-igr/guidelines-c8c41480-resource-module-qualification/selection.json",
+          "sha256": "2fc1397ff422085c5acad3336d2efe8532367b62d28b9c0e9697e9ed8e1fc337"
+        },
+        "exit.json": {
+          "path": "D:/tmp/r5-igr/guidelines-c8c41480-resource-module-qualification/exit.json",
+          "sha256": "70a2f5d4a64014ba94c409ed4dc0a83c045b6effe04eddaf239986cea5919899"
+        }
+      }
+    },
+    "mockups": {
+      "commit": "c8c414808adbe9390def5473ffef16f7bd7532bd",
+      "passed": 2,
+      "test_paths": [
+        "tests/test_lite_mcp_resources.py"
+      ],
+      "artifacts": {
+        "collection.log": {
+          "path": "D:/tmp/r5-igr/mockups-c8c41480-resource-module-qualification/collection.log",
+          "sha256": "d57eaff9a85ce361d322d7e5c85ad69813931f82b7f897bc4cea6b60335ad15a"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5-igr/mockups-c8c41480-resource-module-qualification/junit.xml",
+          "sha256": "549669bc73c4da084afcb585e9adf9dbcf3e63d95b91b336c9d8f58568003edf"
+        },
+        "lines.json": {
+          "path": "D:/tmp/r5-igr/mockups-c8c41480-resource-module-qualification/lines.json",
+          "sha256": "cf64d71f2af8188afac9b428afc493f56ef2720dc8cf3f07598508f0f40c5b64"
+        },
+        "selection.json": {
+          "path": "D:/tmp/r5-igr/mockups-c8c41480-resource-module-qualification/selection.json",
+          "sha256": "ed31be2c5c871cb4de95dec18ba2ccbdf0e5910e78d366043e8f4ac958868d44"
+        },
+        "exit.json": {
+          "path": "D:/tmp/r5-igr/mockups-c8c41480-resource-module-qualification/exit.json",
+          "sha256": "70a2f5d4a64014ba94c409ed4dc0a83c045b6effe04eddaf239986cea5919899"
+        }
+      }
+    },
+    "planning": {
+      "commit": "c8c414808adbe9390def5473ffef16f7bd7532bd",
+      "passed": 3,
+      "test_paths": [
+        "tests/test_lite_mcp_discovery.py",
+        "tests/test_lite_mcp_specs.py",
+        "tests/test_lite_mcp_cards.py"
+      ],
+      "artifacts": {
+        "collection.log": {
+          "path": "D:/tmp/r5-igr/planning-c8c41480-resource-module-qualification/collection.log",
+          "sha256": "dd35eda7688d0a8567347755d32019e719d7ccdfaacfc27ca18b73d402c9e331"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5-igr/planning-c8c41480-resource-module-qualification/junit.xml",
+          "sha256": "b519c07b577048fa9ae837712274fb14b973572d0b08cc0a8fdd7900ff7f368d"
+        },
+        "lines.json": {
+          "path": "D:/tmp/r5-igr/planning-c8c41480-resource-module-qualification/lines.json",
+          "sha256": "d69df2cde7d00ec547a5fc2e7319b94f3fa3053f1634f703b0976f83e6c63385"
+        },
+        "selection.json": {
+          "path": "D:/tmp/r5-igr/planning-c8c41480-resource-module-qualification/selection.json",
+          "sha256": "49f251f2edd7c0c1c85758b2a7ad57ec82ede1ccc22e2e5b64c676ad4170a807"
+        },
+        "exit.json": {
+          "path": "D:/tmp/r5-igr/planning-c8c41480-resource-module-qualification/exit.json",
+          "sha256": "70a2f5d4a64014ba94c409ed4dc0a83c045b6effe04eddaf239986cea5919899"
+        }
+      }
+    }
+  },
+  "copy_empty_projection": {
+    "fixture": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/test_copy_empty_transport.py",
+      "sha256": "369eccc43e95d1d731b5dba2de0384f543fc56be53084bc06357319c79dd9a56"
+    },
+    "junit": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/copy-empty.xml",
+      "sha256": "456cd215e41dbf437a675492e53d997da841a1d8bb4f2447ce3ddfc5fb5a38e8"
+    },
+    "passed": 3,
+    "cases": [
+      "test_copy_empty_transport[no_obligation]",
+      "test_copy_empty_transport[not_applicable]",
+      "test_copy_empty_transport[obligation_without_resolvable_source]"
+    ],
+    "scope": "HTTP response and error projection using the native empty-plan result."
+  },
+  "total_passed": 218,
+  "remaining_preservation_evidence_gaps_by_inventory": {
+    "architecture": 100,
+    "files": 203,
+    "test_baseline": 1,
+    "ui_components": 151
+  },
+  "remaining_preservation_evidence_gaps": 455
+}

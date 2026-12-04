@@ -1,0 +1,24 @@
+{
+  "health": {
+    "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,stale_canonical_parity",
+    "metric_status": "unavailable",
+    "graph_metrics": {
+      "status": "unavailable",
+      "reason": "graph_metrics_query_unavailable"
+    },
+    "digest_layer_parity": {
+      "status": "unavailable",
+      "reason": "global_discovery_read_failed"
+    }
+  },
+  "inventory": {
+    "status": 503,
+    "body": {
+      "detail": {
+        "error": "kg_metric_unavailable",
+        "message": "KG metric status is unavailable; inventory cannot be trusted",
+        "status_code": 503
+      }
+    }
+  }
+}

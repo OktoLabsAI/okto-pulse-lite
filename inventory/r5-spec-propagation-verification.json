@@ -1,0 +1,75 @@
+{
+  "authority": [
+    "K05",
+    "K09",
+    "M02",
+    "R08",
+    "A44",
+    "A84"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "9482ecba701f34736c9c0b7c0ab114f16650b79b",
+  "input_and_output_mapping": {
+    "legacy_inputs": {
+      "okto_pulse_create_spec": {
+        "acceptance_criteria": "/patch/acceptance_criteria",
+        "assignee_id": "/patch/assignee_id",
+        "board_id": "/board_id",
+        "context": "/patch/context",
+        "delivery_context": "/patch/delivery_context",
+        "delivery_context_override_reason": "/patch/delivery_context_override_reason",
+        "description": "/patch/description",
+        "functional_requirements": "/patch/functional_requirements",
+        "ideation_id": "/patch/ideation_id",
+        "labels": "/patch/labels",
+        "refinement_id": "/patch/refinement_id",
+        "status": "/patch/status",
+        "technical_requirements": "/patch/technical_requirements",
+        "title": "/patch/title"
+      },
+      "okto_pulse_update_spec": {
+        "acceptance_criteria": "/patch/acceptance_criteria",
+        "assignee_id": "/patch/assignee_id",
+        "board_id": "/board_id",
+        "context": "/patch/context",
+        "delivery_context": "/patch/delivery_context",
+        "delivery_context_override_reason": "/patch/delivery_context_override_reason",
+        "description": "/patch/description",
+        "functional_requirements": "/patch/functional_requirements",
+        "labels": "/patch/labels",
+        "spec_id": "/spec_id",
+        "technical_requirements": "/patch/technical_requirements",
+        "title": "/patch/title"
+      }
+    },
+    "legacy_inputs_count": 26,
+    "accepts_past_success_responses": true,
+    "unchanged_model_definitions": 57,
+    "unchanged_error_schema": true,
+    "negative_count_and_inconsistent_source_rejected": true,
+    "diagnostic_mapping": {
+      "missing_link_context": "/spec/missing_link_context"
+    }
+  },
+  "source_tests": {
+    "lite_mcp_spec_and_host_passed": 6,
+    "native_missing_link_context_passed": 9,
+    "direct_refinement_kb_source_verified": true,
+    "effective_fallback_to_ideation_verified": true,
+    "resource_not_applicable_verified": true,
+    "idempotent_creation_replay_verified": true,
+    "rest_missing_link_context_parity_verified": true,
+    "restricted_editor_no_findings_verified": true
+  },
+  "installed_package_manifest": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1473,
+    "payload_sha256": "a9137e1ac78fda87bf825ce76541f2e62ff8675503fd2e4aed43e8a3b9ca14b8",
+    "wheel_sha256": "77fb50ff331176bb5f07ef7f0452b4187d83d254f9d663128acd247daba0d589",
+    "installed_member_count": 1477
+  },
+  "installed_mcp_crosswalk": "inventory/r5-installed-mcp-crosswalk.json",
+  "original_stores_used": false
+}

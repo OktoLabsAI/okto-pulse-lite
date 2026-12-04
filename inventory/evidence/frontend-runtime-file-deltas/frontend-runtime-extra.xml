@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="79" errors="0" failures="0" skipped="0">
+  <testsuite name="src/components/layout/MetricsSettingsPanel.test.tsx" tests="7" errors="0" failures="0" skipped="0">
+    <testcase classname="src/components/layout/MetricsSettingsPanel.test.tsx" name="MetricsSettingsPanel &gt; names the dialog, wraps keyboard focus and restores the menu opener" />
+    <testcase classname="src/components/layout/MetricsSettingsPanel.test.tsx" name="MetricsSettingsPanel &gt; renders only the On/Off toggle and saves the full anonymous metrics package when toggled" />
+    <testcase classname="src/components/layout/MetricsSettingsPanel.test.tsx" name="MetricsSettingsPanel &gt; saves Off without granular metric selections" />
+    <testcase classname="src/components/layout/MetricsSettingsPanel.test.tsx" name="MetricsSettingsPanel &gt; does not expose individual metric counts, event types, paths, or local export actions" />
+    <testcase classname="src/components/layout/MetricsSettingsPanel.test.tsx" name="MetricsSettingsPanel &gt; reads current settings without showing a migration notice or writing consent" />
+    <testcase classname="src/components/layout/MetricsSettingsPanel.test.tsx" name="MetricsSettingsPanel &gt; does not load metrics when the canonical read permission is denied" />
+    <testcase classname="src/components/layout/MetricsSettingsPanel.test.tsx" name="MetricsSettingsPanel &gt; keeps settings read-only without metrics.settings.edit" />
+  </testsuite>
+  <testsuite name="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" tests="14" errors="0" failures="0" skipped="0">
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; exposes central waiver management only with its exact read capability" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; blocks defaults for inline guidelines and sends the exact head pin for a new global default" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; preserves a historical default pin when another guideline is added" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; creates the first active template atomically with its exact default pin" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; refuses a retired candidate as a new default but allows an existing retired default to be removed" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; pages the global catalog in bounded chunks without duplicate rows" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; offers immutable revision management and never renders hard-delete actions" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; expands board rows from the keyboard and reviews inline bindings at the validated latest head" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; fails closed when exact binding authority is incomplete" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; gates every remove action on adoption management authority" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; reloads default candidates after creating a global guideline" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; presents Add to board while preserving the governed impact flow" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; uses prominent board actions and confirms removal before unlinking" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx" name="GuidelinesPanel immutable catalog and defaults &gt; shows explicit edit and manage actions for a global guideline already on the board" />
+  </testsuite>
+  <testsuite name="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" tests="30" errors="0" failures="0" skipped="0">
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; exports guideline-export/v3 semantic metrics without a legacy envelope" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; exports one complete guideline aggregate by stable id" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; fails closed when export returns an unknown v3 envelope shape" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; dry-runs a v3 import before committing and refreshes policy lists" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; accepts multiple v3 files and dry-runs all before the first commit" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; stops after a conflicting dry-run and never overwrites history" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; does not commit after a partial dry-run response" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; imports a metric-free policy with revision authority alone" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects an entire selection with a legacy metric file (metric author false)" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects an entire selection with a legacy metric file (metric author true)" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; fails closed when an imported semantic metric cannot be classified" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects an unknown identity field before the dry-run" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects an unknown revision field before the dry-run" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects a malformed revision timestamp before the dry-run" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects a malformed revision digest before the dry-run" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects a head that does not identify the latest revision before the dry-run" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects an unknown retirement field before the dry-run" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects an unknown logical binding field before the dry-run" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects a binding revision that is absent from revision history before the dry-run" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects a malformed evidence reference before the dry-run" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects removed revision metadata legacy_version before API access" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects removed revision metadata legacy_version_unresolvable before API access" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects removed revision metadata legacy_tags before API access" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects removed binding metadata legacy_source_id before API access" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects removed binding metadata legacy_guideline_version before API access" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects removed binding metadata legacy_template_id before API access" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects removed binding metadata legacy_template_version before API access" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects removed binding metadata legacy_version_unresolvable before API access" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects baseline-only history before API access" />
+    <testcase classname="src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx" name="GuidelinesPanel immutable policy import/export &gt; rejects legacy and malformed envelopes before any API mutation" />
+  </testsuite>
+  <testsuite name="src/components/onboarding/__tests__/OnboardingModal.test.tsx" tests="19" errors="0" failures="0" skipped="0">
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-3 (slide navigation) &gt; renders slides 1, 2, 3, 4 in order via Next, then dot indicator follows" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-3 (slide navigation) &gt; Back button is hidden on slide 1 and visible on slides 2/3/4" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-3 (slide navigation) &gt; Back from slide 4 returns to slide 3" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-3 (slide navigation) &gt; ArrowRight on slide 4 is a no-op (modal stays open on slide 4)" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-4 (theme switch toggles global theme) &gt; Click on theme toggle updates the documentElement class" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-6 (English-only copy) &gt; source files contain no Portuguese tokens (denylist scan)" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-8 (focus trap) &gt; moves focus to the board when dismissed without an opener" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-8 (focus trap) &gt; Tab from the last focusable wraps to the first" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-8 (focus trap) &gt; Shift+Tab from the first focusable wraps to the last" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-9 (Copy MCP URL writes to clipboard) &gt; clicking Copy invokes navigator.clipboard.writeText with the URL and flips label" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-11 (CTA label progression) &gt; CTA shows &quot;Next →&quot; on slide 3 (no longer the last) and &quot;Get started&quot; on slide 4" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-12 (dot indicator updates with active slide) &gt; only the dot for the current slide carries data-active=&quot;true&quot;" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — TS-12 (dot indicator updates with active slide) &gt; the 4th dot becomes active when reaching slide 4" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — slide 4 (StartIdeationSlide) &gt; renders the title with &quot;Okto Pulse&quot; wrapped in onboarding-accent span" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — slide 4 (StartIdeationSlide) &gt; renders the closing copy that nudges the user to ask their AI assistant" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — slide 4 (StartIdeationSlide) &gt; step indicator and dialog aria-labelledby reflect slide 4" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — dismissal paths set the completion flag &gt; Get started on slide 4 calls onClose and marks completed" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — dismissal paths set the completion flag &gt; Close (X) calls onClose and marks completed" />
+    <testcase classname="src/components/onboarding/__tests__/OnboardingModal.test.tsx" name="OnboardingModal — dismissal paths set the completion flag &gt; Esc key calls onClose and marks completed" />
+  </testsuite>
+  <testsuite name="src/components/shared/__tests__/ActivityHistoryList.test.tsx" tests="9" errors="0" failures="0" skipped="0">
+    <testcase classname="src/components/shared/__tests__/ActivityHistoryList.test.tsx" name="ActivityHistoryList &gt; preserves the spec loading state" />
+    <testcase classname="src/components/shared/__tests__/ActivityHistoryList.test.tsx" name="ActivityHistoryList &gt; preserves the spec empty state" />
+    <testcase classname="src/components/shared/__tests__/ActivityHistoryList.test.tsx" name="ActivityHistoryList &gt; renders actor, version and local date and expands Before and After separately" />
+    <testcase classname="src/components/shared/__tests__/ActivityHistoryList.test.tsx" name="ActivityHistoryList &gt; accepts custom action labels and colors for card adapters" />
+    <testcase classname="src/components/shared/__tests__/ActivityHistoryList.test.tsx" name="ActivityHistoryList &gt; humanizes the dependency_added action" />
+    <testcase classname="src/components/shared/__tests__/ActivityHistoryList.test.tsx" name="ActivityHistoryList &gt; humanizes the dependency_removed action" />
+    <testcase classname="src/components/shared/__tests__/ActivityHistoryList.test.tsx" name="ActivityHistoryList &gt; humanizes the spec_dependency_added action" />
+    <testcase classname="src/components/shared/__tests__/ActivityHistoryList.test.tsx" name="ActivityHistoryList &gt; humanizes the spec_dependency_removed action" />
+    <testcase classname="src/components/shared/__tests__/ActivityHistoryList.test.tsx" name="ActivityHistoryList &gt; accepts a technical-revision formatter without changing the default" />
+  </testsuite>
+</testsuites>

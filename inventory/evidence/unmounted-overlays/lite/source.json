@@ -1,0 +1,25 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "artifacts": {
+    "frontend/src/components/layout/ShareBoardModal.tsx": {
+      "git_blob": "0332de4151904e24999cdf110c13f67165bea05e",
+      "sha256": "f4b3f14a9aa52abd4e8a85745d44185b40d0c20e8c8e346fd516659dabad1240"
+    },
+    "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx": {
+      "git_blob": "be36ab889fb1343e34d95088da5bcb6beacb57d0",
+      "sha256": "5b00286e90c8f7c6904a1c1d9136f21114f74719677271f8f6e9192e66afce6f"
+    },
+    "frontend/src/adapters/portal/standalone.ts": {
+      "git_blob": "1927fddfa34d2e1cadab13e0b005572d33cc945a",
+      "sha256": "18165efee08c9094142efad4c997333fd8822edd9fb559d857d36afaa2e7808c"
+    },
+    "frontend/src/index.css": {
+      "git_blob": "8fd6b15a733506d5e44e76801e425a619d43cf94",
+      "sha256": "3ac7eb02f68b1543a27a3fce2d2cbe0111251288c7f43ad362265009d605ef03"
+    },
+    "frontend/package-lock.json": {
+      "git_blob": "d77a73a0f13914af3a161487244675e37493724a",
+      "sha256": "c77f45d58691b5a76ca27638bac71c9b044f968231bc87329b21c1bc8096c62a"
+    }
+  }
+}

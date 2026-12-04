@@ -1,0 +1,687 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "M11",
+    "K17",
+    "A1-04"
+  ],
+  "source_commit": "f9ca38c5e7f882df450bc6e609385a3e6c1d7d31",
+  "wheel_sha256": "07059070f01fd552b54649f9bd85134d08113784caaa20f68f8f8a629f7c77d7",
+  "before_wheel_source_commit": "4c4d0b116a7928340a0ad3b4dc82d8df7c459756",
+  "before_wheel_sha256": "2663e3ed02ceafa8ccbdf62fc4df369246496b4397f4e1e45b88679a8d950ec2",
+  "unchanged_path_count": 351,
+  "unchanged_component_schema_count": 743,
+  "changed_existing_paths": [],
+  "changed_existing_component_schemas": [],
+  "added_operations": {
+    "GET /api/v1/kg/boards/{board_id}/bug-learnings": {
+      "tags": [
+        "knowledge-graph",
+        "knowledge-graph"
+      ],
+      "summary": "Get Learning From Bugs",
+      "description": "Read graph Learnings associated with Bugs in the requested area.",
+      "operationId": "get_learning_from_bugs_api_v1_kg_boards__board_id__bug_learnings_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Area"
+          }
+        },
+        {
+          "name": "min_confidence",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "default": 0.5,
+            "title": "Min Confidence"
+          }
+        },
+        {
+          "name": "max_rows",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 100,
+            "title": "Max Rows"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LearningsResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": {
+      "tags": [
+        "knowledge-graph",
+        "knowledge-graph"
+      ],
+      "summary": "Explain Constraint",
+      "description": "Read a graph constraint, its origins and its recorded Bug associations.",
+      "operationId": "explain_constraint_api_v1_kg_boards__board_id__constraints__constraint_id__context_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "constraint_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Constraint Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConstraintExplanationResponse"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "The Board or Constraint could not be found."
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /api/v1/kg/boards/{board_id}/decisions/history": {
+      "tags": [
+        "knowledge-graph",
+        "knowledge-graph"
+      ],
+      "summary": "Get Decision History",
+      "description": "Read decision history by topic with the native graph filters and ordering.",
+      "operationId": "get_decision_history_api_v1_kg_boards__board_id__decisions_history_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "topic",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Topic"
+          }
+        },
+        {
+          "name": "min_confidence",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "default": 0.5,
+            "title": "Min Confidence"
+          }
+        },
+        {
+          "name": "max_rows",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 100,
+            "title": "Max Rows"
+          }
+        },
+        {
+          "name": "use_semantic",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": true,
+            "title": "Use Semantic"
+          }
+        },
+        {
+          "name": "min_similarity",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "default": 0.3,
+            "title": "Min Similarity"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionHistoryResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives": {
+      "tags": [
+        "knowledge-graph",
+        "knowledge-graph"
+      ],
+      "summary": "List Alternatives",
+      "description": "Read the alternatives and recorded rationale for a decision.",
+      "operationId": "list_alternatives_api_v1_kg_boards__board_id__decisions__decision_id__alternatives_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "decision_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Decision Id"
+          }
+        },
+        {
+          "name": "max_rows",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "default": 100,
+            "title": "Max Rows"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlternativesResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_component_schemas": {
+    "AlternativeResult": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content"
+        },
+        "justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Justification"
+        },
+        "source_confidence": {
+          "type": "number",
+          "title": "Source Confidence",
+          "default": 0.0
+        },
+        "source_artifact_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Artifact Ref"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "AlternativeResult"
+    },
+    "AlternativesResponse": {
+      "properties": {
+        "alternatives": {
+          "items": {
+            "$ref": "#/components/schemas/AlternativeResult"
+          },
+          "type": "array",
+          "title": "Alternatives"
+        },
+        "count": {
+          "type": "integer",
+          "title": "Count",
+          "default": 0
+        }
+      },
+      "type": "object",
+      "required": [
+        "alternatives"
+      ],
+      "title": "AlternativesResponse"
+    },
+    "ConstraintExplanation": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content"
+        },
+        "justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Justification"
+        },
+        "source_artifact_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Artifact Ref"
+        },
+        "source_confidence": {
+          "type": "number",
+          "title": "Source Confidence",
+          "default": 0.0
+        },
+        "origins": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Origins"
+        },
+        "violations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Violations"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "ConstraintExplanation"
+    },
+    "ConstraintExplanationResponse": {
+      "properties": {
+        "constraint": {
+          "$ref": "#/components/schemas/ConstraintExplanation"
+        }
+      },
+      "type": "object",
+      "required": [
+        "constraint"
+      ],
+      "title": "ConstraintExplanationResponse"
+    },
+    "DecisionHistoryResponse": {
+      "properties": {
+        "decisions": {
+          "items": {
+            "$ref": "#/components/schemas/KGNodeResult"
+          },
+          "type": "array",
+          "title": "Decisions"
+        },
+        "count": {
+          "type": "integer",
+          "title": "Count",
+          "default": 0
+        }
+      },
+      "type": "object",
+      "required": [
+        "decisions"
+      ],
+      "title": "DecisionHistoryResponse"
+    },
+    "KGNodeResult": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content"
+        },
+        "justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Justification"
+        },
+        "source_artifact_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Artifact Ref"
+        },
+        "source_confidence": {
+          "type": "number",
+          "title": "Source Confidence",
+          "default": 0.0
+        },
+        "relevance_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Relevance Score"
+        },
+        "query_hits": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Query Hits"
+        },
+        "last_queried_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Queried At"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Created At"
+        },
+        "superseded_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Superseded By"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "KGNodeResult"
+    },
+    "LearningResult": {
+      "properties": {
+        "learning_id": {
+          "type": "string",
+          "title": "Learning Id"
+        },
+        "learning_title": {
+          "type": "string",
+          "title": "Learning Title"
+        },
+        "learning_content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Learning Content"
+        },
+        "justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Justification"
+        },
+        "source_confidence": {
+          "type": "number",
+          "title": "Source Confidence",
+          "default": 0.0
+        },
+        "bug_id": {
+          "type": "string",
+          "title": "Bug Id"
+        },
+        "bug_title": {
+          "type": "string",
+          "title": "Bug Title"
+        }
+      },
+      "type": "object",
+      "required": [
+        "learning_id",
+        "learning_title",
+        "bug_id",
+        "bug_title"
+      ],
+      "title": "LearningResult"
+    },
+    "LearningsResponse": {
+      "properties": {
+        "learnings": {
+          "items": {
+            "$ref": "#/components/schemas/LearningResult"
+          },
+          "type": "array",
+          "title": "Learnings"
+        },
+        "count": {
+          "type": "integer",
+          "title": "Count",
+          "default": 0
+        }
+      },
+      "type": "object",
+      "required": [
+        "learnings"
+      ],
+      "title": "LearningsResponse"
+    }
+  }
+}

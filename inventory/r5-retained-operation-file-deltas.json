@@ -1,0 +1,536 @@
+{
+  "scope": "Tagged-to-release review of retained application and MCP contracts.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "f169eb9b3c5314192a7553948c880e48bc4cd6f0",
+  "standard_marker": "not e2e and not stress",
+  "raw_replay_environment": "The virtual environment, caches, test data, temporary directories, and replay output used D:. The virtual environment referenced the preexisting CPython executable in C:/Python313.",
+  "bootstrap_replay_note": "The initial run skipped the native token-budget check. The isolated retry passed after the lock-pinned optional tokenizer was installed and its data cache populated on D:.",
+  "raw_observations": {
+    "inventory/evidence/retained-operation-file-deltas/remaining-mcp-rest.xml": {
+      "test_source": "9f62a48fe9ee3addf8c66648ed7103a031d982c1",
+      "raw_junit_sha256": "b443f20a93f6b442ace15e684241dff86bb40808b4e1f0e4bab6eac5430aca0d",
+      "passed": 26,
+      "skipped": 1
+    },
+    "inventory/evidence/retained-operation-file-deltas/remaining-core-adapters.xml": {
+      "test_source": "9f62a48fe9ee3addf8c66648ed7103a031d982c1",
+      "raw_junit_sha256": "e8fae6b8bb9afd3aff9325b395afbdb97a59e135aaf501376ea5c8abf4b1cdd2",
+      "passed": 101,
+      "skipped": 0
+    },
+    "inventory/evidence/retained-operation-file-deltas/remaining-native-stage.xml": {
+      "test_source": "9f62a48fe9ee3addf8c66648ed7103a031d982c1",
+      "raw_junit_sha256": "da6e71a7b8b5689073f64d86822b5b3e8dfbe1d6e1db9fcf75bfbd060be9f885",
+      "passed": 20,
+      "skipped": 0
+    },
+    "inventory/evidence/retained-operation-file-deltas/remaining-core-contracts.xml": {
+      "test_source": "9f62a48fe9ee3addf8c66648ed7103a031d982c1",
+      "raw_junit_sha256": "9ae9f8387a5fb5081f8b82c31110aaaf7b3843750800ea68a356bac73599343a",
+      "passed": 32,
+      "skipped": 0
+    },
+    "inventory/evidence/retained-operation-file-deltas/native-bootstrap-budget-donly.xml": {
+      "test_source": "f169eb9b3c5314192a7553948c880e48bc4cd6f0",
+      "raw_junit_sha256": "22a96d0f3b32156b7b706bd7114d3ea8014e2cb18e3cb0e38a2dfbe2743c1633",
+      "passed": 1,
+      "skipped": 0
+    },
+    "inventory/evidence/retained-operation-file-deltas/last-profile-policy-rest.xml": {
+      "test_source": "f169eb9b3c5314192a7553948c880e48bc4cd6f0",
+      "raw_junit_sha256": "f9dc2f09ec4556772ed319f26c18f496e81dff15765e9e2d7c8082839556307e",
+      "passed": 3,
+      "skipped": 0
+    },
+    "inventory/evidence/retained-operation-file-deltas/last-core-policy-native.xml": {
+      "test_source": "f169eb9b3c5314192a7553948c880e48bc4cd6f0",
+      "raw_junit_sha256": "fa4dcd1fd7bc8983c89d1263c4ab670b875b5d6cfb419841f7b0d854f44a24fd",
+      "passed": 64,
+      "skipped": 0
+    },
+    "inventory/evidence/retained-operation-file-deltas/last-linked-native-operations.xml": {
+      "test_source": "f169eb9b3c5314192a7553948c880e48bc4cd6f0",
+      "raw_junit_sha256": "885f8989f3aaa66279083de3a44a9369fc7f35eb61d639e07d6c84c617d0b401",
+      "passed": 40,
+      "skipped": 0
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-operation-file-deltas/remaining-mcp-rest.xml",
+        "sha256": "09e99516f7397a3ccb9d263f745034b3cdd8626dd7cbfcb7bb3d1a463f4325d2"
+      },
+      "passed": 26,
+      "files": {
+        "tests/test_agent_self_profile_rest.py": "e8ed0b16640968d7b4bae117b2cbc55c175cfde9",
+        "tests/test_kg_agent_workflows_rest.py": "1e3c7182dc78f71b62769030a8f42522dd7e50a5",
+        "tests/test_lite_mcp_host.py": "4ae63333e31589fec0598aa6d3fd9507e7c0bf8c",
+        "tests/test_mcp_installed_inventory_smoke.py": "782fddeb2974a68dac01c0da4962f41bdde2ce1f",
+        "tests/test_release_credential_handoff.py": "2b3716163a4a96abf431a4510b98f033fcd6c404"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-operation-file-deltas/remaining-core-adapters.xml",
+        "sha256": "354058e0d6afbb7e09fdcabb240dbe6741ad4ec3bf9f318b070f28ca4e7b3f0c"
+      },
+      "passed": 101,
+      "files": {
+        "upstream/core/tests/test_agent_instructions_auto_copy.py": "69e26be76ca30cd495a3fcae17330100f38bb24f",
+        "upstream/core/tests/test_ideation_knowledge_rest.py": "d6d55362b459b8ef132c8287bdefe9fd96fcd257",
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py": "aee830fa20ece86d83fa93fba2843d6f08ee0c8d",
+        "upstream/core/tests/test_r01a_mcp_ideation_uow.py": "96692598d5da4aa059b835b890f1cef70d001f99",
+        "upstream/core/tests/test_r01a_mcp_refinement_uow.py": "2c13f802d5fa103d2e2895781d6503d62e4e9bfc",
+        "upstream/core/tests/test_story_topic_permissions.py": "7ff14888bb47da137301734059db7f67a9ccf371"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-operation-file-deltas/remaining-native-stage.xml",
+        "sha256": "f09087426e135c31435703bbd58151b4012212a8bfddf784ff760a4e519ab5ce"
+      },
+      "passed": 20,
+      "files": {
+        "tests/test_architecture_association_projection.py": "4285c9c0e4a9335182308fd76adaa1ed77591017",
+        "tests/test_lite_ideation_lifecycle.py": "ec746eca439d57a50b530e1788c14bc4faa29b26",
+        "tests/test_lite_mcp_card_reads.py": "1674bdb0a0dc68b03eeb475eaa13ce12a204efb6",
+        "tests/test_lite_mcp_cards.py": "410cadb3c9cd6e385c73203af640ee292eec67e9",
+        "tests/test_lite_mcp_specs.py": "c223e7f37393307b68a61618a6ff12b15d6dc21b",
+        "tests/test_refinement_ambiguity_gate_route.py": "47e2d882ca77016c27f04976e7b14d1b7cb8519d"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-operation-file-deltas/remaining-core-contracts.xml",
+        "sha256": "2d007c4404bf6dfc18dfc5988f93f526fa81b1f02c359ee9cde2d19caa608ae3"
+      },
+      "passed": 32,
+      "files": {
+        "upstream/core/tests/test_bug_flow_doc_reconciliation.py": "784624117fb1b0704230de1db62ecfad5cab5f46",
+        "upstream/core/tests/test_spec_evaluation_rest_parity.py": "27defda078bac0eb894ba7d3ca5fdb0ce40dd902"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-operation-file-deltas/native-bootstrap-budget-donly.xml",
+        "sha256": "0b6d29d569b91ab2be498260f8122423ff78309151bef9ef1d56c505f60dab83"
+      },
+      "passed": 1,
+      "files": {
+        "tests/test_mcp_installed_inventory_smoke.py": "782fddeb2974a68dac01c0da4962f41bdde2ce1f"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-operation-file-deltas/last-profile-policy-rest.xml",
+        "sha256": "ecac3d5a4fb7e497132bcbdbc6e96b9459ebe460871dfae3ecdfa04919f4b34e"
+      },
+      "passed": 3,
+      "files": {
+        "tests/test_agent_mentions_rest.py": "079111edd22ac30c4fb2d736b483da68b521e90a",
+        "tests/test_lite_guideline_migration.py": "73ea700c341ecbfeb73adb3e1b75c600c019a923",
+        "tests/test_lite_validation_transport.py": "3dd7e1a742e637b634713490e009a222b0019c8b"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-operation-file-deltas/last-core-policy-native.xml",
+        "sha256": "8e92a9bbfd5857f8bd2d85d168e2f5304c91ea23af73f281136dfc29fba92fda"
+      },
+      "passed": 64,
+      "files": {
+        "upstream/core/tests/test_kg_query_policy_mcp.py": "d1f312f33297dcd952915d38a4be176a1b59175a",
+        "upstream/core/tests/test_r01a_mcp_consolidation_uow.py": "eccf236d4c1d5ef1ae969332a084f7d448583d95",
+        "upstream/core/tests/test_skb_b14_policy_governance_mcp.py": "bc05624e34be50ef85651876afde4e5551987396"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-operation-file-deltas/last-linked-native-operations.xml",
+        "sha256": "e00b44376a87bd8ebe96c3f88c15d9183f50ffbe78481693f16dd9ac17398143"
+      },
+      "passed": 40,
+      "files": {
+        "tests/test_lite_mcp_resources.py": "22a478ad6ebff16ed64f80239952551c81f2191a",
+        "tests/test_spec_evaluation_reopen_characterization.py": "db2d09180ce231b21234e70c0719a33535ead1d0",
+        "tests/test_spec_planning_policy_parity.py": "f8ef3fcbef00c191e8325fa2d91669ef16a7c125"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/installed-operations-file-deltas/runtime-boundary-targeted.xml",
+        "sha256": "5ebe644d4e2a094eb4f606df894e13e689d829b4c0f22e880b6a0a255c32ef55"
+      },
+      "passed": 19,
+      "files": {
+        "tests/test_agent_card_dependencies_rest.py": "addba18af680f119720e6cc1b321ac5d8442fbc1",
+        "tests/test_attachment_storage_compensation.py": "25af9a103510b34c0d1db6ec7aee6decaab5f6c4",
+        "tests/test_mcp_admission_control.py": "7eef3f6ba156168cf016681fd6bead62a51a160c",
+        "tests/test_release_artifact_gate.py": "ccb17b33acb1828f852dd7b086b9ecafbbe2c029"
+      }
+    },
+    {
+      "runner": "pytest",
+      "passed": 82,
+      "files": {
+        "upstream/core/tests/test_bug_regression_locked_spec.py": "36dead08e67c1100984aaf75cb251f213945551e",
+        "upstream/core/tests/test_bug_workflow_remediation.py": "8ff1c19050bcdc9356c1055164f5b27f41add208",
+        "upstream/core/tests/test_card_cross_board_hardening.py": "33653f736fc990e9535a448de7552b552885928b",
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py": "aee830fa20ece86d83fa93fba2843d6f08ee0c8d",
+        "upstream/core/tests/test_mcp_rest_parity.py": "59681ecb891009d07e3de8502ff522e3f095055c"
+      },
+      "junit": {
+        "path": "inventory/evidence/mcp-retained-route-file-deltas/core.xml",
+        "sha256": "1d220641dc43a6a4ee07554ff9cc7a315f0264b9a701be21f19170f703d19968"
+      },
+      "original_junit_sha256": "ab2df2f84a55e7731b10d752cbdc2c5b6f6c6dc6d04d119bacb8147421757ce1"
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml",
+        "sha256": "46190173ed1f04267a5b9b2d173f6e0395e57dff16f5ec235d6e8d202883beb0"
+      },
+      "passed": 164,
+      "files": {
+        "tests/test_architecture_adoption_characterization.py": "6f52291a3956d60a5db832b98142baf17f53c2ca",
+        "tests/test_architecture_start_transition.py": "30c9fe2f3ae27da383abe8b382969b702e310f44",
+        "tests/test_knowledge_propagation_adapter.py": "ac3262c9bff1eee1a9e616cf33c7b9665d94100d",
+        "tests/test_lineage_dependency_graph.py": "3a8d04530b06b9558e6d5822fad45f816a0c49f4",
+        "tests/test_lineage_query_transport.py": "1de673db08e3f4b4051bf4196051958d1e3ee9b4",
+        "tests/test_r02_imp1_attachment_storage_provider.py": "234241e3782598d952e4ceea1ea7ca0d8795fc83",
+        "tests/test_skm_spec_dependency_persistence.py": "9f9a8726d49f16f10858b0db364c833de0a26181",
+        "tests/test_skm_spec_dependency_rest.py": "6a54db972945c4e6285082506b5734c2229a9256",
+        "tests/test_skm_spec_dependency_schema.py": "6bf71e0553156fc63a206c8c454f2a57e7f897f3",
+        "tests/test_spec_planning_resource_parity.py": "c5afc9866a63550c334ac32254b7ca7949351674"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml",
+        "sha256": "02f2aa544c7b30c66dc0727520656bb422183aec5b5257ab01f3e0d13747a146"
+      },
+      "passed": 8,
+      "files": {
+        "tests/test_lite_guideline_migration.py": "73ea700c341ecbfeb73adb3e1b75c600c019a923",
+        "tests/test_lite_mcp_spec_evaluations.py": "ed10f1a17aefb61ec47c6dc1e68e635da0d6c55f",
+        "tests/test_lite_validation_transport.py": "3dd7e1a742e637b634713490e009a222b0019c8b",
+        "tests/test_skb_b04_guideline_lifecycle_persistence.py": "63fd6ef69505b40d6f4038d5adef52aefba420ba",
+        "tests/test_skb_b12_guideline_import_export_persistence.py": "82cdd6c33b0850ed6a39493d136e379aa4a5cdfd"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml",
+        "sha256": "30fbcce968e62f86cdffdd47b30e885bccc56357e60d6e5be4499c5c8b4b467b"
+      },
+      "passed": 86,
+      "files": {
+        "tests/test_c10_topic_group_counts.py": "8600e717d2fa585d6e0f15296d5a4eb2a730844b",
+        "tests/test_card9_takedown_telemetry.py": "2bd7c93c311fc46899e891c77834ecec833f5aa8",
+        "tests/test_kg_power_rest_authorization.py": "862ffedb7c0b675844b4f5ddaf7a79f0739aad23",
+        "tests/test_kg_query_policy_transports.py": "f020e88a8edb919556c8ad293e8a8cfc3c3c4987",
+        "tests/test_learning_capture_rest.py": "a212e6cd60db3e9027c790fd5f64bd289bb9bdbd",
+        "tests/test_r08a_mcp_auth_adapter.py": "2c5b323e02371190a1a6bbbc39b54fcb6dd7fb5a",
+        "tests/test_reflective_query_adapters.py": "02f54608f748e758683395687089b125ae439e9f"
+      }
+    }
+  ],
+  "packaged_sources": {
+    "src/pulse_lite/api/ideations.py": {
+      "wheel_member": "pulse_lite/api/ideations.py",
+      "sha256_lf": "c6964d0900d14603489202bc161bcdc645f79bb61765e811a26845427c6aa160"
+    },
+    "src/pulse_lite/api/me.py": {
+      "wheel_member": "pulse_lite/api/me.py",
+      "sha256_lf": "99387df55131e8f84a8dad13e250baa3b27df64b0082f7ec7cde29cdd1fb0d61"
+    },
+    "src/core/application/use_cases/ideations_crud.py": {
+      "wheel_member": "core/application/use_cases/ideations_crud.py",
+      "sha256_lf": "ce12d26f8d5cd842b6dde890cde32a3355472e855e8c2cd936526ef55b8198fe"
+    },
+    "src/core/application/use_cases/mcp_card_crud.py": {
+      "wheel_member": "core/application/use_cases/mcp_card_crud.py",
+      "sha256_lf": "e75ce84aeac025089fccd3da7056a2e971cdf11897eb21edf53b8771e8800742"
+    },
+    "src/core/application/use_cases/spec_crud.py": {
+      "wheel_member": "core/application/use_cases/spec_crud.py",
+      "sha256_lf": "59f8370f8da163e47f47b8abd6f76f6130426af5f81c7bb43f959f3cdcd10358"
+    },
+    "src/core/mcp/__init__.py": {
+      "wheel_member": "core/mcp/__init__.py",
+      "sha256_lf": "f93aa497ee73e45c5757ba777fbf1878a774fa75287770ac45b2f73a9c791f45"
+    },
+    "src/core/mcp/agent_instructions.md": {
+      "wheel_member": "core/mcp/agent_instructions.md",
+      "sha256_lf": "fd34fe5bfb16839615857178ea779d09bf3da1c4bfffc219542fee1b5b374f9a"
+    },
+    "src/core/mcp/copy_projection.py": {
+      "wheel_member": "core/mcp/copy_projection.py",
+      "sha256_lf": "22cb152779c9e7a9654dac246cfbb3ec956d0eb0f69d1eff5e228b2469bfee47"
+    },
+    "src/core/mcp/kg_power_tools.py": {
+      "wheel_member": "core/mcp/kg_power_tools.py",
+      "sha256_lf": "cdf489f616f9158a34a8c0b5f5778e85dc9c2edc639b577d878137f22594d0da"
+    },
+    "src/core/mcp/policy_governance_tools.py": {
+      "wheel_member": "core/mcp/policy_governance_tools.py",
+      "sha256_lf": "64ebece05a6bdb1b4cc73c5e401780ef3337bb68d84e4669c787fa22e5ef0f05"
+    },
+    "src/core/services/story_permissions.py": {
+      "wheel_member": "core/services/story_permissions.py",
+      "sha256_lf": "87b0a42d8a1ab846d4687d2932b22f724194ca1e796e0aa0ad2fb1751288c35d"
+    },
+    "src/core/application/use_cases/refinements_crud.py": {
+      "wheel_member": "core/application/use_cases/refinements_crud.py",
+      "sha256_lf": "07dc089bf2fb60eb7589b1b66413df0f0f441d7a3b0241bea995ee3256646e71"
+    },
+    "src/core/application/errors.py": {
+      "wheel_member": "core/application/errors.py",
+      "sha256_lf": "cf9ef63ef29db98463fee186c8373db956c1b700de5ab02f7d367a170c393a67"
+    }
+  },
+  "installed_replay_references": [],
+  "files": {
+    "src/core/application/errors.py": {
+      "id": "files:core:src/okto_pulse/core/application/errors.py",
+      "authority": "M01/M02/K17",
+      "baseline_blob": "a141e0b938fa261190a06f4358f7421d6ab59134",
+      "candidate_blob": "10d08c08caaeadc7f7a29df36c9041c87ae8a466",
+      "authorized_delta": "Expose the existing amendment coverage error through the application error facade.",
+      "review": "The application exports the existing typed missing-amendment-coverage error. The retained REST contract rejects foreign bindings without exposing them and preserves valid confirmation readback.",
+      "cases": [
+        "upstream/core/tests/test_bug_regression_locked_spec.py::test_rest_confirms_bound_amendment_coverage_and_preserves_gate"
+      ],
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml"
+      ]
+    },
+    "src/core/application/use_cases/ideations_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/ideations_crud.py",
+      "authority": "M02/R08/K09/K17/A1-10",
+      "baseline_blob": "3fd4c6bd0002a1ff80304f0895a4d5c8c53d3745",
+      "candidate_blob": "e9d6657b97d5c12e702e4383946684c820d5593a",
+      "authorized_delta": "Pass selected native resources and architecture mode to Spec derivation.",
+      "review": "The native derive-Spec use case passes selected mockups, designs, and the architecture propagation mode to the existing service while retaining governed knowledge selection.",
+      "cases": [
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[ideation-reference_only]",
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[refinement-copy]",
+        "upstream/core/tests/test_ideation_knowledge_rest.py::test_governed_ideation_kb_round_trip_and_invalid_write_is_atomic"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-core-adapters.xml"
+      ]
+    },
+    "src/core/application/use_cases/mcp_card_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/mcp_card_crud.py",
+      "authority": "M02/M06/M07/R08/K17",
+      "baseline_blob": "b2b2ebf49622d9d760ce9e07894195ca9be762f3",
+      "candidate_blob": "f8010c9a64540a06efcf9e8c4a6f2e8ab56f215e",
+      "authorized_delta": "Keep native Card authoring in the Lite writer's transaction and share the native dependency response with REST.",
+      "review": "Native Card create and update can defer commit to the outer transaction. Dependency projection supplies both relationship directions and advancement state to the preserved Board-scoped callers.",
+      "cases": [
+        "tests/test_agent_card_dependencies_rest.py::test_agent_card_dependencies_match_native_and_stay_on_assigned_board",
+        "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions"
+      ],
+      "replays": [
+        "inventory/evidence/installed-operations-file-deltas/runtime-boundary-targeted.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-native-stage.xml"
+      ]
+    },
+    "src/core/application/use_cases/refinements_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/refinements_crud.py",
+      "authority": "M02/M03/M10/R08/K09/K17/A1-10",
+      "baseline_blob": "5691db962eb4f8ebc24d6a897a021f8e9c979da1",
+      "candidate_blob": "d635550097a6d4c311343078a0625e023703612b",
+      "authorized_delta": "Keep the Lite move transaction and pass native resource selections to the shared derivation writer.",
+      "review": "The native Refinement move can defer commit to the calling transaction. The derive-Spec command forwards selected mockups, architecture designs and propagation mode through the existing native service.",
+      "cases": [
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[ideation-reference_only]",
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[refinement-copy]",
+        "tests/test_lite_ideation_lifecycle.py::test_refinement_can_complete_from_review_with_the_existing_gates",
+        "upstream/core/tests/test_r01a_mcp_refinement_uow.py::test_move_to_draft_projects_new_refinement_edition"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-core-adapters.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-native-stage.xml"
+      ]
+    },
+    "src/core/application/use_cases/spec_crud.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/spec_crud.py",
+      "authority": "M02/M03/M10/R08/K12/K15/K17",
+      "baseline_blob": "52f9ca3d09379661b0ab3d854535e0a4df3905b8",
+      "candidate_blob": "00ee8a97cf0ab11631e5ba549b064c663af8afb4",
+      "authorized_delta": "Share Spec update permissions with Lite authoring. Stage native moves, author-owned evaluation writes and Card-to-Spec links with the aggregate request receipt.",
+      "review": "The native use cases support deferred orchestration of Spec transitions, links and evaluation, preserve actor and permission rules, and run criterion writes through the native unit of work.",
+      "cases": [
+        "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history",
+        "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences",
+        "tests/test_spec_evaluation_reopen_characterization.py::test_failed_reopen_rolls_back_edition_and_evaluation_currentness",
+        "upstream/core/tests/test_spec_evaluation_rest_parity.py::test_mcp_tool_shares_service_write_path"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml",
+        "inventory/evidence/retained-operation-file-deltas/last-linked-native-operations.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-core-contracts.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-native-stage.xml"
+      ]
+    },
+    "src/core/mcp/__init__.py": {
+      "id": "files:core:src/okto_pulse/core/mcp/__init__.py",
+      "authority": "M02/M11/M14",
+      "baseline_blob": "8ee88b7ca9df26ea90d81d35deaf88a6e10b832a",
+      "candidate_blob": "00d0f5d0e039f861ff81239d3dd46afe92d7670b",
+      "authorized_delta": "Expose request-scoped authentication for Lite board access and Knowledge search.",
+      "review": "Request credential adaptation supplies the authenticated principal and the appropriate Core application context for Board-scoped MCP execution.",
+      "cases": [
+        "tests/test_lite_mcp_host.py::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+        "tests/test_lite_mcp_host.py::test_lite_streamable_http_uses_request_credentials_and_scoped_uow"
+      ],
+      "replays": [
+        "inventory/evidence/retained-operation-file-deltas/remaining-mcp-rest.xml"
+      ]
+    },
+    "src/core/mcp/agent_instructions.md": {
+      "id": "files:core:src/okto_pulse/core/mcp/agent_instructions.md",
+      "authority": "M01/M09",
+      "baseline_blob": "927dd41abe63b5b04becf728aef2b2bf0e1620fa",
+      "candidate_blob": "938e2b17b09baecdb717681156deccc2ac4f6e7f",
+      "authorized_delta": "Meet the native bootstrap budget by condensing repeated instructions and retaining the directives and resource cross-links.",
+      "review": "Compact native instructions retain preflight resource selection, knowledge governance, and required cognitive closeout. The native startup payload was checked against the unchanged token budget.",
+      "cases": [
+        "tests/test_mcp_installed_inventory_smoke.py::test_initial_public_footprint_under_unchanged_budget",
+        "upstream/core/tests/test_agent_instructions_auto_copy.py::test_cognitive_kg_closeout_documents_required_mcp_flow",
+        "upstream/core/tests/test_agent_instructions_auto_copy.py::test_cognitive_kg_closeout_forbids_deterministic_fabrication",
+        "upstream/core/tests/test_agent_instructions_auto_copy.py::test_knowledge_governance_resource_is_linked_and_authoritative",
+        "upstream/core/tests/test_agent_instructions_auto_copy.py::test_pre_flight_marks_attach_steps_as_mandatory"
+      ],
+      "replays": [
+        "inventory/evidence/retained-operation-file-deltas/native-bootstrap-budget-donly.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-core-adapters.xml"
+      ]
+    },
+    "src/core/mcp/copy_projection.py": {
+      "id": "files:core:src/okto_pulse/core/mcp/copy_projection.py",
+      "authority": "M01/M02/R08",
+      "baseline_blob": "fb1bfbb96e00915f62443d9d3dcc6248c0931bb5",
+      "candidate_blob": "b4ab1fd039a84fc906f2a68c2a4d8e22d2a5d908",
+      "authorized_delta": "Share exact copy result shaping between the REST and native MCP adapters while retaining native metrics.",
+      "review": "Architecture follow-up links use the shared projection while the native summary, full and unsupported profiles preserve their response and metrics contracts.",
+      "cases": [
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py::test_copy_architecture_emits_safe_metrics",
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py::test_copy_architecture_handler_summary_full_and_unsupported",
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py::test_summary_payload_bytes_measures_final_projected_response"
+      ],
+      "replays": [
+        "inventory/evidence/mcp-retained-route-file-deltas/core.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-core-adapters.xml"
+      ]
+    },
+    "src/core/mcp/kg_power_tools.py": {
+      "id": "files:core:src/okto_pulse/core/mcp/kg_power_tools.py",
+      "authority": "M01/M02/M11/M14/R08/K15/K17",
+      "baseline_blob": "84f8c21bc20aeabf1dc3a580341062bfbf14bafb",
+      "candidate_blob": "5848369575f141c26eb3b759dbea6c5fbff21ff7",
+      "authorized_delta": "Reuse deterministic grounding and native Cypher query hit accounting across MCP and scoped REST.",
+      "review": "Native reflective validation, bounded read-only Cypher and deterministic grounding share their validated results with the REST adapters. These cases exercise equivalence and read limits.",
+      "cases": [
+        "tests/test_card9_takedown_telemetry.py::test_rest_grounding_matches_native_explicit_and_inferred_entities",
+        "tests/test_kg_agent_workflows_rest.py::test_agent_cypher_preserves_projection_and_read_only_bounds",
+        "tests/test_kg_agent_workflows_rest.py::test_reflective_rest_matches_native_graph_loop"
+      ],
+      "replays": [
+        "inventory/evidence/knowledge-operations-file-deltas/pending-kg-operations.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-mcp-rest.xml"
+      ]
+    },
+    "src/core/mcp/policy_governance_tools.py": {
+      "id": "files:core:src/okto_pulse/core/mcp/policy_governance_tools.py",
+      "authority": "M01/M02/R08/A1-12",
+      "baseline_blob": "b7ae3f35304e543238ed2ac82440e95106240b17",
+      "candidate_blob": "663b71448ed7b8e66e74d23b28e2250b6f12d17d",
+      "authorized_delta": "Use the same deterministic retirement identity helper as REST.",
+      "review": "The native guideline governance operations use shared canonical UUID handling. The retained native contract and REST replay exercise authorization, audit rollback and the legacy retirement and waiver paths.",
+      "cases": [
+        "tests/test_lite_guideline_migration.py::test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest",
+        "upstream/core/tests/test_skb_b14_policy_governance_mcp.py::test_exact_inventory_and_every_nested_input_object_is_closed",
+        "upstream/core/tests/test_skb_b14_policy_governance_mcp.py::test_operation_capability_matrix_covers_public_closed_leaves",
+        "upstream/core/tests/test_skb_b14_policy_governance_mcp.py::test_policy_assessment_edition_conflict_is_audited_and_rolled_back"
+      ],
+      "replays": [
+        "inventory/evidence/policy-lifecycle-file-deltas/policy-rest-side.xml",
+        "inventory/evidence/retained-operation-file-deltas/last-core-policy-native.xml",
+        "inventory/evidence/retained-operation-file-deltas/last-profile-policy-rest.xml"
+      ]
+    },
+    "src/core/services/story_permissions.py": {
+      "id": "files:core:src/okto_pulse/core/services/story_permissions.py",
+      "authority": "M01/R08",
+      "baseline_blob": "cf25510d6ee7c97753aaa9e5f0ba10602f5437aa",
+      "candidate_blob": "694f27a2c3a42e755cc947bd4abf807f61764985",
+      "authorized_delta": "Reuse the domain permission rules and preserve existing imports.",
+      "review": "The service reexports the preserved domain permission rules for Story and Topic transitions, field edits and structured denial payloads.",
+      "cases": [
+        "upstream/core/tests/test_story_topic_permissions.py::test_api_require_permissions_reports_topic_sensitive_context",
+        "upstream/core/tests/test_story_topic_permissions.py::test_mcp_permission_error_response_preserves_structured_payload",
+        "upstream/core/tests/test_story_topic_permissions.py::test_story_move_permission_ignores_noop_and_unknown_transitions",
+        "upstream/core/tests/test_story_topic_permissions.py::test_story_move_permission_maps_valid_transitions",
+        "upstream/core/tests/test_story_topic_permissions.py::test_story_update_permissions_split_fields_assignment_and_labels",
+        "upstream/core/tests/test_story_topic_permissions.py::test_topic_update_permissions_split_edit_archive_restore"
+      ],
+      "replays": [
+        "inventory/evidence/retained-operation-file-deltas/remaining-core-adapters.xml"
+      ]
+    },
+    "src/pulse_lite/api/ideations.py": {
+      "id": "files:community:src/okto_pulse/community/api/ideations.py",
+      "authority": "M02/M08/R08/K09/K17/A1-06/A1-10",
+      "baseline_blob": "a399c95e206f550dbb64590e2d0d26decf7e3732",
+      "candidate_blob": "2b47a49a7b7e2a2d2f8338c94e15852bdc5f80b1",
+      "authorized_delta": "Keep typed Resource Gate conflicts and project native derivation resource-selection errors.",
+      "review": "The Ideation move adapter returns a typed native resource-gate outcome. The retained derive-Spec route rolls back rejected mockup or architecture selections and returns the native structured 422.",
+      "cases": [
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[ideation-reference_only]",
+        "tests/test_architecture_adoption_characterization.py::test_rest_derivation_preserves_native_selective_resources_and_replay[refinement-copy]",
+        "tests/test_lite_ideation_lifecycle.py::test_ideation_completion_reuses_structural_gates",
+        "upstream/core/tests/test_ideation_knowledge_rest.py::test_governed_ideation_kb_round_trip_and_invalid_write_is_atomic"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/pending-resource-lineage-tests.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-core-adapters.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-native-stage.xml"
+      ]
+    },
+    "src/pulse_lite/api/me.py": {
+      "id": "files:community:src/okto_pulse/community/api/me.py",
+      "authority": "M02/M14/R04/R08/K17/K15",
+      "baseline_blob": "26dbd7760d99bb888bc839d97e3cf97c489218e9",
+      "candidate_blob": "a93c3802539309260f8432f418b3a3a97dedc6c7",
+      "authorized_delta": "Preserve the operator capability response. Add agent-key routes for native mentions and global self-profile.",
+      "review": "The authenticated profile route projects native agent fields. Board-scoped mention listing and seen-state replay use the retained native permissions and cursor boundary.",
+      "cases": [
+        "tests/test_agent_mentions_rest.py::test_agent_mentions_rest_matches_native_and_serializes_seen_replay",
+        "tests/test_agent_self_profile_rest.py::test_agent_self_profile_preserves_native_fields_and_authentication"
+      ],
+      "replays": [
+        "inventory/evidence/retained-operation-file-deltas/last-profile-policy-rest.xml",
+        "inventory/evidence/retained-operation-file-deltas/remaining-mcp-rest.xml"
+      ]
+    }
+  }
+}

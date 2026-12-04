@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="installed-recovery-hard-kill">
+    <testcase classname="tests.test_global_discovery_recovery_installed_e2e" name="test_installed_hard_kill_at_building_is_adopted_charged_and_completes" />
+  </testsuite>
+</testsuites>

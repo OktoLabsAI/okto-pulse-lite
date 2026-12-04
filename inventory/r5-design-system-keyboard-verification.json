@@ -1,0 +1,341 @@
+{
+  "scope": "The installed Design System panel and four global or Board form paths, navigated with keyboard at two viewports. The two local test homes are disposable and are read back after the replay.",
+  "source_commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+  "preceding_product_commit": "588f63b58df7eaf31d56ed866d1fd8c4dc4fe5be",
+  "source_git_blobs": {
+    "frontend/src/components/board/DesignSystemPanel.tsx": "ba7a125693c14bc19f06776f1fa63fd3797dae2b",
+    "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": "12d13fd6f2e54aa1afeb94736a6de40be92679a9",
+    "frontend/src/components/layout/Header.tsx": "5fc91e7674c186f81a8848ecae36d4a51da682fb"
+  },
+  "browser_runner": {
+    "path": "inventory/evidence/design-system-keyboard-replay/historical/keyboard.js",
+    "sha256": "ba92e78a8bea3779f8cc418e1dcd3314e529acf661b3ab52afbb782e17f9150a"
+  },
+  "serve_runner": {
+    "path": "inventory/evidence/design-system-keyboard-replay/historical/serve.py",
+    "sha256": "675232094fe2b737a86326b78d0958f3729943bcdc4acbd3c021df92d81af498"
+  },
+  "baseline": {
+    "observations": {
+      "label": "baseline",
+      "report": [
+        {
+          "width": 1440,
+          "height": 900,
+          "namedDialog": false,
+          "initialCloseFocus": false,
+          "reverseWrap": false,
+          "forwardWrap": false,
+          "globalCreate": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": true,
+            "returnedFocus": false
+          },
+          "globalEdit": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Global",
+            "returnedFocus": false
+          },
+          "boardActivated": true,
+          "inlineCreate": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": true,
+            "returnedFocus": false
+          },
+          "inlineEdit": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Inline",
+            "returnedFocus": false
+          },
+          "escapeReturnedToMenu": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "namedDialog": false,
+          "initialCloseFocus": false,
+          "reverseWrap": false,
+          "forwardWrap": false,
+          "globalCreate": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": true,
+            "returnedFocus": false
+          },
+          "globalEdit": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Global",
+            "returnedFocus": false
+          },
+          "boardActivated": true,
+          "inlineCreate": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": true,
+            "returnedFocus": false
+          },
+          "inlineEdit": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Inline",
+            "returnedFocus": false
+          },
+          "escapeReturnedToMenu": false
+        }
+      ],
+      "writeRequests": []
+    },
+    "log": {
+      "path": "inventory/evidence/design-system-keyboard-replay/baseline-keyboard.stdout",
+      "sha256": "5b76f91aab8e3c6b464f1d93902545cffe810692fcc8c7b5a22e671ebd3d83f1"
+    },
+    "readback": {
+      "path": "inventory/evidence/design-system-keyboard-replay/baseline-readback.json",
+      "sha256": "79728ba9bd57f3fd806b222cbb7b006b9c8a47fd43eb8783ba05aa54cb431314"
+    },
+    "browser_terminal": {
+      "path": "inventory/evidence/design-system-keyboard-replay/baseline-keyboard.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "serve_terminal": {
+      "path": "inventory/evidence/design-system-keyboard-replay/baseline.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "candidate": {
+    "observations": {
+      "label": "candidate",
+      "report": [
+        {
+          "width": 1440,
+          "height": 900,
+          "namedDialog": true,
+          "initialCloseFocus": true,
+          "reverseWrap": true,
+          "forwardWrap": true,
+          "globalCreate": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": true,
+            "returnedFocus": true
+          },
+          "globalEdit": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Global",
+            "returnedFocus": true
+          },
+          "boardActivated": true,
+          "inlineCreate": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": true,
+            "returnedFocus": true
+          },
+          "inlineEdit": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Inline",
+            "returnedFocus": true
+          },
+          "escapeReturnedToMenu": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "namedDialog": true,
+          "initialCloseFocus": true,
+          "reverseWrap": true,
+          "forwardWrap": true,
+          "globalCreate": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": true,
+            "returnedFocus": true
+          },
+          "globalEdit": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Global",
+            "returnedFocus": true
+          },
+          "boardActivated": true,
+          "inlineCreate": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": true,
+            "returnedFocus": true
+          },
+          "inlineEdit": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Inline",
+            "returnedFocus": true
+          },
+          "escapeReturnedToMenu": true
+        }
+      ],
+      "writeRequests": []
+    },
+    "log": {
+      "path": "inventory/evidence/design-system-keyboard-replay/candidate-keyboard.stdout",
+      "sha256": "2cbae4d4ec7e4e5cd262960b8c8e28d22466b494973d898f0687b76f3326803f"
+    },
+    "readback": {
+      "path": "inventory/evidence/design-system-keyboard-replay/candidate-readback.json",
+      "sha256": "79728ba9bd57f3fd806b222cbb7b006b9c8a47fd43eb8783ba05aa54cb431314"
+    },
+    "browser_terminal": {
+      "path": "inventory/evidence/design-system-keyboard-replay/candidate-keyboard.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "serve_terminal": {
+      "path": "inventory/evidence/design-system-keyboard-replay/candidate.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "wheels": {
+    "baseline": {
+      "path": "dist/historical/47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5"
+    },
+    "candidate": {
+      "path": "dist/historical/59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d"
+    }
+  },
+  "candidate_installed": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "0aef5811ce9d43fe9eacf1e138dd34613e7467080967385323af84bf8aa591ba",
+    "wheel_sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+    "installed_member_count": 1489
+  },
+  "checks": {
+    "live-assets": {
+      "terminal": {
+        "path": "inventory/evidence/design-system-keyboard-replay/live-assets.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/design-system-keyboard-replay/live-assets.stdout",
+        "sha256": "7225f4d2da5f2cca39092904eb58d29020e58c9306704592607707cf7602ee86"
+      }
+    },
+    "frontend-build": {
+      "terminal": {
+        "path": "inventory/evidence/design-system-keyboard-replay/frontend-build.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/design-system-keyboard-replay/frontend-build.stdout",
+        "sha256": "a50fe71a6229ef8892af70352874802ab5146a1dfeee4ca2f2e0afd1ee35ce95"
+      }
+    },
+    "runtime-install": {
+      "terminal": {
+        "path": "inventory/evidence/design-system-keyboard-replay/runtime-install.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/design-system-keyboard-replay/runtime-install.stdout",
+        "sha256": "c2fcca12c57491b1bf5b7d6faf9d31d692e54fb6217182cf87b786a23540fcfa"
+      }
+    },
+    "ui-paths": {
+      "terminal": {
+        "path": "inventory/evidence/design-system-keyboard-replay/ui-paths.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/design-system-keyboard-replay/ui-paths.stdout",
+        "sha256": "ca5e41b72195d69cb04304625e81b4dc57f8a4593789418566950da75c2efc26"
+      }
+    },
+    "ui-sources": {
+      "terminal": {
+        "path": "inventory/evidence/design-system-keyboard-replay/ui-sources.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/design-system-keyboard-replay/ui-sources.stdout",
+        "sha256": "1110de3925875fd20997f442d8feb52cd16012329ec2ac6d90c6d0cd1c940a48"
+      }
+    },
+    "diagram-source": {
+      "terminal": {
+        "path": "inventory/evidence/design-system-keyboard-replay/diagram-source.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/design-system-keyboard-replay/diagram-source.stdout",
+        "sha256": "1a7e3347512c43fe4f45b3b06a1949186c5b5a12e840751f4917735a51c1b6d0"
+      }
+    },
+    "vitest": {
+      "terminal": {
+        "path": "inventory/evidence/design-system-keyboard-replay/vitest.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/design-system-keyboard-replay/vitest.stdout",
+        "sha256": "dee20a560f4866ce8e3b7f45aa9b3b948925bf73904c32cdf5a79b1ffb99a25f"
+      }
+    }
+  },
+  "vitest": {
+    "junit": {
+      "path": "inventory/evidence/design-system-keyboard-replay/vitest.xml",
+      "sha256": "696b2f688dcba41628874799dfe25a0a6053c6b80e9b340554808b9ce18dc0bf"
+    },
+    "passed": 73,
+    "files": 3
+  },
+  "live": {
+    "artifact": {
+      "path": "inventory/evidence/design-system-keyboard-replay/live-assets.json",
+      "sha256": "548f1aae84306b8e25d2dbbdfd6d4de8b4cee292e5d45d277949b43a770e1b16"
+    },
+    "script": {
+      "path": "inventory/evidence/design-system-keyboard-replay/historical/live-assets.py",
+      "sha256": "46a60e70ccc1f84ed2c4bdf99e917c1968f485f3d3def72beca876a42106a812"
+    },
+    "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "openapi_operations": 463,
+    "unchanged_non_frontend_members": 1409,
+    "assets_per_wheel": 79
+  },
+  "ui": {
+    "paths": {
+      "path": "inventory/evidence/design-system-keyboard-replay/ui-paths.json",
+      "sha256": "82376b7de15ab31c7640b2459269eaa604911657346b20bc3e18be2e25181356"
+    },
+    "declarations": {
+      "path": "inventory/evidence/design-system-keyboard-replay/ui-sources.json",
+      "sha256": "0bd08812759a8ad1317781d4f229bc6f9608e81665ad34a5c1ded0eb379eacba"
+    },
+    "diagram_source": {
+      "path": "inventory/evidence/design-system-keyboard-replay/diagram-source.json",
+      "sha256": "c613ee6bb85fbe3a0374784655c046d68191c4a7432e8ed373f9fd8fc154bf42"
+    },
+    "diagram_modules": 27
+  },
+  "installed_replay": {
+    "path": "inventory/evidence/design-system-keyboard-replay/installed.json",
+    "sha256": "d0f8cc96956891d723836a287b6a2985c93020bd4d00340f18e872ec19215211"
+  }
+}

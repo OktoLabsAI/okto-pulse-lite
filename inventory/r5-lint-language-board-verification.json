@@ -1,0 +1,210 @@
+{
+  "authority": [
+    "K06",
+    "K17",
+    "A15",
+    "A16",
+    "A46",
+    "A68",
+    "A92"
+  ],
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "baseline_frontend_dist_tree": "9a27b6a312f24c0a3ffef46d53f9eeae016478b3",
+  "runtime_source_commit": "5151b187a0dd4a396e9176e578e2fff33bb48892",
+  "wheel_sha256": "af7dab7719887adc50f0507d3a65878769c642d70928dfd7aa3dbc0ec83d56b1",
+  "workspace_validation_head": "005dc7a573e2feb594a5f1900acab0fb65012e36",
+  "fixture": {
+    "isolated_homes": true,
+    "original_stores_used": false,
+    "setup": "Original CLI initialization and an identical Approved Spec inserted before each runtime started."
+  },
+  "baseline_contract": {
+    "board_setting_schema": {
+      "items": {
+        "type": "string",
+        "enum": [
+          "pt-BR",
+          "en-US",
+          "es-ES",
+          "de-DE",
+          "fr-FR"
+        ]
+      },
+      "type": "array",
+      "title": "Lint Languages"
+    },
+    "board_config_selector_sha256": "0f124f116bfc63437422ccc11733ff86e621882986d29efacffa14bf43cacd93"
+  },
+  "editions": {
+    "baseline": {
+      "board": "5aefdebf-3bf4-4b25-b703-30c177bfce9c",
+      "control_board": "2cdb3865-f826-4ffb-938b-3373a0ae32a2",
+      "control_languages": [],
+      "control_board_browser_activation_errors": [
+        503
+      ],
+      "saved_language_selections": {
+        "initial": [],
+        "browser_edited": [
+          "pt-BR",
+          "de-DE"
+        ],
+        "after_invalid_patch": [
+          "pt-BR",
+          "de-DE"
+        ],
+        "reopened": [
+          "pt-BR",
+          "de-DE"
+        ],
+        "browser_removed_portuguese": [
+          "de-DE"
+        ]
+      },
+      "processes": {
+        "edit": {
+          "pid": 25900,
+          "exit_code": 0,
+          "forced": false
+        },
+        "reopened": {
+          "pid": 41044,
+          "exit_code": 0,
+          "forced": false
+        }
+      },
+      "screenshots": [
+        {
+          "path": "output/playwright/r5-lint-languages/baseline/lint-languages-unconfigured.png",
+          "sha256": "40302af9dfd34643f29002ba33ec321c1ddf64848753d92d8d9a871bdf259fb0"
+        },
+        {
+          "path": "output/playwright/r5-lint-languages/baseline/lint-languages-selected.png",
+          "sha256": "f4ef7e7956169b68dcb760b3597dd069b3a70e5aca449e9cd2f269519aa8c8dc"
+        },
+        {
+          "path": "output/playwright/r5-lint-languages/baseline/lint-languages-reopened.png",
+          "sha256": "ffab77dc67505069e521764e2ae85ebf8265a5f37910a7ffc6deaa70aebedb33"
+        },
+        {
+          "path": "output/playwright/r5-lint-languages/baseline/lint-languages-deselected.png",
+          "sha256": "432ad04db31346cf58b19604b67c955f18de1f6b900732df58485a3a1d507aac"
+        }
+      ]
+    },
+    "lite": {
+      "board": "3d61206c-260b-4ef2-bb63-0498041b0e18",
+      "control_board": "75e26657-780e-487d-adfd-e4f0f00bb0d3",
+      "control_languages": [],
+      "control_board_browser_activation_errors": [],
+      "saved_language_selections": {
+        "initial": [],
+        "browser_edited": [
+          "pt-BR",
+          "de-DE"
+        ],
+        "after_invalid_patch": [
+          "pt-BR",
+          "de-DE"
+        ],
+        "reopened": [
+          "pt-BR",
+          "de-DE"
+        ],
+        "browser_removed_portuguese": [
+          "de-DE"
+        ]
+      },
+      "processes": {
+        "edit": {
+          "pid": 38488,
+          "exit_code": 0,
+          "forced": false
+        },
+        "reopened": {
+          "pid": 21200,
+          "exit_code": 0,
+          "forced": false
+        }
+      },
+      "screenshots": [
+        {
+          "path": "output/playwright/r5-lint-languages/lite/lint-languages-unconfigured.png",
+          "sha256": "40302af9dfd34643f29002ba33ec321c1ddf64848753d92d8d9a871bdf259fb0"
+        },
+        {
+          "path": "output/playwright/r5-lint-languages/lite/lint-languages-selected.png",
+          "sha256": "f4ef7e7956169b68dcb760b3597dd069b3a70e5aca449e9cd2f269519aa8c8dc"
+        },
+        {
+          "path": "output/playwright/r5-lint-languages/lite/lint-languages-reopened.png",
+          "sha256": "ffab77dc67505069e521764e2ae85ebf8265a5f37910a7ffc6deaa70aebedb33"
+        },
+        {
+          "path": "output/playwright/r5-lint-languages/lite/lint-languages-deselected.png",
+          "sha256": "432ad04db31346cf58b19604b67c955f18de1f6b900732df58485a3a1d507aac"
+        }
+      ]
+    }
+  },
+  "rest": {
+    "preflight": {
+      "assessment_kind": "requirement_lint",
+      "subject_edition": 1,
+      "subject_status": "approved",
+      "ruleset_digest": "e297657e5b9492373cb0c6cd84adb8460819fa828be4618b5bb1ce98c5a9cea0",
+      "requirement_anchors": [
+        {
+          "anchor_type": "structured_child",
+          "anchor_ref": "fr_status",
+          "excerpt_hash": "ca1108b01eb85d2af2df6a75de84fbe790a4e59f1895c0fcbe5ce3743faf53f9"
+        }
+      ],
+      "submission_fence": {
+        "expected_subject_edition": 1,
+        "expected_subject_version": 1,
+        "expected_head_revision": 0
+      }
+    },
+    "preflight_routes_agree": [
+      "GET /api/v1/specs/{spec_id}/requirement-lint/preflight",
+      "GET /api/v1/specs/{spec_id}/quality-assessments/preflight?assessment_kind=requirement_lint"
+    ],
+    "duplicate_languages_deduplicated_in_input_order": true,
+    "unsupported_language_http": 422,
+    "unconfigured_checklist_http": 422,
+    "unconfigured_checklist_response": {
+      "error": "validation_failed",
+      "code": "validation_failed",
+      "message": "validation_failed",
+      "retryable": false,
+      "details": {
+        "reason_code": "checklist_board_binding_missing"
+      }
+    }
+  },
+  "tests": {
+    "installed_quality_assessment_transport": {
+      "passed": 1,
+      "case": "tests/test_lite_quality_assessment_transport.py::test_requirement_lint_keeps_native_scale_receipt_and_replay",
+      "junit_sha256": "c127aba8e46db51164f60c79801f864066e04b41584550abf31c71f5372f9893"
+    },
+    "installed_checklist_and_dependency_gate_regressions": {
+      "passed": 56,
+      "passed_by_module": {
+        "tests/test_checklist_routes_contract.py": 36,
+        "tests/test_spec_planning_dependency_parity.py": 2,
+        "tests/test_sqlalchemy_checklist.py": 18
+      },
+      "junit_sha256": "4bc0054a3c6704c9dc483552390d3e4d5275afb7ce38fb7a3593f5bcc5a4c4a7"
+    },
+    "frontend": {
+      "passed": 87,
+      "junit_sha256": "98ecbda0787299336ff479c6dbaf98a81ae719d092702587806f3d7718c51c61"
+    }
+  },
+  "scope": "Setting persistence and identical Requirement Lint preflight in both runtimes. The preflight does not expose language profiles in the pinned runtime or Lite. A16 remains partial and A92 remains pending."
+}

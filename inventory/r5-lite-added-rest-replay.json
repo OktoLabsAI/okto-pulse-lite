@@ -1,0 +1,218 @@
+{
+  "input_commit": "847835ba",
+  "authority": [
+    "A03",
+    "A45",
+    "A92"
+  ],
+  "scope": "Eight added REST interfaces replayed on the current production CLI. Three further added interfaces have earlier live coverage and current installed-package integration witnesses.",
+  "fixture": "The production CLI used a disposable home. Native routes created both Boards, the assigned agent, the Spec, Cards, comment, Q&A and source mockup. The replay deliberately omitted the agent credential from captured data.",
+  "operations": [
+    "api_routes:lite:GET:/api/v1/boards/{board_id}/activity",
+    "api_routes:lite:GET:/api/v1/boards/{board_id}/architecture/schema",
+    "api_routes:lite:GET:/api/v1/boards/{board_id}/me/mentions",
+    "api_routes:lite:GET:/api/v1/boards/{board_id}/me/mentions/summary",
+    "api_routes:lite:POST:/api/v1/boards/{board_id}/me/mentions/seen",
+    "api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa",
+    "api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups",
+    "api_routes:lite:POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations"
+  ],
+  "remaining_contract_only_at_replay": [],
+  "runtime": {
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/excalidraw-import-87810faa/wheel-focus/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "85cefa543e8775c83bfe4fb50f952b62528b97367d75efcb95a3ff52271ae91a"
+    },
+    "source_commit": "d83efa3ebd82d75b82551b64c692b74dd83c87e9",
+    "installed_package_members": 1485,
+    "original_stores_used": false,
+    "phases": {
+      "annotation.create": 201,
+      "mockups.copy": 200,
+      "mockups.replay": 200,
+      "mockups.invalid_selection": 422,
+      "annotation.read_only_snapshot": 409,
+      "qa.copy": 200,
+      "mentions.list": 200,
+      "mentions.summary": 200,
+      "mentions.mark_seen": 200,
+      "mentions.repeat_seen": 200,
+      "mentions.missing_key": 401,
+      "mentions.unassigned": 404,
+      "activity.first_page": 200,
+      "activity.next_page": 200,
+      "activity.cursor_scope": 400,
+      "activity.unassigned": 404,
+      "architecture.missing_board": 404,
+      "before.mention_history": 200,
+      "before.mention_summary": 200,
+      "before.activity": 200,
+      "before.architecture_schema": 200,
+      "restart.mention_history": 200,
+      "restart.mention_summary": 200,
+      "restart.activity": 200,
+      "restart.architecture_schema": 200,
+      "restart.mentions.repeat_seen": 200
+    },
+    "outcomes": {
+      "annotation_author": "local-user",
+      "mockup_copies": [
+        1,
+        0
+      ],
+      "answered_qa_copied": 1,
+      "marked_seen": [
+        1,
+        0,
+        0
+      ],
+      "initial_summary": {
+        "total_mentions": 2,
+        "unseen_mentions": 2,
+        "seen_count": 0
+      },
+      "activity_pages": [
+        1,
+        1
+      ]
+    },
+    "stable_readbacks": [
+      "activity",
+      "card_mockup",
+      "copied_comment",
+      "history",
+      "schema",
+      "source_annotation",
+      "summary"
+    ]
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/lite-added-rest-replay/historical/replay.py",
+      "sha256": "104aad916e77206f3fe8f8fa5c6cae4900449042508d08794d377730bcf04c86"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "captures": {
+    "before": {
+      "path": "inventory/evidence/lite-added-rest-replay/before.json",
+      "sha256": "fbb2f71dcad831179bddd590a21b9cc21052aba502ed0cd363016c18b18fe72f"
+    },
+    "restart": {
+      "path": "inventory/evidence/lite-added-rest-replay/restart.json",
+      "sha256": "fbb2f71dcad831179bddd590a21b9cc21052aba502ed0cd363016c18b18fe72f"
+    },
+    "results": {
+      "path": "inventory/evidence/lite-added-rest-replay/results.json",
+      "sha256": "495735f1e28586a93ff9f2996f92dcf6b168973d5efcd948941bcc67790af3df"
+    }
+  },
+  "installed_integrations": {
+    "progress": {
+      "operations": [
+        "api_routes:lite:GET:/api/v1/boards/{board_id}/scope-progress",
+        "api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress"
+      ],
+      "node_id": "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+      "previous_live_replay": {
+        "path": "inventory/r5-board-scope-progress-verification.json",
+        "sha256": "70f3d8b5b12981cc2275833739dceb73fc9335a15cca4bcd2e485cd79ec2c446"
+      },
+      "runner": {
+        "path": "inventory/evidence/lite-added-rest-replay/historical/installed_cases.py",
+        "sha256": "19f1966944c7e6ced71cc3b4a2e43d7492bf466003938b0d742fa426af4a0ee3"
+      },
+      "package": {
+        "path": "inventory/evidence/lite-added-rest-replay/progress-package.json",
+        "sha256": "2bebebde4c302ffa076f75e77dc05df80a14f7cc5e34b269878eddca61fa1288"
+      },
+      "junit": {
+        "path": "inventory/evidence/lite-added-rest-replay/progress.xml",
+        "sha256": "b1d458ea6ef3b39eed5b69ed308f3390f1866524c81efd69a1a518196b281be3"
+      },
+      "local_runner": {
+        "path": "inventory/evidence/lite-added-rest-replay/local/installed_cases.py",
+        "sha256": "0f5456874fa139db85384e0658fb911e87c423b205a6bcda19fbe92cdf3151c1"
+      },
+      "terminal": {
+        "path": "inventory/evidence/lite-added-rest-replay/progress.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/lite-added-rest-replay/progress.stdout",
+        "sha256": "14fd2e442c1c28bfcd6e8eda13b45713241a293fdc76fee098ae0510b72d16e8"
+      }
+    },
+    "amendment": {
+      "operations": [
+        "api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation"
+      ],
+      "node_id": "upstream/core/tests/test_bug_regression_locked_spec.py::test_rest_confirms_bound_amendment_coverage_and_preserves_gate",
+      "previous_live_replay": {
+        "path": "inventory/r5-amendment-coverage-verification.json",
+        "sha256": "c04435388d839ffe91dd4bc2aa4640e23136cf3002f72582163c5c46e3edd0e0"
+      },
+      "runner": {
+        "path": "inventory/evidence/lite-added-rest-replay/historical/amendment_installed.py",
+        "sha256": "dfdbae1c6afbb8d40b8ad53a00013149eccab1d924c1962ea751b3d69484f6ac"
+      },
+      "package": {
+        "path": "inventory/evidence/lite-added-rest-replay/amendment-final-package.json",
+        "sha256": "0e14af5b69208e94d8adafb8a484cbb6fd60466dd58f272158e324dab6faa99e"
+      },
+      "junit": {
+        "path": "inventory/evidence/lite-added-rest-replay/amendment-final.xml",
+        "sha256": "90072928479743ff4e7446ff120b6f79a6d025df0b76131b762f9d29c10b0d6a"
+      },
+      "local_runner": {
+        "path": "inventory/evidence/lite-added-rest-replay/local/amendment_installed.py",
+        "sha256": "4832ce56da2d38f1fcdb9736a53198ff83975c5a5774dafd8a38c31d1819a32a"
+      },
+      "terminal": {
+        "path": "inventory/evidence/lite-added-rest-replay/amendment.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/lite-added-rest-replay/amendment.stdout",
+        "sha256": "79e729af5e3e6a88aea3b8ca345702e3d5be1eb5b13605228bedd0b56b03f30f"
+      }
+    }
+  },
+  "qualified_replay": {
+    "lite": {
+      "wheel": {
+        "path": "dist/excalidraw-import/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "c64ba34a260da3c9049276458d3a295d6c7001c4df5faccd4be188902f7b4bc5"
+      },
+      "installed": {
+        "path": "inventory/evidence/bug-regression-threshold-replay/lite-installed.json",
+        "sha256": "e6eda1b092e2cd18440f9dff9bb46148b64808f25e19383dfac899c95fdc6fcf"
+      }
+    },
+    "terminal": {
+      "path": "inventory/evidence/lite-added-rest-replay/native.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "log": {
+      "path": "inventory/evidence/lite-added-rest-replay/native.stdout",
+      "sha256": "4add23a3ec706ee7c1d998572b4f3aeee456800175737756b5216d5d75e64374"
+    },
+    "server_logs": [
+      {
+        "path": "inventory/evidence/lite-added-rest-replay/serve-1.stdout",
+        "sha256": "24aa5b091ef4548a73811ed290afc87413d9df4f1746bffd90e5ef6f319924d3"
+      },
+      {
+        "path": "inventory/evidence/lite-added-rest-replay/serve-2.stdout",
+        "sha256": "fe478514c8bd9ab76d0d066922750e4a15b846454173d1093f4ad3fb7d40b7b0"
+      }
+    ],
+    "local_runner": {
+      "path": "inventory/evidence/lite-added-rest-replay/local/replay.py",
+      "sha256": "c95d457e01f9d95445e3788fc7577c93fefd904b431a3f2d0196f67bf72f5760"
+    }
+  }
+}

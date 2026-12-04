@@ -1,0 +1,73 @@
+{
+  "scope": "Refresh of a previously bound ancestor Knowledge snapshot on a Spec with a Refinement parent.",
+  "before": {
+    "commit": "3bfabb5a91568f3a7184ea489815e9389d1379ea",
+    "expected_failure": "knowledge_propagation_preflight_stale",
+    "test": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/test_ancestor_snapshot_refresh.py",
+      "sha256": "b2eb1f3198a71fa3f9a965148385f1a465ff01f6289b0c21b12b22243750c3bf"
+    },
+    "junit": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/before-2.xml",
+      "sha256": "4f596e3517ceca716643857fe4fdde60ab5b02c7743384ed9a20ba0c52a2f7ae"
+    }
+  },
+  "after": {
+    "qualified_git_blobs": {
+      "src/pulse_lite/adapters/sqlalchemy_knowledge_propagation.py": "82b1e93cf046c88d9d080fc94709bc38062812bd",
+      "tests/test_knowledge_propagation_adapter.py": "ac3262c9bff1eee1a9e616cf33c7b9665d94100d"
+    },
+    "junit": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/after.xml",
+      "sha256": "8ab973d7e5b855348b7f1d9cbce758d4d991bcee2fc4fe12e6bb4b5bb5cafe3b"
+    },
+    "passed": 52,
+    "failed": 0,
+    "cases": [
+      "test_snapshot_refresh_and_global_drop_round_trip_temporal_history[direct]",
+      "test_snapshot_refresh_and_global_drop_round_trip_temporal_history[retained-ancestor]"
+    ]
+  },
+  "observed": [
+    "A source from the ancestor Ideation is initially inherited and bound as a Snapshot.",
+    "When the Refinement gains direct Knowledge, a fresh parent selection offers only the direct source.",
+    "The existing Snapshot refreshes with the current ancestor content after source locking and stamp revalidation.",
+    "The previous bytes and temporal supersession survive a fresh session read, then explicit global drop preserves the ledger."
+  ],
+  "qualified_inventory_entries": [
+    "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py",
+    "files:community:src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py",
+    "files:community:tests/test_knowledge_propagation_adapter.py",
+    "resource_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py",
+    "resource_candidates:community:tests/test_knowledge_propagation_adapter.py",
+    "test_baseline:community:tests/test_knowledge_propagation_adapter.py#test_snapshot_refresh_and_global_drop_round_trip_temporal_history"
+  ],
+  "remaining_preservation_evidence_gaps": 475,
+  "installed": {
+    "wheel": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/candidate/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "48d8c1be3a895fcdf36858702eabdc61bbe1428fdef054da4212f1fcd5aaca5a"
+    },
+    "origin_proof": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/installed-identity.json",
+      "sha256": "b446ec28c33ff4a745a2309a4004552faa961499681bff67fa0b3b88641fd30d"
+    },
+    "replay": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/installed.xml",
+      "sha256": "318c521a65b89458248bc12eec1ae1e4c5b38d43e96a38505403fbf9dd941af1"
+    },
+    "adapter_cases_passed": 20,
+    "runtime": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/installed-live/result.json",
+      "sha256": "7c2e9f50f5ef7b774757e6b35501b46fe2b2b9180d5ad3de19087e95adc2ee63"
+    },
+    "observed_registry": {
+      "version": "0.4.3",
+      "ui_rest_health_verified": true,
+      "authenticated_project_read": true,
+      "tools": 19,
+      "resources": 8,
+      "home_contains_isolated_store": true
+    }
+  }
+}

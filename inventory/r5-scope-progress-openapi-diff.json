@@ -1,0 +1,292 @@
+{
+  "unchanged_native_operations": [
+    "GET /api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence"
+  ],
+  "added_operation": {
+    "method": "GET",
+    "path": "/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress",
+    "operation_schema": {
+      "tags": [
+        "delivery-progress"
+      ],
+      "summary": "Get Scope Progress",
+      "description": "Project the active criteria and scenarios at the current revisions.",
+      "operationId": "get_scope_progress_api_v1_boards__board_id__specs__spec_id__scope_progress_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "spec_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Spec Id"
+          }
+        },
+        {
+          "name": "card_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Id"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "default": 25,
+            "title": "Limit"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScopeProgressResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_schemas": {
+    "ScopeProgressMetric": {
+      "properties": {
+        "completed": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Completed"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Total"
+        },
+        "percent": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 100.0,
+              "minimum": 0.0
+            },
+            {
+              "type": "string",
+              "const": "unknown"
+            }
+          ],
+          "title": "Percent"
+        }
+      },
+      "type": "object",
+      "required": [
+        "completed",
+        "total",
+        "percent"
+      ],
+      "title": "ScopeProgressMetric"
+    },
+    "ScopeProgressItemView": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "criterion",
+            "scenario",
+            "scope"
+          ],
+          "title": "Kind"
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "label": {
+          "type": "string",
+          "title": "Label"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "done",
+            "pending",
+            "blocked",
+            "unassigned",
+            "ambiguous",
+            "passed",
+            "failed",
+            "not_run",
+            "stale"
+          ],
+          "title": "Status"
+        },
+        "blocking": {
+          "type": "boolean",
+          "title": "Blocking"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "label",
+        "status",
+        "blocking",
+        "reason"
+      ],
+      "title": "ScopeProgressItemView"
+    },
+    "ScopeProgressResponse": {
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "spec_id": {
+          "type": "string",
+          "title": "Spec Id"
+        },
+        "card_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Card Id"
+        },
+        "revision": {
+          "type": "integer",
+          "title": "Revision"
+        },
+        "spec_revision": {
+          "type": "integer",
+          "title": "Spec Revision"
+        },
+        "lifecycle": {
+          "type": "string",
+          "title": "Lifecycle"
+        },
+        "implementation": {
+          "$ref": "#/components/schemas/ScopeProgressMetric"
+        },
+        "validation": {
+          "$ref": "#/components/schemas/ScopeProgressMetric"
+        },
+        "blocking_count": {
+          "type": "integer",
+          "title": "Blocking Count"
+        },
+        "snapshot_id": {
+          "type": "string",
+          "title": "Snapshot Id"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/components/schemas/ScopeProgressItemView"
+          },
+          "type": "array",
+          "title": "Items"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Cursor"
+        }
+      },
+      "type": "object",
+      "required": [
+        "board_id",
+        "spec_id",
+        "card_id",
+        "revision",
+        "spec_revision",
+        "lifecycle",
+        "implementation",
+        "validation",
+        "blocking_count",
+        "snapshot_id",
+        "items",
+        "next_cursor"
+      ],
+      "title": "ScopeProgressResponse"
+    }
+  }
+}

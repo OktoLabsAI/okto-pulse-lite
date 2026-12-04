@@ -1,0 +1,67 @@
+{
+  "scope": "Regenerate the seven frozen source tables from the two tagged Git trees. Check each source field, each seed classification and the tag and dependency metadata before the integrated matrix comparison.",
+  "baseline": {
+    "core": {
+      "commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "tree": "f6b6b93c9809271aa3b4970cabcaf1e3962be857"
+    },
+    "community": {
+      "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "tree": "57b9a204414dbbaf015e63895bf7bdad27fb12ef"
+    }
+  },
+  "checks": {
+    "3.12": {
+      "mode": "default",
+      "inventory_rows": 27565,
+      "matrix_rows": 33587,
+      "tables": {
+        "architecture": 1234,
+        "domain": 4327,
+        "files": 5338,
+        "frontend_test_files": 330,
+        "gate_candidates": 1166,
+        "resource_candidates": 407,
+        "test_baseline": 14763
+      },
+      "python_source_files": {
+        "community": 1106,
+        "core": 2073
+      }
+    },
+    "3.13": {
+      "mode": "--verify-replay-artifacts",
+      "inventory_rows": 27565,
+      "matrix_rows": 33587,
+      "tables": {
+        "architecture": 1234,
+        "domain": 4327,
+        "files": 5338,
+        "frontend_test_files": 330,
+        "gate_candidates": 1166,
+        "resource_candidates": 407,
+        "test_baseline": 14763
+      },
+      "python_source_files": {
+        "community": 1106,
+        "core": 2073
+      }
+    }
+  },
+  "stable_declaration_proofs_on_both_versions": {
+    "pydantic": 17,
+    "typing": 2
+  },
+  "regressions": [
+    {
+      "case": "omit_gate",
+      "rejected": true,
+      "diagnostic": "gate_candidates.csv from tagged source: missing ['gate_candidates:community:src/okto_pulse/community/adapters/credential_surface_gate.py#run_community_credential_surface_gate'], extra []"
+    },
+    {
+      "case": "edit_expression",
+      "rejected": true,
+      "diagnostic": "domain.csv differs from tagged source at domain:core:src/okto_pulse/core/kg/cypher_templates.py#EXPLAIN_CONSTRAINT@283, column fields"
+    }
+  ]
+}

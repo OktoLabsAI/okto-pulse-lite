@@ -1,0 +1,11 @@
+
+ RUN  v4.1.4 C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/tagged/source/frontend
+
+ ✓ src/services/policy-governance-api.test.ts (8 tests) 53ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  07:57:37
+   Duration  3.99s (transform 229ms, setup 450ms, import 251ms, tests 53ms, environment 2.77s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/wheel-preservation-frontend/tagged/fixture-recheck.xml

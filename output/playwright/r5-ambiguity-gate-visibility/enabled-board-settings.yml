@@ -1,0 +1,495 @@
+- generic [ref=e1]:
+  - generic [ref=e31]:
+    - banner [ref=e32]:
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - button "Hide sidebar" [ref=e35] [cursor=pointer]
+          - img "Okto Pulse" [ref=e40]
+          - generic [ref=e59]: / My Board
+        - generic [ref=e60]:
+          - button "Refresh board" [ref=e61] [cursor=pointer]
+          - button "Board and application menu" [ref=e68] [cursor=pointer]
+    - generic:
+      - generic:
+        - article [ref=e1811]:
+          - generic [ref=e1812]:
+            - status [ref=e1817]:
+              - generic [ref=e1818]: "Success:"
+              - generic [ref=e1819]: Board refreshed!
+            - button "Dismiss notification" [ref=e1820] [cursor=pointer]
+        - article [ref=e1824]:
+          - generic [ref=e1825]:
+            - status [ref=e1830]:
+              - generic [ref=e1831]: "Success:"
+              - generic [ref=e1832]: Board settings updated
+            - button "Dismiss notification" [ref=e1833] [cursor=pointer]
+        - generic:
+          - article:
+            - generic:
+              - generic:
+                - status:
+                  - generic: "Success:"
+                  - generic: Board refreshed!
+              - button "Dismiss notification"
+    - generic [ref=e41]:
+      - complementary [ref=e42]:
+        - generic [ref=e43]:
+          - generic [ref=e45]:
+            - heading "Boards" [level=2] [ref=e46]
+            - button "New board" [ref=e47] [cursor=pointer]
+          - navigation [ref=e49]:
+            - generic [ref=e50]:
+              - heading "My Boards" [level=3] [ref=e51]
+              - list [ref=e72]:
+                - listitem [ref=e73]:
+                  - button "My Board" [ref=e74] [cursor=pointer]
+      - main [ref=e54]:
+        - group "Board views" [ref=e81]:
+          - button "Stories" [ref=e82] [cursor=pointer]
+          - button "Ideations" [ref=e86] [cursor=pointer]
+          - button "Refinements" [pressed] [ref=e89] [cursor=pointer]
+          - button "Specs" [ref=e94] [cursor=pointer]
+          - button "Tasks" [ref=e99] [cursor=pointer]
+        - generic [ref=e1837]:
+          - generic [ref=e1838]:
+            - generic [ref=e1839]:
+              - heading "Refinements" [level=2] [ref=e1840]
+              - generic [ref=e1841]: (1 of 1)
+            - generic [ref=e1842]:
+              - textbox "Search refinements…" [ref=e1844]
+              - group "View mode" [ref=e1845]:
+                - button "List view" [pressed] [ref=e1846] [cursor=pointer]
+                - button "Grid view" [ref=e1848] [cursor=pointer]
+              - button "New Refinement" [ref=e1854] [cursor=pointer]
+          - generic [ref=e1856]:
+            - button "All" [ref=e1857] [cursor=pointer]
+            - button "Draft" [ref=e1858] [cursor=pointer]
+            - button "Review" [ref=e1859] [cursor=pointer]
+            - button "Approved" [ref=e1860] [cursor=pointer]
+            - button "Done" [ref=e1861] [cursor=pointer]
+            - button "No derivation" [ref=e1862] [cursor=pointer]
+            - button "Show archived" [ref=e1867] [cursor=pointer]
+          - generic [ref=e1869]:
+            - heading "Ambiguity gate fixture parent" [level=3] [ref=e1875]
+            - generic [ref=e1878] [cursor=pointer]:
+              - generic [ref=e1879]:
+                - generic [ref=e1880]:
+                  - generic [ref=e1881]: Review
+                  - generic [ref=e1885]: Edition 1
+                - heading "Ambiguity gate Refinement" [level=3] [ref=e1886]
+                - paragraph [ref=e1887]: "## Parent Ideation Context - Title: Ambiguity gate fixture parent - Version: 3 ### Description Update a visible status label."
+                - 'generic "Ambiguity: no current result · Edition 1; 0 previous results" [ref=e1889]':
+                  - generic [ref=e1890]: Ambiguity
+                  - strong [ref=e1891]: Not assessed
+              - generic [ref=e1892]:
+                - button "Open lineage graph" [ref=e1893]
+                - button "Archive tree" [ref=e1898]
+          - generic [ref=e1904]:
+            - status [ref=e1905]: Showing 1–1 of 1 matching. 1 overall. Page 1 of 1.
+            - generic [ref=e1906]:
+              - generic [ref=e1907]:
+                - generic [ref=e1908]: Items per page
+                - combobox "Items per page" [ref=e1909]:
+                  - option "25" [selected]
+                  - option "50"
+                  - option "100"
+              - navigation "Refinements pagination" [ref=e1910]:
+                - generic [ref=e1911]:
+                  - button "Previous page" [disabled] [ref=e1912]: Previous
+                  - button "Page 1" [disabled] [ref=e1913]: "1"
+                  - button "Next page" [disabled] [ref=e1914]: Next
+  - dialog "Board" [ref=e991]:
+    - generic [ref=e992]:
+      - generic [ref=e993]:
+        - heading "Board" [level=2] [ref=e994]
+        - paragraph [ref=e995]: Validation gates, coverage checks and Spec resource automation
+      - button "Close board settings" [ref=e996] [cursor=pointer]
+    - generic [ref=e1000]:
+      - tablist "Board settings sections" [ref=e1001]:
+        - tab "Board Config" [selected] [ref=e1002] [cursor=pointer]
+        - tab "Global Default" [ref=e1004] [cursor=pointer]
+      - tabpanel "Board Config" [ref=e1006]:
+        - group [ref=e1007]:
+          - generic [ref=e1008]:
+            - generic [ref=e1009]:
+              - generic [ref=e1010]:
+                - heading "General" [level=4] [ref=e1011]
+                - paragraph [ref=e1013]: Board-level limits used across validation flows.
+              - generic [ref=e1014]:
+                - generic [ref=e1015]:
+                  - generic [ref=e1016]:
+                    - generic [ref=e1017]: Graph query timeout
+                    - paragraph [ref=e1018]: "Maximum query duration in milliseconds: 15,000 by default, up to 30,000. Calls may request a shorter duration. Only an authenticated human can change this limit."
+                  - spinbutton "Graph query timeout (ms)" [ref=e1020]: "15000"
+                - generic [ref=e1021]:
+                  - generic [ref=e1022]: Max test scenarios per card
+                  - paragraph [ref=e1023]: Limits how many scenarios a single card can be linked to.
+                  - generic [ref=e1024]:
+                    - button "1" [ref=e1025] [cursor=pointer]
+                    - button "2" [ref=e1026] [cursor=pointer]
+                    - button "3" [ref=e1027] [cursor=pointer]
+                    - button "5" [ref=e1028] [cursor=pointer]
+                    - button "10" [ref=e1029] [cursor=pointer]
+            - generic [ref=e1030]:
+              - generic [ref=e1031]:
+                - heading "Requirement Lint Languages" [level=4] [ref=e1032]
+                - paragraph [ref=e1037]: Language profiles exposed during preflight for an external agent to evaluate requirement lint. Pulse Community stores this configuration and the evidence returned by the agent; it does not run the analysis. With no language selected, the agent receives only the language-neutral profile (numbers, comparators and units).
+              - generic "Requirement lint languages" [ref=e1039]:
+                - button "PT-BR" [ref=e1040] [cursor=pointer]
+                - button "EN-US" [ref=e1042] [cursor=pointer]
+                - button "ES" [ref=e1044] [cursor=pointer]
+                - button "DE" [ref=e1046] [cursor=pointer]
+                - button "FR" [ref=e1048] [cursor=pointer]
+            - generic [ref=e1050]:
+              - generic [ref=e1051]:
+                - heading "Coverage Overrides" [level=4] [ref=e1052]
+                - paragraph [ref=e1055]: Global bypasses for board coverage rules.
+              - generic [ref=e1056]:
+                - generic [ref=e1057]:
+                  - generic [ref=e1058]:
+                    - generic [ref=e1059]: Skip test coverage
+                    - paragraph [ref=e1060]: Bypass test coverage checks for all specs.
+                  - switch "Skip test coverage" [ref=e1062] [cursor=pointer]
+                - generic [ref=e1064]:
+                  - generic [ref=e1065]:
+                    - generic [ref=e1066]: Skip rules coverage
+                    - paragraph [ref=e1067]: Bypass FR to BR coverage checks for all specs.
+                  - switch "Skip rules coverage" [ref=e1069] [cursor=pointer]
+                - generic [ref=e1071]:
+                  - generic [ref=e1072]:
+                    - generic [ref=e1073]: Skip TRs coverage
+                    - paragraph [ref=e1074]: Bypass TR to Task coverage checks for all specs.
+                  - switch "Skip TRs coverage" [ref=e1076] [cursor=pointer]
+                - generic [ref=e1078]:
+                  - generic [ref=e1079]:
+                    - generic [ref=e1080]: Skip Code Evidence Matrix coverage
+                    - paragraph [ref=e1081]: Bypass pending Code Evidence Matrix coverage checks for all specs. Projection integrity and independently applicable technical gates remain enforced.
+                  - switch "Skip Code Evidence Matrix coverage" [ref=e1083] [cursor=pointer]
+                - generic [ref=e1085]:
+                  - generic [ref=e1086]:
+                    - generic [ref=e1087]: Skip contract coverage
+                    - paragraph [ref=e1088]: Bypass API contract to Task coverage checks.
+                  - switch "Skip contract coverage" [ref=e1090] [cursor=pointer]
+                - generic [ref=e1092]:
+                  - generic [ref=e1093]:
+                    - generic [ref=e1094]: Skip IR coverage
+                    - paragraph [ref=e1095]: Bypass Integration Requirement to Task coverage checks.
+                  - switch "Skip IR coverage" [ref=e1097] [cursor=pointer]
+                - generic [ref=e1099]:
+                  - generic [ref=e1100]:
+                    - generic [ref=e1101]: Skip OR coverage
+                    - paragraph [ref=e1102]: Bypass Observability Requirement to Task coverage checks.
+                  - switch "Skip OR coverage" [ref=e1104] [cursor=pointer]
+                - generic [ref=e1106]:
+                  - generic [ref=e1107]:
+                    - generic [ref=e1108]: Skip task requirement link gate
+                    - paragraph [ref=e1109]: Allow task cards to start without a direct FR/TR/BR/IR/OR link.
+                  - switch "Skip task requirement link gate" [checked] [ref=e1111] [cursor=pointer]
+                - generic [ref=e1113]:
+                  - generic [ref=e1114]:
+                    - generic [ref=e1115]: Missing reference closeout
+                    - paragraph [ref=e1116]: Advisory reports unresolved declared references. Blocking requires correction before completion. Optional associations and graph projection delays do not block. Only an authenticated human can change this policy.
+                  - combobox "Missing reference closeout" [ref=e1118]:
+                    - option "Advisory" [selected]
+                    - option "Blocking"
+                - generic [ref=e1119]:
+                  - generic [ref=e1120]:
+                    - generic [ref=e1121]: Bug Learning closeout
+                    - paragraph [ref=e1122]: Advisory allows completion without Learning. Blocking requires a valid saved Learning capture; graph projection may follow later. Only an authenticated human can change this policy.
+                  - combobox "Bug Learning closeout" [ref=e1124]:
+                    - option "Advisory" [selected]
+                    - option "Blocking"
+                - generic [ref=e1125]:
+                  - generic [ref=e1126]:
+                    - generic [ref=e1127]: Skip cognitive closeout
+                    - paragraph [ref=e1128]: Allow done transitions even when cognitive consolidation is pending. This does not waive the Bug Learning capture policy. Badges and KG Health pending lists remain visible.
+                  - switch "Skip cognitive closeout" [checked] [ref=e1130] [cursor=pointer]
+                - generic [ref=e1132]:
+                  - generic [ref=e1133]:
+                    - generic [ref=e1134]: Skip evidence requirement
+                    - paragraph [ref=e1135]: Bypass evidence required to mark scenarios passed, automated or failed.
+                  - switch "Skip evidence requirement" [ref=e1137] [cursor=pointer]
+            - generic [ref=e1139]:
+              - generic [ref=e1140]:
+                - heading "Agent Governance" [level=4] [ref=e1141]
+                - paragraph [ref=e1147]: Controls agent autonomy and context requirements for critical actions.
+              - generic [ref=e1148]:
+                - generic [ref=e1150]:
+                  - generic [ref=e1151]:
+                    - generic [ref=e1152]: Require full context for critical actions
+                    - paragraph [ref=e1153]: Status changes, validations, approvals and closeout require full entity context.
+                  - switch "Require full context for critical actions" [ref=e1155] [cursor=pointer]
+                - generic [ref=e1157]:
+                  - generic [ref=e1158]:
+                    - paragraph [ref=e1159]: Reviewer attribution
+                    - paragraph [ref=e1160]: Record a warning when someone validates a task they created, own, or executed.
+                  - group "Reviewer attribution" [ref=e1161]:
+                    - button "Off" [pressed] [ref=e1162] [cursor=pointer]
+                    - button "Warn" [ref=e1163] [cursor=pointer]
+                - generic [ref=e1164]:
+                  - generic [ref=e1165]: Context warnings
+                  - list [ref=e1168]:
+                    - listitem [ref=e1169]: Board guidelines are empty. Agents will rely only on global process rules.
+            - generic [ref=e1170]:
+              - generic [ref=e1171]:
+                - heading "Agent-mediated Code Traceability" [level=4] [ref=e1172]
+                - paragraph [ref=e1182]: Policy for structured observations submitted by authenticated external agents.
+              - generic [ref=e1183]:
+                - note [ref=e1184]:
+                  - paragraph [ref=e1187]:
+                    - text: Pulse does not access source code. An authenticated external agent checks access and capabilities in its own environment, then submits an
+                    - strong [ref=e1188]: accessible
+                    - text: ","
+                    - strong [ref=e1189]: partial
+                    - text: ", or"
+                    - strong [ref=e1190]: unavailable
+                    - text: attestation. Pulse Community only accepts, stores, and presents those receipts.
+                - generic [ref=e1191]:
+                  - generic [ref=e1192]:
+                    - generic [ref=e1193]:
+                      - generic [ref=e1194]:
+                        - generic [ref=e1195]: Enforcement mode
+                        - paragraph [ref=e1196]: Advise about missing traceability by default, or block gated transitions.
+                      - combobox "Code Traceability enforcement mode" [ref=e1198]:
+                        - option "Advisory" [selected]
+                        - option "Blocking"
+                    - note [ref=e1199]: "Advisory: Missing Technical Anchors or Code Evidence does not block applicable transitions, but it removes the reusable investigation trail and may force the agent to repeat repository analysis after entity-version or source-head drift, or when this policy is later promoted to Blocking."
+                  - generic [ref=e1200]:
+                    - generic [ref=e1201]:
+                      - generic [ref=e1202]: Accepted attestors
+                      - paragraph [ref=e1203]: Require granular agent permission, with an optional board allowlist.
+                    - combobox "Accepted attestor policy" [ref=e1205]:
+                      - option "Permission" [selected]
+                      - option "Permission + allowlist"
+                  - generic [ref=e1206]:
+                    - generic [ref=e1207]:
+                      - generic [ref=e1208]: Evidence receipt requirement
+                      - paragraph [ref=e1209]: Controls whether Code Evidence needs a current accepted agent receipt.
+                    - combobox "Evidence receipt requirement" [ref=e1211]:
+                      - option "None"
+                      - option "Preferred" [selected]
+                      - option "Required"
+                  - generic [ref=e1212]:
+                    - generic [ref=e1213]:
+                      - generic [ref=e1214]: Target resolution receipt
+                      - paragraph [ref=e1215]: Requires agent-attested target resolutions, optionally against the current receipt.
+                    - combobox "Target resolution receipt requirement" [ref=e1217]:
+                      - option "Advisory" [selected]
+                      - option "Required"
+                      - option "Required + current"
+                  - generic [ref=e1218]:
+                    - generic [ref=e1219]:
+                      - generic [ref=e1220]: Receipt freshness
+                      - paragraph [ref=e1221]: Maximum age of an accepted agent check receipt (60 seconds to 24 hours).
+                    - generic [ref=e1223]:
+                      - spinbutton "Receipt freshness in minutes" [ref=e1224]: "30"
+                      - generic [ref=e1225]: min
+                  - generic [ref=e1226]:
+                    - generic [ref=e1227]:
+                      - generic [ref=e1228]: Minimum trust
+                      - paragraph [ref=e1229]: Accept one agent attestation or require corroboration by another agent.
+                    - combobox "Minimum receipt trust" [ref=e1231]:
+                      - option "Single attestation" [selected]
+                      - option "Corroborated"
+                  - generic [ref=e1232]:
+                    - generic [ref=e1233]:
+                      - generic [ref=e1234]: Overlap policy
+                      - paragraph [ref=e1235]: Controls guidance when Tasks target the same agent-attested symbol or file.
+                    - combobox "Implementation overlap policy" [ref=e1237]:
+                      - option "Off"
+                      - option "Warn" [selected]
+                      - option "Block parallel"
+                  - generic [ref=e1238]:
+                    - generic [ref=e1239]:
+                      - generic [ref=e1240]: Observed state
+                      - paragraph [ref=e1241]: Allow dirty-state attestations or require the agent to declare a committed state.
+                    - combobox "Observed source state policy" [ref=e1243]:
+                      - option "Allow dirty attestation" [selected]
+                      - option "Require committed"
+                  - generic [ref=e1244]:
+                    - generic [ref=e1245]:
+                      - generic [ref=e1246]: Receipt content
+                      - paragraph [ref=e1247]: Retain metadata only, or a defensively sanitized excerpt submitted by the agent.
+                    - combobox "Receipt content retention" [ref=e1249]:
+                      - option "Metadata only"
+                      - option "Safe excerpt" [selected]
+                - paragraph [ref=e1250]: No repository binding, provider credential, local checkout, filesystem search, or source resolver is configured in Pulse Community.
+            - generic [ref=e1251]:
+              - generic [ref=e1252]:
+                - heading "Task Validation Gate" [level=4] [ref=e1253]
+                - paragraph [ref=e1256]: Controls validation before completion and the thresholds for execution reviews.
+              - generic [ref=e1257]:
+                - generic [ref=e1258]:
+                  - generic [ref=e1259]:
+                    - generic [ref=e1260]: Require task validation
+                    - paragraph [ref=e1261]: Tasks and Bugs need current passing scenario results before moving to Done.
+                  - switch "Require task validation" [checked] [ref=e1263] [cursor=pointer]
+                - generic [ref=e1265]:
+                  - generic [ref=e1266]:
+                    - generic [ref=e1267]: Min Confidence
+                    - generic [ref=e1268]:
+                      - spinbutton [ref=e1269]: "70"
+                      - generic [ref=e1270]: / 100
+                  - generic [ref=e1271]:
+                    - generic [ref=e1272]: Min Completeness
+                    - generic [ref=e1273]:
+                      - spinbutton [ref=e1274]: "80"
+                      - generic [ref=e1275]: / 100
+                  - generic [ref=e1276]:
+                    - generic [ref=e1277]: Max Drift
+                    - generic [ref=e1278]:
+                      - spinbutton [ref=e1279]: "50"
+                      - generic [ref=e1280]: / 100
+            - generic [ref=e1281]:
+              - generic [ref=e1282]:
+                - heading "Spec Validation Gate" [level=4] [ref=e1283]
+                - paragraph [ref=e1286]: Spec validation, resource coverage and automatic resource derivation.
+              - generic [ref=e1287]:
+                - generic [ref=e1288]:
+                  - generic [ref=e1289]:
+                    - generic [ref=e1290]: Auto-derive Spec resources
+                    - paragraph [ref=e1291]: Copy selected resources to new or linked cards.
+                  - switch "Auto-derive Spec resources" [ref=e1293] [cursor=pointer]
+                - generic "Spec resource types" [ref=e1295]:
+                  - button "KB" [disabled] [ref=e1296]
+                  - button "Arch" [disabled] [ref=e1300]
+                  - button "Mockup" [disabled] [ref=e1307]
+                - generic [ref=e1313]:
+                  - generic [ref=e1314]:
+                    - generic [ref=e1315]: Require resource-to-task coverage
+                    - paragraph [ref=e1316]: Spec Architecture, Mockup and KB must be linked to tasks.
+                  - switch "Require resource-to-task coverage" [checked] [ref=e1318] [cursor=pointer]
+                - generic [ref=e1320]:
+                  - generic [ref=e1321]:
+                    - generic [ref=e1322]: Require spec validation
+                    - paragraph [ref=e1323]: Specs must pass Confidence, Clarity, Assertiveness, Decidability and Ambiguity gates before Validated.
+                  - switch "Require spec validation" [checked] [ref=e1325] [cursor=pointer]
+                - generic [ref=e1327]:
+                  - generic [ref=e1328]:
+                    - generic [ref=e1329]: Min Confidence
+                    - generic [ref=e1330]:
+                      - spinbutton "Min Confidence" [ref=e1331]: "70"
+                      - generic [ref=e1332]: / 100
+                  - generic [ref=e1333]:
+                    - generic [ref=e1334]: Min Clarity
+                    - generic [ref=e1335]:
+                      - spinbutton "Min Clarity" [ref=e1336]: "80"
+                      - generic [ref=e1337]: / 100
+                  - generic [ref=e1338]:
+                    - generic [ref=e1339]: Min Assertiveness
+                    - generic [ref=e1340]:
+                      - spinbutton "Min Assertiveness" [ref=e1341]: "80"
+                      - generic [ref=e1342]: / 100
+                  - generic [ref=e1343]:
+                    - generic [ref=e1344]: Min Decidability
+                    - generic [ref=e1345]:
+                      - spinbutton "Min Decidability" [ref=e1346]: "80"
+                      - generic [ref=e1347]: / 100
+                  - generic [ref=e1348]:
+                    - generic [ref=e1349]: Max Ambiguity
+                    - generic [ref=e1350]:
+                      - spinbutton "Max Ambiguity" [ref=e1351]: "30"
+                      - generic [ref=e1352]: / 100
+            - generic [ref=e1353]:
+              - generic [ref=e1354]:
+                - heading "Execution Report Evidence" [level=4] [ref=e1355]
+                - paragraph [ref=e1360]: Controls declared impact evidence (files, symbols, surfaces, tests) on the execution report of a card.
+              - generic [ref=e1361]:
+                - generic [ref=e1362]:
+                  - generic [ref=e1363]:
+                    - generic [ref=e1364]: Require declared impact evidence
+                    - paragraph [ref=e1365]: Blocking mode rejects a gated move whose conclusion has no populated evidence section.
+                  - switch "Require declared impact evidence" [ref=e1367] [cursor=pointer]
+                - generic "Impact evidence mode" [ref=e1369]:
+                  - button "Off" [pressed] [ref=e1370] [cursor=pointer]
+                  - button "Advisory" [ref=e1371] [cursor=pointer]
+                  - button "Require" [ref=e1372] [cursor=pointer]
+                - paragraph [ref=e1373]: Test cards and validator-approved completions stay exempt in every mode.
+            - generic [ref=e1374]:
+              - generic [ref=e1375]:
+                - heading "Delivery Evidence Gate" [level=4] [ref=e1376]
+                - paragraph [ref=e1379]: Controls whether current implementation and validation results are required to complete a Card or Spec.
+              - generic [ref=e1380]:
+                - generic [ref=e1382]:
+                  - generic [ref=e1383]: Enforcement mode
+                  - paragraph [ref=e1384]: Applies to Cards and Specs. Blocking is the default.
+                - generic "Delivery evidence enforcement mode" [ref=e1385]:
+                  - button "Advisory" [ref=e1386] [cursor=pointer]
+                  - button "Blocking" [pressed] [ref=e1387] [cursor=pointer]
+            - generic [ref=e1388]:
+              - generic [ref=e1389]:
+                - heading "Design System Gate" [level=4] [ref=e1390]
+                - paragraph [ref=e1397]: Controls Design System consumption checks on mockup submissions.
+              - generic [ref=e1398]:
+                - generic [ref=e1399]:
+                  - generic [ref=e1400]:
+                    - generic [ref=e1401]: Require Design System evidence
+                    - paragraph [ref=e1402]: Blocking mode requires every new mockup to reference the board's effective Design System with evidence.
+                  - switch "Require Design System evidence" [ref=e1404] [cursor=pointer]
+                - generic "Design System gate mode" [ref=e1406]:
+                  - button "Off" [pressed] [ref=e1407] [cursor=pointer]
+                  - button "Advisory" [ref=e1408] [cursor=pointer]
+                  - button "Blocking" [ref=e1409] [cursor=pointer]
+            - generic [ref=e1410]:
+              - generic [ref=e1411]:
+                - heading "Ideation Ambiguity Gate" [level=4] [ref=e1412]
+                - paragraph [ref=e1415]: Block evaluating→done when an ideation's ambiguity score is missing or above the threshold.
+              - generic [ref=e1416]:
+                - generic [ref=e1417]:
+                  - generic [ref=e1418]:
+                    - generic [ref=e1419]: Require ideation ambiguity gate
+                    - paragraph [ref=e1420]: Opt-in. Each ideation can still skip the gate individually.
+                  - switch "Require ideation ambiguity gate" [checked] [ref=e1422] [cursor=pointer]
+                - generic [ref=e1585]:
+                  - generic [ref=e1586]: Max Ambiguity
+                  - paragraph [ref=e1587]: Highest allowed ambiguity score before done is blocked.
+                  - generic [ref=e1588]:
+                    - button "1" [ref=e1589] [cursor=pointer]
+                    - button "2" [ref=e1590] [cursor=pointer]
+                    - button "3" [ref=e1591] [cursor=pointer]
+                    - button "4" [ref=e1592] [cursor=pointer]
+                    - button "5" [ref=e1593] [cursor=pointer]
+            - generic [ref=e1424]:
+              - generic [ref=e1425]:
+                - heading "Refinement Ambiguity Gate" [level=4] [ref=e1426]
+                - paragraph [ref=e1429]: Block completion from Review or Approved unless the current refinement assessment meets the ambiguity threshold. This runs before Resource and Cognitive gates.
+              - generic [ref=e1430]:
+                - generic [ref=e1431]:
+                  - generic [ref=e1432]:
+                    - generic [ref=e1433]: Require refinement ambiguity gate
+                    - paragraph [ref=e1434]: Opt-in. A human can record a reasoned skip on an individual refinement.
+                  - switch "Require refinement ambiguity gate" [checked] [ref=e1436] [cursor=pointer]
+                - generic [ref=e1802]:
+                  - generic [ref=e1803]: Max Ambiguity
+                  - paragraph [ref=e1804]: Highest allowed ambiguity level in the current assessment.
+                  - generic [ref=e1805]:
+                    - button "1" [ref=e1806] [cursor=pointer]
+                    - button "2" [ref=e1807] [cursor=pointer]
+                    - button "3" [active] [ref=e1808] [cursor=pointer]
+                    - button "4" [ref=e1809] [cursor=pointer]
+                    - button "5" [ref=e1810] [cursor=pointer]
+        - generic [ref=e1438]:
+          - generic [ref=e1439]:
+            - generic [ref=e1440]:
+              - heading "Curated Spec Checklist" [level=4] [ref=e1441]
+              - paragraph [ref=e1445]: Human-owned governance for the immutable /specify/v1 checklist used by Spec Validation.
+              - button "Learn about Curated Spec Checklist" [ref=e1446] [cursor=pointer]: How this works
+            - button "Refresh checklist governance" [ref=e1450] [cursor=pointer]
+          - generic [ref=e1456]:
+            - paragraph [ref=e1457]: No checklist policy is configured for this Board. Choose a mode and save to configure Spec validation.
+            - radiogroup "Spec checklist mode" [ref=e1458]:
+              - radio "Off No checklist execution and no validation gate." [ref=e1459] [cursor=pointer]:
+                - generic [ref=e1460]: "Off"
+                - generic [ref=e1461]: No checklist execution and no validation gate.
+              - radio "Advisory Collects traceable evidence without blocking validation." [ref=e1462] [cursor=pointer]:
+                - generic [ref=e1463]: Advisory
+                - generic [ref=e1464]: Collects traceable evidence without blocking validation.
+              - radio "Blocking Requires a passing result for the current validation edition." [ref=e1465] [cursor=pointer]:
+                - generic [ref=e1466]: Blocking
+                - generic [ref=e1467]: Requires a passing result for the current validation edition.
+            - generic [ref=e1468]:
+              - generic [ref=e1469]: /specify/v1 · 10 ordered items · immutable
+              - button "Save policy" [disabled] [ref=e1470]
+    - generic [ref=e1475]:
+      - button "Delete board" [ref=e1476] [cursor=pointer]
+      - button "Close" [ref=e1480] [cursor=pointer]

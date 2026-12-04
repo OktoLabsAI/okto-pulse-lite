@@ -1,0 +1,1750 @@
+{
+  "scope": "Explicit published SQLite upgrade commands across formats 405–411. Pinned and Lite programs ran on copies of a populated synthetic fixture.",
+  "tagged_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "tagged_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "source_files": [
+    {
+      "id": "files:community:src/okto_pulse/community/cli.py",
+      "candidate_path": "src/pulse_lite/cli.py",
+      "pinned_blob": "aa1d236d4a73aade11bff7236eb752bfeaab1010",
+      "candidate_blob": "5bb92b8301855220adecb863254f2c79415d3b78"
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/adapters/storage_upgrade_v043.py",
+      "candidate_path": "src/pulse_lite/adapters/storage_upgrade_v043.py",
+      "pinned_blob": "41178754bc58ef4a7407dc4bd1dda791800bb450",
+      "candidate_blob": "41178754bc58ef4a7407dc4bd1dda791800bb450"
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/adapters/verification_storage_upgrade.py",
+      "candidate_path": "src/pulse_lite/adapters/verification_storage_upgrade.py",
+      "pinned_blob": "98695330e945400b230742453efd2cd86d52b834",
+      "candidate_blob": "9fe1b771a984f0f9ba2ea454aec91ecb6198bea7"
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py",
+      "candidate_path": "src/pulse_lite/adapters/amendment_storage_upgrade.py",
+      "pinned_blob": "457268e128e08efec96709dfee5ee7ab1e368752",
+      "candidate_blob": "5ba365255fb08b7802cc360268c80c6f2044d287"
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/adapters/current_relational_schema.py",
+      "candidate_path": "src/pulse_lite/adapters/current_relational_schema.py",
+      "pinned_blob": "cef1da6ec99361fb72f4aebcb856ba8434358a45",
+      "candidate_blob": "150fbc582934709d4a26dbb9da24d6b1fcb96fe5"
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/adapters/historical_relational_schema.py",
+      "candidate_path": "src/pulse_lite/adapters/historical_relational_schema.py",
+      "pinned_blob": "bd03f5d55b4a2a3f5839248090a2b6808319913c",
+      "candidate_blob": "4ebfaed1c9f27d02209cbbda16ece2d02c5282b5"
+    },
+    {
+      "id": "files:community:tests/fixtures/v042_relational_schema.json.gz",
+      "candidate_path": "tests/fixtures/v042_relational_schema.json.gz",
+      "pinned_blob": "eff62b3e5cca664650f452515cc28c2928e3a509",
+      "candidate_blob": "eff62b3e5cca664650f452515cc28c2928e3a509"
+    },
+    {
+      "id": "files:lite:src/pulse_lite/adapters/lite_progress_storage_upgrade.py",
+      "candidate_path": "src/pulse_lite/adapters/lite_progress_storage_upgrade.py",
+      "candidate_blob": "61953a271fb5cbf8558e4a7a9efba02b576e00e4"
+    }
+  ],
+  "cli_handlers": {
+    "tagged": {
+      "405": "storage_upgrade_v043:upgrade_copy_v043",
+      "406": "verification_storage_upgrade:upgrade_verification_copy",
+      "407": "amendment_storage_upgrade:upgrade_amendment_copy"
+    },
+    "lite": {
+      "405": "storage_upgrade_v043:upgrade_copy_v043",
+      "406": "verification_storage_upgrade:upgrade_verification_copy",
+      "407": "amendment_storage_upgrade:upgrade_amendment_copy",
+      "408": "lite_progress_storage_upgrade:upgrade_lite_progress_copy",
+      "409": "lite_progress_storage_upgrade:upgrade_lite_progress_copy",
+      "410": "lite_progress_storage_upgrade:upgrade_lite_progress_copy"
+    }
+  },
+  "runner": {
+    "path": "scripts/replay_lite_storage_chain.py",
+    "sha256_lf": "75c15142670a8d5473ff03e3a67e92b8b4d475960d2d51018f9434aee5c6a380"
+  },
+  "runtime": {
+    "member": "migrations/replay.json",
+    "sha256": "03eb8cb0d12f2f8856f677f5d177d1c078b8c71abfd0929f49cc1f6fc0cee543"
+  },
+  "replay": {
+    "wheel": {
+      "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+    },
+    "wheel_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "lite_modules_verified": 1485,
+    "tagged_modules_verified": 1380,
+    "tagged_wheels": [
+      {
+        "path": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      },
+      {
+        "path": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      }
+    ],
+    "original_stores_used": false,
+    "fixture_schema": {
+      "pinned_path": "tests/fixtures/v042_relational_schema.json.gz",
+      "sha256": "c2c0452b4fc47953f7c3c8823544682c754f58d0dfc9260a78787868414ceda3"
+    },
+    "fixture_database": {
+      "member": "migrations/version405.db",
+      "sha256": "a47689e668c3bb0930865de5e341e07991257d27113926ad8551e026f250e458"
+    },
+    "contracts": {
+      "405": {
+        "sha256": "9f69fa459c17edd0f0ff2537445fe4d8dc6ed61ff610ccd819b2aa55fb0c4929",
+        "objects": 1005
+      },
+      "406": {
+        "sha256": "945cadedcd28c3f8fd196f13eb82037b5f3e2b8f19d3da5e43f4ab6bb6f5a9c0",
+        "objects": 1025
+      },
+      "407": {
+        "sha256": "0d30bff9f25fa2135290bd7bfb79dea0fb8ee125a61704fb099b2ffee2bae25e",
+        "objects": 1038
+      },
+      "408": {
+        "sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+        "objects": 1043
+      },
+      "409": {
+        "sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+        "objects": 1051
+      },
+      "410": {
+        "sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+        "objects": 1057
+      },
+      "411": {
+        "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "objects": 1058
+      }
+    },
+    "logical_rows": {
+      "boards": [
+        [
+          "b",
+          "Storage copy project",
+          "owner",
+          "local"
+        ]
+      ],
+      "specs": [
+        [
+          "s",
+          "b",
+          "done",
+          7,
+          "Original context: ação ✓\nKeep every record.",
+          "{\"contract_version\": \"architecture-adoption/v1\", \"board_id\": \"b\", \"spec_id\": \"s\", \"adopted_in_edition\": 1, \"actor_id\": \"owner\", \"inherited_resource_ids\": []}"
+        ]
+      ],
+      "cards": [
+        [
+          "c",
+          "b",
+          "s",
+          "done",
+          "Existing history\u0000and exact text"
+        ]
+      ],
+      "app_settings": [
+        [
+          "storage-audit",
+          "current string"
+        ]
+      ]
+    },
+    "public_cli_runs": {
+      "tagged": {
+        "steps": [
+          {
+            "from": 405,
+            "to": 406,
+            "schema": {
+              "sha256": "945cadedcd28c3f8fd196f13eb82037b5f3e2b8f19d3da5e43f4ab6bb6f5a9c0",
+              "objects": 1025
+            },
+            "delta": {
+              "added": [
+                [
+                  "index",
+                  "ix_task_requirement_card_scope",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "index",
+                  "ix_task_requirement_operation_scope",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "table",
+                  "task_requirement_decision_operations",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "table",
+                  "task_requirement_decisions",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "immutable_task_requirement_decision_operations_delete",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "immutable_task_requirement_decision_operations_update",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "immutable_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "immutable_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decision_operations_delete",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decision_operations_insert",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decision_operations_update",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "validation_revision_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "validation_revision_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "validation_revision_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ]
+              ],
+              "removed": [],
+              "modified": []
+            },
+            "source_sha256_before_after": "a47689e668c3bb0930865de5e341e07991257d27113926ad8551e026f250e458",
+            "output_database": {
+              "member": "migrations/tagged/version406.db",
+              "sha256": "278253d41c5f65027c1ba29d959233e86f7146def0169973f89380f12973503a"
+            },
+            "preserved_tables": 161,
+            "preservation_sha256": "c683968ff072d6ca53a5dd3f9906a623132adf1719c17b0258c2cbd4fc40eee5",
+            "installation_switched": false,
+            "log": {
+              "member": "migrations/tagged/405-406.json",
+              "sha256": "9e4ec40c002b183d3e8b0e4cdfc8315a82f962e8317141221f7bd44f8939fcc7"
+            }
+          },
+          {
+            "from": 406,
+            "to": 407,
+            "schema": {
+              "sha256": "0d30bff9f25fa2135290bd7bfb79dea0fb8ee125a61704fb099b2ffee2bae25e",
+              "objects": 1038
+            },
+            "delta": {
+              "added": [
+                [
+                  "index",
+                  "ix_verification_acceptance_scope",
+                  "verification_acceptances"
+                ],
+                [
+                  "table",
+                  "verification_acceptances",
+                  "verification_acceptances"
+                ],
+                [
+                  "table",
+                  "verification_basis_heads",
+                  "verification_basis_heads"
+                ],
+                [
+                  "table",
+                  "verification_reservations",
+                  "verification_reservations"
+                ],
+                [
+                  "table",
+                  "verification_scenario_states",
+                  "verification_scenario_states"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_verification_scenario_states_update",
+                  "verification_scenario_states"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_acceptances_immutable_delete",
+                  "verification_acceptances"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_acceptances_immutable_update",
+                  "verification_acceptances"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_reservations_immutable_delete",
+                  "verification_reservations"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_reservations_immutable_update",
+                  "verification_reservations"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_spec_delete",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_spec_insert",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_spec_update",
+                  "specs"
+                ]
+              ],
+              "removed": [],
+              "modified": [
+                [
+                  "trigger",
+                  "trg_readiness_boards_update",
+                  "boards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_delete",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_insert",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_update",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_delete",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_insert",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_update",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_update_old",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_delete",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_insert",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_update",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_delete",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_insert",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_update",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_delete",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_insert",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_update",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_delete",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_insert",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_update",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_delete",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_insert",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_update",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_delete",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_insert",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_update",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_delete",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_insert",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_update",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_insert",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_update",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ]
+              ]
+            },
+            "source_sha256_before_after": "278253d41c5f65027c1ba29d959233e86f7146def0169973f89380f12973503a",
+            "output_database": {
+              "member": "migrations/tagged/version407.db",
+              "sha256": "85faee9df3e9c49de7da73e93ddeb2be47371bd52af00b05f0bcb516f7858d71"
+            },
+            "preserved_tables": 164,
+            "preservation_sha256": "0568dc5841add19dc3d88f71a037b135db6cf4656dc504ad71a8a5c09d268d2f",
+            "installation_switched": false,
+            "log": {
+              "member": "migrations/tagged/406-407.json",
+              "sha256": "e455da0b6ebec38eec142841e5f68dd53f439f213ba1644d3633ae56b262a121"
+            }
+          },
+          {
+            "from": 407,
+            "to": 408,
+            "schema": {
+              "sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+              "objects": 1043
+            },
+            "delta": {
+              "added": [
+                [
+                  "trigger",
+                  "trg_readiness_amendment_hotfix_revisions_delete",
+                  "amendment_hotfix_revisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_amendment_hotfix_revisions_insert",
+                  "amendment_hotfix_revisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_amendment_hotfix_revisions_update",
+                  "amendment_hotfix_revisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_amendment_hotfix_revisions_update_old",
+                  "amendment_hotfix_revisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_delete",
+                  "specs"
+                ]
+              ],
+              "removed": [],
+              "modified": [
+                [
+                  "trigger",
+                  "trg_readiness_boards_update",
+                  "boards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_delete",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_insert",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_update",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_delete",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_insert",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_update",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_update_old",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_delete",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_insert",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_update",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_delete",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_insert",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_update",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_delete",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_insert",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_update",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_delete",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_insert",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_update",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_delete",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_insert",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_update",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_delete",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_insert",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_update",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_delete",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_insert",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_update",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_insert",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_update",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_verification_scenario_states_update",
+                  "verification_scenario_states"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_acceptances_immutable_delete",
+                  "verification_acceptances"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_reservations_immutable_delete",
+                  "verification_reservations"
+                ]
+              ]
+            },
+            "source_sha256_before_after": "85faee9df3e9c49de7da73e93ddeb2be47371bd52af00b05f0bcb516f7858d71",
+            "output_database": {
+              "member": "migrations/tagged/version408.db",
+              "sha256": "03000daccfdbe3cabca83ef5407d4e5f52aeda1470f34aff21dfe730c572a070"
+            },
+            "preserved_tables": 164,
+            "preservation_sha256": "89ea24dbb82aacf494104f18752efeff94421fd0ec335c8e87c8fdaadc941494",
+            "installation_switched": false,
+            "log": {
+              "member": "migrations/tagged/407-408.json",
+              "sha256": "94f4ca7e02d9afade339c6df912cff32d7275e1cf247a00de64f0db529d6dade"
+            }
+          }
+        ],
+        "rejections": {
+          "existing-output": {
+            "exit": 2,
+            "reason": "unused_output_file_required",
+            "log": {
+              "member": "migrations/tagged/existing-output.json",
+              "sha256": "92f45a9b6498360d1ae129634c8605eea2cff391b1ce53cfff62fd428c5f9ec2"
+            }
+          },
+          "same-file": {
+            "exit": 2,
+            "reason": "unused_output_file_required",
+            "log": {
+              "member": "migrations/tagged/same-file.json",
+              "sha256": "92f45a9b6498360d1ae129634c8605eea2cff391b1ce53cfff62fd428c5f9ec2"
+            }
+          },
+          "current-format": {
+            "exit": 2,
+            "reason": "source_version",
+            "log": {
+              "member": "migrations/tagged/current-format.json",
+              "sha256": "0797d46e2d46b614fba6db1feab5a1ee5b5bad314eb8c1f6d325863394076743"
+            }
+          }
+        },
+        "rows_verified": {
+          "boards": [
+            [
+              "b",
+              "Storage copy project",
+              "owner",
+              "local"
+            ]
+          ],
+          "specs": [
+            [
+              "s",
+              "b",
+              "done",
+              7,
+              "Original context: ação ✓\nKeep every record.",
+              "{\"contract_version\": \"architecture-adoption/v1\", \"board_id\": \"b\", \"spec_id\": \"s\", \"adopted_in_edition\": 1, \"actor_id\": \"owner\", \"inherited_resource_ids\": []}"
+            ]
+          ],
+          "cards": [
+            [
+              "c",
+              "b",
+              "s",
+              "done",
+              "Existing history\u0000and exact text"
+            ]
+          ],
+          "app_settings": [
+            [
+              "storage-audit",
+              "current string"
+            ]
+          ]
+        }
+      },
+      "lite": {
+        "steps": [
+          {
+            "from": 405,
+            "to": 406,
+            "schema": {
+              "sha256": "945cadedcd28c3f8fd196f13eb82037b5f3e2b8f19d3da5e43f4ab6bb6f5a9c0",
+              "objects": 1025
+            },
+            "delta": {
+              "added": [
+                [
+                  "index",
+                  "ix_task_requirement_card_scope",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "index",
+                  "ix_task_requirement_operation_scope",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "table",
+                  "task_requirement_decision_operations",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "table",
+                  "task_requirement_decisions",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "immutable_task_requirement_decision_operations_delete",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "immutable_task_requirement_decision_operations_update",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "immutable_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "immutable_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decision_operations_delete",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decision_operations_insert",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decision_operations_update",
+                  "task_requirement_decision_operations"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_global_discovery_source_revision_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "validation_revision_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "validation_revision_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "validation_revision_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ]
+              ],
+              "removed": [],
+              "modified": []
+            },
+            "source_sha256_before_after": "a47689e668c3bb0930865de5e341e07991257d27113926ad8551e026f250e458",
+            "output_database": {
+              "member": "migrations/lite/version406.db",
+              "sha256": "93d199a46f5608c695bbb843114592df278cf3c8a4fbb5ac03df63a704353e4b"
+            },
+            "preserved_tables": 161,
+            "preservation_sha256": "c683968ff072d6ca53a5dd3f9906a623132adf1719c17b0258c2cbd4fc40eee5",
+            "installation_switched": false,
+            "log": {
+              "member": "migrations/lite/405-406.json",
+              "sha256": "c2d4f1a5801b208d9901ea76bafb692baa7c9d7601961ca6b8d7e4e681b0f2ee"
+            }
+          },
+          {
+            "from": 406,
+            "to": 407,
+            "schema": {
+              "sha256": "0d30bff9f25fa2135290bd7bfb79dea0fb8ee125a61704fb099b2ffee2bae25e",
+              "objects": 1038
+            },
+            "delta": {
+              "added": [
+                [
+                  "index",
+                  "ix_verification_acceptance_scope",
+                  "verification_acceptances"
+                ],
+                [
+                  "table",
+                  "verification_acceptances",
+                  "verification_acceptances"
+                ],
+                [
+                  "table",
+                  "verification_basis_heads",
+                  "verification_basis_heads"
+                ],
+                [
+                  "table",
+                  "verification_reservations",
+                  "verification_reservations"
+                ],
+                [
+                  "table",
+                  "verification_scenario_states",
+                  "verification_scenario_states"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_verification_scenario_states_update",
+                  "verification_scenario_states"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_acceptances_immutable_delete",
+                  "verification_acceptances"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_acceptances_immutable_update",
+                  "verification_acceptances"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_reservations_immutable_delete",
+                  "verification_reservations"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_reservations_immutable_update",
+                  "verification_reservations"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_spec_delete",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_spec_insert",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_spec_update",
+                  "specs"
+                ]
+              ],
+              "removed": [],
+              "modified": [
+                [
+                  "trigger",
+                  "trg_readiness_boards_update",
+                  "boards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_delete",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_insert",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_update",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_delete",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_insert",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_update",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_update_old",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_delete",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_insert",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_update",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_delete",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_insert",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_update",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_delete",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_insert",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_update",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_delete",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_insert",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_update",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_delete",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_insert",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_update",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_delete",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_insert",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_update",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_delete",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_insert",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_update",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_insert",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_update",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ]
+              ]
+            },
+            "source_sha256_before_after": "93d199a46f5608c695bbb843114592df278cf3c8a4fbb5ac03df63a704353e4b",
+            "output_database": {
+              "member": "migrations/lite/version407.db",
+              "sha256": "c25b7dcfd0946457de8b8e7d497f4c9c3acba02b10dad2f14b85aba2feaa916b"
+            },
+            "preserved_tables": 164,
+            "preservation_sha256": "5c2e198b17bd449ffbf3f6551f62509e950af9aad5b50e98a28c22383fc56a3a",
+            "installation_switched": false,
+            "log": {
+              "member": "migrations/lite/406-407.json",
+              "sha256": "19a4b4f7ca5f2352822a6b6953e9bbe26fa6a0fd1a75c8e0fb3109204fb035b0"
+            }
+          },
+          {
+            "from": 407,
+            "to": 408,
+            "schema": {
+              "sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+              "objects": 1043
+            },
+            "delta": {
+              "added": [
+                [
+                  "trigger",
+                  "trg_readiness_amendment_hotfix_revisions_delete",
+                  "amendment_hotfix_revisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_amendment_hotfix_revisions_insert",
+                  "amendment_hotfix_revisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_amendment_hotfix_revisions_update",
+                  "amendment_hotfix_revisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_amendment_hotfix_revisions_update_old",
+                  "amendment_hotfix_revisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_delete",
+                  "specs"
+                ]
+              ],
+              "removed": [],
+              "modified": [
+                [
+                  "trigger",
+                  "trg_readiness_boards_update",
+                  "boards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_delete",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_insert",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_card_delivery_evidence_records_update",
+                  "card_delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_delete",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_insert",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_update",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_cards_update_old",
+                  "cards"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_delete",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_insert",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipt_revocations_update",
+                  "code_investigation_receipt_revocations"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_delete",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_insert",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_code_investigation_receipts_update",
+                  "code_investigation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_delete",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_insert",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_delivery_evidence_records_update",
+                  "delivery_evidence_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_delete",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_insert",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_execution_records_update",
+                  "implementation_target_execution_records"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_delete",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_insert",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_target_resolutions_update",
+                  "implementation_target_resolutions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_delete",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_insert",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_implementation_targets_update",
+                  "implementation_targets"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_delete",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_insert",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_spec_history_update",
+                  "spec_history"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_insert",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_specs_update",
+                  "specs"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_delete",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_insert",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_task_requirement_decisions_update",
+                  "task_requirement_decisions"
+                ],
+                [
+                  "trigger",
+                  "trg_readiness_verification_scenario_states_update",
+                  "verification_scenario_states"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_acceptances_immutable_delete",
+                  "verification_acceptances"
+                ],
+                [
+                  "trigger",
+                  "trg_verification_reservations_immutable_delete",
+                  "verification_reservations"
+                ]
+              ]
+            },
+            "source_sha256_before_after": "c25b7dcfd0946457de8b8e7d497f4c9c3acba02b10dad2f14b85aba2feaa916b",
+            "output_database": {
+              "member": "migrations/lite/version408.db",
+              "sha256": "595a48d3178fe66b825ec4b61968c746d9b43002d07655951ff0ba9812a61111"
+            },
+            "preserved_tables": 164,
+            "preservation_sha256": "798b42ac8c352151c9092409db3c94ec2651f1ee82b930c66020e28e9fbb2c94",
+            "installation_switched": false,
+            "log": {
+              "member": "migrations/lite/407-408.json",
+              "sha256": "fdca7c4991e2f616990bb76a0cc6fba9734b8f10effce23fb20bc7eea98b8c82"
+            }
+          },
+          {
+            "from": 408,
+            "to": 409,
+            "schema": {
+              "sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+              "objects": 1051
+            },
+            "delta": {
+              "added": [
+                [
+                  "index",
+                  "ix_lite_progress_board",
+                  "lite_progress_results"
+                ],
+                [
+                  "index",
+                  "ix_lite_progress_card",
+                  "lite_progress_results"
+                ],
+                [
+                  "table",
+                  "lite_mutation_receipts",
+                  "lite_mutation_receipts"
+                ],
+                [
+                  "table",
+                  "lite_progress_results",
+                  "lite_progress_results"
+                ],
+                [
+                  "trigger",
+                  "trg_lite_mutation_receipt_delete",
+                  "lite_mutation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_lite_mutation_receipt_update",
+                  "lite_mutation_receipts"
+                ],
+                [
+                  "trigger",
+                  "trg_lite_progress_scope_insert",
+                  "lite_progress_results"
+                ],
+                [
+                  "trigger",
+                  "trg_lite_progress_scope_update",
+                  "lite_progress_results"
+                ]
+              ],
+              "removed": [],
+              "modified": []
+            },
+            "source_sha256_before_after": "595a48d3178fe66b825ec4b61968c746d9b43002d07655951ff0ba9812a61111",
+            "output_database": {
+              "member": "migrations/lite/version409.db",
+              "sha256": "6afff548802482a77acbf6386fa33d497738ffc050f4fc7ba1088b3d0589bfa0"
+            },
+            "preserved_tables": 168,
+            "preservation_sha256": "b87ac7cd17ebd87d1f4861ce8067eaaf3c3d80248752844becdc7d4aa2e1546b",
+            "installation_switched": false,
+            "log": {
+              "member": "migrations/lite/408-409.json",
+              "sha256": "91364bf77f209cfd2e3524e1cd9b97bb409ccf81a90975a7c894bb1edcbc0cbe"
+            }
+          },
+          {
+            "from": 409,
+            "to": 410,
+            "schema": {
+              "sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+              "objects": 1057
+            },
+            "delta": {
+              "added": [
+                [
+                  "index",
+                  "ix_lite_corrective_origin",
+                  "lite_corrective_links"
+                ],
+                [
+                  "index",
+                  "ix_lite_corrective_spec",
+                  "lite_corrective_links"
+                ],
+                [
+                  "index",
+                  "ux_lite_corrective_bug_active",
+                  "lite_corrective_links"
+                ],
+                [
+                  "table",
+                  "lite_corrective_links",
+                  "lite_corrective_links"
+                ],
+                [
+                  "trigger",
+                  "trg_lite_corrective_history_update",
+                  "lite_corrective_links"
+                ],
+                [
+                  "trigger",
+                  "trg_lite_corrective_scope_insert",
+                  "lite_corrective_links"
+                ]
+              ],
+              "removed": [],
+              "modified": []
+            },
+            "source_sha256_before_after": "6afff548802482a77acbf6386fa33d497738ffc050f4fc7ba1088b3d0589bfa0",
+            "output_database": {
+              "member": "migrations/lite/version410.db",
+              "sha256": "313d9a9f853479a83bc358630d145918f6cc3986cc7d990ee24e02a155280661"
+            },
+            "preserved_tables": 170,
+            "preservation_sha256": "748fd52f996e08c4dfc88c7145d75c1bd4dbabcdf29d0c6e79d9abe9f35c123a",
+            "installation_switched": false,
+            "log": {
+              "member": "migrations/lite/409-410.json",
+              "sha256": "6517ae46da2973654fa1b6a9b176e45efbe851e365e31952fde564ee18469e0e"
+            }
+          },
+          {
+            "from": 410,
+            "to": 411,
+            "schema": {
+              "sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+              "objects": 1058
+            },
+            "delta": {
+              "added": [
+                [
+                  "table",
+                  "lite_card_progress_revisions",
+                  "lite_card_progress_revisions"
+                ]
+              ],
+              "removed": [],
+              "modified": []
+            },
+            "source_sha256_before_after": "313d9a9f853479a83bc358630d145918f6cc3986cc7d990ee24e02a155280661",
+            "output_database": {
+              "member": "migrations/lite/version411.db",
+              "sha256": "cbdd2af1c9ff5f1536185656499f5644b98234c60098e0d1e98ee3b30cae955d"
+            },
+            "preserved_tables": 171,
+            "preservation_sha256": "cd669c9db874f15f993f9b30d2f25891b095496e5b6f1890a29dedeccf0685f4",
+            "installation_switched": false,
+            "log": {
+              "member": "migrations/lite/410-411.json",
+              "sha256": "8bfa78d9c0c5ee531ffa2fbbccea0720c23707561dd2234d87d45a6149b12d6d"
+            }
+          }
+        ],
+        "rejections": {
+          "existing-output": {
+            "exit": 2,
+            "reason": "unused_output_file_required",
+            "log": {
+              "member": "migrations/lite/existing-output.json",
+              "sha256": "92f45a9b6498360d1ae129634c8605eea2cff391b1ce53cfff62fd428c5f9ec2"
+            }
+          },
+          "same-file": {
+            "exit": 2,
+            "reason": "unused_output_file_required",
+            "log": {
+              "member": "migrations/lite/same-file.json",
+              "sha256": "92f45a9b6498360d1ae129634c8605eea2cff391b1ce53cfff62fd428c5f9ec2"
+            }
+          },
+          "current-format": {
+            "exit": 2,
+            "reason": "source_version",
+            "log": {
+              "member": "migrations/lite/current-format.json",
+              "sha256": "0797d46e2d46b614fba6db1feab5a1ee5b5bad314eb8c1f6d325863394076743"
+            }
+          }
+        },
+        "rows_verified": {
+          "boards": [
+            [
+              "b",
+              "Storage copy project",
+              "owner",
+              "local"
+            ]
+          ],
+          "specs": [
+            [
+              "s",
+              "b",
+              "done",
+              7,
+              "Original context: ação ✓\nKeep every record.",
+              "{\"contract_version\": \"architecture-adoption/v1\", \"board_id\": \"b\", \"spec_id\": \"s\", \"adopted_in_edition\": 1, \"actor_id\": \"owner\", \"inherited_resource_ids\": []}"
+            ]
+          ],
+          "cards": [
+            [
+              "c",
+              "b",
+              "s",
+              "done",
+              "Existing history\u0000and exact text"
+            ]
+          ],
+          "app_settings": [
+            [
+              "storage-audit",
+              "current string"
+            ]
+          ]
+        }
+      }
+    },
+    "paired_migrations": [
+      {
+        "from": 405,
+        "to": 406,
+        "retained_tables": 161,
+        "varying_receipt_tables": [],
+        "volatile_fence_fields": [
+          "mutation_nonce",
+          "updated_at"
+        ]
+      },
+      {
+        "from": 406,
+        "to": 407,
+        "retained_tables": 164,
+        "varying_receipt_tables": [
+          "global_discovery_source_revision"
+        ],
+        "volatile_fence_fields": [
+          "mutation_nonce",
+          "updated_at"
+        ]
+      },
+      {
+        "from": 407,
+        "to": 408,
+        "retained_tables": 164,
+        "varying_receipt_tables": [
+          "global_discovery_source_revision"
+        ],
+        "volatile_fence_fields": [
+          "mutation_nonce",
+          "updated_at"
+        ]
+      }
+    ]
+  },
+  "artifact_bundle": {
+    "path": "inventory/evidence/storage-replay/sqlite-replay.zip",
+    "sha256": "91a094015c3d8b557e668dd2ed5c9ecf46c139ce3015460d0c7e941c467e6a8b"
+  }
+}

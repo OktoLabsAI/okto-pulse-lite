@@ -1,0 +1,142 @@
+{
+  "scope": "Paired installed Card completion decisions after saving a stricter Board execution policy and restarting.",
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "K17",
+    "A1-01",
+    "A16"
+  ],
+  "input_commit": "4d83b661e9b33ed6f8a4a7157dcaa252b4d883a3",
+  "source_commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b"
+  },
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "gate_ids": [
+    "board_setting:code_traceability.mode",
+    "board_setting:code_traceability.minimum_trust",
+    "gate_contract:code_traceability_card_execution"
+  ],
+  "original_stores_used": false,
+  "fixture": "Two disposable Boards per edition use REST to start Tasks and exercise policy edits, previews and completions. The parent Specs are preconditioned through the isolated fixture. Unrelated completion requirements are settled or relaxed through their native controls. The edited Board switches to blocking before restart. The control stays advisory. The edited Board submits one execution record using tagged MCP or the installed Lite REST route.",
+  "native_decisions": {
+    "initial": {
+      "edited": {
+        "reason": null,
+        "status": "in_progress",
+        "write_status": null
+      },
+      "control": {
+        "reason": null,
+        "status": "in_progress",
+        "write_status": null
+      }
+    },
+    "missing": {
+      "reason": "target_execution_disposition_required",
+      "status": "in_progress",
+      "write_status": 409
+    },
+    "control": {
+      "reason": null,
+      "status": "done",
+      "write_status": 200
+    },
+    "trust": {
+      "reason": "code_investigation_trust_insufficient",
+      "status": "in_progress",
+      "write_status": 409
+    },
+    "completion": {
+      "reason": null,
+      "status": "done",
+      "write_status": 200
+    }
+  },
+  "runners": [
+    {
+      "path": "inventory/evidence/card-execution-policy-replay/historical/replay.py",
+      "sha256": "2dcc0f3f8666ce438c6b25639681efef92a9b1ebbd250d9ee5a9a57cdfe3d2cf"
+    },
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/historical/replay.py",
+      "sha256": "77f92a475183aa1bb34907341bd8b7f4d542cb7ba2f7d073a7d96af9ab8e97ad"
+    },
+    {
+      "path": "inventory/evidence/code-attestor-policy-replay/historical/replay-composed.py",
+      "sha256": "0151c3bb51480116156e811e52dca9a513abaa37a7700e5daa9d2f5311d41524"
+    },
+    {
+      "path": "inventory/evidence/card-spec-historical-runners/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "inventory/evidence/card-execution-policy-replay/tagged-result.json",
+        "sha256": "776c7e77940e804d0332de4cba7ef325da55e59c70d5a8e55389e64338e9b000"
+      },
+      "http": {
+        "path": "inventory/evidence/card-execution-policy-replay/tagged-http.json",
+        "sha256": "97c9692fdd4043bd8f60316c937cbaf102d792fd0d4aadba1aed65057c0544f2"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-execution-policy-replay/tagged.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/card-execution-policy-replay/tagged.stdout",
+        "sha256": "eece3d819dd644e14d125ea745f4fbc72d22a6f846a21cda10847da18faf6268"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "inventory/evidence/card-execution-policy-replay/lite-result.json",
+        "sha256": "e8f0c45a7debf7179e7542c8428c3788778e106416d7134b96704f974712779e"
+      },
+      "http": {
+        "path": "inventory/evidence/card-execution-policy-replay/lite-http.json",
+        "sha256": "a1739224f7598e230480506a403cf8aede964f66053fbe822ffb6daabd80ac34"
+      },
+      "terminal": {
+        "path": "inventory/evidence/card-execution-policy-replay/lite.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "log": {
+        "path": "inventory/evidence/card-execution-policy-replay/lite.stdout",
+        "sha256": "bf492c4c24e83bab07545510066ef2af55d29715580aaf640df59c8c34c0a91f"
+      }
+    }
+  },
+  "archive_paths": {
+    "core": "dist/baseline/okto_pulse_core-0.4.3-py3-none-any.whl",
+    "community": "dist/baseline/okto_pulse-0.4.3-py3-none-any.whl",
+    "lite": "dist/historical/72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "local_runners": [
+    {
+      "path": "inventory/evidence/card-execution-policy-replay/local/replay.py",
+      "sha256": "35d9c8045765c7f319ba8dff8e1bc126781140c408069d3a62b2e234185064de"
+    },
+    {
+      "path": "inventory/evidence/card-target-receipt-policy-replay/local/replay.py",
+      "sha256": "357ac8b06f4caa4cd36c720d3d55e6a63630eba225db3a5465905988c7f7a11c"
+    }
+  ]
+}

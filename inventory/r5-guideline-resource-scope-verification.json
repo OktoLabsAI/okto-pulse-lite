@@ -1,0 +1,78 @@
+{
+  "scope": "Two retained Guideline model modules and the approved A1-13 removal of authoring-only exports.",
+  "source_commit": "52834b40415b8b1f10158f8a3c8cf98561a02b99",
+  "resource_evidence": {
+    "resource_candidates:community:frontend/src/components/guidelines/guidelineEditorShared.ts": {
+      "baseline_blob": "c8ca45f84fcc18ff6efa20bef37235961e47b523",
+      "candidate_blob": "956a633367a2911950d4a129894de6cd2bb93335",
+      "authority": "A1-13",
+      "authorized_authoring_exports_removed": [
+        "GUIDELINE_ENTITY_TYPES"
+      ],
+      "retained_exports_byte_identical_lf": [
+        "createGuidelineClientId"
+      ]
+    },
+    "resource_candidates:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts": {
+      "baseline_blob": "0034c51706a164257426870c0e3b8afd0d21dd1f",
+      "candidate_blob": "38a3684ac90e0e1b167d548b58c66906d8ff2368",
+      "authority": "A1-13",
+      "authorized_authoring_exports_removed": [
+        "DEFAULT_CUSTOM_METRIC_THRESHOLD",
+        "SEMANTIC_SCORE_MAX",
+        "SEMANTIC_SCORE_MIN",
+        "SemanticMetricDraft",
+        "canonicalSemanticMetrics",
+        "newSemanticMetricDraft",
+        "semanticMetricDraftToInput",
+        "semanticMetricToDraft",
+        "suggestMetricCode",
+        "validateSemanticMetricDraft",
+        "validateSemanticMetricDrafts"
+      ],
+      "retained_exports_byte_identical_lf": [
+        "DEFAULT_CONFIDENCE_THRESHOLD",
+        "METRIC_CODE_MAX_LENGTH",
+        "METRIC_CODE_PATTERN",
+        "SYSTEM_CONFIDENCE_METRIC",
+        "SystemConfidenceMetric",
+        "isValidCustomMetricCode"
+      ]
+    }
+  },
+  "baseline_entity_picker_references": [
+    "d2bfa4d235dfc4e522fcb94588fe9640c2795cad:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+    "d2bfa4d235dfc4e522fcb94588fe9640c2795cad:frontend/src/components/guidelines/guidelineEditorShared.ts",
+    "d2bfa4d235dfc4e522fcb94588fe9640c2795cad:frontend/src/components/guidelines/semanticMetricEditorModel.ts"
+  ],
+  "test_report": {
+    "path": "D:/tmp/r5-igr/guideline-model-source-qualification/vitest.json",
+    "sha256": "e5161b03b7ba88d87afc22a81b4244d3e0cdc12740f56859e81dc07ce5541c3f",
+    "count": 22,
+    "passed_titles": [
+      "adopts using the preview identity and binding-head fence",
+      "covers semantic revision, preview, and adoption with exact binding fences",
+      "explains context-only adoption with the existing enforcement rules",
+      "fails closed on a wrapped or malformed preview response",
+      "fails closed when revision-create authority is absent",
+      "invalidates a preview whenever a board setting changes",
+      "keeps controls disabled until both data and authority are ready",
+      "keeps edits and the idempotency key on retry, but changes the key for a new payload",
+      "keeps keyset cursors opaque and binds them to projection and filters",
+      "opens the dedicated semantic help from the editor",
+      "preserves canonical remediation through the SaaS BFF envelope",
+      "preserves current metrics in a text-only revision without metric-author authority",
+      "preserves the canonical structured error and remediation fields",
+      "previews enforcement and confidence changes with read-only legacy thresholds",
+      "rejects invalid limits locally without decoding or sending a cursor",
+      "reports a native noop without claiming that a revision was created",
+      "round-trips the v3 semantic export/import envelope without stripping null authority",
+      "shows fixed Confidence and all legacy metrics without exposing authoring",
+      "shows the required bump and preserves the draft after semantic rejection",
+      "surfaces stale binding conflicts and requires a fresh preview",
+      "uses the immutable affected-item set sealed by the receipt",
+      "uses the semantic assessment, finding, waiver, and human skip routes exactly"
+    ]
+  },
+  "remaining_preservation_evidence_gaps": 478
+}

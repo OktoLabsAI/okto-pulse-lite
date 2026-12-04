@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="12.234" timestamp="2026-11-29T23:12:45.590599-03:00" hostname="Alienware_m15"><testcase classname="upstream.core.tests.test_kg_health" name="test_each_blocking_health_probe_respects_endpoint_budget[graph_metrics-graph_snapshot]" time="9.303"><failure message="assert [] == [1]&#10;  &#10;  Right contains one more item: 1&#10;  &#10;  Full diff:&#10;  + []&#10;  - [&#10;  -     1,&#10;  - ]">upstream\core\tests\test_kg_health.py:2128: in test_each_blocking_health_probe_respects_endpoint_budget
+    assert mismatch_counts == [1]
+E   assert [] == [1]
+E     
+E     Right contains one more item: 1
+E     
+E     Full diff:
+E     + []
+E     - [
+E     -     1,
+E     - ]</failure></testcase><testcase classname="upstream.core.tests.test_kg_health" name="test_each_blocking_health_probe_respects_endpoint_budget[digest_layer_parity-parity_snapshot]" time="0.415" /></testsuite></testsuites>

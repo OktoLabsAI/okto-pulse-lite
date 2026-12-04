@@ -1,0 +1,90 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "K09",
+    "K17",
+    "A1-10"
+  ],
+  "source_commit": "4c4d0b116a7928340a0ad3b4dc82d8df7c459756",
+  "wheel_sha256": "2663e3ed02ceafa8ccbdf62fc4df369246496b4397f4e1e45b88679a8d950ec2",
+  "before_wheel_source_commit": "e75ee82bc2a9635e74f11b376f4ad02a27daf0fb",
+  "before_wheel_sha256": "036a74fdf5f0cb653b917c4458af4a0f020885506b80c48382ea226234f15ffa",
+  "unchanged_path_count": 350,
+  "unchanged_component_schema_count": 742,
+  "changed_existing_paths": [],
+  "changed_existing_component_schemas": [],
+  "added_operations": {
+    "GET /api/v1/boards/{board_id}/architecture/schema": {
+      "tags": [
+        "architecture"
+      ],
+      "summary": "Get Architecture Authoring Schema",
+      "description": "Read the native architecture payload contract for an accessible Board.",
+      "operationId": "get_architecture_authoring_schema_api_v1_boards__board_id__architecture_schema_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArchitectureAuthoringSchemaResponse"
+              }
+            }
+          }
+        },
+        "404": {
+          "description": "The Board is missing or inaccessible."
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_component_schemas": {
+    "ArchitectureAuthoringSchemaResponse": {
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "const": true,
+          "title": "Success"
+        },
+        "schema": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Schema"
+        }
+      },
+      "type": "object",
+      "required": [
+        "success",
+        "schema"
+      ],
+      "title": "ArchitectureAuthoringSchemaResponse"
+    }
+  }
+}

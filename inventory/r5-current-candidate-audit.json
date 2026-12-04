@@ -1,0 +1,516 @@
+{
+  "scope": "Recheck the current candidate evidence and qualify isolated preconditions for the pinned installed journey.",
+  "candidate_evidence_audit": {
+    "candidate": "083f3f431991cdfe2a4155e608ffd8938be8be6b",
+    "tags": {
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+    },
+    "required_artifact_paths_present": [
+      "BASELINE_LOCK.md",
+      "inventory/",
+      "CHANGE_MATRIX.csv",
+      "docs/DELTA.md",
+      "contracts/",
+      "MCP_TOOL_CROSSWALK.csv",
+      "GATE_MATRIX.csv",
+      "UI_PRESERVATION_REPORT.md",
+      "ACCEPTANCE_REPORT.md",
+      "EVALUATION.md"
+    ],
+    "original_lite_checkout_head": "1d2f09d8a43a760d11b24969375f49ebac94d31b",
+    "gate_matrix": {
+      "board_settings_persisted_paths": 58,
+      "gate_contract_rows": 23,
+      "all_test_reference_paths_exist": true
+    },
+    "frontend": {
+      "tagged_saved_captures": 56,
+      "indexed_pngs_verified": 489,
+      "verified_screenshot_links": 96,
+      "current_source_tree_matches_file_audit": true,
+      "baseline_source_paths": 736,
+      "removed_baseline_source_paths": 0
+    },
+    "acceptance": {
+      "totals": {
+        "PASS": 82,
+        "PARTIAL": 7,
+        "CHECKPOINT": 2,
+        "PENDING": 1
+      },
+      "open": {
+        "A02": "PARTIAL",
+        "A03": "PARTIAL",
+        "A04": "PARTIAL",
+        "A16": "PARTIAL",
+        "A59": "CHECKPOINT",
+        "A60": "CHECKPOINT",
+        "A61": "PARTIAL",
+        "A62": "PARTIAL",
+        "A68": "PARTIAL",
+        "A92": "PENDING"
+      }
+    },
+    "lite_tool_input_schemas": 19
+  },
+  "operator_journey": {
+    "prepared_home": {
+      "home_created_with_normal_init": true,
+      "archive_sha256_unchanged": true,
+      "copy_starts_at_schema": 411,
+      "installed_progress": {
+        "healthy": true,
+        "historical_fixture_binding_matched": true,
+        "normal_card_reopened_by_native_rest": true,
+        "scenario_reset_by_native_rest": true,
+        "initial_ready_state_observed": true,
+        "spec_edition": 3
+      },
+      "preparation_is_not_operator_acceptance": true,
+      "graceful_stop": true,
+      "evidence": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-fixture-preparation.json",
+        "sha256": "0064da9767760a8e2fd768901ce50691497f350129e293e406a38ce881a757c6"
+      }
+    },
+    "verified_policy": "The pinned A/B source hashes and historical frontend provenance remain verified. The R5 replay verifies the exact installed single wheel and its served assets under M01.",
+    "lite_wheel_sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+    "verified_historical_frontend_members": 79,
+    "verified_lite_frontend_members": 80,
+    "verified_lite_served_assets": 78,
+    "historical_records_read_before_browser": 47,
+    "initial_attempts": [
+      {
+        "result": "timed out during process launch of the fresh Chromium session",
+        "evidence": {
+          "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-1/evidence/r5-operator-fixture-exact/stopped.json",
+          "sha256": "66f582c4169489f1881970b2bdfcb47a40842c6c55ad0aa847cdff84e0a35d41"
+        },
+        "reports_issued": 0
+      },
+      {
+        "result": "pinned browser navigation was intercepted by the fresh profile onboarding modal",
+        "evidence": {
+          "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-2/evidence/r5-operator-fixture-exact-r2/stopped.json",
+          "sha256": "293d0df55bcc9872fd3ea40b6aa92a735130b90faf103c8ee62277e84be1ca9a"
+        },
+        "reports_issued": 0
+      }
+    ],
+    "acceptance": "PASS_M01_INSTALLED_REPLAY",
+    "third_attempt": {
+      "completed_checkpoints": {
+        "initial": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": false,
+            "fr:fr_qa_v043": false,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-3/evidence/r5-operator-fixture-exact-r3/initial-checkpoint.json",
+            "sha256": "36d5225752c8b69df3e6a2fca3479b95640bf2b5051a1f2ec5b34d493ded6c6f"
+          }
+        },
+        "a_only": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-3/evidence/r5-operator-fixture-exact-r3/a_only-checkpoint.json",
+            "sha256": "50df91b5d4e5060ee239797667b02c570f9dd684f839bfb7ec836639496c17fd"
+          }
+        },
+        "both_initial": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": true
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-3/evidence/r5-operator-fixture-exact-r3/both_initial-checkpoint.json",
+            "sha256": "1c0634e71164ecd0d3de66cf308f1dc668abea7d2d35eefed1420d66b0f286fe"
+          }
+        },
+        "b_failed": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-3/evidence/r5-operator-fixture-exact-r3/b_failed-checkpoint.json",
+            "sha256": "00fb1bdc0218cb89d3805b0663f65fda4e45be211c65cc5d8754f3c3b3770a86"
+          }
+        }
+      },
+      "report_outcomes": {
+        "a1": "passed",
+        "b1": "passed",
+        "b_failed": "failed"
+      },
+      "human_progress_receipt": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-3/evidence/r5-operator-fixture-exact-r3/human-progress-receipt.json",
+        "sha256": "8db458303605145ec29eb7bec19c6b98510abd06efb84f3ecba0ae9b58420557"
+      },
+      "stopped_before_issuing": "b2",
+      "error": "Exactly one native validation icon required",
+      "browser_log": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-3/evidence/r5-operator-fixture-exact-r3/0794-b2-icon.log",
+        "sha256": "f57ef80dac70e4efc9c7c6fb4d7aaba155abcb1ebed9f5695c1e7287d1be2641"
+      },
+      "stop_evidence": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-3/evidence/r5-operator-fixture-exact-r3/stopped.json",
+        "sha256": "fe81da76f6989010fdb5b8117d2f22bae92e95d6dfa596aaa4cb98d2b96277e2"
+      },
+      "automatic_retry": false
+    },
+    "read_only_dom_diagnostic": {
+      "navigations": 6,
+      "dom_counts_observed_in_every_navigation": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "http_statuses_of_each_initial_and_live_cycle_read": [
+        200,
+        200
+      ],
+      "settled_icon_count": 1,
+      "settled_aria_label": "Validation succeeded",
+      "refresh_gap_ms": [
+        292,
+        221,
+        238,
+        680,
+        239,
+        314
+      ],
+      "preserved_attempt_database_sha256": "5d48a0a8612a2894d692ea9324c1a0ccd5cecb0d580c6db83c84881d2a1ff660",
+      "evidence": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-validation-read-probe-retry/browser-run-code.log",
+        "sha256": "d311d22f1bc83a5fd766126b22b36e9e376a21c51cecad576e4d58a547242e33"
+      }
+    },
+    "completed_replay": {
+      "status": "passed",
+      "source_helper_git_blob": "9a75e65a8ec1fe17f573eddc4291f9043c0f875e",
+      "lite_helper_git_blob": "9410f477fa5a98339a9e0c831c89364ef9ade537",
+      "helper_source_delta": "Three Core imports mechanically relocated under M01.",
+      "adapter": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/run_lite_operator_journey_fifth.py",
+        "sha256": "a1d9a6a239e73dcb7207f5605a3c6220a1115a8afd013218902d43c8d2bc4eca"
+      },
+      "scope": "M01 single-wheel installed replay of the pinned My Board journey. Waits for the native live validation refresh before the original DOM assertions.",
+      "scoped_fixture_database": "Independent schema 411 copy in a separate local runtime.",
+      "issued_report_outcomes": {
+        "a1": "passed",
+        "b1": "passed",
+        "b_failed": "failed",
+        "b2": "passed",
+        "a2": "passed",
+        "b3": "passed"
+      },
+      "new_native_associations": 5,
+      "generation_increased_on_reset": true,
+      "existing_records_preserved": 47,
+      "checkpoints": {
+        "initial": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": false,
+            "fr:fr_qa_v043": false,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/initial-checkpoint.json",
+            "sha256": "73cadebd479159b3b536bb267be93ce6802f999e2602a298f310562c9c1fbe9d"
+          }
+        },
+        "a_only": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/a_only-checkpoint.json",
+            "sha256": "fc18c95d9f3bf396e3f2d2a3454bc41ce3253c62f14dd8c8b506c4ead92d956b"
+          }
+        },
+        "both_initial": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": true
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/both_initial-checkpoint.json",
+            "sha256": "692bffa9ade99cd6f6766b139f247d6263e941b6cf53b7d1c3a4208ff93d2854"
+          }
+        },
+        "b_failed": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/b_failed-checkpoint.json",
+            "sha256": "f72caae5451c2fbc99414629863ea1cd359743d861c1c88526bf15f439767028"
+          }
+        },
+        "b_fresh_unassociated": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/b_fresh_unassociated-checkpoint.json",
+            "sha256": "11979d99276eaab7e1ec503bebaa30496009966fc9fbfcbefea51b8dc20c299f"
+          }
+        },
+        "both_recovered": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": true
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/both_recovered-checkpoint.json",
+            "sha256": "944bc913321568c58e7b709a61c9a3d32624c05df3a04215ca88711e9f179aa1"
+          }
+        },
+        "reset_all": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": false,
+            "fr:fr_qa_v043": false,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/reset_all-checkpoint.json",
+            "sha256": "16982c8d69071a074838a75660547233fb76a98cac0f0fa230e8da3bbfb78e78"
+          }
+        },
+        "a_fresh_unassociated": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": false,
+            "fr:fr_qa_v043": false,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/a_fresh_unassociated-checkpoint.json",
+            "sha256": "8e60b59e6fdfc3ee2bfb4e1d9da3756a0b17c618d47ac2a1629ad1294172114a"
+          }
+        },
+        "a_restored_only": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/a_restored_only-checkpoint.json",
+            "sha256": "44e2d93d4a564491a1ba72ae368225768967cc10fd00b2f6430a5c21149c4d76"
+          }
+        },
+        "b_after_reset_unassociated": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": false
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/b_after_reset_unassociated-checkpoint.json",
+            "sha256": "f4766d183cc5594026ea9e6ad847f3c3df6b52822b2e82ed688128bf622944a9"
+          }
+        },
+        "both_after_reset": {
+          "expected_verification_state": {
+            "ac:ac_qa_v043": true,
+            "fr:fr_qa_v043": true,
+            "br:br_qa_v043": true
+          },
+          "evidence": {
+            "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/both_after_reset-checkpoint.json",
+            "sha256": "44010b9ed2a295d939f0be5758ed089de66af9372f858ef3375a8e3c84b66bcc"
+          }
+        }
+      },
+      "human_receipts": {
+        "progress": {
+          "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/human-progress-receipt.json",
+          "sha256": "a1f2449fb5142d6e47f17a58214adaa2c4a3d12fc3379f7e57648ab55027ac38"
+        },
+        "delivery_report": {
+          "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/human-delivery_report-receipt.json",
+          "sha256": "9d6c49e57e7d75b5d62d3464c89e0f5407f8a90b92c64340f8a7afba471bdc86"
+        }
+      },
+      "evidence": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/operator-canonical-copy/operator-r5-run-5/evidence/r5-operator-fixture-exact-r5/installed-acceptance.json",
+        "sha256": "b8a524aaa0ae58276f9aabcd3a2a546b665cf1f62fe8cbcb79a3044763d8c9fd"
+      }
+    }
+  },
+  "installed_recovery": {
+    "wheel_sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+    "selected_cases": {
+      "test_installed_runtime_paths_override_parent_campaign": "passed",
+      "test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install": "passed",
+      "test_installed_grafx_candidate_materializes_board_and_global_routes": "passed",
+      "test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http": "passed",
+      "test_installed_internal_recovery_and_public_dlq_retirement": "passed",
+      "test_installed_z2_unusable_worker_inputs_terminalize_failed[missing-recovery_worker_inputs_missing]": "passed",
+      "test_installed_z2_unusable_worker_inputs_terminalize_failed[corrupt-recovery_worker_inputs_invalid]": "passed",
+      "test_installed_hard_kill_at_building_is_adopted_charged_and_completes": "passed"
+    },
+    "initial_unverified_case": "test_installed_hard_kill_at_building_is_adopted_charged_and_completes",
+    "initial_failure_scope": "The disposable work folder lacked the name required by the test's ownership assertion. The test stopped before terminating the child.",
+    "pytest_junit": {
+      "path": "D:/tmp/r5-igr/readiness-release-216d9014/installed-recovery-junit.xml",
+      "sha256": "b194de2828fd1ff9c504fbdc6adc3769005c611cad7469acf0ea02cd7d4904cc"
+    },
+    "initial_outcomes": {
+      "passed": 7,
+      "failure": 1
+    },
+    "current_outcomes": {
+      "passed": 8
+    },
+    "focused_retry": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/installed-hard-kill-exact-junit.xml",
+        "sha256": "1ee541be4ca888fc98db875a970c63f549e4aecf55b183665eb07ce440aaae42"
+      },
+      "guard_preserved": true,
+      "owned_child_terminated_and_recovery_completed": true
+    },
+    "baseline_blob": "7b15818237f9a8f038f35b9b50abf233ef10cb35",
+    "candidate_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+    "pinned_declarations": 7
+  },
+  "remaining_entries_without_evidence": [],
+  "installed_board_settings": {
+    "wheel_sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+    "pinned_and_current_interfaces": [
+      "BoardSettings",
+      "CodeTraceabilitySettings"
+    ],
+    "preserved_controls": 32,
+    "approved_removed_control": {
+      "label": "Allow agent self-answering",
+      "field": "allow_agent_self_answering",
+      "authority": "M03/R02"
+    },
+    "openapi_fields": 58,
+    "settings_paths_rechecked_after_restart": [
+      "allow_agent_self_answering",
+      "analytics",
+      "analytics.flow_health",
+      "analytics.flow_health.general_stale_hours",
+      "analytics.flow_health.overrides",
+      "analytics.flow_health.rejected_stale_hours",
+      "analytics.flow_health.version",
+      "analytics.version",
+      "auto_derive_spec_resource_types",
+      "auto_derive_spec_resources_enabled",
+      "bug_learning_closeout",
+      "bug_test_gate_min_severity",
+      "code_traceability",
+      "code_traceability.accepted_attestor_policy",
+      "code_traceability.evidence_attestation",
+      "code_traceability.minimum_trust",
+      "code_traceability.mode",
+      "code_traceability.observed_state_policy",
+      "code_traceability.overlap_policy",
+      "code_traceability.preflight_freshness_seconds",
+      "code_traceability.receipt_content",
+      "code_traceability.target_resolution",
+      "delivery_evidence_gate",
+      "design_system_gate_mode",
+      "impact_evidence_mode",
+      "kg_query_timeout_ms",
+      "lint_languages",
+      "max_drift",
+      "max_ideation_ambiguity",
+      "max_refinement_ambiguity",
+      "max_scenarios_per_card",
+      "max_spec_ambiguity",
+      "min_completeness",
+      "min_confidence",
+      "min_spec_assertiveness",
+      "min_spec_clarity",
+      "min_spec_confidence",
+      "min_spec_decidability",
+      "missing_link_gate",
+      "require_full_context_for_critical_actions",
+      "require_ideation_ambiguity_gate",
+      "require_refinement_ambiguity_gate",
+      "require_spec_resource_task_coverage",
+      "require_spec_validation",
+      "require_task_validation",
+      "require_test_task_for_bug",
+      "reviewer_separation_mode",
+      "skip_code_evidence_coverage_global",
+      "skip_cognitive_consolidation",
+      "skip_contract_coverage_global",
+      "skip_decisions_coverage_global",
+      "skip_ir_coverage_global",
+      "skip_or_coverage_global",
+      "skip_rules_coverage_global",
+      "skip_task_requirement_link_gate_global",
+      "skip_test_coverage_global",
+      "skip_test_evidence_global",
+      "skip_trs_coverage_global"
+    ],
+    "partial_update_preserved_other_fields": true,
+    "control_board_unchanged": true,
+    "rejected_invalid_settings": [
+      "impact_evidence_mode",
+      "code_traceability.preflight_freshness_seconds"
+    ],
+    "rejected_stale_revision": "flow_health_settings_version_conflict",
+    "evidence": {
+      "ui_structure": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/current-settings-ui-structure.json",
+        "sha256": "a008f19c8af20e20c055ddd0f6c9a9e7d5c507c3ada6b1cc95918325dde49d5b"
+      },
+      "installed_openapi": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/current-settings-contracts.json",
+        "sha256": "7a89a3a287364ba5e6bc91409c17dffa6fa15ecbb00ef1b6e0be376c3b7bc829"
+      },
+      "live_restart": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/current-wheel-settings-restart.json",
+        "sha256": "e332034623b5a1a97ffeb5d90f919a7224cee8b3d65e558c6007d680bf7e5c8a"
+      }
+    },
+    "aggregate_gate_acceptance": "PARTIAL"
+  },
+  "current_source_tests": {
+    "core_gate_policy": {
+      "passed": 45,
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/current-board-policy-core-locked/junit.xml",
+        "sha256": "01d945f82cef671ae476fbaa8af827f9bb30bbb189e3e395cb09694c843d8bab"
+      }
+    },
+    "spec_validation_frontend": {
+      "passed": 34,
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/current-spec-validation-ui-junit.xml",
+        "sha256": "44c5df4b7a3e85d288f88afe29e610f172f232a97e2a69fc970f7ebf04117625"
+      }
+    },
+    "community_gate_policy": {
+      "passed": 113,
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/current-board-policy-community-locked/junit.xml",
+        "sha256": "07c4be7103d1959ec60f0bcc26505d6bf44dff20cc01140098bf98b6ecae0916"
+      }
+    }
+  }
+}

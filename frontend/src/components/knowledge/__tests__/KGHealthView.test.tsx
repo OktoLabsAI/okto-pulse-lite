@@ -1,0 +1,805 @@
+/**
+ * KGHealthView unit tests — covers TS1..TS12 + TS14 (spec d754d004).
+ *
+ * TS13 (axe) lives as a Playwright e2e in tests/e2e/kg-health.spec.ts.
+ *
+ * Mocks getKGHealth at the module boundary so we control fetch latency
+ * and outcomes without hitting the network. Mocks useDashboardStore to
+ * inject currentBoard scenarios (valid id, null).
+ */
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+
+import { KGHealthView } from '../KGHealthView';
+import * as kgHealthApi from '@/services/kg-health-api';
+import * as dashboardStore from '@/store/dashboard';
+import type { KGHealth, KGCognitivePendingCounts } from '@/services/kg-health-api';
+import { EXPECTED_KG_HEALTH_SCHEMA_VERSION } from '@/constants/kg';
+
+const permissionHas = vi.hoisted(() => vi.fn((_flag: string) => true));
+vi.mock('@/hooks/usePermissions', () => ({
+  usePermissions: () => ({ preset: 'Full Control', isLoading: false, error: null, ownerReviewRequired: false, has: permissionHas }),
+}));
+
+vi.mock('@/services/kg-health-api');
+vi.mock('@/store/dashboard');
+
+const baseHealth: KGHealth = {
+  health_schema_version: '1.3',
+  materialization_state: 'materialized',
+  materialization_generation: 'generation-1',
+  probe_reason_codes: {
+    board_graph: 'board_graph_present',
+    board_census: 'board_census_available',
+    global_discovery: 'global_discovery_present',
+  },
+  queue_depth: 3,
+  oldest_pending_age_s: 12.4,
+  dead_letter_count: 0,
+  global_outbox_dead_letter_count: 0,
+  total_nodes: 1847,
+  default_score_count: 39,
+  default_score_ratio: 0.021,
+  avg_relevance: 0.612,
+  top_disconnected_nodes: [
+    { id: 'entity_aaa', type: 'Entity', degree: 0 },
+    { id: 'decision_bbb', type: 'Decision', degree: 1 },
+  ],
+  contradict_warn_count: 2,
+  last_decay_tick_at: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+  nodes_recomputed_in_last_tick: 142,
+  metric_status: 'available',
+  health_issues: [],
+  decay_scheduler_diagnostics: {
+    status: 'ok',
+    severity: 'info',
+    last_success_at: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+    last_failure_at: null,
+    last_error: null,
+    next_scheduled_at: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
+    stale_tolerance_seconds: 24 * 60 * 60,
+    recommended_action: 'none',
+    operational_debt: false,
+    graph_recovery_required: false,
+    reason: 'latest_success_recent',
+    source: 'kg_tick_runs',
+  },
+  storage_footprint_proxy: {
+    source: 'runtime_capability',
+    status: 'available',
+    percentage: 12.5,
+    high_water_mark_pct: 12.5,
+    graph_primary_bytes: 1024,
+    sidecar_bytes: 1024,
+    total_bytes: 2048,
+    configured_max_db_size_bytes: 4096,
+    configured_max_db_size_gb: 1,
+    is_direct_memory_telemetry: false,
+    description: 'On-disk storage footprint reported by the active graph runtime.',
+    tooltip: 'This is not live runtime memory telemetry. It is a storage footprint proxy.',
+    unavailable_reason: null,
+  },
+  kg_layer_counts: {
+    status: 'ok',
+    by_layer: { canonical: 1840, working: 7 },
+    by_maturity_status: { canonical_eligible: 1840, working_immature: 7 },
+  },
+  canonical_debt: {
+    open_count: 0,
+    retryable_count: 0,
+    blocked_count: 0,
+    retry_scheduled_count: 0,
+    terminal_count: 0,
+    by_state: {},
+  },
+  rebuild_diagnostics: {
+    last_outcome: 'rebuild_complete',
+    canonical_open_debt_count: 0,
+    layer_counts_status: 'ok',
+    operator_action: 'none',
+  },
+  graph_storage: {
+    board: {
+      scope: 'board',
+      backend: 'grafx',
+      binding_status: 'bound',
+      generation: 'generation-1',
+      page_size: 8192,
+    },
+    global_graph: {
+      scope: 'global',
+      backend: 'grafx',
+      binding_status: 'bound',
+      generation: 'generation-1',
+      page_size: 8192,
+    },
+  },
+};
+
+function mockBoard(id: string | null) {
+  vi.mocked(dashboardStore.useDashboardStore).mockImplementation((selector: any) =>
+    selector({
+      currentBoard: id ? { id, name: 'test-board' } : null,
+    } as any),
+  );
+}
+
+function mockApi(impl: (boardId: string, signal?: AbortSignal) => Promise<KGHealth>) {
+  vi.mocked(kgHealthApi.getKGHealth).mockImplementation(impl);
+}
+
+function cognitiveCounts(
+  overrides: Partial<KGCognitivePendingCounts> = {},
+): KGCognitivePendingCounts {
+  return {
+    pending: 0,
+    in_progress: 0,
+    consolidated: 0,
+    skipped: 0,
+    failed: 0,
+    total: 0,
+    ...overrides,
+  };
+}
+
+function mockCognitivePending(counts: KGCognitivePendingCounts) {
+  vi.mocked(kgHealthApi.getKGCognitivePendingItems).mockResolvedValue({
+    board_id: 'b1',
+    selected_kg_generation_id: 'gen1',
+    readonly: true,
+    counts,
+    items: [],
+  });
+}
+
+beforeEach(() => {
+  vi.useRealTimers();
+  vi.clearAllMocks();
+  permissionHas.mockImplementation(() => true);
+  mockCognitivePending(cognitiveCounts());
+
+});
+
+afterEach(() => {
+  cleanup();
+});
+
+describe('TS1 — mount inicial dispara 1 fetch e renderiza cards principais', () => {
+  it.each([null, 0])('does not render incomplete graph measurements as numbers (%s)', async (value) => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({
+      ...baseHealth, metric_status: 'unavailable', total_nodes: value,
+      default_score_count: value, default_score_ratio: value, avg_relevance: value,
+    }));
+    render(<KGHealthView onClose={() => {}} />);
+    const title = await screen.findByText('KG Health', { selector: 'h3' });
+    const card = title.closest('[data-testid="kg-health-card"]')! as HTMLElement;
+    for (const label of ['Total nodes', 'Default score ratio', 'Avg relevance']) {
+      const row = within(card).getByText(label).parentElement!;
+      expect(within(row).getByText('Unavailable')).toBeInTheDocument();
+    }
+    expect(screen.getByText('Not measured')).toBeInTheDocument();
+  });
+
+  it.each(['missing', 'unavailable', 'null'] as const)(
+    'keeps unknown canonical debt visibly unavailable (%s)', async (state) => {
+      mockBoard('b1');
+      const summary = state === 'missing' ? undefined : {
+        ...baseHealth.canonical_debt!,
+        status: state === 'unavailable' ? 'unavailable' : 'available',
+        open_count: state === 'null' ? null : 0,
+      };
+      mockApi(() => Promise.resolve({
+        ...baseHealth, canonical_debt: summary,
+        kg_layer_counts: { status: 'unavailable', by_layer: {}, by_maturity_status: {} },
+      }));
+      render(<KGHealthView onClose={() => {}} />);
+      const title = await screen.findByText('Canonical Debt');
+      const card = title.closest('[data-testid="kg-health-card"]')! as HTMLElement;
+      const openRow = within(card).getByText('Open debt').parentElement!;
+      const value = within(openRow).getByText('Unavailable');
+      expect(value).not.toHaveClass('text-emerald-700');
+      expect(within(openRow).queryByText('0')).not.toBeInTheDocument();
+      expect(within(card).getByText('canonical unavailable · working unavailable')).toBeInTheDocument();
+      expect(within(card).queryByText('Rebuild Complete')).not.toBeInTheDocument();
+    },
+  );
+
+  it('distinguishes an observed zero from unavailable debt', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve(baseHealth));
+    render(<KGHealthView onClose={() => {}} />);
+    const title = await screen.findByText('Canonical Debt');
+    const card = title.closest('[data-testid="kg-health-card"]')! as HTMLElement;
+    const row = within(card).getByText('Open debt').parentElement!;
+    expect(within(row).getByText('0')).toHaveClass('text-emerald-700');
+  });
+
+  it.each(['partial', 'unavailable'] as const)(
+    'keeps incomplete layer maps visibly unknown (%s)', async (status) => {
+      mockBoard('b1');
+      mockApi(() => Promise.resolve({
+        ...baseHealth,
+        kg_layer_counts: { status, by_layer: {}, by_maturity_status: {} },
+      }));
+      render(<KGHealthView onClose={() => {}} />);
+      const title = await screen.findByText('Canonical Debt');
+      const card = title.closest('[data-testid="kg-health-card"]')! as HTMLElement;
+      expect(within(card).getByText('canonical unavailable · working unavailable')).toBeInTheDocument();
+      const row = within(card).getByText('Layer status').parentElement!;
+      expect(within(row).getByText(status)).toBeInTheDocument();
+      expect(within(card).queryByText('canonical 0 · working 0')).not.toBeInTheDocument();
+    },
+  );
+  it.each([undefined, 'okto_pulse_kg_canonical_partition_integrity_list'])(
+    'keeps partition counts without reopening the retired inspector (%s)', async (legacyTool) => {
+      mockBoard('b1');
+      mockApi(() => Promise.resolve({
+        ...baseHealth,
+        health_issues: [{
+          code: 'canonical_partition_integrity', component: 'canonical_graph',
+          severity: 'warning', reason: 'canonical_partition_integrity_open_gt_zero',
+          description: 'Canonical publication has three pending integrity signals.',
+          operator_action: 'inspect_kg_health',
+          counts: { cognitive_pending: 1, canonical_debt: 2 },
+          drill_down_tool: legacyTool,
+        }],
+      }));
+      render(<KGHealthView onClose={() => {}} />);
+      expect(await screen.findByText('3 signals')).toBeInTheDocument();
+      expect(screen.getByText('Canonical partition integrity')).toBeInTheDocument();
+      expect(screen.queryByTestId('kg-cpi-inspect')).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /inspect/i })).not.toBeInTheDocument();
+      expect('getCanonicalPartitionIntegrity' in kgHealthApi).toBe(false);
+      expect('getCanonicalDebt' in kgHealthApi).toBe(false);
+    },
+  );
+
+  it('orders observation sections without a recovery workflow', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({ ...baseHealth, overall_state: 'healthy' }));
+    render(<KGHealthView onClose={() => {}} />);
+    await screen.findByRole('heading', { name: 'Operational' });
+    const sections = ['overview', 'processing', 'diagnostics'].map((id) => document.getElementById(`kg-health-${id}`)!);
+    for (let i = 1; i < sections.length; i++) {
+      expect(sections[i - 1].compareDocumentPosition(sections[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    expect(screen.getByRole('navigation', { name: 'KG Health sections' })).toBeInTheDocument();
+    expect(screen.getByText('Observe graph availability, pending work and the limits of each measurement.')).toBeInTheDocument();
+    expect(screen.queryByText(/recover with confidence/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^Recovery$/ })).not.toBeInTheDocument();
+    expect(screen.getByText('Powered by Okto Grafx')).toBeInTheDocument();
+  });
+
+  it('does not claim a Grafx binding when storage routing is unavailable', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({ ...baseHealth, graph_storage: undefined }));
+    render(<KGHealthView onClose={() => {}} />);
+    await screen.findByTestId('kg-health-overview');
+    expect(screen.queryByText('Powered by Okto Grafx')).not.toBeInTheDocument();
+  });
+
+  it('fixa o contrato frontend em health schema 1.3', () => {
+    expect(EXPECTED_KG_HEALTH_SCHEMA_VERSION).toBe('1.3');
+  });
+
+  it('aceita health schema 1.3 sem comparar o alias legado schema_version', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({
+      ...baseHealth,
+      health_schema_version: '1.3',
+    }));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+
+    await screen.findByText('Decay Scheduler');
+    expect(screen.queryByText('Schema outdated')).not.toBeInTheDocument();
+  });
+
+  it('faz 1 fetch e mostra Scheduler/Queue/Health/Footprint/Debt', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve(baseHealth));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+
+    await waitFor(() => expect(kgHealthApi.getKGHealth).toHaveBeenCalledTimes(1));
+    expect(kgHealthApi.getKGHealth).toHaveBeenCalledWith('b1', expect.any(AbortSignal));
+
+    await waitFor(() => {
+      expect(screen.getByText('Decay Scheduler')).toBeInTheDocument();
+      expect(screen.getByText('Queue & Dead Letter')).toBeInTheDocument();
+      expect(screen.getAllByText('KG Health').length).toBeGreaterThan(0);
+      expect(screen.getByText('Storage Footprint Proxy')).toBeInTheDocument();
+      expect(screen.getByText('Canonical Debt')).toBeInTheDocument();
+    });
+  });
+
+  it.each([0, 2])('mostra %s falhas operacionais de consolidação sem somar o histórico de outras filas', async (activeFailures) => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({
+      ...baseHealth,
+      dead_letter_count: activeFailures,
+      global_outbox_dead_letter_count: 99,
+      operational_domains: {
+        dead_letter: { count: activeFailures },
+        global_outbox_dead_letter: { count: 7 },
+      },
+    }));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+
+    const consolidationLabel = await screen.findByText(
+      'Consolidation dead letter',
+    );
+    const globalOutboxLabel = screen.getByText('Global outbox terminal');
+    expect(consolidationLabel.parentElement).toHaveTextContent(String(activeFailures));
+    expect(consolidationLabel.parentElement).not.toHaveTextContent('99');
+    expect(globalOutboxLabel.parentElement).toHaveTextContent('7');
+    expect(globalOutboxLabel.parentElement).not.toHaveTextContent('99');
+  });
+});
+
+describe('TS2 — polling dispara fetches periódicos', () => {
+  it('dispara 5 fetches em 1.05s com pollIntervalMs=200', async () => {
+    vi.useFakeTimers();
+    mockBoard('b1');
+    const resolves: Array<() => void> = [];
+    mockApi(
+      () =>
+        new Promise<KGHealth>((resolve) => {
+          resolves.push(() => resolve(baseHealth));
+        }),
+    );
+
+    render(<KGHealthView pollIntervalMs={200} onClose={() => {}} />);
+
+    // First tick fires synchronously inside the effect.
+    await vi.advanceTimersByTimeAsync(0);
+    resolves.shift()?.();
+    expect(kgHealthApi.getKGHealth).toHaveBeenCalledTimes(1);
+
+    for (let i = 0; i < 5; i++) {
+      await vi.advanceTimersByTimeAsync(210);
+      resolves.shift()?.();
+    }
+
+    expect(vi.mocked(kgHealthApi.getKGHealth).mock.calls.length).toBeGreaterThanOrEqual(4);
+    expect(vi.mocked(kgHealthApi.getKGHealth).mock.calls.length).toBeLessThanOrEqual(6);
+  });
+});
+
+describe('TS3 — visibility hidden suspende polling, visible retoma com catch-up', () => {
+  it('zero novos fetches durante hidden + 1 catch-up imediato ao voltar visible', async () => {
+    vi.useFakeTimers();
+    mockBoard('b1');
+    const pending: Array<() => void> = [];
+    mockApi(
+      () =>
+        new Promise<KGHealth>((resolve) => {
+          pending.push(() => resolve(baseHealth));
+        }),
+    );
+
+    render(<KGHealthView pollIntervalMs={200} onClose={() => {}} />);
+    await vi.advanceTimersByTimeAsync(0);
+    pending.shift()?.();
+    const initialCount = vi.mocked(kgHealthApi.getKGHealth).mock.calls.length;
+
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(vi.mocked(kgHealthApi.getKGHealth).mock.calls.length).toBe(initialCount);
+
+    Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(0);
+    pending.shift()?.();
+
+    expect(vi.mocked(kgHealthApi.getKGHealth).mock.calls.length).toBe(initialCount + 1);
+  });
+});
+
+describe('TS4 — unmount cancela polling e aborta requests pendentes', () => {
+  it('chama clearInterval e abort no cleanup', async () => {
+    mockBoard('b1');
+    mockApi(() => new Promise(() => {})); // never resolves
+
+    const clearSpy = vi.spyOn(globalThis, 'clearInterval');
+    const abortSpy = vi.spyOn(AbortController.prototype, 'abort');
+
+    const { unmount } = render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    await waitFor(() => expect(kgHealthApi.getKGHealth).toHaveBeenCalled());
+    unmount();
+
+    expect(clearSpy).toHaveBeenCalled();
+    expect(abortSpy).toHaveBeenCalled();
+    clearSpy.mockRestore();
+    abortSpy.mockRestore();
+  });
+});
+
+describe('TS5 — current scheduler diagnostics', () => {
+  it.each([null, 6, 30])('does not infer status from a previous tick (%s hours)', async (hours) => {
+    mockBoard('b1');
+    const incompatible = {
+      ...baseHealth,
+      decay_scheduler_diagnostics: undefined,
+      last_decay_tick_at: hours === null
+        ? null
+        : new Date(Date.now() - hours * 60 * 60 * 1000).toISOString(),
+    } as unknown as KGHealth;
+    mockApi(() => Promise.resolve(incompatible));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    await waitFor(() => expect(screen.getByText('Scheduler diagnostics unavailable')).toBeInTheDocument());
+    expect(screen.queryByText(/Tick has never run|Stale tick:|Last tick:/)).toBeNull();
+  });
+
+  it('uses backend diagnostics instead of the local 24h heuristic when present', async () => {
+    mockBoard('b1');
+    const thirtyHoursAgo = new Date(Date.now() - 30 * 60 * 60 * 1000).toISOString();
+    const sixHoursAgo = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
+    mockApi(() => Promise.resolve({
+      ...baseHealth,
+      last_decay_tick_at: thirtyHoursAgo,
+      decay_scheduler_diagnostics: {
+        ...baseHealth.decay_scheduler_diagnostics!,
+        status: 'ok',
+        last_success_at: sixHoursAgo,
+        reason: 'latest_success_recent',
+        operational_debt: false,
+        graph_recovery_required: false,
+      },
+    }));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    await waitFor(() => {
+      expect(screen.getByText(/Last success: 6h ago/)).toBeInTheDocument();
+    });
+    expect(screen.queryByText(/Stale tick: 30h ago/)).toBeNull();
+    expect(screen.getByText(/operational debt only/i)).toBeInTheDocument();
+  });
+});
+
+describe('TS6 — schema banner', () => {
+  it('health match (1.1) → no banner', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({
+      ...baseHealth,
+      health_schema_version: '1.3',
+    }));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    await waitFor(() => expect(screen.getByText('Decay Scheduler')).toBeInTheDocument());
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('refuses a missing current version even when an old alias is present', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({
+      ...baseHealth,
+      health_schema_version: undefined,
+      schema_version: '1.3',
+    } as unknown as KGHealth));
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Schema outdated/);
+  });
+
+  it('mismatch (2.0) → red full-width banner with exact text', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({
+      ...baseHealth,
+      health_schema_version: '2.0',
+    }));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    await waitFor(() => {
+      const alert = screen.getByRole('alert');
+      expect(alert).toBeInTheDocument();
+      expect(alert).toHaveTextContent(/Schema outdated/);
+      expect(alert).toHaveTextContent(/1\.3/);
+      expect(alert).toHaveTextContent(/2\.0/);
+    });
+  });
+});
+
+describe('KG-HS.3 — scheduler debt and storage-footprint clarity', () => {
+  it('renders canonical debt and graph layer counts', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({
+      ...baseHealth,
+      canonical_debt: {
+        open_count: 4,
+        retryable_count: 3,
+        blocked_count: 1,
+        retry_scheduled_count: 0,
+        terminal_count: 9,
+        by_state: { failed: 2, deferred: 1, blocked: 1, committed: 9 },
+      },
+      kg_layer_counts: {
+        status: 'ok',
+        by_layer: { canonical: 120, working: 4 },
+        by_maturity_status: { canonical_eligible: 120, working_immature: 4 },
+      },
+      rebuild_diagnostics: {
+        last_outcome: 'rebuild_complete_with_canonical_debt',
+        canonical_open_debt_count: 4,
+        layer_counts_status: 'ok',
+        operator_action: 'inspect_canonical_debt',
+      },
+    }));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+
+    await waitFor(() => expect(screen.getByText('Canonical Debt')).toBeInTheDocument());
+    expect(screen.getByText('Open debt')).toBeInTheDocument();
+    expect(screen.getByText('3 / 1')).toBeInTheDocument();
+    expect(screen.getByText(/canonical 120 · working 4/)).toBeInTheDocument();
+    expect(screen.getByText('Rebuild Complete With Canonical Debt')).toBeInTheDocument();
+  });
+
+  it('explains absent capacity limits without hiding the measured file size', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({ ...baseHealth, storage_footprint_proxy: {
+      ...baseHealth.storage_footprint_proxy!, status: 'available', percentage: null,
+      percentage_status: 'not_applicable', percentage_reason: 'no_capacity_limit_configured',
+      high_water_mark_pct: null, total_bytes: 1024, configured_max_db_size_bytes: null,
+      configured_max_db_size_gb: null, unavailable_reason: null,
+    } }));
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    expect(await screen.findByText('Not applicable')).toBeInTheDocument();
+    expect(screen.getByText(/No storage limit configured/)).toBeInTheDocument();
+    expect(screen.getByText('1.00 KB')).toBeInTheDocument();
+  });
+
+  it('renders storage footprint proxy copy without memory/buffer telemetry claims', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({
+      ...baseHealth,
+      storage_footprint_proxy: {
+        ...baseHealth.storage_footprint_proxy!,
+        percentage: 82.4,
+        high_water_mark_pct: 82.4,
+        total_bytes: 824,
+        configured_max_db_size_bytes: 1000,
+      },
+    }));
+
+    const { container } = render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+
+    await waitFor(() => expect(screen.getByText('Storage Footprint Proxy')).toBeInTheDocument());
+    expect(screen.getByText('82.4%')).toBeInTheDocument();
+    expect(screen.getByText(/On-disk file-size proxy/i)).toBeInTheDocument();
+    const rendered = container.textContent?.toLowerCase() ?? '';
+    expect(rendered).not.toContain('direct memory pressure');
+    expect(rendered).not.toContain('buffer-pool telemetry');
+    expect(rendered).not.toContain('raw buffer pressure');
+  });
+
+  it.each(['observation_entry_limit', 'observation_depth_limit', 'observation_timeout'])(
+    'shows an unknown file size when the observation stops at %s', async (reason) => {
+      mockBoard('b1');
+      mockApi(() => Promise.resolve({ ...baseHealth, storage_footprint_proxy: {
+        ...baseHealth.storage_footprint_proxy!, status: 'unavailable',
+        total_bytes: null, primary_bytes: null, sidecar_bytes: null,
+        percentage: null, high_water_mark_pct: null, unavailable_reason: reason,
+      } }));
+      render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+      const unknownSize = await screen.findByText('file size unavailable');
+      const card = unknownSize.closest('[data-testid="kg-health-card"]') as HTMLElement;
+      expect(unknownSize).toBeInTheDocument();
+      expect(within(card).queryByText('0 B')).not.toBeInTheDocument();
+      expect(within(card).queryByText('0.0%')).not.toBeInTheDocument();
+    },
+  );
+
+  it('separates telemetry, DLQ backlog and scheduler debt from recovery-needed messaging', async () => {
+    mockBoard('b1');
+    mockApi(() =>
+      Promise.resolve({
+        ...baseHealth,
+        overall_state: 'at_risk',
+        graph_state: 'at_risk',
+        discovery_state: 'at_risk',
+        metric_status: 'unavailable',
+        dead_letter_count: 189,
+        classification_reason: 'metric.unavailable',
+        current_kg_generation_id: 'gen1',
+        decay_scheduler_diagnostics: {
+          ...baseHealth.decay_scheduler_diagnostics!,
+          status: 'stale',
+          severity: 'warning',
+          operational_debt: true,
+          graph_recovery_required: false,
+          reason: 'latest_success_too_old',
+          recommended_action: 'run_tick_now',
+        },
+        health_issues: [
+          {
+            code: 'telemetry_unavailable',
+            component: 'health_telemetry',
+            severity: 'warning',
+            reason: 'metric_status:unavailable',
+            description: 'Telemetry unavailable',
+            operator_action: 'inspect_telemetry',
+          },
+          {
+            code: 'dead_letter_backlog',
+            component: 'consolidation_queue',
+            severity: 'warning',
+            reason: 'dead_letter_count_gt_zero',
+            description: 'Dead-letter backlog',
+            operator_action: 'inspect_dead_letters',
+          },
+          {
+            code: 'decay_scheduler_stale',
+            component: 'decay_scheduler',
+            severity: 'warning',
+            reason: 'decay_scheduler:latest_success_too_old',
+            description: 'Scheduler debt',
+            operator_action: 'run_tick_now',
+          },
+        ],
+      }),
+    );
+    mockCognitivePending(cognitiveCounts({
+      pending: 2,
+      in_progress: 1,
+      consolidated: 56,
+      total: 59,
+    }));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Needs attention' })).toBeInTheDocument());
+    expect(screen.queryByText('Recovery needed')).toBeNull();
+    expect(screen.getAllByText('unavailable').length).toBeGreaterThan(0);
+    expect(screen.getByText('189')).toBeInTheDocument();
+    expect(screen.getByText(/3 signals/)).toBeInTheDocument();
+    expect(screen.queryByText(/Run Tick Now/)).not.toBeInTheDocument();
+    expect(await screen.findByTestId('kg-cognitive-pending-count-pending')).toHaveTextContent('2');
+    expect(screen.getByTestId('kg-cognitive-pending-count-in_progress')).toHaveTextContent('1');
+  });
+});
+
+describe('TS7 — disconnected nodes panel removed', () => {
+  it('does not render the disconnected-node panel even when payload includes rows', async () => {
+    mockBoard('b1');
+    const ten = Array.from({ length: 10 }, (_, i) => ({
+      id: `entity_${i}`,
+      type: 'Decision',
+      degree: i,
+    }));
+    mockApi(() => Promise.resolve({ ...baseHealth, top_disconnected_nodes: ten }));
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    await waitFor(() => expect(screen.getByText('Decay Scheduler')).toBeInTheDocument());
+    expect(screen.queryByText('Top 10 most disconnected nodes')).not.toBeInTheDocument();
+    expect(screen.queryByText('No disconnected nodes')).not.toBeInTheDocument();
+    expect(screen.queryByText('entity_9')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Disconnected nodes/i)).not.toBeInTheDocument();
+  });
+});
+
+describe('TS9 — refresh button dispara fetch sem reset polling', () => {
+  it('count cresce em cada click do refresh, sem alterar intervalo', async () => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve(baseHealth));
+
+    render(<KGHealthView pollIntervalMs={60_000} onClose={() => {}} />);
+    await waitFor(() => expect(kgHealthApi.getKGHealth).toHaveBeenCalledTimes(1));
+
+    const refreshBtn = await screen.findByRole('button', { name: /refresh kg data now/i });
+    fireEvent.click(refreshBtn);
+    await waitFor(() => expect(kgHealthApi.getKGHealth).toHaveBeenCalledTimes(2));
+
+    fireEvent.click(refreshBtn);
+    await waitFor(() => expect(kgHealthApi.getKGHealth).toHaveBeenCalledTimes(3));
+  });
+});
+
+describe('TS10 — error shows panel + Try again re-fetch', () => {
+  it('error panel with message + Try again button, click re-fetches', async () => {
+    mockBoard('b1');
+    let call = 0;
+    mockApi(() => {
+      call += 1;
+      return call === 1 ? Promise.reject(new Error('boom')) : Promise.resolve(baseHealth);
+    });
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    await waitFor(() => expect(screen.getByText(/Failed to load KG health/i)).toBeInTheDocument());
+    expect(screen.getByText('boom')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /try again/i }));
+    await waitFor(() => expect(screen.getByText('Decay Scheduler')).toBeInTheDocument());
+    expect(screen.queryByText(/Failed to load KG health/i)).toBeNull();
+  });
+});
+
+describe('TS11 — skeleton em loading inicial', () => {
+  it('mostra skeleton cards enquanto fetch pendente', async () => {
+    mockBoard('b1');
+    mockApi(() => new Promise(() => {})); // never resolves
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    await waitFor(() => {
+      expect(screen.getAllByTestId('skeleton-card')).toHaveLength(5);
+    });
+  });
+
+  it('skeleton some após primeiro resolve', async () => {
+    mockBoard('b1');
+    const resolvers: Array<(value: KGHealth) => void> = [];
+    mockApi(
+      () =>
+        new Promise<KGHealth>((resolve) => {
+          resolvers.push(resolve);
+        }),
+    );
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    await waitFor(() => expect(screen.getAllByTestId('skeleton-card')).toHaveLength(5));
+    resolvers[0]?.(baseHealth);
+    await waitFor(() => expect(screen.getByText('Decay Scheduler')).toBeInTheDocument());
+    expect(screen.queryAllByTestId('skeleton-card')).toHaveLength(0);
+  });
+});
+
+describe('TS12 — empty state sem currentBoard suprime polling', () => {
+  it('texto centralizado e zero fetches', async () => {
+    mockBoard(null);
+    const spy = vi.mocked(kgHealthApi.getKGHealth);
+
+    render(<KGHealthView pollIntervalMs={30000} onClose={() => {}} />);
+    expect(
+      screen.getByText(/Select a board to view KG health/),
+    ).toBeInTheDocument();
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+
+// Full legacy permissions must not resurrect retired maintenance controls.
+describe('F4 — health has no maintenance actions', () => {
+  it.each(['healthy', 'at_risk', 'recovery_needed', 'quarantined'])('keeps %s observable without a recovery, tick or settings path', async (state) => {
+    mockBoard('b1');
+    mockApi(() => Promise.resolve({
+      ...baseHealth,
+      overall_state: state,
+      graph_state: state,
+      tick_in_progress: true,
+      operator_action: 'run_local_offline_kg_recovery_executor',
+    }));
+    const onClose = vi.fn();
+    const settings = vi.fn();
+    window.addEventListener('okto:open-runtime-settings', settings);
+    try {
+      render(<KGHealthView onClose={onClose} />);
+      await screen.findByTestId('kg-health-overview');
+      expect(screen.queryByRole('button', { name: /rebuild|recovery|tick now|decay tick settings/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('textbox', { name: /reason/i })).not.toBeInTheDocument();
+      expect(document.getElementById('kg-health-recovery')).toBeNull();
+      expect(screen.queryByText(/three.stage|offline executor|Cadence is edited/)).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'View diagnostics' })).toHaveAttribute('href', '#kg-health-diagnostics');
+      fireEvent.click(screen.getByRole('button', { name: /refresh kg data now/i }));
+      await waitFor(() => expect(kgHealthApi.getKGHealth).toHaveBeenCalledTimes(2));
+      expect(settings).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+    } finally {
+      window.removeEventListener('okto:open-runtime-settings', settings);
+    }
+  });
+
+  it('still refuses health reads when the board permission is absent', async () => {
+    mockBoard('b1');
+    permissionHas.mockImplementation((flag) => flag !== 'kg.operations.health.read');
+    render(<KGHealthView onClose={() => {}} />);
+    expect(await screen.findByTestId('kg-health-permission-denied')).toBeInTheDocument();
+    expect(kgHealthApi.getKGHealth).not.toHaveBeenCalled();
+  });
+});

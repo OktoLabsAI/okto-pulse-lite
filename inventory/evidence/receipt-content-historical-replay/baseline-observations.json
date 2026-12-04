@@ -1,0 +1,78 @@
+{
+  "edition": "baseline",
+  "wheels": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  ],
+  "byte_verified_python_members": 1234,
+  "original_stores_used": false,
+  "receipt_transport": "native_mcp",
+  "evidence_transport": "native_mcp_writes_rest_reads",
+  "server_processes": 3,
+  "observations": {
+    "initial": {
+      "modes": {
+        "edited": "safe_excerpt",
+        "control": "safe_excerpt"
+      },
+      "excerpt_admission": {
+        "edited": "success",
+        "control": "success"
+      },
+      "saved_mode": "metadata_only"
+    },
+    "restricted_after_restart": {
+      "modes": {
+        "edited": "metadata_only",
+        "control": "safe_excerpt"
+      },
+      "refused": {
+        "same_request": {
+          "wire_outcome": "error",
+          "code": "code_evidence_submission_failed",
+          "reason": "excerpt_forbidden_by_receipt_content"
+        },
+        "fresh_request": {
+          "wire_outcome": "error",
+          "code": "code_evidence_submission_failed",
+          "reason": "excerpt_forbidden_by_receipt_content"
+        },
+        "supersede": {
+          "wire_outcome": "error",
+          "code": "code_evidence_submission_failed",
+          "reason": "excerpt_forbidden_by_receipt_content"
+        }
+      },
+      "metadata_admission": "success",
+      "metadata_reused_receipt": true,
+      "historical_excerpt_unchanged": true,
+      "control_excerpt_admission": "success",
+      "saved_mode": "safe_excerpt"
+    },
+    "restored_after_restart": {
+      "modes": {
+        "edited": "safe_excerpt",
+        "control": "safe_excerpt"
+      },
+      "same_request_admission": "success",
+      "same_request_replayed_original": true,
+      "fresh_request_admission": "success",
+      "supersede_with_same_receipt": "error",
+      "retained_supersede_reason": "new_receipt_required_for_supersession",
+      "supersede_with_new_receipt": "success",
+      "historical_excerpt_preserved": true,
+      "historical_status": "superseded",
+      "replacement_link_persisted": true,
+      "metadata_unchanged": true,
+      "edited_evidence_records": 4
+    }
+  }
+}

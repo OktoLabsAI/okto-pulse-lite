@@ -1,0 +1,4 @@
+* text eol=lf
+/*-capture.json -text -diff
+/shared-outbox-counts.json -text -diff
+/observe.py whitespace=-blank-at-eof

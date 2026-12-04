@@ -1,0 +1,638 @@
+{
+  "scope": "All collected variants from the selected changed test files under M01/R07. A separate clean Lite installation and an archived standalone Core wheel exercise their explicit artifact gates.",
+  "source_commit": "356017276177dd5319602128a6a448c57e0e8100",
+  "source_equivalence": "Each listed candidate test file has the same Git blob as its qualifying test source. AF41 uses the separately identified corrected test source.",
+  "editions": {
+    "community": {
+      "collection_exit": 0,
+      "source_exit": 0,
+      "tests": 138,
+      "outcomes_in_initial_replay": {
+        "passed": 137,
+        "skipped": 1
+      },
+      "outcomes_after_opt_in_rechecks": {
+        "passed": 138
+      },
+      "run_artifacts": {
+        "selection.json": {
+          "path": "D:/tmp/r5-igr/community-35601727-distribution-file-qualification/selection.json",
+          "sha256": "9d7df0cd3d907636f62e88794db43036d4958919a3688580269bf8c0bd9856c9"
+        },
+        "collection.log": {
+          "path": "D:/tmp/r5-igr/community-35601727-distribution-file-qualification/collection.log",
+          "sha256": "85eb32fb7ff19b6ac90b7aef2fd4387c5d78baf6d28ad9736444f98e41abaf32"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5-igr/community-35601727-distribution-file-qualification/junit.xml",
+          "sha256": "9618a375972844fc553eb688276a4528e306019de6059085f2a16f936546afe7"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-igr/community-35601727-distribution-file-qualification/pytest.log",
+          "sha256": "6bbfa7108c6299299f3ef46a70b7ef942f61a76a2bd536ba60f94864fdf4ee49"
+        },
+        "exit.json": {
+          "path": "D:/tmp/r5-igr/community-35601727-distribution-file-qualification/exit.json",
+          "sha256": "7b2dfe20c719b57e35bd4bcd77b2cdf0195616692129980f2146d3c4ea7b6f71"
+        }
+      },
+      "opt_in_recheck": {
+        "cases": {
+          "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata": {
+            "original": "skipped",
+            "recheck": "passed"
+          }
+        },
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5-igr/f14-clean-wheel-35601727/junit.xml",
+            "sha256": "9cead865a56ba9b89f56f37b37627dd0bf55d1a12787e56779936b480ce485ae"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-igr/f14-clean-wheel-35601727/pytest.log",
+            "sha256": "8b1038291b719da3ab1d05cad33d18ff8b8ae066728253a9fa8c1c5302b6dac7"
+          }
+        }
+      },
+      "files": {
+        "tests/test_a1_cold_start_registry_injection.py": {
+          "sha256_lf": "87128a366f9d3061abe312b194ea07ce507ad57a9346307d24414d52292398d5",
+          "git_blob": "726ab4a8f2201e7570789f06e505a2b4cfc39471",
+          "collected": 7,
+          "outcomes": {
+            "passed": 7
+          },
+          "fully_passing": true
+        },
+        "tests/test_af41_runtime_dependency_ownership.py": {
+          "sha256_lf": "88c09ffd00610868389a0445f78282ee35f7c744140eab0d839b5c2eafeffe87",
+          "git_blob": "135f1c780ef2964f393e38f2c5d00a048dff4fd7",
+          "collected": 5,
+          "outcomes": {
+            "passed": 5
+          },
+          "fully_passing": true
+        },
+        "tests/test_cli_removed_maintenance.py": {
+          "sha256_lf": "cf4be39fc17e327476f2c1967cc2895050982c48c9e88b52e8bb6bdbdea2cf5e",
+          "git_blob": "4db4e272e25db96802d3a4bbff4c6fc4b56deee9",
+          "collected": 93,
+          "outcomes": {
+            "passed": 93
+          },
+          "fully_passing": true
+        },
+        "tests/test_cli_version.py": {
+          "sha256_lf": "82345837e0eceeba9bd8dc86e0f28f41c753bc80752dbc5172551d93f7188ce6",
+          "git_blob": "e93ada35ca709465e61147bcb3b04ee5fbe97062",
+          "collected": 1,
+          "outcomes": {
+            "passed": 1
+          },
+          "fully_passing": true
+        },
+        "tests/test_distribution_compatibility.py": {
+          "sha256_lf": "b26b803fbb3b33ebc4fa0afb6b547c11641010b390ab4ffbdbeda72acbeea19d",
+          "git_blob": "cc8d5b47f98031f9b5a54f18dd9a527e2b4a3781",
+          "collected": 7,
+          "outcomes": {
+            "passed": 7
+          },
+          "fully_passing": true
+        },
+        "tests/test_f14_distribution_packaging.py": {
+          "sha256_lf": "390f580a528536b7ad539cf6efdb68d28ba4933442903503b533207e7c588544",
+          "git_blob": "43b5cedf6adc5a4801cc3edcc610b60b43dc82a3",
+          "collected": 9,
+          "outcomes": {
+            "passed": 9
+          },
+          "fully_passing": true
+        },
+        "tests/test_learning_materialization_writer.py": {
+          "sha256_lf": "3b14e1be89f3af6f7f88dfd50169cb9846053c85372701b430cc48862d10f153",
+          "git_blob": "9d56574e32c2bc2eb707d340c3f95e1ed0baaa34",
+          "collected": 12,
+          "outcomes": {
+            "passed": 12
+          },
+          "fully_passing": true
+        },
+        "tests/test_mcp_installed_inventory_smoke.py": {
+          "sha256_lf": "e3fc332d10c912aafe0760eb0f2f7cf7a2e36c1c13191ebcec2179ae4ae70eaa",
+          "git_blob": "782fddeb2974a68dac01c0da4962f41bdde2ce1f",
+          "collected": 2,
+          "outcomes": {
+            "passed": 2
+          },
+          "fully_passing": true
+        },
+        "tests/test_package_version_adapter.py": {
+          "sha256_lf": "8699c217fa215be0e9de65b554764f0566cdd2f428bd4cd94b2087b2c71881e3",
+          "git_blob": "c784e39badf43acad18e7e072fa422227b55e0de",
+          "collected": 2,
+          "outcomes": {
+            "passed": 2
+          },
+          "fully_passing": true
+        }
+      }
+    },
+    "core": {
+      "collection_exit": 0,
+      "source_exit": 1,
+      "tests": 361,
+      "outcomes_in_initial_replay": {
+        "passed": 358,
+        "skipped": 2,
+        "error": 1
+      },
+      "outcomes_after_opt_in_rechecks": {
+        "passed": 361
+      },
+      "run_artifacts": {
+        "selection.json": {
+          "path": "D:/tmp/r5-igr/core-35601727-distribution-file-qualification/selection.json",
+          "sha256": "1267b75c6f2c913618984f099ac219ba13ef18b561b1aa9cf068ec40510d8770"
+        },
+        "collection.log": {
+          "path": "D:/tmp/r5-igr/core-35601727-distribution-file-qualification/collection.log",
+          "sha256": "645b77f31861a766e123e7f7f8a642a162c390916f7a443a4a13a946868e1023"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5-igr/core-35601727-distribution-file-qualification/junit.xml",
+          "sha256": "b811d83116b3032f24a4bd052064eff5fee7e7116984813d7ae5c0c65654d599"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-igr/core-35601727-distribution-file-qualification/pytest.log",
+          "sha256": "a25b598f9da788202b4e05d2e08b52c71632e635c2561993842dd87d98337ecc"
+        },
+        "exit.json": {
+          "path": "D:/tmp/r5-igr/core-35601727-distribution-file-qualification/exit.json",
+          "sha256": "f9134fe50302e908a3f69e0fba61273ef7569408945db87d5f7507584423295e"
+        }
+      },
+      "opt_in_recheck": {
+        "cases": {
+          "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant": {
+            "original": "error",
+            "recheck": "passed"
+          },
+          "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes": {
+            "original": "skipped",
+            "recheck": "passed"
+          }
+        },
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5-igr/core-f14-build-35601727/junit.xml",
+            "sha256": "2fab336925aaee2bb54a5c8b36864f6cb75640e0e0cf338c9a1d06741bc98794"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-igr/core-f14-build-35601727/pytest.log",
+            "sha256": "ba4e500477d011c98b33b8dc36cf235107b02e5f2f5936153af1afd2460125c0"
+          }
+        },
+        "historical_core_wheel_replay": {
+          "outcomes": {
+            "passed": 8
+          },
+          "selection": {
+            "source_commit": "904f4f84d3923861576f3a880175df19a6bb6eda",
+            "source_git_blob": "8e1a0bd9e50ada9b5e3d837de7827d0d379fb25c",
+            "historical_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+            "historical_core_checkout": "D:\\Projetos\\Techridy\\okto-pulse-lite\\.worktrees\\validation\\repos\\okto-pulse-core",
+            "wheel": "D:\\Projetos\\Techridy\\okto-pulse-core\\dist\\okto_pulse_core-0.4.3-py3-none-any.whl",
+            "wheel_sha256": "4f30b35e9c65ec54e0be5e1e9979c75e6fead728defffc8fe1aa1ed07f2d9988"
+          },
+          "artifacts": {
+            "selection.json": {
+              "path": "D:/tmp/r5-igr/af41-scoped-historical-wheel-904f4f84/selection.json",
+              "sha256": "6dd8bc86e5f4d072401348c4b6e86af5c01bbac912fdd08848563a48512ec0cb"
+            },
+            "junit.xml": {
+              "path": "D:/tmp/r5-igr/af41-scoped-historical-wheel-904f4f84/junit.xml",
+              "sha256": "04f11fcf493ea1d90d061dc7dbdcb9ef5cb0f507deab1a6381a06d695e96de2a"
+            },
+            "pytest.log": {
+              "path": "D:/tmp/r5-igr/af41-scoped-historical-wheel-904f4f84/pytest.log",
+              "sha256": "493e8215e9fee3ff8fc659678683cc8ccc00f4c795b795ece26df79161004632"
+            }
+          },
+          "original_recheck_failure": {
+            "path": "D:/tmp/r5-igr/af41-historical-wheel-35601727/junit.xml",
+            "sha256": "6591e0eb597bf299ba1a3aff51f9b07cb12aa1040e7a8f2ae70cdc912713629d"
+          }
+        },
+        "fresh_wheel_build": {
+          "path": "D:/tmp/r5-igr/core-f14-build-35601727/build.log",
+          "sha256": "c47029d63bdf3764b3b42c522eaef276d5f310fc97f81d2417800c209ce9aecc"
+        }
+      },
+      "files": {
+        "upstream/core/tests/test_af03_llm_provider_bridge_cache.py": {
+          "sha256_lf": "4a648310bce572e6fe2394841538d7e0628990e484c4c213ecf5eb827daffadc",
+          "git_blob": "83a719797ea6bafd5429236edc8fb276007642f5",
+          "collected": 7,
+          "outcomes": {
+            "passed": 7
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af04_core_test_suite_import_gate.py": {
+          "sha256_lf": "5da2bea8d4f9b2ae73fc77abd78f8d46b89163a9a119160af95b77ca08c4bed0",
+          "git_blob": "8c729942356f011eba2f3f659b2b5434d0714c1c",
+          "collected": 10,
+          "outcomes": {
+            "passed": 10
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af13_kg_scope_auth.py": {
+          "sha256_lf": "4d3e6c13e73f6e4f699d4e10a6d759d2d02da3bff3389e1464e7ebbd5506a365",
+          "git_blob": "2453d81d7d43e06d26757f0f5cb6c9de2c747f1c",
+          "collected": 9,
+          "outcomes": {
+            "passed": 9
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af16_rebuild_audit_generation.py": {
+          "sha256_lf": "d01f068911c065fad4e30f07d8ae635df99c1e8fbd1b587b68a51637bae9cbd4",
+          "git_blob": "85a4dfa3b889ec2200e659ec2e553a093193d10b",
+          "collected": 6,
+          "outcomes": {
+            "passed": 6
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af21_public_facades.py": {
+          "sha256_lf": "6f676e92b4c571039bc38bc3328b2602c0033fc5fb7a95a4d7840511d6cbcc0b",
+          "git_blob": "5ed34fd78fcf2f008287d7988d8e96bbff57d9d9",
+          "collected": 6,
+          "outcomes": {
+            "passed": 6
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af22_actor_query_scope.py": {
+          "sha256_lf": "0a15346f6bd67eb4fdbb81ed47a610d612f9bcf2670ac4eb7a476ed7102f3801",
+          "git_blob": "f67f7f157c038e9f8d8db21d88da9b40dda75813",
+          "collected": 12,
+          "outcomes": {
+            "passed": 12
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af23_guidelines_scope.py": {
+          "sha256_lf": "8444ecc8f8c60e452f2da44b8a1352fbf449dd4410556e36d893f14c4e7a4f36",
+          "git_blob": "ac22b2ec37fc1661034ef0e81fd4d19626860bff",
+          "collected": 20,
+          "outcomes": {
+            "passed": 20
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af29_durable_artifact_boundary.py": {
+          "sha256_lf": "1ca3029c071ad3557e3805e17b160a44cfaaca2274a020c57cdf5ff0e7bbdfc0",
+          "git_blob": "bedfa87dd12865a4e3029997ab016f5c5030f9d0",
+          "collected": 3,
+          "outcomes": {
+            "passed": 3
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af29_s2_kg_local_mechanics_boundary.py": {
+          "sha256_lf": "445089bc6b920c1e4ecb90dafa7b3b9944e00dc78a098be4ca7ef40af04166ee",
+          "git_blob": "3514091110711265670fb801368195a55f8d2d06",
+          "collected": 1,
+          "outcomes": {
+            "passed": 1
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af31_s3_telemetry_effect_boundaries.py": {
+          "sha256_lf": "fe47fee1d2af1dee03e12fc38a8d8fb248dbafddc90d1aed7b6fc8645c1463ba",
+          "git_blob": "a4b8612876319c2b278bd6c8d18e2c13d811f177",
+          "collected": 4,
+          "outcomes": {
+            "passed": 4
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af31_s4_core_settings_defaults.py": {
+          "sha256_lf": "b9b70e3ea1325e2ebe92999fc2ef252a0fe6be80d5fdc86951445acba911f86f",
+          "git_blob": "9ccab50c24975e2c8d382d2a5c114c58f3691639",
+          "collected": 3,
+          "outcomes": {
+            "passed": 3
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af33_capstone_conformance.py": {
+          "sha256_lf": "a893724b0af95569328323bdec3b083a582976ce2633ef67853026baeb21002c",
+          "git_blob": "c85dcaf75e4e6e1c8bfc649231cffabc8f35eeee",
+          "collected": 8,
+          "outcomes": {
+            "passed": 8
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af35_s1_service_facades.py": {
+          "sha256_lf": "8d3678f776f588d04396003d336e5614a9d10ad59312b3b6f0687d299d4da755",
+          "git_blob": "cec0f83a04a4b8ae0a013f6dedb230c8bf497628",
+          "collected": 2,
+          "outcomes": {
+            "passed": 2
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af35_s5_documentation_matrix.py": {
+          "sha256_lf": "fbcdbf9501e81665dbd2104548e89c225363e05b05690c057e23fbae9bae37c5",
+          "git_blob": "47e2c3fc3d9ebb81bf8660c69df0359dd8b833f1",
+          "collected": 2,
+          "outcomes": {
+            "passed": 2
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af35_s5_relational_final_gate.py": {
+          "sha256_lf": "816acbc626bcd51c2ba35e5cbeb86985c04db846ed6d26ccf97ff43abe5b46c0",
+          "git_blob": "378f3e726803bd7ededc5f967891c44f45ff6f7f",
+          "collected": 7,
+          "outcomes": {
+            "passed": 7
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_af41_mcp_runner_ownership.py": {
+          "git_blob": "8e1a0bd9e50ada9b5e3d837de7827d0d379fb25c",
+          "source_commit": "904f4f84d3923861576f3a880175df19a6bb6eda",
+          "collected": 8,
+          "outcomes": {
+            "passed": 8
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_agent_instructions_auto_copy.py": {
+          "sha256_lf": "8eba126721e07c308473b26ceb5c4a2bd49c819729ad88bdd6245f85393cc7e2",
+          "git_blob": "69e26be76ca30cd495a3fcae17330100f38bb24f",
+          "collected": 21,
+          "outcomes": {
+            "passed": 21
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_amendment_revision_api.py": {
+          "sha256_lf": "e9ac99cd292abba55532aeb5de765b61edbc130c6cf635ee0fbc74cd54041e26",
+          "git_blob": "fdb5433927b4096ace1e521703f86d1270914760",
+          "collected": 24,
+          "outcomes": {
+            "passed": 24
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_analytics_card_type.py": {
+          "sha256_lf": "7e82da4b6bfee6e6467ce64c407621de8111261b002008c696c479a67d6b746c",
+          "git_blob": "fd192da73f08daf0decceca64e680df4304d148b",
+          "collected": 15,
+          "outcomes": {
+            "passed": 15
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_analytics_contract_v2.py": {
+          "sha256_lf": "59563aee5ee2ff708c71d21140e3618d1c4522fbd8002137c8e45e9efa439da2",
+          "git_blob": "e8b884dbd697b5da7abc74f29ae27931102d392b",
+          "collected": 9,
+          "outcomes": {
+            "passed": 9
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_analytics_coverage_boundary.py": {
+          "sha256_lf": "6a78f654737d601e3924499f4821bf0b47c031e2bc749a45df9a116922b0a1bb",
+          "git_blob": "0d4e4ca33364a2ec1d8ceffa183c0ae5421ae58a",
+          "collected": 2,
+          "outcomes": {
+            "passed": 2
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_api_contract_doc_drift_guard.py": {
+          "sha256_lf": "85cf0c361ae89a88a68ea0468891dee5aa384965fe3ed8d89a1db7a547fe139b",
+          "git_blob": "536301ea1d032b50a7d21f8c8c49b2fb02214c19",
+          "collected": 2,
+          "outcomes": {
+            "passed": 2
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_architecture_negative_wiring.py": {
+          "sha256_lf": "2a2c5ee845ae68990493eef82c9abf603f3da6f26c2e72e835f7d90db6610c0d",
+          "git_blob": "73a570a3730891bb88ea9baef5cd29d46a672c0b",
+          "collected": 6,
+          "outcomes": {
+            "passed": 6
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_architecture_propagation_report_and_gate.py": {
+          "sha256_lf": "d96dd3108068c3f0b37ad6ab6edc49f0c51dc80c7c96e5e5ca88e7a1eed174b8",
+          "git_blob": "29401e4a6470b04b0e849afc623b444b6de9c99c",
+          "collected": 9,
+          "outcomes": {
+            "passed": 9
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_commit_coordinator.py": {
+          "sha256_lf": "4f77070c4b169cf2f30809e5d7b4781eea8a5d47090d7a54af744b2b87a1e14f",
+          "git_blob": "d93f5aecfdfe3110042da8267868caad24156daa",
+          "collected": 10,
+          "outcomes": {
+            "passed": 10
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_conformance_suite_15.py": {
+          "sha256_lf": "fe68e4b4dd429086b908549e35958a21c8e6402d64370339ddf44fdb37daa3f1",
+          "git_blob": "4dd593d20422841b406466c034c88a613ee2e9d5",
+          "collected": 16,
+          "outcomes": {
+            "passed": 16
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_consolidation_enqueuer_race.py": {
+          "sha256_lf": "e523888fa5d3430d6843e4326c22cc75bcd9604d8bf21fe5cebe867eebc208eb",
+          "git_blob": "6585271c95938f1a1d274e1a3e59257a2407203d",
+          "collected": 7,
+          "outcomes": {
+            "passed": 7
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_contextual_code_evidence_guidance.py": {
+          "sha256_lf": "f3404d04c59c2f882eb83d8a430f389f95d6539dd0217225ca9e847e3410bf82",
+          "git_blob": "78c6dcb247fbf9ab9b31d7bd591dbdb95ad9137f",
+          "collected": 7,
+          "outcomes": {
+            "passed": 7
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_contextual_code_traceability_mcp.py": {
+          "sha256_lf": "98e311e8c6c469cdafc76a229b7a3cef0cf34dcfed31c117ccaec2f8a4ac7762",
+          "git_blob": "1f42edc5fa9a95dcbc0ab8d6d0e1a14767779f96",
+          "collected": 10,
+          "outcomes": {
+            "passed": 10
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_degraded_kg_fallback.py": {
+          "sha256_lf": "e1551ad732df9a679d550d59915171fd6dc1b1eecba9fc1ba7f6db439a849e41",
+          "git_blob": "349ae60f4715e5279b2a269584bd87efd7317047",
+          "collected": 8,
+          "outcomes": {
+            "passed": 8
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_delivery_protocol_guidance.py": {
+          "sha256_lf": "8cbff2ef1000623cd9186e8b210cd72bd853b1a8bb6e2db9345b88c98940a98b",
+          "git_blob": "6da4f654488384a6025c6ed37d9d56c91253c7e7",
+          "collected": 6,
+          "outcomes": {
+            "passed": 6
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_doc_multivalue_drift_guard.py": {
+          "sha256_lf": "2a137726b468d340389e0c43b6bf101bdfe8d492352c409cc8506e689241080d",
+          "git_blob": "57cc476f68065c1cde58a61a516f4f3cba1bf555",
+          "collected": 6,
+          "outcomes": {
+            "passed": 6
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_f09_graph_neutral_ports.py": {
+          "sha256_lf": "95a93367ea711ac2ce417092ebe5b5a38d31455d14afad586a7a1603842ce990",
+          "git_blob": "1130b69ff1dccdeab4e5b1a5a7cdc8584cd823cc",
+          "collected": 5,
+          "outcomes": {
+            "passed": 5
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_f14_distribution_dependency_ownership.py": {
+          "sha256_lf": "562ae4dffef0e6be80fc3dcbe0de0a0409cefad6b69eeae97950a3c81e520df1",
+          "git_blob": "4a2ee07ac9fed51bb15d131b9d205d6de4581fdf",
+          "collected": 14,
+          "outcomes": {
+            "passed": 14
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_r01a_cards_crud_uow.py": {
+          "sha256_lf": "29cb81be4d0fdeea9f4bdf81dd65228b856630a1df4de366a5993393882bca0f",
+          "git_blob": "4df3d6cb56c3fbe838fbb50770527df4bf9aa21d",
+          "collected": 8,
+          "outcomes": {
+            "passed": 8
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_r01a_ideations_uow.py": {
+          "sha256_lf": "805c9b47bb9588f9cd607345bc01d31eb0e790fd8c30418b671071cb1d8e8715",
+          "git_blob": "66bb12507c4ffa6f7f500ad8ceb31ba437341324",
+          "collected": 9,
+          "outcomes": {
+            "passed": 9
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_r01a_refinements_uow.py": {
+          "sha256_lf": "591c3c3ed310e8ce85bbe711eece774660e8b292e27cffeb75c1e2b06c30a8ce",
+          "git_blob": "cbf8d842bc816dc0c06595ca67a93dc7637b8583",
+          "collected": 25,
+          "outcomes": {
+            "passed": 25
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_r02_imp2_storage_bypass_gate_and_ledger.py": {
+          "sha256_lf": "a7045b5e9c2e6da627e7a5e858d4b8c3f974cbc6cf0cbbe1e0c1f6bfdd0165d2",
+          "git_blob": "ba4ca0645a25fd50caa17f95e946c374aa5520df",
+          "collected": 17,
+          "outcomes": {
+            "passed": 17
+          },
+          "fully_passing": true
+        },
+        "upstream/core/tests/test_r05e_dependency_conformance.py": {
+          "sha256_lf": "e440798f831275e6686665d238eac555de05bc8b8dc89f354be970c893b97432",
+          "git_blob": "8388a7ac037a14e2a698bf4ce9297d0493baae10",
+          "collected": 17,
+          "outcomes": {
+            "passed": 17
+          },
+          "fully_passing": true
+        }
+      }
+    }
+  },
+  "linked_file_ids": [
+    "files:community:tests/test_a1_cold_start_registry_injection.py",
+    "files:community:tests/test_af41_runtime_dependency_ownership.py",
+    "files:community:tests/test_cli_removed_maintenance.py",
+    "files:community:tests/test_cli_version.py",
+    "files:community:tests/test_distribution_compatibility.py",
+    "files:community:tests/test_f14_distribution_packaging.py",
+    "files:community:tests/test_learning_materialization_writer.py",
+    "files:community:tests/test_mcp_installed_inventory_smoke.py",
+    "files:community:tests/test_package_version_adapter.py",
+    "files:core:tests/test_af03_llm_provider_bridge_cache.py",
+    "files:core:tests/test_af04_core_test_suite_import_gate.py",
+    "files:core:tests/test_af13_kg_scope_auth.py",
+    "files:core:tests/test_af16_rebuild_audit_generation.py",
+    "files:core:tests/test_af21_public_facades.py",
+    "files:core:tests/test_af22_actor_query_scope.py",
+    "files:core:tests/test_af23_guidelines_scope.py",
+    "files:core:tests/test_af29_durable_artifact_boundary.py",
+    "files:core:tests/test_af29_s2_kg_local_mechanics_boundary.py",
+    "files:core:tests/test_af31_s3_telemetry_effect_boundaries.py",
+    "files:core:tests/test_af31_s4_core_settings_defaults.py",
+    "files:core:tests/test_af33_capstone_conformance.py",
+    "files:core:tests/test_af35_s1_service_facades.py",
+    "files:core:tests/test_af35_s5_documentation_matrix.py",
+    "files:core:tests/test_af35_s5_relational_final_gate.py",
+    "files:core:tests/test_af41_mcp_runner_ownership.py",
+    "files:core:tests/test_agent_instructions_auto_copy.py",
+    "files:core:tests/test_amendment_revision_api.py",
+    "files:core:tests/test_analytics_card_type.py",
+    "files:core:tests/test_analytics_contract_v2.py",
+    "files:core:tests/test_analytics_coverage_boundary.py",
+    "files:core:tests/test_api_contract_doc_drift_guard.py",
+    "files:core:tests/test_architecture_negative_wiring.py",
+    "files:core:tests/test_architecture_propagation_report_and_gate.py",
+    "files:core:tests/test_commit_coordinator.py",
+    "files:core:tests/test_conformance_suite_15.py",
+    "files:core:tests/test_consolidation_enqueuer_race.py",
+    "files:core:tests/test_contextual_code_evidence_guidance.py",
+    "files:core:tests/test_contextual_code_traceability_mcp.py",
+    "files:core:tests/test_degraded_kg_fallback.py",
+    "files:core:tests/test_delivery_protocol_guidance.py",
+    "files:core:tests/test_doc_multivalue_drift_guard.py",
+    "files:core:tests/test_f09_graph_neutral_ports.py",
+    "files:core:tests/test_f14_distribution_dependency_ownership.py",
+    "files:core:tests/test_r01a_cards_crud_uow.py",
+    "files:core:tests/test_r01a_ideations_uow.py",
+    "files:core:tests/test_r01a_refinements_uow.py",
+    "files:core:tests/test_r02_imp2_storage_bypass_gate_and_ledger.py",
+    "files:core:tests/test_r05e_dependency_conformance.py"
+  ],
+  "remaining_preservation_evidence_gaps": 500
+}

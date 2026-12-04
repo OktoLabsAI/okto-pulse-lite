@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="reviewer-only">
+    <testcase classname="tests.test_lite_reviewer_attribution" name="test_existing_self_answering_setting_is_retained_and_admission_is_permitted" />
+    <testcase classname="tests.test_lite_reviewer_attribution" name="test_same_actor_can_validate_with_original_attribution[off-False]" />
+    <testcase classname="tests.test_lite_reviewer_attribution" name="test_same_actor_can_validate_with_original_attribution[warn-True]" />
+    <testcase classname="tests.test_lite_reviewer_attribution" name="test_same_actor_can_validate_with_original_attribution[enforce-True]" />
+    <testcase classname="tests.test_lite_reviewer_attribution" name="test_validation_preserves_rejection_of_an_incompatible_conclusion" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_task_decision_evaluates_creator_assignee_and_executor_conflicts" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_settings_patch_uses_current_creation_default" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_legacy_enforce_does_not_warn_for_an_independent_reviewer" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_off_and_warn_modes_persist_transparent_decision[off-board_settings-False]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_off_and_warn_modes_persist_transparent_decision[warn-board_settings-True]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_legacy_enforce_admits_validation_and_preserves_attribution" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_native_mcp_projects_advisory_conflicts_on_admitted_validation" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_full_task_context_projects_current_default_decision" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_new_boards_and_default_template_versions_use_advisory_default" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_mcp_resources_describe_task_reviewer_separation_contract" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_invalid_reviewer_policy_is_refused_without_relaxation[None]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_invalid_reviewer_policy_is_refused_without_relaxation[invalid]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_invalid_reviewer_policy_is_refused_without_relaxation[ OFF ]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_invalid_reviewer_policy_is_refused_without_relaxation[False]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-record0]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-record1]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-record2]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-record3]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-record4]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-record5]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-record6]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-record7]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-record8]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[off-invalid]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record0]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record1]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record2]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record3]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record4]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record5]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record6]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record7]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record8]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[warn-invalid]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record0]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record1]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record2]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record3]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record4]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record5]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record6]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record7]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record8]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-invalid]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_native_executor_review_refuses_invalid_history_and_preserves_attribution[approve]" />
+    <testcase classname="upstream.core.tests.test_task_reviewer_separation" name="test_native_executor_review_refuses_invalid_history_and_preserves_attribution[reject]" />
+  </testsuite>
+</testsuites>

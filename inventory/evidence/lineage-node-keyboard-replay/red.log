@@ -1,0 +1,78 @@
+
+ RUN  v4.1.4 C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/lineage-node/before/frontend
+
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ❯ src/components/traceability/__tests__/LineageGraphModal.test.tsx (27 tests | 2 failed | 25 skipped) 284ms
+     ↓ assigns explicit right-to-left handles for forward edges and reversed handles only for back edges
+     ↓ loads source paths on demand and continues from a canonical frontier without opening work
+     ↓ shows tasks directly after Specs without a Sprint stage or navigation target
+     ↓ keeps the lineage graph open when Show details opens an entity modal
+     × selects a focused lineage node from a React Flow selection event for Enter 234ms
+     × selects a focused lineage node from a React Flow selection event for   45ms
+     ↓ does not attribute requested-entity counts to another selected node
+     ↓ shows details for a selected Story node
+     ↓ orders the stage bar with Stories before Ideation without horizontal overflow
+     ↓ uses two-thirds horizontal spacing between lineage stages
+     ↓ renders bug regression test links in the lineage graph
+     ↓ overlays all lineage dependencies without replacing origin nodes or edges
+     ↓ deduplicates card variants and renders their real related types
+     ↓ preserves lineage nodes and edges when dependency IDs collide
+     ↓ keeps integer dependency columns from overlapping adjacent SDLC nodes
+     ↓ keeps dependent Specs in their Refinement lanes when derivatives fan out
+     ↓ centers Refinements on multi-Spec branch lanes without overlap
+     ↓ routes a lineage edge through reverse handles when dependency order opposes it
+     ↓ disables edge animation for dense dependency overlays
+     ↓ shows an empty overlay state while preserving the complete lineage
+     ↓ offers dependency view for any entity with a resolved lineage
+     ↓ keeps lineage visible while the dependency overlay is loading
+     ↓ keeps lineage visible and retryable when the dependency overlay fails
+     ↓ never composes a dependency snapshot requested during a lineage refresh
+     ↓ fails closed on a lineage membership drift without hiding the base graph
+     ↓ rejects an old-server lineage payload without replacing the base lineage
+     ↓ exposes modal, toggle, region, and live-state semantics
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/traceability/__tests__/LineageGraphModal.test.tsx > LineageGraphModal > selects a focused lineage node from a React Flow selection event for Enter
+Error: expect(element).toHaveAttribute("data-selected", "true") // element.getAttribute("data-selected") === "true"
+
+Expected the element to have attribute:
+  data-selected="true"
+Received:
+  data-selected="false"
+ ❯ src/components/traceability/__tests__/LineageGraphModal.test.tsx:579:18
+    577|     fireEvent.keyDown(task, { key });
+    578|
+    579|     expect(task).toHaveAttribute('data-selected', 'true');
+       |                  ^
+    580|     expect(task).toHaveFocus();
+    581|     fireEvent.click(screen.getByRole('button', { name: 'Show details' …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/traceability/__tests__/LineageGraphModal.test.tsx > LineageGraphModal > selects a focused lineage node from a React Flow selection event for
+Error: expect(element).toHaveAttribute("data-selected", "true") // element.getAttribute("data-selected") === "true"
+
+Expected the element to have attribute:
+  data-selected="true"
+Received:
+  data-selected="false"
+ ❯ src/components/traceability/__tests__/LineageGraphModal.test.tsx:579:18
+    577|     fireEvent.keyDown(task, { key });
+    578|
+    579|     expect(task).toHaveAttribute('data-selected', 'true');
+       |                  ^
+    580|     expect(task).toHaveFocus();
+    581|     fireEvent.click(screen.getByRole('button', { name: 'Show details' …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 25 skipped (27)
+   Start at  09:54:20
+   Duration  5.37s (transform 1.01s, setup 454ms, import 1.44s, tests 284ms, environment 2.69s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/lineage-node/red.xml

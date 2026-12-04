@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="native-oracle">
+    <testcase classname="tests.test_native_verification_context" name="test_inherited_br_promoted_ir_and_partial_work_remain_distinct[native_schema]">
+      <failure message="Delivery follow_up differs between legacy MCP tool references and the REST method/path projection" />
+    </testcase>
+  </testsuite>
+</testsuites>

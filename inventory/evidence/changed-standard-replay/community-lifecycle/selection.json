@@ -1,0 +1,24 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "selectors": [
+    "tests/test_code_traceability_rest.py",
+    "tests/test_lite_checklist_rejection.py",
+    "tests/test_lite_completion.py",
+    "tests/test_lite_mcp_cards.py",
+    "tests/test_lite_mcp_specs.py",
+    "tests/test_lite_review_policy.py"
+  ],
+  "test_blobs": {
+    "tests/test_code_traceability_rest.py": "bb93402ff69184b07ae8698e7dde4d275e1d973a",
+    "tests/test_lite_checklist_rejection.py": "c581fb58eb634bd26ba5a62a02f639838b5ba657",
+    "tests/test_lite_completion.py": "0db8225ccb657fe36aa332e2c63ef1467db188d7",
+    "tests/test_lite_mcp_cards.py": "410cadb3c9cd6e385c73203af640ee292eec67e9",
+    "tests/test_lite_mcp_specs.py": "c223e7f37393307b68a61618a6ff12b15d6dc21b",
+    "tests/test_lite_review_policy.py": "e9b557698f5e245716ba4bce64c3d7e038af8da6"
+  },
+  "marker_expression": "not e2e and not stress",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]"
+}

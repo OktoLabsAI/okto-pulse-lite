@@ -1,0 +1,421 @@
+{
+  "scope": "Partition unchanged test modules across hosted runner disks while preserving every selected Core case.",
+  "workflow_source_commit": "7695ca54fa76935c1ee43509503c01ffbe2a4ff1",
+  "workflow_git_blob": "ce645fca6474d81ff613ac2495e624f791399c35",
+  "test_trees": {
+    "upstream/core/tests": "7b68e58610892e12ea2cc6f6033bed0ead3cd450",
+    "tests": "f42a6c355aa9ef323e5ee3b85d831e18dc5e4330"
+  },
+  "hosted_core_storage_annotation": {
+    "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46606134135/job/142499410056",
+    "failure": "The runner exhausted its filesystem during the Core suite even with successful temporary fixture retention disabled."
+  },
+  "image_runner": {
+    "previous_combined_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46606134135/job/142499410583",
+    "frontend_suites_passed": 309,
+    "frontend_tests_passed": 3192,
+    "installed_wheel_smoke": "success",
+    "combined_image_failure": "No space left on device installing the wheel inside the Docker image.",
+    "dockerfile_blob": "7e7a3e8decd5b0892fe056ef2daddc48800627d5",
+    "dedicated_result": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434356"
+  },
+  "original_core_cases": 15845,
+  "assigned_core_cases": 15845,
+  "core_duplicate_cases": 0,
+  "original_core_node_ids_sha256": "9e7f8595e56006341acdcc63a6dd81acbfd7c0cfb1b8f985d2ea10c3aadaa24d",
+  "assigned_core_node_ids_sha256": "9e7f8595e56006341acdcc63a6dd81acbfd7c0cfb1b8f985d2ea10c3aadaa24d",
+  "core_shards": [
+    {
+      "shard": 1,
+      "cases": 1853,
+      "modules": 141,
+      "node_ids_sha256": "f50db11bd666531265d113e87ca143b8409167fe58e582facd67cab710ef0a4c"
+    },
+    {
+      "shard": 2,
+      "cases": 2095,
+      "modules": 141,
+      "node_ids_sha256": "5addc91a7670c04174e6d81cc2bee38e46119dcd24a202bc0b935664d9f98c2e"
+    },
+    {
+      "shard": 3,
+      "cases": 2087,
+      "modules": 141,
+      "node_ids_sha256": "213c1d222ebdf45b7d615acd887e2c3c1e395d21603688f78da0cb4e8160a0cb"
+    },
+    {
+      "shard": 4,
+      "cases": 1773,
+      "modules": 141,
+      "node_ids_sha256": "a2f4f471000779c12c827df397f407b4f3d917b9077f66f761f7da4bec3c5ede"
+    },
+    {
+      "shard": 5,
+      "cases": 1946,
+      "modules": 140,
+      "node_ids_sha256": "63801f93af9a2c69cdf96d5a1dd1abc93bebc80c329243f60bf59266582d6e1f"
+    },
+    {
+      "shard": 6,
+      "cases": 2049,
+      "modules": 141,
+      "node_ids_sha256": "c0349a60b0dea3c6339ee82a75ec0a6b6dad9536e51d79f07f9a2fea12f2822a"
+    },
+    {
+      "shard": 7,
+      "cases": 2143,
+      "modules": 139,
+      "node_ids_sha256": "78063bca523d08ca2b815745be9dce7ef7f0a9f5635f6247ca20d40155fccc6b"
+    },
+    {
+      "shard": 8,
+      "cases": 1899,
+      "modules": 140,
+      "node_ids_sha256": "c41870d12dde2241735390271b50636e557600c4721632ed11cd4fe67a75caaa"
+    }
+  ],
+  "isolated_rkg01_cases": 12,
+  "workflow_run_sha256": "81cc6ae86d7d8d186280e63893a11e3cf5be04b150dada05070414c939d82cfe",
+  "python_job_sha256": "e5fbb99e9c446ce5191cd676b51928c84aa29e2ea6db98f1364bedfe1292edd7",
+  "session_batches": {
+    "same_modules_in_order_per_shard": true,
+    "separate_session_directories": true,
+    "temporary_directories_released": true,
+    "continued_after_failed_batch": true,
+    "reported_failed_batch_status": 7,
+    "continued_after_failed_case": true,
+    "refinement_module_is_one_separate_command": true,
+    "readiness_only_runs_on_shard": 1,
+    "propagated_setup_exit": 9,
+    "continued_after_failed_setup": true,
+    "core_sessions_per_shard": [
+      10,
+      9,
+      9,
+      9,
+      20,
+      9,
+      9,
+      9
+    ],
+    "maximum_core_modules_per_session": 16,
+    "python_job_sha256": "e5fbb99e9c446ce5191cd676b51928c84aa29e2ea6db98f1364bedfe1292edd7",
+    "workflow_run_sha256": "81cc6ae86d7d8d186280e63893a11e3cf5be04b150dada05070414c939d82cfe",
+    "previous_disk_exhaustion_jobs": [
+      "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434985",
+      "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434890"
+    ],
+    "provider_gate_control": {
+      "hosted_failure_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46611109069/job/142516434862",
+      "controlled_input": "Synthetic dependency module under a disposable .venv",
+      "clean": "passed",
+      "contaminated": "RecursionError"
+    },
+    "windows_graph_replays": {
+      "kg-closeout-local": 4,
+      "kg-cognitive-source-local": 11,
+      "kg-global-local": 25,
+      "kg-global-prefix-local": 21
+    },
+    "refinement_db_isolation": {
+      "hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522788",
+      "selector": "test_refinement_with_design_finishes_without_spec_candidate_approval",
+      "shared_session_predecessor": "upstream/core/tests/test_r4_imp4_gate_readiness.py",
+      "shared_session_failures": 1,
+      "shared_session_cases": 19,
+      "isolated_session_passes": 12,
+      "module_is_one_separate_command": true,
+      "shared_junit_sha256": "5bcd32cfc662d6354e10bebb101e0b32aa3d4430381f17126d5c84915ede428f",
+      "isolated_junit_sha256": "66a3e30512ae60cb9c8eccf4e92b504b0a80d890f953e46802f3b8e2447563c4"
+    },
+    "readiness_ui_bootstrap": {
+      "previous_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522387",
+      "configured_shard": 1,
+      "npm_version": "11.6.1",
+      "node_major": 24,
+      "browser": "chromium",
+      "frontend_scenarios_passed": 4,
+      "scenario_names": [
+        "test_sc19_atomic_generation_switch_in_ui",
+        "test_sc20_pending_unknown_na_and_scope_isolation_in_ui",
+        "test_sc21_accessible_phase_and_freshness_in_ui",
+        "test_sc23_resumable_backfill_and_compatible_read_modes"
+      ],
+      "local_junit_sha256": "99b1fa490ac12f1c3b4ca569ea9df223d443d5a6b6332bbee29bda62fbdf36c5",
+      "propagated_setup_exit": 9,
+      "continued_after_failed_setup": true,
+      "portable_selector": {
+        "path": "inventory/evidence/current-pinned-file-delta/ci-readiness-portable-selector.json",
+        "sha256": "fc0181d9bc610fd264562633730282cb61c941c1a76ec222bb521ac7cd850bce"
+      }
+    },
+    "readiness_previous_binary": {
+      "scenario": "test_sc24_read_rollback_and_previous_binary_refusal",
+      "local_outcome": "passed",
+      "local_junit_sha256": "2758ef180487732df38ed1c9055fa4796dbc9e1740fad9ef0c12bdc7ffd07232",
+      "retained_community_sha256": "4141bf77c93ce0a2ebc266540eac158d00918f1504c2bc8a07e30eb9649b971b",
+      "published_core_sha256": "5887760f157a8e239432a598e7b6931ac7bcec22835cb5b493fdc3367ac2e8fa",
+      "hosted_operator_artifact_provisioned": false
+    },
+    "previous_full_core_run": {
+      "run": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785",
+      "source_commit": "cdc9e2acac3f339f4e641dc3a3f7a2c7c22c9a00",
+      "outcome_counts": {
+        "PASSED": 15803,
+        "FAILED": 27,
+        "SKIPPED": 15
+      },
+      "shards": [
+        {
+          "name": "Python tests (upstream/core/tests, shard 6/8)",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522210",
+          "conclusion": "failure",
+          "node_ids_recorded": 2049,
+          "log_sha256": "430e1b1aa365d7c61ee0005e06ae266eda0ea76edbbd6dac24f67e90897dde98",
+          "nonpassing_ids": {
+            "upstream/core/tests/test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit": [
+              "FAILED"
+            ]
+          }
+        },
+        {
+          "name": "Python tests (upstream/core/tests, shard 1/8)",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522387",
+          "conclusion": "failure",
+          "node_ids_recorded": 1853,
+          "log_sha256": "af083c8e94efa023160b8527e4e2408843836c16f8e2f4d0637da1814ecf4748",
+          "nonpassing_ids": {
+            "upstream/core/tests/test_kg_cognitive_source_commit.py::test_commit_appends_durable_record_before_success": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_cognitive_source_commit.py::test_commit_uses_ambient_uow_and_batches_on_event_loop": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_cognitive_source_commit.py::test_nc8_reuse_derives_revision_from_post_update_attestation": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_cognitive_source_commit.py::test_store_outage_aborts_commit_fail_closed_then_retry_works": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_cognitive_source_commit.py::test_unexpected_store_failure_keeps_stable_error_and_compensates": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_cognitive_source_commit.py::test_explicit_update_repairs_missing_durable_record": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_cognitive_source_commit.py::test_explicit_supersede_replay_repairs_missing_durable_record": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_cognitive_source_commit.py::test_fresh_identity_replay_repairs_missing_generation_zero_record": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_cognitive_source_commit.py::test_nc8_reuse_repairs_missing_generation_zero_record": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_deterministic_identity.py::test_fresh_create_mints_deterministic_recipe_id": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_deterministic_identity.py::test_title_revision_supersedes_with_deterministic_trail": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_deterministic_identity.py::test_replay_reuses_already_materialized_deterministic_id": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_deterministic_identity.py::test_supersede_mints_generation_plus_one_deterministically": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_deterministic_identity.py::test_supersede_missing_source_stays_blocked": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc19_atomic_generation_switch_in_ui": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc20_pending_unknown_na_and_scope_isolation_in_ui": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc21_accessible_phase_and_freshness_in_ui": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc23_resumable_backfill_and_compatible_read_modes": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal": [
+              "FAILED"
+            ]
+          }
+        },
+        {
+          "name": "Python tests (upstream/core/tests, shard 3/8)",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522468",
+          "conclusion": "success",
+          "node_ids_recorded": 2087,
+          "log_sha256": "4e7d1ef18753ce5a61d801b86d2d1fa8251404b5a763f0a9a487e21eb02b3f64",
+          "nonpassing_ids": {}
+        },
+        {
+          "name": "Python tests (upstream/core/tests, shard 4/8)",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522475",
+          "conclusion": "success",
+          "node_ids_recorded": 1773,
+          "log_sha256": "d1139bac19e3342a728606af6866a2d3b623d2c849b6f4c20a09ae4cee49b30f",
+          "nonpassing_ids": {}
+        },
+        {
+          "name": "Python tests (upstream/core/tests, shard 2/8)",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522484",
+          "conclusion": "success",
+          "node_ids_recorded": 2095,
+          "log_sha256": "1c96484e857c09b4bce93d8d04b0c88a0d74a7402f56b2d5c44d00a15d0560cb",
+          "nonpassing_ids": {}
+        },
+        {
+          "name": "Python tests (upstream/core/tests, shard 8/8)",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522729",
+          "conclusion": "failure",
+          "node_ids_recorded": 1899,
+          "log_sha256": "31ed7db51dbdb08addfd7c90a3ba97ac6b0b924cc0fadd420dd0b1deb247fbe1",
+          "nonpassing_ids": {
+            "upstream/core/tests/test_kg_subtype_write_path.py::test_s3_declared_kind_of_persists": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_subtype_write_path.py::test_s3_absent_kind_of_keeps_current_flow": [
+              "FAILED"
+            ]
+          }
+        },
+        {
+          "name": "Python tests (upstream/core/tests, shard 5/8)",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522788",
+          "conclusion": "failure",
+          "node_ids_recorded": 1946,
+          "log_sha256": "5a33307e50e5089205387a96a896658d8b96afcc441aceb33f09995c07375001",
+          "nonpassing_ids": {
+            "upstream/core/tests/test_kg_nc8_supersede_trail.py::test_s7_title_change_supersedes_with_trail": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_nc8_supersede_trail.py::test_s7_replay_uses_active_successor_without_duplicate_pk": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_nc8_supersede_trail.py::test_s7_same_title_content_change_stays_inplace_update": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_kg_nc8_supersede_trail.py::test_s7_case_and_unicode_variants_do_not_supersede": [
+              "FAILED"
+            ],
+            "upstream/core/tests/test_refinement_cognitive_done_integration.py::test_refinement_with_design_finishes_without_spec_candidate_approval": [
+              "FAILED"
+            ]
+          }
+        },
+        {
+          "name": "Python tests (upstream/core/tests, shard 7/8)",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522922",
+          "conclusion": "success",
+          "node_ids_recorded": 2143,
+          "log_sha256": "94d5a559f2796dd2bababa52f00e345f44791c11d13b8e4b1f4f3eca1ddfbc46",
+          "nonpassing_ids": {}
+        }
+      ]
+    },
+    "core_shard_five_storage": {
+      "diagnostic_source": "0c00c7f1",
+      "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46647013149/job/142640822575",
+      "log_sha256": "519992ba4a811383f47a615c3d433f5dab339c0bc4a5ee6ac28bafa6e6c80c95",
+      "selected_case_ids": 1946,
+      "outcomes": {
+        "PASSED": 1929,
+        "FAILED": 4,
+        "SKIPPED": 13
+      },
+      "remaining_failures": [
+        "upstream/core/tests/test_kg_nc8_supersede_trail.py::test_s7_case_and_unicode_variants_do_not_supersede",
+        "upstream/core/tests/test_kg_nc8_supersede_trail.py::test_s7_replay_uses_active_successor_without_duplicate_pk",
+        "upstream/core/tests/test_kg_nc8_supersede_trail.py::test_s7_same_title_content_change_stays_inplace_update",
+        "upstream/core/tests/test_kg_nc8_supersede_trail.py::test_s7_title_change_supersedes_with_trail"
+      ],
+      "ordered_modules_before_and_after_equal": true,
+      "sessions": 20,
+      "maximum_modules": 8,
+      "maximum_fixture_kib": 4411088,
+      "minimum_available_kib_before_session": 6718496,
+      "disk_exhaustion": false
+    }
+  },
+  "community_shards": {
+    "original_cases": 8001,
+    "assigned_cases": 8001,
+    "original_case_ids_sha256": "8ec62a75b1f3bfa142bc34b3e00587572e9db87357019df78ff9b0012b402b47",
+    "assigned_case_ids_sha256": "8ec62a75b1f3bfa142bc34b3e00587572e9db87357019df78ff9b0012b402b47",
+    "duplicate_cases": 0,
+    "empty_sessions": 0,
+    "shards": [
+      {
+        "shard": 1,
+        "cases": 2058,
+        "sessions": 13,
+        "case_ids_sha256": "1fa2f750fdd957a8ea3041aba4d0b72953f199be6b98bc97b86ad272ba6621a5"
+      },
+      {
+        "shard": 2,
+        "cases": 2068,
+        "sessions": 13,
+        "case_ids_sha256": "4ee9e80d68863f01a989bae032e77ea82394352e26863bdbd6eca85108b8e9db"
+      },
+      {
+        "shard": 3,
+        "cases": 1978,
+        "sessions": 13,
+        "case_ids_sha256": "67575b5842b6699da68d668135f41fe19859d29854c457da45aecc8148e57b84"
+      },
+      {
+        "shard": 4,
+        "cases": 1897,
+        "sessions": 13,
+        "case_ids_sha256": "37af6527762bc2a4a6248e3a3b933425dd0e313913515af60a89925a05e7105a"
+      }
+    ],
+    "original_hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46614915785/job/142529522669",
+    "scope": "Current Windows collection of the unchanged Community suite with the CI marker expression.",
+    "concurrency_group_suffix": "-community-shards-ubuntu24"
+  },
+  "python_runner": {
+    "label": "ubuntu-24.04",
+    "playwright": "1.59.1",
+    "previous_observed_image": "ubuntu-26.04",
+    "previous_readiness_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46633350920/job/142593350947",
+    "previous_readiness_job_log_sha256": "74a07499e74d49cd3fe2d2cf49dbfad8c38080843b3e5870fed1f4c69e2c68a3",
+    "previous_core_outcomes": {
+      "PASSED": 15805,
+      "FAILED": 25,
+      "SKIPPED": 15
+    },
+    "registry_dry_run": {
+      "ubuntu24.04-x64": {
+        "download_urls": 3,
+        "transcript_sha256": "77a954c07d9dbff60113b39e267a578be24cd365fd4f67f946fb69a6f8fbe8e3"
+      },
+      "ubuntu26.04-x64": {
+        "download_urls": 0,
+        "transcript_sha256": "bce8e9d973c36d92b087aa4c08b7f6861ccd8e44a0920ec97cf641881484be2b"
+      }
+    }
+  },
+  "community_prerequisites": {
+    "outbox": {
+      "hosted_missing_checkout": 5,
+      "detached_tagged_core_passed": 5,
+      "monorepo_core_passed": 5,
+      "junit_sha256": "ad5da3a056ca1d21a2e1aac223a55b3f053929f3cc725afb6aa65fa9f6123905",
+      "fixture_source": "The exact Core sources in the CI checkout, selected only when the Outbox test module runs.",
+      "hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46633350920/job/142593350939"
+    },
+    "digest_reconciliation": {
+      "hosted_missing_rtk": 19,
+      "rtk_release": "v0.48.0",
+      "archive_sha256": "e4e650fa1677c0de2f6839a6040d7b17f312d32f163c402b75af70e9e5af1a91",
+      "verified_archive_and_rejected_corrupt_copy": true,
+      "release": "https://github.com/rtk-ai/rtk/releases/tag/v0.48.0",
+      "hosted_job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46633350920/job/142593350908"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "failure": {
+    "simulated_smoke_exit": 23,
+    "step_exit": 23,
+    "summary": "synthetic container smoke"
+  },
+  "success": {
+    "simulated_smoke_exit": 0,
+    "step_exit": 0,
+    "summary": "synthetic container smoke"
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "scope": "The populated Refinement Details, answered Q&A, and Resources Knowledge panels on the installed pinned pair and R5 wheel.",
+  "baseline": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "source": "wheels built from pinned source archives",
+    "core_wheel_sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+    "community_wheel_sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+    "frontend_files_from_git": 79,
+    "frontend_index_sha256": "91036b9a8eb90ea4d25a84909dd9026cad790ede647ecf618f8b87fbe99d2123",
+    "frontend_git_tree": "9a27b6a312f24c0a3ffef46d53f9eeae016478b3",
+    "served_entry": "/assets/index-gtAlzE4A.js",
+    "served_entry_sha256": "e79bd20160ab59ffe62295bf619bc791fd7c93c75a8f3f287bb81a4537358128",
+    "served_index_sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5",
+    "served_index_matches_with_runtime_config": false,
+    "origin": "http://127.0.0.1:60822",
+    "browser_path": "/",
+    "board_id": "5b7160e4-c144-4edd-813c-bbeb61c4e8c8",
+    "refinement_id": "160273d2-5d05-4307-b732-5469ab8b8ef2",
+    "title": "Release notes refinement",
+    "analysis": "Keep the approved summary alongside the release details.",
+    "question": "Which section should open first?",
+    "answer": "Open the summary first.",
+    "resource_title": "Release notes checklist",
+    "resource_text": "Check links before publishing the notes.",
+    "resource_id": "8c68ef3a-bc01-46dc-9511-e32a63b928d6",
+    "fixture_parent_status_directly_seeded": "done",
+    "native_rest_persisted": true
+  },
+  "lite": {
+    "wheel_sha256": "75d281f91f85741c0670ada4655852c3e279ae146752d198d2f3ea0342687cee",
+    "product_commit": "3dfccf45baa83b7f57d0b3850e15beccc2ef8f2a",
+    "source": "installed wheel",
+    "frontend_files_from_git": 80,
+    "frontend_index_sha256": "874258ecdc802da164204ce6d13d9193f3bec4dbcb16f76dda26a933206daa6e",
+    "frontend_git_tree": "376b133e45a840795581377cf220dfe5a1cc25f4",
+    "served_entry": "/assets/index-DF3vOeLB.js",
+    "served_entry_sha256": "18f68aae7ce22998f358596d9436e3cbadc47fcb5844ff79a9e6b2ba44cc2814",
+    "served_index_sha256": "bd4c2d03af3ad3ac0d44434eca0bccfaa8f1c4565e8c18cb9b4bece429aa78f4",
+    "served_index_matches_with_runtime_config": true,
+    "origin": "http://127.0.0.1:57407",
+    "browser_path": "/",
+    "board_id": "899f5e77-667a-46e7-b9ab-042576cf19eb",
+    "refinement_id": "a2cc2873-fca3-4956-a17a-3e2a69783f72",
+    "title": "Release notes refinement",
+    "analysis": "Keep the approved summary alongside the release details.",
+    "question": "Which section should open first?",
+    "answer": "Open the summary first.",
+    "resource_title": "Release notes checklist",
+    "resource_text": "Check links before publishing the notes.",
+    "resource_id": "d9c0eb90-0a02-4fc4-8192-84a53d0f3e69",
+    "fixture_parent_status_directly_seeded": "done",
+    "native_rest_persisted": true
+  },
+  "fixture": "Independent disposable homes. The parent Ideation is seeded to Done in each fixture store. The native REST routes create the Refinement, question and knowledge item. The tagged Board explicitly enables self-answering to admit the same local fixture answer.",
+  "browser": {
+    "cli": "Playwright CLI 0.1.25",
+    "engine": "Playwright Chromium headless shell revision 1254",
+    "theme": "light",
+    "desktop_viewport": [
+      1440,
+      960
+    ],
+    "mobile_viewport": [
+      390,
+      844
+    ]
+  },
+  "screenshots": {
+    "baseline": {
+      "desktop-details": {
+        "path": "output/playwright/r5-refinement-detail/baseline/desktop-details.png",
+        "sha256": "3bebd92177cdcec63d6b18099503ca0b67ed226f90d847863c54f52eb648b1d3",
+        "width": 1440,
+        "height": 960
+      },
+      "desktop-preview": {
+        "path": "output/playwright/r5-refinement-detail/baseline/desktop-preview.png",
+        "sha256": "595ea2e367878e1e026f28186173a4db038b6c4a3c7cbc24965633d1e64c254a",
+        "width": 1440,
+        "height": 960
+      },
+      "desktop-qa": {
+        "path": "output/playwright/r5-refinement-detail/baseline/desktop-qa.png",
+        "sha256": "4e6fb4bb68a9a61eec65e41c5ab67a5f2d96846c4a7f3355b4c7582d0973404a",
+        "width": 1440,
+        "height": 960
+      },
+      "mobile-details": {
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-details.png",
+        "sha256": "1ef4f66cd4846e7d5773ef570b900031ca16002d7536a56e3d66e4629ed9f2ab",
+        "width": 390,
+        "height": 844
+      },
+      "mobile-preview-scrolled": {
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-preview-scrolled.png",
+        "sha256": "c892f0b9db7b2ed00ce0b650e84f59fc6a031ebafe25bdefc609b6753f0283cd",
+        "width": 390,
+        "height": 844
+      },
+      "mobile-preview": {
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-preview.png",
+        "sha256": "81c26b3f49c91f2a5fb278e0741536258461e818569934862b8b4ac4806413dd",
+        "width": 390,
+        "height": 844
+      },
+      "mobile-qa": {
+        "path": "output/playwright/r5-refinement-detail/baseline/mobile-qa.png",
+        "sha256": "5121f91eb9ddbcb9c6fd89bc70c8c6b736f7d5e935147202440f2133ef8a8c88",
+        "width": 390,
+        "height": 844
+      }
+    },
+    "lite": {
+      "desktop-details": {
+        "path": "output/playwright/r5-refinement-detail/lite/desktop-details.png",
+        "sha256": "6af523f36d3e2a18a863935ac4d0a57ab56ca328327bddff3cf8a73660c48d30",
+        "width": 1440,
+        "height": 960
+      },
+      "desktop-preview": {
+        "path": "output/playwright/r5-refinement-detail/lite/desktop-preview.png",
+        "sha256": "50b44ce0cdbd86c5e64db0b57ea9567b7037ef09bc5a7861881abb4a37eae7bc",
+        "width": 1440,
+        "height": 960
+      },
+      "desktop-qa": {
+        "path": "output/playwright/r5-refinement-detail/lite/desktop-qa.png",
+        "sha256": "eb9ee1720b11c7b97ecf41d38c27656ba8b75c2d430df8e79ae6f0a6f11df5e3",
+        "width": 1440,
+        "height": 960
+      },
+      "mobile-details": {
+        "path": "output/playwright/r5-refinement-detail/lite/mobile-details.png",
+        "sha256": "1ef4f66cd4846e7d5773ef570b900031ca16002d7536a56e3d66e4629ed9f2ab",
+        "width": 390,
+        "height": 844
+      },
+      "mobile-preview-scrolled": {
+        "path": "output/playwright/r5-refinement-detail/lite/mobile-preview-scrolled.png",
+        "sha256": "c892f0b9db7b2ed00ce0b650e84f59fc6a031ebafe25bdefc609b6753f0283cd",
+        "width": 390,
+        "height": 844
+      },
+      "mobile-preview": {
+        "path": "output/playwright/r5-refinement-detail/lite/mobile-preview.png",
+        "sha256": "81c26b3f49c91f2a5fb278e0741536258461e818569934862b8b4ac4806413dd",
+        "width": 390,
+        "height": 844
+      },
+      "mobile-qa": {
+        "path": "output/playwright/r5-refinement-detail/lite/mobile-qa.png",
+        "sha256": "5121f91eb9ddbcb9c6fd89bc70c8c6b736f7d5e935147202440f2133ef8a8c88",
+        "width": 390,
+        "height": 844
+      }
+    }
+  },
+  "observations": {
+    "baseline": {
+      "after_browser_rest_readback": {
+        "status": "draft",
+        "refinement_version": 4,
+        "analysis_answer_and_knowledge_match": true
+      },
+      "measurements": {
+        "desktop": {
+          "refinement_tab_order": [
+            "Details",
+            "Research decisions",
+            "Code Evidence",
+            "Resources",
+            "Q&A 1",
+            "References",
+            "Validation",
+            "Versions",
+            "Activity"
+          ],
+          "tablist_box": [
+            336.0,
+            191.0,
+            768.0,
+            58.0
+          ],
+          "details_analysis_box": [
+            361.0,
+            658.0,
+            718.0,
+            24.0
+          ],
+          "saved_answer_box": [
+            387.0,
+            473.0,
+            680.0,
+            20.0
+          ],
+          "expanded_knowledge_text_box": [
+            385.0,
+            640.0,
+            670.0,
+            16.0
+          ]
+        },
+        "mobile": {
+          "refinement_tab_order": [
+            "Details",
+            "Research decisions",
+            "Code Evidence",
+            "Resources",
+            "Q&A 1",
+            "References",
+            "Validation",
+            "Versions",
+            "Activity"
+          ],
+          "tablist_box": [
+            16.0,
+            185.0,
+            358.0,
+            58.0
+          ],
+          "details_analysis_box": [
+            41.0,
+            652.0,
+            308.0,
+            48.0
+          ],
+          "saved_answer_box": [
+            67.0,
+            467.0,
+            270.0,
+            20.0
+          ],
+          "expanded_knowledge_text_box": [
+            65.0,
+            642.0,
+            260.0,
+            16.0
+          ]
+        }
+      },
+      "mobile_keyboard": {
+        "End": "Activity focused while Details remained selected.",
+        "Enter_on_Activity": "Activity selected.",
+        "Home": "Details focused while Activity remained selected.",
+        "Enter_on_Details": "Details selected."
+      },
+      "snapshots": {
+        "desktop-details": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-desktop-details.yml",
+          "sha256": "17e42dd8c60543701e1a7cb68ef9ae6503065fba1869d9c054685deef7e17523"
+        },
+        "desktop-preview": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-desktop-preview.yml",
+          "sha256": "3cd306cbf79a4e18a58bd1c7e86a80b6fd9ed1d59c7668af02931fab523b761b"
+        },
+        "desktop-qa": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-desktop-qa.yml",
+          "sha256": "d5d851812df18b5b7fb483fe2f7afd3152c72bb1e7c408a3066eed06a68a1193"
+        },
+        "mobile-details": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-mobile-details.yml",
+          "sha256": "fd6ad47f3158598f8fe171efaa97374ebf6124af688555d5d75d16fb97e7a860"
+        },
+        "mobile-preview-scrolled": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-mobile-preview-scrolled.yml",
+          "sha256": "2c777268a90520f4eadd979c8f7eea4fc273d10f7c9a53a60afaa6c9c900773b"
+        },
+        "mobile-preview": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-mobile-preview.yml",
+          "sha256": "b1b201de9c6dea22dfa83e7afe8152852126030a7b0e0d9eceb348e75f971bfa"
+        },
+        "mobile-qa": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-mobile-qa.yml",
+          "sha256": "bfa49a2867b6aaa6f165b700b7abac48c9a45b319ad61a68a5026940feed913e"
+        },
+        "mobile-tab-end": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-mobile-tab-end.yml",
+          "sha256": "680e4fb75ded2577770a10bf372008ce92935e857144ecb2cf1ace5c60ea56a3"
+        },
+        "mobile-tab-activity": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-mobile-tab-activity.yml",
+          "sha256": "439360e85d0d7a8457c74226405df8905cae72c0341984c20ae441cd2d528a37"
+        },
+        "mobile-tab-home": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-mobile-tab-home.yml",
+          "sha256": "438889b6bcdc20f0c9cca976cf249b035e03e5ddaba8152349b89aeabafea98f"
+        },
+        "mobile-tab-details-return": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/baseline-mobile-tab-details-return.yml",
+          "sha256": "c8da84497a4bc5be310c545d691263e0047a78a5f0d6982ede1bc31bca34cdc9"
+        }
+      }
+    },
+    "lite": {
+      "after_browser_rest_readback": {
+        "status": "draft",
+        "refinement_version": 4,
+        "analysis_answer_and_knowledge_match": true
+      },
+      "measurements": {
+        "desktop": {
+          "refinement_tab_order": [
+            "Details",
+            "Research decisions",
+            "Code Evidence",
+            "Resources",
+            "Q&A 1",
+            "References",
+            "Validation",
+            "Versions",
+            "Activity"
+          ],
+          "tablist_box": [
+            336.0,
+            191.0,
+            768.0,
+            58.0
+          ],
+          "details_analysis_box": [
+            361.0,
+            658.0,
+            718.0,
+            24.0
+          ],
+          "saved_answer_box": [
+            387.0,
+            473.0,
+            680.0,
+            20.0
+          ],
+          "expanded_knowledge_text_box": [
+            385.0,
+            640.0,
+            670.0,
+            16.0
+          ]
+        },
+        "mobile": {
+          "refinement_tab_order": [
+            "Details",
+            "Research decisions",
+            "Code Evidence",
+            "Resources",
+            "Q&A 1",
+            "References",
+            "Validation",
+            "Versions",
+            "Activity"
+          ],
+          "tablist_box": [
+            16.0,
+            185.0,
+            358.0,
+            58.0
+          ],
+          "details_analysis_box": [
+            41.0,
+            652.0,
+            308.0,
+            48.0
+          ],
+          "saved_answer_box": [
+            67.0,
+            467.0,
+            270.0,
+            20.0
+          ],
+          "expanded_knowledge_text_box": [
+            65.0,
+            642.0,
+            260.0,
+            16.0
+          ]
+        }
+      },
+      "mobile_keyboard": {
+        "End": "Activity focused while Details remained selected.",
+        "Enter_on_Activity": "Activity selected.",
+        "Home": "Details focused while Activity remained selected.",
+        "Enter_on_Details": "Details selected."
+      },
+      "snapshots": {
+        "desktop-details": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-desktop-details.yml",
+          "sha256": "f7018c6977020f0f784548739ce9c0118f79732f5244691f18de16ca9ae54b88"
+        },
+        "desktop-preview": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-desktop-preview.yml",
+          "sha256": "38fd4c3920e55b0c19199b7aae4e497c94b35beb60a5f0b3235cd47999d9e9b2"
+        },
+        "desktop-qa": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-desktop-qa.yml",
+          "sha256": "48db2e1629ccacc9dfb59d3f726ba607ba2e297591f6bd8928c2a2e805e68b14"
+        },
+        "mobile-details": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-mobile-details.yml",
+          "sha256": "f44aae88712b317208339a6c41d0bcb7aa3a9c1df7b54b514f52320a3b880726"
+        },
+        "mobile-preview-scrolled": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-mobile-preview-scrolled.yml",
+          "sha256": "90fcdfb18f5d2e8e101b3342c3978e8ddf32cf3ff1a775da37d7687488741b3e"
+        },
+        "mobile-preview": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-mobile-preview.yml",
+          "sha256": "04ad239cf3ec5af233abc185e80bebf8a0cc15a790802e95f200fae8a37c8059"
+        },
+        "mobile-qa": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-mobile-qa.yml",
+          "sha256": "508ecbb3f7934ac466cb64d59bcfdeeff95157cbeefe834e6eceeb95e235c994"
+        },
+        "mobile-tab-end": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-mobile-tab-end.yml",
+          "sha256": "6a159ded1a4e7ad1bb9e3b3d765e184130114c0b4541436f47e6008492f59ef7"
+        },
+        "mobile-tab-activity": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-mobile-tab-activity.yml",
+          "sha256": "70457766e32159c03cfe73a93a38632e391f34e3f7894dbe144c3683554c18d8"
+        },
+        "mobile-tab-home": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-mobile-tab-home.yml",
+          "sha256": "596e136b5e1e24da21df486c0ed37ce3a8d351099ec43a856fe28ad311f33d65"
+        },
+        "mobile-tab-details-return": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-detail-pair/lite-mobile-tab-details-return.yml",
+          "sha256": "af8c90693bd915665f2ceb83ab345631797963543f9512915add572aa696b384"
+        }
+      }
+    }
+  },
+  "comparison": {
+    "pairs": [
+      {
+        "image": "desktop-details.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 12,
+        "pixels_total": 1382400,
+        "fraction_changed": 8.680555555555556e-06,
+        "changed_bounds": [
+          272,
+          223,
+          286,
+          227
+        ]
+      },
+      {
+        "image": "desktop-preview.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 1069,
+        "pixels_total": 1382400,
+        "fraction_changed": 0.000773292824074074,
+        "changed_bounds": [
+          272,
+          223,
+          654,
+          578
+        ],
+        "changed_knowledge_id_bounds": [
+          468,
+          571,
+          654,
+          578
+        ]
+      },
+      {
+        "image": "desktop-qa.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 12,
+        "pixels_total": 1382400,
+        "fraction_changed": 8.680555555555556e-06,
+        "changed_bounds": [
+          272,
+          223,
+          286,
+          227
+        ]
+      },
+      {
+        "image": "mobile-details.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "changed_bounds": null
+      },
+      {
+        "image": "mobile-preview-scrolled.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "changed_bounds": null
+      },
+      {
+        "image": "mobile-preview.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "changed_bounds": null
+      },
+      {
+        "image": "mobile-qa.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "changed_bounds": null
+      }
+    ],
+    "unpaired_baseline": [],
+    "scope": "Raw screenshot differences, including data, transient notices and rendering variation."
+  },
+  "limitations": "The Knowledge body needs scrolling to enter the 390 px viewport. The additional mobile pair records that scroll. The audit covers these Refinement panels and the verified keyboard route."
+}

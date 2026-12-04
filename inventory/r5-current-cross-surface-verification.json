@@ -1,0 +1,158 @@
+{
+  "scope": "Current wheel and pinned frontend absence review",
+  "acceptance": {
+    "A04": "PARTIAL",
+    "A61": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "candidate_commit": "f6d0dea252f64a3afe5a5a0ec9b579145794a813",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "path": "D:/tmp/r5-gate-explanations-e7a6/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "2af7e30710ad5de02beb6078eab5c575a35375f28f7c5fa559a348772130fa76",
+    "verified_installed_members": 1486
+  },
+  "ui": {
+    "frontend_git_tree": "7538b05564fd0cb1d7ec24abbd5079f7426ae267",
+    "same_source_tree_as_prior_file_audit": true,
+    "frontend_paths": {
+      "baseline": 736,
+      "modified": 68,
+      "added": 6,
+      "removed": 0
+    },
+    "kept_declarations_verified_in_changed_typescript_modules": 850,
+    "absences_reviewed": 22,
+    "absences_by_authority": {
+      "A1-13": 16,
+      "M13": 1,
+      "M14/R04": 1,
+      "K01/A62": 4
+    },
+    "review": "inventory/r5-ui-declaration-absences.json",
+    "same_class_strings_at_relocated_tab_style_paths": {
+      "PRIMARY_SELECTED": "TAB_STYLES.primary.selected",
+      "PRIMARY_IDLE": "TAB_STYLES.primary.idle",
+      "SECONDARY_SELECTED": "TAB_STYLES.secondary.selected",
+      "SECONDARY_IDLE": "TAB_STYLES.secondary.idle"
+    },
+    "negative_controls": {
+      "collateral_absence_under_modify": {
+        "result": "rejected",
+        "diagnostic": "#GuidelineRevisionEditor:GuidelineRevisionEditor"
+      },
+      "stale_review": {
+        "result": "rejected",
+        "diagnostic": "#PRIMARY_SELECTED::54"
+      }
+    },
+    "vitest": {
+      "totals": {
+        "tests": 82,
+        "failures": 0,
+        "errors": 0
+      },
+      "files": {
+        "src/components/layout/AgentsModal.reveal-once.test.tsx": 9,
+        "src/components/layout/Header.board-settings.test.tsx": 46,
+        "src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": 7,
+        "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": 7,
+        "src/components/help/__tests__/HelpPanel.lite.test.tsx": 2,
+        "src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": 4,
+        "src/components/shared/__tests__/AccessibleTabs.test.tsx": 7
+      },
+      "junit": {
+        "path": "D:/tmp/r5-ui-contract-audit-f6d0/retained-ui.junit.xml",
+        "sha256": "7537143d41258acbaabc70444850e890942d78862684c556ad0b723ac02a029b"
+      }
+    }
+  },
+  "rest": {
+    "baseline_registrations": 425,
+    "framework_registrations": 8,
+    "installed_registrations": 464,
+    "registered_operation_removals": [],
+    "authorized_operation_additions": 39,
+    "classified_operation_changes": 18,
+    "changed_existing_schemas": 17,
+    "canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "semantic_waiver_request_matches_pinned_tag": true,
+    "registry_and_contract_artifact": {
+      "path": "D:/tmp/r5-ui-contract-audit-f6d0/current-rest.json",
+      "sha256": "b91e0468ab7219fd0b676b48d41039ba69abd6ef2a1e69b8906c838531463445"
+    }
+  },
+  "mcp": {
+    "native_tool_names_checked_against_tag": 290,
+    "public_tools_observed_after_restore": 19,
+    "public_resources_observed_after_restore": 8,
+    "published_tool_schemas_matched": 38,
+    "restored_project_read_authenticated": true,
+    "registry_and_crosswalk_artifact": {
+      "path": "D:/tmp/r5-ui-contract-audit-f6d0/current-mcp.json",
+      "sha256": "6b34933dc189ffb3981714712345ee14e25d2ac72e684b96cd96e51decce2864"
+    }
+  },
+  "storage": {
+    "source_commit": "f6d0dea252f64a3afe5a5a0ec9b579145794a813",
+    "wheel_sha256": "2af7e30710ad5de02beb6078eab5c575a35375f28f7c5fa559a348772130fa76",
+    "authoritative_schema_objects": {
+      "baseline": 1043,
+      "current": 1058,
+      "added": 15,
+      "removed_or_changed": 0
+    },
+    "source_database_unchanged": true,
+    "source_schema": {
+      "version": 411,
+      "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+      "database_sha256": "3e51d15e6d56f6eaf4ed828bf10302bf1ef11ee497c6b2bef4538b7739c3f378"
+    },
+    "restored_schema": {
+      "version": 411,
+      "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+      "database_sha256": "6fd421d486e6535c8a2add2651d26ffc36c87aab6dde103cce8d5b6f5cb8397e"
+    },
+    "sqlite_tables_compared": 172,
+    "nonempty_tables": 33,
+    "sqlite_rows_compared": 166,
+    "exact_snapshot_files_restored": 3324,
+    "manifest_sha256": "96240ce63c1ca6cc51e250fbb9601517cf67a5b891c326d2361e3dd0bbbe6154",
+    "original_user_stores_used": false,
+    "verification_artifact": {
+      "path": "D:/tmp/r5-ui-contract-audit-f6d0/current-storage.json",
+      "sha256": "d7386c3415c740096728148cc0ef0dfe27ee4095d8be994e0bcc17e81d4534a9"
+    },
+    "restored_runtime": {
+      "wheel_sha256": "2af7e30710ad5de02beb6078eab5c575a35375f28f7c5fa559a348772130fa76",
+      "openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+      "ready": true,
+      "packaged_frontend_loaded": true,
+      "board_count": 4,
+      "restored_decisions": {
+        "Coverage policy edited": [
+          "ready",
+          "blocking",
+          "passed"
+        ],
+        "Coverage policy control": [
+          "blocked",
+          "blocking",
+          "failed"
+        ]
+      },
+      "public_tools": 19,
+      "public_resources": 8,
+      "authenticated_project_read": true,
+      "artifact": {
+        "path": "D:/tmp/r5-ui-contract-audit-f6d0/restored-runtime.json",
+        "sha256": "fb85af9b186b5d7255c54aa67a06190d0866ef79a4ff6bd27abddaddee9090a1"
+      }
+    }
+  },
+  "remaining_scope": "A04, A61 and A92 require functional qualification across the remaining original UI, REST and MCP surfaces. A68 tracks the full set of preservation tests and logs."
+}

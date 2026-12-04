@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="policy-validation-authority-isolated">
+    <testcase classname="upstream.core.tests.test_spec_validation_composition" name="test_replay_requires_current_read_authority" />
+    <testcase classname="upstream.core.tests.test_spec_validation_composition" name="test_replay_after_reopening_returns_original_without_promoting" />
+  </testsuite>
+</testsuites>

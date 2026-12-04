@@ -1,0 +1,343 @@
+{
+  "scope": "Native numeric Task Validation settings for a normal Task. Board Config edits, readback, REST validation, publication of Lite scope results and completion use the installed local package.",
+  "acceptance": [
+    "A16",
+    "A17",
+    "A82",
+    "A83",
+    "A92"
+  ],
+  "wheel": {
+    "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+    "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
+  },
+  "board_policy": {
+    "initial": {
+      "min_confidence": 70,
+      "min_completeness": 80,
+      "max_drift": 50
+    },
+    "edited_from_board_config": {
+      "min_confidence": 89,
+      "min_completeness": 91,
+      "max_drift": 19
+    },
+    "reopened": {
+      "min_confidence": 89,
+      "min_completeness": 91,
+      "max_drift": 19
+    },
+    "same_disposable_board": true,
+    "distinct_server_processes": true,
+    "different_board_at_equal_bounds": {
+      "min_confidence": 88,
+      "min_completeness": 90,
+      "max_drift": 20
+    },
+    "require_task_validation": true,
+    "evidence": [
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/edit-actions.log",
+        "sha256": "2e453d713a7118b41106ce2dc9ec14cb9e4bf4559c946bd99803b1ff251a4e5e"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/edit-readback.json",
+        "sha256": "fc863b912c8205b9a0debc813a2c9f84591ca0e76948a63446cfabf7c485b903"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/edited-live-ui.yml",
+        "sha256": "de793a210788ee57c28ad0d2ff189921c99ce264441e36e6c2e357427ba87d5a"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/capture-config.yml",
+        "sha256": "96cf3f51cb4fcc149f26b86c66d38b2076bec237dbac1f37b296648cd16f0f4f"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/before-restart.json",
+        "sha256": "30c11a0769d5373236812760ef10dca7d51389fc91102a2c2761963af0effde8"
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-task-validation-thresholds/edited.png",
+        "sha256": "00ac36a98799e997967c45418d2fb4b949f85fe9ec6e9c7ce90120a70e4c6df4"
+      },
+      {
+        "path": "output/playwright/r5-task-validation-thresholds/reopened-clean.png",
+        "sha256": "ef4d056ae960ed118a57e4f1a2bb3810851a9b774f853c66ce90801a6089a618"
+      }
+    ]
+  },
+  "applied_native_policy": {
+    "scores": {
+      "confidence": 88,
+      "estimated_completeness": 90,
+      "estimated_drift": 20
+    },
+    "same_inputs_at_two_boards": true,
+    "strict": {
+      "threshold_violations": [
+        "confidence 88 < min 89",
+        "completeness 90 < min 91",
+        "drift 20 > max 19"
+      ],
+      "resolved_thresholds": {
+        "required": true,
+        "min_confidence": 89,
+        "min_completeness": 91,
+        "max_drift": 19,
+        "resolved_from": "board",
+        "resolved_sources": {
+          "required": "board",
+          "min_confidence": "board",
+          "min_completeness": "board",
+          "max_drift": "board"
+        }
+      },
+      "validation_outcome": "failed",
+      "completion_outcome": "rejected",
+      "card_status": "rejected"
+    },
+    "inclusive": {
+      "threshold_violations": [],
+      "resolved_thresholds": {
+        "required": true,
+        "min_confidence": 88,
+        "min_completeness": 90,
+        "max_drift": 20,
+        "resolved_from": "board",
+        "resolved_sources": {
+          "required": "board",
+          "min_confidence": "board",
+          "min_completeness": "board",
+          "max_drift": "board"
+        }
+      },
+      "validation_outcome": "success",
+      "completion_outcome": "completed",
+      "card_status": "done"
+    },
+    "history": "For each Task the dedicated GET history returned the same decision and threshold snapshot as POST. A separate GET of each Card returned the corresponding persisted status.",
+    "separate_gates": [
+      "In the initial control the matching score passed the thresholds but failed Delivery and Resource completion gates.",
+      "The qualified Tasks each used one authored criterion and one authored scenario, reported through pulse_report_progress. pulse_next returned 1 of 1 for both metrics and no pending work.",
+      "An operator recorded Architecture and Mockup as not applicable for each qualified fixture through the native Resource Gate API."
+    ],
+    "evidence": [
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/strict-result.json",
+        "sha256": "e2d791a16970190f37466a8a6793214b6e083873e9c831e7ce5506209a5df9dd"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/inclusive-result.json",
+        "sha256": "1577821c6395a4671c91e2d46003ffd4fc059cbb3ceca3e3c414ee148bf01e4a"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/qualified-decisions.json",
+        "sha256": "65c5c3e003b650860c2cdbb0a5a890b50073b9e9dd2dcd9caaf7265defb13e45"
+      }
+    ],
+    "successful_run_log": {
+      "path": "D:/tmp/r5q/task-threshold-closure.log",
+      "sha256": "d0e0775a01485b9e3438fd24251d702a90d908ac58c799d0bd01da378eda22f4"
+    }
+  },
+  "scope_limits": [
+    "Both parent Specs were prepared in progress in a disposable database to isolate Task policy. Cards, criterion and scenario authoring, progress, resource applicability and validation went through the running package.",
+    "The fresh Board's unrelated unconfigured Spec Checklist binding returned HTTP 422. Aggregate A16 remains partial."
+  ],
+  "current_spec_and_board_policy_replay": {
+    "scope": "Live REST updates of a Board and one Spec, and agreement of the exact native Task Validation policy on Card REST and authenticated Lite MCP context reads. Both Specs are on the same disposable Board.",
+    "source_commit": "5014ce117da780a7a8cf200dd6886fb2fa132a07",
+    "tagged_resolver_and_current_blob": "7f91a7c6d3722c9a469841ae3efb9280f37d09b7",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+    },
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/installed.json",
+      "sha256": "5a0bdf54c1c7aa5e8632c317bc2a71fb0b8fa9cbc9de93334d9ed50ea86c3220"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/installed.log",
+      "sha256": "9e5d9872f198c4763b538bd90582c40300305f1f7a0c40f6fdb92c11067bcdcc"
+    },
+    "server_logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/installed-home/serve-1.log",
+        "sha256": "cbb167a38496d4a8e28909a61bc7ed34d37730dbcdccac023c78b4d8e6f71d35"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/installed-home/serve-2.log",
+        "sha256": "b44283a35d927b88986ad584b4a3e1f232e1152372233db03db395d112fce9c8"
+      }
+    ],
+    "server_processes": [
+      36408,
+      15572
+    ],
+    "runner": {
+      "path": "scripts/verify_lite_task_validation_policy.py",
+      "sha256": "6259a4f3558922ef1074115b532682dcf4c8bc725c82e3fc26896810be3cf4cb"
+    },
+    "matched_readbacks": 15,
+    "supporting_tests": {
+      "core": {
+        "passed": 15,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/core.xml",
+          "sha256": "8e033b4259a826448c6a0711aa694e03a8997f2c5b4cf3e897a9107d9158d54d"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/core.log",
+          "sha256": "292d733f426b521ed19d38cb9959627412ec575dbd8659f7119286fc72c0f709"
+        }
+      },
+      "community": {
+        "passed": 6,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/community.xml",
+          "sha256": "97e957c611d57b57a68119b12f1ac0dc0524d3ac50f32143a1d602190b9d318e"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/community.log",
+          "sha256": "d5d8523bb2e7c98431603fef9c8304504e2739869fed4a82657b2421b47e6276"
+        }
+      },
+      "frontend": {
+        "passed": 152,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/frontend.xml",
+          "sha256": "8f3491fe8f60724db48cc72300dc81c2519c3a4f68c5743e1a1aebf38005809a"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/frontend.log",
+          "sha256": "8a1315fdfe64331a024c0d75c71b8670a6d7c739086804cab61179ef21e86a80"
+        }
+      }
+    },
+    "effective_completion_gate": {
+      "scope": "Native Task start and completion on linked Cards. The original test fixture was opened read-only and copied. Only the parent Spec state was prepared as in-progress on the clone; all subsequent actions used REST.",
+      "runner": {
+        "path": "scripts/verify_lite_task_validation_completion.py",
+        "sha256": "9ea82440541cb52997e67f5da6d02ae08c9b0e1a009a984076b3ce395c221635"
+      },
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/linked-completion-v3.json",
+        "sha256": "075c95b522f1b6e31c6f5a1cd43f81c17403427a3eb6c9af04f8c20078a734a2"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/linked-completion-v3.log",
+        "sha256": "f76e280fcad8693bfaf61286fc37e653690639d75c7280de03522b9f79aa275a"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/linked-completion-v3-home/serve-1.log",
+        "sha256": "fd57d1f594dad3cb55a12e033c6fb2e6bebcd066f6d928db3d4f8f99fc4ca6d0"
+      },
+      "disposable_source_unchanged": true,
+      "source_sha256": "86a6ee518760613fc08d88a42e718cb94986cc312dc6de1eb5c1f09107e0adcd",
+      "required": {
+        "status": 409,
+        "blocking_kind": "card_without_scenarios"
+      },
+      "disabled": {
+        "status": 200,
+        "persisted_card_status": "done"
+      },
+      "required_restored": {
+        "status": 409,
+        "blocking_kind": "card_without_scenarios"
+      }
+    }
+  },
+  "global_default_template_replay": {
+    "scope": "Two Global Default versions, two Board snapshots, effective Task policy from Board and Spec overrides, and actual completion after restart. All settings and Task transitions used native REST. Task policy was also read through authenticated MCP. The three parent Specs were prepared as in progress using the disposable SQLite store created for this run.",
+    "wheel_source_commit": "1694654615395a0a5d93e77465cffd24cb45af2d",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be"
+    },
+    "installed_members_verified": 1489,
+    "summary": {
+      "template_versions": 2,
+      "board_snapshots": 2,
+      "task_policies": 3,
+      "completed": 2,
+      "blocked": 1,
+      "restarts": 1
+    },
+    "runner": {
+      "path": "scripts/verify_lite_task_validation_default_templates.py",
+      "sha256": "7246195e09553ab1eab2d5261d34c432ddb3703cc85ecd0f3138df9ee5978326"
+    },
+    "capture": {
+      "path": "inventory/evidence/task-validation-templates-replay/observed.json",
+      "sha256": "52ccf4ee22d12c5ecd95d61f55d513bf1c2e7f766ab842bd21edf7ac0df2ab98"
+    },
+    "log": {
+      "path": "inventory/evidence/task-validation-templates-replay/runner.stdout",
+      "sha256": "60cb223f178c182954696ceb5dfb76656d52369f58e0a53c00b9337769275a1a"
+    },
+    "terminal": {
+      "path": "inventory/evidence/task-validation-templates-replay/runner.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "server_logs": [
+      {
+        "path": "inventory/evidence/task-validation-templates-replay/serve-1.stdout",
+        "sha256": "99bc5e8e1e7abe79be175fc68af17d4b2750755b2e3a94597dc6a47af095cb23"
+      },
+      {
+        "path": "inventory/evidence/task-validation-templates-replay/serve-2.stdout",
+        "sha256": "9f4eca0bf82f542ba33aedcf3b61a3f543fa6a1f2d460903c328e001f7e418fb"
+      }
+    ],
+    "archive_path": "dist/historical/7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "independent_numeric_limits_replay": {
+    "scope": "Save one stricter bound on each of three Boards and keep one inclusive control. Apply the native validation after restart. Restore equality, restart again, and verify the historical snapshots and new tasks.",
+    "fixture": "Seven disposable Cards entered Validation in offline fixtures. The replay corrected the setup session and recorded native policy heads.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runners": {
+      "board_setup": {
+        "path": "inventory/evidence/task-thresholds-independent-restart/task-thresholds.py",
+        "sha256": "397208740d36189decbaffbcf782ebbd4758e10c6af29df08b79e47010afd714"
+      },
+      "replay": {
+        "path": "inventory/evidence/task-thresholds-independent-restart/resume-thresholds.py",
+        "sha256": "37d0ffbcc77b80aac845371e8a983e301eed983e773f70c8dc8970617dd0954c"
+      }
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/tagged.json.gz",
+          "sha256": "2e71e81756eb468458d804bfc79fcac6dea88f37c3d8265d848b2ba29760d478"
+        },
+        "terminal": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/tagged.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/tagged-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/lite.json.gz",
+          "sha256": "074f452f899c3302c1598430e314d6f38b7dbc116b6a6749a995c8da75ac3592"
+        },
+        "terminal": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/lite.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/task-thresholds-independent-restart/lite-installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  }
+}

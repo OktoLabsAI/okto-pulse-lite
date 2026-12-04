@@ -1,0 +1,955 @@
+{
+  "scope": "Isolated full replay of the 21 graph case IDs that failed in the hosted Core suites. The diagnostic records the real Graph Health responses and the failing read causes without checkpointing the test fixtures.",
+  "candidate": "63e2b1aa07801f68a8116296acd113f919660d0a",
+  "diagnostic_commit": "65ce9f2c7c7bcb4fa1246a996c6fbded9714827b",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46651411137/job/142656300106",
+  "selector_source": "https://github.com/OktoLabsAI/okto-pulse-lite/blob/65ce9f2c7c7bcb4fa1246a996c6fbded9714827b/scripts/run_r5_hosted_graph_diagnostic.sh",
+  "probe_source": "https://github.com/OktoLabsAI/okto-pulse-lite/blob/65ce9f2c7c7bcb4fa1246a996c6fbded9714827b/scripts/ci_r5_graph_diagnostic.py",
+  "job_log_sha256": "7e6d0ef5a030f2d63e79ce66cac95d4d431fbff10ff542ac0ea90fa37f9499a2",
+  "result": {
+    "cases_per_edition": 21,
+    "failed_per_edition": 21,
+    "matching_reported_details_in_both": 18,
+    "differing_detail_fields": {
+      "classification_reasons": 3
+    },
+    "observations_per_edition": {
+      "lite-isolated": 105,
+      "tagged-isolated": 105
+    }
+  },
+  "cases": [
+    {
+      "case": "test_kg_closeout_ownership_regression.py::test_allowed_cognitive_candidates_still_commit",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 213,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 213
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 213,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 213
+        }
+      ]
+    },
+    {
+      "case": "test_kg_cognitive_source_commit.py::test_commit_appends_durable_record_before_success",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_cognitive_source_commit.py::test_commit_uses_ambient_uow_and_batches_on_event_loop",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ],
+      "tagged_deltas": {
+        "classification_reasons": [
+          "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,stale_canonical_parity"
+        ]
+      }
+    },
+    {
+      "case": "test_kg_cognitive_source_commit.py::test_explicit_supersede_replay_repairs_missing_durable_record",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_cognitive_source_commit.py::test_explicit_update_repairs_missing_durable_record",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_cognitive_source_commit.py::test_fresh_identity_replay_repairs_missing_generation_zero_record",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 212,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 212
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 212,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 212
+        }
+      ]
+    },
+    {
+      "case": "test_kg_cognitive_source_commit.py::test_nc8_reuse_derives_revision_from_post_update_attestation",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_cognitive_source_commit.py::test_nc8_reuse_repairs_missing_generation_zero_record",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 212,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 212
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 212,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 212
+        }
+      ]
+    },
+    {
+      "case": "test_kg_cognitive_source_commit.py::test_store_outage_aborts_commit_fail_closed_then_retry_works",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_cognitive_source_commit.py::test_unexpected_store_failure_keeps_stable_error_and_compensates",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ],
+      "tagged_deltas": {
+        "classification_reasons": [
+          "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+        ]
+      }
+    },
+    {
+      "case": "test_kg_deterministic_identity.py::test_fresh_create_mints_deterministic_recipe_id",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_deterministic_identity.py::test_replay_reuses_already_materialized_deterministic_id",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 212,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 212
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 212,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 212
+        }
+      ]
+    },
+    {
+      "case": "test_kg_deterministic_identity.py::test_supersede_mints_generation_plus_one_deterministically",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_deterministic_identity.py::test_supersede_missing_source_stays_blocked",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_deterministic_identity.py::test_title_revision_supersedes_with_deterministic_trail",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_nc8_supersede_trail.py::test_s7_case_and_unicode_variants_do_not_supersede",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_nc8_supersede_trail.py::test_s7_replay_uses_active_successor_without_duplicate_pk",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_nc8_supersede_trail.py::test_s7_same_title_content_change_stays_inplace_update",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ],
+      "tagged_deltas": {
+        "classification_reasons": [
+          "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,stale_canonical_parity"
+        ]
+      }
+    },
+    {
+      "case": "test_kg_nc8_supersede_trail.py::test_s7_title_change_supersedes_with_trail",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_subtype_write_path.py::test_s3_absent_kind_of_keeps_current_flow",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    },
+    {
+      "case": "test_kg_subtype_write_path.py::test_s3_declared_kind_of_persists",
+      "pytest": "FAILED",
+      "graph_states": [
+        "recovery_needed"
+      ],
+      "classification_reasons": [
+        "graph:wal_or_commit_errors.present;discovery:metric.unavailable;materialization_evidence_provider_unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,stale_canonical_parity"
+      ],
+      "native_error_fields": [
+        "read_only_consistency"
+      ],
+      "telemetry": [
+        {
+          "wal_errors": 1,
+          "commit_errors": 0
+        }
+      ],
+      "read_failures": [
+        {
+          "operation": "kg.health.graph_query_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        },
+        {
+          "operation": "kg.health.graph_schema_lookup_failed",
+          "adapter_error": "GraphError",
+          "pool_error": "GrafxDatabasePoolError",
+          "pool_reason": "pool_open_failed",
+          "native_error": "GrafxUnsupportedOperation",
+          "field": "read_only_consistency",
+          "last_committed_lsn": 205,
+          "checkpoint_lsn": 0,
+          "wal_committed_lsn": 205
+        }
+      ]
+    }
+  ],
+  "checkpoint_control": {
+    "scope": "Same selected IDs on the same hosted runner. The test probe checkpoints the resolved graph only under the session temporary root before its first health call per board.",
+    "job": "https://github.com/OktoLabsAI/okto-pulse-lite/actions/runs/46653785973/job/142664659436",
+    "probe_commit": "a0f30f070f73e828e97ec1fdd5f5316f2b1dcabf",
+    "probe_source": "https://github.com/OktoLabsAI/okto-pulse-lite/blob/a0f30f070f73e828e97ec1fdd5f5316f2b1dcabf/scripts/ci_r5_graph_diagnostic.py",
+    "job_log_sha256": "256361ba2ec113570531b934b2b352dcc892d39e891238be04cfae9faea294dc",
+    "checkpointed_cases_per_edition": 21,
+    "passing_cases_per_edition": 21,
+    "graph_state_for_every_case": "at_risk",
+    "read_only_consistency_failures": 0,
+    "product_sources_changed": false
+  }
+}

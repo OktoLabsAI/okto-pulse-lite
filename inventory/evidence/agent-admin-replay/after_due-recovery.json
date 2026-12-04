@@ -1,0 +1,14 @@
+{
+  "after_manual_init_before_serve": {
+    "pending_erasure_jobs": 1,
+    "deleted_board_rows": 0,
+    "surviving_board_rows": 1
+  },
+  "after_restart": {
+    "pending_erasure_jobs": 0,
+    "deleted_board_rows": 0,
+    "surviving_board_rows": 1
+  },
+  "surviving_agent_and_share_verified": true,
+  "global_binding_present": true
+}

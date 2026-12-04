@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="frontend-panels-unit">
+    <testcase classname="tests/unit/frontendCredentialSurfaceGate.test.ts" name="frontend credential surface gate &gt; allows exact reveal-once, documentation and Mermaid literals" />
+    <testcase classname="tests/unit/frontendCredentialSurfaceGate.test.ts" name="frontend credential surface gate &gt; flags a secret sentinel outside the reveal-once allowlist" />
+    <testcase classname="tests/unit/frontendCredentialSurfaceGate.test.ts" name="frontend credential surface gate &gt; scans the generated Mermaid bundle for standalone credentials" />
+  </testsuite>
+</testsuites>

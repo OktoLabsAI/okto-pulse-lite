@@ -1,0 +1,193 @@
+{
+  "acceptance": [
+    "A44",
+    "A46",
+    "A47",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M14",
+    "R04",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "ba564c7e3fad55235c21a8328c374c40276d0f4734a1148351cfd2a403b351b3",
+    "wheel_sha256": "a15ffd288d676fbb227117050d2009535ac10b1dbaf12f3537d83c0843ff8c12",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "2f40425ed6487d07c2f7c0071f421d6dd2f6dbd11a1ce511ab351da8243d3f8a",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/deps.py",
+    "pulse_lite/api/me.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "public_mcp_contract_schemas_unchanged": 38,
+  "operation_mappings": {
+    "okto_pulse_get_activity_log": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/boards/{board_id}/activity"
+        }
+      ],
+      "input_bindings": {
+        "action": "query.action",
+        "board_id": "path.board_id",
+        "card_id": "query.card_id",
+        "cursor": "query.cursor",
+        "envelope": "query.envelope",
+        "include_details": "query.include_details",
+        "limit": "query.limit",
+        "offset": "query.offset"
+      },
+      "result_mapping": {
+        "data": "Raw list by default; {items, next_cursor} when query.envelope is true"
+      }
+    },
+    "okto_pulse_get_my_profile": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/me/agent-profile"
+        }
+      ],
+      "input_bindings": {},
+      "result_mapping": {
+        "data": "REST response body with identity, profile, active state and timestamps",
+        "permissions_and_role_summary": "Legacy role metadata retired under M14/R04."
+      }
+    },
+    "okto_pulse_get_unseen_summary": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/boards/{board_id}/me/mentions/summary"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id"
+      },
+      "result_mapping": {
+        "data": "REST response body"
+      }
+    },
+    "okto_pulse_list_my_mentions": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/boards/{board_id}/me/mentions"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "include_seen": "query.include_seen"
+      },
+      "result_mapping": {
+        "data": "REST response body"
+      }
+    },
+    "okto_pulse_mark_as_seen": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/boards/{board_id}/me/mentions/seen"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "item_ids": "body.item_ids"
+      },
+      "result_mapping": {
+        "data": "REST response body"
+      }
+    },
+    "okto_pulse_update_my_profile": {
+      "operations": [
+        {
+          "method": "PATCH",
+          "path": "/api/v1/me/agent-profile"
+        }
+      ],
+      "input_bindings": {
+        "description": "body.description",
+        "objective": "body.objective"
+      },
+      "result_mapping": {
+        "success": "body.success",
+        "profile": "body.profile"
+      }
+    }
+  },
+  "input_bindings_verified": 15,
+  "pending_full_crosswalk": {
+    "before": 40,
+    "after": 34
+  },
+  "preceding_wheel_regression": {
+    "self_profile_get": 404,
+    "junit_sha256": "b621195962125587b4872a01962a358ed69888f1957d932a3ed104cd742e21d4"
+  },
+  "source_tests": {
+    "agent_self_profile_and_mentions": {
+      "passed": 2,
+      "junit_sha256": "d4e35d5e7bdc8f0888200fc239088700bcc126ee705e54df1587e2a5c3c15b9a"
+    },
+    "native_activity_and_card_scope": {
+      "passed": 20,
+      "junit_sha256": "f513f655f2bfb5d219f6902d4138f53d4ddfa7f9e710fd82bf3fe23fe8283471"
+    }
+  },
+  "installed_tests": {
+    "agent_self_profile_and_mentions": {
+      "passed": 2,
+      "junit_sha256": "c9c9560dfd580a8bb77fb696e821173c483538966c1ec01ad4a895732e898ee8"
+    },
+    "native_activity_card_scope_and_operator_administration": {
+      "passed": 21,
+      "junit_sha256": "0c5e9ccd1fe22e12a39355416cf1da4dcae89a96784e64417d021452df7837a3"
+    },
+    "core_fixture_origin_guard": "Retained conftest with its origin assertion pointed to the candidate wheel site-packages.",
+    "scratch_sqlite": true
+  },
+  "profile_behavior": {
+    "active_local_key_selects_identity_without_board_assignment": true,
+    "read_matches_native_profile_fields_and_timestamps": true,
+    "null_or_omitted_keeps_previous_value": true,
+    "empty_string_clears_field": true,
+    "separate_concurrent_patches_persist_both_fields": true,
+    "other_agent_unchanged": true,
+    "invalid_missing_and_inactive_credentials": 401,
+    "caller_supplied_identity_permission_or_active_fields": 422,
+    "stored_role_metadata_preserved": true,
+    "role_metadata_in_self_profile": "Retired by M14/R04."
+  },
+  "preceding_openapi_comparison": {
+    "before_sha256": "83b3cbc85e3042f09ffc69a1a650226370b18387803abafeb43fd4ec8580acda",
+    "after_sha256": "12cf399b137b6a49fccbd40e6cf40411df4ef66355ff9e9bb6b91bb61fe4a03a",
+    "added_operations": [
+      "GET /api/v1/me/agent-profile",
+      "PATCH /api/v1/me/agent-profile"
+    ],
+    "added_component_schemas": [
+      "AgentProfileFields",
+      "AgentSelfProfileResponse",
+      "AgentSelfProfileUpdate",
+      "AgentSelfProfileUpdateResponse"
+    ],
+    "all_preexisting_paths_components_and_security_unchanged": true,
+    "before_paths": 373,
+    "before_component_schemas": 807
+  }
+}

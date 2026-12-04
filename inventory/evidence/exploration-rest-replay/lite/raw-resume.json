@@ -1,0 +1,507 @@
+{
+  "lineage.read": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 200,
+    "body": {
+      "view": "lineage",
+      "subject_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+      "authority": "informational",
+      "data_source": "relational",
+      "scope": {
+        "max_depth": 3,
+        "path_selection": "one_shortest_path_per_target",
+        "interpretation": "workflow_origins_dependencies_and_amendments_not_execution_or_delivery"
+      },
+      "projection_freshness": {
+        "state": "unknown",
+        "graph_generation": null,
+        "source_checkpoint": "efb9590882f4fc8eab30c26968d5ac18db8bbbfa2ca33c5c4770d36a66993f31",
+        "projection_checkpoint": null,
+        "checked_at": "2026-11-30T05:42:45.333657+00:00"
+      },
+      "completeness": {
+        "complete_for_scope": true,
+        "truncated": false,
+        "limitations": [
+          "workflow_source_lineage_only",
+          "graph_projection_not_read"
+        ]
+      },
+      "counts": {
+        "source_nodes": 3,
+        "source_relations": 3,
+        "reached_targets": 2
+      },
+      "frontier_refs": [],
+      "items": [
+        {
+          "subject_ref": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "entity_type": "spec",
+          "title": "Cedar source",
+          "status": "draft",
+          "depth": 1,
+          "path": [
+            {
+              "source_ref": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+              "target_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+              "relation": "precedes",
+              "provenance_ref": "dependency:05b9084b-bdab-4b74-95b0-8687a134afc3",
+              "direction": "incoming"
+            }
+          ]
+        },
+        {
+          "subject_ref": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "entity_type": "spec",
+          "title": "Cedar intermediate",
+          "status": "draft",
+          "depth": 1,
+          "path": [
+            {
+              "source_ref": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+              "target_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+              "relation": "precedes",
+              "provenance_ref": "dependency:e6107f79-3732-4d5a-baa9-13852acd2123",
+              "direction": "incoming"
+            }
+          ]
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "lineage.first": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 200,
+    "body": {
+      "view": "lineage",
+      "subject_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+      "authority": "informational",
+      "data_source": "relational",
+      "scope": {
+        "max_depth": 3,
+        "path_selection": "one_shortest_path_per_target",
+        "interpretation": "workflow_origins_dependencies_and_amendments_not_execution_or_delivery"
+      },
+      "projection_freshness": {
+        "state": "unknown",
+        "graph_generation": null,
+        "source_checkpoint": "efb9590882f4fc8eab30c26968d5ac18db8bbbfa2ca33c5c4770d36a66993f31",
+        "projection_checkpoint": null,
+        "checked_at": "2026-11-30T05:42:45.384556+00:00"
+      },
+      "completeness": {
+        "complete_for_scope": true,
+        "truncated": false,
+        "limitations": [
+          "workflow_source_lineage_only",
+          "graph_projection_not_read"
+        ]
+      },
+      "counts": {
+        "source_nodes": 3,
+        "source_relations": 3,
+        "reached_targets": 2
+      },
+      "frontier_refs": [],
+      "items": [
+        {
+          "subject_ref": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "entity_type": "spec",
+          "title": "Cedar source",
+          "status": "draft",
+          "depth": 1,
+          "path": [
+            {
+              "source_ref": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+              "target_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+              "relation": "precedes",
+              "provenance_ref": "dependency:05b9084b-bdab-4b74-95b0-8687a134afc3",
+              "direction": "incoming"
+            }
+          ]
+        }
+      ],
+      "next_cursor": "lineage-v1:a99f9b5b29ed4d9af206f08932d1c0f068be5c8329b9149b845f0b952ba78724:1"
+    }
+  },
+  "lineage.next": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 200,
+    "body": {
+      "view": "lineage",
+      "subject_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+      "authority": "informational",
+      "data_source": "relational",
+      "scope": {
+        "max_depth": 3,
+        "path_selection": "one_shortest_path_per_target",
+        "interpretation": "workflow_origins_dependencies_and_amendments_not_execution_or_delivery"
+      },
+      "projection_freshness": {
+        "state": "unknown",
+        "graph_generation": null,
+        "source_checkpoint": "efb9590882f4fc8eab30c26968d5ac18db8bbbfa2ca33c5c4770d36a66993f31",
+        "projection_checkpoint": null,
+        "checked_at": "2026-11-30T05:42:45.444884+00:00"
+      },
+      "completeness": {
+        "complete_for_scope": true,
+        "truncated": false,
+        "limitations": [
+          "workflow_source_lineage_only",
+          "graph_projection_not_read"
+        ]
+      },
+      "counts": {
+        "source_nodes": 3,
+        "source_relations": 3,
+        "reached_targets": 2
+      },
+      "frontier_refs": [],
+      "items": [
+        {
+          "subject_ref": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "entity_type": "spec",
+          "title": "Cedar intermediate",
+          "status": "draft",
+          "depth": 1,
+          "path": [
+            {
+              "source_ref": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+              "target_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+              "relation": "precedes",
+              "provenance_ref": "dependency:e6107f79-3732-4d5a-baa9-13852acd2123",
+              "direction": "incoming"
+            }
+          ]
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "lineage.invalid_cursor": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 400,
+    "body": {
+      "detail": {
+        "code": "lineage_cursor_invalid",
+        "message": "Invalid lineage cursor"
+      }
+    }
+  },
+  "lineage.foreign": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 404,
+    "body": {
+      "detail": {
+        "code": "lineage_subject_not_found",
+        "message": "Lineage query unavailable"
+      }
+    }
+  },
+  "lineage.graph.lineage": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage-graph",
+    "status": 200,
+    "body": {
+      "view": "lineage",
+      "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+      "selected": {
+        "entity_type": "spec",
+        "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+      },
+      "root_entity": {
+        "type": "spec",
+        "id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+        "title": "Cedar destination",
+        "status": "draft"
+      },
+      "resolution_path": [
+        {
+          "type": "spec",
+          "id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "entity_type": "spec",
+          "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "title": "Cedar destination",
+          "label": "Cedar destination",
+          "status": "draft",
+          "stage": 2,
+          "summary": {
+            "total": 0,
+            "normal": 0,
+            "test": 0,
+            "bug": 0,
+            "done": 0
+          },
+          "resource_counts": {
+            "unique_effective_count": 0,
+            "unique_root_version_count": 0,
+            "raw_attachment_count": 0,
+            "workspace_item_count": 0
+          }
+        }
+      ],
+      "edges": [],
+      "summary": {
+        "stories": 0,
+        "ideations": 0,
+        "refinements": 0,
+        "specs": 1,
+        "orphan_specs": 1,
+        "cards": 0,
+        "specs_blocked_by_dependencies": 1,
+        "spec_dependency_blockers": 2,
+        "nodes": 1,
+        "edges": 0,
+        "artifacts": 0
+      },
+      "warnings": [
+        "Selected entity is rooted at a standalone spec because no ideation lineage exists."
+      ],
+      "resource_counts": {
+        "unique_effective_count": 0,
+        "unique_root_version_count": 0,
+        "raw_attachment_count": 0,
+        "workspace_item_count": 0
+      }
+    }
+  },
+  "lineage.graph.dependencies": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage-graph",
+    "status": 200,
+    "body": {
+      "view": "dependency",
+      "dependency_scope": "lineage",
+      "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+      "selected": {
+        "entity_type": "spec",
+        "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+      },
+      "root_entity": {
+        "type": "spec",
+        "id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+        "title": "Cedar destination",
+        "status": "draft"
+      },
+      "resolution_path": [
+        {
+          "type": "spec",
+          "id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+        }
+      ],
+      "lineage_node_ids": [
+        "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7"
+      ],
+      "lineage_entities": [
+        {
+          "entity_type": "spec",
+          "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "entity_type": "spec",
+          "entity_id": "010410b4-4ecf-467c-bc64-7f80711256b5",
+          "title": "Cedar source",
+          "label": "Cedar source",
+          "status": "draft",
+          "stage": 0,
+          "summary": {
+            "archived": false,
+            "edition": 1,
+            "version": 1
+          }
+        },
+        {
+          "id": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "entity_type": "spec",
+          "entity_id": "103d14d5-05d7-4ff5-b376-062160efba84",
+          "title": "Cedar intermediate",
+          "label": "Cedar intermediate",
+          "status": "draft",
+          "stage": 1,
+          "summary": {
+            "archived": false,
+            "edition": 1,
+            "version": 2
+          }
+        },
+        {
+          "id": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "entity_type": "spec",
+          "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "title": "Cedar destination",
+          "label": "Cedar destination",
+          "status": "draft",
+          "stage": 2,
+          "summary": {
+            "archived": false,
+            "edition": 1,
+            "version": 3
+          },
+          "resource_counts": {
+            "unique_effective_count": 0,
+            "unique_root_version_count": 0,
+            "raw_attachment_count": 0,
+            "workspace_item_count": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "spec-dependency:ddeab462-11ad-4f80-9699-63d712e734c6",
+          "source": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "target": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "relationship": "precedes",
+          "dependency_id": "ddeab462-11ad-4f80-9699-63d712e734c6"
+        },
+        {
+          "id": "spec-dependency:05b9084b-bdab-4b74-95b0-8687a134afc3",
+          "source": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "target": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "relationship": "precedes",
+          "dependency_id": "05b9084b-bdab-4b74-95b0-8687a134afc3"
+        },
+        {
+          "id": "spec-dependency:e6107f79-3732-4d5a-baa9-13852acd2123",
+          "source": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "target": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "relationship": "precedes",
+          "dependency_id": "e6107f79-3732-4d5a-baa9-13852acd2123"
+        }
+      ],
+      "summary": {
+        "specs": 3,
+        "cards": 0,
+        "nodes": 3,
+        "edges": 3,
+        "lineage_nodes": 1,
+        "artifacts": 0
+      },
+      "warnings": [
+        "Selected entity is rooted at a standalone spec because no ideation lineage exists."
+      ],
+      "resource_counts": {
+        "unique_effective_count": 0,
+        "unique_root_version_count": 0,
+        "raw_attachment_count": 0,
+        "workspace_item_count": 0
+      }
+    }
+  },
+  "lineage.graph.foreign": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage-graph",
+    "status": 404,
+    "body": {
+      "detail": {
+        "code": "entity_not_found",
+        "message": "Selected spec was not found"
+      }
+    }
+  },
+  "exploration.ready": {
+    "method": "GET",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/search/readiness/{node_type}",
+    "status": 200,
+    "body": {
+      "supported": true,
+      "ready": false,
+      "node_type": "Decision",
+      "modes": [
+        "text",
+        "hybrid"
+      ]
+    }
+  },
+  "exploration.invalid_type": {
+    "method": "GET",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/search/readiness/{node_type}",
+    "status": 500,
+    "body": {
+      "type": "/errors/graph_error",
+      "title": "graph_error",
+      "status": 500,
+      "detail": "readiness failed in Okto Grafx (ValueError).",
+      "instance": ""
+    }
+  },
+  "exploration.search.missing_index": {
+    "method": "POST",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/search",
+    "status": 503,
+    "body": {
+      "type": "/errors/graph_capability_unavailable",
+      "title": "graph_capability_unavailable",
+      "status": 503,
+      "detail": "Ranked graph search is unavailable without a compatible index.",
+      "instance": ""
+    }
+  },
+  "exploration.history.initial": {
+    "method": "GET",
+    "route": "/api/v1/kg/boards/{board_id}/exploration/history/commits",
+    "status": 200,
+    "body": {
+      "entries": [
+        {
+          "commit": "8b81a061b7c146a5a40b811572a0db8d:00000000000000ea",
+          "kind": "data",
+          "observed_at": "2026-11-30T05:42:20.213785+00:00",
+          "ordered_at": "2026-11-30T05:42:20.213785+00:00",
+          "clock_adjusted": false,
+          "metadata": {
+            "actor": null,
+            "origin": "okto-pulse.community",
+            "reason": "graph_transaction",
+            "correlation_id": "abd7ede2-de80-53c9-8701-50bc173e4172",
+            "attributes": {
+              "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47"
+            }
+          }
+        },
+        {
+          "commit": "8b81a061b7c146a5a40b811572a0db8d:00000000000000ef",
+          "kind": "maintenance",
+          "observed_at": "2026-11-30T05:42:39.793606+00:00",
+          "ordered_at": "2026-11-30T05:42:39.793606+00:00",
+          "clock_adjusted": false,
+          "metadata": null
+        },
+        {
+          "commit": "8b81a061b7c146a5a40b811572a0db8d:0000000000000116",
+          "kind": "data",
+          "observed_at": "2026-11-30T05:42:39.834729+00:00",
+          "ordered_at": "2026-11-30T05:42:39.834729+00:00",
+          "clock_adjusted": false,
+          "metadata": {
+            "actor": null,
+            "origin": "okto-pulse.community",
+            "reason": "graph_transaction",
+            "correlation_id": "9f8d6d93-05ae-5c58-ac15-5a3b666bda15",
+            "attributes": {
+              "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47"
+            }
+          }
+        }
+      ],
+      "snapshot": "8b81a061b7c146a5a40b811572a0db8d:0000000000000116",
+      "tracked_after": "8b81a061b7c146a5a40b811572a0db8d:00000000000000d6",
+      "has_more": false,
+      "next_after": null
+    }
+  }
+}

@@ -1,0 +1,3432 @@
+{
+  "scope": "Exact tagged Python locations for normalized gate references and typed settings. The lexical scan covers the BoardSettings and CodeTraceabilitySettings property names in pinned Python source and tests. Nested Analytics and Flow Health fields have exact typed declarations.",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "normalized_contracts": {
+    "gate_contract:spec_validation": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:34",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "GATE_SPEC_VALIDATION",
+          "declaration_line": 34,
+          "declaration_end": 34,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:12279",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService._resolve_spec_validation_config",
+          "declaration_line": 12279,
+          "declaration_end": 12295,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._resolve_spec_validation_config"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:12297",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService.submit_spec_validation",
+          "declaration_line": 12297,
+          "declaration_end": 12858,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.submit_spec_validation"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:128",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "spec_validation_gate_error",
+          "declaration_line": 128,
+          "declaration_end": 158,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_validation_gate_error"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_r4_imp1_gate_contracts.py:187",
+          "git_blob": "1e27822bc836f30b58981d3d5753f1d88d3b821c",
+          "declaration": "test_move_spec_validated_raises_gatecontracterror_at_service",
+          "declaration_line": 187,
+          "declaration_end": 196,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_spec_validated_raises_gatecontracterror_at_service"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_checklist": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:35",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "GATE_SPEC_CHECKLIST",
+          "declaration_line": 35,
+          "declaration_end": 35,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:11398",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService._enforce_spec_checklist_gate",
+          "declaration_line": 11398,
+          "declaration_end": 11458,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_checklist_gate"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/checklist.py:848",
+          "git_blob": "42cdfba25b9e022b9e14968bf419c0467de70675",
+          "declaration": "ChecklistService.evaluate_spec_gate",
+          "declaration_line": 848,
+          "declaration_end": 882,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/checklist.py#ChecklistService.evaluate_spec_gate"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:207",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "spec_checklist_snapshot_missing_error",
+          "declaration_line": 207,
+          "declaration_end": 228,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_checklist.py:661",
+          "git_blob": "3adae4a60fef0538c5eb6fbea8c2ba8656a2d61f",
+          "declaration": "test_gate_modes_are_explicit_and_native_failure_blocks",
+          "declaration_line": 661,
+          "declaration_end": 695,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_checklist.py#test_gate_modes_are_explicit_and_native_failure_blocks"
+          ]
+        },
+        {
+          "reference": "core:tests/test_checklist.py:699",
+          "git_blob": "3adae4a60fef0538c5eb6fbea8c2ba8656a2d61f",
+          "declaration": "test_allowed_transition_preview_uses_the_same_blocking_predicate",
+          "declaration_line": 699,
+          "declaration_end": 744,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_checklist.py#test_allowed_transition_preview_uses_the_same_blocking_predicate"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_qualitative_evaluation": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:36",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "GATE_SPEC_QUALITATIVE_EVALUATION",
+          "declaration_line": 36,
+          "declaration_end": 36,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:11705",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService.spec_decomposition_verdict",
+          "declaration_line": 11705,
+          "declaration_end": 11719,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:11701",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService._enforce_spec_evaluation_gate",
+          "declaration_line": 11701,
+          "declaration_end": 11702,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_evaluation_gate"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py:814",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1",
+          "declaration": "ListAllowedTransitionsUseCase._spec_blocked_reason",
+          "declaration_line": 814,
+          "declaration_end": 912,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_evaluation_currentness.py:16",
+          "git_blob": "cf3a953a28e1bcf803fc69958461f107bacbcef1",
+          "declaration": "test_decomposition_uses_only_current_approvals_and_preserves_native_average",
+          "declaration_line": 16,
+          "declaration_end": 31,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_decomposition_uses_only_current_approvals_and_preserves_native_average"
+          ]
+        },
+        {
+          "reference": "core:tests/test_spec_evaluation_currentness.py:34",
+          "git_blob": "cf3a953a28e1bcf803fc69958461f107bacbcef1",
+          "declaration": "test_current_rejection_is_not_superseded_by_later_approval",
+          "declaration_line": 34,
+          "declaration_end": 40,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_current_rejection_is_not_superseded_by_later_approval"
+          ]
+        }
+      ]
+    },
+    "gate_contract:test_card_completion": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:37",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "GATE_TEST_CARD_COMPLETION",
+          "declaration_line": 37,
+          "declaration_end": 37,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:6336",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.move_card",
+          "declaration_line": 6336,
+          "declaration_end": 7467,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:441",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "operational_flow_for_test_card",
+          "declaration_line": 441,
+          "declaration_end": 581,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:323",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "incomplete_test_card_completion_error",
+          "declaration_line": 323,
+          "declaration_end": 401,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_r4_imp1_gate_contracts.py:235",
+          "git_blob": "1e27822bc836f30b58981d3d5753f1d88d3b821c",
+          "declaration": "test_move_card_done_test_card_with_draft_scenario_blocks_with_contract",
+          "declaration_line": 235,
+          "declaration_end": 275,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_card_done_test_card_with_draft_scenario_blocks_with_contract"
+          ]
+        }
+      ]
+    },
+    "gate_contract:resource_gate": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:38",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "GATE_RESOURCE",
+          "declaration_line": 38,
+          "declaration_end": 38,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:871",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService.validate_or_raise_entity_completion",
+          "declaration_line": 871,
+          "declaration_end": 952,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:954",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService.validate_or_raise_spec_architecture_validation_resource",
+          "declaration_line": 954,
+          "declaration_end": 997,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_architecture_validation_resource"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:1143",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService.validate_or_raise_spec_resource_task_coverage",
+          "declaration_line": 1143,
+          "declaration_end": 1199,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_resource_task_coverage"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_resource_gate_service.py:1298",
+          "git_blob": "2d29b168bcafc39e29b525138209934c768b31db",
+          "declaration": "test_resource_gate_blocks_done_transition_until_resources_provided_or_na",
+          "declaration_line": 1298,
+          "declaration_end": 1341,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_blocks_done_transition_until_resources_provided_or_na"
+          ]
+        },
+        {
+          "reference": "core:tests/test_resource_gate_service.py:970",
+          "git_blob": "2d29b168bcafc39e29b525138209934c768b31db",
+          "declaration": "test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks",
+          "declaration_line": 970,
+          "declaration_end": 1105,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks"
+          ]
+        }
+      ]
+    },
+    "gate_contract:cognitive_readiness": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:39",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "GATE_COGNITIVE_READINESS",
+          "declaration_line": 39,
+          "declaration_end": 39,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:1257",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "_board_cognitive_readiness_policy",
+          "declaration_line": 1257,
+          "declaration_end": 1269,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#_board_cognitive_readiness_policy"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:1272",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "_cognitive_readiness_blocking_active",
+          "declaration_line": 1272,
+          "declaration_end": 1287,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#_cognitive_readiness_blocking_active"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:1899",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "_evaluate_entity_cognitive_done_or_raise",
+          "declaration_line": 1899,
+          "declaration_end": 1938,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/infra/config.py:47",
+          "git_blob": "6d4ec4003ebdd03f5e4f634c674467a521fce503",
+          "declaration": "CoreSettings",
+          "declaration_line": 47,
+          "declaration_end": 127,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_projection_independent_cognitive_readiness.py:35",
+          "git_blob": "c306a96acde8fdd0c6cc1116d0e447069d2751c6",
+          "declaration": "test_cognitive_verdict_survives_coexisting_projection_debt",
+          "declaration_line": 35,
+          "declaration_end": 49,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_cognitive_verdict_survives_coexisting_projection_debt"
+          ]
+        },
+        {
+          "reference": "core:tests/test_projection_independent_cognitive_readiness.py:52",
+          "git_blob": "c306a96acde8fdd0c6cc1116d0e447069d2751c6",
+          "declaration": "test_task_advisory_does_not_hide_a_real_expired_obligation",
+          "declaration_line": 52,
+          "declaration_end": 63,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_task_advisory_does_not_hide_a_real_expired_obligation"
+          ]
+        }
+      ]
+    },
+    "gate_contract:state_transition": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:40",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "GATE_STATE_TRANSITION",
+          "declaration_line": 40,
+          "declaration_end": 40,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:598",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "transition_contracts",
+          "declaration_line": 598,
+          "declaration_end": 609,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:683",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "is_transition_allowed",
+          "declaration_line": 683,
+          "declaration_end": 697,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py:443",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1",
+          "declaration": "ListAllowedTransitionsUseCase.execute",
+          "declaration_line": 443,
+          "declaration_end": 543,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_af23_allowed_transitions.py:110",
+          "git_blob": "c58af18621071a7770f25736d810d19d9201c3e0",
+          "declaration": "test_read_model_projects_the_same_runtime_transition_authority",
+          "declaration_line": 110,
+          "declaration_end": 116,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_af23_allowed_transitions.py#test_read_model_projects_the_same_runtime_transition_authority"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_dependencies": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:41",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "GATE_SPEC_DEPENDENCIES",
+          "declaration_line": 41,
+          "declaration_end": 41,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/domain/spec_dependency.py:299",
+          "git_blob": "f2efc1da652a815810b9dcae39ee841f8045d1f8",
+          "declaration": "spec_dependency_is_satisfied",
+          "declaration_line": 299,
+          "declaration_end": 307,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/spec_dependency.py:525",
+          "git_blob": "6a748bcc035ab8477a443c13ead82d98e978d664",
+          "declaration": "SpecDependencyService.require_ready_for_execution",
+          "declaration_line": 525,
+          "declaration_end": 627,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:615",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "spec_gate_readiness",
+          "declaration_line": 615,
+          "declaration_end": 785,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_gate_readiness"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_dependencies_core.py:1457",
+          "git_blob": "a18bf05233595e7d0339b971e5c8d9c950e15780",
+          "declaration": "test_done_is_the_only_satisfying_target_and_cycle_check_is_directed",
+          "declaration_line": 1457,
+          "declaration_end": 1478,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_dependencies_core.py#test_done_is_the_only_satisfying_target_and_cycle_check_is_directed"
+          ]
+        },
+        {
+          "reference": "core:tests/test_spec_dependencies_core.py:1528",
+          "git_blob": "a18bf05233595e7d0339b971e5c8d9c950e15780",
+          "declaration": "test_spec_gate_readiness_surfaces_precedence_as_active_gate",
+          "declaration_line": 1528,
+          "declaration_end": 1551,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_dependencies_core.py#test_spec_gate_readiness_surfaces_precedence_as_active_gate"
+          ]
+        }
+      ]
+    },
+    "gate_contract:human_control_required": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:899",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "GATE_HUMAN_CONTROL_REQUIRED",
+          "declaration_line": 899,
+          "declaration_end": 899,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/gate_contracts.py:902",
+          "git_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+          "declaration": "human_control_required_envelope",
+          "declaration_line": 902,
+          "declaration_end": 928,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:14852",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "IdeationService.set_ambiguity_gate_skip",
+          "declaration_line": 14852,
+          "declaration_end": 14917,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#IdeationService.set_ambiguity_gate_skip"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:16271",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "RefinementService.set_ambiguity_gate_skip",
+          "declaration_line": 16271,
+          "declaration_end": 16352,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#RefinementService.set_ambiguity_gate_skip"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_r5_imp3_human_skip_controls_audit.py:281",
+          "git_blob": "02c188794cda545c910bc614c7efcd379085c819",
+          "declaration": "test_mcp_skip_surfaces_still_refuse_after_imp1",
+          "declaration_line": 281,
+          "declaration_end": 305,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_mcp_skip_surfaces_still_refuse_after_imp1"
+          ]
+        },
+        {
+          "reference": "core:tests/test_r5_imp3_human_skip_controls_audit.py:78",
+          "git_blob": "02c188794cda545c910bc614c7efcd379085c819",
+          "declaration": "test_ambiguity_human_apply_and_remove_are_audited",
+          "declaration_line": 78,
+          "declaration_end": 130,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_ambiguity_human_apply_and_remove_are_audited"
+          ]
+        }
+      ]
+    },
+    "gate_contract:bug_regression": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/card_transition.py:261",
+          "git_blob": "5c4615bebc60d8fd6f1758e9bd21bc4ed48e5cc2",
+          "declaration": "bug_regression_gate_applies",
+          "declaration_line": 261,
+          "declaration_end": 277,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/domain/card_transition.py#bug_regression_gate_applies"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/domain/card_transition.py:248",
+          "git_blob": "5c4615bebc60d8fd6f1758e9bd21bc4ed48e5cc2",
+          "declaration": "bug_regression_evidence_block",
+          "declaration_line": 248,
+          "declaration_end": 258,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:1044",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_bug_execution_preview_applies_deep_regression_gate",
+          "declaration_line": 1035,
+          "declaration_end": 1087,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_applies_deep_regression_gate"
+          ]
+        },
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:999",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_bug_execution_preview_blocks_missing_linked_test_task_id",
+          "declaration_line": 988,
+          "declaration_end": 1031,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_blocks_missing_linked_test_task_id"
+          ]
+        },
+        {
+          "reference": "core:tests/test_f05_card_transition_policy.py:129",
+          "git_blob": "3f66c59f279808e92108d6b0b34fe8bb99174cce",
+          "declaration": "test_f05_bug_gate_respects_board_severity_threshold",
+          "declaration_line": 124,
+          "declaration_end": 132,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_bug_gate_respects_board_severity_threshold"
+          ]
+        },
+        {
+          "reference": "core:tests/test_gate_remediation_provenance.py:158",
+          "git_blob": "dcdee6ee09e1cedb61d42e2e2d7a953a85b24767",
+          "declaration": "test_missing_regression_task_with_zero_eligibility_routes_path_b",
+          "declaration_line": 144,
+          "declaration_end": 221,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_with_zero_eligibility_routes_path_b"
+          ]
+        },
+        {
+          "reference": "core:tests/test_gate_remediation_provenance.py:79",
+          "git_blob": "dcdee6ee09e1cedb61d42e2e2d7a953a85b24767",
+          "declaration": "test_missing_regression_task_projects_real_positive_eligibility_count",
+          "declaration_line": 64,
+          "declaration_end": 140,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_projects_real_positive_eligibility_count"
+          ]
+        },
+        {
+          "reference": "core:tests/test_path_b_e2e.py:464",
+          "git_blob": "e611e17fd22bb8c0a6981dfe99584ad341ae4b3d",
+          "declaration": "test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass",
+          "declaration_line": 452,
+          "declaration_end": 504,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_path_b_e2e.py#test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass"
+          ]
+        },
+        {
+          "reference": "core:tests/test_path_b_e2e.py:491",
+          "git_blob": "e611e17fd22bb8c0a6981dfe99584ad341ae4b3d",
+          "declaration": "test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass",
+          "declaration_line": 452,
+          "declaration_end": 504,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_path_b_e2e.py#test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass"
+          ]
+        },
+        {
+          "reference": "core:tests/test_task_rejected_lifecycle_core.py:299",
+          "git_blob": "8c881d77d426ce293abd35816cda97fa8bb49721",
+          "declaration": "test_bug_completion_rechecks_missing_regression_evidence",
+          "declaration_line": 288,
+          "declaration_end": 314,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence"
+          ]
+        },
+        {
+          "reference": "core:tests/test_task_rejected_lifecycle_core.py:300",
+          "git_blob": "8c881d77d426ce293abd35816cda97fa8bb49721",
+          "declaration": "test_bug_completion_rechecks_missing_regression_evidence",
+          "declaration_line": 288,
+          "declaration_end": 314,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_acceptance_coverage": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:5693",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_ac_scenario_coverage",
+          "declaration_line": 5693,
+          "declaration_end": 5734,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_test_card_coverage": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:5736",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_test_coverage",
+          "declaration_line": 5736,
+          "declaration_end": 5798,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_business_coverage": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:5800",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_rules_coverage",
+          "declaration_line": 5800,
+          "declaration_end": 5880,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_technical_coverage": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:5882",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_trs_coverage",
+          "declaration_line": 5882,
+          "declaration_end": 5911,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_contract_coverage": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:5913",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_contract_coverage",
+          "declaration_line": 5913,
+          "declaration_end": 5946,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_integration_coverage": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:5948",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_ir_coverage",
+          "declaration_line": 5948,
+          "declaration_end": 5978,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_observability_coverage": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:5980",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_or_coverage",
+          "declaration_line": 5980,
+          "declaration_end": 6010,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_task_requirement_links": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:6094",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_task_requirement_links_for_spec",
+          "declaration_line": 6094,
+          "declaration_end": 6129,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_task_requirement_link_gate.py:332",
+          "git_blob": "b114760fb96d510fc58dc2035401bccddc537ff6",
+          "declaration": "test_spec_gate_lists_normal_cards_without_requirement_links",
+          "declaration_line": 332,
+          "declaration_end": 341,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_task_requirement_link_gate.py#test_spec_gate_lists_normal_cards_without_requirement_links"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_decision_verification": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:6131",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_decisions_coverage",
+          "declaration_line": 6131,
+          "declaration_end": 6145,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_code_evidence": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:5675",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.check_code_evidence_coverage",
+          "declaration_line": 5675,
+          "declaration_end": 5691,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_planning_readiness.py:245",
+          "git_blob": "47ea21c1a3c05137ce31997350525309145de38a",
+          "declaration": "test_code_evidence_summary_preserves_native_integrity_even_with_skip",
+          "declaration_line": 245,
+          "declaration_end": 295,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_requirement_lint": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/spec_planning_readiness.py:185",
+          "git_blob": "18eaac14981f78467040a0f8d8dbdf44eb9d0339",
+          "declaration": "read_spec_planning_readiness",
+          "declaration_line": 81,
+          "declaration_end": 259,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:11488",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService.require_planning_lint",
+          "declaration_line": 11488,
+          "declaration_end": 11490,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:11460",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService._enforce_spec_requirement_lint_gate",
+          "declaration_line": 11460,
+          "declaration_end": 11486,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_requirement_lint_gate"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "community:tests/test_spec_planning_lint_parity.py:132",
+          "git_blob": "a57ff459556ad6de6f0718165b2631bde8532b10",
+          "declaration": "test_native_lint_readiness_and_public_promotions",
+          "declaration_line": 132,
+          "declaration_end": 227,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_spec_planning_lint_parity.py#test_native_lint_readiness_and_public_promotions"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_policy_compliance": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/spec_planning_readiness.py:223",
+          "git_blob": "18eaac14981f78467040a0f8d8dbdf44eb9d0339",
+          "declaration": "read_spec_planning_readiness",
+          "declaration_line": 81,
+          "declaration_end": 259,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "community:tests/test_spec_planning_policy_parity.py:126",
+          "git_blob": "4ac5322400efd4ae68504944f5d0e220e5a5d671",
+          "declaration": "test_native_policy_readiness_and_public_promotions",
+          "declaration_line": 126,
+          "declaration_end": 241,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_spec_planning_policy_parity.py#test_native_policy_readiness_and_public_promotions"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_architecture": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/spec_planning_readiness.py:245",
+          "git_blob": "18eaac14981f78467040a0f8d8dbdf44eb9d0339",
+          "declaration": "read_spec_planning_readiness",
+          "declaration_line": 81,
+          "declaration_end": 259,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "community:tests/test_spec_planning_resource_parity.py:61",
+          "git_blob": "1fc03883fb17f57652a48ceafd4ece8e4df970df",
+          "declaration": "test_native_resource_readiness_matches_public_promotions",
+          "declaration_line": 61,
+          "declaration_end": 136,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_planning_resource_coverage": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/spec_planning_readiness.py:252",
+          "git_blob": "18eaac14981f78467040a0f8d8dbdf44eb9d0339",
+          "declaration": "read_spec_planning_readiness",
+          "declaration_line": 81,
+          "declaration_end": 259,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "community:tests/test_spec_planning_resource_parity.py:61",
+          "git_blob": "1fc03883fb17f57652a48ceafd4ece8e4df970df",
+          "declaration": "test_native_resource_readiness_matches_public_promotions",
+          "declaration_line": 61,
+          "declaration_end": 136,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions"
+          ]
+        }
+      ]
+    },
+    "gate_contract:code_traceability_refinement_evidence": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/code_traceability_gate.py:965",
+          "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+          "declaration": "phases_for_transition",
+          "declaration_line": 965,
+          "declaration_end": 995,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_traceability_gate.py:1582",
+          "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+          "declaration": "CodeTraceabilityGateEvaluator._refinement_evidence_blockers",
+          "declaration_line": 1582,
+          "declaration_end": 1848,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._refinement_evidence_blockers"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_code_traceability_gate.py:380",
+          "git_blob": "58728934152a418397ddc910450108e88b5b1488",
+          "declaration": "test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt",
+          "declaration_line": 380,
+          "declaration_end": 488,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_code_traceability_gate.py#test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt"
+          ]
+        }
+      ]
+    },
+    "gate_contract:code_traceability_spec_evidence_disposition": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/code_traceability_gate.py:965",
+          "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+          "declaration": "phases_for_transition",
+          "declaration_line": 965,
+          "declaration_end": 995,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_traceability_gate.py:1850",
+          "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+          "declaration": "CodeTraceabilityGateEvaluator._spec_disposition_blockers",
+          "declaration_line": 1850,
+          "declaration_end": 1867,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._spec_disposition_blockers"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_code_traceability_gate.py:557",
+          "git_blob": "58728934152a418397ddc910450108e88b5b1488",
+          "declaration": "test_spec_inheritance_includes_prior_active_evidence_from_snapshot",
+          "declaration_line": 557,
+          "declaration_end": 643,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_code_traceability_gate.py#test_spec_inheritance_includes_prior_active_evidence_from_snapshot"
+          ]
+        }
+      ]
+    },
+    "gate_contract:code_traceability_card_target": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/code_traceability_gate.py:965",
+          "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+          "declaration": "phases_for_transition",
+          "declaration_line": 965,
+          "declaration_end": 995,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_traceability_gate.py:1869",
+          "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+          "declaration": "CodeTraceabilityGateEvaluator._card_target_blockers",
+          "declaration_line": 1869,
+          "declaration_end": 2103,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._card_target_blockers"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_code_traceability_gate.py:647",
+          "git_blob": "58728934152a418397ddc910450108e88b5b1488",
+          "declaration": "test_card_gate_checks_current_resolution_overlap_and_advisory_mode",
+          "declaration_line": 647,
+          "declaration_end": 753,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_code_traceability_gate.py#test_card_gate_checks_current_resolution_overlap_and_advisory_mode"
+          ]
+        }
+      ]
+    },
+    "gate_contract:code_traceability_card_execution": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/code_traceability_gate.py:965",
+          "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+          "declaration": "phases_for_transition",
+          "declaration_line": 965,
+          "declaration_end": 995,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_traceability_gate.py:2105",
+          "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+          "declaration": "CodeTraceabilityGateEvaluator._card_execution_blockers",
+          "declaration_line": 2105,
+          "declaration_end": 2167,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._card_execution_blockers"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_code_traceability_gate.py:1192",
+          "git_blob": "58728934152a418397ddc910450108e88b5b1488",
+          "declaration": "test_card_execution_requires_current_agent_result_receipt",
+          "declaration_line": 1192,
+          "declaration_end": 1250,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_code_traceability_gate.py#test_card_execution_requires_current_agent_result_receipt"
+          ]
+        }
+      ]
+    },
+    "gate_contract:ideation_ambiguity": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/ambiguity_assessment.py:173",
+          "git_blob": "f899c1096d2ac1ed4ebda581af4b59107cf30ad9",
+          "declaration": "resolve_ambiguity_gate_configuration",
+          "declaration_line": 173,
+          "declaration_end": 210,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/ambiguity_assessment.py:365",
+          "git_blob": "f899c1096d2ac1ed4ebda581af4b59107cf30ad9",
+          "declaration": "AmbiguityGateService.evaluate",
+          "declaration_line": 365,
+          "declaration_end": 477,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/ambiguity_assessment.py#AmbiguityGateService.evaluate"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:14942",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "IdeationService._enforce_ambiguity_gate",
+          "declaration_line": 14942,
+          "declaration_end": 14966,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#IdeationService._enforce_ambiguity_gate"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_ambiguity_gate_enforcement.py:280",
+          "git_blob": "854b1c769c7b034082c16b9657c231a616f03fc0",
+          "declaration": "test_above_threshold_blocks_with_score_and_max_in_error",
+          "declaration_line": 280,
+          "declaration_end": 305,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error"
+          ]
+        }
+      ]
+    },
+    "gate_contract:refinement_ambiguity": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/ambiguity_assessment.py:173",
+          "git_blob": "f899c1096d2ac1ed4ebda581af4b59107cf30ad9",
+          "declaration": "resolve_ambiguity_gate_configuration",
+          "declaration_line": 173,
+          "declaration_end": 210,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/ambiguity_assessment.py:365",
+          "git_blob": "f899c1096d2ac1ed4ebda581af4b59107cf30ad9",
+          "declaration": "AmbiguityGateService.evaluate",
+          "declaration_line": 365,
+          "declaration_end": 477,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/ambiguity_assessment.py#AmbiguityGateService.evaluate"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:15787",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "RefinementService._enforce_ambiguity_gate",
+          "declaration_line": 15787,
+          "declaration_end": 15816,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#RefinementService._enforce_ambiguity_gate"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_ambiguity_gate_enforcement.py:495",
+          "git_blob": "854b1c769c7b034082c16b9657c231a616f03fc0",
+          "declaration": "test_refinement_done_runs_ambiguity_resource_cognitive_in_order",
+          "declaration_line": 495,
+          "declaration_end": 543,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order"
+          ]
+        }
+      ]
+    },
+    "gate_contract:missing_link_gate": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/missing_link_gate.py:15",
+          "git_blob": "d12535d12ede94bc32809401cabf64e1ae612ca2",
+          "declaration": "missing_link_mode",
+          "declaration_line": 15,
+          "declaration_end": 19,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/missing_link_gate.py:50",
+          "git_blob": "086197ba75762814886087cc26991de9198f7716",
+          "declaration": "evaluate_missing_links",
+          "declaration_line": 50,
+          "declaration_end": 125,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/missing_link_gate.py:128",
+          "git_blob": "086197ba75762814886087cc26991de9198f7716",
+          "declaration": "require_missing_links_closed",
+          "declaration_line": 128,
+          "declaration_end": 148,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:6171",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.validate_completion_references",
+          "declaration_line": 6171,
+          "declaration_end": 6183,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_missing_link_gate_contract.py:49",
+          "git_blob": "8f3c8e5f3c73b84e7c5d1972e2a5e63dbe5231a9",
+          "declaration": "test_incomplete_source_is_unavailable_not_zero_findings",
+          "declaration_line": 49,
+          "declaration_end": 53,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_missing_link_gate_contract.py#test_incomplete_source_is_unavailable_not_zero_findings"
+          ]
+        }
+      ]
+    },
+    "gate_contract:impact_evidence": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/impact_evidence.py:10",
+          "git_blob": "debaf6ff1453e8e771ab8f6f6f4386bc4547ea17",
+          "declaration": "resolve_impact_evidence_mode",
+          "declaration_line": 10,
+          "declaration_end": 21,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/impact_evidence.py:24",
+          "git_blob": "debaf6ff1453e8e771ab8f6f6f4386bc4547ea17",
+          "declaration": "require_current_report_impact",
+          "declaration_line": 24,
+          "declaration_end": 37,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_impact_evidence_enforcement.py:122",
+          "git_blob": "418d83787fca2392564d363885b3b6f90781bcec",
+          "declaration": "test_require_rejects_empty_sections_block",
+          "declaration_line": 122,
+          "declaration_end": 140,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_impact_evidence_enforcement.py#test_require_rejects_empty_sections_block"
+          ]
+        }
+      ]
+    },
+    "gate_contract:critical_context": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/critical_context_guard.py:431",
+          "git_blob": "6e15f55dc5cea775b7d3a9950c2add8e2f9fe27d",
+          "declaration": "FullContextCriticalActionGuard.authorize_and_resolve",
+          "declaration_line": 431,
+          "declaration_end": 525,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_board_governance_critical_context_guard.py:157",
+          "git_blob": "d6b028384f6b9efbf3f22e8c1d8b46723cd95dbb",
+          "declaration": "test_enabled_guard_fails_closed_when_no_resolver_is_registered",
+          "declaration_line": 157,
+          "declaration_end": 187,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_enabled_guard_fails_closed_when_no_resolver_is_registered"
+          ]
+        }
+      ]
+    },
+    "gate_contract:mockup_design_system": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/design_system.py:700",
+          "git_blob": "776365786c355522cf4745afd75eb76b3feac553",
+          "declaration": "MockupDesignSystemGate._gate_mode",
+          "declaration_line": 700,
+          "declaration_end": 705,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._gate_mode"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/design_system.py:707",
+          "git_blob": "776365786c355522cf4745afd75eb76b3feac553",
+          "declaration": "MockupDesignSystemGate._effective",
+          "declaration_line": 707,
+          "declaration_end": 725,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._effective"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/design_system.py:739",
+          "git_blob": "776365786c355522cf4745afd75eb76b3feac553",
+          "declaration": "MockupDesignSystemGate.evaluate_screen",
+          "declaration_line": 739,
+          "declaration_end": 814,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.evaluate_screen"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/design_system.py:816",
+          "git_blob": "776365786c355522cf4745afd75eb76b3feac553",
+          "declaration": "MockupDesignSystemGate._violation_reason",
+          "declaration_line": 816,
+          "declaration_end": 846,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._violation_reason"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/design_system.py:850",
+          "git_blob": "776365786c355522cf4745afd75eb76b3feac553",
+          "declaration": "MockupDesignSystemGate.gate_delta",
+          "declaration_line": 850,
+          "declaration_end": 880,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.gate_delta"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/design_system.py:899",
+          "git_blob": "776365786c355522cf4745afd75eb76b3feac553",
+          "declaration": "gate_entity_screen_mockups",
+          "declaration_line": 899,
+          "declaration_end": 921,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/design_system.py#gate_entity_screen_mockups"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_mockup_design_system_gate.py:459",
+          "git_blob": "39517a95dda167a31feddf0d97919635438a99ff",
+          "declaration": "test_rest_create_screen_mockup_gates_blocking_and_valid",
+          "declaration_line": 459,
+          "declaration_end": 488,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_mockup_design_system_gate.py#test_rest_create_screen_mockup_gates_blocking_and_valid"
+          ]
+        }
+      ]
+    },
+    "gate_contract:delivery_evidence": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/delivery_evidence.py:81",
+          "git_blob": "c8c7d8c55b0a83e8837fee0215681b8e855159b8",
+          "declaration": "resolve_delivery_gate_mode",
+          "declaration_line": 81,
+          "declaration_end": 84,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/delivery_evidence.py#resolve_delivery_gate_mode"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/delivery_evidence.py:48",
+          "git_blob": "c8c7d8c55b0a83e8837fee0215681b8e855159b8",
+          "declaration": "require_spec_delivery",
+          "declaration_line": 48,
+          "declaration_end": 78,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/delivery_evidence.py:87",
+          "git_blob": "c8c7d8c55b0a83e8837fee0215681b8e855159b8",
+          "declaration": "require_card_delivery",
+          "declaration_line": 87,
+          "declaration_end": 128,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_delivery_evidence_lifecycle.py:21",
+          "git_blob": "d76c9da6938172e8fe214eeed2cd5e51c41de4f0",
+          "declaration": "test_done_checks_readiness_then_rechecks_under_write_fence",
+          "declaration_line": 21,
+          "declaration_end": 33,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_delivery_evidence_lifecycle.py#test_done_checks_readiness_then_rechecks_under_write_fence"
+          ]
+        }
+      ]
+    },
+    "gate_contract:task_validation_thresholds": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/task_validation_policy.py:42",
+          "git_blob": "7f91a7c6d3722c9a469841ae3efb9280f37d09b7",
+          "declaration": "resolve_task_validation_config",
+          "declaration_line": 42,
+          "declaration_end": 53,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/domain/task_validation_policy.py#resolve_task_validation_config"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:4243",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService._resolve_validation_config",
+          "declaration_line": 4243,
+          "declaration_end": 4256,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService._resolve_validation_config"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:4258",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.validation_config_for_card",
+          "declaration_line": 4258,
+          "declaration_end": 4266,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService.validation_config_for_card"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:4791",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService.submit_task_validation",
+          "declaration_line": 4791,
+          "declaration_end": 5316,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService.submit_task_validation"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_task_validation_policy.py:15",
+          "git_blob": "3df5faf98b0326bce329ecd6c6370c985cd2cfee",
+          "declaration": "test_each_field_resolves_from_current_spec_then_board",
+          "declaration_line": 15,
+          "declaration_end": 25,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_task_validation_policy.py#test_each_field_resolves_from_current_spec_then_board"
+          ]
+        }
+      ]
+    },
+    "gate_contract:test_scenario_evidence": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:10237",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService._enforce_test_scenario_evidence_gate",
+          "declaration_line": 10237,
+          "declaration_end": 10363,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_test_scenario_evidence_gate"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/test_scenario_lifecycle.py:806",
+          "git_blob": "9caf5720e0d7c9edc09c780ca7ef6b6404ef7164",
+          "declaration": "validate_test_scenario_evidence",
+          "declaration_line": 806,
+          "declaration_end": 886,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_test_scenario_lifecycle.py:364",
+          "git_blob": "ec6151d558ee85e831cea1836c70f01841d56da8",
+          "declaration": "test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate",
+          "declaration_line": 364,
+          "declaration_end": 372,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate"
+          ]
+        }
+      ]
+    },
+    "gate_contract:test_card_scenario_limit": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:3365",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService._max_scenarios_per_card",
+          "declaration_line": 3365,
+          "declaration_end": 3371,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:3373",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService._raise_max_scenarios_per_card_exceeded",
+          "declaration_line": 3373,
+          "declaration_end": 3393,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:3395",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "CardService._validate_test_card_scenario_ids",
+          "declaration_line": 3395,
+          "declaration_end": 3419,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/card_traceability.py:87",
+          "git_blob": "6786f5e8fbc8fb737d488963d66e2b91b26f3dbf",
+          "declaration": "link_card_traceability",
+          "declaration_line": 87,
+          "declaration_end": 172,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/spec_crud.py:950",
+          "git_blob": "52f9ca3d09379661b0ab3d854535e0a4df3905b8",
+          "declaration": "LinkTaskToScenarioUseCase.execute",
+          "declaration_line": 950,
+          "declaration_end": 989,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_af24_rest_mcp_parity.py:359",
+          "git_blob": "6376a8872b7f84edae0dc3446b822055274aea63",
+          "declaration": "test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating",
+          "declaration_line": 359,
+          "declaration_end": 378,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_af24_rest_mcp_parity.py#test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_cancellation_reason": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:94",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "_CANCEL",
+          "declaration_line": 93,
+          "declaration_end": 99,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_cancellation_reason.py:348",
+          "git_blob": "805e576215be34f7a8cf85f42c85be6b38dda2d1",
+          "declaration": "TestMoveCardCancellation.test_cancel_requires_reason",
+          "declaration_line": 348,
+          "declaration_end": 359,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_cancellation_reason.py#TestMoveCardCancellation.test_cancel_requires_reason"
+          ]
+        },
+        {
+          "reference": "core:tests/test_cancellation_reason.py:386",
+          "git_blob": "805e576215be34f7a8cf85f42c85be6b38dda2d1",
+          "declaration": "TestMoveSpecCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears",
+          "declaration_line": 386,
+          "declaration_end": 410,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_cancellation_reason.py#TestMoveSpecCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears"
+          ]
+        },
+        {
+          "reference": "core:tests/test_cancellation_reason.py:415",
+          "git_blob": "805e576215be34f7a8cf85f42c85be6b38dda2d1",
+          "declaration": "TestMoveIdeationCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears",
+          "declaration_line": 415,
+          "declaration_end": 447,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_cancellation_reason.py#TestMoveIdeationCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears"
+          ]
+        },
+        {
+          "reference": "core:tests/test_cancellation_reason.py:452",
+          "git_blob": "805e576215be34f7a8cf85f42c85be6b38dda2d1",
+          "declaration": "TestMoveRefinementCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears",
+          "declaration_line": 452,
+          "declaration_end": 485,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_cancellation_reason.py#TestMoveRefinementCancellation.test_cancel_requires_reason_then_persists_then_reopen_clears"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_completion": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:430",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_r4_imp1_gate_contracts.py:235",
+          "git_blob": "1e27822bc836f30b58981d3d5753f1d88d3b821c",
+          "declaration": "test_move_card_done_test_card_with_draft_scenario_blocks_with_contract",
+          "declaration_line": 235,
+          "declaration_end": 275,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_card_done_test_card_with_draft_scenario_blocks_with_contract"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_completion_rejection": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:458",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_task_rejected_lifecycle_core.py:56",
+          "git_blob": "8c881d77d426ce293abd35816cda97fa8bb49721",
+          "declaration": "test_rejection_is_internal_and_only_rework_exit_is_public",
+          "declaration_line": 56,
+          "declaration_end": 68,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_rejection_is_internal_and_only_rework_exit_is_public"
+          ]
+        },
+        {
+          "reference": "core:tests/test_task_rejected_lifecycle_core.py:91",
+          "git_blob": "8c881d77d426ce293abd35816cda97fa8bb49721",
+          "declaration": "test_completion_decision_keeps_validation_and_completion_outcomes_distinct",
+          "declaration_line": 91,
+          "declaration_end": 110,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_completion_decision_keeps_validation_and_completion_outcomes_distinct"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_coverage_and_tasks": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:344",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:11574",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService.validate_completion_gates",
+          "declaration_line": 11574,
+          "declaration_end": 11693,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.validate_completion_gates"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_f3_native_execution_admission.py:62",
+          "git_blob": "9c7e00ebe12cf102f7109cccc588480b0b4f1e8e",
+          "declaration": "test_native_spec_completion_keeps_pending_task_gate",
+          "declaration_line": 62,
+          "declaration_end": 76,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_f3_native_execution_admission.py#test_native_spec_completion_keeps_pending_task_gate"
+          ]
+        },
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:433",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_spec_done_preview_blocks_acceptance_criterion_without_scenario",
+          "declaration_line": 433,
+          "declaration_end": 467,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_done_preview_blocks_acceptance_criterion_without_scenario"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_execution_readiness": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:398",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_skm_create_started_precedence.py:157",
+          "git_blob": "c5dbe770fc1455de0b69c29f798387c3ef409823",
+          "declaration": "test_start_move_blocks_before_card_audit_or_event",
+          "declaration_line": 157,
+          "declaration_end": 195,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_skm_create_started_precedence.py#test_start_move_blocks_before_card_audit_or_event"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_ideation_done": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:154",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_ambiguity_gate_enforcement.py:280",
+          "git_blob": "854b1c769c7b034082c16b9657c231a616f03fc0",
+          "declaration": "test_above_threshold_blocks_with_score_and_max_in_error",
+          "declaration_line": 280,
+          "declaration_end": 305,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error"
+          ]
+        },
+        {
+          "reference": "core:tests/test_ambiguity_gate_enforcement.py:309",
+          "git_blob": "854b1c769c7b034082c16b9657c231a616f03fc0",
+          "declaration": "test_equal_threshold_passes_gate_and_reaches_done",
+          "declaration_line": 309,
+          "declaration_end": 332,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_equal_threshold_passes_gate_and_reaches_done"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_legacy_migration_return": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:417",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_card_start_authority_routes.py:143",
+          "git_blob": "f2f8e1cba038d2304538b06055cd5048ffc0f627",
+          "declaration": "test_migrated_test_bug_retains_only_its_former_return_right",
+          "declaration_line": 143,
+          "declaration_end": 170,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_card_start_authority_routes.py#test_migrated_test_bug_retains_only_its_former_return_right"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_refinement_done": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:225",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_ambiguity_gate_enforcement.py:495",
+          "git_blob": "854b1c769c7b034082c16b9657c231a616f03fc0",
+          "declaration": "test_refinement_done_runs_ambiguity_resource_cognitive_in_order",
+          "declaration_line": 495,
+          "declaration_end": 543,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_refinement_scope": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:207",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:562",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_refinement_review_preview_blocks_empty_in_scope",
+          "declaration_line": 562,
+          "declaration_end": 596,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_refinement_review_preview_blocks_empty_in_scope"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_reopen": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:174",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:1125",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation",
+          "declaration_line": 1125,
+          "declaration_end": 1164,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_terminal_to_draft_starts_new_version_and_clears_cancellation"
+          ]
+        },
+        {
+          "reference": "core:tests/test_card_lifecycle.py:661",
+          "git_blob": "93e3fec277f4b8fe9d471daeb7c8b46c497f0263",
+          "declaration": "TestCardStatusTransitionMatrix.test_transition_done_backward_to_in_progress",
+          "declaration_line": 661,
+          "declaration_end": 671,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_done_backward_to_in_progress"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_resume": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:497",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_dependencies_core.py:1481",
+          "git_blob": "a18bf05233595e7d0339b971e5c8d9c950e15780",
+          "declaration": "test_every_card_execution_start_or_resume_edge_uses_dependency_blocker",
+          "declaration_line": 1481,
+          "declaration_end": 1525,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_dependencies_core.py#test_every_card_execution_start_or_resume_edge_uses_dependency_blocker"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_rework_handoff": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:522",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:365",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_rejected_rework_preview_matches_unsealed_current_cause_guard",
+          "declaration_line": 365,
+          "declaration_end": 429,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_rejected_rework_preview_matches_unsealed_current_cause_guard"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_spec_evaluation": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:312",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:231",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_spec_code_evidence_coverage_rechecked_before_in_progress",
+          "declaration_line": 231,
+          "declaration_end": 290,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_code_evidence_coverage_rechecked_before_in_progress"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_spec_validation": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:287",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_r4_imp1_gate_contracts.py:187",
+          "git_blob": "1e27822bc836f30b58981d3d5753f1d88d3b821c",
+          "declaration": "test_move_spec_validated_raises_gatecontracterror_at_service",
+          "declaration_line": 187,
+          "declaration_end": 196,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_spec_validated_raises_gatecontracterror_at_service"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_task_validation": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:426",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_card_lifecycle.py:479",
+          "git_blob": "93e3fec277f4b8fe9d471daeb7c8b46c497f0263",
+          "declaration": "TestCardStatusTransitionMatrix.test_transition_in_progress_to_validation",
+          "declaration_line": 479,
+          "declaration_end": 501,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_transition_in_progress_to_validation"
+          ]
+        },
+        {
+          "reference": "core:tests/test_card_lifecycle.py:637",
+          "git_blob": "93e3fec277f4b8fe9d471daeb7c8b46c497f0263",
+          "declaration": "TestCardStatusTransitionMatrix.test_direct_validation_to_done_cannot_bypass_required_gate",
+          "declaration_line": 637,
+          "declaration_end": 659,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_card_lifecycle.py#TestCardStatusTransitionMatrix.test_direct_validation_to_done_cannot_bypass_required_gate"
+          ]
+        },
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:1091",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_card_done_preview_uses_canonical_cognitive_gate",
+          "declaration_line": 1091,
+          "declaration_end": 1120,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_card_done_preview_uses_canonical_cognitive_gate"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_test_rework": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:447",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_skm_create_started_precedence.py:302",
+          "git_blob": "c5dbe770fc1455de0b69c29f798387c3ef409823",
+          "declaration": "test_test_card_validation_rework_still_enforces_spec_precedence",
+          "declaration_line": 302,
+          "declaration_end": 339,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_skm_create_started_precedence.py#test_test_card_validation_rework_still_enforces_spec_precedence"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_test_scenario_progression": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:107",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "_TEST_SCENARIO_PROGRESSION",
+          "declaration_line": 106,
+          "declaration_end": 118,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/test_scenario_lifecycle.py",
+          "git_blob": "9caf5720e0d7c9edc09c780ca7ef6b6404ef7164"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_test_scenario_lifecycle.py:783",
+          "git_blob": "ec6151d558ee85e831cea1836c70f01841d56da8",
+          "declaration": "test_status_rejects_gated_without_evidence",
+          "declaration_line": 783,
+          "declaration_end": 792,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_rejects_gated_without_evidence"
+          ]
+        },
+        {
+          "reference": "core:tests/test_test_scenario_lifecycle.py:657",
+          "git_blob": "ec6151d558ee85e831cea1836c70f01841d56da8",
+          "declaration": "test_status_allowed_in_progress_blocked_validated_done",
+          "declaration_line": 657,
+          "declaration_end": 685,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_allowed_in_progress_blocked_validated_done"
+          ]
+        }
+      ]
+    },
+    "gate_contract:sdlc_unlock_content": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/sdlc_registry.py:299",
+          "git_blob": "399d5527b9c8556c99cfd0009d498f8fb4999f0b",
+          "declaration": "SDLC_REGISTRY",
+          "declaration_line": 120,
+          "declaration_end": 584,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1"
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_allowed_transitions_mutation_parity_regressions.py:1172",
+          "git_blob": "1b35ea588197e1d9c3d1e635cca617c376848b94",
+          "declaration": "test_spec_entering_draft_advances_edition_without_technical_version",
+          "declaration_line": 1172,
+          "declaration_end": 1203,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_spec_entering_draft_advances_edition_without_technical_version"
+          ]
+        }
+      ]
+    },
+    "gate_contract:bug_learning_closeout": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/bug_learning_policy.py:20",
+          "git_blob": "294f6c6dc043767ac03d0c4608e6c6c19a5e3e40",
+          "declaration": "requires_bug_learning_capture",
+          "declaration_line": 20,
+          "declaration_end": 23,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/domain/bug_learning_policy.py:12",
+          "git_blob": "294f6c6dc043767ac03d0c4608e6c6c19a5e3e40",
+          "declaration": "bug_learning_closeout_mode",
+          "declaration_line": 12,
+          "declaration_end": 17,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py:443",
+          "git_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1",
+          "declaration": "ListAllowedTransitionsUseCase.execute",
+          "declaration_line": 443,
+          "declaration_end": 543,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_bug_learning_policy.py:79",
+          "git_blob": "7ad94f45e7640821578fa077b44e2ef4cea43127",
+          "declaration": "test_preview_keeps_required_learning_as_request_input_without_writing",
+          "declaration_line": 79,
+          "declaration_end": 99,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_bug_learning_policy.py#test_preview_keeps_required_learning_as_request_input_without_writing"
+          ]
+        }
+      ]
+    },
+    "gate_contract:guideline_semantic_transition": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/domain/guideline_semantic_transition.py:1672",
+          "git_blob": "b0a1f407ddca84158026f3e31a7b6c56125f6897",
+          "declaration": "evaluate_policy_transition",
+          "declaration_line": 1672,
+          "declaration_end": 1830,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/domain/guideline_semantic_transition.py:1833",
+          "git_blob": "b0a1f407ddca84158026f3e31a7b6c56125f6897",
+          "declaration": "raise_for_policy_transition",
+          "declaration_line": 1833,
+          "declaration_end": 1841,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:17492",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "GuidelineService._evaluate_policy_transition",
+          "declaration_line": 17492,
+          "declaration_end": 17533,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:17535",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "GuidelineService.enforce_policy_transition",
+          "declaration_line": 17535,
+          "declaration_end": 17562,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:17477",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "GuidelineService.preview_policy_transition",
+          "declaration_line": 17477,
+          "declaration_end": 17490,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_skb3_semantic_policy_transition_gate.py:457",
+          "git_blob": "03263dfecce124838efc8ff060ae01a7668e6603",
+          "declaration": "test_threshold_failure_blocks_but_exact_current_waiver_unblocks",
+          "declaration_line": 457,
+          "declaration_end": 486,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_threshold_failure_blocks_but_exact_current_waiver_unblocks"
+          ]
+        }
+      ]
+    },
+    "gate_contract:code_attestor_admission": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/code_traceability.py:510",
+          "git_blob": "2bdda059d0861f90526a378126693b186c469a33",
+          "declaration": "_require_attestor_policy",
+          "declaration_line": 510,
+          "declaration_end": 526,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/code_traceability.py:847",
+          "git_blob": "2bdda059d0861f90526a378126693b186c469a33",
+          "declaration": "StartCodeInvestigationUseCase.execute",
+          "declaration_line": 847,
+          "declaration_end": 933,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/application/use_cases/code_traceability.py:940",
+          "git_blob": "2bdda059d0861f90526a378126693b186c469a33",
+          "declaration": "SubmitCodeInvestigationReceiptUseCase.execute",
+          "declaration_line": 940,
+          "declaration_end": 1074,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.execute"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "community:tests/test_delivery_inline_execution.py:288",
+          "git_blob": "4def72e62f3a7dfb85a5f01438cd04070e95b61a",
+          "declaration": "test_replay_rechecks_current_attestor_allowlist",
+          "declaration_line": 288,
+          "declaration_end": 306,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_delivery_inline_execution.py#test_replay_rechecks_current_attestor_allowlist"
+          ]
+        }
+      ]
+    },
+    "gate_contract:architecture_findings_closeout": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:871",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService.validate_or_raise_entity_completion",
+          "declaration_line": 871,
+          "declaration_end": 952,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:999",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService.validate_or_raise_architecture_findings",
+          "declaration_line": 999,
+          "declaration_end": 1031,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_architecture_findings"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:1201",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService._raise_architecture_findings_block",
+          "declaration_line": 1201,
+          "declaration_end": 1242,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_findings_block"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_architecture_finding_gate_fixes.py:97",
+          "git_blob": "0298d71c459424997d085a4eb2f67a712392f6a0",
+          "declaration": "test_spec_done_architecture_findings_gate_blocks_and_releases",
+          "declaration_line": 97,
+          "declaration_end": 135,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_architecture_finding_gate_fixes.py#test_spec_done_architecture_findings_gate_blocks_and_releases"
+          ]
+        }
+      ]
+    },
+    "gate_contract:architecture_propagation_closeout": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:362",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService._architecture_propagation_block",
+          "declaration_line": 362,
+          "declaration_end": 403,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:406",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService._architecture_propagation_block_metadata",
+          "declaration_line": 406,
+          "declaration_end": 537,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block_metadata"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:794",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService.validate_entity_completion",
+          "declaration_line": 794,
+          "declaration_end": 833,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_entity_completion"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:835",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService._raise_architecture_propagation_block",
+          "declaration_line": 835,
+          "declaration_end": 869,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_propagation_block"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:871",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService.validate_or_raise_entity_completion",
+          "declaration_line": 871,
+          "declaration_end": 952,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/resource_gate.py:999",
+          "git_blob": "d529b9548ec51c74d2d982e9d40756ed9c808be6",
+          "declaration": "ResourceGateService.validate_or_raise_architecture_findings",
+          "declaration_line": 999,
+          "declaration_end": 1031,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_architecture_findings"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_resource_gate_service.py:128",
+          "git_blob": "2d29b168bcafc39e29b525138209934c768b31db",
+          "declaration": "test_completion_fails_closed_on_architecture_propagation_block_without_findings",
+          "declaration_line": 128,
+          "declaration_end": 165,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_resource_gate_service.py#test_completion_fails_closed_on_architecture_propagation_block_without_findings"
+          ]
+        }
+      ]
+    },
+    "gate_contract:spec_architecture_classification": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/main.py:8807",
+          "git_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+          "declaration": "SpecService.require_execution_contract_ready",
+          "declaration_line": 8807,
+          "declaration_end": 8847,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/architecture_classification.py:55",
+          "git_blob": "5ec253ac4cc613d12ed4ca76a505ab53b8df614d",
+          "declaration": "ArchitectureClassificationService.review",
+          "declaration_line": 55,
+          "declaration_end": 97,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_execution_contract_gate_diagnostics.py:29",
+          "git_blob": "6a647a594d7f6d2bccb66c44476d510258c75cc5",
+          "declaration": "test_start_gate_returns_ids_and_remediation_without_changing_admission",
+          "declaration_line": 29,
+          "declaration_end": 54,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_execution_contract_gate_diagnostics.py#test_start_gate_returns_ids_and_remediation_without_changing_admission"
+          ]
+        },
+        {
+          "reference": "community:tests/test_architecture_start_transition.py:85",
+          "git_blob": "77cdb2feda4bbcf39b5444a40ab639914f432d07",
+          "declaration": "test_pending_architecture_blocks_actual_start_without_workflow_mutation",
+          "declaration_line": 85,
+          "declaration_end": 150,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_architecture_start_transition.py#test_pending_architecture_blocks_actual_start_without_workflow_mutation"
+          ]
+        }
+      ]
+    },
+    "gate_contract:code_evidence_receipt_content": {
+      "services": [
+        {
+          "reference": "core:src/okto_pulse/core/services/code_evidence.py:127",
+          "git_blob": "a417af602a54c747f7a8ea558510eccaca7c65f5",
+          "declaration": "CodeEvidenceService._enforce_receipt_content_policy",
+          "declaration_line": 127,
+          "declaration_end": 142,
+          "inventory_ids": [
+            "gate_candidates:core:src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService._enforce_receipt_content_policy"
+          ]
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_evidence.py:145",
+          "git_blob": "a417af602a54c747f7a8ea558510eccaca7c65f5",
+          "declaration": "CodeEvidenceService._required_capabilities",
+          "declaration_line": 145,
+          "declaration_end": 162,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_evidence.py:326",
+          "git_blob": "a417af602a54c747f7a8ea558510eccaca7c65f5",
+          "declaration": "CodeEvidenceService.submit",
+          "declaration_line": 326,
+          "declaration_end": 409,
+          "inventory_ids": []
+        },
+        {
+          "reference": "core:src/okto_pulse/core/services/code_evidence.py:411",
+          "git_blob": "a417af602a54c747f7a8ea558510eccaca7c65f5",
+          "declaration": "CodeEvidenceService.supersede",
+          "declaration_line": 411,
+          "declaration_end": 522,
+          "inventory_ids": []
+        }
+      ],
+      "tests": [
+        {
+          "reference": "core:tests/test_code_traceability_application.py:1729",
+          "git_blob": "0916f1875bb449e23908b46c00cefc2964ccf521",
+          "declaration": "test_evidence_is_server_owned_immutable_and_superseded_atomically",
+          "declaration_line": 1729,
+          "declaration_end": 1977,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_code_traceability_application.py#test_evidence_is_server_owned_immutable_and_superseded_atomically"
+          ]
+        }
+      ]
+    }
+  },
+  "board_setting_mentions": {
+    "board_setting:analytics": {
+      "service_reference_candidates": 141,
+      "test_reference_candidates": 204,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "analytics",
+        "annotation": "AnalyticsSettings",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4443",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:analytics.version": {
+      "service_reference_candidates": 0,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "AnalyticsSettings",
+        "field": "version",
+        "annotation": "Literal[1]",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4401",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": false
+      }
+    },
+    "board_setting:analytics.flow_health": {
+      "service_reference_candidates": 0,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "AnalyticsSettings",
+        "field": "flow_health",
+        "annotation": "FlowHealthSettings",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4402",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": false
+      }
+    },
+    "board_setting:analytics.flow_health.version": {
+      "service_reference_candidates": 0,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "FlowHealthSettings",
+        "field": "version",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4370",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": false
+      }
+    },
+    "board_setting:analytics.flow_health.general_stale_hours": {
+      "service_reference_candidates": 0,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "FlowHealthSettings",
+        "field": "general_stale_hours",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4371",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": false
+      }
+    },
+    "board_setting:analytics.flow_health.rejected_stale_hours": {
+      "service_reference_candidates": 0,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "FlowHealthSettings",
+        "field": "rejected_stale_hours",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4372",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": false
+      }
+    },
+    "board_setting:analytics.flow_health.overrides": {
+      "service_reference_candidates": 0,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "FlowHealthSettings",
+        "field": "overrides",
+        "annotation": "dict[FlowHealthOverrideState, int]",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4373",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": false
+      }
+    },
+    "board_setting:max_scenarios_per_card": {
+      "service_reference_candidates": 17,
+      "test_reference_candidates": 62,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "max_scenarios_per_card",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4445",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_test_coverage_global": {
+      "service_reference_candidates": 9,
+      "test_reference_candidates": 32,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_test_coverage_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4446",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_rules_coverage_global": {
+      "service_reference_candidates": 5,
+      "test_reference_candidates": 3,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_rules_coverage_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4449",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_trs_coverage_global": {
+      "service_reference_candidates": 4,
+      "test_reference_candidates": 3,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_trs_coverage_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4452",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_code_evidence_coverage_global": {
+      "service_reference_candidates": 10,
+      "test_reference_candidates": 20,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_code_evidence_coverage_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4455",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_contract_coverage_global": {
+      "service_reference_candidates": 4,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_contract_coverage_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4458",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_ir_coverage_global": {
+      "service_reference_candidates": 4,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_ir_coverage_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4461",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_or_coverage_global": {
+      "service_reference_candidates": 4,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_or_coverage_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4464",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_task_requirement_link_gate_global": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 13,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_task_requirement_link_gate_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4467",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_decisions_coverage_global": {
+      "service_reference_candidates": 3,
+      "test_reference_candidates": 1,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_decisions_coverage_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4470",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_cognitive_consolidation": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 56,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_cognitive_consolidation",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4471",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:bug_learning_closeout": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 18,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "bug_learning_closeout",
+        "annotation": "Literal['advisory', 'blocking']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4476",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:missing_link_gate": {
+      "service_reference_candidates": 14,
+      "test_reference_candidates": 32,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "missing_link_gate",
+        "annotation": "Literal['advisory', 'blocking']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4478",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:kg_query_timeout_ms": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 34,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "kg_query_timeout_ms",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4480",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:allow_agent_self_answering": {
+      "service_reference_candidates": 7,
+      "test_reference_candidates": 26,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "allow_agent_self_answering",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4481",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:require_full_context_for_critical_actions": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 17,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "require_full_context_for_critical_actions",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4484",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:reviewer_separation_mode": {
+      "service_reference_candidates": 5,
+      "test_reference_candidates": 28,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "reviewer_separation_mode",
+        "annotation": "Literal['off', 'warn', 'enforce']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4488",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:lint_languages": {
+      "service_reference_candidates": 2,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "lint_languages",
+        "annotation": "list[Literal['pt-BR', 'en-US', 'es-ES', 'de-DE', 'fr-FR']]",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4494",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:impact_evidence_mode": {
+      "service_reference_candidates": 4,
+      "test_reference_candidates": 20,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "impact_evidence_mode",
+        "annotation": "Literal['off', 'advisory', 'require']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4502",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:design_system_gate_mode": {
+      "service_reference_candidates": 11,
+      "test_reference_candidates": 21,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "design_system_gate_mode",
+        "annotation": "Literal['off', 'advisory', 'blocking']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4508",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability": {
+      "service_reference_candidates": 345,
+      "test_reference_candidates": 387,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "code_traceability",
+        "annotation": "CodeTraceabilitySettings",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4511",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability.mode": {
+      "service_reference_candidates": 882,
+      "test_reference_candidates": 1352,
+      "field_source": {
+        "model": "CodeTraceabilitySettings",
+        "field": "mode",
+        "annotation": "CodeTraceabilityEnforcement",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4326",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability.evidence_attestation": {
+      "service_reference_candidates": 2,
+      "test_reference_candidates": 11,
+      "field_source": {
+        "model": "CodeTraceabilitySettings",
+        "field": "evidence_attestation",
+        "annotation": "Literal['none', 'preferred', 'required']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4327",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability.target_resolution": {
+      "service_reference_candidates": 8,
+      "test_reference_candidates": 5,
+      "field_source": {
+        "model": "CodeTraceabilitySettings",
+        "field": "target_resolution",
+        "annotation": "Literal['advisory', 'required', 'required_current_receipt']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4328",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability.accepted_attestor_policy": {
+      "service_reference_candidates": 2,
+      "test_reference_candidates": 1,
+      "field_source": {
+        "model": "CodeTraceabilitySettings",
+        "field": "accepted_attestor_policy",
+        "annotation": "Literal['granular_permission', 'granular_permission_and_board_allowlist']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4333",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability.minimum_trust": {
+      "service_reference_candidates": 25,
+      "test_reference_candidates": 26,
+      "field_source": {
+        "model": "CodeTraceabilitySettings",
+        "field": "minimum_trust",
+        "annotation": "Literal['single_attestation', 'corroborated']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4337",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability.preflight_freshness_seconds": {
+      "service_reference_candidates": 4,
+      "test_reference_candidates": 2,
+      "field_source": {
+        "model": "CodeTraceabilitySettings",
+        "field": "preflight_freshness_seconds",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4340",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability.overlap_policy": {
+      "service_reference_candidates": 2,
+      "test_reference_candidates": 2,
+      "field_source": {
+        "model": "CodeTraceabilitySettings",
+        "field": "overlap_policy",
+        "annotation": "Literal['off', 'warn', 'block_parallel']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4341",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability.observed_state_policy": {
+      "service_reference_candidates": 3,
+      "test_reference_candidates": 0,
+      "field_source": {
+        "model": "CodeTraceabilitySettings",
+        "field": "observed_state_policy",
+        "annotation": "Literal['allow_dirty_attestation', 'require_committed_attestation']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4342",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:code_traceability.receipt_content": {
+      "service_reference_candidates": 15,
+      "test_reference_candidates": 9,
+      "field_source": {
+        "model": "CodeTraceabilitySettings",
+        "field": "receipt_content",
+        "annotation": "Literal['metadata_only', 'safe_excerpt']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4346",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:delivery_evidence_gate": {
+      "service_reference_candidates": 5,
+      "test_reference_candidates": 24,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "delivery_evidence_gate",
+        "annotation": "Literal['advisory', 'blocking']",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4519",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:require_task_validation": {
+      "service_reference_candidates": 10,
+      "test_reference_candidates": 41,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "require_task_validation",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4521",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:min_confidence": {
+      "service_reference_candidates": 98,
+      "test_reference_candidates": 56,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "min_confidence",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4524",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:min_completeness": {
+      "service_reference_candidates": 8,
+      "test_reference_candidates": 17,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "min_completeness",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4525",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:max_drift": {
+      "service_reference_candidates": 8,
+      "test_reference_candidates": 16,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "max_drift",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4526",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:require_spec_validation": {
+      "service_reference_candidates": 12,
+      "test_reference_candidates": 42,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "require_spec_validation",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4528",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:min_spec_confidence": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 16,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "min_spec_confidence",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4531",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:min_spec_clarity": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 4,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "min_spec_clarity",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4532",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:min_spec_assertiveness": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 15,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "min_spec_assertiveness",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4533",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:min_spec_decidability": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 6,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "min_spec_decidability",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4534",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:max_spec_ambiguity": {
+      "service_reference_candidates": 6,
+      "test_reference_candidates": 16,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "max_spec_ambiguity",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4535",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:require_ideation_ambiguity_gate": {
+      "service_reference_candidates": 3,
+      "test_reference_candidates": 20,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "require_ideation_ambiguity_gate",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4540",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:max_ideation_ambiguity": {
+      "service_reference_candidates": 5,
+      "test_reference_candidates": 23,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "max_ideation_ambiguity",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4541",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:require_refinement_ambiguity_gate": {
+      "service_reference_candidates": 1,
+      "test_reference_candidates": 18,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "require_refinement_ambiguity_gate",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4544",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:max_refinement_ambiguity": {
+      "service_reference_candidates": 3,
+      "test_reference_candidates": 19,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "max_refinement_ambiguity",
+        "annotation": "int",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4545",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:require_spec_resource_task_coverage": {
+      "service_reference_candidates": 14,
+      "test_reference_candidates": 5,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "require_spec_resource_task_coverage",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4547",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:auto_derive_spec_resources_enabled": {
+      "service_reference_candidates": 8,
+      "test_reference_candidates": 21,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "auto_derive_spec_resources_enabled",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4550",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:auto_derive_spec_resource_types": {
+      "service_reference_candidates": 8,
+      "test_reference_candidates": 19,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "auto_derive_spec_resource_types",
+        "annotation": "list[SpecResourceType]",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4551",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:require_test_task_for_bug": {
+      "service_reference_candidates": 16,
+      "test_reference_candidates": 7,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "require_test_task_for_bug",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4560",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:bug_test_gate_min_severity": {
+      "service_reference_candidates": 14,
+      "test_reference_candidates": 2,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "bug_test_gate_min_severity",
+        "annotation": "str",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4561",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    },
+    "board_setting:skip_test_evidence_global": {
+      "service_reference_candidates": 8,
+      "test_reference_candidates": 9,
+      "field_source": {
+        "model": "BoardSettings",
+        "field": "skip_test_evidence_global",
+        "annotation": "bool",
+        "reference": "core:src/okto_pulse/core/models/schemas.py:4571",
+        "git_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+        "lexical_lookup": true
+      }
+    }
+  },
+  "gate_candidate_anchors": {
+    "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.execute": [
+      "gate_contract:code_attestor_admission"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/domain/card_transition.py#bug_regression_gate_applies": [
+      "gate_contract:bug_regression"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/domain/task_validation_policy.py#resolve_task_validation_config": [
+      "gate_contract:task_validation_thresholds"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/ambiguity_assessment.py#AmbiguityGateService.evaluate": [
+      "gate_contract:ideation_ambiguity",
+      "gate_contract:refinement_ambiguity"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration": [
+      "gate_contract:ideation_ambiguity",
+      "gate_contract:refinement_ambiguity"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/checklist.py#ChecklistService.evaluate_spec_gate": [
+      "gate_contract:spec_checklist"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/code_evidence.py#CodeEvidenceService._enforce_receipt_content_policy": [
+      "gate_contract:code_evidence_receipt_content"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._card_execution_blockers": [
+      "gate_contract:code_traceability_card_execution"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._card_target_blockers": [
+      "gate_contract:code_traceability_card_target"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._refinement_evidence_blockers": [
+      "gate_contract:code_traceability_refinement_evidence"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._spec_disposition_blockers": [
+      "gate_contract:code_traceability_spec_evidence_disposition"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/delivery_evidence.py#resolve_delivery_gate_mode": [
+      "gate_contract:delivery_evidence"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._effective": [
+      "gate_contract:mockup_design_system"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._gate_mode": [
+      "gate_contract:mockup_design_system"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._violation_reason": [
+      "gate_contract:mockup_design_system"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.evaluate_screen": [
+      "gate_contract:mockup_design_system"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.gate_delta": [
+      "gate_contract:mockup_design_system"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/design_system.py#gate_entity_screen_mockups": [
+      "gate_contract:mockup_design_system"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_gate_readiness": [
+      "gate_contract:spec_dependencies"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_validation_gate_error": [
+      "gate_contract:spec_validation"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService._resolve_validation_config": [
+      "gate_contract:task_validation_thresholds"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService.submit_task_validation": [
+      "gate_contract:task_validation_thresholds"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#CardService.validation_config_for_card": [
+      "gate_contract:task_validation_thresholds"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#IdeationService._enforce_ambiguity_gate": [
+      "gate_contract:ideation_ambiguity"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#IdeationService.set_ambiguity_gate_skip": [
+      "gate_contract:human_control_required"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#RefinementService._enforce_ambiguity_gate": [
+      "gate_contract:refinement_ambiguity"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#RefinementService.set_ambiguity_gate_skip": [
+      "gate_contract:human_control_required"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_checklist_gate": [
+      "gate_contract:spec_checklist"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_evaluation_gate": [
+      "gate_contract:spec_qualitative_evaluation"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_spec_requirement_lint_gate": [
+      "gate_contract:spec_planning_requirement_lint"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._enforce_test_scenario_evidence_gate": [
+      "gate_contract:test_scenario_evidence"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService._resolve_spec_validation_config": [
+      "gate_contract:spec_validation"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.submit_spec_validation": [
+      "gate_contract:spec_validation"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.validate_completion_gates": [
+      "gate_contract:sdlc_coverage_and_tasks"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#_board_cognitive_readiness_policy": [
+      "gate_contract:cognitive_readiness"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#_cognitive_readiness_blocking_active": [
+      "gate_contract:cognitive_readiness"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block": [
+      "gate_contract:architecture_propagation_closeout"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block_metadata": [
+      "gate_contract:architecture_propagation_closeout"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_findings_block": [
+      "gate_contract:architecture_findings_closeout"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_propagation_block": [
+      "gate_contract:architecture_propagation_closeout"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_entity_completion": [
+      "gate_contract:architecture_propagation_closeout"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_architecture_findings": [
+      "gate_contract:architecture_findings_closeout",
+      "gate_contract:architecture_propagation_closeout"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion": [
+      "gate_contract:architecture_findings_closeout",
+      "gate_contract:architecture_propagation_closeout",
+      "gate_contract:resource_gate"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_architecture_validation_resource": [
+      "gate_contract:resource_gate"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_resource_task_coverage": [
+      "gate_contract:resource_gate"
+    ],
+    "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness": [
+      "gate_contract:spec_planning_architecture",
+      "gate_contract:spec_planning_policy_compliance",
+      "gate_contract:spec_planning_requirement_lint",
+      "gate_contract:spec_planning_resource_coverage"
+    ]
+  },
+  "counts": {
+    "normalized_contracts": 63,
+    "declaration_anchors": 229,
+    "module_anchors": 18,
+    "board_settings": 58,
+    "board_settings_with_lexical_lookup": 52,
+    "board_setting_service_mentions": 1813,
+    "board_setting_test_mentions": 2781,
+    "gate_candidates": 1166,
+    "gate_candidates_with_direct_anchors": 46
+  }
+}

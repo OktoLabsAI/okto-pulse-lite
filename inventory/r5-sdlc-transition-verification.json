@@ -1,0 +1,250 @@
+{
+  "scope": "Compare all native SDLC transition contracts between the pinned Community Core and the installed Lite registry.",
+  "candidate": "accb31b43212e86cc251dd0684d3bc7fc6d73b00",
+  "census": {
+    "path": "inventory/r5-sdlc-transition-census.json",
+    "sha256": "62179096f4c559dbc195953d7e79f38720f3964494c5f64229a1b3bac47cbfbc"
+  },
+  "negative_controls": [
+    {
+      "mutation": "remove retained Test and Bug migration return",
+      "rejected": true,
+      "diagnostic": "Pinned SDLC transitions removed or changed: ['card:in_progress->not_started:test,bug']"
+    },
+    {
+      "mutation": "remove Policy Compliance from a retained completion",
+      "rejected": true,
+      "diagnostic": "Pinned SDLC transitions removed or changed: ['card:in_progress->done']"
+    },
+    {
+      "mutation": "remove dependency admission from the approved Review start",
+      "rejected": true,
+      "diagnostic": "Unexpected contract for approved SDLC transition spec:review->in_progress"
+    },
+    {
+      "mutation": "add an unapproved direct start",
+      "rejected": true,
+      "diagnostic": "SDLC transition additions differ from the authorized inventory"
+    }
+  ],
+  "installed": {
+    "verified_registry_edges": 84,
+    "verified_states": {
+      "story": [
+        "draft",
+        "triage",
+        "ready",
+        "converted"
+      ],
+      "ideation": [
+        "draft",
+        "review",
+        "approved",
+        "evaluating",
+        "done",
+        "cancelled"
+      ],
+      "refinement": [
+        "draft",
+        "review",
+        "approved",
+        "done",
+        "cancelled"
+      ],
+      "spec": [
+        "draft",
+        "review",
+        "approved",
+        "validated",
+        "in_progress",
+        "done",
+        "cancelled"
+      ],
+      "card": [
+        "not_started",
+        "started",
+        "in_progress",
+        "validation",
+        "rejected",
+        "on_hold",
+        "done",
+        "cancelled"
+      ],
+      "test_scenario": [
+        "draft",
+        "ready",
+        "automated",
+        "passed",
+        "failed"
+      ]
+    },
+    "source_hashes": {
+      "core/domain/enums.py": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e",
+      "core/domain/sdlc_registry.py": "de76c71233a1229bd071c17697c28b4d7d2ad2adb275d36f572bc7e339bfad1f"
+    },
+    "source_paths": {
+      "enums": "D:\\tmp\\r5-mcp-planning-read-1b31\\runtime\\Lib\\site-packages\\core\\domain\\enums.py",
+      "sdlc_registry": "D:\\tmp\\r5-mcp-planning-read-1b31\\runtime\\Lib\\site-packages\\core\\domain\\sdlc_registry.py"
+    },
+    "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "wheel": "D:/tmp/r5-mcp-planning-read-1b31/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "functional_tests": {
+    "core": {
+      "passed": 77,
+      "junit": {
+        "path": "D:/tmp/r5-sdlc-census-accb/core.xml",
+        "sha256": "beab1e8a3a4c5a1294827932e0de4b6aee6c15367c4aa3d6eb9de67918a8e2b5"
+      }
+    },
+    "transport": {
+      "passed": 7,
+      "junit": {
+        "path": "D:/tmp/r5-sdlc-census-accb/transport.xml",
+        "sha256": "2c0446f0e2bf19efb29e07649a19b407abf3585829f014969160eaa6506276dc"
+      }
+    }
+  },
+  "acceptance": {
+    "A02": "PARTIAL",
+    "A03": "PARTIAL",
+    "A04": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "gate_matrix_registry_replay": {
+    "pinned_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "pinned_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "release_artifact_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+    "verified_wheel_registry_members": {
+      "core/domain/sdlc_registry.py": "de76c71233a1229bd071c17697c28b4d7d2ad2adb275d36f572bc7e339bfad1f",
+      "core/domain/enums.py": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e"
+    },
+    "registry_gate_rows": 18,
+    "pinned_gated_edges": 51,
+    "approved_lite_gated_edges": 4,
+    "no_gate_edges": {
+      "pinned": 27,
+      "lite_added": 2
+    },
+    "indexed_board_controls": [
+      "max_ideation_ambiguity",
+      "max_refinement_ambiguity",
+      "require_ideation_ambiguity_gate",
+      "require_refinement_ambiguity_gate",
+      "require_spec_validation",
+      "require_task_validation",
+      "skip_cognitive_consolidation",
+      "skip_test_evidence_global"
+    ],
+    "statuses": {
+      "KEEP": 15,
+      "MODIFY": 3
+    },
+    "negative_controls": {
+      "omit_registry_gate": {
+        "rejected": true,
+        "diagnostic": "Pinned SDLC gate labels: missing ['gate_contract:sdlc_legacy_migration_return'], extra []"
+      },
+      "remove_completion_precondition": {
+        "rejected": true,
+        "diagnostic": "gate_contract:sdlc_coverage_and_tasks"
+      },
+      "register_none_as_gate": {
+        "rejected": true,
+        "diagnostic": "Pinned SDLC gate labels: missing [], extra ['gate_contract:sdlc_none']"
+      },
+      "change_typed_board_default": {
+        "rejected": true,
+        "diagnostic": "gate_contract:sdlc_task_validation Board default for require_task_validation"
+      }
+    },
+    "matrix": {
+      "path": "GATE_MATRIX.csv",
+      "sha256_lf": "3f33a79bd825e9aed8384a3f8a3018d8d6a2e79367af6ea478773221b60b0c9a"
+    },
+    "scope": "Registry contracts, their Board controls linked to the pinned schema, and the exact packaged registry. Service evaluation has separate qualification."
+  },
+  "native_rest_status_replay": {
+    "scope": "Native read-only REST projection by explicit status on the Community tag and current Lite. Subtype-specific and internal Card transitions remain covered by their dedicated cases.",
+    "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/sdlc-rest-status-replay/read-transitions.py",
+      "sha256": "d1b4bca462fca022acf1bae112dd41648a2bfe12b3d6a13e4a892dbcf4672769"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/tagged.json.gz",
+          "sha256": "63266341d13575c0db64a51e19898d0871bc3b6f3df412f5867017e937172342"
+        },
+        "terminal": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/tagged.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/tagged-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/lite.json.gz",
+          "sha256": "165b4a59bec8868be56be51ac3f84e9f04ec54b86dd0cffc3a64e72be5485adc"
+        },
+        "terminal": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/lite.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/sdlc-rest-status-replay/lite-installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  },
+  "native_card_subtypes_replay": {
+    "scope": "Entity-specific REST preview and move on disposable Cards in migrated, current, Validation and Rejected states. The seed runner creates Cards and stops on its first preview refusal. The replay runner records the missing fixture policy heads and compares persisted statuses and activity.",
+    "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runners": {
+      "seed": {
+        "path": "inventory/evidence/sdlc-card-subtypes-replay/card-subtypes.py",
+        "sha256": "3cba86ebf045fc659d925e7edf32033992fa041e59d6b875dc6c5e4898befd7b"
+      },
+      "replay": {
+        "path": "inventory/evidence/sdlc-card-subtypes-replay/resume-card-subtypes.py",
+        "sha256": "a86b4f34a1e5a443972de6e36045203be166a9b8368a9460e04ebb9e938797ff"
+      }
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/tagged.json.gz",
+          "sha256": "493a69d5da6a31c3c0b81951ebfa5dd49ab6a2c6f228f6cf3a2fda171dbdd16c"
+        },
+        "terminal": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/tagged.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/tagged-installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/lite.json.gz",
+          "sha256": "7bfbb3cad332aca0685dcd263d49853221e2c61ff718789bce3acc1a52bedba1"
+        },
+        "terminal": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/lite.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/sdlc-card-subtypes-replay/lite-installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  }
+}

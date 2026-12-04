@@ -1,0 +1,224 @@
+{
+  "tested_commit": "1555bd47382da55ef51d5475f96b68ec8583e4de",
+  "command": [
+    "python",
+    "-B",
+    "scripts/verify_lite_inventory.py",
+    "--verify-replay-artifacts",
+    "--output",
+    "inventory-strict.json"
+  ],
+  "verifier_git_blob": "ecdfd0d64e8b598bd03d557e261b021c31166d26",
+  "change_matrix_git_blob": "55186c4e0bf2040429573a4b3eed332bcf07adc3",
+  "matrix_sha256": "034e91b1c13f0c7165d68bd04c110f9dfb552cec888ea34142b6f476069cdda9",
+  "matrix_identities": 33587,
+  "identities_with_evidence_links": 33587,
+  "distinct_evidence_paths": 435,
+  "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
+  "artifacts": {
+    "result": {
+      "path": "inventory/evidence/integrated-inventory-replay/graph-cognitive-strict.json",
+      "sha256": "fdb66abff6a221a30a7d8ffb3a49f663b4fa22e6c374fdfd7ded81a97e2d3616"
+    },
+    "terminal": {
+      "path": "inventory/evidence/integrated-inventory-replay/graph-cognitive-strict.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "log": {
+      "path": "inventory/evidence/integrated-inventory-replay/graph-cognitive-strict.log",
+      "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+    }
+  },
+  "historical_replay": {
+    "tested_commit": "46d8fbaf5277ac08864bc040e1fa1ae824ebc328",
+    "verifier_git_blob": "cf881433cb6609d8f63c1f15737e57c06f8b6368",
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.json",
+        "sha256": "019d314d02e3a7c47ef572f0bab550c863d9a720797f7de3fc398664679243ea"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/inventory-strict.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    },
+    "distinct_evidence_paths": 433
+  },
+  "tagged_ui_capture_bindings": 132,
+  "ui_report_screenshots": 999,
+  "previous_replay": {
+    "tested_commit": "dc2ff79c977de2a7cee086e761644d9fda7eb05c",
+    "verifier_git_blob": "fb7b17198d48a186ec1e5d1e35196b789f4cac1a",
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/card-impact-strict.json",
+        "sha256": "8023165930acd7e67dc9fb9d7969ca2b94424c14ebebaf7f54a729c4178244be"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/card-impact-strict.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/card-impact-strict.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    },
+    "distinct_evidence_paths": 435,
+    "tagged_ui_capture_bindings": 132,
+    "ui_report_screenshots": 999
+  },
+  "verified_installed_writer_pair": {
+    "per_edition": {
+      "tagged": 12,
+      "lite": 12
+    },
+    "delegated_core_cases": 5,
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df"
+  },
+  "verified_pinned_file_replay": {
+    "pinned_files": 5338,
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review": 0,
+    "modified_files_missing_without_review": 0,
+    "analytics_files_checked": 45,
+    "analytics_files_requiring_review": 0,
+    "verified_file_reviews": 182,
+    "stale_file_reviews": 0,
+    "tested_commit": "7554d3825591cdfc32938da79555d8d43ad78979"
+  },
+  "architecture_boundaries_replay": {
+    "tested_commit": "c7a85760d74fe19d858794675d7488c9e61d9699",
+    "verifier_git_blob": "8bdd0989ea3dcf81babe9fb7bb4f8012f824710f",
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/architecture-boundaries-strict.json",
+        "sha256": "a02a47d3a6c1e8ece158a6009c04ca85046182d9823ef222d8dc7de4d80fde51"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/architecture-boundaries-strict.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/architecture-boundaries-strict.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    },
+    "distinct_evidence_paths": 434,
+    "tagged_ui_capture_bindings": 131,
+    "ui_report_screenshots": 995
+  },
+  "writer_authority_replay": {
+    "tested_commit": "dad093b79408ba31085f876995f28ef425a5a630",
+    "verifier_git_blob": "ecdfd0d64e8b598bd03d557e261b021c31166d26",
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.json",
+        "sha256": "f79df714f233773b8dd6c8a4315e1092e1a8c9dbc69071bd46a0f488a1740f3e"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/writer-authority-strict.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    },
+    "distinct_evidence_paths": 435,
+    "tagged_ui_capture_bindings": 132,
+    "ui_report_screenshots": 999
+  },
+  "spec_verification_editors": {
+    "pairs": 4,
+    "identical_decision_pairs": 2,
+    "retained_editors": 2,
+    "saved_and_reopened_specs": {
+      "baseline": 2,
+      "lite": 2
+    }
+  },
+  "spec_editor_verifier_git_blob": "45a9f847f534239eb0c6f7231a5146b2b8164a0a",
+  "spec_editor_replay": {
+    "tested_commit": "6ea57c78ae11ec8ff602c3b82370b029332adb52",
+    "verifier_git_blob": "ecdfd0d64e8b598bd03d557e261b021c31166d26",
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/spec-editor-save-strict.json",
+        "sha256": "7d31420191063034fcc7d8a983ec6dd2963922918567aabf9831770eab8dc9f8"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/spec-editor-save-strict.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/spec-editor-save-strict.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    },
+    "distinct_evidence_paths": 435,
+    "tagged_ui_capture_bindings": 132,
+    "ui_report_screenshots": 999
+  },
+  "installed_endpoint_resolution": {
+    "node_types": 11,
+    "relationship_names": 16,
+    "directed_endpoint_pairs": 85,
+    "resolver_cases": 2448,
+    "resolver_accepted": 92,
+    "resolver_denials": 2356
+  },
+  "populated_cognitive_inventory": {
+    "baseline": {
+      "relational_precedes": 3,
+      "projected_precedes": 1,
+      "projected_nodes": 3,
+      "pending_destination": true,
+      "cognitive_inventory_http": 503
+    },
+    "lite": {
+      "relational_precedes": 3,
+      "projected_precedes": 1,
+      "projected_nodes": 3,
+      "pending_destination": true,
+      "cognitive_inventory_http": 503
+    }
+  },
+  "graph_verifier_git_blobs": {
+    "scripts/lite_grafx_schema_inventory.py": "3e2c963b566d21ec179b8efaa27076ae2d120b55",
+    "scripts/verify_lite_cognitive_rest.py": "21574cde035083875d294666556c08eaa1c745b7"
+  },
+  "local_default_ci_projection_replay": {
+    "tested_commit": "9ac050ab9bdc78e043f23fd54a59b8707ef18e9d",
+    "command": [
+      "python",
+      "-B",
+      "scripts/verify_lite_inventory.py"
+    ],
+    "python": "3.13.1",
+    "scope": "Local replay of the default CI inventory entry point.",
+    "matrix_identities": 33587,
+    "distinct_evidence_paths": 435,
+    "installed_projection_suite": {
+      "modules": 5,
+      "passed_in_both": 60
+    },
+    "artifacts": {
+      "result": {
+        "path": "inventory/evidence/integrated-inventory-replay/graph-projection-default.json",
+        "sha256": "6f40843853492afbc19f12fb7092a5139197689667187820b0c77890e3ada3da"
+      },
+      "terminal": {
+        "path": "inventory/evidence/integrated-inventory-replay/graph-projection-default.exit",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "log": {
+        "path": "inventory/evidence/integrated-inventory-replay/graph-projection-default.log",
+        "sha256": "ec3c8430158393f883afaa8c3a14cc4ec35e3c54a791776247ac1bc0606696f8"
+      }
+    }
+  }
+}

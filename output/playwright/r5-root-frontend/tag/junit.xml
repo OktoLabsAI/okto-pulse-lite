@@ -1,0 +1,20 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="106.877317">
+<testsuite name="explore.spec.ts" timestamp="2026-11-24T09:52:11.166Z" hostname="" tests="1" failures="0" skipped="0" time="3.057" errors="0">
+<testcase name="home opens the selected Board and exposes its five stage views" classname="explore.spec.ts" time="3.057">
+</testcase>
+</testsuite>
+<testsuite name="explore2.spec.ts" timestamp="2026-11-24T09:52:11.166Z" hostname="" tests="1" failures="0" skipped="0" time="3.042" errors="0">
+<testcase name="the Board menu opens the native Knowledge Graph and can return to Stories" classname="explore2.spec.ts" time="3.042">
+</testcase>
+</testsuite>
+<testsuite name="test_kg.spec.ts" timestamp="2026-11-24T09:52:11.166Z" hostname="" tests="4" failures="0" skipped="0" time="94.762" errors="0">
+<testcase name="empty Board opens the English Knowledge Graph help" classname="test_kg.spec.ts" time="2.573">
+</testcase>
+<testcase name="Knowledge Graph help section headers share the same left edge" classname="test_kg.spec.ts" time="3.104">
+</testcase>
+<testcase name="v0.4.3 historical-consolidation route assumptions are absent" classname="test_kg.spec.ts" time="2.296">
+</testcase>
+<testcase name="native consolidation projects a Card and its parent Spec into the Board graph" classname="test_kg.spec.ts" time="86.789">
+</testcase>
+</testsuite>
+</testsuites>

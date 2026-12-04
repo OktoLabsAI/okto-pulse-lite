@@ -1,0 +1,51 @@
+
+ RUN  v4.1.4 C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/guidance/source/frontend
+
+ ✓ src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx (4 tests) 2333ms
+     ✓ deep-links to the canonical contract and exposes its governance markers  745ms
+     ✓ restores the opener dialog when the explicit close action is used  1153ms
+stderr | src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx > Code Traceability passive Community surfaces > shows the matrix coverage state and lets an authorized Draft editor skip it
+Warning: An update to EvidenceMatrixPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at EvidenceMatrixPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/guidance/source/frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx:263:32)
+Warning: An update to EvidenceMatrixPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at EvidenceMatrixPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/guidance/source/frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx:263:32)
+
+ ✓ src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx (41 tests) 11023ms
+     ✓ replaces repeated agent-mediated notices with contextual Help links  904ms
+     ✓ renders accepted projections in the existing modal design without investigation controls  512ms
+     ✓ opens Submission guide on Refinement and Task and copies an agent-mediated workflow  443ms
+     ✓ records human Evidence revocation separately from the immutable attestation  508ms
+     ✓ keeps the target draft on Spec changes until its base is explicitly reviewed  361ms
+     ✓ requires target base review when the selected source receipt changes  441ms
+     ✓ keeps the target draft but blocks it when its source disappears or reading fails  339ms
+     ✓ requires explicit review after a typed target conflict, preserving intent for retry  537ms
+     ✓ ignores an old target mutation response after switching Cards  484ms
+     ✓ does not conflict or reset a target draft when the authoritative base is unchanged  347ms
+     ✓ records and clears a human waiver through the exact Card-scoped contracts  646ms
+     ✓ appends a closed overlap acknowledgement and reuses the dependency flow  471ms
+     ✓ removes already-open human mutation forms immediately when authority is lost  2280ms
+
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+   Start at  09:20:13
+   Duration  21.04s (transform 1.61s, setup 1.06s, import 10.92s, tests 13.36s, environment 6.58s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/guidance/guide-tests.xml

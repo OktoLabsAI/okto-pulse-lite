@@ -1,0 +1,62 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+      },
+      "package_members": 1485
+    }
+  ],
+  "original_stores_used": false,
+  "decisions": {
+    "edited_before": {
+      "reason": "coverage_incomplete",
+      "http": 409,
+      "status": "in_progress",
+      "status_history": 0,
+      "spec_override": false,
+      "coverage_facts_preserved": true
+    },
+    "control_override": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "status_history": 1,
+      "spec_override": true,
+      "coverage_facts_preserved": true
+    },
+    "edited_after_restart": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "status_history": 1,
+      "spec_override": false,
+      "coverage_facts_preserved": true
+    },
+    "edited_pending": {
+      "reason": "cards_incomplete",
+      "http": 409,
+      "status": "in_progress",
+      "status_history": 0,
+      "spec_override": false,
+      "coverage_facts_preserved": true
+    },
+    "control_after_restart": {
+      "reason": "coverage_incomplete",
+      "http": 409,
+      "status": "in_progress",
+      "status_history": 0,
+      "spec_override": false,
+      "coverage_facts_preserved": true
+    },
+    "edited_restored": {
+      "reason": "coverage_incomplete",
+      "http": 409,
+      "status": "in_progress",
+      "status_history": 0,
+      "spec_override": false,
+      "coverage_facts_preserved": true
+    }
+  }
+}

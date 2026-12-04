@@ -1,0 +1,261 @@
+{
+  "scope": "Spec planning Architecture, resource allocation and Policy Compliance applicability and policy explanations.",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate": {
+    "source_commit": "541f069774b02dc5e33d03d63a4990f787e1475c",
+    "wheel": {
+      "path": "D:/tmp/r5-gate-status-adc6/wheel/replay-before-html-normalization.whl",
+      "sha256": "b034b2c85373e0356c427af871ccafdf70e3cf24801c9cb04229daec120710b4"
+    },
+    "installed_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "447b28c92ee20a2b07c55a23fbdf2527df328641b64cab15551612d331a8d660",
+      "wheel_sha256": "b034b2c85373e0356c427af871ccafdf70e3cf24801c9cb04229daec120710b4",
+      "installed_member_count": 1486
+    }
+  },
+  "previous_installed_gate_census": "inventory/r5-installed-planning-gate-census.json",
+  "installed_replay": {
+    "transport_fields": [
+      "state",
+      "mode",
+      "native_result",
+      "reason_codes"
+    ],
+    "shared_projection_components": 16,
+    "settings_paths_read_after_restart": 58,
+    "old_and_new_reasons": {
+      "initial": {
+        "key": "architecture",
+        "before": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "after": [
+          "ready",
+          "off",
+          "off",
+          [
+            "architecture_not_required_by_board_policy"
+          ]
+        ]
+      },
+      "disable_resource_coverage": {
+        "key": "resource_coverage",
+        "before": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "after": [
+          "ready",
+          "off",
+          "off",
+          [
+            "resource_task_coverage_disabled_by_board_policy"
+          ]
+        ]
+      },
+      "disable_spec_validation": {
+        "key": "resource_coverage",
+        "before": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "after": [
+          "ready",
+          "off",
+          "off",
+          [
+            "spec_validation_disabled_by_board_policy"
+          ]
+        ]
+      },
+      "after_restart": {
+        "key": "resource_coverage",
+        "before": [
+          "ready",
+          "off",
+          "off",
+          []
+        ],
+        "after": [
+          "ready",
+          "off",
+          "off",
+          [
+            "spec_validation_disabled_by_board_policy"
+          ]
+        ]
+      },
+      "after_architecture_not_applicable": {
+        "key": "architecture",
+        "before": [
+          "ready",
+          "blocking",
+          "passed",
+          []
+        ],
+        "after": [
+          "ready",
+          "blocking",
+          "not_applicable",
+          [
+            "architecture_marked_not_applicable"
+          ]
+        ]
+      }
+    },
+    "agent_policy_compliance": [
+      "unavailable",
+      null,
+      null,
+      [
+        "read_access_required"
+      ]
+    ],
+    "raw_report": {
+      "path": "D:/tmp/r5-gate-status-adc6/installed.json",
+      "sha256": "12b0b246f190b54843561c7ec2d5df512788d323b5f602df05cbdc9eeec813db"
+    }
+  },
+  "browser": {
+    "before": [
+      "Architecture\nOff",
+      "Resource allocation\nOff",
+      "Policy compliance\nNot applicable"
+    ],
+    "after": [
+      "Architecture\nNot applicable",
+      "Resource allocation\nRequired",
+      "Policy compliance\nNot applicable"
+    ],
+    "mobile": [
+      "Architecture\nNot applicable",
+      "Resource allocation\nRequired",
+      "Policy compliance\nNot applicable"
+    ],
+    "persisted": [
+      {
+        "field": "auto_derive_spec_resources_enabled",
+        "http_status": 200,
+        "persisted": true
+      },
+      {
+        "field": "require_spec_resource_task_coverage",
+        "http_status": 200,
+        "persisted": true
+      }
+    ],
+    "desktop_viewport": [
+      1440,
+      1000
+    ],
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "recorded_checks": {
+      "path": "D:/tmp/r5-gate-status-adc6/browser-checks.log",
+      "sha256": "3b3ca7266b5cb95e00197012c84b6126ea7d43bef435d34179467ed08937f130"
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-gate-status/desktop-policy-off.png",
+        "sha256": "c814d7dc57b503febd60b6d7837ed8d256e273c567ac3fcf69536a36273fdfa2"
+      },
+      {
+        "path": "output/playwright/r5-gate-status/desktop-active-policy.png",
+        "sha256": "f24cf959bc37e116164409ccbe311d83d6ca780ade4255511fd0f5fd280c4f5f"
+      },
+      {
+        "path": "output/playwright/r5-gate-status/mobile-active-policy.png",
+        "sha256": "db9bf6f511df692347d0fcf90f1387cfb983c3110daf0a65fd56eb366124af9f"
+      }
+    ],
+    "board_settings_readback_after_restart": true,
+    "unbound_checklist_response": {
+      "http_status": 422,
+      "reason_code": "checklist_board_binding_missing"
+    }
+  },
+  "regressions": {
+    "native_before": {
+      "tests": 16,
+      "failed": 10,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-gate-status-adc6/backend-red.xml",
+        "sha256": "7328b8f22a0938ee627769a80f6770e293a7f19c67557250abce6916fcfb998f"
+      }
+    },
+    "native_after": {
+      "tests": 152,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-gate-status-adc6/backend-green.xml",
+        "sha256": "46184c03eb93bd07ac15fbf138b981caf057561a1e3f48b2cde5d7d425e456c4"
+      }
+    },
+    "frontend_before": {
+      "tests": 20,
+      "failed": 5,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-gate-status-adc6/frontend-red.xml",
+        "sha256": "1ae9ed5baec6dfe08432926558251f06cb52302177d3edbc0e2e5cf799777f40"
+      }
+    },
+    "frontend_after": {
+      "tests": 79,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-gate-status-adc6/frontend-final.xml",
+        "sha256": "17c5a13439d2b38743efc2854fedd69ed4e3dd39939e6b8652b11c70fea794f8"
+      }
+    }
+  },
+  "acceptance": {
+    "A04": "PARTIAL",
+    "A16": "PARTIAL",
+    "A61": "PARTIAL",
+    "A62": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "release_candidate": {
+    "source_commit": "0f30491790c412a20b845abd11334f7b08c5cdca",
+    "wheel": "D:/tmp/r5-gate-status-adc6/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "installed_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "500157add1125c5716c9874ce6dbe1b366a8f78c54cabdf5c5d5deea05b5e178",
+      "wheel_sha256": "83d7ff7787faf1c0bc46359481f7c2759654f3c3ca6ea5edd75d15a75183b610",
+      "installed_member_count": 1486
+    },
+    "artifact_comparison": {
+      "changed_members": [
+        "okto_pulse_lite-0.4.3.dist-info/RECORD",
+        "pulse_lite/frontend_dist/index.html",
+        "pulse_lite/frontend_dist/pulse-frontend-contract.json"
+      ],
+      "html_only_line_endings": true
+    }
+  },
+  "paired_native_resource_policies": "inventory/r5-resource-coverage-board-verification.json"
+}

@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "scope": "Relational missing-reference gate readback and visibility for Spec and Card completion",
+  "authority": [
+    "M08",
+    "M09",
+    "M14",
+    "K15",
+    "K17",
+    "A16",
+    "A46"
+  ],
+  "candidate_product_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36",
+  "wheel": {
+    "wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+    "changed_wheel_members": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-qxgO4SX8.js",
+      "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-rF3F4QGp.js",
+      "pulse_lite/frontend_dist/assets/chunk-727SXJPM--HZSvd9c.js",
+      "pulse_lite/frontend_dist/assets/chunk-727SXJPM-DRbJ76uv.js",
+      "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-BnmmWN3a.js",
+      "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-DqLBZrM9.js",
+      "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-B4p9lZF_.js",
+      "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-B51rTKoI.js",
+      "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-B4p9lZF_.js",
+      "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-B51rTKoI.js",
+      "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-Boc2-DUf.js",
+      "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-BrEusuH3.js",
+      "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-CipDsqqu.js",
+      "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-K0JWiHCF.js",
+      "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-BYrtOSrI.js",
+      "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-Dl375kOQ.js",
+      "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-B2h3oSzK.js",
+      "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-B7iBcXqZ.js",
+      "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-CgceWXR8.js",
+      "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-Cu2dvfLa.js",
+      "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-B9we4THc.js",
+      "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-CDnQhtu6.js",
+      "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-BI0L1PXW.js",
+      "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-DXtiRCp5.js",
+      "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-BRv-VsLA.js",
+      "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-CU1prX9E.js",
+      "pulse_lite/frontend_dist/assets/index-BVmxel6y.js",
+      "pulse_lite/frontend_dist/assets/index-DF3vOeLB.js",
+      "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-CbZaySIo.js",
+      "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-CsyTqtE4.js",
+      "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-Bt7tNRk0.js",
+      "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-DaMOiC5e.js",
+      "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-HVKS-KUo.js",
+      "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-OkGCoXLG.js",
+      "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-DFqDwcvP.js",
+      "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-mPNeVFJn.js",
+      "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-DiyaR_GO.js",
+      "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-Nbqt1BaE.js",
+      "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-64vdSlpD.js",
+      "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CW6ueuJm.js",
+      "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-I4cT-nAh.js",
+      "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-dE5wh5gN.js",
+      "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-CjU4ir8t.js",
+      "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-dCkJo1zG.js",
+      "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DHW7mRcY.js",
+      "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-xEjSEAQh.js",
+      "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-BeDkL6bV.js",
+      "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-Q_Rjd_u_.js",
+      "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-CenKawSK.js",
+      "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-Dpb-QmH1.js",
+      "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-1DTO-OxU.js",
+      "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-DaIMsVgw.js",
+      "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-C0rtYjel.js",
+      "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-DbzvFZw7.js",
+      "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-D6TG4v0U.js",
+      "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-Duagknh1.js",
+      "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-BYqNIOrE.js",
+      "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-CmPrzm-B.js",
+      "pulse_lite/frontend_dist/index.html",
+      "pulse_lite/frontend_dist/pulse-frontend-contract.json",
+      "pulse_lite/inbound/lite_mcp_progress.py",
+      "pulse_lite/inbound/lite_mcp_transition.py",
+      "pulse_lite/resources/mcp-contracts/pulse_next.output.schema.json",
+      "pulse_lite/resources/mcp-contracts/pulse_report_progress.output.schema.json",
+      "pulse_lite/resources/mcp-contracts/pulse_transition.output.schema.json"
+    ],
+    "packaged_frontend_files": 80,
+    "embedded_frontend_git_tree": "376b133e45a840795581377cf220dfe5a1cc25f4"
+  },
+  "published_output_schemas": {
+    "pulse_next": {
+      "path": "contracts/migration/pulse_next.output.schema.json",
+      "source_sha256_lf": "18b450294941f7fcc29018cce1af1e3dc5ce5bac257ce45c3d56e50e04e53d04",
+      "malformed_records_rejected": 5
+    },
+    "pulse_report_progress": {
+      "path": "contracts/migration/pulse_report_progress.output.schema.json",
+      "source_sha256_lf": "69cecf5d4361eeed3056d5827e91a23ad57684ff7aee1bf943f4d89aff5fdc52",
+      "malformed_records_rejected": 5
+    },
+    "pulse_transition": {
+      "path": "contracts/migration/pulse_transition.output.schema.json",
+      "source_sha256_lf": "edb8756db838f69e184903361498a28a1ddc8dc47fab8d2527a4638bed2947b1",
+      "malformed_records_rejected": 5
+    }
+  },
+  "rest": "Existing Spec and Card entity details supply the native missing_link_context. No route or REST field was added.",
+  "installed_suite": {
+    "passed": 8,
+    "cases": [
+      "tests.test_lite_completion::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+      "tests.test_native_missing_link_gate::test_current_reference_gate_over_native_source_does_not_wait_on_graph[native_schema]",
+      "tests.test_lite_mcp_progress::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+      "tests.test_lite_mcp_host::test_lite_admission_saturation_uses_the_public_error_contract",
+      "tests.test_lite_mcp_host::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+      "tests.test_lite_mcp_host::test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+      "tests.test_lite_mcp_host::test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+      "tests.test_lite_mcp_host::test_lite_resource_list_uses_the_workspace_resolver_and_revision"
+    ],
+    "junit_sha256": "83aabd8628e3c830bdd8aff264a7daf10d35f45b5bd56fbb0ceadd2c46fd1334",
+    "sources_sha256_lf": {
+      "tests/test_lite_completion.py": "4c3bb5341c94fbec71cd76ed0a3a06d5e1fbfee91dd2e1c6f95bbd52d5b6a4ea",
+      "tests/test_native_missing_link_gate.py": "059a0e5d604d03bd986de7180833e3f388e867ee83089bb6ca9d9955b2dcbca7",
+      "tests/test_lite_mcp_progress.py": "0e8fb4a18185b00ba51702d9be734f0791bc869958d19b621a2ce80125810064",
+      "tests/test_lite_mcp_host.py": "34d8a6afb6bc88d15133646e74981073b7dce7c02faedd248571a5a3a5cd1fb9"
+    }
+  },
+  "frontend_suite": {
+    "passed": 117,
+    "sources_sha256_lf": {
+      "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": "8020cabdf9d7b068fa5a5eab255ad65ca60ae5e47916a184246ceeadb1a9448e",
+      "frontend/src/components/kanban/__tests__/CardModal.test.tsx": "40448800ebaf4f5030146f2482e6f1193809357a1a28464d41ae4b3ccb671e3b",
+      "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": "4154549578cf4231a568700fe6774afc1914253f3ab4654e039cf568f28275a4"
+    },
+    "bundled_tree_sha256": "f57f923853f9e8dbfe2361a7e6ae20af38061052b4d3ee9e4769d1287a4e835e"
+  },
+  "browser": {
+    "fixture": "One disposable Spec served by the installed wheel with zero unresolved references.",
+    "observed": [
+      "Disabled · Advisory / Skipped",
+      "Enabled · Blocking / Passed"
+    ],
+    "image_sha256": {
+      "output/playwright/r5-reference-gate/reference-gate-advisory.png": "eee26a24eb34fba920b9f976d473e5af3b49a0ec6570feeaa3bf8ef6bb2f515a",
+      "output/playwright/r5-reference-gate/reference-gate-blocking-passed.png": "21f5233f81693a65bad8c48c18f85def7fda243a15627f7f084e9a8e29bd0698"
+    },
+    "startup_observation": "The initial browser load recorded HTTP 503 on Board runtime activation. The Spec detail and policy readback were available."
+  },
+  "public_mcp": {
+    "tool_count": 19,
+    "resource_count": 8,
+    "names_match_prior": true
+  }
+}

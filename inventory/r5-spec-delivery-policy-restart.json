@@ -1,0 +1,39 @@
+{
+  "scope": "Spec closeout with two persisted Board delivery modes over identical authored scope.",
+  "fixture": "Only the status of the two disposable Specs was staged offline. Board policies, observations and transitions used the installed REST and MCP servers.",
+  "gate_ids": [
+    "board_setting:delivery_evidence_gate",
+    "gate_contract:delivery_evidence"
+  ],
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel": {
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "runner": {
+    "path": "scripts/verify_lite_spec_delivery_policy.py",
+    "sha256": "8204b6423c1b8c6768cff06135a6883f8af215126d05f60eb4e955ffb32a0c05"
+  },
+  "capture": {
+    "path": "inventory/evidence/board-settings/spec-delivery/observed.json",
+    "sha256": "6e64b045284d1afbe9b9bfc47025e19b2696c9ddad87e4d6baaa33228b4246ea"
+  },
+  "process_logs": [
+    {
+      "path": "inventory/evidence/board-settings/spec-delivery/serve-1.log",
+      "sha256": "d434d1bcc03a4e7765e9f3809088b9dbbe03b453031667cb0eb6eb74687d4288"
+    },
+    {
+      "path": "inventory/evidence/board-settings/spec-delivery/serve-2.log",
+      "sha256": "c2783d032fb9e0f84d9e14b4f8f8748a1e21a171eb130d45fe212d3a8b11cc7e"
+    },
+    {
+      "path": "inventory/evidence/board-settings/spec-delivery/serve-3.log",
+      "sha256": "0738a683852c2d9e7429d5d99e2e4ca6f271e6eb4641cd4cf728cf8adc06caae"
+    },
+    {
+      "path": "inventory/evidence/board-settings/spec-delivery/serve-4.log",
+      "sha256": "429a861efdaa5f6c197654ad02002c8dcb176525c46d00ed1b1c42fbef24b78d"
+    }
+  ]
+}

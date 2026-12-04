@@ -1,0 +1,242 @@
+{
+  "acceptance": [
+    "A08",
+    "A23",
+    "A26",
+    "A44",
+    "A45",
+    "A68",
+    "A84",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "K09",
+    "K11",
+    "K12",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "test_runs": {
+    "native_delete_cascade_rest_contracts_and_compensation": {
+      "passed": 119,
+      "failed": 0,
+      "junit_sha256": "c06e674d5a524d0dce2d766e3cdc3bb24181e658734536da572bb8332a0eab66"
+    },
+    "source_entity_and_knowledge_scope": {
+      "passed": 4,
+      "failed": 0,
+      "junit_sha256": "c4b769fa8e6c6acdf35ffa9c5a408e6d35333693067f854e58fce19aec3e1f4d"
+    },
+    "source_attachment_read_and_delete": {
+      "passed": 1,
+      "failed": 0,
+      "junit_sha256": "7223a92148b7d4d9c8094df2865b558be57938a564bbf5562c16d6d4223d03b4"
+    },
+    "installed_entity_knowledge_and_attachment_paths_and_retirement": {
+      "passed": 6,
+      "failed": 0,
+      "junit_sha256": "b92264d8368b9069a6021e2c9802a415436110d8f84a81312129d2b9f8a40381"
+    },
+    "internal_spec_evaluation_missing_edition_fixture": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "f666186503173c8be72b78ef29d3ac3b2966b2e1d84b185dc2cb14475da676ae"
+    },
+    "internal_spec_evaluation_delete": {
+      "passed": 1,
+      "failed": 0,
+      "junit_sha256": "05058e138cd6c5b6ae42e539439139b2195690ddaac5c2af76a9e0c0813aae13"
+    }
+  },
+  "runtime_wheel_sha256": "8ad5226db33bdc4afdefd773dfe2172b0ac2199185bfbdabd80400e46daef2f3",
+  "candidate_wheel_sha256": "e601a9d9a120e7c8d3390554b08941d5df592f538feee3b508b27eb7fb69ed4e",
+  "changed_wheel_members_after_runtime_test": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_matching": 38,
+  "original_stores_used": false,
+  "runtime_evidence": [
+    "The installed registry and installed Core executed the retained endpoints against disposable SQLite.",
+    "Card, Ideation, Refinement and Spec deletes rejected another Board and removed only the intended entity and native dependents.",
+    "Knowledge deletes required the correct Ideation, Refinement or Spec parent and kept the neighboring records.",
+    "Attachment deletion rejected the wrong Card and Board, removed exactly one file, and left a second download intact.",
+    "Lite pulse_read full and REST Card detail returned equal attachment arrays for the same Task.",
+    "Reversible Lite retirement still operated through the native archive or cancel path."
+  ],
+  "operations": {
+    "okto_pulse_list_attachments": {
+      "rest": "GET:/api/v1/cards/{card_id}",
+      "native_behavior": "full native Card attachments projection in REST and Lite pulse_read",
+      "required_legacy_fields": [
+        "board_id",
+        "card_id"
+      ],
+      "field_mapping": {
+        "board_id": "resolved from the authorized Card in REST; required in Lite pulse_read",
+        "card_id": "path.card_id in REST or Lite target_id with a matching Card subtype and profile=full"
+      },
+      "destination": "pulse_read",
+      "http_status": "200",
+      "baseline_and_installed_operation_signatures_and_schema_components_match": true,
+      "additional_lite_selector": "target_type=task|test|bug with profile=full",
+      "response_projection": {
+        "path": "result.attachments in Lite; attachments in REST Card detail",
+        "filename": "original_filename",
+        "id": "id",
+        "mime_type": "mime_type",
+        "size": "size",
+        "uploaded_by": "uploaded_by",
+        "created_at": "created_at",
+        "additional_fields": [
+          "card_id",
+          "filename (stored name)"
+        ]
+      }
+    },
+    "okto_pulse_delete_attachment": {
+      "rest": "DELETE:/api/v1/attachments/{board_id}/{card_id}/{attachment_id}",
+      "native_behavior": "Board- and Card-scoped native attachment removal with storage compensation",
+      "required_legacy_fields": [
+        "board_id",
+        "attachment_id"
+      ],
+      "field_mapping": {
+        "board_id": "path.board_id",
+        "attachment_id": "path.attachment_id within the path.card_id parent"
+      },
+      "destination": "REST/UI-only",
+      "http_status": "204",
+      "baseline_and_installed_operation_signatures_and_schema_components_match": true,
+      "additional_rest_path_parameter": "card_id"
+    },
+    "okto_pulse_delete_card": {
+      "rest": "DELETE:/api/v1/cards/{card_id}",
+      "native_behavior": "native deletion under the entity's Board authority and existing cascade rules",
+      "required_legacy_fields": [
+        "board_id",
+        "card_id"
+      ],
+      "field_mapping": {
+        "board_id": "resolved from the authorized card",
+        "card_id": "path.card_id"
+      },
+      "destination": "REST/UI-only",
+      "http_status": "204",
+      "baseline_and_installed_operation_signatures_and_schema_components_match": true
+    },
+    "okto_pulse_delete_ideation": {
+      "rest": "DELETE:/api/v1/ideations/{ideation_id}",
+      "native_behavior": "native deletion under the entity's Board authority and existing cascade rules",
+      "required_legacy_fields": [
+        "board_id",
+        "ideation_id"
+      ],
+      "field_mapping": {
+        "board_id": "resolved from the authorized ideation",
+        "ideation_id": "path.ideation_id"
+      },
+      "destination": "REST/UI-only",
+      "http_status": "204",
+      "baseline_and_installed_operation_signatures_and_schema_components_match": true
+    },
+    "okto_pulse_delete_refinement": {
+      "rest": "DELETE:/api/v1/refinements/{refinement_id}",
+      "native_behavior": "native deletion under the entity's Board authority and existing cascade rules",
+      "required_legacy_fields": [
+        "board_id",
+        "refinement_id"
+      ],
+      "field_mapping": {
+        "board_id": "resolved from the authorized refinement",
+        "refinement_id": "path.refinement_id"
+      },
+      "destination": "REST/UI-only",
+      "http_status": "204",
+      "baseline_and_installed_operation_signatures_and_schema_components_match": true
+    },
+    "okto_pulse_delete_spec": {
+      "rest": "DELETE:/api/v1/specs/{spec_id}",
+      "native_behavior": "native deletion under the entity's Board authority and existing cascade rules",
+      "required_legacy_fields": [
+        "board_id",
+        "spec_id"
+      ],
+      "field_mapping": {
+        "board_id": "resolved from the authorized spec",
+        "spec_id": "path.spec_id"
+      },
+      "destination": "REST/UI-only",
+      "http_status": "204",
+      "baseline_and_installed_operation_signatures_and_schema_components_match": true
+    },
+    "okto_pulse_delete_ideation_knowledge": {
+      "rest": "DELETE:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+      "native_behavior": "native Knowledge removal scoped to the parent and preserving other entries",
+      "required_legacy_fields": [
+        "board_id",
+        "ideation_id",
+        "knowledge_id"
+      ],
+      "field_mapping": {
+        "board_id": "resolved from the authorized ideation",
+        "ideation_id": "path.ideation_id",
+        "knowledge_id": "path.knowledge_id within the selected parent"
+      },
+      "destination": "REST/UI-only",
+      "http_status": "204",
+      "baseline_and_installed_operation_signatures_and_schema_components_match": true
+    },
+    "okto_pulse_delete_refinement_knowledge": {
+      "rest": "DELETE:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+      "native_behavior": "native Knowledge removal scoped to the parent and preserving other entries",
+      "required_legacy_fields": [
+        "board_id",
+        "refinement_id",
+        "knowledge_id"
+      ],
+      "field_mapping": {
+        "board_id": "resolved from the authorized refinement",
+        "refinement_id": "path.refinement_id",
+        "knowledge_id": "path.knowledge_id within the selected parent"
+      },
+      "destination": "REST/UI-only",
+      "http_status": "204",
+      "baseline_and_installed_operation_signatures_and_schema_components_match": true
+    },
+    "okto_pulse_delete_spec_knowledge": {
+      "rest": "DELETE:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+      "native_behavior": "native Knowledge removal scoped to the parent and preserving other entries",
+      "required_legacy_fields": [
+        "board_id",
+        "spec_id",
+        "knowledge_id"
+      ],
+      "field_mapping": {
+        "board_id": "resolved from the authorized spec",
+        "spec_id": "path.spec_id",
+        "knowledge_id": "path.knowledge_id within the selected parent"
+      },
+      "destination": "REST/UI-only",
+      "http_status": "204",
+      "baseline_and_installed_operation_signatures_and_schema_components_match": true
+    }
+  },
+  "still_pending": {
+    "tool": "okto_pulse_delete_spec_evaluation",
+    "reason": "The internal native author-owned evaluation delete still works. The Lite public catalog and REST registry lack a corresponding entry point.",
+    "test": "upstream/core/tests/test_r01a_mcp_spec_uow.py::test_spec_evaluation_same_board_read_and_delete"
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 217,
+    "PENDING": 65,
+    "PASS": 8
+  },
+  "qualification": "Selected transport coverage. A44 and final cross-surface A92 remain open."
+}

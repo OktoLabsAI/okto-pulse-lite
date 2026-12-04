@@ -1,0 +1,565 @@
+{
+  "edition": "tagged",
+  "original_stores_used": false,
+  "board_name": "Dependency audit Board",
+  "cases": {
+    "desktop": {
+      "title": "Dependency audit source desktop",
+      "spec": "d02821a3-283e-421b-b646-fee17708a150",
+      "target_title": "Dependency audit prerequisite desktop",
+      "target": "53bef26f-7f95-4e84-876c-cc981057c761",
+      "initial": {
+        "id": "d02821a3-283e-421b-b646-fee17708a150",
+        "title": "Dependency audit source desktop",
+        "status": "draft",
+        "version": 1,
+        "edition": 1
+      },
+      "target_initial": {
+        "id": "53bef26f-7f95-4e84-876c-cc981057c761",
+        "title": "Dependency audit prerequisite desktop",
+        "status": "draft",
+        "version": 1,
+        "edition": 1
+      }
+    },
+    "mobile": {
+      "title": "Dependency audit source mobile",
+      "spec": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+      "target_title": "Dependency audit prerequisite mobile",
+      "target": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+      "initial": {
+        "id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "title": "Dependency audit source mobile",
+        "status": "draft",
+        "version": 1,
+        "edition": 1
+      },
+      "target_initial": {
+        "id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+        "title": "Dependency audit prerequisite mobile",
+        "status": "draft",
+        "version": 1,
+        "edition": 1
+      }
+    }
+  },
+  "board": "ef46b6a2-5c4a-4270-bbf6-15659590353e",
+  "after_add": {
+    "desktop": {
+      "outgoing": {
+        "id": "179b56e5-e33f-40e6-8222-002f20642288",
+        "dependent_spec_id": "d02821a3-283e-421b-b646-fee17708a150",
+        "prerequisite_spec_id": "53bef26f-7f95-4e84-876c-cc981057c761",
+        "active": true,
+        "created_at": "2026-11-30T18:07:42.792061Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": null,
+        "removed_at": null,
+        "removed_by": null,
+        "removed_by_type": null,
+        "removed_by_name": null,
+        "removal_reason": null,
+        "direction": "depends_on",
+        "related_spec": {
+          "id": "53bef26f-7f95-4e84-876c-cc981057c761",
+          "title": "Dependency audit prerequisite desktop",
+          "status": "draft",
+          "edition": 1,
+          "version": 1,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": true,
+          "remove_reason_code": null,
+          "can_navigate": true
+        }
+      },
+      "incoming": {
+        "id": "179b56e5-e33f-40e6-8222-002f20642288",
+        "dependent_spec_id": "d02821a3-283e-421b-b646-fee17708a150",
+        "prerequisite_spec_id": "53bef26f-7f95-4e84-876c-cc981057c761",
+        "active": true,
+        "created_at": "2026-11-30T18:07:42.792061Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": null,
+        "removed_at": null,
+        "removed_by": null,
+        "removed_by_type": null,
+        "removed_by_name": null,
+        "removal_reason": null,
+        "direction": "required_by",
+        "related_spec": {
+          "id": "d02821a3-283e-421b-b646-fee17708a150",
+          "title": "Dependency audit source desktop",
+          "status": "draft",
+          "edition": 1,
+          "version": 2,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": false,
+          "remove_reason_code": "incoming_dependency_read_only",
+          "can_navigate": true
+        }
+      },
+      "spec": {
+        "id": "d02821a3-283e-421b-b646-fee17708a150",
+        "title": "Dependency audit source desktop",
+        "status": "draft",
+        "version": 2,
+        "edition": 1
+      }
+    },
+    "mobile": {
+      "outgoing": {
+        "id": "d9f209bf-7711-47fb-ab1e-ec8944a65f87",
+        "dependent_spec_id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "prerequisite_spec_id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+        "active": true,
+        "created_at": "2026-11-30T18:08:35.983943Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": null,
+        "removed_at": null,
+        "removed_by": null,
+        "removed_by_type": null,
+        "removed_by_name": null,
+        "removal_reason": null,
+        "direction": "depends_on",
+        "related_spec": {
+          "id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+          "title": "Dependency audit prerequisite mobile",
+          "status": "draft",
+          "edition": 1,
+          "version": 1,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": true,
+          "remove_reason_code": null,
+          "can_navigate": true
+        }
+      },
+      "incoming": {
+        "id": "d9f209bf-7711-47fb-ab1e-ec8944a65f87",
+        "dependent_spec_id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "prerequisite_spec_id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+        "active": true,
+        "created_at": "2026-11-30T18:08:35.983943Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": null,
+        "removed_at": null,
+        "removed_by": null,
+        "removed_by_type": null,
+        "removed_by_name": null,
+        "removal_reason": null,
+        "direction": "required_by",
+        "related_spec": {
+          "id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+          "title": "Dependency audit source mobile",
+          "status": "draft",
+          "edition": 1,
+          "version": 2,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": false,
+          "remove_reason_code": "incoming_dependency_read_only",
+          "can_navigate": true
+        }
+      },
+      "spec": {
+        "id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "title": "Dependency audit source mobile",
+        "status": "draft",
+        "version": 2,
+        "edition": 1
+      }
+    }
+  },
+  "after_restart": {
+    "desktop": {
+      "outgoing": {
+        "id": "179b56e5-e33f-40e6-8222-002f20642288",
+        "dependent_spec_id": "d02821a3-283e-421b-b646-fee17708a150",
+        "prerequisite_spec_id": "53bef26f-7f95-4e84-876c-cc981057c761",
+        "active": true,
+        "created_at": "2026-11-30T18:07:42.792061Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": null,
+        "removed_at": null,
+        "removed_by": null,
+        "removed_by_type": null,
+        "removed_by_name": null,
+        "removal_reason": null,
+        "direction": "depends_on",
+        "related_spec": {
+          "id": "53bef26f-7f95-4e84-876c-cc981057c761",
+          "title": "Dependency audit prerequisite desktop",
+          "status": "draft",
+          "edition": 1,
+          "version": 1,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": true,
+          "remove_reason_code": null,
+          "can_navigate": true
+        }
+      },
+      "incoming": {
+        "id": "179b56e5-e33f-40e6-8222-002f20642288",
+        "dependent_spec_id": "d02821a3-283e-421b-b646-fee17708a150",
+        "prerequisite_spec_id": "53bef26f-7f95-4e84-876c-cc981057c761",
+        "active": true,
+        "created_at": "2026-11-30T18:07:42.792061Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": null,
+        "removed_at": null,
+        "removed_by": null,
+        "removed_by_type": null,
+        "removed_by_name": null,
+        "removal_reason": null,
+        "direction": "required_by",
+        "related_spec": {
+          "id": "d02821a3-283e-421b-b646-fee17708a150",
+          "title": "Dependency audit source desktop",
+          "status": "draft",
+          "edition": 1,
+          "version": 2,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": false,
+          "remove_reason_code": "incoming_dependency_read_only",
+          "can_navigate": true
+        }
+      },
+      "spec": {
+        "id": "d02821a3-283e-421b-b646-fee17708a150",
+        "title": "Dependency audit source desktop",
+        "status": "draft",
+        "version": 2,
+        "edition": 1
+      }
+    },
+    "mobile": {
+      "outgoing": {
+        "id": "d9f209bf-7711-47fb-ab1e-ec8944a65f87",
+        "dependent_spec_id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "prerequisite_spec_id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+        "active": true,
+        "created_at": "2026-11-30T18:08:35.983943Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": null,
+        "removed_at": null,
+        "removed_by": null,
+        "removed_by_type": null,
+        "removed_by_name": null,
+        "removal_reason": null,
+        "direction": "depends_on",
+        "related_spec": {
+          "id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+          "title": "Dependency audit prerequisite mobile",
+          "status": "draft",
+          "edition": 1,
+          "version": 1,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": true,
+          "remove_reason_code": null,
+          "can_navigate": true
+        }
+      },
+      "incoming": {
+        "id": "d9f209bf-7711-47fb-ab1e-ec8944a65f87",
+        "dependent_spec_id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "prerequisite_spec_id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+        "active": true,
+        "created_at": "2026-11-30T18:08:35.983943Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": null,
+        "removed_at": null,
+        "removed_by": null,
+        "removed_by_type": null,
+        "removed_by_name": null,
+        "removal_reason": null,
+        "direction": "required_by",
+        "related_spec": {
+          "id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+          "title": "Dependency audit source mobile",
+          "status": "draft",
+          "edition": 1,
+          "version": 2,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": false,
+          "remove_reason_code": "incoming_dependency_read_only",
+          "can_navigate": true
+        }
+      },
+      "spec": {
+        "id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "title": "Dependency audit source mobile",
+        "status": "draft",
+        "version": 2,
+        "edition": 1
+      }
+    }
+  },
+  "after_remove": {
+    "desktop": {
+      "outgoing": {
+        "id": "179b56e5-e33f-40e6-8222-002f20642288",
+        "dependent_spec_id": "d02821a3-283e-421b-b646-fee17708a150",
+        "prerequisite_spec_id": "53bef26f-7f95-4e84-876c-cc981057c761",
+        "active": false,
+        "created_at": "2026-11-30T18:07:42.792061Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": 3,
+        "removed_at": "2026-11-30T18:09:47.128260Z",
+        "removed_by": "local-user",
+        "removed_by_type": "user",
+        "removed_by_name": "Owner",
+        "removal_reason": "The first draft no longer depends on this prerequisite.",
+        "direction": "depends_on",
+        "related_spec": {
+          "id": "53bef26f-7f95-4e84-876c-cc981057c761",
+          "title": "Dependency audit prerequisite desktop",
+          "status": "draft",
+          "edition": 1,
+          "version": 1,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": false,
+          "remove_reason_code": "dependency_removed",
+          "can_navigate": true
+        }
+      },
+      "incoming": {
+        "id": "179b56e5-e33f-40e6-8222-002f20642288",
+        "dependent_spec_id": "d02821a3-283e-421b-b646-fee17708a150",
+        "prerequisite_spec_id": "53bef26f-7f95-4e84-876c-cc981057c761",
+        "active": false,
+        "created_at": "2026-11-30T18:07:42.792061Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": 3,
+        "removed_at": "2026-11-30T18:09:47.128260Z",
+        "removed_by": "local-user",
+        "removed_by_type": "user",
+        "removed_by_name": "Owner",
+        "removal_reason": "The first draft no longer depends on this prerequisite.",
+        "direction": "required_by",
+        "related_spec": {
+          "id": "d02821a3-283e-421b-b646-fee17708a150",
+          "title": "Dependency audit source desktop",
+          "status": "draft",
+          "edition": 1,
+          "version": 3,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": false,
+          "remove_reason_code": "dependency_removed",
+          "can_navigate": true
+        }
+      },
+      "spec": {
+        "id": "d02821a3-283e-421b-b646-fee17708a150",
+        "title": "Dependency audit source desktop",
+        "status": "draft",
+        "version": 3,
+        "edition": 1
+      }
+    },
+    "mobile": {
+      "outgoing": {
+        "id": "d9f209bf-7711-47fb-ab1e-ec8944a65f87",
+        "dependent_spec_id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "prerequisite_spec_id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+        "active": false,
+        "created_at": "2026-11-30T18:08:35.983943Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": 3,
+        "removed_at": "2026-11-30T18:09:50.409403Z",
+        "removed_by": "local-user",
+        "removed_by_type": "user",
+        "removed_by_name": "Owner",
+        "removal_reason": "The first draft no longer depends on this prerequisite.",
+        "direction": "depends_on",
+        "related_spec": {
+          "id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+          "title": "Dependency audit prerequisite mobile",
+          "status": "draft",
+          "edition": 1,
+          "version": 1,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": false,
+          "remove_reason_code": "dependency_removed",
+          "can_navigate": true
+        }
+      },
+      "incoming": {
+        "id": "d9f209bf-7711-47fb-ab1e-ec8944a65f87",
+        "dependent_spec_id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "prerequisite_spec_id": "b242cc06-0f19-4988-b438-d3e25f53b2d5",
+        "active": false,
+        "created_at": "2026-11-30T18:08:35.983943Z",
+        "created_by": "local-user",
+        "created_by_type": "user",
+        "created_by_name": "Owner",
+        "satisfied": false,
+        "resolved_on_create": false,
+        "retrospective": false,
+        "introduced_at_spec_version": 2,
+        "source_status_on_create": "draft",
+        "target_status_on_create": "draft",
+        "target_version_on_create": 1,
+        "removed_at_spec_version": 3,
+        "removed_at": "2026-11-30T18:09:50.409403Z",
+        "removed_by": "local-user",
+        "removed_by_type": "user",
+        "removed_by_name": "Owner",
+        "removal_reason": "The first draft no longer depends on this prerequisite.",
+        "direction": "required_by",
+        "related_spec": {
+          "id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+          "title": "Dependency audit source mobile",
+          "status": "draft",
+          "edition": 1,
+          "version": 3,
+          "archived": false
+        },
+        "lineage": "cross_ideation",
+        "capabilities": {
+          "can_remove": false,
+          "remove_reason_code": "dependency_removed",
+          "can_navigate": true
+        }
+      },
+      "spec": {
+        "id": "5ae9c300-a726-4319-a4b9-81891ca25cc7",
+        "title": "Dependency audit source mobile",
+        "status": "draft",
+        "version": 3,
+        "edition": 1
+      }
+    }
+  },
+  "sqlite_integrity": "ok"
+}

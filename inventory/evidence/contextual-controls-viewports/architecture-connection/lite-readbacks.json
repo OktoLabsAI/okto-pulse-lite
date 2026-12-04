@@ -1,0 +1,244 @@
+{
+  "edition": "lite",
+  "before": {
+    "Desktop": {
+      "version": 2,
+      "diagram": "diag_66e21692",
+      "connection": {
+        "id": "edge",
+        "type": "arrow",
+        "sourceElementId": "adapter",
+        "targetElementId": "store",
+        "text": "Local persistence"
+      },
+      "interfaces": [
+        "11111111-2222-4333-8444-555555555555"
+      ],
+      "other_elements": [
+        {
+          "id": "adapter",
+          "type": "rectangle",
+          "x": -20,
+          "y": -140,
+          "width": 215,
+          "height": 88,
+          "text": "Application adapter",
+          "displayType": "Service"
+        },
+        {
+          "id": "store",
+          "type": "rectangle",
+          "x": -40,
+          "y": 65,
+          "width": 215,
+          "height": 88,
+          "text": "Project store",
+          "displayType": "Database"
+        }
+      ]
+    },
+    "Mobile": {
+      "version": 2,
+      "diagram": "diag_86a91cb7",
+      "connection": {
+        "id": "edge",
+        "type": "arrow",
+        "sourceElementId": "adapter",
+        "targetElementId": "store",
+        "text": "Local persistence"
+      },
+      "interfaces": [
+        "11111111-2222-4333-8444-555555555555"
+      ],
+      "other_elements": [
+        {
+          "id": "adapter",
+          "type": "rectangle",
+          "x": -20,
+          "y": -140,
+          "width": 215,
+          "height": 88,
+          "text": "Application adapter",
+          "displayType": "Service"
+        },
+        {
+          "id": "store",
+          "type": "rectangle",
+          "x": -40,
+          "y": 65,
+          "width": 215,
+          "height": 88,
+          "text": "Project store",
+          "displayType": "Database"
+        }
+      ]
+    }
+  },
+  "after": {
+    "Desktop": {
+      "version": 3,
+      "diagram": "diag_66e21692",
+      "connection": {
+        "id": "edge",
+        "type": "arrow",
+        "sourceElementId": "adapter",
+        "targetElementId": "store",
+        "text": "Local persistence",
+        "linkedInterfaceIds": [
+          "11111111-2222-4333-8444-555555555555"
+        ],
+        "connectionType": "elbow"
+      },
+      "interfaces": [
+        "11111111-2222-4333-8444-555555555555"
+      ],
+      "other_elements": [
+        {
+          "id": "adapter",
+          "type": "rectangle",
+          "x": -20,
+          "y": -140,
+          "width": 215,
+          "height": 88,
+          "text": "Application adapter",
+          "displayType": "Service"
+        },
+        {
+          "id": "store",
+          "type": "rectangle",
+          "x": -40,
+          "y": 65,
+          "width": 215,
+          "height": 88,
+          "text": "Project store",
+          "displayType": "Database"
+        }
+      ]
+    },
+    "Mobile": {
+      "version": 3,
+      "diagram": "diag_86a91cb7",
+      "connection": {
+        "id": "edge",
+        "type": "arrow",
+        "sourceElementId": "adapter",
+        "targetElementId": "store",
+        "text": "Local persistence",
+        "linkedInterfaceIds": [
+          "11111111-2222-4333-8444-555555555555"
+        ],
+        "connectionType": "elbow"
+      },
+      "interfaces": [
+        "11111111-2222-4333-8444-555555555555"
+      ],
+      "other_elements": [
+        {
+          "id": "adapter",
+          "type": "rectangle",
+          "x": -20,
+          "y": -140,
+          "width": 215,
+          "height": 88,
+          "text": "Application adapter",
+          "displayType": "Service"
+        },
+        {
+          "id": "store",
+          "type": "rectangle",
+          "x": -40,
+          "y": 65,
+          "width": 215,
+          "height": 88,
+          "text": "Project store",
+          "displayType": "Database"
+        }
+      ]
+    }
+  },
+  "restart": {
+    "Desktop": {
+      "version": 3,
+      "diagram": "diag_66e21692",
+      "connection": {
+        "id": "edge",
+        "type": "arrow",
+        "sourceElementId": "adapter",
+        "targetElementId": "store",
+        "text": "Local persistence",
+        "linkedInterfaceIds": [
+          "11111111-2222-4333-8444-555555555555"
+        ],
+        "connectionType": "elbow"
+      },
+      "interfaces": [
+        "11111111-2222-4333-8444-555555555555"
+      ],
+      "other_elements": [
+        {
+          "id": "adapter",
+          "type": "rectangle",
+          "x": -20,
+          "y": -140,
+          "width": 215,
+          "height": 88,
+          "text": "Application adapter",
+          "displayType": "Service"
+        },
+        {
+          "id": "store",
+          "type": "rectangle",
+          "x": -40,
+          "y": 65,
+          "width": 215,
+          "height": 88,
+          "text": "Project store",
+          "displayType": "Database"
+        }
+      ]
+    },
+    "Mobile": {
+      "version": 3,
+      "diagram": "diag_86a91cb7",
+      "connection": {
+        "id": "edge",
+        "type": "arrow",
+        "sourceElementId": "adapter",
+        "targetElementId": "store",
+        "text": "Local persistence",
+        "linkedInterfaceIds": [
+          "11111111-2222-4333-8444-555555555555"
+        ],
+        "connectionType": "elbow"
+      },
+      "interfaces": [
+        "11111111-2222-4333-8444-555555555555"
+      ],
+      "other_elements": [
+        {
+          "id": "adapter",
+          "type": "rectangle",
+          "x": -20,
+          "y": -140,
+          "width": 215,
+          "height": 88,
+          "text": "Application adapter",
+          "displayType": "Service"
+        },
+        {
+          "id": "store",
+          "type": "rectangle",
+          "x": -40,
+          "y": 65,
+          "width": 215,
+          "height": 88,
+          "text": "Project store",
+          "displayType": "Database"
+        }
+      ]
+    }
+  },
+  "original_stores_used": false,
+  "sqlite_integrity": "ok",
+  "interface_id": "11111111-2222-4333-8444-555555555555"
+}

@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_scenario_save:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "given": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "when": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "then": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "scenario_type": {
+              "default": "integration",
+              "description": "Scenario kind: unit, integration, e2e, manual, or negative. Use negative for invalid, forbidden, or denial paths that the product is expected to reject.",
+              "enum": [
+                "unit",
+                "integration",
+                "e2e",
+                "manual",
+                "negative"
+              ],
+              "type": "string"
+            },
+            "linked_criteria": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "notes": {
+              "default": "",
+              "type": "string"
+            },
+            "verification_method": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "automated_test",
+                    "static_analysis",
+                    "inspection",
+                    "demonstration"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "linked_task_ids": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "given",
+            "when",
+            "then"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "spec_id",
+        "request_id",
+        "expected_revision",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "given": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "when": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "then": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "scenario_type": {
+              "default": null,
+              "description": "Scenario kind: unit, integration, e2e, manual, or negative. Use negative for invalid, forbidden, or denial paths that the product is expected to reject. Omit to preserve the current type.",
+              "enum": [
+                "unit",
+                "integration",
+                "e2e",
+                "manual",
+                "negative"
+              ],
+              "type": "string"
+            },
+            "linked_criteria": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "notes": {
+              "default": "",
+              "type": "string"
+            },
+            "clear": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "notes",
+                  "linked_criteria",
+                  "verification_method"
+                ]
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            },
+            "verification_method": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "automated_test",
+                    "static_analysis",
+                    "inspection",
+                    "demonstration"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "spec_id",
+        "request_id",
+        "expected_revision",
+        "scenario_id",
+        "patch"
+      ]
+    }
+  ]
+}

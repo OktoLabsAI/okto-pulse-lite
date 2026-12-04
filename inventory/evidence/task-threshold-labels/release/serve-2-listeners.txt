@@ -1,0 +1,6 @@
+INFO:     Uvicorn running on http://127.0.0.1:64876 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://127.0.0.1:64875 (Press CTRL+C to quit)
+INFO:     Application shutdown complete.
+INFO:     Finished server process [41708]
+INFO:     Application shutdown complete.
+INFO:     Finished server process [41708]

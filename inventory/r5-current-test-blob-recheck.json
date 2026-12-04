@@ -1,0 +1,43 @@
+{
+  "scope": "Recheck every pinned declaration with only older passing test source observations. The test and application modules ran from a disposable Git archive. The renamed Spec Q&A case uses its existing matrix-authorized replacement.",
+  "source_commit": "5e585df217a9c218794fa82297bb5200802b831e",
+  "original_stores_used": false,
+  "runs": [
+    "replay-community-current-test-blobs-5e585df2",
+    "replay-core-current-test-blobs-pass-5e585df2"
+  ],
+  "declarations": 52,
+  "passing_variants": 65,
+  "replacement": {
+    "pinned_declaration": "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_spec_qa_service_flag_off_same_principal_accepted",
+    "authority": "M03/R02",
+    "selector": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_stored_allow_flag",
+    "tested_git_blob": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+    "artifacts": {
+      "selection": {
+        "path": "inventory/evidence/current-test-blobs/replacement/selection.json",
+        "sha256": "8d8e4f0eb6ec73bbc9b00c75841e8648fa721bdd917f019b4ea84f5ce289e3b2"
+      },
+      "collected": {
+        "path": "inventory/evidence/current-test-blobs/replacement/collected.json",
+        "sha256": "88662e6798d7a134eb39ab05d737c81e5e33be21b3269441b1913c45cc528c0f"
+      },
+      "junit": {
+        "path": "inventory/evidence/current-test-blobs/replacement/junit.xml",
+        "sha256": "8467b65680f2e9d063965319fed9a896d9e73c413eea22ce01529f3afc7c6e67"
+      },
+      "exit": {
+        "path": "inventory/evidence/current-test-blobs/replacement/exit.json",
+        "sha256": "f3b07e632b3835caf8ae30957bb0dbb6f86e5e999d7d2de61b55acd4249e3b8d"
+      },
+      "pytest": {
+        "path": "inventory/evidence/current-test-blobs/replacement/pytest.log",
+        "sha256": "c2587abf08ca16470d37036a94ae103fd2d5e371a20e7235d39b1cca9871b40d"
+      }
+    }
+  },
+  "runner": {
+    "path": "scripts/replay_lite_current_test_blobs.py",
+    "sha256": "f78f1307ef37a12f69ea01a6d49189a2f10dec12a631e62af6442946eb401c31"
+  }
+}

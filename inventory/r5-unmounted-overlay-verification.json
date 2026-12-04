@@ -1,0 +1,326 @@
+{
+  "scope": "Exact tagged and Lite source components rendered in one isolated harness with synthetic read-only API responses.",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "runtime_host": "source fixture",
+  "original_stores_used": false,
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "editions": {
+    "baseline": {
+      "source": {
+        "path": "inventory/evidence/unmounted-overlays/baseline/source.json",
+        "sha256": "be0a2e7c18f603c2cd10767bdfb501a580589d3d4a0aaf52af537595fd8539f8"
+      },
+      "build_log": {
+        "path": "inventory/evidence/unmounted-overlays/baseline/build.log",
+        "sha256": "9f0d529b171bedf06d735ab64449907fb8f1eb97573a5be1f2609992372e3212"
+      },
+      "build_exit": {
+        "path": "inventory/evidence/unmounted-overlays/baseline/build.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "build_payload_sha256": {
+        "assets/index-Chs47Wss.js": "da2008395a453c8a901aea899a0c999e5bd8915133ed327bc80cd8c5d4c48093",
+        "assets/index-LxirewYa.css": "3f8b300d396c258c6fdb650668de6f4fe5459c057697bbfb5c57affd9b32f138",
+        "index.html": "cf273b831a4dee9ac2862e6a4c99afd7f06da52b801cf04306b125546d242682"
+      },
+      "screenshots": {
+        "desktop": {
+          "share-board": {
+            "path": "output/playwright/r5-unmounted-overlays/baseline/desktop-share-board.png",
+            "sha256": "317f9e65bd4685436cafa82a3fa292944ef45060b949a81a1aeb4621ecaa0a4c",
+            "width": 1440,
+            "height": 960
+          },
+          "waiver-request-export": {
+            "path": "output/playwright/r5-unmounted-overlays/baseline/desktop-waiver-request-export.png",
+            "sha256": "e3b366dc79798be78c3c639cbdeb2b72b4db83a9495689f419975db5cebe4eea",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "share-board": {
+            "path": "output/playwright/r5-unmounted-overlays/baseline/mobile-share-board.png",
+            "sha256": "bd17a73816830b2437f8843f4fabfe51e8b08d3cff8945972caf3cb2aeaa644f",
+            "width": 390,
+            "height": 844
+          },
+          "waiver-request-export": {
+            "path": "output/playwright/r5-unmounted-overlays/baseline/mobile-waiver-request-export.png",
+            "sha256": "707030871b3fbddc1ede1bad48211bffaea7b3f8ca86a9352d6091b6c02f31f0",
+            "width": 390,
+            "height": 844
+          }
+        }
+      }
+    },
+    "lite": {
+      "source": {
+        "path": "inventory/evidence/unmounted-overlays/lite/source.json",
+        "sha256": "a9da33689f6a27a2df047b3839d4b4204ccd6e1d2664e319800349e1d75b99e3"
+      },
+      "build_log": {
+        "path": "inventory/evidence/unmounted-overlays/lite/build.log",
+        "sha256": "064c831eb8c381397b00d295261527c3e365ad1f312b1058dbba655470eb49a0"
+      },
+      "build_exit": {
+        "path": "inventory/evidence/unmounted-overlays/lite/build.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "build_payload_sha256": {
+        "assets/index-Db4Z7VLO.js": "c9fb7a39e53e45cb07a76e4b9a01d321ebf50942018f7c11e30c1efd8ebd614c",
+        "assets/index-DeBliEQI.css": "d2690dd1cefb771725f75cab2d00fb92b060c6ee6ad158bb59eaf0a396dbe96b",
+        "index.html": "ca744c38a3408aaaf7736adbbdcec0f87a6f9ad66f272237e3c3b8d478e0f4b0"
+      },
+      "screenshots": {
+        "desktop": {
+          "share-board": {
+            "path": "output/playwright/r5-unmounted-overlays/lite/desktop-share-board.png",
+            "sha256": "317f9e65bd4685436cafa82a3fa292944ef45060b949a81a1aeb4621ecaa0a4c",
+            "width": 1440,
+            "height": 960
+          },
+          "waiver-request-export": {
+            "path": "output/playwright/r5-unmounted-overlays/lite/desktop-waiver-request-export.png",
+            "sha256": "e3b366dc79798be78c3c639cbdeb2b72b4db83a9495689f419975db5cebe4eea",
+            "width": 1440,
+            "height": 960
+          }
+        },
+        "mobile": {
+          "share-board": {
+            "path": "output/playwright/r5-unmounted-overlays/lite/mobile-share-board.png",
+            "sha256": "bd17a73816830b2437f8843f4fabfe51e8b08d3cff8945972caf3cb2aeaa644f",
+            "width": 390,
+            "height": 844
+          },
+          "waiver-request-export": {
+            "path": "output/playwright/r5-unmounted-overlays/lite/mobile-waiver-request-export.png",
+            "sha256": "707030871b3fbddc1ede1bad48211bffaea7b3f8ca86a9352d6091b6c02f31f0",
+            "width": 390,
+            "height": 844
+          }
+        }
+      }
+    }
+  },
+  "browser": {
+    "scope": "source fixture",
+    "observations": {
+      "baseline": {
+        "desktop": {
+          "viewport": [
+            1440,
+            960
+          ],
+          "standaloneShareSlotPresent": false,
+          "share": {
+            "size": [
+              448,
+              217
+            ],
+            "readerRole": "viewer",
+            "closedWithEscape": true
+          },
+          "waiver": {
+            "size": [
+              768,
+              754
+            ],
+            "emptyJustificationDisabled": true,
+            "completeFormEnabled": true,
+            "cancelled": true
+          }
+        },
+        "mobile": {
+          "viewport": [
+            390,
+            844
+          ],
+          "standaloneShareSlotPresent": false,
+          "share": {
+            "size": [
+              358,
+              217
+            ],
+            "readerRole": "viewer",
+            "closedWithEscape": true
+          },
+          "waiver": {
+            "size": [
+              358,
+              760
+            ],
+            "emptyJustificationDisabled": true,
+            "completeFormEnabled": true,
+            "cancelled": true
+          }
+        }
+      },
+      "lite": {
+        "desktop": {
+          "viewport": [
+            1440,
+            960
+          ],
+          "standaloneShareSlotPresent": false,
+          "share": {
+            "size": [
+              448,
+              217
+            ],
+            "readerRole": "viewer",
+            "closedWithEscape": true
+          },
+          "waiver": {
+            "size": [
+              768,
+              754
+            ],
+            "emptyJustificationDisabled": true,
+            "completeFormEnabled": true,
+            "cancelled": true
+          }
+        },
+        "mobile": {
+          "viewport": [
+            390,
+            844
+          ],
+          "standaloneShareSlotPresent": false,
+          "share": {
+            "size": [
+              358,
+              217
+            ],
+            "readerRole": "viewer",
+            "closedWithEscape": true
+          },
+          "waiver": {
+            "size": [
+              358,
+              760
+            ],
+            "emptyJustificationDisabled": true,
+            "completeFormEnabled": true,
+            "cancelled": true
+          }
+        }
+      }
+    },
+    "calls": [
+      {
+        "origin": "http://127.0.0.1:61978",
+        "path": "/api/v1/me/permissions",
+        "method": "GET"
+      },
+      {
+        "origin": "http://127.0.0.1:61978",
+        "path": "/api/v1/boards/fixture-board/shares",
+        "method": "GET"
+      },
+      {
+        "origin": "http://127.0.0.1:61978",
+        "path": "/api/v1/me/permissions",
+        "method": "GET"
+      },
+      {
+        "origin": "http://127.0.0.1:61978",
+        "path": "/api/v1/boards/fixture-board/shares",
+        "method": "GET"
+      },
+      {
+        "origin": "http://127.0.0.1:61979",
+        "path": "/api/v1/me/permissions",
+        "method": "GET"
+      },
+      {
+        "origin": "http://127.0.0.1:61979",
+        "path": "/api/v1/boards/fixture-board/shares",
+        "method": "GET"
+      },
+      {
+        "origin": "http://127.0.0.1:61979",
+        "path": "/api/v1/me/permissions",
+        "method": "GET"
+      },
+      {
+        "origin": "http://127.0.0.1:61979",
+        "path": "/api/v1/boards/fixture-board/shares",
+        "method": "GET"
+      }
+    ],
+    "unexpected": [],
+    "pageErrors": []
+  },
+  "artifacts": {
+    "prepare.py": {
+      "path": "inventory/evidence/unmounted-overlays/prepare.py",
+      "sha256": "3bf35ae522f23c82b0906fc732d85181794205cdd943f544e32392062aa81535"
+    },
+    "audit.config.mjs": {
+      "path": "inventory/evidence/unmounted-overlays/audit.config.mjs",
+      "sha256": "3ec91aa0ef81bf9dd6bbc8361ed4fdc51a6868ee6277b145419dff1aa7d537a1"
+    },
+    "index.html": {
+      "path": "inventory/evidence/unmounted-overlays/index.html",
+      "sha256": "42d911565f8804b1234a9cb57fff06ce77cc2ae2904d9cd8c7f0278e8f8c8f1a"
+    },
+    "audit.tsx": {
+      "path": "inventory/evidence/unmounted-overlays/audit.tsx",
+      "sha256": "c75491ebbaed0abd53f964ef4baef30e6f626edda019e1d52296b08ff5341b89"
+    },
+    "serve.py": {
+      "path": "inventory/evidence/unmounted-overlays/serve.py",
+      "sha256": "737bd83415c755a0582c8200aa27d5b08329982ec28478ce033edf2721764c8f"
+    },
+    "browser.js": {
+      "path": "inventory/evidence/unmounted-overlays/browser.js",
+      "sha256": "0814091f1a8317a4a516fa7d7b8fa860ba66d4e035169189df66e5cef7e279f1"
+    },
+    "browser.log": {
+      "path": "inventory/evidence/unmounted-overlays/browser.log",
+      "sha256": "a7cd5f34412ef345b12c382f20662809d7e1f06279a45661a6c9d2bdbf5beaa8"
+    },
+    "browser.exit": {
+      "path": "inventory/evidence/unmounted-overlays/browser.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "server.exit": {
+      "path": "inventory/evidence/unmounted-overlays/server.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "focused_tests": {
+    "suites": 2,
+    "passed": 8,
+    "log": {
+      "path": "inventory/evidence/unmounted-overlays/focused.log",
+      "sha256": "3ccec86a1c23d87cdc3a01bc298a60c38007f0f5561f366333cbc8848d3a1e89"
+    },
+    "exit": {
+      "path": "inventory/evidence/unmounted-overlays/focused.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "identical_pngs": {
+    "desktop": {
+      "share-board": true,
+      "waiver-request-export": true
+    },
+    "mobile": {
+      "share-board": true,
+      "waiver-request-export": true
+    }
+  }
+}

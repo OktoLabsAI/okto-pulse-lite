@@ -1,0 +1,12 @@
+
+ RUN  v4.1.4 D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend
+
+ ✓ src/components/architecture/__tests__/ArchitectureBoundariesEditor.test.tsx (2 tests) 464ms
+     ✓ adds, edits and removes individual items without splitting punctuation or lines  435ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:17:41
+   Duration  3.22s (transform 66ms, setup 313ms, import 245ms, tests 464ms, environment 1.84s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/architecture-boundaries/paired/boundaries.xml

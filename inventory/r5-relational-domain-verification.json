@@ -1,0 +1,284 @@
+{
+  "scope": "Relational declaration census and paired in-memory schema build. No existing database was opened.",
+  "checked_candidate": "6fd4a487c56e6b31aa2969abafdfe41da43474eb",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "tag_source_replay_metadata": {
+    "unchanged_files": [
+      "architecture.csv",
+      "baseline-identity.json",
+      "files.csv",
+      "frontend_test_files.csv",
+      "gate_candidates.csv",
+      "resource_candidates.csv",
+      "test_baseline.csv"
+    ],
+    "previous_domain_declarations": 2430,
+    "domain_declarations": 2596,
+    "added_mapped_declarations": 166
+  },
+  "catalog": "inventory/baseline-relational-domain.json",
+  "previous_disposable_storage_evidence": "inventory/r5-installed-sqlite-preservation.json",
+  "recorded_runtime": {
+    "baseline": {
+      "python": "3.11.14",
+      "sqlite": "3.50.4",
+      "sqlalchemy": "2.0.49",
+      "format": 408,
+      "schema_sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+      "source_files": {
+        "models": {
+          "path": "okto_pulse/community/adapters/sqlalchemy_models.py",
+          "sha256": "11ba57479b50d80b2bda4f275bc858cdb11d30d4d32c26edfbe3b3c549e5f006",
+          "git_blob": "6385ccc54b233bda827b27ff6ada3c9429513576"
+        },
+        "schema": {
+          "path": "okto_pulse/community/adapters/current_relational_schema.py",
+          "sha256": "18568f7c3c568db37bb9bd45164428e6b031ce66a7b2ec2b447d33f6af474e41",
+          "git_blob": "cef1da6ec99361fb72f4aebcb856ba8434358a45"
+        }
+      }
+    },
+    "lite": {
+      "python": "3.12.12",
+      "sqlite": "3.50.4",
+      "sqlalchemy": "2.0.49",
+      "format": 411,
+      "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+      "source_files": {
+        "models": {
+          "path": "pulse_lite/adapters/sqlalchemy_models.py",
+          "sha256": "ace797fe7feb11438a74474fae4de93029283d3da11dd07678c0b02a2251717d"
+        },
+        "schema": {
+          "path": "pulse_lite/adapters/current_relational_schema.py",
+          "sha256": "d0150ead93ec92216e7ac972aabb5d6480e19e6449fbe301c9f2e487d2eb3097"
+        }
+      }
+    }
+  },
+  "lite_wheel": {
+    "sha256": "61dfa6015bbc9d3bcfeffabec734f98afb283ca4abcba063aa44946f6fbb2f1c",
+    "source_commit": "94e25810680247ca6ab0996104ef10944568efd1"
+  },
+  "baseline_counts": {
+    "relational_models": 168,
+    "relational_tables": 168,
+    "relational_columns": 2250,
+    "relational_foreign_keys": 276,
+    "relational_relationships": 87,
+    "relational_sqlite_objects": 1043
+  },
+  "comparison": {
+    "mapped_classes_matched": 168,
+    "table_definitions_matched": 168,
+    "sqlite_objects_matched": 1043,
+    "lite_only_mapped_classes": {
+      "LiteCardProgressRevisionRow": "lite_card_progress_revisions",
+      "LiteCorrectiveLinkRow": "lite_corrective_links",
+      "LiteMutationReceiptRow": "lite_mutation_receipts",
+      "LiteProgressResultRow": "lite_progress_results"
+    },
+    "lite_only_sqlite_objects": [
+      {
+        "kind": "index",
+        "name": "ix_lite_corrective_origin",
+        "table": "lite_corrective_links",
+        "introduced_in": 410,
+        "authority": [
+          "M06",
+          "M07",
+          "M12"
+        ]
+      },
+      {
+        "kind": "index",
+        "name": "ix_lite_corrective_spec",
+        "table": "lite_corrective_links",
+        "introduced_in": 410,
+        "authority": [
+          "M06",
+          "M07",
+          "M12"
+        ]
+      },
+      {
+        "kind": "index",
+        "name": "ix_lite_progress_board",
+        "table": "lite_progress_results",
+        "introduced_in": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ]
+      },
+      {
+        "kind": "index",
+        "name": "ix_lite_progress_card",
+        "table": "lite_progress_results",
+        "introduced_in": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ]
+      },
+      {
+        "kind": "index",
+        "name": "ux_lite_corrective_bug_active",
+        "table": "lite_corrective_links",
+        "introduced_in": 410,
+        "authority": [
+          "M06",
+          "M07",
+          "M12"
+        ]
+      },
+      {
+        "kind": "table",
+        "name": "lite_card_progress_revisions",
+        "table": "lite_card_progress_revisions",
+        "introduced_in": 411,
+        "authority": [
+          "M05",
+          "M08",
+          "M12",
+          "A1-07"
+        ]
+      },
+      {
+        "kind": "table",
+        "name": "lite_corrective_links",
+        "table": "lite_corrective_links",
+        "introduced_in": 410,
+        "authority": [
+          "M06",
+          "M07",
+          "M12"
+        ]
+      },
+      {
+        "kind": "table",
+        "name": "lite_mutation_receipts",
+        "table": "lite_mutation_receipts",
+        "introduced_in": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ]
+      },
+      {
+        "kind": "table",
+        "name": "lite_progress_results",
+        "table": "lite_progress_results",
+        "introduced_in": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ]
+      },
+      {
+        "kind": "trigger",
+        "name": "trg_lite_corrective_history_update",
+        "table": "lite_corrective_links",
+        "introduced_in": 410,
+        "authority": [
+          "M06",
+          "M07",
+          "M12"
+        ]
+      },
+      {
+        "kind": "trigger",
+        "name": "trg_lite_corrective_scope_insert",
+        "table": "lite_corrective_links",
+        "introduced_in": 410,
+        "authority": [
+          "M06",
+          "M07",
+          "M12"
+        ]
+      },
+      {
+        "kind": "trigger",
+        "name": "trg_lite_mutation_receipt_delete",
+        "table": "lite_mutation_receipts",
+        "introduced_in": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ]
+      },
+      {
+        "kind": "trigger",
+        "name": "trg_lite_mutation_receipt_update",
+        "table": "lite_mutation_receipts",
+        "introduced_in": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ]
+      },
+      {
+        "kind": "trigger",
+        "name": "trg_lite_progress_scope_insert",
+        "table": "lite_progress_results",
+        "introduced_in": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ]
+      },
+      {
+        "kind": "trigger",
+        "name": "trg_lite_progress_scope_update",
+        "table": "lite_progress_results",
+        "introduced_in": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ]
+      }
+    ]
+  },
+  "matrix_rows": 30559,
+  "pinned_runtime_replay_matches_catalog": true,
+  "catalog_canonical_sha256": "ffadf745d938e4cf96d4e2dac6842906c4c482db2bac95cd2c5905950fe2ab0f",
+  "rejected_in_memory_mutations": {
+    "missing domain declaration": "Mapped relational declarations disagree with the source domain inventory",
+    "wrong source line": "Relational model source or table mismatch: Board",
+    "table with no registered model": "Relational models do not cover each pinned table exactly once",
+    "unknown ORM relationship": "Unknown ORM relationship target or column on Board",
+    "unknown foreign key target": "Unknown foreign key column on agent_boards",
+    "changed SQLite object": "Relational inventory disagrees with the preserved SQLite fingerprint",
+    "wrong model source blob": "Relational inventory source is outside the pinned file census: files:community:src/okto_pulse/community/adapters/sqlalchemy_models.py"
+  },
+  "ci_inventory_result": {
+    "matrix_rows": 30559,
+    "replayed_classifications": 30559,
+    "full_report_sha256": "efbe00ceaa0cf23c8a21f62158ea64c68644b160d9526bdadfcf11f15d323006"
+  }
+}

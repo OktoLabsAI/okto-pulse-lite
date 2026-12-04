@@ -1,0 +1,13 @@
+{
+  "origin": "http://127.0.0.1:61274",
+  "board": "bd2e9031-36c7-407a-a232-d63a51e1d0ab",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "page_sizes": [
+    25,
+    1
+  ],
+  "second_spec": "Pagination test Spec 14"
+}

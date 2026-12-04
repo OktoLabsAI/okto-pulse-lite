@@ -1,0 +1,112 @@
+{
+  "acceptance": [
+    "A44",
+    "A46",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "ec3be3fbc6e737c9c98ed92a1ae9066953d94495973b4854de982dbe724f5ae0",
+  "preceding_wheel_sha256": "db76c7cae9377630233b13896793157df052b83b97dceee8b5f14cc202df5efb",
+  "wheel_members_changed": [
+    "core/application/use_cases/card_traceability.py",
+    "core/application/use_cases/spec_crud.py",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_relation.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "pulse_lite/resources/mcp-contracts/pulse_relation_save.input.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_relation_save.output.schema.json"
+  ],
+  "wheel_members_added": [
+    "pulse_lite/inbound/lite_mcp_task_links.py"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "rest_matches_preceding_installed_document": true,
+  "rest_operations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/specs/{spec_id}/link-card/{card_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}"
+    }
+  ],
+  "verification": {
+    "preceding_wheel_rejects_link": {
+      "expected_failure": true,
+      "junit_sha256": "ed6ffc71cf1ac3c37a844d5804ffd31a79cb5c4bc189cb4c5b835221c6d95109"
+    },
+    "source_sqlite": {
+      "passed": 3,
+      "failed": 0,
+      "junit_sha256": "8896e933b62d16ceb4837c43b048c160e6d5c41bf202ab8ae25000e306bcc3a4"
+    },
+    "installed_sqlite_and_controls": {
+      "passed": 12,
+      "failed": 0,
+      "junit_sha256": "540ac40816d184c8d292e052339281d8bd18ec9ed668840331407559f99660c8"
+    }
+  },
+  "runtime_observations": [
+    "The installed Lite relation covers attachment to the parent Spec and all eight typed child targets. Legacy short selectors have an explicit field-level migration map.",
+    "All successful child writes return the native coverage projection. Scenario backlinks persist on both the Spec child and the Card. Direct Functional Requirement links do not satisfy Business Rule coverage.",
+    "The validation-locked fixture accepts the same traceability writes as legacy MCP, preserves the current validation record and edition, and exposes the same persisted Community technical revision.",
+    "Native REST independently writes parent, scenario, integration and observability links. Each of the four OpenAPI operations matches the pinned baseline.",
+    "Board scope, Card type, permission and revision fences reject invalid writes. Identical request replay returns the original response, and changed reuse is a conflict."
+  ],
+  "tool": "okto_pulse_link_task",
+  "lite_field_mapping": {
+    "board_id": "board_id",
+    "card_id": "source.id (source.type=card or the actual Card type)",
+    "target_id": "target.id",
+    "target_type": "target.type (map the legacy aliases to canonical target types)",
+    "spec_id": "spec_id for Spec children. For target.type=spec, use target.id."
+  },
+  "lite_selectors": {
+    "relation_type": "link_task",
+    "operation": "add"
+  },
+  "lite_target_aliases": {
+    "scenario": "test_scenario",
+    "fr": "functional_requirement",
+    "rule": "business_rule",
+    "tr": "technical_requirement",
+    "contract": "api_contract",
+    "ir": "integration_requirement",
+    "or": "observability_requirement"
+  },
+  "lite_result_mapping": {
+    "success": "Successful relation envelope",
+    "linked_tasks": "task_link.linked_task_ids",
+    "link_changed": "task_link.link_changed",
+    "idempotent": "Inverse of task_link.link_changed for the original execution",
+    "traceability_only": "task_link.traceability_only",
+    "saturation": "task_link.saturation",
+    "coverage_note": "task_link.coverage_note",
+    "card_id": "relation.source.id",
+    "target-specific id": "relation.target.id"
+  },
+  "crosswalk_counts": {
+    "CHECKPOINT": 281,
+    "PASS": 8,
+    "PENDING": 1
+  }
+}

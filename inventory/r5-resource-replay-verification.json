@@ -1,0 +1,92 @@
+{
+  "authority": [
+    "M02",
+    "K09",
+    "K15",
+    "K17",
+    "A1-08",
+    "A46",
+    "A47"
+  ],
+  "previous_wheel": {
+    "source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+    "sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776"
+  },
+  "fixed_wheel": {
+    "source_commit": "d7267e8ca5b6078e53a1126c199d57ceadbc8a00",
+    "sha256": "6e9289ea6de0643f421b1926675767cba73e830dcd4a2f9c0d80c65fbd1142c7"
+  },
+  "scope": "Separate disposable installed homes. Authenticated Lite Streamable HTTP and native REST deletion of a fixture Knowledge resource.",
+  "before": {
+    "variant": "previous",
+    "native_delete": 204,
+    "native_read_after_replay": 404,
+    "same_request_exact_committed_result": false,
+    "replay_error": "NOT_FOUND",
+    "same_request_different_input": {
+      "code": "NOT_FOUND",
+      "message": "The requested item is unavailable.",
+      "details": {},
+      "retryable": false
+    },
+    "new_request_missing_target": "NOT_FOUND",
+    "competing_writers": {
+      "accepted": 1,
+      "rejected": "CONFLICT",
+      "reason": "resource_revision_changed"
+    }
+  },
+  "after": {
+    "variant": "fixed",
+    "native_delete": 204,
+    "native_read_after_replay": 404,
+    "same_request_exact_committed_result": true,
+    "replay_error": null,
+    "same_request_different_input": {
+      "code": "CONFLICT",
+      "message": "Use a new request ID for different contents.",
+      "details": {
+        "reason": "request_id_reused"
+      },
+      "retryable": false
+    },
+    "new_request_missing_target": "NOT_FOUND",
+    "competing_writers": {
+      "accepted": 1,
+      "rejected": "CONFLICT",
+      "reason": "resource_revision_changed"
+    }
+  },
+  "focused_control": {
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "428b71d7197900a9ab10269e546d2bb8f0a71105389572f9e993c296ae6b6426",
+    "failure_nodes": [
+      "test_lite_mcp_resources::test_lite_resource_saves_use_native_storage_and_revisions"
+    ]
+  },
+  "focused_retest": {
+    "passed": 9,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "ef0f539de3b91ba00823290bd72331593293ac613f335c374337dac162b74826",
+    "failure_nodes": []
+  },
+  "registry": {
+    "REST": {
+      "prior_report": "inventory/r5-a92-installed-rest-contract.json",
+      "new_report_sha256": "3332a3d63fde40338e177e66e58ad41ce6a1c3b5deffabe1eaf7b6e3c2b2c224",
+      "unmodified_contracts": true
+    },
+    "MCP": {
+      "prior_report": "inventory/r5-installed-mcp-crosswalk.json",
+      "new_report_sha256": "d24fc049fad4ebdcac8f3a1710e71c7446adf55f5b721000f32559e416ecf5c5",
+      "unmodified_contracts": true
+    }
+  },
+  "identical_frontend_files": 80,
+  "acceptance_scope": "This qualifies the resource operation and its optimistic update fence. A46 and A47 remain partial across the full set of operations."
+}

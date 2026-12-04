@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "1031d2d281c5ca4ee53e8513728b3ceff272a4eb8faf894b4a0b41c8215166f3",
+    "wheel_sha256": "47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5",
+    "installed_member_count": 1489
+  },
+  "candidate": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "0aef5811ce9d43fe9eacf1e138dd34613e7467080967385323af84bf8aa591ba",
+    "wheel_sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+    "installed_member_count": 1489
+  }
+}

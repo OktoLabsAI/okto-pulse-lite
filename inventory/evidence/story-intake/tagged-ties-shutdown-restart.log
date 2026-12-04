@@ -1,0 +1,103 @@
+  Data home: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-story-intake-8a3c6f8d\tagged-ties-v2\home
+  Source: DATA_DIR
+Terms-of-Use pre-accepted via --accept-terms (version 0.2.0).
+Starting Okto Pulse Community...
+  App:  http://127.0.0.1:56537  (API + Frontend)
+  MCP:  http://127.0.0.1:56538/mcp
+  Press Ctrl+C to stop.
+
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, JsonWebToken
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+  from ._compat import httpx2
+INFO:     Started server process [16192]
+INFO:     Waiting for application startup.
+INFO:     Started server process [16192]
+INFO:     Waiting for application startup.
+INFO:     Uvicorn running on http://127.0.0.1:56538 (Press CTRL+C to quit)
+INFO:     kg.native_runtime_budget effective={'board_buffer_pool_mb': 64, 'global_buffer_pool_mb': 64, 'read_participants': 2} process_envelope={'buffer_pool_per_board_mb': 192, 'global_buffer_pool_mb': 192, 'total_process_bound_available': False}
+INFO:     kg.tick.scheduler_started interval_minutes=1440
+INFO:     Uvicorn running on http://127.0.0.1:56537 (Press CTRL+C to quit)
+INFO:     outbox.operation {"batch_id":"fabaeaa4920b4faaa9fff48dbcb82c5e","elapsed_ms":700.146,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"af22273d821e9f31fd27a37969189afa6dade965353efddfb51a79f2f9a3996c","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"fabaeaa4920b4faaa9fff48dbcb82c5e","claimed_count":0,"elapsed_ms":7.851,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"af22273d821e9f31fd27a37969189afa6dade965353efddfb51a79f2f9a3996c","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"fabaeaa4920b4faaa9fff48dbcb82c5e","elapsed_ms":11.74,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"af22273d821e9f31fd27a37969189afa6dade965353efddfb51a79f2f9a3996c","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     API Server initialized successfully - http://127.0.0.1:56537/api/v1
+INFO:     UI Server initialized successfully - http://127.0.0.1:56537
+INFO:     MCP Server initialized successfully - http://127.0.0.1:56538/mcp
+INFO:     Startup complete - The application is ready
+INFO:     outbox.operation {"batch_id":"fabaeaa4920b4faaa9fff48dbcb82c5e","elapsed_ms":23.264,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"af22273d821e9f31fd27a37969189afa6dade965353efddfb51a79f2f9a3996c","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"fabaeaa4920b4faaa9fff48dbcb82c5e","elapsed_ms":761.269,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"af22273d821e9f31fd27a37969189afa6dade965353efddfb51a79f2f9a3996c","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:56639 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56642 - "GET /api/v1/stories/f4924fdf-b075-4412-8e9e-58b765e5d9a1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56644 - "GET /api/v1/stories/2cccc6fd-d73c-4c99-8c7c-5b147160eae3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56645 - "GET /api/v1/stories/523f2615-d20a-44b2-a6f6-718e794ed927 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56648 - "GET /api/v1/stories/34b068d1-e12d-4b48-a7b9-b346706bee59 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56649 - "GET /api/v1/stories/b6c15381-4843-4e2a-b3a0-5a2fab0e0866 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56650 - "GET /api/v1/boards/38454643-3ff6-4857-93f8-f34b780584d3/stories?linked=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56651 - "GET /api/v1/boards/38454643-3ff6-4857-93f8-f34b780584d3/stories?include_archived=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56652 - "GET /api/v1/boards/38454643-3ff6-4857-93f8-f34b780584d3/topics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56653 - "GET /api/v1/boards/590025fb-57a4-4645-950e-62d1e18b78b9/stories HTTP/1.1" 200 OK
+INFO:     shutdown signal received (signum=21) � starting ordered shutdown
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [16192]
+INFO:     outbox.operation {"batch_id":"32cebccd84264da78f8a7a1d42bf4012","elapsed_ms":23.35,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"48d21df2e3704de1a2265f76a73a4bb1130bb9fd14bfce9fb6c65716c1fd7007","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"32cebccd84264da78f8a7a1d42bf4012","claimed_count":0,"elapsed_ms":4.765,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"48d21df2e3704de1a2265f76a73a4bb1130bb9fd14bfce9fb6c65716c1fd7007","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"32cebccd84264da78f8a7a1d42bf4012","elapsed_ms":9.426,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"48d21df2e3704de1a2265f76a73a4bb1130bb9fd14bfce9fb6c65716c1fd7007","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"32cebccd84264da78f8a7a1d42bf4012","elapsed_ms":23.534,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"48d21df2e3704de1a2265f76a73a4bb1130bb9fd14bfce9fb6c65716c1fd7007","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"32cebccd84264da78f8a7a1d42bf4012","elapsed_ms":76.579,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"48d21df2e3704de1a2265f76a73a4bb1130bb9fd14bfce9fb6c65716c1fd7007","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     outbox.operation {"batch_id":"6139ade6a653403daef8e221708495c0","elapsed_ms":31.927,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"47df18e1221e2b0229d657d3b32d06e5ada5386bf408a81d54eef19753124fb1","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"6139ade6a653403daef8e221708495c0","claimed_count":0,"elapsed_ms":8.261,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"47df18e1221e2b0229d657d3b32d06e5ada5386bf408a81d54eef19753124fb1","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"6139ade6a653403daef8e221708495c0","elapsed_ms":12.874,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"47df18e1221e2b0229d657d3b32d06e5ada5386bf408a81d54eef19753124fb1","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"6139ade6a653403daef8e221708495c0","elapsed_ms":20.72,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"47df18e1221e2b0229d657d3b32d06e5ada5386bf408a81d54eef19753124fb1","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"6139ade6a653403daef8e221708495c0","elapsed_ms":91.451,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"47df18e1221e2b0229d657d3b32d06e5ada5386bf408a81d54eef19753124fb1","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+consolidation failed for story:f4924fdf-b075-4412-8e9e-58b765e5d9a1: another writer currently owns the board graph
+Traceback (most recent call last):
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\core\application\processors\consolidation.py", line 4855, in _process_batch
+    outcome = await _process_queue_entry_serialized(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\core\application\processors\consolidation.py", line 1815, in _process_queue_entry_serialized
+    return await _process_queue_entry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\core\application\processors\consolidation.py", line 3509, in _process_queue_entry
+    commit_resp = await _commit_consolidation_with_board_graph_lifecycle(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<16 lines>...
+    )
+    ^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\core\application\processors\consolidation.py", line 1780, in _commit_consolidation_with_board_graph_lifecycle
+    return await _commit_with_lease(enter_graph_write(mutation_ref))
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\core\application\processors\consolidation.py", line 4796, in _enter_graph_write
+    graph_write_lease = graph_write_stack.enter_context(
+        guarded_board_write(
+    ...<8 lines>...
+        )
+    )
+  File "C:\Python313\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "C:\Python313\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\okto_pulse\core\kg\guarded_write.py", line 390, in guarded_board_write
+    raise GuardedWriteError(
+    ...<4 lines>...
+    )
+okto_pulse.core.kg.guarded_write.GuardedWriteError: another writer currently owns the board graph
+worker native drain incomplete family=community.event_dispatcher pending_tasks=1 pending_operations=0 timeout_s=10.0
+WARNING:  community.worker.stop_failed family=event_dispatcher err=worker_native_drain_incomplete: family=community.event_dispatcher phase=final_iteration_drain pending_tasks=1 pending_operations=0 timeout_seconds=10
+CRITICAL: community.shutdown.native_drain_incomplete families=event_dispatcher graph_close_skipped=true db_close_skipped=true
+INFO:     Application shutdown complete.
+INFO:     Finished server process [16192]
+INFO:     kg.shutdown.graphs_closed {'boards_closed': 1, 'boards_failed': 0, 'global_failed': 0, 'duration_ms': 54}
+community.shutdown.settled_after_failed_deadline families=event_dispatcher errors=0
+Shutdown deadline failed; retained work subsequently settled.

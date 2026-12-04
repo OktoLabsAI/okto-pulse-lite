@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="29.94199">
+<testsuite name="installed-delivery.spec.ts" timestamp="2026-12-01T11:22:48.884Z" hostname="" tests="2" failures="0" skipped="0" time="26.7" errors="0">
+<testcase name="installed SPA shows accepted native proof without granting missing IR coverage" classname="installed-delivery.spec.ts" time="15.746">
+</testcase>
+<testcase name="installed Spec opens six structured sections by keyboard" classname="installed-delivery.spec.ts" time="10.954">
+</testcase>
+</testsuite>
+</testsuites>

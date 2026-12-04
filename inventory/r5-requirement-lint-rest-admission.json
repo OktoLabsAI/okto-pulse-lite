@@ -1,0 +1,106 @@
+{
+  "scope": "Installed REST admission on both native Requirement Lint paths and both quality-assessment aliases. M04 covers the lifecycle predicate. M02/K17 covers the optional evaluated-rule count already present in the POST schema diff.",
+  "routes": {
+    "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-assessments/preflight": "M04",
+    "api_routes:community:GET:/api/v1/specs/{spec_id}/requirement-lint/preflight": "M04",
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/quality-assessments": "M02/K17/M04",
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/requirement-lint": "M02/K17/M04"
+  },
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "original_stores_used": false,
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-routes-99ef678e/replay.py",
+      "sha256": "0316784d2ff6f234b25f2b06027d64ca373c6c210a7f789be5fdd7899ad731b6"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/replay.py",
+      "sha256": "95fc1348176ba67850c028da161422aa27a3d545a99d2e17dbe8bed5d544c37a"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-routes-99ef678e/baseline/http.json",
+        "sha256": "a41dae8b7c9bf6d04f0ab25b2bf2d42d008171a6abaac2a36c49b6cf90596d61"
+      },
+      "observed": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-routes-99ef678e/baseline/observed.json",
+        "sha256": "ed436ce6bed1aa1984c90c74dbb8f49cf5778d050a281465a1d243f1e1201002"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-routes-99ef678e/baseline/serve-1.log",
+        "sha256": "637e0d3667216d989ea665d2d3aadd92de4991ec1054121aea257d2a6fa351e3"
+      }
+    },
+    "lite": {
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-routes-99ef678e/lite/http.json",
+        "sha256": "9b99f6147857e808826a72fc952603f84b91de99ddb13616c62b5e0fdc23378a"
+      },
+      "observed": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-routes-99ef678e/lite/observed.json",
+        "sha256": "2ace8bd6c5561ab8b5577b54a0bcc773f342d8c8c2221a965ab816fb59381c16"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-routes-99ef678e/lite/serve-1.log",
+        "sha256": "8dc5af98e87a799727c3ff19b2238880a0705c713441c3e5f9b50fc2a147421d"
+      }
+    }
+  },
+  "qualified_replay": {
+    "runners": [
+      {
+        "path": "scripts/replay_lite_requirement_lint.py",
+        "sha256": "ababb1c7b461f670cb8b1d1147b65faa7bcf2e6d0ed7ec641eaf3ce13b553357"
+      }
+    ],
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/requirement-lint/admission/tagged/observed.json",
+          "sha256": "b17a6bf7c1aa56fa2103d2f359bb466bf11768261adff3ab29668512405ad247"
+        },
+        "http": {
+          "path": "inventory/evidence/requirement-lint/admission/tagged/http.json",
+          "sha256": "bef273ba003600489198d26128a779c47c3d92acfb042a44632a0f2aeb04053c"
+        },
+        "server_log": {
+          "path": "inventory/evidence/requirement-lint/admission/tagged/serve-1.log",
+          "sha256": "c962eb0afa7241ed3f4adf209cf7a5ae176157b46bf8a1f5dea41e7e2b62e717"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/requirement-lint/admission/lite/observed.json",
+          "sha256": "27d2275c165e58dc9d9089226299aa80f0a8b44db2dd3d42155d0ee5b7f35bf8"
+        },
+        "http": {
+          "path": "inventory/evidence/requirement-lint/admission/lite/http.json",
+          "sha256": "2c41fefa1b46d335e069d21918962c815f80a0866abe260f45a1b322b7e5dba3"
+        },
+        "server_log": {
+          "path": "inventory/evidence/requirement-lint/admission/lite/serve-1.log",
+          "sha256": "7a2be8d773ff4b0369948b38c23c8b9f9343046516520b974a2debd88683b496"
+        }
+      }
+    }
+  }
+}

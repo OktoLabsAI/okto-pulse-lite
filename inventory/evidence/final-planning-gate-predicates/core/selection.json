@@ -1,0 +1,5 @@
+[
+  "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip",
+  "upstream/core/tests/test_spec_validation_composition.py::test_native_coverage_readiness_matches_promotion_and_rollback",
+  "upstream/core/tests/test_task_requirement_link_gate.py::test_spec_gate_lists_normal_cards_without_requirement_links"
+]

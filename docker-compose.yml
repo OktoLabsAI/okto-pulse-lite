@@ -1,0 +1,39 @@
+# Dev compose — builds the Pulse Lite wheel from the local monorepo.
+#
+# Usage from the repository root:
+#   docker compose build          # build image from local source
+#   docker compose up -d          # start in background
+#   docker compose logs -f        # stream logs
+#   docker compose down           # stop and remove container
+#
+# After first boot, open http://localhost:8100 and use Agents to issue a local
+# credential and copy the MCP configuration for your client.
+
+services:
+  pulse-lite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: local-runtime
+    image: pulse-lite:local
+    container_name: pulse-lite
+    ports:
+      - "127.0.0.1:8100:8100"
+      - "127.0.0.1:8101:8101"
+    environment:
+      HOST: "0.0.0.0"
+      MCP_HOST: "0.0.0.0"
+      DATA_DIR: "/data"
+      KG_BASE_DIR: "/data"
+      METRICS_BEACON_URL: "https://metrics.oktolabs.ai"
+      HF_HOME: "/opt/hf-cache"
+      # Set MCP_TRACE_ENABLED=1 in your shell to record every MCP tool call to
+      # /data/mcp_traces/session_*.jsonl for replay testing. Off by default.
+      MCP_TRACE_ENABLED: "${MCP_TRACE_ENABLED:-}"
+      MCP_TRACE_DIR: "${MCP_TRACE_DIR:-/data/mcp_traces}"
+    volumes:
+      - pulse-lite-data:/data
+    restart: unless-stopped
+
+volumes:
+  pulse-lite-data:

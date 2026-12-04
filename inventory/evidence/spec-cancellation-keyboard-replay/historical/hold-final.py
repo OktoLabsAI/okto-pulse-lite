@@ -1,0 +1,19 @@
+from pathlib import Path
+import sys
+import time
+sys.path.insert(0, "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596")
+from stage_replay import serve, write_json
+
+edition = sys.argv[1]
+root = Path(__file__).resolve().parent / edition
+root.mkdir(exist_ok=True)
+for phase in (1,):
+    signal = root / "stop"
+    with serve(edition, root, root / "home", phase, []) as origin:
+        write_json(root / f"ready-{phase}.json", {"origin": origin})
+        print(f"{edition} phase {phase} ready", flush=True)
+        deadline = time.monotonic() + 600
+        while not signal.exists() and time.monotonic() < deadline:
+            time.sleep(.25)
+        if not signal.exists():
+            break

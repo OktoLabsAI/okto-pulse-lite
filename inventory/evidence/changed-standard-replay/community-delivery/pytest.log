@@ -1,0 +1,87 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 65 items
+
+tests/test_delivery_progress_read.py::test_older_checkpoint_and_full_detail_remain_reachable_without_credit PASSED [  1%]
+tests/test_delivery_progress_read.py::test_cursor_refuses_scope_or_generation_change[actor] PASSED [  3%]
+tests/test_delivery_progress_read.py::test_cursor_refuses_scope_or_generation_change[limit] PASSED [  4%]
+tests/test_delivery_progress_read.py::test_cursor_refuses_scope_or_generation_change[append] PASSED [  6%]
+tests/test_delivery_progress_read.py::test_cursor_refuses_scope_or_generation_change[revoke] PASSED [  7%]
+tests/test_delivery_progress_read.py::test_cursor_refuses_scope_or_generation_change[edition] PASSED [  9%]
+tests/test_delivery_progress_read.py::test_cursor_refuses_scope_or_generation_change[malformed] PASSED [ 10%]
+tests/test_delivery_progress_read.py::test_no_foreign_detail_and_no_graph_or_whole_spec_read PASSED [ 12%]
+tests/test_delivery_progress_read.py::test_rest_mcp_read_parity_and_no_cache[progress] PASSED [ 13%]
+tests/test_delivery_progress_read.py::test_rest_mcp_read_parity_and_no_cache[resume] PASSED [ 15%]
+tests/test_delivery_progress_read.py::test_rest_mcp_read_parity_and_no_cache[ledger] PASSED [ 16%]
+tests/test_delivery_readiness_error_routes.py::test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_query_invalid-422] PASSED [ 18%]
+tests/test_delivery_readiness_error_routes.py::test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_scope_mismatch-404] PASSED [ 20%]
+tests/test_delivery_readiness_error_routes.py::test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_cursor_stale-409] PASSED [ 21%]
+tests/test_delivery_readiness_error_routes.py::test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_snapshot_changed-409] PASSED [ 23%]
+tests/test_delivery_readiness_error_routes.py::test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_limit_exceeded-503] PASSED [ 24%]
+tests/test_delivery_readiness_error_routes.py::test_read_error_http_classification_preserves_the_mcp_code_and_native_reason[readiness_assessment_unavailable-503] PASSED [ 26%]
+tests/test_delivery_readiness_error_routes.py::test_existing_move_routes_and_tools_publish_compact_delivery_error[spec-native_schema] PASSED [ 27%]
+tests/test_delivery_readiness_error_routes.py::test_existing_move_routes_and_tools_publish_compact_delivery_error[card-native_schema] PASSED [ 29%]
+tests/test_delivery_readiness_surfaces.py::test_persisted_rest_reads_published_generation_with_current_authorization[native_schema] PASSED [ 30%]
+tests/test_delivery_readiness_surfaces.py::test_incompatible_persisted_generation_is_unavailable_without_actions[delivery-readiness-evaluator/v7-native_schema] PASSED [ 32%]
+tests/test_delivery_readiness_surfaces.py::test_incompatible_persisted_generation_is_unavailable_without_actions[delivery-readiness-evaluator/future-native_schema] PASSED [ 33%]
+tests/test_delivery_readiness_surfaces.py::test_persisted_rest_and_mcp_never_enter_source_evaluator_or_diagnostics[native_schema] PASSED [ 35%]
+tests/test_delivery_readiness_surfaces.py::test_persisted_spec_projection_requires_current_card_read_permission[native_schema] PASSED [ 36%]
+tests/test_delivery_readiness_surfaces.py::test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls[None-native_schema] PASSED [ 38%]
+tests/test_delivery_readiness_surfaces.py::test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls[task-native_schema] PASSED [ 40%]
+tests/test_delivery_readiness_surfaces.py::test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls[test-native_schema] PASSED [ 41%]
+tests/test_delivery_readiness_surfaces.py::test_persisted_diagnostics_restrict_detail_after_current_permission_change[native_schema] PASSED [ 43%]
+tests/test_delivery_readiness_surfaces.py::test_S05_query_errors_are_structured_on_both_surfaces[patch0-native_schema] PASSED [ 44%]
+tests/test_delivery_readiness_surfaces.py::test_S05_query_errors_are_structured_on_both_surfaces[patch1-native_schema] PASSED [ 46%]
+tests/test_delivery_readiness_surfaces.py::test_S05_query_errors_are_structured_on_both_surfaces[patch2-native_schema] PASSED [ 47%]
+tests/test_delivery_readiness_surfaces.py::test_S05_query_errors_are_structured_on_both_surfaces[patch3-native_schema] PASSED [ 49%]
+tests/test_delivery_readiness_surfaces.py::test_S06_S07_S09_pages_and_detail_keep_metrics_and_refuse_changed_snapshot[native_schema] PASSED [ 50%]
+tests/test_delivery_readiness_surfaces.py::test_scope_error_is_not_empty_success[native_schema] PASSED [ 52%]
+tests/test_delivery_readiness_surfaces.py::test_S12_current_denial_overrides_old_authenticated_permission_claims[native_schema] PASSED [ 53%]
+tests/test_delivery_readiness_surfaces.py::test_readiness_rest_query_rejects_unknown_fields[native_schema] PASSED [ 55%]
+tests/test_delivery_readiness_surfaces.py::test_P08_board_summary_matches_authorized_native_details_without_writes[native_schema] PASSED [ 56%]
+tests/test_delivery_readiness_surfaces.py::test_P08_board_summary_reports_pending_initial_without_false_zero[native_schema] PASSED [ 58%]
+tests/test_delivery_readiness_surfaces.py::test_P08_board_summary_rest_mcp_parity[native_schema] PASSED [ 60%]
+tests/test_delivery_readiness_surfaces.py::test_P08_summary_reauthorizes_current_access[evidence-native_schema] PASSED [ 61%]
+tests/test_delivery_readiness_surfaces.py::test_P08_summary_reauthorizes_current_access[card-native_schema] PASSED [ 63%]
+tests/test_delivery_report.py::test_atomic_report_manifest_replay_and_later_rework_do_not_resubmit PASSED [ 64%]
+tests/test_delivery_report.py::test_pre_upgrade_started_report_only_replays_identical_receipt PASSED [ 66%]
+tests/test_delivery_report.py::test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[impact] PASSED [ 67%]
+tests/test_delivery_report.py::test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[selection] PASSED [ 69%]
+tests/test_delivery_report.py::test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[permission] PASSED [ 70%]
+tests/test_delivery_report.py::test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[state] PASSED [ 72%]
+tests/test_delivery_report.py::test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit[late] PASSED [ 73%]
+tests/test_delivery_report.py::test_inline_execution_and_its_events_rollback_when_report_is_rejected PASSED [ 75%]
+tests/test_delivery_report.py::test_canonical_transports_compose_and_preserve_report_gate[False-rest] PASSED [ 76%]
+tests/test_delivery_report.py::test_canonical_transports_compose_and_preserve_report_gate[False-mcp] PASSED [ 78%]
+tests/test_delivery_report.py::test_canonical_transports_compose_and_preserve_report_gate[True-rest] PASSED [ 80%]
+tests/test_delivery_report.py::test_canonical_transports_compose_and_preserve_report_gate[True-mcp] PASSED [ 81%]
+tests/test_delivery_report.py::test_concurrent_identical_submissions_share_one_batch_and_report PASSED [ 83%]
+tests/test_delivery_report.py::test_report_and_new_evidence_serialize_without_mixing_snapshots[False] PASSED [ 84%]
+tests/test_delivery_report.py::test_report_and_new_evidence_serialize_without_mixing_snapshots[True] PASSED [ 86%]
+tests/test_delivery_report.py::test_unknown_report_outcome_retries_once_in_fresh_session[False] PASSED [ 87%]
+tests/test_delivery_report.py::test_unknown_report_outcome_retries_once_in_fresh_session[True] PASSED [ 89%]
+tests/test_delivery_resume_limits.py::test_multibyte_manifest_is_capped_without_skipping_progress_cursor PASSED [ 90%]
+tests/test_delivery_resume_related_tests.py::test_related_signed_tests_respect_split_contributions_and_inherited_rule PASSED [ 92%]
+tests/test_delivery_resume_related_tests.py::test_missing_test_owner_is_unknown_work_not_zero_verification PASSED [ 93%]
+tests/test_lite_delivery_transport.py::test_decision_review_read_and_write_match_native_mcp PASSED [ 95%]
+tests/test_lite_delivery_transport.py::test_delivery_evidence_replays_across_rest_and_native_mcp[native_schema] PASSED [ 96%]
+tests/test_lite_delivery_transport.py::test_persisted_readiness_cursor_crosses_rest_and_native_mcp[native_schema] PASSED [ 98%]
+tests/test_lite_delivery_transport.py::test_readiness_requeue_keeps_both_http_paths_and_native_replay[native_schema] PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+  It will be compatible before version 2.0.0.
+    from authlib.jose import JsonWebKey, JsonWebToken
+
+..\..\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5
+  C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+    from ._compat import httpx2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-kg-health-772a7c81\changed-tests-current\community-delivery\junit.xml -
+================= 65 passed, 2 warnings in 219.14s (0:03:39) ==================

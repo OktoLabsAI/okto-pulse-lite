@@ -1,0 +1,69 @@
+{
+  "authority": [
+    "M01",
+    "M11",
+    "A03",
+    "A04",
+    "A68"
+  ],
+  "candidate": "28bd8f5d3ca0de278680d680bea6e6995f7f97f6",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "production_package_source": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+  "before": {
+    "targeted_failures": {
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit": {
+      "path": "D:/tmp/r5-igr/core-d2b0f953-remaining-projections/junit.xml",
+      "sha256": "1e270b6f116447219c80fd1c04e4f5d52e4b879e552f8485158602232b0d35b4"
+    },
+    "log": {
+      "path": "D:/tmp/r5-igr/core-d2b0f953-remaining-projections/pytest.log",
+      "sha256": "447ec41256e8060f1f2c7282e825d932164e7d6d211164206b6f1cf3381556a0"
+    }
+  },
+  "after": {
+    "retained_declarations": 23,
+    "variants": {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifacts": {
+      "selection": {
+        "path": "D:/tmp/r5-igr/core-28bd8f5d-preservation-five-files/selection.json",
+        "sha256": "9408a10a935ed86a6e76f93930a9551940d5c3c8d33e0199b42d26b17a8a7ea4"
+      },
+      "collected": {
+        "path": "D:/tmp/r5-igr/core-28bd8f5d-preservation-five-files/collected.json",
+        "sha256": "1a079c84b90f44e3a2661173c2ad99e80dd703f6d0be3d589489e9c42cc2c15e"
+      },
+      "exit": {
+        "path": "D:/tmp/r5-igr/core-28bd8f5d-preservation-five-files/exit.json",
+        "sha256": "5c8c3886cb0533223242a5153c892cbdc672ff5b58ceed34edf0c5d3c47d94dd"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/core-28bd8f5d-preservation-five-files/junit.xml",
+        "sha256": "c361310ac5127e7baa9b4131d45fcdcf84c1e9703e4c1e7ebee1b48048e60b2f"
+      },
+      "pytest": {
+        "path": "D:/tmp/r5-igr/core-28bd8f5d-preservation-five-files/pytest.log",
+        "sha256": "747f64c21e7e698a565aba0219a8281c481b2082717f1e941e139742b1f9d10c"
+      }
+    }
+  },
+  "scope": [
+    "Loaded Core package paths for F05 inventory and the canonical resource revision guard.",
+    "One consistent read for Spec, effective knowledge, dependency readiness and missing-link context.",
+    "Native worker lineage clear with a scoped empty architecture source and real graph persistence.",
+    "Takedown publication race and convergence with an empty architecture source and the native commit response shape."
+  ],
+  "inventory_evidence_gaps": {
+    "total": 624,
+    "pinned_tests": 35
+  }
+}

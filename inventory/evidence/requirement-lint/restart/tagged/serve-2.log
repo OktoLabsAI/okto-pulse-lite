@@ -1,0 +1,73 @@
+  Data home: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-requirement-lint-f9718136\restart-v2-tagged\home
+  Source: DATA_DIR
+Terms-of-Use pre-accepted via --accept-terms (version 0.2.0).
+Starting Okto Pulse Community...
+  App:  http://127.0.0.1:53792  (API + Frontend)
+  MCP:  http://127.0.0.1:53793/mcp
+  Press Ctrl+C to stop.
+
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\fastmcp\server\auth\providers\jwt.py:10: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, JsonWebToken
+C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\baseline\runtime\Lib\site-packages\authlib\integrations\httpx_client\assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+  from ._compat import httpx2
+INFO:     Started server process [14528]
+INFO:     Waiting for application startup.
+INFO:     Started server process [14528]
+INFO:     Waiting for application startup.
+INFO:     Uvicorn running on http://127.0.0.1:53793 (Press CTRL+C to quit)
+INFO:     kg.native_runtime_budget effective={'board_buffer_pool_mb': 64, 'global_buffer_pool_mb': 64, 'read_participants': 2} process_envelope={'buffer_pool_per_board_mb': 192, 'global_buffer_pool_mb': 192, 'total_process_bound_available': False}
+INFO:     kg.tick.scheduler_started interval_minutes=1440
+INFO:     Uvicorn running on http://127.0.0.1:53792 (Press CTRL+C to quit)
+INFO:     outbox.operation {"batch_id":"e554ef22387a4b90a52b5d1b2e45700c","elapsed_ms":452.663,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"9123741754a8a4493b912423f94a17794358db402d31db934eb88fd98e4a55a8","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"e554ef22387a4b90a52b5d1b2e45700c","claimed_count":0,"elapsed_ms":9.754,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"9123741754a8a4493b912423f94a17794358db402d31db934eb88fd98e4a55a8","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     127.0.0.1:53896 - "GET /health HTTP/1.1" 200 OK
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"e554ef22387a4b90a52b5d1b2e45700c","elapsed_ms":16.057,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"9123741754a8a4493b912423f94a17794358db402d31db934eb88fd98e4a55a8","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     API Server initialized successfully - http://127.0.0.1:53792/api/v1
+INFO:     UI Server initialized successfully - http://127.0.0.1:53792
+INFO:     MCP Server initialized successfully - http://127.0.0.1:53793/mcp
+INFO:     Startup complete - The application is ready
+INFO:     outbox.operation {"batch_id":"e554ef22387a4b90a52b5d1b2e45700c","elapsed_ms":39.874,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"9123741754a8a4493b912423f94a17794358db402d31db934eb88fd98e4a55a8","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"e554ef22387a4b90a52b5d1b2e45700c","elapsed_ms":545.329,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"9123741754a8a4493b912423f94a17794358db402d31db934eb88fd98e4a55a8","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:53897 - "GET /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53899 - "GET /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e/validation-cycle?include_planning=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53902 - "GET /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53903 - "POST /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53910 - "POST /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53911 - "GET /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53912 - "GET /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e/validation-cycle?include_planning=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53915 - "GET /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53916 - "GET /api/v1/quality-assessment-receipts/qar_567a8edff5094e2e8fb44b0ed91fc45a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53917 - "POST /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53920 - "POST /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e/requirement-lint HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:53921 - "PATCH /api/v1/boards/d8ec7dc4-9660-4a4e-b43e-f028718f3d81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53922 - "GET /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e HTTP/1.1" 200 OK
+INFO:     outbox.operation {"batch_id":"85ec0c4f68e041dd90f0d0f39f0bb231","elapsed_ms":39.921,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"0a9e3a219de36274db6f1cde4d102232256712c499049e61185499aef0238175","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"85ec0c4f68e041dd90f0d0f39f0bb231","claimed_count":0,"elapsed_ms":21.14,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"0a9e3a219de36274db6f1cde4d102232256712c499049e61185499aef0238175","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"85ec0c4f68e041dd90f0d0f39f0bb231","elapsed_ms":24.496,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"0a9e3a219de36274db6f1cde4d102232256712c499049e61185499aef0238175","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"85ec0c4f68e041dd90f0d0f39f0bb231","elapsed_ms":42.291,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"0a9e3a219de36274db6f1cde4d102232256712c499049e61185499aef0238175","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"85ec0c4f68e041dd90f0d0f39f0bb231","elapsed_ms":147.586,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"0a9e3a219de36274db6f1cde4d102232256712c499049e61185499aef0238175","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     127.0.0.1:53923 - "GET /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e/validation-cycle?include_planning=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53925 - "GET /api/v1/specs/bb10283b-cf6a-4985-af6c-523efb43cb6e HTTP/1.1" 200 OK
+INFO:     shutdown signal received (signum=21) — starting ordered shutdown
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+readiness.process_pool_unavailable board=4a579818-3a40-43ad-ac19-7e2552d9a7bf spec=f319b04e-358d-4066-a873-fccf47072b3b revision=5 epoch=1 code=BrokenProcessPool
+INFO:     Application shutdown complete.
+INFO:     Finished server process [14528]
+INFO:     outbox.operation {"batch_id":"e37b3e66cc504c5e89db90972910d958","elapsed_ms":215.577,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"cce01d4e06b8cc08849d4852b44704f04d2c8f181812bb3240b434c84651fc1d","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"e37b3e66cc504c5e89db90972910d958","claimed_count":0,"elapsed_ms":5.043,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"cce01d4e06b8cc08849d4852b44704f04d2c8f181812bb3240b434c84651fc1d","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"e37b3e66cc504c5e89db90972910d958","elapsed_ms":12.031,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"cce01d4e06b8cc08849d4852b44704f04d2c8f181812bb3240b434c84651fc1d","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"e37b3e66cc504c5e89db90972910d958","elapsed_ms":20.8,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"cce01d4e06b8cc08849d4852b44704f04d2c8f181812bb3240b434c84651fc1d","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"e37b3e66cc504c5e89db90972910d958","elapsed_ms":299.177,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"cce01d4e06b8cc08849d4852b44704f04d2c8f181812bb3240b434c84651fc1d","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     outbox.operation {"batch_id":"9ae09a6f015748d3861cf5c4d73c818a","elapsed_ms":24.489,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"1c0fb416d26d1022af43b73f464504791512a5fbeab3e730599a5253bec002fb","lease_renew_attempts":0,"outcome":"completed","stage":"lease_acquire"}
+INFO:     outbox.operation {"batch_id":"9ae09a6f015748d3861cf5c4d73c818a","claimed_count":0,"elapsed_ms":6.005,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"1c0fb416d26d1022af43b73f464504791512a5fbeab3e730599a5253bec002fb","lease_renew_attempts":0,"outcome":"completed","stage":"sql_claim"}
+INFO:     outbox.operation {"ack_state":"committed","batch_id":"9ae09a6f015748d3861cf5c4d73c818a","elapsed_ms":10.307,"error_code":null,"event_count":0,"lease_acquire_attempts":1,"lease_ref":"1c0fb416d26d1022af43b73f464504791512a5fbeab3e730599a5253bec002fb","lease_renew_attempts":0,"outcome":"completed","stage":"sql_ack"}
+INFO:     outbox.operation {"batch_id":"9ae09a6f015748d3861cf5c4d73c818a","elapsed_ms":19.54,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"1c0fb416d26d1022af43b73f464504791512a5fbeab3e730599a5253bec002fb","lease_renew_attempts":0,"outcome":"completed","stage":"lease_release"}
+INFO:     outbox.operation {"batch_id":"9ae09a6f015748d3861cf5c4d73c818a","elapsed_ms":77.102,"error_code":null,"lease_acquire_attempts":1,"lease_ref":"1c0fb416d26d1022af43b73f464504791512a5fbeab3e730599a5253bec002fb","lease_renew_attempts":0,"outcome":"completed","stage":"batch"}
+INFO:     kg.shutdown.graphs_closed {'boards_closed': 1, 'boards_failed': 0, 'global_failed': 0, 'duration_ms': 50}
+INFO:     KG graphs closed on shutdown (boards_closed=1 boards_failed=0 duration_ms=50)
+INFO:     Application shutdown complete.
+INFO:     Finished server process [14528]

@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\jpamb\AppData\Local\Temp\pulse-r5-discovery-runtime-40a8e97c\lite\runtime\Scripts\python.exe
+rootdir: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-gate-reviews-687cf22b\source
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_unlink] PASSED [ 10%]
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_discard] PASSED [ 20%]
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_tombstone] PASSED [ 30%]
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_intent] PASSED [ 40%]
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[before_commit] PASSED [ 50%]
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts45_targeted_intent_crash_retry_is_order_independent PASSED [ 60%]
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt PASSED [ 70%]
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_spec_delete_mints_only_spec_takedown_without_sprint_lookup PASSED [ 80%]
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts7_three_delete_uows_converge_independent_intents PASSED [ 90%]
+upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest PASSED [100%]
+
+- generated xml file: C:\Users\jpamb\AppData\Local\Temp\pulse-r5-historical-replay-d74155d4\replay\current-takedown\junit.xml -
+======================= 10 passed in 502.55s (0:08:22) ========================

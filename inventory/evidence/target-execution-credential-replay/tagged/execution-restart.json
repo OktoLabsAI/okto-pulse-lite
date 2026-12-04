@@ -1,0 +1,164 @@
+{
+  "cases": {
+    "restart.rest.no_key": {
+      "method": "POST",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+      "status": 403,
+      "body": {
+        "detail": {
+          "code": "code_investigation_actor_kind_required",
+          "message": "code_investigation_actor_kind_required",
+          "details": {},
+          "remediation": []
+        }
+      }
+    },
+    "restart.rest.unrecognized_key": {
+      "method": "POST",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+      "status": 403,
+      "body": {
+        "detail": {
+          "code": "code_investigation_actor_kind_required",
+          "message": "code_investigation_actor_kind_required",
+          "details": {},
+          "remediation": []
+        }
+      }
+    },
+    "restart.rest.assigned_key": {
+      "method": "POST",
+      "route": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+      "status": 403,
+      "body": {
+        "detail": {
+          "code": "code_investigation_actor_kind_required",
+          "message": "code_investigation_actor_kind_required",
+          "details": {},
+          "remediation": []
+        }
+      }
+    },
+    "restart.card": {
+      "method": "GET",
+      "route": "/api/v1/cards/{card_id}",
+      "status": 200,
+      "body": {
+        "missing_link_context": {
+          "status": "available",
+          "mode": "advisory",
+          "authority": "relational_source",
+          "would_block_done": false,
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "id": "dbfd43bc-536d-5c44-86fd-1b8ad1ae8cf5",
+        "board_id": "8ef931f7-da82-4dc9-bb55-fe69a7324725",
+        "spec_id": "d354b5ab-5c74-4422-8fc8-7d46a03d14c4",
+        "scenario_reference_context": {
+          "contract_version": "card-scenario-reference-context/v1",
+          "status": "available",
+          "source_fingerprint": "19f07675cf65c4b47300917722d9ff189ce58dc637042f2cf13f7a8db6a9f794",
+          "finding_count": 0,
+          "findings": [],
+          "truncated": false
+        },
+        "validation_config": {
+          "required": true,
+          "min_confidence": 70,
+          "min_completeness": 80,
+          "max_drift": 50,
+          "resolved_from": "board",
+          "resolved_sources": {
+            "required": "board",
+            "min_confidence": "board",
+            "min_completeness": "board",
+            "max_drift": "board"
+          }
+        },
+        "title": "Disposable target execution",
+        "description": null,
+        "details": null,
+        "status": "not_started",
+        "subject_version": 1,
+        "priority": "none",
+        "position": 0,
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T06:34:54",
+        "updated_at": "2026-11-30T06:34:54",
+        "due_date": null,
+        "labels": null,
+        "test_scenario_ids": null,
+        "screen_mockups": null,
+        "knowledge_bases": [],
+        "conclusions": null,
+        "architecture_designs": [],
+        "attachments": [],
+        "qa_items": [],
+        "comments": [],
+        "card_type": "normal",
+        "origin_task_id": null,
+        "severity": null,
+        "expected_behavior": null,
+        "observed_behavior": null,
+        "steps_to_reproduce": null,
+        "action_plan": null,
+        "linked_test_task_ids": null,
+        "skip_task_requirement_link_gate": false,
+        "validations": null,
+        "rejection_records": [],
+        "current_rejection_kind": null,
+        "current_rejection_id": null,
+        "current_rejection_code": null,
+        "current_rejection_summary": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null
+      }
+    }
+  },
+  "checks": {
+    "persisted": {
+      "rows": [
+        [
+          "target_execution_b67a778009b94cb4b24a2e16ac604e46",
+          "8ef931f7-da82-4dc9-bb55-fe69a7324725",
+          "dbfd43bc-536d-5c44-86fd-1b8ad1ae8cf5",
+          "implementation_target_cd3a13b1cb4649c59608509e7b557ffc",
+          1,
+          "code_receipt_5ba1de4ee2a54550b51b566db276ae16",
+          "touched",
+          "source_4952efab97a743fdb966c4db9f3728d7",
+          "execution",
+          "workspace-execution",
+          "src/module.py",
+          "aa10cc33-1d23-402b-a1f4-80ce073f6062",
+          "70931227494f0b2fe328e899b4f2be7cc3812674fea0b96830635b6a0794bd58",
+          "execution-credential-replay"
+        ]
+      ],
+      "events": [
+        {
+          "execution_record_id": "target_execution_b67a778009b94cb4b24a2e16ac604e46",
+          "target_id": "implementation_target_cd3a13b1cb4649c59608509e7b557ffc",
+          "card_id": "dbfd43bc-536d-5c44-86fd-1b8ad1ae8cf5",
+          "result_investigation_receipt_id": "code_receipt_5ba1de4ee2a54550b51b566db276ae16",
+          "disposition": "touched",
+          "target_revision": 1,
+          "payload_sha256": "70931227494f0b2fe328e899b4f2be7cc3812674fea0b96830635b6a0794bd58"
+        }
+      ]
+    },
+    "card": {
+      "id": "dbfd43bc-536d-5c44-86fd-1b8ad1ae8cf5",
+      "status": "not_started",
+      "subject_version": 1,
+      "conclusions": null
+    }
+  },
+  "identities": {}
+}

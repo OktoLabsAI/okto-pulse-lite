@@ -1,0 +1,12 @@
+{
+  "tables": {
+    "ideations": 2,
+    "specs": 5,
+    "cards": 6,
+    "spec_dependencies": 5,
+    "card_dependencies": 4
+  },
+  "before_sha256": "f393584ed4f3c822706d0c785303aae7beda9c4a4d93e8dd178a5287b7fc4f7f",
+  "after_sha256": "f393584ed4f3c822706d0c785303aae7beda9c4a4d93e8dd178a5287b7fc4f7f",
+  "original_stores_used": false
+}

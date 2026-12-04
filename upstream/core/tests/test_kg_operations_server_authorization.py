@@ -1,0 +1,144 @@
+"""Authorization gates for KG operations orchestrated directly by MCP."""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+import pytest
+
+from core.application.use_cases.base import (
+    ActorContext,
+)
+from core.domain.permissions import PermissionSet
+from core.mcp import server
+
+
+BOARD_ID = "board-inline-kg-operation"
+_DENIAL = json.dumps({"error": "denied-before-effect"})
+
+
+def _permission_set(*paths: str) -> PermissionSet:
+    document: dict[str, Any] = {}
+    for path in paths:
+        cursor = document
+        parts = path.split(".")
+        for part in parts[:-1]:
+            cursor = cursor.setdefault(part, {})
+        cursor[parts[-1]] = True
+    return PermissionSet(document)
+
+
+@pytest.mark.asyncio
+async def test_server_authorization_bridge_requires_canonical_authority() -> None:
+    operation = "kg.operations.cognitive.clear"
+    legacy = "kg.admin.settings_write"
+    canonical_actor = ActorContext(
+        "canonical-operator",
+        "mcp",
+        board_id=BOARD_ID,
+        permissions=_permission_set(operation, legacy),
+    )
+    historical_actor = ActorContext(
+        "historical-operator",
+        "mcp",
+        board_id=BOARD_ID,
+        permissions=[legacy],
+    )
+
+    assert (
+        await server._authorize_kg_operation(
+            canonical_actor,
+            operation=operation,
+            board_id=BOARD_ID,
+        )
+        is None
+    )
+    assert (
+        await server._authorize_kg_operation(
+            historical_actor,
+            operation=operation,
+            board_id=BOARD_ID,
+        )
+        is not None
+    )
+
+
+@pytest.mark.asyncio
+async def test_server_authorization_bridge_reports_the_canonical_denial() -> None:
+    payload = json.loads(
+        await server._authorize_kg_operation(
+            ActorContext(
+                "partial-operator",
+                "mcp",
+                board_id=BOARD_ID,
+                permissions=_permission_set("kg.operations.cognitive.clear"),
+            ),
+            operation="kg.operations.cognitive.clear",
+            board_id=BOARD_ID,
+        )
+        or "{}"
+    )
+
+    assert payload["error"] == "permission_denied"
+    assert payload["required_permission"] == "kg.operations.cognitive.clear"
+
+
+_INLINE_OPERATION_CASES = (
+    (
+        "okto_pulse_kg_takedown_status",
+        {"board_id": BOARD_ID, "delete_event_id": "delete-event-1"},
+        "kg.operations.audit.read",
+        "kg.admin.settings_read",
+        BOARD_ID,
+    ),
+)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("tool_name", "kwargs", "operation", "legacy", "board_id"),
+    _INLINE_OPERATION_CASES,
+)
+async def test_inline_kg_operations_deny_before_adapter_owned_effects(
+    tool_name: str,
+    kwargs: dict[str, Any],
+    operation: str,
+    legacy: str,
+    board_id: str | None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    captured: list[tuple[str, str, str | None]] = []
+
+    async def _board_context(requested_board_id: str):
+        return server.AgentContext(
+            "inline-operator",
+            "Inline Operator",
+            requested_board_id,
+            ["board.read"],
+        )
+
+    async def _global_context():
+        return server.AgentContext(
+            "inline-operator",
+            "Inline Operator",
+            "",
+            [],
+        )
+
+    async def _deny(
+        _actor: ActorContext,
+        *,
+        operation: str,
+        board_id: str | None = None,
+    ) -> str:
+        captured.append((operation, board_id))
+        return _DENIAL
+
+    monkeypatch.setattr(server, "_get_agent_ctx", _board_context)
+    monkeypatch.setattr(server, "_get_global_agent_ctx", _global_context)
+    monkeypatch.setattr(server, "_authorize_kg_operation", _deny)
+
+    tool = getattr(server, tool_name)
+    assert await tool.fn(**kwargs) == _DENIAL
+    assert captured == [(operation, board_id)]

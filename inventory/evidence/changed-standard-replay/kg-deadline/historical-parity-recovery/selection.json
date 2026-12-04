@@ -1,0 +1,15 @@
+{
+  "source_commit": "c66d506aef6f8ec5446ed610bf1441d26e87957a",
+  "node": "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears",
+  "phase": "parity-recovery",
+  "original_stores_used": false,
+  "source_blobs": {
+    "upstream/core/tests/test_kg_r1_imp2.py": "581e25ec08cec02cee751b145d15cca41c2aead5",
+    "src/core/services/kg_health_service.py": "ea5537cc6625998ce2320b910265e4a0cfe0f705",
+    "src/core/kg/global_discovery/layer_parity.py": "e0fb978a1555609ae91b9888ec218fb745478938",
+    "src/pulse_lite/adapters/routed_board_graph_composition.py": "f65e9da55ee8a13034876cffcaf3060ca5a07d70"
+  },
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0"
+}

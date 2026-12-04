@@ -1,0 +1,110 @@
+{
+  "acceptance": [
+    "A07",
+    "A08",
+    "A44",
+    "A46",
+    "A47",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M03",
+    "R08",
+    "K05",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "afb40b48e6ceedafbe26e51fc4311bb5dc4feaf33710eb548e2b4f9edf93871e",
+  "preceding_wheel_sha256": "0583361dbf70a91582e8082cd9655736667e9e696e988fbb294ad2dbcaf1fd50",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/inbound/lite_mcp_retire.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "rest_matches_preceding_installed_document": true,
+  "rest_operations_resolved_in_installed_openapi": {
+    "create_story": "POST:/api/v1/boards/{board_id}/stories",
+    "update_story": "PATCH:/api/v1/stories/{story_id}",
+    "create_ideation": "POST:/api/v1/boards/{board_id}/ideations",
+    "update_ideation": "PATCH:/api/v1/ideations/{ideation_id}",
+    "create_refinement": "POST:/api/v1/ideations/{ideation_id}/refinements",
+    "update_refinement": "PATCH:/api/v1/refinements/{refinement_id}",
+    "create_spec": "POST:/api/v1/boards/{board_id}/specs",
+    "update_spec": "PATCH:/api/v1/specs/{spec_id}",
+    "link_story_to_ideation": "POST:/api/v1/stories/{story_id}/ideations",
+    "archive_story": "DELETE:/api/v1/stories/{story_id}",
+    "restore_story": "POST:/api/v1/stories/{story_id}/restore",
+    "archive_tree": "POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}",
+    "restore_tree": "POST:/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}"
+  },
+  "crosswalk_counts": {
+    "CHECKPOINT": 282,
+    "PASS": 8
+  },
+  "mapped_operations": [
+    "okto_pulse_archive_story",
+    "okto_pulse_archive_tree",
+    "okto_pulse_create_ideation",
+    "okto_pulse_create_refinement",
+    "okto_pulse_create_spec",
+    "okto_pulse_create_story",
+    "okto_pulse_link_story_to_ideation",
+    "okto_pulse_restore_story",
+    "okto_pulse_restore_tree",
+    "okto_pulse_update_ideation",
+    "okto_pulse_update_refinement",
+    "okto_pulse_update_spec",
+    "okto_pulse_update_story"
+  ],
+  "pending_field_level_mappings": 142,
+  "verification": {
+    "preceding_wheel_rejects_active_root_restoration": {
+      "expected_failure": true,
+      "junit_sha256": "bfb0faa999754550cea1482e132c8f5df5b05c8a1c2f69a96a502f7f043106b0"
+    },
+    "source_discovery": {
+      "passed": 1,
+      "failed": 0,
+      "junit_sha256": "3145babba2cce62f5a9006509aa09aa0b3d39f08208fa62245333842731d3d08"
+    },
+    "source_spec": {
+      "passed": 1,
+      "failed": 0,
+      "junit_sha256": "9185e10739e3d52966a254b1021eb5431a0f9d23d74b3142bb8a54a8a59422a3"
+    },
+    "installed": {
+      "discovery": {
+        "passed": 1,
+        "failed": 0,
+        "junit_sha256": "85aa21f8c61ac8713e7916490dc4058fc5e707e82caec507136cce563cbd3671"
+      },
+      "specs": {
+        "passed": 1,
+        "failed": 0,
+        "junit_sha256": "f6c8290a35d3d34ac4ec553ee7dbf5b75aa63d0d69714331ef7f9e6e7784b704"
+      },
+      "retire": {
+        "passed": 1,
+        "failed": 0,
+        "junit_sha256": "609cb86fa74d7a35c0720afa4f6e096d3641778579224b06eae3e45a144dd417"
+      },
+      "host": {
+        "passed": 5,
+        "failed": 0,
+        "junit_sha256": "d31304f2ce1ea2033c277e72189c87b92112f8abf430939c7c4bfd440229eba1"
+      }
+    }
+  },
+  "runtime_observations": [
+    "The six discovery writes preserve the represented native Story, Ideation and Refinement fields, persisted text and selected inherited Knowledge. Native and Lite Story links convert the Ready Story and preserve the relation ID and endpoints.",
+    "The two Spec writes preserve the native structured collections, explicit clearing and missing link diagnostic. The full fixture also verifies inheritance, resource fallback and rollback of result validation failure.",
+    "Restore applies the native cascade to an active Spec root with archived descendants. Counts from the legacy response match the changed references, including a zero-change restore. The two Story archive operations retain the native stored status and archive flag.",
+    "The installed public host exposes exactly 19 operations and eight operational resources."
+  ]
+}

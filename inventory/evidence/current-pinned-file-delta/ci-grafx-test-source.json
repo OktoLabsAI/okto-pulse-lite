@@ -1,0 +1,33 @@
+{
+  "grafx_commit": "96bb4c42eb856a872981da9b75a8f98e6360b565",
+  "working_tree_sha256_lf": "cc1f6879b4ef4189e02bc607a6cdf9d0973a3369d0412a8b30d40cd4dfe1bbf8",
+  "repository": "OktoLabsAI/okto-grafx",
+  "source_dir": ".ci/okto-grafx",
+  "pytest_suites": [
+    "tests",
+    "upstream/core/tests"
+  ],
+  "results": {
+    "no-source": {
+      "case": "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+      "exit": 1,
+      "report_sha256": "11bfd8f9a739ef132260548000f80b346539e6e9e794bab8a63a3caed011fec2"
+    },
+    "pinned-source": {
+      "case": "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+      "exit": 0,
+      "report_sha256": "8b5be1e826fe26c1a5af6372c2c3ca64969669c6c7e86ae9600656574d349019"
+    }
+  },
+  "branch_trigger": {
+    "push_branches": [
+      "main"
+    ],
+    "pull_request_branches": [
+      "main"
+    ]
+  },
+  "workflow_git_blob": "ce645fca6474d81ff613ac2495e624f791399c35",
+  "workflow_source_commit": "7695ca54fa76935c1ee43509503c01ffbe2a4ff1",
+  "scope": "Pinned Grafx checkout replays and the current CI job and test selectors."
+}

@@ -1,0 +1,118 @@
+{
+  "acceptance": [
+    "A44",
+    "A46",
+    "A47",
+    "A74",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "K05",
+    "K15",
+    "K17",
+    "A1-04"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "c4c8a75878c0fc46ba4798d0ba53fdb24dba114a5d5c38716efed8bafefbb299",
+  "preceding_wheel_sha256": "afb40b48e6ceedafbe26e51fc4311bb5dc4feaf33710eb548e2b4f9edf93871e",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/inbound/lite_mcp_spec_children.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "pulse_lite/resources/mcp-contracts/pulse_decision_save.output.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_requirement_save.output.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_scenario_save.output.schema.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "rest_matches_preceding_installed_document": true,
+  "rest_api_contract_operations_resolved_in_installed_openapi": [
+    {
+      "method": "POST",
+      "path": "/api/v1/specs/{spec_id}/structured-entities/api_contract",
+      "operations": [
+        "create"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/specs/{spec_id}/structured-entities/api_contract/{entity_id}",
+      "operations": [
+        "update"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/specs/{spec_id}/structured-entities/api_contract/{entity_id}",
+      "operations": [
+        "revoke",
+        "supersede",
+        "restore",
+        "reorder",
+        "link_task",
+        "unlink_task"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/specs/{spec_id}/structured-entities/api_contract/{entity_id}/impact-preview",
+      "operations": [
+        "revoke",
+        "supersede",
+        "reorder"
+      ]
+    }
+  ],
+  "crosswalk_counts": {
+    "CHECKPOINT": 282,
+    "PASS": 8
+  },
+  "mapped_operations": [
+    "okto_pulse_add_api_contract",
+    "okto_pulse_add_business_rule",
+    "okto_pulse_add_decision",
+    "okto_pulse_add_integration_requirement",
+    "okto_pulse_add_observability_requirement",
+    "okto_pulse_add_test_scenario",
+    "okto_pulse_update_spec_api_contract",
+    "okto_pulse_update_test_scenario"
+  ],
+  "pending_field_level_mappings": 134,
+  "verification": {
+    "preceding_wheel_missing_response_diagnostics": {
+      "expected_failures": [
+        "KeyError: 'saturation'",
+        "KeyError: 'updated_fields'"
+      ],
+      "junit_sha256": "ff0d96367847ff412e26b0cb38bc269e0569f345bfd7a081978599b006331200"
+    },
+    "source": {
+      "passed": 4,
+      "failed": 0,
+      "junit_sha256": "8ae5ec3f1038197e4399f1beb6fb8f5bb75a6d0f0b3e737dd375a0adf0123514"
+    },
+    "installed": {
+      "specs": {
+        "passed": 4,
+        "failed": 0,
+        "junit_sha256": "1f5433c2ce0f97478e58b24ad751956ad0a240ed36d62158acbe334364d628ae"
+      },
+      "host": {
+        "passed": 5,
+        "failed": 0,
+        "junit_sha256": "b2d6859299426fe0c83471857f353bbd0ebc12c554cf655124849443ef7686b0"
+      }
+    }
+  },
+  "runtime_observations": [
+    "Legacy and Lite creates preserve the authored requirement, scenario and Decision values. Saturation is identical on the four structured requirement creates and on scenario creation.",
+    "Linked rule, API Contract and Integration Requirement IDs persist after reconnecting. The predecessor Decision persists as superseded and the total includes both decisions.",
+    "The Lite API Contract edit emits the native changed fields. The retained REST route exercises link_task, unlink_task, impact preview and acknowledged revoke, with the full native outcome.",
+    "The scenario edit preserves status and evidence for cosmetic changes and resets status to ready while dropping evidence after a semantic change. The native and Lite updated fields and invalidation flag agree.",
+    "The public host has 19 tools and eight resources."
+  ]
+}

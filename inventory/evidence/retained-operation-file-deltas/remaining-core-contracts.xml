@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="remaining-core-contracts">
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac1_cards_md_carries_traceability_only_reuse_rule" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac2_card_types_drops_stale_wording" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac3_reconciliation_is_load_bearing" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac4_canonical_sources_intact" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac5_cards_md_forward_pointer" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac5_error_guidance_routes_semantic_gap_without_spec_editing" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac6_edited_files_valid_registered_resources" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac7_exposed_path_b_resources_serve_reconciled_content" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac8_every_registered_resource_serves_nonempty_content" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_ac9_historical_closure_checklist_enforces_path_b_without_bypass" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_bug03_confirm_contract_served_carries_consumability_preflight" />
+    <testcase classname="upstream.core.tests.test_bug_flow_doc_reconciliation" name="test_bug03_lite_rest_twin_preserves_bound_confirmation_contract" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_submit_and_list_spec_evaluation_via_rest" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_planner_without_evaluation_grant_cannot_approve_via_rest" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_decomposition_history_does_not_leak_without_both_read_grants[entity]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_decomposition_history_does_not_leak_without_both_read_grants[evaluations]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_decomposition_pages_preserve_complete_native_opinions_and_edition" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_rest_content_and_move_cannot_forge_evaluation" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_rest_evaluation_satisfies_in_progress_gate" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_evaluation_rejected_in_draft" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_evaluation_in_approved_does_not_promote_and_keeps_authorship" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_decomposition_payload_has_one_strict_contract[overall_score-True]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_decomposition_payload_has_one_strict_contract[overall_score-90]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_decomposition_payload_has_one_strict_contract[evaluator_id-forged]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_decomposition_payload_has_one_strict_contract[overall_justification-short]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_evaluation_validates_scores_and_recommendation" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_mcp_tool_shares_service_write_path" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_ideation_complexity_invalid_value_is_422_not_500" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_ideation_complexity_accepts_enum_values[small]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_ideation_complexity_accepts_enum_values[medium]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_ideation_complexity_accepts_enum_values[large]" />
+    <testcase classname="upstream.core.tests.test_spec_evaluation_rest_parity" name="test_ideation_complexity_description_matches_enum" />
+  </testsuite>
+</testsuites>

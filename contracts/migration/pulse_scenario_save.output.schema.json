@@ -1,0 +1,1127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_scenario_save:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "$ref": "#/$defs/TestScenario"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "linked_cards": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "saturation": {
+          "type": "object",
+          "properties": {
+            "pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "blocking": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "pct",
+            "blocking"
+          ]
+        },
+        "updated_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "evidence_invalidated": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "scenario",
+        "revision",
+        "linked_cards"
+      ],
+      "dependentRequired": {
+        "updated_fields": [
+          "evidence_invalidated"
+        ],
+        "evidence_invalidated": [
+          "updated_fields"
+        ]
+      },
+      "not": {
+        "required": [
+          "saturation",
+          "updated_fields"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "DemonstrationReport": {
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "verification-report/v1"
+        },
+        "report_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/VerificationObservation"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "const": "demonstration"
+        },
+        "procedure": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        },
+        "environment": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "observed_at",
+        "sources",
+        "observations",
+        "conclusion",
+        "result",
+        "method",
+        "procedure",
+        "environment"
+      ]
+    },
+    "InspectionReport": {
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "verification-report/v1"
+        },
+        "report_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/VerificationObservation"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "const": "inspection"
+        },
+        "inspection_procedure": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "observed_at",
+        "sources",
+        "observations",
+        "conclusion",
+        "result",
+        "method",
+        "inspection_procedure"
+      ]
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "StaticAnalysisReport": {
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "verification-report/v1"
+        },
+        "report_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/VerificationObservation"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "const": "static_analysis"
+        },
+        "tool_name": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "tool_version": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/VersionedVerificationObject"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "configuration": {
+          "$ref": "#/$defs/VersionedVerificationObject"
+        },
+        "analyzed_scope": {
+          "items": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/VerificationFinding"
+          },
+          "type": "array",
+          "maxItems": 100
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "observed_at",
+        "sources",
+        "observations",
+        "conclusion",
+        "result",
+        "method",
+        "tool_name",
+        "tool_version",
+        "rules",
+        "configuration",
+        "analyzed_scope",
+        "findings"
+      ]
+    },
+    "TestCompanionSourceRevision": {
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "community"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "role",
+        "source_ref",
+        "revision"
+      ],
+      "description": "A second immutable checkout exercised by a locally authorized runner."
+    },
+    "TestEvidenceAssertionV2": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {},
+        "observed": {},
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "expected",
+        "observed",
+        "status"
+      ],
+      "description": "One machine-checkable assertion observed during a product execution."
+    },
+    "TestEvidenceProvenanceV2": {
+      "properties": {
+        "producer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producer_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "producer",
+        "producer_version",
+        "adapter",
+        "environment"
+      ],
+      "description": "Identity of the Community adapter that produced an attestation."
+    },
+    "TestExecutionAttestationV2": {
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 2,
+          "default": 2
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executed_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "product_runtime_exercised": {
+          "type": "boolean"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/TestEvidenceAssertionV2"
+          },
+          "type": "array",
+          "minItems": 1
+        },
+        "provenance": {
+          "$ref": "#/$defs/TestEvidenceProvenanceV2"
+        },
+        "execution_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TestExecutionBasis"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attestation_sha256": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "run_id",
+        "executed_at",
+        "scenario_id",
+        "scenario_sha256",
+        "outcome",
+        "product_runtime_exercised",
+        "manifest_sha256",
+        "assertions",
+        "provenance",
+        "attestation_sha256"
+      ],
+      "description": "Evidence V2 result emitted after exercising the real product runtime.\n\nThe CORE owns this transport-neutral contract and its pure verification\nrules.  Reading/running the manifest belongs to a concrete Community\nadapter; the adapter binds that execution to this payload with the manifest\ndigest and the deterministic ``attestation_sha256``."
+    },
+    "TestExecutionBasis": {
+      "properties": {
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+        },
+        "runner_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "minItems": 1
+        },
+        "companion_sources": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/TestCompanionSourceRevision"
+              },
+              "type": "array",
+              "maxItems": 1,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "source_ref",
+        "revision",
+        "runner_ref",
+        "test_ids"
+      ],
+      "description": "Observed immutable source used by an authenticated external test run."
+    },
+    "TestScenario": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "linked_criteria": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scenario_type": {
+          "type": "string",
+          "enum": [
+            "unit",
+            "integration",
+            "e2e",
+            "manual",
+            "negative"
+          ],
+          "description": "Scenario kind: unit, integration, e2e, manual, or negative. Use negative for invalid, forbidden, or denial paths that the product is expected to reject.",
+          "default": "integration"
+        },
+        "verification_method": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "automated_test",
+                "static_analysis",
+                "inspection",
+                "demonstration"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "given": {
+          "type": "string",
+          "default": ""
+        },
+        "when": {
+          "type": "string",
+          "default": ""
+        },
+        "then": {
+          "type": "string",
+          "default": ""
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/TestScenarioStatus",
+          "default": "draft"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TestScenarioEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "description": "Current scenario projection and authored payload vocabulary."
+    },
+    "TestScenarioEvidence": {
+      "properties": {
+        "verification_report": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/StaticAnalysisReport"
+                },
+                {
+                  "$ref": "#/$defs/InspectionReport"
+                },
+                {
+                  "$ref": "#/$defs/DemonstrationReport"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "method",
+                "mapping": {
+                  "demonstration": "#/components/schemas/DemonstrationReport",
+                  "inspection": "#/components/schemas/InspectionReport",
+                  "static_analysis": "#/components/schemas/StaticAnalysisReport"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationContext"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "report_author_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scenario_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test_file_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test_function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_run_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_snippet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replay_command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manifest_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_attestation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TestExecutionAttestationV2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_receipt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manual_checklist_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_output_snapshot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replay_should_exist": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "non_replayable_justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Current execution or observation evidence; admission remains governed."
+    },
+    "TestScenarioStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "ready",
+        "automated",
+        "passed",
+        "failed"
+      ],
+      "description": "Operational lifecycle status of one executable test scenario."
+    },
+    "VerificationContext": {
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "spec_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "spec_edition": {
+          "type": "integer",
+          "maximum": 9.223372036854776e+18,
+          "minimum": 1.0
+        },
+        "scenario_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "contract_version": {
+          "type": "string",
+          "const": "verification-context/v1",
+          "default": "verification-context/v1"
+        },
+        "reservation_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification_method": {
+          "type": "string",
+          "enum": [
+            "automated_test",
+            "static_analysis",
+            "inspection",
+            "demonstration"
+          ]
+        },
+        "generation": {
+          "type": "integer",
+          "maximum": 9.223372036854776e+18,
+          "minimum": 1.0
+        },
+        "ordinal": {
+          "type": "integer",
+          "maximum": 9.223372036854776e+18,
+          "minimum": 1.0
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "board_id",
+        "spec_id",
+        "spec_edition",
+        "scenario_id",
+        "reservation_id",
+        "scenario_sha256",
+        "verification_method",
+        "generation",
+        "ordinal"
+      ],
+      "description": "Server reservation identity included in the authenticated evidence hash."
+    },
+    "VerificationFinding": {
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "rule_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "finding_id",
+        "rule_id",
+        "location",
+        "description",
+        "severity"
+      ]
+    },
+    "VerificationObservation": {
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "criterion_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observation_ref": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed": {
+          "type": "string",
+          "maxLength": 8192,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "inconclusive",
+            "aborted",
+            "unavailable"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "observation_id",
+        "criterion_id",
+        "observation_ref",
+        "expected",
+        "observed",
+        "outcome"
+      ]
+    },
+    "VersionedVerificationObject": {
+      "properties": {
+        "reference": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "reference",
+        "revision",
+        "sha256"
+      ]
+    }
+  }
+}

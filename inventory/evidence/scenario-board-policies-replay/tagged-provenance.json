@@ -1,0 +1,21 @@
+{
+  "installed_members": {
+    "okto_pulse_core-0.4.3-py3-none-any.whl": 948,
+    "okto_pulse-0.4.3-py3-none-any.whl": 432
+  },
+  "original_stores_used": false,
+  "fixtures": {
+    "edited": {
+      "board": "e10b20e3-d554-4599-934b-1231bdb84c29",
+      "spec": "dc6f0ddf-fd4f-422a-bd63-b4c9e5d0ea96",
+      "single": "82f5fbb6-684e-5ab3-a9dc-d8dcb80c829f",
+      "existing": "39e4cf65-a46f-520e-a42e-9e58bf28d172"
+    },
+    "control": {
+      "board": "b674e5b1-d079-4cc2-a61f-0d2fee09a7d1",
+      "spec": "c15d4d4a-4338-4d9c-9ed7-e9047b8bb122",
+      "single": "b070d96f-fb08-5e81-bff5-f88d10148f74",
+      "existing": "6a01499a-88b2-5de4-846b-0d94f39635a7"
+    }
+  }
+}

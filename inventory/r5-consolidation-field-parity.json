@@ -1,0 +1,256 @@
+{
+  "acceptance": [
+    "A44",
+    "A46",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M11",
+    "M14",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "9af8aaa4a1092efd73d6fe01fb0fad9e9977f085c9a2c181528002ee041c3691",
+    "wheel_sha256": "2ef34169386c79ba2954c7bc79e9a964a6f292f4cccb9c80f2eda3e5938be9c2",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "40a031a0aeab76aa8233b067ab50be2ec80f9768408265b6e81c7c56e89531ac",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/kg_consolidation.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "public_mcp_contract_schemas_unchanged": 38,
+  "operation_mappings": {
+    "okto_pulse_kg_abort_consolidation": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort"
+        }
+      ],
+      "input_bindings": {
+        "reason": "body.reason",
+        "session_id": "path.session_id"
+      },
+      "response_model": "AbortConsolidationResponse",
+      "result_mapping": {
+        "data": "Native success DTO in the REST response body"
+      },
+      "transport_rules": [
+        "The active local bearer key must own the session and be assigned to the Board.",
+        "Omit the reason or pass null for the legacy empty default."
+      ],
+      "fixed_path_fields": {
+        "path.board_id": "Use the Board returned when the session opened."
+      }
+    },
+    "okto_pulse_kg_add_edge_candidate": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges"
+        }
+      ],
+      "input_bindings": {
+        "candidate": "body.candidate",
+        "session_id": "path.session_id"
+      },
+      "response_model": "AddEdgeCandidateResponse",
+      "result_mapping": {
+        "data": "Native success DTO in the REST response body"
+      },
+      "transport_rules": [
+        "The active local bearer key must own the session and be assigned to the Board.",
+        "The native candidate schema and session-level candidate ID uniqueness apply."
+      ],
+      "fixed_path_fields": {
+        "path.board_id": "Use the Board returned when the session opened."
+      }
+    },
+    "okto_pulse_kg_add_node_candidate": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes"
+        }
+      ],
+      "input_bindings": {
+        "candidate": "body.candidate",
+        "session_id": "path.session_id"
+      },
+      "response_model": "AddNodeCandidateResponse",
+      "result_mapping": {
+        "data": "Native success DTO in the REST response body"
+      },
+      "transport_rules": [
+        "The active local bearer key must own the session and be assigned to the Board.",
+        "The native candidate schema and session-level candidate ID uniqueness apply."
+      ],
+      "fixed_path_fields": {
+        "path.board_id": "Use the Board returned when the session opened."
+      }
+    },
+    "okto_pulse_kg_begin_consolidation": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions"
+        }
+      ],
+      "input_bindings": {
+        "artifact_id": "body.artifact_id",
+        "artifact_type": "body.artifact_type",
+        "board_id": "path.board_id",
+        "deterministic_candidates": "body.deterministic_candidates",
+        "raw_content": "body.raw_content"
+      },
+      "response_model": "BeginConsolidationResponse",
+      "result_mapping": {
+        "data": "Native success DTO in the REST response body"
+      },
+      "transport_rules": [
+        "Omit deterministic_candidates or pass null to start with an empty list.",
+        "The native writer hashes the full content with the Board and artifact IDs and reports an unchanged prior commit."
+      ]
+    },
+    "okto_pulse_kg_commit_consolidation": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit"
+        }
+      ],
+      "input_bindings": {
+        "agent_overrides": "body.agent_overrides",
+        "session_id": "path.session_id",
+        "summary_text": "body.summary_text"
+      },
+      "response_model": "CommitConsolidationResponse",
+      "result_mapping": {
+        "data": "Native success DTO in the REST response body"
+      },
+      "transport_rules": [
+        "The active local bearer key must own the session and be assigned to the Board.",
+        "Omit the empty summary or pass null. Overrides are keyed by candidate ID and use the native hint model."
+      ],
+      "fixed_path_fields": {
+        "path.board_id": "Use the Board returned when the session opened."
+      }
+    },
+    "okto_pulse_kg_get_similar_nodes": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar"
+        }
+      ],
+      "input_bindings": {
+        "candidate_id": "path.candidate_id",
+        "min_similarity": "query.min_similarity",
+        "session_id": "path.session_id",
+        "top_k": "query.top_k"
+      },
+      "response_model": "GetSimilarNodesResponse",
+      "result_mapping": {
+        "data": "Native success DTO in the REST response body"
+      },
+      "transport_rules": [
+        "The active local bearer key must own the session and be assigned to the Board.",
+        "top_k defaults to 5 and accepts 1 through 50. min_similarity defaults to 0.3 and accepts 0 through 1."
+      ],
+      "fixed_path_fields": {
+        "path.board_id": "Use the Board returned when the session opened."
+      }
+    },
+    "okto_pulse_kg_propose_reconciliation": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation"
+        }
+      ],
+      "input_bindings": {
+        "session_id": "path.session_id"
+      },
+      "response_model": "ProposeReconciliationResponse",
+      "result_mapping": {
+        "data": "Native success DTO in the REST response body"
+      },
+      "transport_rules": [
+        "The active local bearer key must own the session and be assigned to the Board."
+      ],
+      "fixed_path_fields": {
+        "path.board_id": "Use the Board returned when the session opened."
+      }
+    }
+  },
+  "input_bindings_verified": 19,
+  "required_board_path_bindings_verified": 6,
+  "pending_full_crosswalk": {
+    "before": 23,
+    "after": 16
+  },
+  "crosswalk_destination_corrections": {
+    "okto_pulse_kg_get_similar_nodes": {
+      "before": "pulse_knowledge_search",
+      "after": "REST/UI-only"
+    },
+    "okto_pulse_kg_propose_reconciliation": {
+      "before": "pulse_knowledge_propose",
+      "after": "REST/UI-only"
+    }
+  },
+  "preceding_wheel_regression": {
+    "failed_case": "test_rest_consolidation_session_persists_and_hides_foreign_sessions",
+    "junit_sha256": "37c4b57c3a11388fe18f82a455c011812a75e1092da0aa6b603a3c74a6ae26bf",
+    "invalid_candidate_http_status": 422,
+    "rejected_fixture_value_returned": true
+  },
+  "installed_tests": {
+    "native_core_consolidation_boundaries": {
+      "passed": 165,
+      "junit_sha256": "91eef06c6122eceee7ce0ebd1ca17f292f0333b2edb9ac2c0e5f02f09e4a443e"
+    },
+    "public_mcp_host_and_knowledge": {
+      "passed": 7,
+      "junit_sha256": "11b6e2b0a2e480fcdd3c83621eca1d09e7c46834e17ec71abdee7eebb49622df"
+    },
+    "core_fixture_origin_guard": "Retained conftest with its origin assertion pointed to the candidate wheel site-packages.",
+    "databases": "Disposable SQLite and Grafx stores."
+  },
+  "session_behavior": {
+    "native_begin_node_edge_similarity_reconciliation_and_abort_equivalence": true,
+    "missing_key_status": 401,
+    "unassigned_agent_wrong_owner_wrong_board_status": 404,
+    "candidate_similarity_default_and_explicit_window": true,
+    "invalid_candidate_status": 422,
+    "rejected_fixture_value_returned": false,
+    "invalid_candidate_field_location": [
+      "body",
+      "candidate",
+      "rule_id"
+    ],
+    "native_commit_override_and_summary_persisted_with_canonical_node_edge_and_sql_audit": true,
+    "unchanged_artifact_retains_prior_session_id": true,
+    "deterministic_candidate_abort_leaves_graph_and_sql_audit_unchanged": true
+  },
+  "preceding_openapi_comparison": {
+    "before_sha256": "5325ca0926ddc1de67d15a3832caf91c9a3b343c8716c6c4068a5bcbe5e4966f",
+    "after_sha256": "5325ca0926ddc1de67d15a3832caf91c9a3b343c8716c6c4068a5bcbe5e4966f",
+    "all_paths_schemas_and_security_equal": true,
+    "paths": 376,
+    "component_schemas": 811
+  }
+}

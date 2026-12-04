@@ -1,0 +1,1650 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_resource_save:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
+        },
+        "resource_type": {
+          "const": "knowledge"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 262144
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteKnowledgeResourceCreatePatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "content",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
+        },
+        "resource_type": {
+          "const": "knowledge"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "content_ref": {
+          "$ref": "#/$defs/LiteKnowledgeResourceContentRef"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteKnowledgeResourceCreatePatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "content_ref",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
+        },
+        "resource_type": {
+          "const": "knowledge"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteKnowledgeResourceEditPatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "resource_id",
+        "expected_revision",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
+        },
+        "resource_type": {
+          "const": "knowledge"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 262144
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteKnowledgeResourceEditPatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "resource_id",
+        "expected_revision",
+        "content"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
+        },
+        "resource_type": {
+          "const": "knowledge"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_ref": {
+          "$ref": "#/$defs/LiteKnowledgeResourceContentRef"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteKnowledgeResourceEditPatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "resource_id",
+        "expected_revision",
+        "content_ref"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteDiagramResourceScope"
+        },
+        "resource_type": {
+          "const": "diagram"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArchitectureDiagramSource"
+          },
+          "maxItems": 25
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteDiagramResourceCreatePatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "content",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteDiagramResourceScope"
+        },
+        "resource_type": {
+          "const": "diagram"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "content_ref": {
+          "$ref": "#/$defs/LiteDiagramResourceContentRef"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteDiagramResourceCreatePatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "content_ref",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteDiagramResourceScope"
+        },
+        "resource_type": {
+          "const": "diagram"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteDiagramResourceEditPatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "resource_id",
+        "expected_revision",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteDiagramResourceScope"
+        },
+        "resource_type": {
+          "const": "diagram"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArchitectureDiagramSource"
+          },
+          "maxItems": 25
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteDiagramResourceEditPatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "resource_id",
+        "expected_revision",
+        "content"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteDiagramResourceScope"
+        },
+        "resource_type": {
+          "const": "diagram"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_ref": {
+          "$ref": "#/$defs/LiteDiagramResourceContentRef"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteDiagramResourceEditPatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "resource_id",
+        "expected_revision",
+        "content_ref"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteMockupResourceScope"
+        },
+        "resource_type": {
+          "const": "mockup"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 262144
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteMockupResourceCreatePatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "content",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteMockupResourceScope"
+        },
+        "resource_type": {
+          "const": "mockup"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "content_ref": {
+          "$ref": "#/$defs/LiteMockupResourceContentRef"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteMockupResourceCreatePatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "content_ref",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteMockupResourceScope"
+        },
+        "resource_type": {
+          "const": "mockup"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteMockupResourceEditPatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "resource_id",
+        "expected_revision",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteMockupResourceScope"
+        },
+        "resource_type": {
+          "const": "mockup"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 262144
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteMockupResourceEditPatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "resource_id",
+        "expected_revision",
+        "content"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteMockupResourceScope"
+        },
+        "resource_type": {
+          "const": "mockup"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_ref": {
+          "$ref": "#/$defs/LiteMockupResourceContentRef"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteMockupResourceEditPatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "resource_id",
+        "expected_revision",
+        "content_ref"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteAttachmentResourceScope"
+        },
+        "resource_type": {
+          "const": "attachment"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1398104
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteAttachmentResourceCreatePatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "content",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteAttachmentResourceScope"
+        },
+        "resource_type": {
+          "const": "attachment"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "content_ref": {
+          "$ref": "#/$defs/LiteAttachmentResourceContentRef"
+        },
+        "patch": {
+          "$ref": "#/$defs/LiteAttachmentResourceCreatePatch"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "request_id",
+        "content_ref",
+        "patch"
+      ]
+    }
+  ],
+  "$defs": {
+    "ArchitectureDiagramSource": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Title"
+        },
+        "diagram_type": {
+          "type": "string",
+          "enum": [
+            "context",
+            "container",
+            "component",
+            "sequence",
+            "deployment",
+            "data_flow",
+            "other"
+          ],
+          "title": "Diagram Type",
+          "default": "other"
+        },
+        "format": {
+          "enum": [
+            "mermaid",
+            "excalidraw_json"
+          ]
+        },
+        "is_conceptual": {
+          "type": "boolean",
+          "title": "Is Conceptual",
+          "default": false
+        },
+        "connectivity_justifications": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Connectivity Justifications"
+        },
+        "adapter_payload": {},
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "order_index": {
+          "type": "integer",
+          "title": "Order Index",
+          "default": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "format",
+        "adapter_payload"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "mermaid"
+              }
+            },
+            "required": [
+              "format"
+            ]
+          },
+          "then": {
+            "properties": {
+              "adapter_payload": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "maxLength": 50000,
+                "description": "Editable Mermaid source."
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "adapter_payload": {
+                "type": "object",
+                "required": [
+                  "elements"
+                ],
+                "properties": {
+                  "elements": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ArchitectureEntity": {
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name"
+        },
+        "entity_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entity Type"
+        },
+        "responsibility": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Responsibility"
+        },
+        "boundaries": {
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "title": "Boundaries"
+        },
+        "technologies": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Technologies"
+        },
+        "relationships": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Relationships"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "title": "ArchitectureEntity",
+      "description": "Structured architecture entity description."
+    },
+    "ArchitectureInterface": {
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name"
+        },
+        "endpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Endpoint"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "participants": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Participants"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Direction"
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Protocol"
+        },
+        "contract_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Contract Type"
+        },
+        "request_schema": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Schema"
+        },
+        "response_schema": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Response Schema"
+        },
+        "event_schema": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Event Schema"
+        },
+        "error_contract": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Contract"
+        },
+        "schema_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Schema Ref"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "title": "ArchitectureInterface",
+      "description": "Structured architecture interface or contract boundary."
+    },
+    "ArchitectureWarningAcknowledgementRequest": {
+      "properties": {
+        "accepted": {
+          "type": "boolean",
+          "title": "Accepted",
+          "default": false
+        },
+        "warning_keys": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Warning Keys"
+        },
+        "statement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Statement"
+        }
+      },
+      "type": "object",
+      "title": "ArchitectureWarningAcknowledgementRequest",
+      "description": "Explicit authoring acknowledgement for warning-bearing architecture saves."
+    },
+    "LiteAttachmentResourceContentRef": {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteAttachmentResourceScope"
+        },
+        "type": {
+          "const": "attachment"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "type",
+        "id",
+        "revision"
+      ]
+    },
+    "LiteAttachmentResourceCreatePatch": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\w.+-]+/[\\w.+-]+$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "mime_type"
+      ]
+    },
+    "LiteAttachmentResourceScope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "card",
+            "task",
+            "test",
+            "bug"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteDiagramResourceContentRef": {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteDiagramResourceScope"
+        },
+        "type": {
+          "const": "diagram"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "type",
+        "id",
+        "revision"
+      ]
+    },
+    "LiteDiagramResourceCreatePatch": {
+      "type": "object",
+      "properties": {
+        "entities": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ArchitectureEntity"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entities"
+        },
+        "interfaces": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ArchitectureInterface"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Interfaces"
+        },
+        "architecture_warning_acknowledgement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "global_description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "global_description"
+      ]
+    },
+    "LiteDiagramResourceEditPatch": {
+      "type": "object",
+      "properties": {
+        "entities": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ArchitectureEntity"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entities"
+        },
+        "interfaces": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ArchitectureInterface"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Interfaces"
+        },
+        "change_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change Summary"
+        },
+        "architecture_warning_acknowledgement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "global_description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "LiteDiagramResourceScope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "ideation",
+            "refinement",
+            "spec"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteKnowledgeResourceContentRef": {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteKnowledgeResourceScope"
+        },
+        "type": {
+          "const": "knowledge"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "type",
+        "id",
+        "revision"
+      ]
+    },
+    "LiteKnowledgeResourceCreatePatch": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\w.+-]+/[\\w.+-]+$"
+        },
+        "governance_metadata": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ]
+    },
+    "LiteKnowledgeResourceEditPatch": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\w.+-]+/[\\w.+-]+$"
+        },
+        "governance_metadata": {}
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "LiteKnowledgeResourceScope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "ideation",
+            "refinement",
+            "spec"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteMockupResourceContentRef": {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteMockupResourceScope"
+        },
+        "type": {
+          "const": "mockup"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "type",
+        "id",
+        "revision"
+      ]
+    },
+    "LiteMockupResourceCreatePatch": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "screen_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "design_system_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "design_system_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "design_system_evidence": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ]
+    },
+    "LiteMockupResourceEditPatch": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "screen_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "design_system_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "design_system_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "design_system_evidence": {}
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "LiteMockupResourceScope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "story",
+            "ideation",
+            "refinement",
+            "spec"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    }
+  }
+}

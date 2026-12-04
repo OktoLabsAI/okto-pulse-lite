@@ -1,0 +1,391 @@
+{
+  "scope": "Tagged-to-release review of retained REST transport, authentication and transaction boundaries.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+  "standard_marker": "not e2e and not stress",
+  "raw_replay_environment": "The Lite wheel, package dependencies, test data, caches and temporary paths were on D:.",
+  "raw_observations": {
+    "remaining-transport": {
+      "test_source": "4c24b141008b1a323a10dc0877c24fe8cfe63050",
+      "raw_junit_sha256": "4c1bf0b8462ed8be00f89b00417c4e596f931fcecfd9eca7b0c7f04161761d75",
+      "passed": 74,
+      "marker": "not e2e and not stress"
+    },
+    "remaining-transport-opt-in": {
+      "test_source": "77553aee6cf208882018732347ca015c03033e89",
+      "raw_junit_sha256": "5f443b6485e7d813a6500544701951c54f3f7b7fc6ca0db98e12edb92911b225",
+      "passed": 1,
+      "marker": "e2e"
+    },
+    "transport-rest-side": {
+      "test_source": "77553aee6cf208882018732347ca015c03033e89",
+      "raw_junit_sha256": "cafe2e775546fc38f3905b90d87fec6bcabfdaf7aea7d12e2d79ceaa774bb89a",
+      "passed": 13,
+      "marker": "not e2e and not stress"
+    },
+    "transport-card-scope-side": {
+      "test_source": "77553aee6cf208882018732347ca015c03033e89",
+      "raw_junit_sha256": "72803769021609b63cba2bf728d52d0f61fdaf5ff066d66cd5b7a436a6b9e609",
+      "passed": 1,
+      "marker": "not e2e and not stress"
+    }
+  },
+  "replays": [
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml",
+        "sha256": "aec18b0a38f3befeff8196195f0bc4eccb8b259c1e19b6a8a2ca285a0913e3f0"
+      },
+      "passed": 74,
+      "files": {
+        "tests/test_analytics_a3_a4_transport.py": "2fce9cb5e0d8179d18414a358542bf6d1466f0f9",
+        "tests/test_code_traceability_rest.py": "bb93402ff69184b07ae8698e7dde4d275e1d973a",
+        "tests/test_code_traceability_transport_parity.py": "83bf00931caf96b6b7e2beffd9bac3ae2037423a",
+        "tests/test_decision_reviews.py": "5938848cc9b9b5ea0e0f2366dabb618470b64c03",
+        "tests/test_f16_saas_closure.py": "c1868ae3ffe293e4e6927e958786d365edaed46b",
+        "tests/test_spec_takedown_ts17_ts27.py": "e7876622336f5dfd769fddde40edd0d148ca182d"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-transport-file-deltas/remaining-transport-opt-in.xml",
+        "sha256": "b8e9f3628f514db7984df55e8355af3692db3bd62f3aab9d667c594a3a16b6df"
+      },
+      "passed": 1,
+      "files": {
+        "tests/test_code_traceability_transport_parity.py": "83bf00931caf96b6b7e2beffd9bac3ae2037423a"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-transport-file-deltas/transport-rest-side.xml",
+        "sha256": "b81074b61feadc1e23b4b1713df0fe2bb73ef0477601f871b71b22832ef675ae"
+      },
+      "passed": 13,
+      "files": {
+        "tests/test_kg_agent_workflows_rest.py": "1e3c7182dc78f71b62769030a8f42522dd7e50a5",
+        "tests/test_lite_delivery_transport.py": "3487758107773071952b3de68e23ac0c46924cbd",
+        "tests/test_lite_readiness_recovery.py": "560201d723c8cac45743967ec7f13e88b04c2462",
+        "tests/test_uow_begin_write_by_http_method.py": "2614a2a17ce2a9ad159f6ed800f6b425395f0aba"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/retained-transport-file-deltas/transport-card-scope-side.xml",
+        "sha256": "362faa9ef4a713d675d58621e96425885b92eae65790f8ea3b340dc20f605b30"
+      },
+      "passed": 1,
+      "files": {
+        "upstream/core/tests/test_card_cross_board_hardening.py": "33653f736fc990e9535a448de7552b552885928b"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml",
+        "sha256": "ad2d7d82b864a5efa98f3fcf965ecf75c01ae9d971819d50ad61923e60d2520b"
+      },
+      "passed": 8,
+      "files": {
+        "tests/test_lite_architecture_mockup_migration.py": "25cd1d3b9f45b19f02514befdd07aad339b56e70",
+        "tests/test_lite_mcp_cards.py": "410cadb3c9cd6e385c73203af640ee292eec67e9",
+        "tests/test_lite_mcp_knowledge.py": "c1b2768e10fa394d9e38ecef8a982b6606daf4e8",
+        "tests/test_lite_mcp_resources.py": "22a478ad6ebff16ed64f80239952551c81f2191a",
+        "tests/test_lite_mcp_specs.py": "c223e7f37393307b68a61618a6ff12b15d6dc21b"
+      }
+    },
+    {
+      "runner": "pytest",
+      "junit": {
+        "path": "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml",
+        "sha256": "985bee2f3d61617927c23c95d1e43c84c8d534500d64eb48d8c9976078bf0509"
+      },
+      "passed": 189,
+      "files": {
+        "tests/test_completion_authenticated_delivery.py": "c0324f4b657e8461ff13b473438dbbca02783ae5",
+        "tests/test_delivery_incremental_tests.py": "0a3493b1127730ff211bfc0405855b0978ac4554",
+        "tests/test_delivery_progress.py": "9e267019d8ef2feb5c88881985b3455ddcc2bf1e",
+        "tests/test_delivery_readiness_authorization.py": "3caf0c0a0eda2beaa41baae6d2f41c8c2532aa64",
+        "tests/test_delivery_readiness_batch.py": "523dc31c75035e0f7c63700f9481ff03a4ba6c92",
+        "tests/test_delivery_readiness_rejections.py": "dc3835d078f9a2d147b4cc13093ebe1a4e62365d",
+        "tests/test_delivery_resume_limits.py": "7a33e637d15014e7b819c64f2274a35481166806",
+        "tests/test_delivery_selection.py": "383e15f3fb9ae4cb7202b7fafff23dbce24aafdd",
+        "tests/test_single_agent_spec_execution.py": "23b99be61d89e2aa98fd34a49eab2cb9ee8ee0fd",
+        "tests/test_test_card_creation_surfaces.py": "048286da1a96086535773f71d7766cb612b9da19"
+      }
+    }
+  ],
+  "packaged_sources": {
+    "src/core/application/use_cases/base.py": {
+      "wheel_member": "core/application/use_cases/base.py",
+      "sha256_lf": "59705449b0ef12bb44875c36432d05d62b0ccc1592955cc361945258197dd746"
+    },
+    "src/core/application/use_cases/board_access.py": {
+      "wheel_member": "core/application/use_cases/board_access.py",
+      "sha256_lf": "923bd650d621cb6679eb366b67950d182d532b7ee271f06ed79015da3a678fb7"
+    },
+    "src/core/application/use_cases/card_traceability.py": {
+      "wheel_member": "core/application/use_cases/card_traceability.py",
+      "sha256_lf": "40151bb7c012eb0174c6cbc5663255ac6968eec00d886ac0efc60e9d06e38656"
+    },
+    "src/pulse_lite/api/auth_deps.py": {
+      "wheel_member": "pulse_lite/api/auth_deps.py",
+      "sha256_lf": "90e12029f68b09531fafad0db928abe6c4f4bff19e31ddb30449e4788cb59f67"
+    },
+    "src/pulse_lite/api/deps.py": {
+      "wheel_member": "pulse_lite/api/deps.py",
+      "sha256_lf": "a4f0fb72ef61ba3c467f7ce955336f516ab4d1e227289579a13df003b84fadb3"
+    },
+    "src/pulse_lite/inbound/rest_adapter.py": {
+      "wheel_member": "pulse_lite/inbound/rest_adapter.py",
+      "sha256_lf": "251200f96a04fbbc77a5f2f028b8cd376da4dc6d5ac9d5490b556d8dc53e4acf"
+    },
+    "src/pulse_lite/api/code_traceability.py": {
+      "wheel_member": "pulse_lite/api/code_traceability.py",
+      "sha256_lf": "88d13debfc465fbff9c8b1439665911da8678140dde2709ce57090ba086ffd42"
+    }
+  },
+  "installed_replay_references": [],
+  "files": {
+    "src/core/application/use_cases/base.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/base.py",
+      "authority": "M02/M10/M14/R08/K17",
+      "baseline_blob": "d127ba83f4117374da5c2494fe43cecdaa47f2ab",
+      "candidate_blob": "2c437ffc404b0be37019c19f0a2ef130ed6510d8",
+      "authorized_delta": "Record a verified Board grant in the use case actor context.",
+      "review": "The transport-neutral actor can carry verified Board access from an authenticated REST agent. The default remains unverified and the value only follows explicit request-scoped authorization.",
+      "cases": [
+        "tests/test_code_traceability_rest.py::test_code_evidence_rest_authenticates_active_agent_and_checks_board",
+        "tests/test_code_traceability_transport_parity.py::test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity"
+      ],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport-opt-in.xml",
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml"
+      ]
+    },
+    "src/core/application/use_cases/board_access.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/board_access.py",
+      "authority": "M02/M10/M14/R08/K17",
+      "baseline_blob": "88dd6b2277aec79110e256124f17d0edc71106d8",
+      "candidate_blob": "dd8e06907b48206caa72cbaa656338074ce8da27",
+      "authorized_delta": "Accept the explicitly verified grant only for the bound agent and Board in the matching realm.",
+      "review": "Board loading preserves owning and shared users and the native MCP proof. REST agent access requires a verified grant to the exact logical Board and still hides missing and foreign Boards.",
+      "cases": [
+        "tests/test_code_traceability_rest.py::test_code_evidence_rest_authenticates_active_agent_and_checks_board",
+        "tests/test_kg_agent_workflows_rest.py::test_agent_natural_query_preserves_source_time_and_layer",
+        "tests/test_kg_agent_workflows_rest.py::test_cognitive_pending_rest_matches_native_validation_and_persists_one_item"
+      ],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml",
+        "inventory/evidence/retained-transport-file-deltas/transport-rest-side.xml"
+      ]
+    },
+    "src/core/application/use_cases/card_traceability.py": {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/card_traceability.py",
+      "authority": "M02/R08/K15/K17",
+      "baseline_blob": "82de8b4a5864946e53ba271e304caf055e0f3c5b",
+      "candidate_blob": "2b4a93c3606e0b67a864552587f02077149fb7e9",
+      "authorized_delta": "Stage native child traceability writes with the Lite relation request receipt.",
+      "review": "A Lite batch caller can defer the traceability commit while the existing caller path still synchronizes before committing. The tested command rejects missing or foreign Specs and Cards without adding audit entries.",
+      "cases": [
+        "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+        "upstream/core/tests/test_card_cross_board_hardening.py::test_traceability_requires_spec_card_and_actor_board_with_zero_audit"
+      ],
+      "replays": [
+        "inventory/evidence/resource-lineage-file-deltas/resource-lineage-mcp.xml",
+        "inventory/evidence/retained-transport-file-deltas/transport-card-scope-side.xml"
+      ]
+    },
+    "src/pulse_lite/api/auth_deps.py": {
+      "id": "files:community:src/okto_pulse/community/api/auth_deps.py",
+      "authority": "M02/M14/A1-01/A1-02/R08/K17",
+      "baseline_blob": "be813ba0929889da68ab2c82afbbf619863921fd",
+      "candidate_blob": "aa38262b1fac5293068e2ee98dc25b72eb0a5b48",
+      "authorized_delta": "Authenticate active local agent keys for Code Evidence REST operations on assigned boards. Share the agent-key authentication with the per-agent mention routes.",
+      "review": "Request methods preserve local-human identity without credentials and admit active local agent keys to the declared Code Traceability and Knowledge endpoints. The adapter verifies source, actor kind, and request scope before native application access.",
+      "cases": [
+        "tests/test_code_traceability_rest.py::test_code_evidence_rest_authenticates_active_agent_and_checks_board",
+        "tests/test_code_traceability_transport_parity.py::test_local_rest_keeps_agent_only_start_human_and_returns_typed_403",
+        "tests/test_code_traceability_transport_parity.py::test_local_rest_rejects_every_other_agent_submission_family[code-evidence-supersession]",
+        "tests/test_code_traceability_transport_parity.py::test_local_rest_rejects_every_other_agent_submission_family[code-evidence]",
+        "tests/test_code_traceability_transport_parity.py::test_local_rest_rejects_every_other_agent_submission_family[investigation-receipt]",
+        "tests/test_code_traceability_transport_parity.py::test_local_rest_rejects_every_other_agent_submission_family[target-execution]",
+        "tests/test_code_traceability_transport_parity.py::test_local_rest_rejects_every_other_agent_submission_family[target-resolution]",
+        "tests/test_kg_agent_workflows_rest.py::test_agent_natural_query_preserves_source_time_and_layer"
+      ],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml",
+        "inventory/evidence/retained-transport-file-deltas/transport-rest-side.xml"
+      ]
+    },
+    "src/pulse_lite/api/code_traceability.py": {
+      "id": "files:community:src/okto_pulse/community/api/code_traceability.py",
+      "authority": "M02/M14/A1-01/A1-02/R08/K17",
+      "baseline_blob": "29c73578dd8114c1ceff38f38b7724ca9bf03f26",
+      "candidate_blob": "0ab8978da3a030dcbb0f1965aa915eee862a4d63",
+      "authorized_delta": "Authenticate active local agent keys for Code Evidence REST operations on assigned boards. Point Decision review and Delivery evidence error remediation to the retained Board and Spec scoped REST reads. Direct typed Delivery closeout refusals to the retained scoped REST readiness or Card read. Use the retained scoped REST read for readiness error recovery, preserving valid filters and dropping stale paging state. Project Card resume follow-up actions to retained REST reads and public pulse_read within the native response budget. Expose retained REST actions in the readiness summary and issue detail without changing native admission or paging.",
+      "review": "Declared REST destinations carry the native authenticated Board scope. Delivery and Decision projection errors present scoped GET recovery actions and preserve supported filter, pagination and no-store semantics. Resume responses use bounded delivery follow-up links.",
+      "cases": [
+        "tests/test_code_traceability_rest.py::test_code_evidence_rest_authenticates_active_agent_and_checks_board",
+        "tests/test_code_traceability_rest.py::test_saved_board_receipt_content_controls_real_evidence_writes",
+        "tests/test_code_traceability_transport_parity.py::test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[acknowledge-overlap]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[clear-waiver]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[create-target]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[get-evidence]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[get-investigation-receipt]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[get-overlaps]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[link-evidence]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[list-evidence]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[list-targets]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[mark-waiver]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[set-evidence-disposition]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[start-investigation]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-evidence]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-investigation-receipt]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-target-execution]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-target-resolution]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[supersede-evidence]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[unlink-evidence]",
+        "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[update-target]",
+        "tests/test_code_traceability_transport_parity.py::test_ts_comm_10_greenfield_absence_has_real_rest_mcp_parity",
+        "tests/test_delivery_resume_limits.py::test_multibyte_manifest_is_capped_without_skipping_progress_cursor",
+        "tests/test_lite_delivery_transport.py::test_decision_review_read_and_write_match_native_mcp",
+        "tests/test_lite_delivery_transport.py::test_delivery_evidence_replays_across_rest_and_native_mcp[native_schema]",
+        "tests/test_lite_delivery_transport.py::test_persisted_readiness_cursor_crosses_rest_and_native_mcp[native_schema]",
+        "tests/test_lite_delivery_transport.py::test_readiness_requeue_keeps_both_http_paths_and_native_replay[native_schema]",
+        "tests/test_lite_readiness_recovery.py::test_stale_readiness_restarts_without_snapshot_or_issue_id[native_schema]",
+        "tests/test_lite_readiness_recovery.py::test_summary_and_projection_recovery_keep_their_own_valid_filters[native_schema]"
+      ],
+      "replays": [
+        "inventory/evidence/delivery-currentness-file-deltas/pending-delivery-gates.xml",
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport-opt-in.xml",
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml",
+        "inventory/evidence/retained-transport-file-deltas/transport-rest-side.xml"
+      ]
+    },
+    "src/pulse_lite/api/deps.py": {
+      "id": "files:community:src/okto_pulse/community/api/deps.py",
+      "authority": "M02/M14/A1-01/A1-02/R08/K15/K17",
+      "baseline_blob": "1d9704c15728dff4f714e28e9015e13069fe65ef",
+      "candidate_blob": "b76b42887ac9415a37994bffe09c022af7a12445",
+      "authorized_delta": "Authenticate active local agent keys for Code Evidence REST operations on assigned boards. Check the mention route's Board assignment and bind global self-profile requests to the active agent.",
+      "review": "Agent and Code Traceability unit-of-work dependencies check assigned Board and realm while using the same transport transaction for reads and writes. The write path retains single admission before the handler.",
+      "cases": [
+        "tests/test_code_traceability_rest.py::test_code_evidence_rest_authenticates_active_agent_and_checks_board",
+        "tests/test_kg_agent_workflows_rest.py::test_agent_natural_query_preserves_source_time_and_layer",
+        "tests/test_kg_agent_workflows_rest.py::test_cognitive_pending_rest_matches_native_validation_and_persists_one_item",
+        "tests/test_uow_begin_write_by_http_method.py::test_begin_write_is_idempotent_and_noop_inside_active_transaction",
+        "tests/test_uow_begin_write_by_http_method.py::test_ts6_write_methods_emit_begin_immediate_once_before_handler"
+      ],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml",
+        "inventory/evidence/retained-transport-file-deltas/transport-rest-side.xml"
+      ]
+    },
+    "src/pulse_lite/inbound/rest_adapter.py": {
+      "id": "files:community:src/okto_pulse/community/inbound/rest_adapter.py",
+      "authority": "M02/M10/M14/R08/K17",
+      "baseline_blob": "6d6df7cb52fef77354d6f3553cdc1ed2018a1655",
+      "candidate_blob": "1bd8289b04daea779962ff269dc6479c9cb15af6",
+      "authorized_delta": "Allow a REST handler to carry a proven agent Board grant to the native analytics reader. Direct typed Delivery closeout refusals to the retained scoped REST readiness or Card read.",
+      "review": "Native delivery rejection envelopes retain their status and data and expose safe GET recovery links. Actor projection carries only the explicit Board verification flag from the authenticated principal.",
+      "cases": [
+        "tests/test_code_traceability_rest.py::test_code_evidence_rest_authenticates_active_agent_and_checks_board",
+        "tests/test_lite_delivery_transport.py::test_delivery_evidence_replays_across_rest_and_native_mcp[native_schema]",
+        "tests/test_lite_readiness_recovery.py::test_pending_readiness_retries_same_card_and_filters_after_publication[native_schema]",
+        "tests/test_lite_readiness_recovery.py::test_requeue_conflict_recovers_to_read_and_never_retries_post[/delivery-readiness-projection/requeue-native_schema]",
+        "tests/test_lite_readiness_recovery.py::test_requeue_conflict_recovers_to_read_and_never_retries_post[/readiness/requeue-native_schema]"
+      ],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml",
+        "inventory/evidence/retained-transport-file-deltas/transport-rest-side.xml"
+      ]
+    },
+    "tests/test_analytics_a3_a4_transport.py": {
+      "id": "files:community:tests/test_analytics_a3_a4_transport.py",
+      "authority": "M10/K17",
+      "baseline_blob": "98e73d06dc56dfcec42c99b26226876a3763eb63",
+      "candidate_blob": "2fce9cb5e0d8179d18414a358542bf6d1466f0f9",
+      "authorized_delta": "Exercise the canonical coverage response model with its HTTP serialization options.",
+      "review": "Compares the actual canonical coverage wire payload without creating keys for optional fields absent from the response.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml"
+      ]
+    },
+    "tests/test_code_traceability_rest.py": {
+      "id": "files:community:tests/test_code_traceability_rest.py",
+      "authority": "M08/M14/R08/K15/K17/A1-01",
+      "baseline_blob": "9e4a5ff667515a988db539191054529ae162ba81",
+      "candidate_blob": "bb93402ff69184b07ae8698e7dde4d275e1d973a",
+      "authorized_delta": "Verify native Code Evidence and execution writes with Board membership, saved receipt policies and typed completion conflicts on Cards and Refinements.",
+      "review": "Adds active agent authentication, Board-bound attestation, durable Board policy, evidence and receipt writes, and refinement completion cases while retaining the existing REST route and pagination contracts.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml"
+      ]
+    },
+    "tests/test_code_traceability_transport_parity.py": {
+      "id": "files:community:tests/test_code_traceability_transport_parity.py",
+      "authority": "M01/R07/A1-02",
+      "baseline_blob": "73be19304db4645ef24802bbf4dcf6fe5cbb4828",
+      "candidate_blob": "83bf00931caf96b6b7e2beffd9bac3ae2037423a",
+      "authorized_delta": "Use the retained REST dependencies, writer admission and the sealed Refinement snapshot for transport parity.",
+      "review": "Runs all retained operations across the native use cases, supplies a durable source-provenance fixture, and checks exactly one write admission and commit per transport.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport-opt-in.xml",
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml"
+      ]
+    },
+    "tests/test_decision_reviews.py": {
+      "id": "files:community:tests/test_decision_reviews.py",
+      "authority": "M04/M08/M10/R02/K17",
+      "baseline_blob": "e240a64cd74bd48de148b6441b03a9d0047e510c",
+      "candidate_blob": "5938848cc9b9b5ea0e0f2366dabb618470b64c03",
+      "authorized_delta": "Verify attributed Decision observations, version and source fences, and the canonical REST and CSV responses.",
+      "review": "Records native and exported coverage proof, exercises the retained skip flag and the authorized advisory reviewer separation, and keeps the remaining forgery or stale-subject checks.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml"
+      ],
+      "replaced_variants": [
+        {
+          "baseline": "test_forgery_and_stale_fences_rejected_before_insert[author-reviewer_separation_required]",
+          "replacement": "test_decision_author_can_record_an_attributed_observation",
+          "authority": "R02"
+        }
+      ]
+    },
+    "tests/test_f16_saas_closure.py": {
+      "id": "files:community:tests/test_f16_saas_closure.py",
+      "authority": "M01/R07/K17",
+      "baseline_blob": "5ef5ea69fceb8c1cc1218f373f837b6d3e8fbefa",
+      "candidate_blob": "c1868ae3ffe293e4e6927e958786d365edaed46b",
+      "authorized_delta": "Assert the distribution audit scans every source file in the relocated Core package.",
+      "review": "Resolves the Core package through the workspace source helper and verifies the boundary scan actually visits the expected source files.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml"
+      ]
+    },
+    "tests/test_spec_takedown_ts17_ts27.py": {
+      "id": "files:community:tests/test_spec_takedown_ts17_ts27.py",
+      "authority": "M01/M12/K15",
+      "baseline_blob": "dec214a57bb294d57b064b1eacd57d963de85c2c",
+      "candidate_blob": "e7876622336f5dfd769fddde40edd0d148ca182d",
+      "authorized_delta": "Claim a disposable Lite home before asserting that a live-lock owner blocks the second serve command and preserves the queue.",
+      "review": "Creates the normal Lite ownership and lock state in a disposable fixture before the retained startup takedown check.",
+      "replaced_selectors": [],
+      "replays": [
+        "inventory/evidence/retained-transport-file-deltas/remaining-transport.xml"
+      ]
+    }
+  }
+}

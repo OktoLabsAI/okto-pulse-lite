@@ -1,0 +1,961 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_list:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
+  "properties": {
+    "board_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36,
+      "description": "Copy items[].id from pulse_list with entity_type=board using the same connection."
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "board",
+        "story",
+        "ideation",
+        "refinement",
+        "spec",
+        "task",
+        "test",
+        "bug",
+        "card",
+        "topic",
+        "requirement",
+        "criterion",
+        "scenario",
+        "resource",
+        "decision"
+      ]
+    },
+    "filter": {
+      "$ref": "#/$defs/LiteFilter"
+    },
+    "projection": {
+      "type": "string",
+      "enum": [
+        "summary",
+        "full",
+        "native"
+      ]
+    },
+    "cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 25
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "entity_type"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "board"
+          }
+        },
+        "anyOf": [
+          {
+            "properties": {
+              "projection": {
+                "const": "native"
+              }
+            },
+            "required": [
+              "projection"
+            ]
+          },
+          {
+            "properties": {
+              "projection": {
+                "const": "summary"
+              }
+            },
+            "not": {
+              "required": [
+                "board_id"
+              ]
+            }
+          }
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "board_id"
+              ]
+            },
+            {
+              "required": [
+                "filter"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "board_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "projection": {
+            "const": "native"
+          }
+        },
+        "required": [
+          "projection"
+        ]
+      },
+      "then": {
+        "oneOf": [
+          {
+            "required": [
+              "filter"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "requirement"
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "api_contract",
+                      "business_rule",
+                      "integration",
+                      "observability"
+                    ]
+                  },
+                  "include_inactive": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id",
+                  "kind"
+                ]
+              },
+              "limit": {
+                "maximum": 100
+              }
+            },
+            "not": {
+              "required": [
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [
+              "filter"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "scenario"
+              },
+              "limit": {
+                "default": 50
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "scenario_type": {
+                    "type": "string",
+                    "enum": [
+                      "unit",
+                      "integration",
+                      "e2e",
+                      "manual",
+                      "negative"
+                    ]
+                  },
+                  "linked": {
+                    "type": "string",
+                    "enum": [
+                      "linked",
+                      "unlinked"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "properties": {
+              "entity_type": {
+                "const": "card"
+              },
+              "limit": {
+                "default": 50
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "assignee_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "not_started",
+                      "in_progress",
+                      "validation",
+                      "rejected",
+                      "on_hold",
+                      "done",
+                      "cancelled"
+                    ]
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "critical",
+                      "very_high",
+                      "high",
+                      "medium",
+                      "low",
+                      "none"
+                    ]
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "properties": {
+              "entity_type": {
+                "const": "board"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100,
+                "default": 25
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [
+              "filter"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "resource"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100,
+                "default": 25
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "parent_type": {
+                    "type": "string",
+                    "enum": [
+                      "ideation",
+                      "refinement",
+                      "spec",
+                      "card"
+                    ]
+                  },
+                  "resource_type": {
+                    "const": "knowledge_base"
+                  },
+                  "mime_type": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id",
+                  "parent_type"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [
+              "filter"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "resource"
+              },
+              "limit": {
+                "default": 50
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "parent_type": {
+                    "type": "string",
+                    "enum": [
+                      "story",
+                      "ideation",
+                      "refinement",
+                      "spec",
+                      "card"
+                    ]
+                  },
+                  "resource_type": {
+                    "const": "mockup"
+                  },
+                  "screen_type": {
+                    "type": "string"
+                  },
+                  "include_content": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id",
+                  "parent_type",
+                  "resource_type"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "cursor"
+              ]
+            }
+          },
+          {
+            "required": [],
+            "properties": {
+              "entity_type": {
+                "const": "spec"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "review",
+                      "approved",
+                      "validated",
+                      "in_progress",
+                      "done",
+                      "cancelled"
+                    ]
+                  },
+                  "labels": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      }
+                    ]
+                  },
+                  "assignee_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [],
+            "properties": {
+              "entity_type": {
+                "const": "ideation"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "review",
+                      "approved",
+                      "evaluating",
+                      "done",
+                      "cancelled"
+                    ]
+                  },
+                  "labels": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      }
+                    ]
+                  },
+                  "derivation_pending": {
+                    "type": "boolean"
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [
+              "filter"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "refinement"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "evaluating",
+                      "review",
+                      "approved",
+                      "done",
+                      "cancelled"
+                    ]
+                  },
+                  "labels": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      }
+                    ]
+                  },
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "derivation_pending": {
+                    "type": "boolean"
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [],
+            "properties": {
+              "entity_type": {
+                "const": "story"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "triage",
+                      "ready",
+                      "converted"
+                    ]
+                  },
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "linked": {
+                    "type": "boolean"
+                  },
+                  "converted": {
+                    "type": "boolean"
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [],
+            "properties": {
+              "entity_type": {
+                "const": "topic"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "limit": {
+            "maximum": 100
+          },
+          "entity_type": {
+            "not": {
+              "const": "card"
+            }
+          },
+          "filter": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "include_inactive"
+                  ]
+                },
+                {
+                  "required": [
+                    "scenario_type"
+                  ]
+                },
+                {
+                  "required": [
+                    "linked"
+                  ]
+                },
+                {
+                  "required": [
+                    "priority"
+                  ]
+                },
+                {
+                  "required": [
+                    "labels"
+                  ]
+                },
+                {
+                  "required": [
+                    "derivation_pending"
+                  ]
+                },
+                {
+                  "required": [
+                    "converted"
+                  ]
+                },
+                {
+                  "required": [
+                    "mime_type"
+                  ]
+                },
+                {
+                  "required": [
+                    "screen_type"
+                  ]
+                },
+                {
+                  "required": [
+                    "include_content"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "parent_type": {
+                "not": {
+                  "const": "story"
+                }
+              }
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "offset"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "projection": {
+            "const": "full"
+          }
+        },
+        "required": [
+          "projection"
+        ]
+      },
+      "then": {
+        "properties": {
+          "limit": {
+            "maximum": 25
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "requirement",
+              "criterion",
+              "scenario",
+              "decision"
+            ]
+          }
+        },
+        "required": [
+          "entity_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "filter"
+        ],
+        "properties": {
+          "filter": {
+            "required": [
+              "parent_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "resource"
+          }
+        },
+        "required": [
+          "entity_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "filter"
+        ],
+        "properties": {
+          "filter": {
+            "required": [
+              "parent_id",
+              "parent_type"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "LiteFilter": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "parent_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "assignee_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "include_archived": {
+          "type": "boolean",
+          "default": false
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "functional",
+            "technical",
+            "business_rule",
+            "api_contract",
+            "integration",
+            "observability"
+          ]
+        },
+        "parent_type": {
+          "type": "string",
+          "enum": [
+            "story",
+            "ideation",
+            "refinement",
+            "spec",
+            "card"
+          ]
+        },
+        "resource_type": {
+          "type": "string",
+          "enum": [
+            "knowledge_base",
+            "architecture",
+            "mockup"
+          ]
+        },
+        "mime_type": {
+          "type": "string"
+        },
+        "screen_type": {
+          "type": "string"
+        },
+        "include_content": {
+          "type": "boolean"
+        },
+        "include_inactive": {
+          "type": "boolean"
+        },
+        "scenario_type": {
+          "type": "string",
+          "enum": [
+            "unit",
+            "integration",
+            "e2e",
+            "manual",
+            "negative"
+          ]
+        },
+        "linked": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "linked",
+                "unlinked"
+              ]
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "very_high",
+            "high",
+            "medium",
+            "low",
+            "none"
+          ]
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            }
+          ]
+        },
+        "derivation_pending": {
+          "type": "boolean"
+        },
+        "converted": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

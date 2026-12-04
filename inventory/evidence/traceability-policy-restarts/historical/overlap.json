@@ -1,0 +1,57 @@
+{
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+    "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "installed_member_count": 1488
+  },
+  "policy_field": "overlap_policy",
+  "strict": {
+    "policy_read_back_after_restart": {
+      "mode": "blocking",
+      "evidence_attestation": "preferred",
+      "target_resolution": "required_current_receipt",
+      "accepted_attestor_policy": "granular_permission",
+      "minimum_trust": "single_attestation",
+      "preflight_freshness_seconds": 1800,
+      "overlap_policy": "block_parallel",
+      "observed_state_policy": "allow_dirty_attestation",
+      "receipt_content": "safe_excerpt"
+    },
+    "rest_blocked_reason": "implementation_overlap_blocking: Another active Card has a high overlap on the current target.",
+    "public_gate_result": "fail",
+    "policy_revision": "1c60828feb7317dec00e8a85fb65c517bfada8b2ebe880100e4a1aeddc672490",
+    "rest_move_status": 409,
+    "public_transition_reason": "implementation_overlap_blocking",
+    "stored_status": "not_started",
+    "card_unchanged": true
+  },
+  "relaxed": {
+    "policy_read_back_after_restart": {
+      "mode": "blocking",
+      "evidence_attestation": "preferred",
+      "target_resolution": "required_current_receipt",
+      "accepted_attestor_policy": "granular_permission",
+      "minimum_trust": "single_attestation",
+      "preflight_freshness_seconds": 1800,
+      "overlap_policy": "warn",
+      "observed_state_policy": "allow_dirty_attestation",
+      "receipt_content": "safe_excerpt"
+    },
+    "rest_blocked_reason": null,
+    "public_gate_result": "pass",
+    "policy_revision": "0900073cc9ed5424ae6519372a7b147933a41a5d42cac217eeba6d4a2c3c934f",
+    "public_transition_reason": null,
+    "stored_status": "in_progress"
+  },
+  "origins": "Disposable homes. Only the starting Spec, Task and traceability records were staged offline.",
+  "control_board_unchanged": true,
+  "seed_evidence_unchanged": {
+    "receipts": 2,
+    "targets": 2,
+    "sha256": "c9934c024cc4793b70a252d9aabf8d10c2db089b2a7db0fe116f0d773b85a048"
+  },
+  "overlap_peer_stayed_active": true
+}

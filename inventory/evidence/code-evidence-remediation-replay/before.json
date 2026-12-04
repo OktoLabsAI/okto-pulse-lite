@@ -1,0 +1,91 @@
+{
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "dafa5d13c524af2b9a123197bc1247364196472121752b6cd74059ce1d76a9ae",
+    "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
+    "installed_member_count": 1488
+  },
+  "initial_coverage": {
+    "total": 1,
+    "linked": 0,
+    "dispositioned": 0,
+    "pending": 1,
+    "pending_ids": [
+      "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+    ],
+    "coverage_pct": 0.0,
+    "skipped": false
+  },
+  "rest_error": {
+    "code": "code_evidence_disposition_required",
+    "message": "Every active inherited Evidence needs a link or final disposition.",
+    "details": {
+      "evidence_pending_ids": [
+        "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+      ],
+      "evidence_disposition_coverage_pct": 0.0,
+      "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132",
+      "gate_phases": [
+        "spec_evidence_disposition"
+      ],
+      "blockers": [
+        {
+          "code": "code_evidence_disposition_required",
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "blocking": true,
+          "details": {
+            "evidence_pending_ids": [
+              "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+            ],
+            "evidence_disposition_coverage_pct": 0.0,
+            "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132"
+          },
+          "remediation": [
+            {
+              "action": "link_evidence_or_set_final_disposition",
+              "tool": "okto_pulse_link_code_evidence"
+            }
+          ]
+        }
+      ]
+    },
+    "remediation": [
+      {
+        "action": "link_evidence_or_set_final_disposition",
+        "tool": "okto_pulse_link_code_evidence"
+      }
+    ]
+  },
+  "mcp_error": {
+    "code": "POLICY_BLOCKED",
+    "message": "The native lifecycle gate blocked this action.",
+    "details": {
+      "reason": "code_evidence_disposition_required"
+    },
+    "retryable": false
+  },
+  "guide_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition.",
+  "tool_names": [
+    "pulse_card_save",
+    "pulse_criterion_save",
+    "pulse_decision_save",
+    "pulse_discovery_save",
+    "pulse_knowledge_propose",
+    "pulse_knowledge_search",
+    "pulse_list",
+    "pulse_message_post",
+    "pulse_next",
+    "pulse_project_save",
+    "pulse_read",
+    "pulse_relation_save",
+    "pulse_report_progress",
+    "pulse_requirement_save",
+    "pulse_resource_save",
+    "pulse_retire",
+    "pulse_scenario_save",
+    "pulse_spec_save",
+    "pulse_transition"
+  ]
+}

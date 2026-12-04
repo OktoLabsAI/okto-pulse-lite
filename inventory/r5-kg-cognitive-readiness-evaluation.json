@@ -1,0 +1,237 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "57d382d6cdcb803fb39cd03e3cc6bd5468ff5ec3",
+  "authority": [
+    "M02",
+    "M11",
+    "M14",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "native_tool": "okto_pulse_kg_evaluate_cognitive_readiness",
+  "destination": "GET /api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate",
+  "field_mapping": {
+    "board_id": "path.board_id within the authenticated agent's assigned boards",
+    "source_ref": "required query.source_ref. The native verdict handles artifact aliases and Task or Test advisory behavior",
+    "kg_generation_id": "query.kg_generation_id. Omission or an empty value selects the latest generation"
+  },
+  "tests": {
+    "contract": {
+      "passed": 6,
+      "seconds": 123.287,
+      "junit_sha256": "2716e14782f349c90cbcebc6368c4dd8d8c310356a8d10be2cd4b2ff21873ff7"
+    },
+    "final": {
+      "passed": 2,
+      "seconds": 38.475,
+      "junit_sha256": "377a970b054a827ef2bffff576c0af67ff0041cd9f46c363193b51f053feb9f9"
+    },
+    "docs": {
+      "passed": 1,
+      "seconds": 11.807,
+      "junit_sha256": "74c1be97bcb1d728bf90aecbdd0c6f5bc2cb90c8e762448148eb0cba024bb223"
+    }
+  },
+  "verified_cases": [
+    "tracked Spec",
+    "untracked Spec",
+    "untracked Task",
+    "untracked Test",
+    "latest generation",
+    "missing credentials",
+    "foreign Board",
+    "missing source reference",
+    "ledger remains intact"
+  ],
+  "audit": {
+    "ok": true,
+    "occurrence_count": 0,
+    "inventory_count": 1515,
+    "inventory_by_classification": {
+      "public_contract": 1515
+    },
+    "violations": []
+  },
+  "coverage_matrix_rows_linked": 4,
+  "openapi_paths": 373,
+  "openapi_schemas": 800,
+  "openapi_only_added_route_and_schema": true,
+  "added_operation": {
+    "tags": [
+      "knowledge-graph"
+    ],
+    "summary": "Evaluate Cognitive Readiness",
+    "description": "Evaluate one artifact against the assigned Board's native readiness state.",
+    "operationId": "evaluate_cognitive_readiness_api_v1_kg_boards__board_id__cognitive_readiness_evaluate_get",
+    "security": [
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "parameters": [
+      {
+        "name": "board_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Board Id"
+        }
+      },
+      {
+        "name": "source_ref",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Source Ref"
+        }
+      },
+      {
+        "name": "kg_generation_id",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kg Generation Id"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Successful Response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CognitiveReadinessResponse"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Validation Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_schema": {
+    "properties": {
+      "artifact_id": {
+        "type": "string",
+        "title": "Artifact Id"
+      },
+      "ready": {
+        "type": "boolean",
+        "title": "Ready"
+      },
+      "blocking": {
+        "type": "boolean",
+        "title": "Blocking"
+      },
+      "tier": {
+        "type": "string",
+        "title": "Tier"
+      },
+      "readiness_signal": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Readiness Signal"
+      },
+      "reason_code": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Reason Code"
+      },
+      "revisit_at": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Revisit At"
+      },
+      "detail": {
+        "type": "string",
+        "title": "Detail"
+      },
+      "readiness_effect": {
+        "type": "string",
+        "title": "Readiness Effect"
+      },
+      "precedence_explanation": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Precedence Explanation"
+      },
+      "would_block_done": {
+        "type": "boolean",
+        "title": "Would Block Done"
+      },
+      "enforcement_active": {
+        "type": "boolean",
+        "title": "Enforcement Active"
+      }
+    },
+    "type": "object",
+    "required": [
+      "artifact_id",
+      "ready",
+      "blocking",
+      "tier",
+      "readiness_signal",
+      "reason_code",
+      "revisit_at",
+      "detail",
+      "readiness_effect",
+      "precedence_explanation",
+      "would_block_done",
+      "enforcement_active"
+    ],
+    "title": "CognitiveReadinessResponse"
+  },
+  "wheel_sha256": "224701a707d68177d559be8fde35346b494d3c0aec8fbd78f7415405364ff283",
+  "original_stores_used": false,
+  "installed": {
+    "missing_credential": 401,
+    "unassigned_board": 404,
+    "missing_source_ref": 422,
+    "untracked_spec_tier": "ready",
+    "untracked_task_effect": "advisory",
+    "repeat_identical": true,
+    "scratch_store": true,
+    "canonical_spec_artifact_id_verified": true,
+    "registry_report": "inventory/r5-installed-mcp-crosswalk.json",
+    "registry_report_sha256": "d00b53410f4e914772530cb30a8e2027d3fe16ded0370782c3199911facdf19e",
+    "verified_rest_mappings": 75
+  }
+}

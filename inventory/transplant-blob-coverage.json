@@ -1,0 +1,9 @@
+{
+  "commit": "4fa92deaab6a26c95fd3f823a4c8dd4f2720eed1",
+  "verified_blobs": {
+    "core": 2649,
+    "community": 2689
+  },
+  "total": 5338,
+  "scope": "Exact mode, blob and size at the transplant commit. Runtime evidence is tracked separately."
+}

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="runtime-boundary-targeted">
+    <testcase classname="tests.test_agent_card_dependencies_rest" name="test_agent_card_dependencies_match_native_and_stay_on_assigned_board" />
+    <testcase classname="tests.test_attachment_storage_compensation" name="test_save_load_delete_restore_preserves_bytes_and_path" />
+    <testcase classname="tests.test_attachment_storage_compensation" name="test_restore_is_idempotent_and_refuses_to_clobber" />
+    <testcase classname="tests.test_attachment_storage_compensation" name="test_restore_rejects_paths_outside_base_dir" />
+    <testcase classname="tests.test_attachment_storage_compensation" name="test_restore_after_purge_fails_closed_without_recreating_namespace" />
+    <testcase classname="tests.test_attachment_storage_compensation" name="test_save_publishes_atomically_and_cleans_failed_temporary" />
+    <testcase classname="tests.test_attachment_storage_compensation" name="test_delete_rejects_paths_outside_storage_scope" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_admission_policy_is_closed_and_loads_community_settings_shape" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_tool_classification_is_exact_and_conservative" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_materialized_host_installs_one_controller_without_gating_transport" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_dual_server_keeps_api_ui_app_outside_mcp_admission" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_admission_is_per_session_fair_and_releases_slots" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_writer_waits_before_total_slot_and_reader_can_pass" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_queued_and_active_cancellation_keep_accounting_exact" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_repeated_request_cancellation_cannot_interrupt_slot_release" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_saturation_is_bounded_retryable_and_never_calls_rejected_tool" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_mcp_burst_keeps_unrelated_api_loop_probe_responsive" />
+    <testcase classname="tests.test_mcp_admission_control" name="test_large_transport_projection_runs_off_the_shared_event_loop" />
+    <testcase classname="tests.test_release_artifact_gate" name="test_installed_recovery_e2e_inventory_matches_live_release_catalog" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="retained-community-success">
+    <testcase classname="tests.test_lite_readiness_rest_actions" name="test_readiness_summary_and_detail_actions_keep_the_native_admission[associate_implementation-POST-/cards/c/specs/s/delivery-evidence]" />
+    <testcase classname="tests.test_lite_readiness_rest_actions" name="test_readiness_summary_and_detail_actions_keep_the_native_admission[associate_verification-POST-/cards/c/specs/s/delivery-evidence]" />
+    <testcase classname="tests.test_lite_readiness_rest_actions" name="test_readiness_summary_and_detail_actions_keep_the_native_admission[review_decision-GET-/specs/s/decision-reviews]" />
+    <testcase classname="tests.test_lite_readiness_rest_actions" name="test_readiness_summary_and_detail_actions_keep_the_native_admission[inspect_lifecycle-GET-/allowed-transitions?entity_type=card&amp;entity_id=c]" />
+    <testcase classname="tests.test_lite_readiness_rest_actions" name="test_readiness_summary_and_detail_actions_keep_the_native_admission[restore_evaluation-GET-/specs/s/delivery-evidence?view=readiness&amp;card_id=c]" />
+    <testcase classname="tests.test_lite_readiness_rest_actions" name="test_no_rest_route_without_admission_and_complete_scope[forbidden]" />
+    <testcase classname="tests.test_lite_readiness_rest_actions" name="test_no_rest_route_without_admission_and_complete_scope[unavailable]" />
+    <testcase classname="tests.test_lite_readiness_rest_actions" name="test_no_rest_route_without_admission_and_complete_scope[requires_input]" />
+    <testcase classname="tests.test_lite_readiness_rest_actions" name="test_response_budget_measures_rest_actions_before_choosing_page_size" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_jsonld_export_rest_matches_native_pages_and_provenance" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_jsonld_export_rest_returns_no_partial_document_for_unreadable_graph" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_related_context_rest_preserves_native_filters" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_natural_query_preserves_source_time_and_layer" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_global_query_preserves_native_scope_and_layers" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_agent_cypher_preserves_projection_and_read_only_bounds" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_reflective_rest_matches_native_graph_loop" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_readiness_rest_matches_native_for_tracked_and_untracked_refs" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_pending_rest_matches_native_validation_and_persists_one_item" />
+    <testcase classname="tests.test_kg_agent_workflows_rest" name="test_cognitive_pending_page_rest_matches_native_and_keeps_ledger_read_only" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_projection_skips_second_policy_query_without_concurrent_commit[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_task_read_re_presents_legacy_summary_without_rewriting_generation[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_projection_pages_are_actor_bound_and_reauthorized[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_projection_revocation_during_read_fails_closed[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_projection_changing_scope_retries_once_then_fails_closed[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_projection_source_revision_change_during_read_is_updating[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_projection_cursor_keeps_original_generation_until_retention[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_delivery_summary_reads_one_generation_and_live_metadata_without_proof_scans[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_delivery_summary_rechecks_revoked_authority_instead_of_returning_an_empty_list[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_delivery_summary_retries_a_concurrent_metadata_change_and_preserves_new_title[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_delivery_summary_metadata_capacity_is_unknown_and_never_changes_the_denominator[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_summary_dependency_reason_matches_native_closed_states_and_hides_foreign_status[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_summary_captures_human_requirement_and_restores_it_with_the_exact_generation_manifest[native_schema]" />
+    <testcase classname="tests.test_readiness_projection_access" name="test_summary_signed_pages_reauthorize_and_refuse_live_metadata_changes_within_one_generation[native_schema]" />
+  </testsuite>
+</testsuites>

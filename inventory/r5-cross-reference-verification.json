@@ -1,0 +1,133 @@
+{
+  "acceptance": "A27",
+  "authority": [
+    "K03",
+    "A1-11",
+    "A27",
+    "A62"
+  ],
+  "status": "PASS",
+  "baseline": {
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "installed_shipped_frontend": true
+  },
+  "before_fix": {
+    "wheel_source_commit": "f8660215ec669928f36ac8da6c93dfd1994c0cc7",
+    "wheel_sha256": "4e277a705cf169b4059dd24f04aec5ca714c62ada5c92f02df909ecca646855f",
+    "reproduced_in": [
+      "v0.4.3 Community",
+      "R5 before the layering correction"
+    ],
+    "symptom": "Nested Spec detail blocked pointer events on the mounted SDLC Lineage dialog."
+  },
+  "after_fix": {
+    "wheel_source_commit": "05746bf2a7f75fadee4b2907eb90b17df134483a",
+    "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "wheel_sha256": "8b9577da4ecdf572bf68508fea7d30fd36ed9c24bb9f7000de2fa83bd053a774",
+    "packaged_frontend_files_verified": 80,
+    "frontend_tests_passed": 35,
+    "installed_browser_tests_passed": 4,
+    "test": "frontend/tests/e2e/installed-lineage.spec.ts",
+    "runner": "scripts/run_lite_lineage_pair.py",
+    "browser_assertions": [
+      "Open lineage from a Spec detail and focus the graph close button.",
+      "Escape dismisses the graph and restores focus to the Spec launcher.",
+      "Select the Task with a pointer and open the native Task detail.",
+      "Back restores the active graph and selected Task. Escape then returns to the Spec.",
+      "Desktop and mobile precedence diamond, Bug drill-down and cycle recovery."
+    ],
+    "unchanged_sqlite_tables": [
+      "ideations",
+      "specs",
+      "cards",
+      "spec_dependencies",
+      "card_dependencies"
+    ]
+  },
+  "browser_cross_references": {
+    "viewport": [
+      1365,
+      900
+    ],
+    "installed_candidate_steps": [
+      "Story Links identifies the Ideation and Story lineage opens the referenced Ideation.",
+      "Ideation References opens the linked Refinement.",
+      "Refinement Derived specs opens the Spec by its distinct entity ID.",
+      "Spec dependency links open the prerequisite and its Required by entry returns to the Spec.",
+      "Lineage launched from the nested Spec opens the Task.",
+      "Task breadcrumb returns to its parent Spec and the Spec breadcrumb opens the Ideation.",
+      "Ideation References reopens the Story and its Links retains the original Ideation ID."
+    ],
+    "successful_installed_candidate_reads": {
+      "story": "GET /api/v1/stories/{id}",
+      "ideation": "GET /api/v1/ideations/{id}",
+      "refinement": "GET /api/v1/refinements/{id}",
+      "spec": "GET /api/v1/specs/{id}",
+      "prerequisite": "GET /api/v1/specs/{id}",
+      "task": "GET /api/v1/cards/{id}"
+    },
+    "domain_mutation_requests": 0,
+    "other_posts": [
+      "Board runtime activation",
+      "/api/v1/workspace-revisions/query"
+    ],
+    "capture_base": "output/playwright/r5-cross-reference",
+    "captures_sha256_lf_normalized_for_yaml": {
+      "baseline": {
+        "ideation-references.png": "03fbd4fe8e39adf2777da76beaef14c59bc7e42e6d0fe421dbb66478084c7904",
+        "ideation-references.yml": "404b62a391bcb4b7d18e49e916c18712824d318d3b555c27888c87377a4750b4",
+        "lineage-covered.png": "59acbbe8862ac205d76d86f09f1daa03e2162c248e985fe393285196db65e0bb",
+        "lineage-covered.yml": "48bae34712be0c673df20964885e444ce69d9f3452a4d2dc33c82214ac0b2906",
+        "prerequisite-detail.png": "751750e36896b363ccdb86abaf571aa523216a8ef9ee6476bdb2182091df692c",
+        "prerequisite-detail.yml": "acfa44b2b5ee8725e52a5f7d02120c6d47c0c7a2b3c56ad6cc2107ed0f487b23",
+        "prerequisite-required-by.png": "c2b78ce2d24328fb4a3938d5a652255d559a66d6712a83e2eaaa7523edbb4271",
+        "prerequisite-required-by.yml": "e43b03e368bf610eece836da09e467d79b791379f1c91ec13584f31ddfeb5492",
+        "refinement-derived-spec.png": "4c8f20f1afb4ca754668c5562c636a6013014ad4cdd1ea5b975d0d77ad21543f",
+        "refinement-derived-spec.yml": "9c2b7a9f582d2072876b40fb0496d8052a267c94c160264d5f9ed87e99e73a9b",
+        "spec-prerequisite-link.png": "e6288267c0a6b85509050eee9e736660dbc7d58cdae365206d0fa5d5c0bbc4c2",
+        "spec-prerequisite-link.yml": "72ae6af6bbb212af1dcfa1bf12a4c4600caa439010ca0e5d5fbb7dc0c6dc8e9f",
+        "story-linked-ideation.png": "4c22856f2a042d503d0b2fa24ce21d59c057d765b92ae3d976394b43ea6d3b14",
+        "story-linked-ideation.yml": "2f354174632a8b78aff77fa38db6f4089f04638e0ab960a839fc7c64ab816ace"
+      },
+      "lite": {
+        "ideation-references.png": "94c21a03b61598b479ec24b6a7020d9b4dc742c16739ba46f3a68406d3afdafa",
+        "ideation-references.yml": "4f4fde0fc9c64755035f6f49159223cc51e19776cff6caca1b3d06dcbfb0e4d9",
+        "lineage-covered.png": "e4ed1b7a4314b360d181300afa02359150a18e1f35ce3661b325b5c8b3f9f223",
+        "lineage-covered.yml": "1f1e6d847f83d817c18e0cbe89366ec47f852808ea0ad8c9786acdcc07039062",
+        "prerequisite-detail.png": "877dcb5b0049bbd20b7d7bcf36f92592a8f22051dc6183dec6e3f346b4c8cf02",
+        "prerequisite-detail.yml": "09f0fd125e48a75828ff65a5a1c89573fa07cb6c6bfcc91ac27c0008f8329e75",
+        "prerequisite-required-by.png": "38d3d0ab793154b0a793b9c2a4bc0d05d4035e4a0e0d4f524bf476c266684edd",
+        "prerequisite-required-by.yml": "8f82cb74194eb2f5c5959d4520961c91afda5dac3e8f9a4e3b5e0271a0c845b5",
+        "refinement-derived-spec.png": "0636ffbf36f01c1d9db462ae71ab3e25096cded240c245df4bddb1e7b231e9c7",
+        "refinement-derived-spec.yml": "4b2b4c864cc16e821cf2712c1f07e4eb99fd33edc5c79ef4ebd3c09c0270ac09",
+        "spec-prerequisite-link.png": "878c17c41598e1ef3961563c7af787dd1d61eb5367236a1d7007815b3bf8d65a",
+        "spec-prerequisite-link.yml": "e2da9da207625cba26d331a4900f8ae9246af5d541c341149671b137412c1ede",
+        "story-linked-ideation.png": "0cad99a76ba6aec9bb913042bce02a9a32c8a037031459672d30ff6f160e784c",
+        "story-linked-ideation.yml": "37290eba8f205b9d9c55618b0f501c4695d062f222ba1755c4f8470182ba5c25"
+      },
+      "fixed": {
+        "ideation-references.png": "075c4bf83c00d45087d14d53cc14390a43d94f2432a3a66c719239bc73b84b61",
+        "ideation-references.yml": "67d45f0df9598a9e72abfd7ad7a992a4cbec3f4a5620cc8eb049070caa06a7fd",
+        "lineage-task-selected.png": "b2f23351ebca5bff3824b6458bf6853e264b2d0fd1249aaf1545d2ded93fe1ea",
+        "lineage-task-selected.yml": "067b8d649df09304a4d262bba147600eb34334f6077013c0fa75c5cc931a015d",
+        "prerequisite-detail.png": "5c23076c365f382e479cd54ff938f828b560504e8a596fe0212da55a9fb90db9",
+        "prerequisite-detail.yml": "39a8155a509d5e6a87fc4b957fb1a57e8e884525168b5070562a4dc6ae5e8ee7",
+        "prerequisite-required-by.png": "6bb2491b82671cd1a03d77d2fdcea1b791b0777dfe320a88a65a673dce4c6a19",
+        "prerequisite-required-by.yml": "900ddd8217eac13698e2bcf4716acc34993335bc744615b11d2a75ee5f4acd52",
+        "refinement-derived-spec.png": "b7e609829fdf4011e3fea7408e3722c96d5e7a8e449afc25647b3f4c669aeaeb",
+        "refinement-derived-spec.yml": "010cbaf10b496823744403f92017a7b6f9b7c62b57246e438e34911fc8b75bc3",
+        "spec-prerequisite-link.png": "865c4409f7e3ad84b481078bd726e7a296d3c86e37427ad1f55b564df4f0b68f",
+        "spec-prerequisite-link.yml": "07824686f3d6e5847ccf0dc9a305c94eff0f58290719365d51a2324e412968b6",
+        "story-linked-ideation.png": "62fadf170f614a2634efb56517744f2829b0c1bfcf2051bd03181e1d18ed7a32",
+        "story-linked-ideation.yml": "ce79c642a688235a0f4fdf024b53a9477e934a2499144f73d9ae148420c57752",
+        "story-reopened-from-ideation.png": "d0d0ac09e5d3eb2f60aca02e05e8c48c6e00538642ef3687fd7a10c9ab4cf51c",
+        "story-reopened-from-ideation.yml": "0cd9f41166eae1456a10413560dec9b4bf39dbab06608ec71d82918aea74a809",
+        "task-parent-spec.png": "5d6c4ede8ffdc005aa52e3ba86a81de7a8f46e91c5b09c45f9b1652cdecc81f6",
+        "task-parent-spec.yml": "6305f4af06412c6a87b5f6bf4d738b60465b793bf1c0ecbe2736a47122912d21"
+      }
+    }
+  },
+  "detail_transport_evidence": "inventory/r5-a1-lineage-verification.json#preserved_detail_transports",
+  "original_stores_used": false
+}

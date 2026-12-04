@@ -1,0 +1,147 @@
+{
+  "scope": "Board sidebar disclosure state, current Board announcement and keyboard navigation before and after collapse.",
+  "authority": [
+    "K01",
+    "K06",
+    "A62"
+  ],
+  "acceptance": {
+    "A62": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "source_commit": "3a483dd23a1e5bcbbd47b67e0bf9eb4d65bfbf95",
+  "previous_source_commit": "8ae17ba54a3da21318268016d100585cd0caefde",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "85df9841489384031e92cad7a4c647798b178d19a6c717abbb8bbca53791686c",
+    "wheel_sha256": "6bdab1f7adf7649ed3d355eeb781f5a478391d3910640f94a586c3ed7edd67b9",
+    "installed_member_count": 1488
+  },
+  "previous_artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "4c3473b24780c60784546041c196b4bad02b4a1b3ad73380951fd973fc7fc701",
+    "wheel_sha256": "d78135af0db0d650411cee37a8e27c9dcb8c0b6455bf29dd22ee56477bc2d796",
+    "installed_member_count": 1488
+  },
+  "embedded_frontend_git_tree": "a650d9f7afb9915301c1f27c8fbda3edf2e2a296",
+  "installed_browser": {
+    "engine": "Chromium via Playwright CLI",
+    "fixture": "A second Board was created over REST in each disposable home. Focus was checked after the width reached zero and the operator reopened the sidebar and selected the other Board by keyboard.",
+    "previous_observations": [
+      {
+        "width": 1440,
+        "controlsMatch": false,
+        "namedNavigation": false,
+        "expandedBefore": false,
+        "originalCurrent": false,
+        "expandedWhenClosed": null,
+        "collapsedInert": false,
+        "toggleRetainedFocus": true,
+        "clippedControlsReached": true,
+        "reopened": true,
+        "keyboardSwitchedBoard": true,
+        "newCurrent": false,
+        "previousCurrentCleared": true
+      },
+      {
+        "width": 390,
+        "controlsMatch": false,
+        "namedNavigation": false,
+        "expandedBefore": false,
+        "originalCurrent": false,
+        "expandedWhenClosed": null,
+        "collapsedInert": false,
+        "toggleRetainedFocus": true,
+        "clippedControlsReached": true,
+        "reopened": true,
+        "keyboardSwitchedBoard": true,
+        "newCurrent": false,
+        "previousCurrentCleared": true
+      }
+    ],
+    "previous_result_sha256": "edfb67d2b6bb45b15a9472e89ac1957ca0c846036a3eaea07204a6c9b190aed1",
+    "candidate_observations": [
+      {
+        "width": 1440,
+        "controlsMatch": true,
+        "namedNavigation": true,
+        "expandedBefore": true,
+        "originalCurrent": true,
+        "expandedWhenClosed": "false",
+        "collapsedInert": true,
+        "toggleRetainedFocus": true,
+        "clippedControlsReached": false,
+        "reopened": true,
+        "keyboardSwitchedBoard": true,
+        "newCurrent": true,
+        "previousCurrentCleared": true
+      },
+      {
+        "width": 390,
+        "controlsMatch": true,
+        "namedNavigation": true,
+        "expandedBefore": true,
+        "originalCurrent": true,
+        "expandedWhenClosed": "false",
+        "collapsedInert": true,
+        "toggleRetainedFocus": true,
+        "clippedControlsReached": false,
+        "reopened": true,
+        "keyboardSwitchedBoard": true,
+        "newCurrent": true,
+        "previousCurrentCleared": true
+      }
+    ],
+    "candidate_result_sha256": "9ffe7830d11ec927c928b1031bcd52f523bf2c3b0f42625d9817267e9b1eed64",
+    "previous_probe_sha256": "fb0634f0f315f93b6290530f3241b17b8ec72260c1cba619ee379220a4cbfc7c",
+    "candidate_probe_sha256": "2692c0c4b65f31e3e4e5b62a95a7cc88cfb5fa80d74dae220fb935e6bc273a85",
+    "runner_sha256": "bcdfa17192f3b347e2f0c3d022a6f1a30e217d43c05b6e8b746b8c9e9e9a4238"
+  },
+  "fixture_graph_activation_http": {
+    "previous": {
+      "Navigation fixture": {
+        "200": 2
+      },
+      "My Board": {
+        "503": 3
+      }
+    },
+    "candidate": {
+      "Navigation fixture": {
+        "200": 2
+      },
+      "My Board": {
+        "503": 3
+      }
+    }
+  },
+  "served_frontend": {
+    "http_responses_verified": 79,
+    "proof": "inventory/r5-packaged-diagram-resources.json"
+  },
+  "vitest": {
+    "previous_control": {
+      "tests": 50,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 49,
+      "junit_sha256": "0159ce6e7df82debfba5c73f2a0c1ace49da113cb7a544a047b36c688c2ab45b"
+    },
+    "focused_candidate": {
+      "tests": 57,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "d14703c8dbea3641694aebeec2f23914896dc079443d93e77da405425e67bcc5"
+    },
+    "files": [
+      "frontend/src/components/layout/Header.board-settings.test.tsx",
+      "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx",
+      "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"
+    ]
+  }
+}

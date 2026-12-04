@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="6.381029000000001">
+<testsuite name="..\visual\r5-preservation.spec.ts" timestamp="2026-11-26T04:50:32.511Z" hostname="visual-regression" tests="2" failures="0" skipped="0" time="3.131" errors="0">
+<testcase name="desktop › header opens Design System" classname="..\visual\r5-preservation.spec.ts" time="1.769">
+</testcase>
+<testcase name="mobile › header opens Design System" classname="..\visual\r5-preservation.spec.ts" time="1.362">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,83 @@
+{
+  "authority": [
+    "A16",
+    "A17",
+    "A20",
+    "A21",
+    "A1-09",
+    "K08",
+    "M08"
+  ],
+  "wheel_source_commit": "ee0c7774c065659d5976712d139b74289ddf3821",
+  "wheel_sha256": "d4fe052664479ada1fabf61d4a962fa8203e2d7203d975d9f28bb3913653672c",
+  "test_scope": "Installed Chromium Board Config edits and REST mockup guards on a disposable home.",
+  "initial": {
+    "phase": "initial",
+    "board_id": "174867d8-6eb4-451e-859a-108bf6edbe43",
+    "spec_id": "b7f9fd69-e836-407d-b8b2-e5ff05981acb",
+    "spec_version": 3,
+    "mode": "blocking",
+    "selected": "true",
+    "off": {
+      "mode": "off",
+      "outcome": "not_applicable"
+    },
+    "advisory": {
+      "mode": "advisory",
+      "outcome": "warning",
+      "reason": "design_system_required",
+      "expected_design_system_id": "142ac914-0696-4fc8-b9ce-4f0a6c60813b",
+      "expected_design_system_version": 1
+    },
+    "blocked_http": 422,
+    "blocked_code": "design_system_required",
+    "stored_mockups": [
+      "Advisory mode mockup",
+      "Off mode mockup"
+    ],
+    "blocked_write_changed_spec": false,
+    "artifacts": {
+      "browser_log": "D:/tmp/r5q/design-gate-wheel-proof/initial-browser.log",
+      "browser_log_sha256": "5d66326af51c2afe73a5cdf6108ae0fe246e73ffc7ad13700d5b97f2c67db820",
+      "screenshot": "D:/tmp/r5q/design-gate-wheel-proof/initial-board-config.png",
+      "screenshot_sha256": "bbfca233a86a3ab17a143390c82be6eb8d1d21a9bebd8e5a51584055ee7bd67d"
+    }
+  },
+  "restart": {
+    "phase": "restart",
+    "board_id": "174867d8-6eb4-451e-859a-108bf6edbe43",
+    "spec_id": "b7f9fd69-e836-407d-b8b2-e5ff05981acb",
+    "spec_version": 3,
+    "mode": "blocking",
+    "selected": "true",
+    "blocked_http": 422,
+    "blocked_code": "design_system_required",
+    "stored_mockups": [
+      "Advisory mode mockup",
+      "Off mode mockup"
+    ],
+    "blocked_write_changed_spec": false,
+    "artifacts": {
+      "browser_log": "D:/tmp/r5q/design-gate-wheel-proof/restart-browser.log",
+      "browser_log_sha256": "44432858f624002c16b89a01aac9559043ec597c25128bc7826bc028e66c5448",
+      "screenshot": "D:/tmp/r5q/design-gate-wheel-proof/restart-board-config.png",
+      "screenshot_sha256": "06458756165c96ca4d33bb8390409349397f6090d25ba165bae1684880319100"
+    }
+  },
+  "console_requests": {
+    "initial": {
+      "POST runtime/activate HTTP 503": 6,
+      "GET Spec validation checklist binding HTTP 422": 1
+    },
+    "restart": {
+      "POST runtime/activate HTTP 503": 5,
+      "GET Spec validation checklist binding HTTP 422": 1
+    }
+  },
+  "shutdown_observations": [
+    "The initial server exceeded a 45-second graceful shutdown and the test terminated its disposable process.",
+    "The restart reopened the same home after both initial listeners closed. It passed the browser and policy checks and shut down normally."
+  ],
+  "scope_limits": "A16 is verified for the Design System gate. The later installed-candidate proof explains the native unconfigured Checklist response and passes checklist editing, persistence, and Board graph activation. Aggregate A16 and A92 release status remain open.",
+  "follow_up": "inventory/r5-checklist-gate-board-settings-verification.json"
+}

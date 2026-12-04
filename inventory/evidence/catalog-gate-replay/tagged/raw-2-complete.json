@@ -1,0 +1,2151 @@
+{
+  "design.catalog.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/design-systems/export",
+    "status": 200,
+    "body": {
+      "schema_version": "1",
+      "kind": "design_systems",
+      "exported_at": "2026-11-30T05:19:07.895871+00:00",
+      "items": [
+        {
+          "id": "6f8968bb-583c-4be6-b95b-022fa2dc51ec",
+          "version": 2,
+          "title": "Paired Palette Revised",
+          "scope": "global",
+          "board_id": null,
+          "payload": {
+            "content": "Keyboard contrast",
+            "tokens": {
+              "color": {
+                "accent": "#154d61"
+              }
+            }
+          },
+          "status": "active"
+        }
+      ]
+    }
+  },
+  "design.single.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/design-systems/{design_system_id}/export",
+    "status": 200,
+    "body": {
+      "schema_version": "1",
+      "kind": "design_systems",
+      "exported_at": "2026-11-30T05:19:08.451458+00:00",
+      "items": [
+        {
+          "id": "6f8968bb-583c-4be6-b95b-022fa2dc51ec",
+          "version": 2,
+          "title": "Paired Palette Revised",
+          "scope": "global",
+          "board_id": null,
+          "payload": {
+            "content": "Keyboard contrast",
+            "tokens": {
+              "color": {
+                "accent": "#154d61"
+              }
+            }
+          },
+          "status": "active"
+        }
+      ]
+    }
+  },
+  "template.export.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/default-board-config/export",
+    "status": 200,
+    "body": {
+      "schema_version": "1",
+      "kind": "board_config",
+      "exported_at": "2026-11-30T05:19:08.485913+00:00",
+      "items": [
+        {
+          "scope": "global",
+          "settings_payload": {
+            "analytics": {
+              "version": 1,
+              "flow_health": {
+                "version": 1,
+                "general_stale_hours": 72,
+                "rejected_stale_hours": 96,
+                "overrides": {}
+              }
+            },
+            "max_scenarios_per_card": 3,
+            "skip_test_coverage_global": false,
+            "skip_rules_coverage_global": false,
+            "skip_trs_coverage_global": false,
+            "skip_code_evidence_coverage_global": false,
+            "skip_contract_coverage_global": false,
+            "skip_ir_coverage_global": false,
+            "skip_or_coverage_global": false,
+            "skip_task_requirement_link_gate_global": false,
+            "skip_decisions_coverage_global": false,
+            "skip_cognitive_consolidation": false,
+            "bug_learning_closeout": "advisory",
+            "missing_link_gate": "advisory",
+            "kg_query_timeout_ms": 15000,
+            "allow_agent_self_answering": false,
+            "require_full_context_for_critical_actions": true,
+            "reviewer_separation_mode": "enforce",
+            "lint_languages": [],
+            "impact_evidence_mode": "off",
+            "design_system_gate_mode": "off",
+            "code_traceability": {
+              "mode": "advisory",
+              "evidence_attestation": "preferred",
+              "target_resolution": "advisory",
+              "accepted_attestor_policy": "granular_permission",
+              "minimum_trust": "single_attestation",
+              "preflight_freshness_seconds": 1800,
+              "overlap_policy": "warn",
+              "observed_state_policy": "allow_dirty_attestation",
+              "receipt_content": "safe_excerpt"
+            },
+            "delivery_evidence_gate": "blocking",
+            "require_task_validation": true,
+            "min_confidence": 70,
+            "min_completeness": 80,
+            "max_drift": 50,
+            "require_spec_validation": true,
+            "min_spec_confidence": 70,
+            "min_spec_clarity": 80,
+            "min_spec_assertiveness": 80,
+            "min_spec_decidability": 80,
+            "max_spec_ambiguity": 30,
+            "require_ideation_ambiguity_gate": false,
+            "max_ideation_ambiguity": 3,
+            "require_refinement_ambiguity_gate": false,
+            "max_refinement_ambiguity": 3,
+            "require_spec_resource_task_coverage": true,
+            "auto_derive_spec_resources_enabled": false,
+            "auto_derive_spec_resource_types": [],
+            "require_test_task_for_bug": true,
+            "bug_test_gate_min_severity": "minor",
+            "skip_test_evidence_global": false
+          },
+          "guideline_default_refs": [],
+          "design_system_default_ref": null,
+          "spec_checklist_mode": "advisory",
+          "is_active": false
+        },
+        {
+          "scope": "global",
+          "settings_payload": {
+            "analytics": {
+              "version": 1,
+              "flow_health": {
+                "version": 1,
+                "general_stale_hours": 72,
+                "rejected_stale_hours": 96,
+                "overrides": {}
+              }
+            },
+            "max_scenarios_per_card": 3,
+            "skip_test_coverage_global": false,
+            "skip_rules_coverage_global": false,
+            "skip_trs_coverage_global": false,
+            "skip_code_evidence_coverage_global": false,
+            "skip_contract_coverage_global": false,
+            "skip_ir_coverage_global": false,
+            "skip_or_coverage_global": false,
+            "skip_task_requirement_link_gate_global": false,
+            "skip_decisions_coverage_global": false,
+            "skip_cognitive_consolidation": false,
+            "bug_learning_closeout": "advisory",
+            "missing_link_gate": "advisory",
+            "kg_query_timeout_ms": 15000,
+            "allow_agent_self_answering": false,
+            "require_full_context_for_critical_actions": true,
+            "reviewer_separation_mode": "enforce",
+            "lint_languages": [],
+            "impact_evidence_mode": "off",
+            "design_system_gate_mode": "off",
+            "code_traceability": {
+              "mode": "advisory",
+              "evidence_attestation": "preferred",
+              "target_resolution": "advisory",
+              "accepted_attestor_policy": "granular_permission",
+              "minimum_trust": "single_attestation",
+              "preflight_freshness_seconds": 1800,
+              "overlap_policy": "warn",
+              "observed_state_policy": "allow_dirty_attestation",
+              "receipt_content": "safe_excerpt"
+            },
+            "delivery_evidence_gate": "blocking",
+            "require_task_validation": true,
+            "min_confidence": 70,
+            "min_completeness": 80,
+            "max_drift": 50,
+            "require_spec_validation": true,
+            "min_spec_confidence": 70,
+            "min_spec_clarity": 80,
+            "min_spec_assertiveness": 80,
+            "min_spec_decidability": 80,
+            "max_spec_ambiguity": 30,
+            "require_ideation_ambiguity_gate": false,
+            "max_ideation_ambiguity": 3,
+            "require_refinement_ambiguity_gate": false,
+            "max_refinement_ambiguity": 3,
+            "require_spec_resource_task_coverage": true,
+            "auto_derive_spec_resources_enabled": false,
+            "auto_derive_spec_resource_types": [],
+            "require_test_task_for_bug": true,
+            "bug_test_gate_min_severity": "minor",
+            "skip_test_evidence_global": false
+          },
+          "guideline_default_refs": [
+            {
+              "guideline_id": "63c0d9c8-9074-4016-a877-6799d4e6d2e4",
+              "priority": 4,
+              "revision_id": "954c5039-3bdf-4663-92fc-2878b748308f",
+              "revision_number": 1,
+              "semantic_version": "1.0.0",
+              "revision_digest": "80d5308f3f1d9bc250185bda436df5f9ccf912b01b608c39dc8d46c73ce88587"
+            }
+          ],
+          "design_system_default_ref": null,
+          "spec_checklist_mode": "advisory",
+          "is_active": true
+        }
+      ]
+    }
+  },
+  "guideline.candidates.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/guidelines/default-candidates",
+    "status": 200,
+    "body": {
+      "scope": "global",
+      "template_id": "ec616d55-34f2-45b7-b4e1-52979ce074eb",
+      "template_version": 2,
+      "candidates": [
+        {
+          "guideline_id": "63c0d9c8-9074-4016-a877-6799d4e6d2e4",
+          "title": "Paired Fixture Policy",
+          "scope": "global",
+          "head_revision": {
+            "revision_id": "954c5039-3bdf-4663-92fc-2878b748308f",
+            "revision_number": 1,
+            "semantic_version": "1.0.0",
+            "revision_digest": "80d5308f3f1d9bc250185bda436df5f9ccf912b01b608c39dc8d46c73ce88587"
+          },
+          "default_revision": {
+            "revision_id": "954c5039-3bdf-4663-92fc-2878b748308f",
+            "revision_number": 1,
+            "semantic_version": "1.0.0",
+            "revision_digest": "80d5308f3f1d9bc250185bda436df5f9ccf912b01b608c39dc8d46c73ce88587"
+          },
+          "retired": false,
+          "eligible": true,
+          "eligibility_reason": null,
+          "is_default": true,
+          "priority": 4
+        }
+      ]
+    }
+  },
+  "guideline.detail.restart": {
+    "method": "GET",
+    "route": "/api/v1/guidelines/{guideline_id}",
+    "status": 200,
+    "body": {
+      "id": "63c0d9c8-9074-4016-a877-6799d4e6d2e4",
+      "title": "Paired Fixture Policy",
+      "content": "Document retained keyboard support.",
+      "tags": [
+        "example"
+      ],
+      "scope": "global",
+      "board_id": null,
+      "owner_id": "local-user",
+      "created_at": "2026-11-30T05:18:12.356612Z",
+      "updated_at": "2026-11-30T05:18:12.356612Z"
+    }
+  },
+  "resource.coverage.off.restart": {
+    "method": "GET",
+    "route": "/api/v1/resource-gate/specs/{spec_id}/task-coverage",
+    "status": 200,
+    "body": {
+      "allowed": true,
+      "enabled": false,
+      "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+      "spec_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+      "required_resources": [],
+      "advisory_coverage_resources": [],
+      "uncovered_resources": [],
+      "authority_policy": {
+        "version": 1,
+        "context": "spec_validation",
+        "blocking_resource_types": [
+          "architecture",
+          "mockup"
+        ],
+        "advisory_resource_types": [
+          "knowledge_base"
+        ]
+      },
+      "architecture_findings": {
+        "owner_type": "spec",
+        "owner_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "design_count": 0,
+        "active_count": 0,
+        "resolved_count": 0,
+        "superseded_count": 0,
+        "by_code": {},
+        "by_design": [],
+        "top_remediation": [],
+        "blocking": false,
+        "remediation": null
+      },
+      "summary": {
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "entity_type": "spec",
+        "entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "resources": [
+          {
+            "resource_type": "architecture",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": true,
+            "reason": "missing",
+            "remediation": "Attach a Architecture resource or mark it as N/A.",
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "mockup",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": true,
+            "reason": "missing",
+            "remediation": "Attach a Mockup resource or mark it as N/A.",
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "knowledge_base",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": "advisory_missing",
+            "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate.",
+            "authority": "advisory"
+          }
+        ],
+        "blocking": true,
+        "missing_resources": [
+          {
+            "resource_type": "architecture",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": true,
+            "reason": "missing",
+            "remediation": "Attach a Architecture resource or mark it as N/A.",
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "mockup",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": true,
+            "reason": "missing",
+            "remediation": "Attach a Mockup resource or mark it as N/A.",
+            "authority": "blocking"
+          }
+        ],
+        "advisory_resources": [
+          {
+            "resource_type": "knowledge_base",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": "advisory_missing",
+            "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate.",
+            "authority": "advisory"
+          }
+        ],
+        "advisory_missing_resources": [
+          {
+            "resource_type": "knowledge_base",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": "advisory_missing",
+            "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate.",
+            "authority": "advisory"
+          }
+        ],
+        "authority_policy": {
+          "version": 1,
+          "context": "spec_validation",
+          "blocking_resource_types": [
+            "architecture",
+            "mockup"
+          ],
+          "advisory_resource_types": [
+            "knowledge_base"
+          ]
+        },
+        "warnings": [],
+        "architecture_findings": {
+          "owner_type": "spec",
+          "owner_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+          "design_count": 0,
+          "active_count": 0,
+          "resolved_count": 0,
+          "superseded_count": 0,
+          "by_code": {},
+          "by_design": [],
+          "top_remediation": [],
+          "blocking": false,
+          "remediation": null
+        },
+        "architecture_findings_blocking": false,
+        "architecture_propagation": {
+          "blocking": false,
+          "ineligible_sources": [],
+          "remediation": null
+        },
+        "architecture_propagation_blocking": false,
+        "resource_lineage": {
+          "contract_version": 2,
+          "owner": {
+            "entity_type": "spec",
+            "entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+            "title": "Blocking checklist fixture"
+          },
+          "unique_resources": [],
+          "attachments": [],
+          "counts": {
+            "unique_resources_count": 0,
+            "attachment_count": 0,
+            "unique_effective_count": 0,
+            "raw_attachment_count": 0,
+            "effective_attachment_count": 0,
+            "history_attachment_count": 0,
+            "coverage_basis": "unique_effective",
+            "direct_resources_count": 0,
+            "inherited_references_count": 0,
+            "not_applicable_count": 0,
+            "covered_required_resources_count": 0,
+            "uncovered_required_resources_count": 0,
+            "dedup_groups_count": 0,
+            "by_unique_resource": [],
+            "by_resource_type": {
+              "architecture": {
+                "state": "missing",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "mockup": {
+                "state": "missing",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "knowledge_base": {
+                "state": "missing",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              }
+            }
+          },
+          "resource_states": [
+            {
+              "resource_type": "architecture",
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": null,
+              "blocking": true,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "mockup",
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": null,
+              "blocking": true,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "knowledge_base",
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": null,
+              "blocking": false,
+              "authority": "advisory",
+              "reason": "advisory_missing",
+              "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate."
+            }
+          ],
+          "coverage_obligations": [],
+          "uncovered_required_resources": [],
+          "advisory_coverage_resources": [],
+          "authority_policy": {
+            "version": 1,
+            "context": "spec_validation",
+            "blocking_resource_types": [
+              "architecture",
+              "mockup"
+            ],
+            "advisory_resource_types": [
+              "knowledge_base"
+            ]
+          }
+        },
+        "lineage_counts": {
+          "unique_resources_count": 0,
+          "attachment_count": 0,
+          "unique_effective_count": 0,
+          "raw_attachment_count": 0,
+          "effective_attachment_count": 0,
+          "history_attachment_count": 0,
+          "coverage_basis": "unique_effective",
+          "direct_resources_count": 0,
+          "inherited_references_count": 0,
+          "not_applicable_count": 0,
+          "covered_required_resources_count": 0,
+          "uncovered_required_resources_count": 0,
+          "dedup_groups_count": 0,
+          "by_unique_resource": [],
+          "by_resource_type": {
+            "architecture": {
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "mockup": {
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "knowledge_base": {
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "metrics.summary.final.restart": {
+    "method": "GET",
+    "route": "/api/v1/metrics/local/summary",
+    "status": 200,
+    "body": {
+      "mode": "disabled",
+      "ui_mode": "off",
+      "enabled": false,
+      "source": "persisted_consent",
+      "retention_days": 30,
+      "schema_version": "1.1.0",
+      "product_aggregate_families": [
+        "product_advanced_capability_counts",
+        "product_feature_usage_counts",
+        "product_flow_completion_counts",
+        "product_flow_origin_counts",
+        "product_quality_signal_counts",
+        "product_work_item_type_counts",
+        "product_workflow_stage_counts"
+      ],
+      "summary": {
+        "event_count": 0,
+        "by_event_type": {},
+        "by_day": {},
+        "guided_help_counts": {},
+        "files_count": 0
+      },
+      "beacon_status": {
+        "enabled": false,
+        "last_handshake_at": null,
+        "last_send_at": null,
+        "circuit_open_until": null,
+        "schema_status": "current"
+      },
+      "publish_status": {
+        "status": "unknown",
+        "reason_code": null,
+        "http_status": null,
+        "last_success_at": null,
+        "last_failure_at": null,
+        "next_retry_at": null,
+        "retry_count": 0,
+        "recovered_at": null,
+        "publish_enabled": false,
+        "consent_state": "blocked",
+        "install_id_redacted": null
+      },
+      "next_opt_in_prompt_after": "2026-12-30T05:18:32.335738Z",
+      "consent": {
+        "source": "settings_ui",
+        "changed_at": "2026-11-30T05:18:32.335711Z",
+        "policy_version": "2026-05-11",
+        "schema_version": "1.1.0",
+        "acknowledged_items": []
+      },
+      "resolved_precedence": [
+        "cli_flag",
+        "env",
+        "community_settings",
+        "persisted_consent",
+        "default"
+      ],
+      "metrics_dir": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\pulse-r5-cold-board-4187df09\\catalog-replay\\baseline\\home\\metrics"
+    }
+  },
+  "checklist.binding.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+    "status": 200,
+    "body": {
+      "id": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+      "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+      "target_type": "spec",
+      "phase": "spec_validation",
+      "mode": "blocking",
+      "version": 2,
+      "expected_revision": 2,
+      "digest": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+      "template_version_id": "/specify/v1"
+    }
+  },
+  "fixture.checklist.live": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+    "status": 200,
+    "body": {
+      "id": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+      "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+      "target_type": "spec",
+      "phase": "spec_validation",
+      "mode": "advisory",
+      "version": 7,
+      "expected_revision": 7,
+      "digest": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+      "template_version_id": "/specify/v1"
+    }
+  },
+  "checklist.binding.reapply_blocking": {
+    "method": "PUT",
+    "route": "/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+    "status": 200,
+    "body": {
+      "binding_id": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+      "revision": 8,
+      "effective": {
+        "id": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "target_type": "spec",
+        "phase": "spec_validation",
+        "mode": "blocking",
+        "version": 8,
+        "expected_revision": 8,
+        "digest": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "template_version_id": "/specify/v1"
+      }
+    }
+  },
+  "fixture.checklist.state.reapplied": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+    "status": 200,
+    "body": {
+      "status": "not_started",
+      "lifecycle_state": "pending",
+      "subject": {
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "spec_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "spec_version": 2,
+        "spec_edition": 1,
+        "content_digest": "1fdb6d437bfc2c897617fbcb3f299a53a897c6ac2721498d1f2423b80a53593e",
+        "input_digest": "311973850d0eb67b812abe1d9976270f9fb9f9fcea32be28045bd173de2eead8",
+        "status": "draft",
+        "archived": false
+      },
+      "binding": {
+        "id": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "target_type": "spec",
+        "phase": "spec_validation",
+        "mode": "blocking",
+        "version": 8,
+        "expected_revision": 8,
+        "digest": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "template_version_id": "/specify/v1"
+      },
+      "current_receipt": null,
+      "currentness": null,
+      "gate": {
+        "mode": "blocking",
+        "allowed": false,
+        "reason": "checklist_receipt_required",
+        "currentness": null
+      }
+    }
+  },
+  "checklist.binding.advisory": {
+    "method": "PUT",
+    "route": "/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+    "status": 200,
+    "body": {
+      "binding_id": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+      "revision": 9,
+      "effective": {
+        "id": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "target_type": "spec",
+        "phase": "spec_validation",
+        "mode": "advisory",
+        "version": 9,
+        "expected_revision": 9,
+        "digest": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "template_version_id": "/specify/v1"
+      }
+    }
+  },
+  "fixture.checklist.existing_edition": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+    "status": 200,
+    "body": {
+      "status": "not_started",
+      "lifecycle_state": "pending",
+      "subject": {
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "spec_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "spec_version": 2,
+        "spec_edition": 1,
+        "content_digest": "1fdb6d437bfc2c897617fbcb3f299a53a897c6ac2721498d1f2423b80a53593e",
+        "input_digest": "311973850d0eb67b812abe1d9976270f9fb9f9fcea32be28045bd173de2eead8",
+        "status": "draft",
+        "archived": false
+      },
+      "binding": {
+        "id": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "target_type": "spec",
+        "phase": "spec_validation",
+        "mode": "advisory",
+        "version": 9,
+        "expected_revision": 9,
+        "digest": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "template_version_id": "/specify/v1"
+      },
+      "current_receipt": null,
+      "currentness": null,
+      "gate": {
+        "mode": "advisory",
+        "allowed": true,
+        "reason": "checklist_advisory",
+        "currentness": null
+      }
+    }
+  },
+  "fixture.advisory_spec": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/specs",
+    "status": 201,
+    "body": {
+      "missing_link_context": null,
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "spec_id": "837e5b64-0357-48ea-8640-63e2a59da0cc",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "837e5b64-0357-48ea-8640-63e2a59da0cc",
+      "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+      "title": "Advisory checklist fixture",
+      "description": null,
+      "context": null,
+      "functional_requirements": [],
+      "technical_requirements": [],
+      "acceptance_criteria": [],
+      "test_scenarios": [],
+      "screen_mockups": null,
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [],
+      "project_structure": null,
+      "project_structure_revision": 0,
+      "project_structure_digest": null,
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "draft",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": null,
+      "version": 1,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:23:46",
+      "updated_at": "2026-11-30T05:23:46",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "837e5b64-0357-48ea-8640-63e2a59da0cc",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "837e5b64-0357-48ea-8640-63e2a59da0cc",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "837e5b64-0357-48ea-8640-63e2a59da0cc",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "fcf0e8e03e39b60cd8045f8ef37dbaf85c4de6de5327dba7cab45b311a794dad",
+      "cards": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "ae6b6c0a61e56ba0f6edfc84d6f3de982cb488f4bd8c16d5a5c0cec7cb06341f",
+      "scenario_snapshot": "ec29509557942bd0b10f4916ad89aa93829b429d4828f44c9f168299e8f95d0d"
+    }
+  },
+  "fixture.checklist.advisory_state": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+    "status": 200,
+    "body": {
+      "status": "not_started",
+      "lifecycle_state": "pending",
+      "subject": {
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "spec_id": "837e5b64-0357-48ea-8640-63e2a59da0cc",
+        "spec_version": 1,
+        "spec_edition": 1,
+        "content_digest": "ea1fd90ac31cb5ec481af0a95a6c68eed3d8afe6a1a3c73843a9fa0ef00abb59",
+        "input_digest": "17920dbdab34aac321c409e846dfd7e43b0d65202694048b3186a862cb62a224",
+        "status": "draft",
+        "archived": false
+      },
+      "binding": {
+        "id": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "target_type": "spec",
+        "phase": "spec_validation",
+        "mode": "advisory",
+        "version": 9,
+        "expected_revision": 9,
+        "digest": "626dacd7593ce835fd3af56ef7a0e992b3c75d540e0e8054ce459237c9ef943e",
+        "template_version_id": "/specify/v1"
+      },
+      "current_receipt": null,
+      "currentness": null,
+      "gate": {
+        "mode": "advisory",
+        "allowed": true,
+        "reason": "checklist_advisory",
+        "currentness": null
+      }
+    }
+  },
+  "fixture.mockup.read": {
+    "method": "GET",
+    "route": "/api/v1/specs/{spec_id}",
+    "status": 200,
+    "body": {
+      "missing_link_context": {
+        "status": "available",
+        "mode": "advisory",
+        "authority": "relational_source",
+        "would_block_done": false,
+        "finding_count": 0,
+        "findings": [],
+        "truncated": false
+      },
+      "execution_contract": {
+        "contract_version": "spec-execution-contract/v1",
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "spec_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "adopted_in_edition": 1,
+        "actor_id": "local-user",
+        "origin": "new_spec"
+      },
+      "id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+      "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+      "title": "Blocking checklist fixture",
+      "description": null,
+      "context": null,
+      "functional_requirements": [],
+      "technical_requirements": [],
+      "acceptance_criteria": [],
+      "test_scenarios": [],
+      "screen_mockups": [
+        {
+          "id": "sm_8464b032",
+          "title": "Fixture without task coverage",
+          "description": null,
+          "screen_type": "page",
+          "html_content": "<main>Checklist fixture</main>",
+          "annotations": [],
+          "order": 0,
+          "design_system_ref": null,
+          "design_system_evidence": null
+        }
+      ],
+      "business_rules": [],
+      "api_contracts": [],
+      "integration_requirements": [],
+      "observability_requirements": [],
+      "decisions": [],
+      "project_structure": null,
+      "project_structure_revision": 0,
+      "project_structure_digest": null,
+      "skip_test_coverage": false,
+      "skip_rules_coverage": false,
+      "skip_decisions_coverage": false,
+      "skip_trs_coverage": false,
+      "skip_contract_coverage": false,
+      "skip_ir_coverage": false,
+      "skip_or_coverage": false,
+      "skip_code_evidence_coverage": false,
+      "skip_delivery_evidence": false,
+      "require_task_validation": null,
+      "validation_min_confidence": null,
+      "validation_min_completeness": null,
+      "validation_max_drift": null,
+      "archived": false,
+      "pre_archive_status": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "status": "draft",
+      "edition": 1,
+      "last_started_edition": null,
+      "dependency_readiness": {
+        "spec_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "can_start": true,
+        "ready": true,
+        "reason_code": null,
+        "current_edition": 1,
+        "last_started_edition": null,
+        "active_dependency_count": 0,
+        "unmet_count": 0,
+        "blocking_count": 0,
+        "archived_blocking_count": 0,
+        "unfinished_blocking_count": 0,
+        "blockers_truncated": false,
+        "current_edition_started": false,
+        "blockers": []
+      },
+      "version": 2,
+      "assignee_id": null,
+      "created_by": "local-user",
+      "created_at": "2026-11-30T05:18:32",
+      "updated_at": "2026-11-30T05:20:42",
+      "labels": null,
+      "ideation_id": null,
+      "refinement_id": null,
+      "source_refinement_snapshot_id": null,
+      "source_refinement_version": null,
+      "delivery_context": "greenfield",
+      "delivery_context_provenance": {
+        "value": "greenfield",
+        "source_spec_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "source_spec_version": 1
+      },
+      "source_context_manifest": {
+        "contract_version": 2,
+        "subject_type": "spec",
+        "subject_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "subject_version": 1,
+        "delivery_context": "greenfield",
+        "delivery_context_provenance": {
+          "value": "greenfield",
+          "source_spec_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+          "source_spec_version": 1
+        },
+        "current_receipts": [],
+        "investigation_outcome": null,
+        "evidence_applicable": null,
+        "role_counts": {
+          "current_implementation_count": 0,
+          "existing_scaffold_count": 0,
+          "existing_constraint_count": 0,
+          "reference_pattern_count": 0
+        },
+        "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+        "items_not_current_implementation_count": 0,
+        "technical_details_available": false
+      },
+      "source_context_sha256": "6bebd6f0efb260f777fe2cb1705eb81f5043a140071359f411e718321e2217bd",
+      "cards": [],
+      "knowledge_bases": [],
+      "architecture_designs": [],
+      "qa_items": [],
+      "mockup_snapshot": "c23b79ec0186ff5d342f7702c75e9c6e33dba0593ddf35f056eb9c6aae096101",
+      "scenario_snapshot": "fb02ecdee0e7e996734edfde00ebb43d2f570babf8b4eb50c59e74558d17eb9c"
+    }
+  },
+  "resource.mockup.configure.off": {
+    "method": "PATCH",
+    "route": "/api/v1/boards/{board_id}/settings/resource-gate",
+    "status": 200,
+    "body": {
+      "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": false,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "enforce",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": false,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      }
+    }
+  },
+  "resource.mockup.coverage.off": {
+    "method": "GET",
+    "route": "/api/v1/resource-gate/specs/{spec_id}/task-coverage",
+    "status": 200,
+    "body": {
+      "allowed": true,
+      "enabled": false,
+      "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+      "spec_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+      "required_resources": [
+        {
+          "contract_version": 2,
+          "resource_type": "mockup",
+          "resource_id": "sm_8464b032",
+          "id": "sm_8464b032",
+          "unique_resource_id": "mockup:sm_8464b032",
+          "title": "Fixture without task coverage",
+          "source_entity_type": "spec",
+          "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+          "source_entity_title": "Blocking checklist fixture",
+          "coverage_state": "uncovered",
+          "reason": null,
+          "remediation": null,
+          "origin_evidence": {
+            "id": "sm_8464b032"
+          },
+          "root_id": "sm_8464b032",
+          "immediate_parent_id": null,
+          "source_revision": null,
+          "source_content_sha256": null,
+          "revision_stamp": {
+            "root_id": "sm_8464b032",
+            "immediate_parent_id": null,
+            "source_revision": null,
+            "source_content_sha256": null
+          },
+          "authority": "blocking",
+          "blocking": true
+        }
+      ],
+      "advisory_coverage_resources": [],
+      "uncovered_resources": [],
+      "authority_policy": {
+        "version": 1,
+        "context": "spec_validation",
+        "blocking_resource_types": [
+          "architecture",
+          "mockup"
+        ],
+        "advisory_resource_types": [
+          "knowledge_base"
+        ]
+      },
+      "architecture_findings": {
+        "owner_type": "spec",
+        "owner_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "design_count": 0,
+        "active_count": 0,
+        "resolved_count": 0,
+        "superseded_count": 0,
+        "by_code": {},
+        "by_design": [],
+        "top_remediation": [],
+        "blocking": false,
+        "remediation": null
+      },
+      "summary": {
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "entity_type": "spec",
+        "entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "resources": [
+          {
+            "resource_type": "architecture",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": true,
+            "reason": "missing",
+            "remediation": "Attach a Architecture resource or mark it as N/A.",
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "mockup",
+            "state": "provided",
+            "direct_count": 1,
+            "inherited_count": 0,
+            "total_count": 1,
+            "direct_refs": [
+              {
+                "id": "sm_8464b032",
+                "title": "Fixture without task coverage",
+                "source_entity_type": "spec",
+                "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+                "source_entity_title": "Blocking checklist fixture"
+              }
+            ],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "knowledge_base",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": "advisory_missing",
+            "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate.",
+            "authority": "advisory"
+          }
+        ],
+        "blocking": true,
+        "missing_resources": [
+          {
+            "resource_type": "architecture",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": true,
+            "reason": "missing",
+            "remediation": "Attach a Architecture resource or mark it as N/A.",
+            "authority": "blocking"
+          }
+        ],
+        "advisory_resources": [
+          {
+            "resource_type": "knowledge_base",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": "advisory_missing",
+            "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate.",
+            "authority": "advisory"
+          }
+        ],
+        "advisory_missing_resources": [
+          {
+            "resource_type": "knowledge_base",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": "advisory_missing",
+            "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate.",
+            "authority": "advisory"
+          }
+        ],
+        "authority_policy": {
+          "version": 1,
+          "context": "spec_validation",
+          "blocking_resource_types": [
+            "architecture",
+            "mockup"
+          ],
+          "advisory_resource_types": [
+            "knowledge_base"
+          ]
+        },
+        "warnings": [],
+        "architecture_findings": {
+          "owner_type": "spec",
+          "owner_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+          "design_count": 0,
+          "active_count": 0,
+          "resolved_count": 0,
+          "superseded_count": 0,
+          "by_code": {},
+          "by_design": [],
+          "top_remediation": [],
+          "blocking": false,
+          "remediation": null
+        },
+        "architecture_findings_blocking": false,
+        "architecture_propagation": {
+          "blocking": false,
+          "ineligible_sources": [],
+          "remediation": null
+        },
+        "architecture_propagation_blocking": false,
+        "resource_lineage": {
+          "contract_version": 2,
+          "owner": {
+            "entity_type": "spec",
+            "entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+            "title": "Blocking checklist fixture"
+          },
+          "unique_resources": [
+            {
+              "contract_version": 2,
+              "resource_type": "mockup",
+              "unique_resource_id": "mockup:sm_8464b032",
+              "representative_resource_id": "sm_8464b032",
+              "title": "Fixture without task coverage",
+              "origin_evidence": {
+                "id": "sm_8464b032"
+              },
+              "attachment_count": 1,
+              "attachment_kinds": [
+                "direct"
+              ],
+              "root_id": "sm_8464b032",
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamps": [
+                {
+                  "root_id": "sm_8464b032",
+                  "immediate_parent_id": null,
+                  "source_revision": null,
+                  "source_content_sha256": null
+                }
+              ]
+            }
+          ],
+          "attachments": [
+            {
+              "contract_version": 2,
+              "resource_type": "mockup",
+              "resource_id": "sm_8464b032",
+              "id": "sm_8464b032",
+              "title": "Fixture without task coverage",
+              "unique_resource_id": "mockup:sm_8464b032",
+              "attachment_kind": "direct",
+              "source_entity_type": "spec",
+              "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+              "source_entity_title": "Blocking checklist fixture",
+              "coverage_state": "not_required",
+              "origin_evidence": {
+                "id": "sm_8464b032"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": false,
+              "raw": {
+                "id": "sm_8464b032",
+                "title": "Fixture without task coverage",
+                "source_entity_type": "spec",
+                "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+                "source_entity_title": "Blocking checklist fixture"
+              },
+              "root_id": "sm_8464b032",
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": {
+                "root_id": "sm_8464b032",
+                "immediate_parent_id": null,
+                "source_revision": null,
+                "source_content_sha256": null
+              }
+            }
+          ],
+          "counts": {
+            "unique_resources_count": 1,
+            "attachment_count": 1,
+            "unique_effective_count": 1,
+            "raw_attachment_count": 1,
+            "effective_attachment_count": 1,
+            "history_attachment_count": 0,
+            "coverage_basis": "unique_effective",
+            "direct_resources_count": 1,
+            "inherited_references_count": 0,
+            "not_applicable_count": 0,
+            "covered_required_resources_count": 0,
+            "uncovered_required_resources_count": 1,
+            "dedup_groups_count": 0,
+            "by_unique_resource": [
+              {
+                "resource_type": "mockup",
+                "unique_resource_id": "mockup:sm_8464b032",
+                "attachment_count": 1
+              }
+            ],
+            "by_resource_type": {
+              "architecture": {
+                "state": "missing",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "mockup": {
+                "state": "provided",
+                "direct_count": 1,
+                "inherited_count": 0,
+                "total_count": 1
+              },
+              "knowledge_base": {
+                "state": "missing",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              }
+            }
+          },
+          "resource_states": [
+            {
+              "resource_type": "architecture",
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": null,
+              "blocking": true,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "mockup",
+              "state": "provided",
+              "direct_count": 1,
+              "inherited_count": 0,
+              "total_count": 1,
+              "direct_refs": [
+                {
+                  "id": "sm_8464b032",
+                  "title": "Fixture without task coverage",
+                  "source_entity_type": "spec",
+                  "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+                  "source_entity_title": "Blocking checklist fixture"
+                }
+              ],
+              "inherited_refs": [],
+              "na_mark": null,
+              "blocking": false,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "knowledge_base",
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": null,
+              "blocking": false,
+              "authority": "advisory",
+              "reason": "advisory_missing",
+              "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate."
+            }
+          ],
+          "coverage_obligations": [
+            {
+              "contract_version": 2,
+              "resource_type": "mockup",
+              "resource_id": "sm_8464b032",
+              "id": "sm_8464b032",
+              "unique_resource_id": "mockup:sm_8464b032",
+              "title": "Fixture without task coverage",
+              "source_entity_type": "spec",
+              "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+              "source_entity_title": "Blocking checklist fixture",
+              "coverage_state": "uncovered",
+              "reason": null,
+              "remediation": null,
+              "origin_evidence": {
+                "id": "sm_8464b032"
+              },
+              "root_id": "sm_8464b032",
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": {
+                "root_id": "sm_8464b032",
+                "immediate_parent_id": null,
+                "source_revision": null,
+                "source_content_sha256": null
+              },
+              "authority": "blocking",
+              "blocking": true
+            }
+          ],
+          "uncovered_required_resources": [],
+          "advisory_coverage_resources": [],
+          "authority_policy": {
+            "version": 1,
+            "context": "spec_validation",
+            "blocking_resource_types": [
+              "architecture",
+              "mockup"
+            ],
+            "advisory_resource_types": [
+              "knowledge_base"
+            ]
+          }
+        },
+        "lineage_counts": {
+          "unique_resources_count": 1,
+          "attachment_count": 1,
+          "unique_effective_count": 1,
+          "raw_attachment_count": 1,
+          "effective_attachment_count": 1,
+          "history_attachment_count": 0,
+          "coverage_basis": "unique_effective",
+          "direct_resources_count": 1,
+          "inherited_references_count": 0,
+          "not_applicable_count": 0,
+          "covered_required_resources_count": 0,
+          "uncovered_required_resources_count": 1,
+          "dedup_groups_count": 0,
+          "by_unique_resource": [
+            {
+              "resource_type": "mockup",
+              "unique_resource_id": "mockup:sm_8464b032",
+              "attachment_count": 1
+            }
+          ],
+          "by_resource_type": {
+            "architecture": {
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "mockup": {
+              "state": "provided",
+              "direct_count": 1,
+              "inherited_count": 0,
+              "total_count": 1
+            },
+            "knowledge_base": {
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "resource.mockup.configure.on": {
+    "method": "PATCH",
+    "route": "/api/v1/boards/{board_id}/settings/resource-gate",
+    "status": 200,
+    "body": {
+      "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+      "settings": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "max_scenarios_per_card": 3,
+        "skip_test_coverage_global": false,
+        "skip_rules_coverage_global": false,
+        "skip_trs_coverage_global": false,
+        "skip_code_evidence_coverage_global": false,
+        "skip_contract_coverage_global": false,
+        "skip_ir_coverage_global": false,
+        "skip_or_coverage_global": false,
+        "skip_task_requirement_link_gate_global": false,
+        "skip_decisions_coverage_global": false,
+        "skip_cognitive_consolidation": false,
+        "bug_learning_closeout": "advisory",
+        "missing_link_gate": "advisory",
+        "kg_query_timeout_ms": 15000,
+        "allow_agent_self_answering": false,
+        "require_full_context_for_critical_actions": true,
+        "reviewer_separation_mode": "enforce",
+        "lint_languages": [],
+        "impact_evidence_mode": "off",
+        "design_system_gate_mode": "off",
+        "code_traceability": {
+          "mode": "advisory",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "delivery_evidence_gate": "blocking",
+        "require_task_validation": true,
+        "min_confidence": 70,
+        "min_completeness": 80,
+        "max_drift": 50,
+        "require_spec_validation": true,
+        "min_spec_confidence": 70,
+        "min_spec_clarity": 80,
+        "min_spec_assertiveness": 80,
+        "min_spec_decidability": 80,
+        "max_spec_ambiguity": 30,
+        "require_ideation_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "require_refinement_ambiguity_gate": false,
+        "max_refinement_ambiguity": 3,
+        "require_spec_resource_task_coverage": true,
+        "auto_derive_spec_resources_enabled": false,
+        "auto_derive_spec_resource_types": [],
+        "require_test_task_for_bug": true,
+        "bug_test_gate_min_severity": "minor",
+        "skip_test_evidence_global": false
+      }
+    }
+  },
+  "resource.mockup.coverage.on": {
+    "method": "GET",
+    "route": "/api/v1/resource-gate/specs/{spec_id}/task-coverage",
+    "status": 200,
+    "body": {
+      "allowed": false,
+      "enabled": true,
+      "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+      "spec_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+      "required_resources": [
+        {
+          "contract_version": 2,
+          "resource_type": "mockup",
+          "resource_id": "sm_8464b032",
+          "id": "sm_8464b032",
+          "unique_resource_id": "mockup:sm_8464b032",
+          "title": "Fixture without task coverage",
+          "source_entity_type": "spec",
+          "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+          "source_entity_title": "Blocking checklist fixture",
+          "coverage_state": "uncovered",
+          "reason": null,
+          "remediation": null,
+          "origin_evidence": {
+            "id": "sm_8464b032"
+          },
+          "root_id": "sm_8464b032",
+          "immediate_parent_id": null,
+          "source_revision": null,
+          "source_content_sha256": null,
+          "revision_stamp": {
+            "root_id": "sm_8464b032",
+            "immediate_parent_id": null,
+            "source_revision": null,
+            "source_content_sha256": null
+          },
+          "authority": "blocking",
+          "blocking": true
+        }
+      ],
+      "advisory_coverage_resources": [],
+      "uncovered_resources": [
+        {
+          "resource_type": "mockup",
+          "resource_id": "sm_8464b032",
+          "unique_resource_id": "mockup:sm_8464b032",
+          "resource_title": "Fixture without task coverage",
+          "source_entity_type": "spec",
+          "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+          "source_entity_title": "Blocking checklist fixture",
+          "origin_evidence": {
+            "id": "sm_8464b032"
+          },
+          "reason": "uncovered",
+          "remediation": "Attach or copy this resource directly to at least one non-cancelled task."
+        }
+      ],
+      "authority_policy": {
+        "version": 1,
+        "context": "spec_validation",
+        "blocking_resource_types": [
+          "architecture",
+          "mockup"
+        ],
+        "advisory_resource_types": [
+          "knowledge_base"
+        ]
+      },
+      "architecture_findings": {
+        "owner_type": "spec",
+        "owner_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "design_count": 0,
+        "active_count": 0,
+        "resolved_count": 0,
+        "superseded_count": 0,
+        "by_code": {},
+        "by_design": [],
+        "top_remediation": [],
+        "blocking": false,
+        "remediation": null
+      },
+      "summary": {
+        "board_id": "aa1ccc1e-615b-4107-b1b0-c1aac2061510",
+        "entity_type": "spec",
+        "entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+        "resources": [
+          {
+            "resource_type": "architecture",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": true,
+            "reason": "missing",
+            "remediation": "Attach a Architecture resource or mark it as N/A.",
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "mockup",
+            "state": "provided",
+            "direct_count": 1,
+            "inherited_count": 0,
+            "total_count": 1,
+            "direct_refs": [
+              {
+                "id": "sm_8464b032",
+                "title": "Fixture without task coverage",
+                "source_entity_type": "spec",
+                "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+                "source_entity_title": "Blocking checklist fixture"
+              }
+            ],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": null,
+            "remediation": null,
+            "authority": "blocking"
+          },
+          {
+            "resource_type": "knowledge_base",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": "advisory_missing",
+            "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate.",
+            "authority": "advisory"
+          }
+        ],
+        "blocking": true,
+        "missing_resources": [
+          {
+            "resource_type": "architecture",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": true,
+            "reason": "missing",
+            "remediation": "Attach a Architecture resource or mark it as N/A.",
+            "authority": "blocking"
+          }
+        ],
+        "advisory_resources": [
+          {
+            "resource_type": "knowledge_base",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": "advisory_missing",
+            "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate.",
+            "authority": "advisory"
+          }
+        ],
+        "advisory_missing_resources": [
+          {
+            "resource_type": "knowledge_base",
+            "state": "missing",
+            "direct_count": 0,
+            "inherited_count": 0,
+            "total_count": 0,
+            "direct_refs": [],
+            "inherited_refs": [],
+            "na_mark": null,
+            "blocking": false,
+            "reason": "advisory_missing",
+            "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate.",
+            "authority": "advisory"
+          }
+        ],
+        "authority_policy": {
+          "version": 1,
+          "context": "spec_validation",
+          "blocking_resource_types": [
+            "architecture",
+            "mockup"
+          ],
+          "advisory_resource_types": [
+            "knowledge_base"
+          ]
+        },
+        "warnings": [],
+        "architecture_findings": {
+          "owner_type": "spec",
+          "owner_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+          "design_count": 0,
+          "active_count": 0,
+          "resolved_count": 0,
+          "superseded_count": 0,
+          "by_code": {},
+          "by_design": [],
+          "top_remediation": [],
+          "blocking": false,
+          "remediation": null
+        },
+        "architecture_findings_blocking": false,
+        "architecture_propagation": {
+          "blocking": false,
+          "ineligible_sources": [],
+          "remediation": null
+        },
+        "architecture_propagation_blocking": false,
+        "resource_lineage": {
+          "contract_version": 2,
+          "owner": {
+            "entity_type": "spec",
+            "entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+            "title": "Blocking checklist fixture"
+          },
+          "unique_resources": [
+            {
+              "contract_version": 2,
+              "resource_type": "mockup",
+              "unique_resource_id": "mockup:sm_8464b032",
+              "representative_resource_id": "sm_8464b032",
+              "title": "Fixture without task coverage",
+              "origin_evidence": {
+                "id": "sm_8464b032"
+              },
+              "attachment_count": 1,
+              "attachment_kinds": [
+                "direct"
+              ],
+              "root_id": "sm_8464b032",
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamps": [
+                {
+                  "root_id": "sm_8464b032",
+                  "immediate_parent_id": null,
+                  "source_revision": null,
+                  "source_content_sha256": null
+                }
+              ]
+            }
+          ],
+          "attachments": [
+            {
+              "contract_version": 2,
+              "resource_type": "mockup",
+              "resource_id": "sm_8464b032",
+              "id": "sm_8464b032",
+              "title": "Fixture without task coverage",
+              "unique_resource_id": "mockup:sm_8464b032",
+              "attachment_kind": "direct",
+              "source_entity_type": "spec",
+              "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+              "source_entity_title": "Blocking checklist fixture",
+              "coverage_state": "not_required",
+              "origin_evidence": {
+                "id": "sm_8464b032"
+              },
+              "origin_class": null,
+              "effective": true,
+              "inherited": false,
+              "raw": {
+                "id": "sm_8464b032",
+                "title": "Fixture without task coverage",
+                "source_entity_type": "spec",
+                "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+                "source_entity_title": "Blocking checklist fixture"
+              },
+              "root_id": "sm_8464b032",
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": {
+                "root_id": "sm_8464b032",
+                "immediate_parent_id": null,
+                "source_revision": null,
+                "source_content_sha256": null
+              }
+            }
+          ],
+          "counts": {
+            "unique_resources_count": 1,
+            "attachment_count": 1,
+            "unique_effective_count": 1,
+            "raw_attachment_count": 1,
+            "effective_attachment_count": 1,
+            "history_attachment_count": 0,
+            "coverage_basis": "unique_effective",
+            "direct_resources_count": 1,
+            "inherited_references_count": 0,
+            "not_applicable_count": 0,
+            "covered_required_resources_count": 0,
+            "uncovered_required_resources_count": 1,
+            "dedup_groups_count": 0,
+            "by_unique_resource": [
+              {
+                "resource_type": "mockup",
+                "unique_resource_id": "mockup:sm_8464b032",
+                "attachment_count": 1
+              }
+            ],
+            "by_resource_type": {
+              "architecture": {
+                "state": "missing",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              },
+              "mockup": {
+                "state": "provided",
+                "direct_count": 1,
+                "inherited_count": 0,
+                "total_count": 1
+              },
+              "knowledge_base": {
+                "state": "missing",
+                "direct_count": 0,
+                "inherited_count": 0,
+                "total_count": 0
+              }
+            }
+          },
+          "resource_states": [
+            {
+              "resource_type": "architecture",
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": null,
+              "blocking": true,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "mockup",
+              "state": "provided",
+              "direct_count": 1,
+              "inherited_count": 0,
+              "total_count": 1,
+              "direct_refs": [
+                {
+                  "id": "sm_8464b032",
+                  "title": "Fixture without task coverage",
+                  "source_entity_type": "spec",
+                  "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+                  "source_entity_title": "Blocking checklist fixture"
+                }
+              ],
+              "inherited_refs": [],
+              "na_mark": null,
+              "blocking": false,
+              "authority": "blocking"
+            },
+            {
+              "resource_type": "knowledge_base",
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0,
+              "direct_refs": [],
+              "inherited_refs": [],
+              "na_mark": null,
+              "blocking": false,
+              "authority": "advisory",
+              "reason": "advisory_missing",
+              "remediation": "Attach a Knowledge Base only when it materially improves implementation context; its absence does not block this gate."
+            }
+          ],
+          "coverage_obligations": [
+            {
+              "contract_version": 2,
+              "resource_type": "mockup",
+              "resource_id": "sm_8464b032",
+              "id": "sm_8464b032",
+              "unique_resource_id": "mockup:sm_8464b032",
+              "title": "Fixture without task coverage",
+              "source_entity_type": "spec",
+              "source_entity_id": "2dd5bc89-3c20-458b-9cbc-76dde5531a7b",
+              "source_entity_title": "Blocking checklist fixture",
+              "coverage_state": "uncovered",
+              "reason": null,
+              "remediation": null,
+              "origin_evidence": {
+                "id": "sm_8464b032"
+              },
+              "root_id": "sm_8464b032",
+              "immediate_parent_id": null,
+              "source_revision": null,
+              "source_content_sha256": null,
+              "revision_stamp": {
+                "root_id": "sm_8464b032",
+                "immediate_parent_id": null,
+                "source_revision": null,
+                "source_content_sha256": null
+              },
+              "authority": "blocking",
+              "blocking": true
+            }
+          ],
+          "uncovered_required_resources": [],
+          "advisory_coverage_resources": [],
+          "authority_policy": {
+            "version": 1,
+            "context": "spec_validation",
+            "blocking_resource_types": [
+              "architecture",
+              "mockup"
+            ],
+            "advisory_resource_types": [
+              "knowledge_base"
+            ]
+          }
+        },
+        "lineage_counts": {
+          "unique_resources_count": 1,
+          "attachment_count": 1,
+          "unique_effective_count": 1,
+          "raw_attachment_count": 1,
+          "effective_attachment_count": 1,
+          "history_attachment_count": 0,
+          "coverage_basis": "unique_effective",
+          "direct_resources_count": 1,
+          "inherited_references_count": 0,
+          "not_applicable_count": 0,
+          "covered_required_resources_count": 0,
+          "uncovered_required_resources_count": 1,
+          "dedup_groups_count": 0,
+          "by_unique_resource": [
+            {
+              "resource_type": "mockup",
+              "unique_resource_id": "mockup:sm_8464b032",
+              "attachment_count": 1
+            }
+          ],
+          "by_resource_type": {
+            "architecture": {
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            },
+            "mockup": {
+              "state": "provided",
+              "direct_count": 1,
+              "inherited_count": 0,
+              "total_count": 1
+            },
+            "knowledge_base": {
+              "state": "missing",
+              "direct_count": 0,
+              "inherited_count": 0,
+              "total_count": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

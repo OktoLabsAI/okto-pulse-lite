@@ -1,0 +1,27 @@
+{
+  "source_commit": "9956f6bb14c426def24e027c029d289bed638d3d",
+  "selectors": [
+    "upstream/core/tests/test_rest_ideation_refinement_scope.py::test_qa_wrong_parent_is_not_found_before_answer_or_delete",
+    "upstream/core/tests/test_rest_ideation_refinement_scope.py::test_knowledge_wrong_parent_is_not_found_before_delete",
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit",
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ideation_qa_accepts_same_actor_with_legacy_false_flag",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_refinement_qa_accepts_same_actor_with_legacy_false_flag",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_legacy_false_flag"
+  ],
+  "inputs": {
+    "upstream/core/tests/test_rest_ideation_refinement_scope.py": {
+      "git_blob": "467a4f905c826f8613e66edcf2fb0d68d0506b09",
+      "sha256_lf": "ab7d9be48c3839021e2971afc5b02ad79c373e9a038d6da91cf622a3b253c6ed"
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py": {
+      "git_blob": "0c8cc3710dc361f098ff04d18a8efa47ab59a7b6",
+      "sha256_lf": "c9f649601ddb10f6e70e1f6fe1b08a2395cb40ff3fbbb19820a2b4fe2b0d5ca2"
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py": {
+      "git_blob": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+      "sha256_lf": "6909cfa0183b4b6bbb4102036a41595876534fefa9c3fd122f3f4f4c1dcb1be9"
+    }
+  },
+  "installed_harness_sha256_lf": "02c58a43b0cf570de8ae7c46cf71de8fe54952d66b358493dc76c25c95847b20"
+}

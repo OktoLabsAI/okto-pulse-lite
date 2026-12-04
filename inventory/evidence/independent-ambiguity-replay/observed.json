@@ -1,0 +1,246 @@
+{
+  "independent_controls": {
+    "ideation": {
+      "board": "ec310b2c-09bd-45a9-b9b7-0a4c670617cf",
+      "initially_refused": {
+        "ideation": {
+          "before": "evaluating",
+          "after": "evaluating",
+          "response": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        },
+        "refinement": {
+          "before": "review",
+          "after": "review",
+          "response": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        }
+      },
+      "policy_after_first_restart": {
+        "max_ideation_ambiguity": 3,
+        "max_refinement_ambiguity": 3,
+        "require_ideation_ambiguity_gate": false,
+        "require_refinement_ambiguity_gate": true
+      },
+      "bypassed": {
+        "ideation": {
+          "gate": {
+            "id": "ideation.done.ambiguity",
+            "enabled": false,
+            "severity": "advisory",
+            "scope": {
+              "type": "ideation",
+              "id": "111b641e-b002-4b7d-a74b-13e21973b05c"
+            },
+            "revision": 2,
+            "origin": "core_ambiguity_gate_v1",
+            "configuration": {
+              "maximum_score": 3,
+              "reason_code": "ambiguity_gate_disabled"
+            },
+            "evaluation_reason": "The Board has disabled the ambiguity gate.",
+            "result": "skipped"
+          },
+          "status": "evaluating",
+          "edition": 1
+        }
+      },
+      "blocked": {
+        "refinement": {
+          "gate": {
+            "id": "refinement.done.ambiguity",
+            "enabled": true,
+            "severity": "blocking",
+            "scope": {
+              "type": "refinement",
+              "id": "d68e53ca-6652-42a8-bc1a-d78d76cd96fc"
+            },
+            "revision": 2,
+            "origin": "core_ambiguity_gate_v1",
+            "configuration": {
+              "maximum_score": 3,
+              "reason_code": "ambiguity_score_exceeds_threshold"
+            },
+            "evaluation_reason": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip.",
+            "result": "fail"
+          },
+          "status": "review",
+          "edition": 1
+        }
+      },
+      "still_refused": {
+        "refinement": {
+          "before": "review",
+          "after": "review",
+          "response": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        }
+      },
+      "bypassed_move": {
+        "ideation": {
+          "before": "evaluating",
+          "after": "done",
+          "response": null
+        }
+      },
+      "policy_after_second_restart": {
+        "max_ideation_ambiguity": 3,
+        "max_refinement_ambiguity": 4,
+        "require_ideation_ambiguity_gate": false,
+        "require_refinement_ambiguity_gate": true
+      },
+      "ready": {
+        "refinement": {
+          "gate": {
+            "id": "refinement.done.ambiguity",
+            "enabled": true,
+            "severity": "blocking",
+            "scope": {
+              "type": "refinement",
+              "id": "d68e53ca-6652-42a8-bc1a-d78d76cd96fc"
+            },
+            "revision": 2,
+            "origin": "core_ambiguity_gate_v1",
+            "configuration": {
+              "maximum_score": 4,
+              "reason_code": "ambiguity_gate_ready"
+            },
+            "evaluation_reason": "The current ambiguity assessment satisfies the Board threshold.",
+            "result": "pass"
+          },
+          "status": "review",
+          "edition": 1
+        }
+      },
+      "threshold_move": {
+        "refinement": {
+          "before": "review",
+          "after": "done",
+          "response": null
+        }
+      }
+    },
+    "refinement": {
+      "board": "91b7f925-2bcb-4689-80f1-cf62c84dabff",
+      "initially_refused": {
+        "ideation": {
+          "before": "evaluating",
+          "after": "evaluating",
+          "response": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        },
+        "refinement": {
+          "before": "review",
+          "after": "review",
+          "response": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        }
+      },
+      "policy_after_first_restart": {
+        "max_ideation_ambiguity": 3,
+        "max_refinement_ambiguity": 3,
+        "require_ideation_ambiguity_gate": true,
+        "require_refinement_ambiguity_gate": false
+      },
+      "bypassed": {
+        "refinement": {
+          "gate": {
+            "id": "refinement.done.ambiguity",
+            "enabled": false,
+            "severity": "advisory",
+            "scope": {
+              "type": "refinement",
+              "id": "0204958a-37b5-4c80-b866-aa13309f119d"
+            },
+            "revision": 2,
+            "origin": "core_ambiguity_gate_v1",
+            "configuration": {
+              "maximum_score": 3,
+              "reason_code": "ambiguity_gate_disabled"
+            },
+            "evaluation_reason": "The Board has disabled the ambiguity gate.",
+            "result": "skipped"
+          },
+          "status": "review",
+          "edition": 1
+        }
+      },
+      "blocked": {
+        "ideation": {
+          "gate": {
+            "id": "ideation.done.ambiguity",
+            "enabled": true,
+            "severity": "blocking",
+            "scope": {
+              "type": "ideation",
+              "id": "b30508f7-bc62-4665-b734-0d47ce79b730"
+            },
+            "revision": 2,
+            "origin": "core_ambiguity_gate_v1",
+            "configuration": {
+              "maximum_score": 3,
+              "reason_code": "ambiguity_score_exceeds_threshold"
+            },
+            "evaluation_reason": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip.",
+            "result": "fail"
+          },
+          "status": "evaluating",
+          "edition": 1
+        }
+      },
+      "still_refused": {
+        "ideation": {
+          "before": "evaluating",
+          "after": "evaluating",
+          "response": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        }
+      },
+      "bypassed_move": {
+        "refinement": {
+          "before": "review",
+          "after": "done",
+          "response": null
+        }
+      },
+      "policy_after_second_restart": {
+        "max_ideation_ambiguity": 4,
+        "max_refinement_ambiguity": 3,
+        "require_ideation_ambiguity_gate": true,
+        "require_refinement_ambiguity_gate": false
+      },
+      "ready": {
+        "ideation": {
+          "gate": {
+            "id": "ideation.done.ambiguity",
+            "enabled": true,
+            "severity": "blocking",
+            "scope": {
+              "type": "ideation",
+              "id": "b30508f7-bc62-4665-b734-0d47ce79b730"
+            },
+            "revision": 2,
+            "origin": "core_ambiguity_gate_v1",
+            "configuration": {
+              "maximum_score": 4,
+              "reason_code": "ambiguity_gate_ready"
+            },
+            "evaluation_reason": "The current ambiguity assessment satisfies the Board threshold.",
+            "result": "pass"
+          },
+          "status": "evaluating",
+          "edition": 1
+        }
+      },
+      "threshold_move": {
+        "ideation": {
+          "before": "evaluating",
+          "after": "done",
+          "response": null
+        }
+      }
+    }
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "8cc3df0e8e8f337d17d6fa61f5a28466f4b0629aa4009b6417f99376d809348e",
+    "wheel_sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be",
+    "installed_member_count": 1489
+  }
+}

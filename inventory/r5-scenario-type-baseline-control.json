@@ -1,0 +1,33 @@
+{
+  "pinned_run": {
+    "collected": 20,
+    "passed": 15,
+    "failed": 5,
+    "junit_sha256": "6742c64bb5b48b353331424d4ecb074f39491dd7168335aa469929eade55fbaf"
+  },
+  "earlier_r5_run": {
+    "collected": 20,
+    "passed": 15,
+    "failed": 5,
+    "junit_sha256": "7daf391a95414b646c710016fdd4906923925f3b5d2e32b812db245291784486"
+  },
+  "failures": {
+    "test_update_spec_omitted_type_refuses_unknown_stored_value": "DTO projection refuses the persisted invalid scenario_type during Spec update.",
+    "test_update_spec_refuses_unchanged_invalid_type": "DTO projection refuses the persisted invalid scenario_type during Spec update.",
+    "test_update_spec_changing_legacy_to_invalid_rejected": "DTO projection refuses the persisted invalid scenario_type during Spec update.",
+    "test_update_spec_changing_legacy_to_valid_ok": "DTO projection refuses the persisted invalid scenario_type during Spec update.",
+    "test_real_fastmcp_transport_rejects_invalid_value_and_type_alias": "The transport redacts the unknown field location as <item>."
+  },
+  "authority": [
+    "A03",
+    "A68",
+    "A92"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "r5_comparison_commit": "73b14d9d",
+  "test_file": "tests/test_scenario_type_fail_closed.py",
+  "scenario_tests_or_product_changed_for_this_control": false,
+  "original_stores_used": false,
+  "coverage_matrix_rows_linked": 14
+}

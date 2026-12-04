@@ -1,0 +1,2 @@
+* text eol=lf
+/observe-execution.py whitespace=-blank-at-eof

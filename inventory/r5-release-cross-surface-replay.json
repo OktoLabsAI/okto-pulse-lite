@@ -1,0 +1,819 @@
+{
+  "scope": "Replay installed REST and MCP contracts, frontend file and declaration preservation, and disposable SQLite copy upgrades and recovery.",
+  "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "1e0dd9446e7cc82cc48381cabd9934f1d797aca689c81b5a49968ff4a923b8d7",
+    "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "installed_member_count": 1486
+  },
+  "frontend": {
+    "original_paths": 736,
+    "unchanged_paths": 648,
+    "added_paths": 6,
+    "modified_paths": 88,
+    "removed_paths": 0,
+    "pinned_changed_files_checked": 58,
+    "retained_declarations_checked": 906,
+    "module_comparisons": 4,
+    "approved_or_reviewed_absences": 22,
+    "files_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-ui-files.json",
+      "sha256": "128cd93006b74aba3db345df0e9d582bb6b67d828ec54811be0a2d923a715868"
+    },
+    "declarations_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-ui-declarations.json",
+      "sha256": "49c39e89967a2f02d762081c40898961f5199036f4b104e10cd0714dea295a9a"
+    }
+  },
+  "rest": {
+    "baseline_route_registrations": 425,
+    "installed_route_registrations": 464,
+    "framework_registrations": {
+      "GET:/docs": "swagger_ui_html",
+      "GET:/docs/oauth2-redirect": "swagger_ui_redirect",
+      "GET:/openapi.json": "openapi",
+      "GET:/redoc": "redoc_html",
+      "HEAD:/docs": "swagger_ui_html",
+      "HEAD:/docs/oauth2-redirect": "swagger_ui_redirect",
+      "HEAD:/openapi.json": "openapi",
+      "HEAD:/redoc": "redoc_html"
+    },
+    "removed_operations": [],
+    "installed_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "security_schemes_identical": true,
+    "additions": 39,
+    "changed_operations": 18,
+    "matches_prior_installed_openapi": true,
+    "full_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-rest-contract.json",
+      "sha256": "3e36dd1a532d4f9fab3f312501f09c9feea09ab889feefc6a2c56915b1d939e3"
+    }
+  },
+  "mcp": {
+    "baseline_tool_count": 290,
+    "native_tool_count": 290,
+    "unchanged_native_tool_schema_count": 289,
+    "destination_counts": {
+      "FORMAL_REMOVAL": 2,
+      "REST/UI-only": 181,
+      "pulse_card_save": 2,
+      "pulse_decision_save": 1,
+      "pulse_discovery_save": 6,
+      "pulse_list": 11,
+      "pulse_message_post": 13,
+      "pulse_next": 4,
+      "pulse_project_save": 3,
+      "pulse_read": 30,
+      "pulse_relation_save": 6,
+      "pulse_report_progress": 1,
+      "pulse_requirement_save": 5,
+      "pulse_resource_save": 8,
+      "pulse_retire": 4,
+      "pulse_scenario_save": 2,
+      "pulse_spec_save": 2,
+      "pulse_transition": 9
+    },
+    "formal_removals": [
+      "okto_pulse_submit_code_investigation_receipt",
+      "okto_pulse_submit_implementation_target_execution_receipt"
+    ],
+    "rest_ui_only_without_route_candidates": [],
+    "public_tool_count": 19,
+    "public_resource_count": 8,
+    "full_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/release-mcp-crosswalk.json",
+      "sha256": "1b2b350ce61a8e6ac5e51792b65558b5a967d848bc0227aa037bea07f313864c"
+    }
+  },
+  "storage": {
+    "candidate_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "comparison": {
+      "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "scope": "SQLite schema and verified copy upgrades using disposable test artifacts.",
+      "databases": {
+        "baseline": {
+          "version": 408,
+          "schema_sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+          "database_sha256": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea"
+        },
+        "installed": {
+          "version": 411,
+          "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+          "database_sha256": "1044820f94097ad3d65ef2e8d35f4e996746cb0a142146f0aac47def477b83d2"
+        },
+        "restored": {
+          "version": 411,
+          "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+          "database_sha256": "d15fb71acf01edce85f33b60a111fb9c2cfd258e0e24c392e39501d1ad70d8ba"
+        }
+      },
+      "baseline_objects_preserved": 1043,
+      "installed_objects": 1058,
+      "removed_or_changed_baseline_objects": 0,
+      "baseline_startup_refusal": {
+        "exit_code": 2,
+        "reason": "STORE_INCOMPATIBLE",
+        "database_sha256_before_and_after": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea",
+        "home_paths_before_and_after": [
+          "data",
+          "data/pulse.db"
+        ]
+      },
+      "steps": [
+        {
+          "source_version": 408,
+          "target_version": 409,
+          "authority": [
+            "M01",
+            "M05",
+            "M12",
+            "R03",
+            "A1-05"
+          ],
+          "target_schema_sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+          "unchanged_schema_objects": 1043,
+          "preserved_tables": 168,
+          "preserved_tables_sha256": "a315a635d1d3e3e63fed19a585d6641f599b0dcde8a28ba9d7f8e86c77639afa",
+          "source_database_unchanged": true,
+          "added_objects": [
+            {
+              "kind": "index",
+              "name": "ix_lite_progress_board",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "index",
+              "name": "ix_lite_progress_card",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "table",
+              "name": "lite_mutation_receipts",
+              "table": "lite_mutation_receipts"
+            },
+            {
+              "kind": "table",
+              "name": "lite_progress_results",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_mutation_receipt_delete",
+              "table": "lite_mutation_receipts"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_mutation_receipt_update",
+              "table": "lite_mutation_receipts"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_progress_scope_insert",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_progress_scope_update",
+              "table": "lite_progress_results"
+            }
+          ]
+        },
+        {
+          "source_version": 409,
+          "target_version": 410,
+          "authority": [
+            "M06",
+            "M07",
+            "M12"
+          ],
+          "target_schema_sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+          "unchanged_schema_objects": 1051,
+          "preserved_tables": 170,
+          "preserved_tables_sha256": "0b9b89ff301eed22f7a14cefbc842560cdfc2a35f7b6a7c88601b6535eb9c47d",
+          "source_database_unchanged": true,
+          "added_objects": [
+            {
+              "kind": "index",
+              "name": "ix_lite_corrective_origin",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "index",
+              "name": "ix_lite_corrective_spec",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "index",
+              "name": "ux_lite_corrective_bug_active",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "table",
+              "name": "lite_corrective_links",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_corrective_history_update",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_corrective_scope_insert",
+              "table": "lite_corrective_links"
+            }
+          ]
+        },
+        {
+          "source_version": 410,
+          "target_version": 411,
+          "authority": [
+            "M05",
+            "M08",
+            "M12",
+            "A1-07"
+          ],
+          "target_schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+          "unchanged_schema_objects": 1057,
+          "preserved_tables": 171,
+          "preserved_tables_sha256": "46b41276b31c6de539b547a2c135330183350540aa4955971588dbbea5d8dc47",
+          "source_database_unchanged": true,
+          "added_objects": [
+            {
+              "kind": "table",
+              "name": "lite_card_progress_revisions",
+              "table": "lite_card_progress_revisions"
+            }
+          ]
+        }
+      ]
+    },
+    "verified_snapshot_and_restored_files": 1662,
+    "backup_manifest_sha256": "ac3e4a759d7b351e1b52c63d6196131a40e0f95346ad575f05fb46500050f1c1",
+    "source_db_unchanged_during_comparison": true,
+    "original_user_stores_used": false,
+    "baseline_fixture": "v408 schema and disposable Board, Spec and Card rows",
+    "installed_fixture": "synthetic Board and API agent from the authenticated catalog test"
+  },
+  "independent_opt_in_results": {
+    "pipeline": {
+      "passed": 1,
+      "cases": [
+        "test_full_pipeline_commits_and_all_layers_report_healthy"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/opt-in/pipeline.xml",
+        "sha256": "43661258d417cd92a9711b88fb43c7522100c0db378a139cba35cd3d8c789a47"
+      }
+    },
+    "traceability": {
+      "passed": 3,
+      "cases": [
+        "test_rebuild_closes_historical_evidence_chain_without_counting_it_as_canonical",
+        "test_full_rebuild_materializes_traceability_with_zero_orphan_endpoints",
+        "test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/opt-in/traceability.xml",
+        "sha256": "9c951d030e05cb170c89122e0530b142cecb94948857f04da5075f46ed5920b6"
+      }
+    },
+    "stress": {
+      "passed": 1,
+      "cases": [
+        "test_ci_destructive_release_evidence_against_primitives"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/opt-in/stress.xml",
+        "sha256": "2c35f0d731f31c4517607195e4736b4b30536794b5439490ba749e27884ffcce"
+      },
+      "canonical_release_iterations_asserted": 1000,
+      "capture_limit": "Pytest passed. The wrapper later failed while selecting one evidence JSON from duplicate matches."
+    }
+  },
+  "installed_artifact_recovery_initial_attempt": {
+    "recovery": {
+      "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "exit_code": 1,
+      "expected": 8,
+      "collected_outcomes": 8,
+      "passed": 2,
+      "sha256_lite": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+      "sha256_grafx": "c538949db16faba84067a8b7c00a91efa347d235824c580efe2e5fdcfc283dbd",
+      "offline_install": true,
+      "log_sha256": "d6d42120c94c7aade014f067320e3281a53577129c86962ceda7004fe0d2a469",
+      "xml_sha256": "b5c0856068bb1a5b451ad34058e2f4b609f69cad4d4a2aabb79404fce7b74833"
+    },
+    "release": {
+      "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "exit_code": 1,
+      "expected": 1,
+      "collected_outcomes": 1,
+      "passed": 0,
+      "sha256_lite": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+      "sha256_grafx": "c538949db16faba84067a8b7c00a91efa347d235824c580efe2e5fdcfc283dbd",
+      "offline_install": true,
+      "log_sha256": "e5fa1a47d9e32d9e26094716a87e382aa50b5abb0e9bead1f62736babab9fd8b",
+      "xml_sha256": "a328ff32d9e7a300f8a7c735c6b6be5d3ea8e3364e90279e09cef94e29010b0e"
+    },
+    "setup_error": "Windows checkout line endings differed from the release files in the byte comparison.",
+    "verified_replay_source": {
+      "commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "checkout": "D:/tmp/r5qa-5ff971bc/installed-source",
+      "git_member_blobs_checked": 1482,
+      "eol_only_against_git": 364,
+      "status_paths_with_eol_stat_changes": 993,
+      "archive_verification": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "1e0dd9446e7cc82cc48381cabd9934f1d797aca689c81b5a49968ff4a923b8d7",
+        "record_path": "okto_pulse_lite-0.4.3.dist-info/RECORD"
+      },
+      "checkout_diff_paths": 0
+    },
+    "byte_aligned_recovery": {
+      "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "exit_code": 1,
+      "expected": 8,
+      "collected_outcomes": 8,
+      "passed": 2,
+      "sha256_lite": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+      "sha256_grafx": "c538949db16faba84067a8b7c00a91efa347d235824c580efe2e5fdcfc283dbd",
+      "offline_install": true,
+      "log_sha256": "e80df03aa355bd173794b7b0b0751e765cddb0006ecdc1d3bc58fc333748c630",
+      "xml_sha256": "2104321f2dce83f4b9fe175c2f28982439e538634eed07afe351aa54768b92b8"
+    },
+    "byte_aligned_recovery_limit": "The provenance check requires the installed environment to be outside the checkout workspace. The following replay supplies a separate fixture root."
+  },
+  "qualification": {
+    "core_launch": {
+      "path": "D:/tmp/r5qa-5ff971bc/core/manifest.json",
+      "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
+    },
+    "community_launch": {
+      "path": "D:/tmp/r5qa-5ff971bc/community/manifest.json",
+      "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
+    },
+    "result": "Full current-candidate test and functional qualification remains open."
+  },
+  "current_payload_replay": {
+    "scope": "Exact current installed wheel with pinned declarations and the previously frozen contract measurement.",
+    "source_commit": "5178ce1e72a9080087711325336437bae62508e5",
+    "reviewed_checkout": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "63501008f36343b8400710865df8ec9011fe85299b656ea627953259c588035c",
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "installed_member_count": 1486,
+      "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "changes_since_frozen_package": {
+      "non_frontend_members_byte_identical": 1399,
+      "changed_non_frontend_members": [
+        "pulse_lite/inbound/lite_mcp_cards.py",
+        "pulse_lite/inbound/lite_mcp_errors.py",
+        "pulse_lite/inbound/lite_mcp_task_links.py"
+      ],
+      "installed_focused_replay": {
+        "passed": 10,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-guidance-wheel/junit.xml",
+          "sha256": "01a242d8f7e0d8dd89ac5bfc26c6bf7ad7cac7a8a1393408cd25cc16a5b3da77"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/installed-backend-delta.log",
+          "sha256": "4a9e02babdd5279ba913993d74b4d1e9ab9ac1193c0af1bb447b9df14d0164ec"
+        }
+      }
+    },
+    "frontend": {
+      "original_paths": 736,
+      "unchanged_paths": 643,
+      "modified_paths": 93,
+      "added_paths": 6,
+      "removed_paths": 0,
+      "pinned_changed_files_checked": 60,
+      "retained_declarations_checked": 917,
+      "approved_or_reviewed_absences": 22,
+      "files_report": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/ui-files.json",
+        "sha256": "4f9b8e79616c25d18836fcd326aa03aa03ddf2847af887815ae90e5df60aa09f"
+      },
+      "declarations_report": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/ui-declarations.json",
+        "sha256": "5ec851e8cf3375151c93222c7a94d1a9542c74d42a4011b95102b0c750b48873"
+      },
+      "full_suite": {
+        "passed": 3149,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/full.xml",
+          "sha256": "c800ceb7079591d20c30a5ed870e78ee502239a3230053ec8305d3ce85e7d788"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/full.log",
+          "sha256": "464071b0fd0f7098c59bca12c312eecd962ea2fc936d0f3b2fa881000617a540"
+        }
+      }
+    },
+    "rest": {
+      "baseline_route_registrations": 425,
+      "installed_route_registrations": 464,
+      "removed_operations": [],
+      "canonical_openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+      "same_contract_report_as_frozen_wheel": true,
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/rest.json",
+        "sha256": "6fbc82da48a96f0ae8e58d3ea6cb0749a519a44987ee464bd7c39ec2e7573a48"
+      }
+    },
+    "mcp": {
+      "native_tools": 290,
+      "public_tools": 19,
+      "same_crosswalk_report_as_frozen_wheel": true,
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/mcp.json",
+        "sha256": "2002b4857e45f9ca3390b0804ca76daa317c501e373a7209d5b24464cff439dc"
+      }
+    },
+    "runtime_and_storage": {
+      "disposable_homes_only": true,
+      "tested_public_resources": 8,
+      "authenticated_project_read": true,
+      "restarted_and_restarted_from_restored_backup": true,
+      "backup_files_checked": 1681,
+      "baseline_sqlite_objects_preserved": 1043,
+      "installed_sqlite_objects": 1058,
+      "copy_upgrade_versions": [
+        [
+          408,
+          409
+        ],
+        [
+          409,
+          410
+        ],
+        [
+          410,
+          411
+        ]
+      ],
+      "startup_refusal": {
+        "exit_code": 2,
+        "reason": "STORE_INCOMPATIBLE",
+        "database_sha256_before_and_after": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea",
+        "home_paths_before_and_after": [
+          "data",
+          "data/pulse.db"
+        ]
+      },
+      "installed_smoke": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/smoke.json",
+        "sha256": "a7bfa36b7ae73d2493858e8c4715a8da0b1a2f82690fd376f6d5b00fcc021641"
+      },
+      "sqlite_comparison": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/storage.json",
+        "sha256": "233100a229d5ac1f3b4e52f745b65b9718e53004302b6a435b2a5eb6f5e5976e"
+      }
+    }
+  },
+  "current_installed_comparison": {
+    "scope": "Same installed artifact across frontend, HTTP/OpenAPI, MCP and SQLite schema and recovery. Source inventory, test and catalog comparisons have their stated coverage.",
+    "source_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+    "reviewed_checkout": "faa43b5a2a42734e2aeec9a56a37f518a706d54e",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+      "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "runtime_environment": "A disposable isolated Python virtual environment installed the candidate wheel and reused the previously hash-checked lock dependencies. The interpreter processed the dependency directory's PyWin32 bootstrap.",
+    "frontend": {
+      "original_paths": 736,
+      "unchanged_paths": 616,
+      "modified_paths": 120,
+      "added_paths": 7,
+      "removed_paths": 0,
+      "file_comparison": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/ui-files.json",
+        "sha256": "033c976ef2d16669d5e6a113f60a28d7c1fa2997cc671d216c1a53b1959f993c"
+      },
+      "declaration_comparison": {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-ui-declaration-source-evidence.json",
+        "sha256": "e64c2734b08731c14857b5008f52407b2fc70944422a7f71e10b3babba12c12d"
+      },
+      "retained_declarations_compared": 984,
+      "manifest_entries_served": 79,
+      "asset_evidence": {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-packaged-diagram-resources.json",
+        "sha256": "670ac459573c02df59d93ec2b7ce9e6a3b6bd768a19bb5befe877047bc63ccfc"
+      },
+      "installed_keyboard_checks": {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-stage-keyboard-navigation-verification.json",
+        "sha256": "79f750b4f8ab668641c5bb1c72770e956916e3ecf6bc1b0ad58eef7ebb63ae7c"
+      },
+      "vitest": {
+        "files": 309,
+        "passed": 3175,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend.xml",
+          "sha256": "8f11e968753208b96801e6d4e1e8c21c48999e98eab1a3a85507b48ad6bfdac0"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend.log",
+          "sha256": "c88ff1d95140c1f890532e72c81d20cad2e36b7514a376cf7e537b6bb0417948"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "pinned_files": 305,
+        "pinned_passes": 3105,
+        "same_title_occurrences": 3065,
+        "pinned_only_case_dispositions": {
+          "authorized_change": 28,
+          "passing_counterpart": 12
+        },
+        "requires_followup": [],
+        "frontend_git_tree": "3a80c1289f21680864f3fac97df7a5b0b8a300f1",
+        "shared_package_lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a"
+      }
+    },
+    "rest": {
+      "baseline_route_registrations": 425,
+      "installed_route_registrations": 464,
+      "removed_operations": [],
+      "installed_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+      "added_operations": 39,
+      "changed_operations": 18,
+      "framework_http": {
+        "GET:/docs": 200,
+        "HEAD:/docs": 200,
+        "GET:/docs/oauth2-redirect": 200,
+        "HEAD:/docs/oauth2-redirect": 200,
+        "GET:/openapi.json": 200,
+        "HEAD:/openapi.json": 200,
+        "GET:/redoc": 200,
+        "HEAD:/redoc": 200
+      },
+      "registry": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/rest.json",
+        "sha256": "6f1019fec3b0a964d83663faf18ade2b593812efc470b680251131e79490e2cc"
+      },
+      "live_http": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/live.json",
+        "sha256": "fcc855a78dc5ab0a0c96e50af0179464a40fd5fd76d90f5c0fb35d47e55d42d5"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/registry-current.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "mcp": {
+      "native_tools": 290,
+      "unchanged_native_tool_schemas": 289,
+      "public_tools": 19,
+      "published_and_fallback_resources": {
+        "pulse-lite://guides/bootstrap": {
+          "version": 2,
+          "bytes": 693,
+          "sha256": "530a6be115f9fde91c85a89aeb3afcba1c53dad48479ae2380e60d7f35d72d80",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/discovery": {
+          "version": 9,
+          "bytes": 1283,
+          "sha256": "a77f2084aa7bbf929888777d82ea8a9527cd3a344980199fdecd68ab5b2fd07c",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/specification": {
+          "version": 9,
+          "bytes": 2727,
+          "sha256": "1912feb5f83d589c7f90e46f2ea913186170dcbcb8c30b18532f69f3ea5d99c2",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/execution": {
+          "version": 9,
+          "bytes": 1525,
+          "sha256": "73d5ad8f9f0b128b4076a74962dcefe8aad72bc2eebd7a3c5f388da4a390a30a",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/progress": {
+          "version": 1,
+          "bytes": 631,
+          "sha256": "181ebf7b5f0bef26749bcece6345300615e106b454b5dab726aefcbffb3bfe7b",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/project-resources": {
+          "version": 9,
+          "bytes": 3286,
+          "sha256": "653beae984ff9929a51e74a35e6d463f2cb7e72e5b6b95ad008d9a051d41d73a",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/knowledge": {
+          "version": 5,
+          "bytes": 951,
+          "sha256": "00cc324325475d463ace136ca4b7c4c2a85f8075c7ac97a54938e1006e556080",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/recovery": {
+          "version": 3,
+          "bytes": 665,
+          "sha256": "99e95f189e1cf5ff78520540170118a6010a75cf30cd8bd49fab54dfeb23cb7f",
+          "identical_tool_fallback": true
+        }
+      },
+      "unassigned_board_refused": true,
+      "rest_ui_only_tools_with_verified_routes": 181,
+      "crosswalk": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/mcp.json",
+        "sha256": "40f16ff78d6063298ac044e85d92ee6c483c8b03728cc6e62e8764f208aac97e"
+      },
+      "live_http": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/live.json",
+        "sha256": "fcc855a78dc5ab0a0c96e50af0179464a40fd5fd76d90f5c0fb35d47e55d42d5"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/live-current.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "storage_and_recovery": {
+      "disposable_stores_only": true,
+      "baseline_fixture": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/fixture-v408.db",
+        "sha256": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea"
+      },
+      "preserved_sqlite_objects": 1043,
+      "installed_sqlite_objects": 1058,
+      "copy_upgrade_steps": [
+        {
+          "source_version": 408,
+          "target_version": 409,
+          "authority": [
+            "M01",
+            "M05",
+            "M12",
+            "R03",
+            "A1-05"
+          ],
+          "target_schema_sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+          "unchanged_schema_objects": 1043,
+          "preserved_tables": 168,
+          "preserved_tables_sha256": "a315a635d1d3e3e63fed19a585d6641f599b0dcde8a28ba9d7f8e86c77639afa",
+          "source_database_unchanged": true,
+          "added_objects": [
+            {
+              "kind": "index",
+              "name": "ix_lite_progress_board",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "index",
+              "name": "ix_lite_progress_card",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "table",
+              "name": "lite_mutation_receipts",
+              "table": "lite_mutation_receipts"
+            },
+            {
+              "kind": "table",
+              "name": "lite_progress_results",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_mutation_receipt_delete",
+              "table": "lite_mutation_receipts"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_mutation_receipt_update",
+              "table": "lite_mutation_receipts"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_progress_scope_insert",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_progress_scope_update",
+              "table": "lite_progress_results"
+            }
+          ]
+        },
+        {
+          "source_version": 409,
+          "target_version": 410,
+          "authority": [
+            "M06",
+            "M07",
+            "M12"
+          ],
+          "target_schema_sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+          "unchanged_schema_objects": 1051,
+          "preserved_tables": 170,
+          "preserved_tables_sha256": "0b9b89ff301eed22f7a14cefbc842560cdfc2a35f7b6a7c88601b6535eb9c47d",
+          "source_database_unchanged": true,
+          "added_objects": [
+            {
+              "kind": "index",
+              "name": "ix_lite_corrective_origin",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "index",
+              "name": "ix_lite_corrective_spec",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "index",
+              "name": "ux_lite_corrective_bug_active",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "table",
+              "name": "lite_corrective_links",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_corrective_history_update",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_corrective_scope_insert",
+              "table": "lite_corrective_links"
+            }
+          ]
+        },
+        {
+          "source_version": 410,
+          "target_version": 411,
+          "authority": [
+            "M05",
+            "M08",
+            "M12",
+            "A1-07"
+          ],
+          "target_schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+          "unchanged_schema_objects": 1057,
+          "preserved_tables": 171,
+          "preserved_tables_sha256": "46b41276b31c6de539b547a2c135330183350540aa4955971588dbbea5d8dc47",
+          "source_database_unchanged": true,
+          "added_objects": [
+            {
+              "kind": "table",
+              "name": "lite_card_progress_revisions",
+              "table": "lite_card_progress_revisions"
+            }
+          ]
+        }
+      ],
+      "startup_refusal": {
+        "exit_code": 2,
+        "reason": "STORE_INCOMPATIBLE",
+        "database_sha256_before_and_after": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea",
+        "home_paths_before_and_after": [
+          "data",
+          "data/pulse.db"
+        ]
+      },
+      "graph_reopened_after_restart_and_restore": true,
+      "backup_files_checked": 1681,
+      "installed_smoke": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/smoke-current.json",
+        "sha256": "09f2cbb31548e4498e2f32eecf19912df32f0677e8e47543311c2a9c1655a997"
+      },
+      "smoke_terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/smoke-current.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "sqlite_and_copy_validation": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/storage-current.json",
+        "sha256": "1928ad192e6cb227e6e71ca57d63c3025f938ae97792e721b171444aa916403e"
+      },
+      "sqlite_terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/storage-current.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  }
+}

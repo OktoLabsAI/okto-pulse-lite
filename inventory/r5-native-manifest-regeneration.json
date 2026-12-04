@@ -1,0 +1,170 @@
+{
+  "scope": "Regenerate and validate native artifact digests in the transplanted installation and verify the retained Amendment coverage flow.",
+  "source_parent": "4f40876d52279ac466055868139063c5f74aa1ea",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "previous_wheel_sha256": "be82be8d0c93942518fb15fb417b92fdb5a163c22a9b346e8f65fec5810fae68",
+  "candidate_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "f97908f1057a2ba5f32dd94ffe08ed1ba484cfb738eb039f65c84c1fac7ea9b9",
+    "wheel_sha256": "075391ee7f3d3608e9040fc2f76134c21770c4c317c035def91b2101eb6a34ab",
+    "installed_member_count": 1484,
+    "changed_wheel_members": [
+      "core/mcp/resources/ska_resource_manifest.json",
+      "core/mcp/resources/ska_tool_manifest.json",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ]
+  },
+  "native_manifests": {
+    "resource": {
+      "entries": 22,
+      "changed_entry_digest_field": "content_sha256",
+      "entry_digests_updated": {
+        "okto-pulse://reference/errors": {
+          "pinned_sha256": "dcd61bc148adb64309e141099aa5b490d14edc58f5caa9bbff8a44f4522f191b",
+          "candidate_sha256": "e0ab1e82e79d1c808772d3a21aad4bbb1d2006be54ef3326b52418ba3a1b938a"
+        },
+        "okto-pulse://reference/policy-compliance": {
+          "pinned_sha256": "0adf268c3b99de914097ffb0cd4735caa4796fde99245ddad326989b451c7096",
+          "candidate_sha256": "ead4acb1b052c3125130de505eff1186eafb0386eb7484b706cdddc9af584e5f"
+        },
+        "okto-pulse://reference/projection-profiles": {
+          "pinned_sha256": "a77f63e230e31e53b36bc8884c323196da0523a9391dc0d801a212e096681944",
+          "candidate_sha256": "58b6ccf87743b9a4c9bb9a025828c471d7aff61fa09091a80c392f5a096b93f2"
+        },
+        "okto-pulse://reference/quality-assessments": {
+          "pinned_sha256": "011e465186964ef74907efb77ead12ef795e8664f27f9b7e982f464ecd8e4d3b",
+          "candidate_sha256": "c93d572ad00e40cb499060565fd27682b4e1165d11034cc5800a4b96a7e243e2"
+        },
+        "okto-pulse://reference/spec_gates": {
+          "pinned_sha256": "3767772029ddd86254e7ecab3b140b8166acb7771ea9a162b4ba441345d64a7e",
+          "candidate_sha256": "4b481dd1e676d75f869432cc02c16a64fe6d3d8f794ddd4083f7daccfb9886ed"
+        },
+        "okto-pulse://reference/tool-docs/code-traceability": {
+          "pinned_sha256": "ce56a1e1f4a6be31af375abc96d2b425391a1a169dca2a99f674edfcc4632535",
+          "candidate_sha256": "7a07e39e0727f19b8c868555743d11dfaacee7aed366600233df6eb6905718c0"
+        },
+        "okto-pulse://reference/tool-docs/quality": {
+          "pinned_sha256": "489cbfea40c2a98da55a0e4f3ae15f04250e27f46a2de79f48685d3dae2e3798",
+          "candidate_sha256": "44fc75d4d9fc1ac3659a20f3a73578a5750bb513c9eef12da56b38cab039950a"
+        },
+        "okto-pulse://reference/tools_catalog": {
+          "pinned_sha256": "d0863fd68bb975c6ff8cae3af2b8995e4b03dce0b4e32df45d249ce627409c98",
+          "candidate_sha256": "b807f4265250564e912ae8ec4f77a75c2f397b167e70ea59e04a83a58ad29247"
+        },
+        "okto-pulse://workflows/cards": {
+          "pinned_sha256": "4a5d963eb6169c5de68da38d68819e2c25e61ef9cd16084bd84d4e032181f704",
+          "candidate_sha256": "86fcc36bdaded5f8e20c5e03983e781c5f0821ab3446c3365e3e2b6d5a767656"
+        },
+        "okto-pulse://workflows/preflight": {
+          "pinned_sha256": "5089fc956d3d05d8391b58498349ee30ff4eaa7ee151bd375410a1fa7bb69ddb",
+          "candidate_sha256": "ee62b1368669aa9cc79b355e63c78cc51b9a6e7a72a6e9fdbb54e11d71f2de83"
+        },
+        "okto-pulse://workflows/refinements": {
+          "pinned_sha256": "ec48e9eb2cec660c3247324999620f83ab71da12c1e9a8103cc85f5f7cbaed24",
+          "candidate_sha256": "f3062862ede203e9a6aebb1eecae071e3acd7d2dc65d0076a4925af122cb6b2f"
+        }
+      },
+      "pinned_manifest_sha256": "3e6851cc8e2273865dbea79d1a75f65c11e9f22e6f69584f6847ff2505edbc0d",
+      "installed_manifest_sha256": "0d39f7c4b667b48b12333230143686b5fbfa58e2da89b441666e3bbcead00db5",
+      "baseline_git_blob": "38c67de0547c3a9b1bd3a2b8cd4d56de8f117a1c",
+      "candidate_git_blob": "fa341feaed084af50c499b1c1e644cdccdc2501c",
+      "passed_check_on_pinned_core": true,
+      "drift_detected_on_previous_wheel": true,
+      "passed_check_on_candidate_wheel": true
+    },
+    "tool": {
+      "entries": 13,
+      "changed_entry_digest_field": "implementation_sha256",
+      "entry_digests_updated": {
+        "okto_pulse_append_research_decision": {
+          "pinned_sha256": "fcf4521b4faf298918664bdebcc891497247bfde437f76f3aba61c27f955301b",
+          "candidate_sha256": "8c2ab706a93cc29ee191da032b995b2cc48a9daff151906ca7b340a76d496e83"
+        },
+        "okto_pulse_get_checklist_binding": {
+          "pinned_sha256": "54f7be97504e1c825550543b1cc8f2d0850966f9fc41debea1eb628595b9d435",
+          "candidate_sha256": "bf66c4cd66b2484386ea4b619395ded03dd273cae90a8a40cf06ec35dfaa553e"
+        },
+        "okto_pulse_get_checklist_receipt": {
+          "pinned_sha256": "4c49146ad4e4bce4f2676f60de3792f4661b90801f5d8ae491fc1fb9e6cbbf88",
+          "candidate_sha256": "43ae3bddf3f88bd1341671833df8466277940d524c3391a68550ba795c061bc1"
+        },
+        "okto_pulse_get_current_quality_assessment": {
+          "pinned_sha256": "53cbae1382ae2654d7cc3255e797a8d4f5b49467557737077bca50b0d5cb8e1a",
+          "candidate_sha256": "3806580ab4697aec2c82ba3cc83cf50ea2a11d7855bc927225bc5eefaacf421e"
+        },
+        "okto_pulse_get_quality_assessment_receipt": {
+          "pinned_sha256": "a172ca44c469d5f65ae9bdedd5ed7db519cfca6316301dc463b060f9a936e696",
+          "candidate_sha256": "6cda41834c7d2df890de890b14355de4c6ceb627ff0f08bd70dab143fdda4514"
+        },
+        "okto_pulse_get_requirement_lint_preflight": {
+          "pinned_sha256": "86e3555182cd238444eb2829ba0496da25f49f794f4c34658fc967af870a52ae",
+          "candidate_sha256": "e8581536ef60b061e4de3acf5e27e92230c6f64f893c300aee8ee7da917835f2"
+        },
+        "okto_pulse_list_quality_assessments": {
+          "pinned_sha256": "309104485d989e4fe17d04bb4f93aa26c938a639260b774556abe1315dd99c58",
+          "candidate_sha256": "778c35a74a8372a062bee80b8cb652ac18ec5cf88e4ace015c51e93256f00375"
+        },
+        "okto_pulse_list_quality_findings": {
+          "pinned_sha256": "2c76f3ba005608517598a4812bc5d18a266c25218c62ad674cd2e719ebd6427a",
+          "candidate_sha256": "246e3a18190ff670ee66e4b41af52f48c8926cc6c3a53ea865f7ad97c5736dba"
+        },
+        "okto_pulse_list_research_decisions": {
+          "pinned_sha256": "856ac47ce0741e1c1b532da75282ab2e9bc7dd73707d88c1da2c030a03471106",
+          "candidate_sha256": "7aa7869e7c095eb3a030876bbda0ccaf3101e002b3ea1f5b33d699d345277714"
+        },
+        "okto_pulse_record_ambiguity_assessment": {
+          "pinned_sha256": "806d40d2a573cd1ad452f7a8e2f30b4396bcc038404f7f6738b7f816ef2bceb3",
+          "candidate_sha256": "ea82c71f3e1410375fead5414bdde05748006a183753f42774ea4dd7ee993a9a"
+        },
+        "okto_pulse_record_requirement_lint": {
+          "pinned_sha256": "58ba15a8bb1d6f0ab6fc81c38c7a6c78488164f9ee1141c292ac193e529dc4c1",
+          "candidate_sha256": "47fddfdffd7d1c7775ea55b9aac36a4902d28c3692725ace51261946af6035fb"
+        },
+        "okto_pulse_start_checklist_execution": {
+          "pinned_sha256": "3e023ab7b237a1ce99e36a5dfcac39421b22002e23a57013cc5aa422e0607e76",
+          "candidate_sha256": "1707c3bb5a0f11e0b54179257f7112a2e5178e1f8c37b887173c2b4e1db25030"
+        },
+        "okto_pulse_submit_checklist_execution": {
+          "pinned_sha256": "2b4e94533fbafd4bbbc7353bc740ef70497d000e30cf90b4b9e4ce3455266b06",
+          "candidate_sha256": "b42055151747f87c49e4081e42c7b5beb6c7e1b449e01fa7224bb4c809fc1392"
+        }
+      },
+      "pinned_manifest_sha256": "96c838e5f34d58cfcd00f6ac244d40d95ee242844136d73a40884bba4e07ce75",
+      "installed_manifest_sha256": "bbe0127a8b74362b6e797a8ddaa321d47a9e80950d6ca26a313139f0c8c7549f",
+      "baseline_git_blob": "6ec736340aaa48ce811bcb0d02679e15ce329fc6",
+      "candidate_git_blob": "5b5ed8e5b459d50d55855b794fc06c22e943c3dd",
+      "passed_check_on_pinned_core": true,
+      "drift_detected_on_previous_wheel": true,
+      "passed_check_on_candidate_wheel": true
+    }
+  },
+  "source_suite": {
+    "passed": 48,
+    "junit_sha256": "e1bee10d354f91492472dd22fd19472776cc7e5e95fbe5479bf6b809e79f0cc7",
+    "cases_by_module": {
+      "test_bug_regression_locked_spec": 17,
+      "test_bug_workflow_remediation": 8,
+      "test_c9_quality_mcp_regression": 20,
+      "test_ska_tool_manifest": 3
+    }
+  },
+  "installed_suite": {
+    "passed": 48,
+    "junit_sha256": "d0ca40fbba1b8904d72369ec0bccdf110196d17cdb935ae7593a3294d8c8876f",
+    "cases_by_module": {
+      "test_bug_regression_locked_spec": 17,
+      "test_bug_workflow_remediation": 8,
+      "test_c9_quality_mcp_regression": 20,
+      "test_ska_tool_manifest": 3
+    }
+  },
+  "amendment_test": "The bound Test Card and scenario remain in the guidance. The installed REST test confirms coverage against the existing gate.",
+  "public_mcp_count": {
+    "tools": 19,
+    "resources": 8
+  },
+  "data_scope": "Disposable test stores."
+}

@@ -1,0 +1,138 @@
+{
+  "scope": "Installed keyboard navigation for Discovery Activity and Versions and current packaged frontend.",
+  "authority": [
+    "M01",
+    "K01",
+    "A62"
+  ],
+  "source_commit": "f8b40250f7fee1eb1d2113c6049e2dfd888e53f8",
+  "test_commit": "f8b40250f7fee1eb1d2113c6049e2dfd888e53f8",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "1743ea368fea87ce4592cf32ebf84ae403b06a3ca9f32726d44631c16367318e",
+    "wheel_sha256": "1d7d41180d83df6932d098fc90bf72b9e34d2aef6f50577e00bcbd3b5865fb78",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "non_frontend_members_byte_identical": 1408
+  },
+  "interaction": {
+    "viewports": [
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "sections": [
+      "Ideation Activity",
+      "Ideation Versions",
+      "Refinement Activity",
+      "Refinement Versions"
+    ],
+    "tested_keys": [
+      "Tab",
+      "Enter",
+      "Space",
+      "Escape"
+    ],
+    "visible_focus_and_expanded_state": true,
+    "history_diffs_and_saved_snapshot_content": true,
+    "focus_restored_to_the_detail_opener": true,
+    "readback_preserved_both_native_records": true,
+    "informational_activity_rows_remain_static": true
+  },
+  "tests": {
+    "vitest": {
+      "passed": 91,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/vitest-final.xml",
+        "sha256": "f1c51edf54305e3bc50a4d09ba01d2b561d888f40197a078a4435257cc0e85d0"
+      },
+      "files": 13
+    },
+    "chromium": {
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/browser-retest/browser.xml",
+        "sha256": "48de4359f6d141060e9572cb91ffeb9d351a49fa28d2aebd9fa309540438e7ee"
+      },
+      "script": {
+        "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/discovery-history.spec.cjs",
+        "sha256": "0c1998e8b05a53efc8e9e1abf111d3aed8ed4635fdef3692a02c012cf70abf60"
+      }
+    },
+    "initial_regressions": {
+      "count": 4,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/before.xml",
+        "sha256": "b0f9652a7c8d59455d4262a90a77dc2e661a55073bd4f372dfb10cd7c9ec55a4"
+      }
+    },
+    "initial_chromium_locator": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/browser-current/browser.xml",
+        "sha256": "0e563d5c8db6c3cc5b1f9f82c3c053b7b70ef413e3850c38c3329d2381d9ea9a"
+      },
+      "correction": "Evaluate the visible label relative to each button."
+    },
+    "initial_version_name_assertions": {
+      "count": 2,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/vitest.xml",
+        "sha256": "be774568992f7e52c4d39f318e18e4c8fcb2cf25f72c8785b35bcd16f54d662e"
+      },
+      "correction": "Select by the visible saved title and check the version text independently."
+    }
+  },
+  "mobile_screenshots": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/browser-retest/artifacts/discovery-history-installe-8a228--saved-versions-by-keyboard/ideation-history-mobile.png",
+      "sha256": "394e86246a83cb7a9ad5a772609aded72a1187f32c13f67277d526fb55d618f8"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/browser-retest/artifacts/discovery-history-installe-8a228--saved-versions-by-keyboard/ideation-snapshot-mobile.png",
+      "sha256": "f2052f17da95b393883076664d82f7c298471bdc34a194e78d33fe6471e1f636"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/browser-retest/artifacts/discovery-history-installe-8a228--saved-versions-by-keyboard/refinement-history-mobile.png",
+      "sha256": "ae5e64d4d6ada8f011eef692d5e858915c92693149f7b8caaa1a945309fa78d9"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/browser-retest/artifacts/discovery-history-installe-8a228--saved-versions-by-keyboard/refinement-snapshot-mobile.png",
+      "sha256": "c95719a7933491a2480b6a1845da5b16fcc218ae9a835590c76926aee668bced"
+    }
+  ],
+  "mobile_history_limit": "Some narrow activity headers still truncate their summaries. The expanded differences and snapshot content are visible.",
+  "frontend": {
+    "embedded_git_tree": "20cb99358815c771a8cb03425cffb3cfc7154eb2",
+    "source_paths": {
+      "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/ui-paths.json",
+      "sha256": "db0f263b23bb36f05ce383bef239c2aa1026cf33596aafa4b2d9109beb2f1fb7"
+    },
+    "keep_ui_declarations": 965,
+    "keep_ui_modules": 12,
+    "diagram_modules": 27,
+    "served_manifest_assets": 79,
+    "live": {
+      "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/live.json",
+      "sha256": "461783f5be91eafe4a903bdddfa3e9e4734d1b22efc4bf2c97c036001dcb28a8"
+    },
+    "browser_observation": {
+      "path": "D:/tmp/r5qa-5ff971bc/discovery-history-9d447af8/browser-retest/result.json",
+      "sha256": "b730a378c6311286fc610c9e9f4e39e25e8dffbef019e487f284d4703f601c65"
+    }
+  },
+  "mcp": {
+    "public_tools": 19,
+    "schemas": 38,
+    "public_resources": 8
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": "A62 remains partial and A92 remains pending."
+}

@@ -1,0 +1,1146 @@
+{
+  "scope": "Follow-ups on nonpassing frozen standard cases. Original JUnit outcomes are preserved in the standard report.",
+  "standard_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "case_count": 29,
+  "original_outcome_counts": {
+    "failure": 11,
+    "skipped": 17,
+    "error": 1
+  },
+  "cases": {
+    "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report": {
+      "original": {
+        "edition": "community",
+        "group": "001",
+        "node": "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/001.xml",
+          "sha256": "f759bace0644b0afb9c52d15626bde6faabbc61b759fa74894e1ef81eaa6a0a7"
+        }
+      },
+      "verification": {
+        "basis": "corrected_documentation_replay",
+        "executed_node": "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/boundary.xml",
+          "sha256": "9bce56876fa25b2251ba4228420a91e6cc426bb329bc1120eb99e99d15ce0ecb"
+        },
+        "reference": "inventory/r5-current-boundary-oracle-recheck.json",
+        "detail": "Replayed the executable import oracle after aligning the documentation count."
+      }
+    },
+    "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc18_types_docs_and_history": {
+      "original": {
+        "edition": "community",
+        "group": "004",
+        "node": "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc18_types_docs_and_history",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/004.xml",
+          "sha256": "ee8aeddff570001c8f21b2bc329fdf502ba3de48fe8893309dcc70a40d64e60e"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc18_types_docs_and_history",
+        "outcome": "passed",
+        "junit": {
+          "sha256": "4f09ebf6db5797c73006ca528ffb579eb86ceeb352d017aaf3c2a2ea185b2548",
+          "path": "D:/tmp/r5qa-5ff971bc/sc18-paired-core/sc18-relocated-core.xml"
+        },
+        "reference": "inventory/r5-release-opt-in-replay.json",
+        "detail": "Resolved the relocated Core source within the same frozen checkout."
+      }
+    },
+    "tests/test_community_local_secrets.py::test_existing_key_permissions_are_restricted": {
+      "original": {
+        "edition": "community",
+        "group": "005",
+        "node": "tests/test_community_local_secrets.py::test_existing_key_permissions_are_restricted",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/005.xml",
+          "sha256": "df56e2a932e357d0de96fb7d95663a702b99f4afa7cb4415b4cec8761d1fab1a"
+        }
+      },
+      "verification": {
+        "basis": "isolated_posix_replay",
+        "executed_node": "tests/test_community_local_secrets.py::test_existing_key_permissions_are_restricted",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/posix-key-permissions/isolated/junit.xml",
+          "sha256": "c3a02c4f9a18694e8c03080cfb4f887ef71cc39b9ede44168f9e780d53c127a5"
+        },
+        "reference": "inventory/r5-release-opt-in-replay.json",
+        "detail": "The real filesystem permission test ran on POSIX with unchanged test and module sources."
+      }
+    },
+    "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata": {
+      "original": {
+        "edition": "community",
+        "group": "009",
+        "node": "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/009.xml",
+          "sha256": "f4ae00dd0e2a1d424f565cf7b807181b20c341a597f561c57fca0f813e246698"
+        }
+      },
+      "verification": {
+        "basis": "offline_current_wheel_opt_in",
+        "executed_node": "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/standard-wheel-qualification/community-f14.xml",
+          "sha256": "923264ec76755feadfa7f0dbf48b0878612ede7ae7153ecace9f0e90469725d4"
+        },
+        "reference": "inventory/r5-distribution-file-qualification.json",
+        "detail": "Installed every locked dependency offline and loaded the Lite REST application.",
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/standard-wheel-qualification/terminal.json",
+          "sha256": "41657d05f7a7d3d6fdafec11a3b780679b39478a3d82e65c5aa13905381e2d98"
+        }
+      }
+    },
+    "upstream/core/tests/test_af41_mcp_runner_ownership.py::test_af41_core_dist_wheel_metadata_does_not_require_server_runtime": {
+      "original": {
+        "edition": "core",
+        "group": "002",
+        "node": "upstream/core/tests/test_af41_mcp_runner_ownership.py::test_af41_core_dist_wheel_metadata_does_not_require_server_runtime",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/002.xml",
+          "sha256": "3590798f68e0438f84711d459b6dfee2f7fb19b9c939b5885e49cb383da9c644"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_distribution_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/current-wheel-af41-unified.json",
+          "sha256": "a233afa50b6594808cf87013b81d700f553097d4793a90abffdc717fc6cd321a"
+        },
+        "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+        "reference": "inventory/r5-boundary-declaration-review.json",
+        "initial_audit": {
+          "report": {
+            "path": "D:/tmp/r5qa-5ff971bc/standard-wheel-qualification/af41.json",
+            "sha256": "f683a4eb0d2ece76ad1fb43d8e7dd3d94f74eb04e2807a9bc8765f218c0b9a42"
+          },
+          "diagnosis": "Explicit legacy overrides selected the split Core gate. Replay used unified distribution detection."
+        }
+      }
+    },
+    "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant": {
+      "original": {
+        "edition": "core",
+        "group": "017",
+        "node": "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant",
+        "outcome": "error",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/017.xml",
+          "sha256": "af9e3e80f080b6e64ed1841f3e943b9682b9153e828bf9c9d867634f098ff964"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/explicit-build-python/f14.xml",
+          "sha256": "b6daa0d0082952249b9d3fd0307e9c315ab7b1e2aa0ea63e2cf57866073498a3"
+        },
+        "reference": "inventory/r5-release-opt-in-replay.json",
+        "detail": "Specified the CPython 3.12.12 build interpreter and installed the wheel offline."
+      }
+    },
+    "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes": {
+      "original": {
+        "edition": "core",
+        "group": "017",
+        "node": "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/017.xml",
+          "sha256": "af9e3e80f080b6e64ed1841f3e943b9682b9153e828bf9c9d867634f098ff964"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/explicit-build-python/f14.xml",
+          "sha256": "b6daa0d0082952249b9d3fd0307e9c315ab7b1e2aa0ea63e2cf57866073498a3"
+        },
+        "reference": "inventory/r5-release-opt-in-replay.json",
+        "detail": "Specified the CPython 3.12.12 build interpreter and installed the wheel offline."
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "filesystem recovery-lock concurrency belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_manifest_file_is_human_readable_json": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_manifest_file_is_human_readable_json",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_write_lock_manifest_is_human_readable_json",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "local filesystem manifest format belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_cas_preserves_fresh_primary",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "filesystem stale-recovery CAS belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_lock_requires_manual_intervention",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "filesystem recovery-lock stale handling belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_serialises_recoverers": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_serialises_recoverers",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_recovery_lock_serializes_fresh_holder",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "filesystem recovery-lock serialization belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services": {
+      "original": {
+        "edition": "core",
+        "group": "036",
+        "node": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/036.xml",
+          "sha256": "b5f13a23a4ec5faa5d00372852fca0cb563394aa18a8f70f7a16ba1e9a01a46e"
+        }
+      },
+      "verification": {
+        "basis": "named_handler_contract_replay",
+        "executed_node": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/architecture-delegation-replay/core.xml",
+          "sha256": "3d0eab1518eec8531cb47bb1de18c2af90a6a5b8616c7ef06fb04a2007c3cc64"
+        },
+        "reference": "inventory/r5-architecture-delegation-replay.json",
+        "detail": "Named handler delegation replaces the stale module text match. Core and Community architecture tests passed."
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_combined_core_community_wheels_clean_install_offline": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_combined_core_community_wheels_clean_install_offline",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/current-offline-verification/result.json",
+          "sha256": "7ab50086f0e44f5053bc86beba51a167f6c580271c04684e23bf42a3ef0713ae"
+        },
+        "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Install the unified wheel and the lock-pinned runtime, including the ML dependencies, offline in a fresh environment.",
+        "validated_commands": [
+          "runtime-offline",
+          "pip-check",
+          "installed-probe",
+          "installed-smoke"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_artifact_installs_and_entrypoint_runs": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_artifact_installs_and_entrypoint_runs",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/current-offline-verification/result.json",
+          "sha256": "7ab50086f0e44f5053bc86beba51a167f6c580271c04684e23bf42a3ef0713ae"
+        },
+        "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Install the Lite wheel without resolving dependencies again and exercise the retained console entrypoint.",
+        "validated_commands": [
+          "lite-offline",
+          "console-help",
+          "installed-smoke"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/current-offline-verification/result.json",
+          "sha256": "7ab50086f0e44f5053bc86beba51a167f6c580271c04684e23bf42a3ef0713ae"
+        },
+        "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Verify the Lite console entrypoint, unified dependencies and retained Community adapter modules.",
+        "validated_commands": [
+          "lite-offline",
+          "installed-probe",
+          "console-help"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/current-offline-verification/result.json",
+          "sha256": "7ab50086f0e44f5053bc86beba51a167f6c580271c04684e23bf42a3ef0713ae"
+        },
+        "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Require a blocking diagnostic when a copy of the built Lite METADATA declares asyncpg.",
+        "validated_commands": [
+          "installed-probe"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_clean_venv_reinstall_imports_without_asyncpg": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_clean_venv_reinstall_imports_without_asyncpg",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/current-offline-verification/result.json",
+          "sha256": "7ab50086f0e44f5053bc86beba51a167f6c580271c04684e23bf42a3ef0713ae"
+        },
+        "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Import the packaged Core modules with the Lite runtime import fenced and asyncpg absent.",
+        "validated_commands": [
+          "venv",
+          "installed-probe"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_includes_cleanup_modules": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_includes_cleanup_modules",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/current-offline-verification/result.json",
+          "sha256": "7ab50086f0e44f5053bc86beba51a167f6c580271c04684e23bf42a3ef0713ae"
+        },
+        "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Verify the retained Core boundary and runtime-neutral modules in the unified wheel.",
+        "validated_commands": [
+          "lite-offline",
+          "installed-probe",
+          "installed-smoke"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_metadata_omits_removed_asyncpg": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_metadata_omits_removed_asyncpg",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/current-offline-verification/result.json",
+          "sha256": "7ab50086f0e44f5053bc86beba51a167f6c580271c04684e23bf42a3ef0713ae"
+        },
+        "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Read the built Lite METADATA and audit the single artifact for the removed dependency.",
+        "validated_commands": [
+          "installed-probe"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_offline_install_from_wheelhouse": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_offline_install_from_wheelhouse",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/current-offline-verification/result.json",
+          "sha256": "7ab50086f0e44f5053bc86beba51a167f6c580271c04684e23bf42a3ef0713ae"
+        },
+        "wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Install the runtime from the hash-pinned wheelhouse with the index and cache disabled, then start the unified wheel.",
+        "validated_commands": [
+          "locked-export",
+          "runtime-offline",
+          "lite-offline",
+          "pip-check",
+          "installed-smoke"
+        ]
+      }
+    },
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal": {
+      "original": {
+        "edition": "core",
+        "group": "043",
+        "node": "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/043.xml",
+          "sha256": "c834676788766534fb7fc61149671ac37436dcc6f1b075943ba491b6b32b0230"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay_with_declared_fixture",
+        "executed_node": "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/sc24-current-predecessor/sc24.xml",
+          "sha256": "16170706c294079867bca7a0e0aa2ef5f3ce4e894c54281c612b371e53d06405"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/sc24-current-predecessor/sc24.log",
+          "sha256": "37d1260256b326fa13f745b168ad37221f6ce0ed9ff2535b7b7af394de54b529"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/sc24-current-predecessor/terminal.json",
+          "sha256": "b46fb0474425454d3db4d4f659e3a09626122fa7b46dd4a1f1f2f0c27906e722"
+        },
+        "reference": "inventory/r5-readiness-scenario-verification.json",
+        "detail": "The frozen run omitted the companion Core package. The same SC24 case passed with both legacy v0.4.2 wheels and verified the upgraded copy stayed unchanged."
+      }
+    },
+    "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath": {
+      "original": {
+        "edition": "community",
+        "group": "017",
+        "node": "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/017.xml",
+          "sha256": "46610b8e1cec96280c06ca1283426fe2f26a07e5bde7c14545b18e7159fe74ee"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay_with_declared_fixture",
+        "executed_node": "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/grafx-source-lookup-replay/grafx-source-lookup.xml",
+          "sha256": "a8c5caf7efb25d5a38714cd46804e2faa0742d967bc4b148eb710ada0ad9e879"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/grafx-source-lookup-replay/grafx-source-lookup.log",
+          "sha256": "18f5fabeba7f4053d2e62b4ff9ec4ab94580eb81334a4e26c68ea9d8e602af0b"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/grafx-source-lookup-replay/terminal.json",
+          "sha256": "eb44829ed23b002c5a196784fa142a46b4c5f84b453d5eafdacad4da20556313"
+        },
+        "reference": "inventory/r5-graph-and-release-qualification.json",
+        "detail": "Set the existing Grafx source checkout input. The check-only driver passed from a separate working directory with PYTHONPATH scrubbed."
+      }
+    },
+    "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]": {
+      "original": {
+        "edition": "community",
+        "group": "018",
+        "node": "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/018.xml",
+          "sha256": "e71341893f26d239557f90dcd1fc18009803487b875c3bf2fbc3f4d4839fcef1"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/community-018-candidate-replay/case.xml",
+          "sha256": "6499ed2463e5092967721a1ca9680d6e415fcb65ceeba14b6ac3b4347e1dea81"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/community-018-candidate-replay/case.log",
+          "sha256": "6c444790687f5ff60ab3c153ca274b9f35a987c93f8097e7332346e91de27614"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/community-018-candidate-replay/observations.json",
+          "sha256": "b60fa69a86b00ddc88022b1ffc02c900869d198ca0d504289f0b91860bbd57e9"
+        },
+        "reference": "inventory/r5-card-children-native-parity-recheck.json",
+        "detail": "The originals record a materialization-health probe deadline and deferred graph connectivity validation. The isolated case used the same frozen checkout, wheel, marker expression and launcher environment."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc10_full_migration_ordering": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc10_full_migration_ordering",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc10_full_migration_ordering",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc12_admission_scale_diagnostics": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc12_admission_scale_diagnostics",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc12_admission_scale_diagnostics",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc13_event_and_targets": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc13_event_and_targets",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc13_event_and_targets",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc14_commit_without_kg": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc14_commit_without_kg",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc14_commit_without_kg",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc15_redelivery_and_late_event": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc15_redelivery_and_late_event",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc15_redelivery_and_late_event",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
+      }
+    }
+  },
+  "disk_full_replay_residuals": {
+    "edition": "community",
+    "group": "014",
+    "input": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/community/input.json",
+      "sha256": "ec0170b6b6d22ae52fcba0eb4b73ef47f6e6e753a5951a975c17a38bbffc1597"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/community/014-terminal.json",
+      "sha256": "5c26148644f40bde9dc6152256a7c8097395f62edd50819c42da12b0807b7ed1"
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/community/014.xml",
+      "sha256": "f3e467a315113db8d4f6cec5b7b0274848c197dd89a5293fcce37d07950ff064"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/community/014.log",
+      "sha256": "5e29db367678b96a6ef0a5e16ad61999acd67472e4d0217abc7ee2f4043d8d58"
+    },
+    "cases": {
+      "tests/test_health_route_observation.py::test_rest_route_metadata_cannot_block_the_event_loop": {
+        "outcome_in_group_replay": "failure",
+        "focused_outcome": "passed",
+        "focused_test_count": 5,
+        "candidate": "f4143a5a73045630bfa5191a7954d9472b6164d5",
+        "unchanged_source_paths": [
+          "tests/test_health_route_observation.py",
+          "src/pulse_lite/adapters/health_route_observation.py",
+          "src/pulse_lite/api/kg_health.py",
+          "src/core/services/kg_health_service.py"
+        ],
+        "elapsed_seconds": 33.17,
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/health-terminal.json",
+          "sha256": "048a0c4bf1902d7cd38d6360ab2ffd33865f22beb4ca32726fd388f047f11e22"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/health.xml",
+          "sha256": "6b8c09c42cfaf954c418a6918f3f6433ee1f726df37348cd55e46f76fc81a32d"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/health.log",
+          "sha256": "c8f22a2278d46871a5f2e4133e593dc1ef8ac8adea6604ff262e92fa1f9e2c3a"
+        },
+        "detail": "The shard exceeded the unchanged 0.7 second assertion. All five route-observation tests passed in the focused run."
+      },
+      "tests/test_joint_recovery_native_history.py::test_rollback_preserves_native_commit_history_and_original_cursors": {
+        "outcome_in_group_replay": "failure",
+        "focused_outcome": "passed",
+        "focused_test_count": 1,
+        "candidate": "f4143a5a73045630bfa5191a7954d9472b6164d5",
+        "unchanged_source_paths": [
+          "tests/test_joint_recovery_native_history.py",
+          "src/pulse_lite/adapters/joint_recovery_snapshot.py",
+          "src/pulse_lite/adapters/relational_recovery_snapshot.py"
+        ],
+        "elapsed_seconds": 138.94,
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/recovery-terminal.json",
+          "sha256": "b242e86950047d07f8ecc992b4ddc38c1c82def42b19fcfcad080e115a6e892f"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/recovery.xml",
+          "sha256": "c2053b5a25384851baf952fdbd74a731105a8509d58e6dfc765128bfb0f1f3a2"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/recovery.log",
+          "sha256": "79406481d18a100aba4308546638298e5114aab3cc71e2c94563e5359f86421b"
+        },
+        "detail": "The shard hit relational_snapshot_timeout. The focused run restored the original commit list and historical cursor with the same 120 second restore budget."
+      }
+    }
+  },
+  "core_disk_full_replay_residuals": {
+    "edition": "core",
+    "group": "028",
+    "input": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/core/input.json",
+      "sha256": "bbdc595ea4e91dba319374d3015bd8cd93f9a3b2b25d0b165bb6d0b75a33322a"
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/core/028.xml",
+      "sha256": "07c2c4890e06af5672adcc902fb721ee0f0dfcf68b4b5a1bd7c05dbf50baf745"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/core/028.log",
+      "sha256": "ed4985924d4d71c40d2294776da2ee0dd23ae46728308735d526a17a8e33343a"
+    },
+    "cases": {
+      "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears": {
+        "group_replay": "failure",
+        "focused_before": "failure",
+        "focused_after": "passed"
+      },
+      "upstream/core/tests/test_kg_r1_imp2.py::test_mismatch_does_not_override_canonical_debt": {
+        "group_replay": "failure",
+        "focused_before": "failure",
+        "focused_after": "passed"
+      }
+    },
+    "focused_original": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 82.0,
+      "exit_code": 1,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-terminal.json",
+        "sha256": "3dfde26e2dfed62a6574b91c00451ec9398c365cb8fbfdb1fc01485405ccfbc7"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health.xml",
+        "sha256": "241d71a30a26ab9c847f5dd204628e243c9b7bc984fad393d5754c3d879c3fda"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health.log",
+        "sha256": "caf42a9ebff22958567ac62b956d65821cd0be5b1444069c7f13ae7dacab0105"
+      }
+    },
+    "diagnostic": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 90.86,
+      "exit_code": 1,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-diagnostic-terminal.json",
+        "sha256": "a5765e71ee22c6ab278baec0da1470c822b77e2918db147cd2c47fc95dfc6f71"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-diagnostic.xml",
+        "sha256": "16b06419653676f8a5bdfc710ea4e3a77a3a082db694c95241892c546a76f84e"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-diagnostic.log",
+        "sha256": "2bfb38cd6b80b2acc2e78de911f9903ac00e937580f050fb479c9a6a2aba118e"
+      }
+    },
+    "availability_only_experiment": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 102.77,
+      "exit_code": 1,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-retry-experiment-terminal.json",
+        "sha256": "bd0339989fb369f153a3d2c6f613c69a8a9869713d99709905f96f1538347cdc"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-retry-experiment.xml",
+        "sha256": "e0d68248e94d75c39d2fae1457a8e3c4f209449e72efe4ee90b627ba5a7e8cfa"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-retry-experiment.log",
+        "sha256": "6721086ff160037008491525df45411bf4a5b0c2db50b3d803a5087e62072c2d"
+      }
+    },
+    "availability_and_freshness_experiment": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 96.09,
+      "exit_code": 0,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-fresh-experiment-terminal.json",
+        "sha256": "f6fc892fc1c74522daa66a5040e0f9a3fd5839f533565355bf8d5bd2ac69a3b6"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-fresh-experiment.xml",
+        "sha256": "c559a230b18be06f9559f52a5320460cb131d4b799a4c098512f631376e9fd65"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-fresh-experiment.log",
+        "sha256": "75310ab3d283280859ca75c63d6f6b86e6ae3e232331100c1a9dc020a83ca2d9"
+      }
+    },
+    "retained_test_module": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 188.44,
+      "exit_code": 0,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-verified-terminal.json",
+        "sha256": "1f5f0d8541fcdf662f6ff4ea740aab7e8390f2eab9ed49fdfd08d17c4793d8af"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-verified.xml",
+        "sha256": "f3bac48440dee3c42db872381127f4d573712e29f94b599e50926c337bbd86f2"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-verified.log",
+        "sha256": "189e2a3a660c4dc55715b2678fc20a1437caed2343cf0cc29539baeb7af28512"
+      },
+      "source": {
+        "path": "upstream/core/tests/test_kg_r1_imp2.py",
+        "sha256": "bd4da741f0f4ad6c9cc42b7e2d6252861c45ffed8054d8b924d26e558c24c76a"
+      },
+      "passed": 7
+    },
+    "detail": "The bounded native probe can leave Health unevaluated or returning a cached observation after reconciliation. The retained tests await a completed, evaluated observation and retain the original mismatch, reconciliation and precedence assertions. The runtime deadline and implementation are unchanged."
+  },
+  "prior_unified_artifact_verifications": {
+    "upstream/core/tests/test_af41_mcp_runner_ownership.py::test_af41_core_dist_wheel_metadata_does_not_require_server_runtime": {
+      "basis": "authorized_unified_distribution_replacement",
+      "outcome": "passed",
+      "authority": "M01/R07",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-wheel-qualification/af41-current.json",
+        "sha256": "19388d106bd324164d0098a68353a3318fc4cddc89802ccf055280ed10ea9a0a"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "reference": "inventory/r5-boundary-declaration-review.json",
+      "initial_audit": {
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/standard-wheel-qualification/af41.json",
+          "sha256": "f683a4eb0d2ece76ad1fb43d8e7dd3d94f74eb04e2807a9bc8765f218c0b9a42"
+        },
+        "diagnosis": "Explicit legacy overrides selected the split Core gate. Replay used unified distribution detection."
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_combined_core_community_wheels_clean_install_offline": {
+      "basis": "authorized_unified_offline_replacement",
+      "outcome": "passed",
+      "authority": "M01/R07",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+        "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "reference": "inventory/r5-unified-offline-install-verification.json",
+      "detail": "Install the unified wheel and the lock-pinned runtime, including the ML dependencies, offline in a fresh environment.",
+      "validated_commands": [
+        "runtime-offline",
+        "pip-check",
+        "installed-probe",
+        "installed-smoke"
+      ]
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_artifact_installs_and_entrypoint_runs": {
+      "basis": "authorized_unified_offline_replacement",
+      "outcome": "passed",
+      "authority": "M01/R07",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+        "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "reference": "inventory/r5-unified-offline-install-verification.json",
+      "detail": "Install the Lite wheel without resolving dependencies again and exercise the retained console entrypoint.",
+      "validated_commands": [
+        "lite-offline",
+        "console-help",
+        "installed-smoke"
+      ]
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content": {
+      "basis": "authorized_unified_offline_replacement",
+      "outcome": "passed",
+      "authority": "M01/R07",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+        "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "reference": "inventory/r5-unified-offline-install-verification.json",
+      "detail": "Verify the Lite console entrypoint, unified dependencies and retained Community adapter modules.",
+      "validated_commands": [
+        "lite-offline",
+        "installed-probe",
+        "console-help"
+      ]
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg": {
+      "basis": "authorized_unified_offline_replacement",
+      "outcome": "passed",
+      "authority": "M01/R07",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+        "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "reference": "inventory/r5-unified-offline-install-verification.json",
+      "detail": "Require a blocking diagnostic when a copy of the built Lite METADATA declares asyncpg.",
+      "validated_commands": [
+        "installed-probe"
+      ]
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_clean_venv_reinstall_imports_without_asyncpg": {
+      "basis": "authorized_unified_offline_replacement",
+      "outcome": "passed",
+      "authority": "M01/R07",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+        "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "reference": "inventory/r5-unified-offline-install-verification.json",
+      "detail": "Import the packaged Core modules with the Lite runtime import fenced and asyncpg absent.",
+      "validated_commands": [
+        "venv",
+        "installed-probe"
+      ]
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_includes_cleanup_modules": {
+      "basis": "authorized_unified_offline_replacement",
+      "outcome": "passed",
+      "authority": "M01/R07",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+        "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "reference": "inventory/r5-unified-offline-install-verification.json",
+      "detail": "Verify the retained Core boundary and runtime-neutral modules in the unified wheel.",
+      "validated_commands": [
+        "lite-offline",
+        "installed-probe",
+        "installed-smoke"
+      ]
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_metadata_omits_removed_asyncpg": {
+      "basis": "authorized_unified_offline_replacement",
+      "outcome": "passed",
+      "authority": "M01/R07",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+        "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "reference": "inventory/r5-unified-offline-install-verification.json",
+      "detail": "Read the built Lite METADATA and audit the single artifact for the removed dependency.",
+      "validated_commands": [
+        "installed-probe"
+      ]
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_offline_install_from_wheelhouse": {
+      "basis": "authorized_unified_offline_replacement",
+      "outcome": "passed",
+      "authority": "M01/R07",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+        "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "reference": "inventory/r5-unified-offline-install-verification.json",
+      "detail": "Install the runtime from the hash-pinned wheelhouse with the index and cache disabled, then start the unified wheel.",
+      "validated_commands": [
+        "locked-export",
+        "runtime-offline",
+        "lite-offline",
+        "pip-check",
+        "installed-smoke"
+      ]
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "scope": "Native Delivery canvas through the Community frontend served by Vite and the installed Lite wheel's HTTP backend. The Playwright client submits the native Card endpoint and the browser verifies its history. The separate end-to-end test of the fully packaged UI has its own qualification.",
+  "baseline": {
+    "core_v0.4.3": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_v0.4.3": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "original_test_locator": "refs/tags/upstream/community/v0.4.3:frontend/tests/canvas/delivery-evidence.spec.ts:60:  await page.getByTestId('dod-record-button').click();",
+    "matches_in_pinned_product_frontend": 0
+  },
+  "test_commit": "f712f29a7581fdf2388aaafe355fd490046de16b",
+  "current_source_regression": {
+    "commit": "8a89ca6522c2aa3efda65c05f278faa2e3b5970d",
+    "frontend_tree": "893b45e9648a17105d2dc6b4476e3e2c59ba7315",
+    "package_lock_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "scope": "All five existing Canvas Playwright files on the current Lite source. Seven cases ran with standalone Vite fixtures. The two native Delivery cases skipped there passed separately through the existing Python integration with a disposable SQLite database and a loopback REST listener.",
+    "artifact_directory": "D:/tmp/r5qa-5ff971bc/pinned-browser-canvas-audit",
+    "artifacts": {
+      "lite-junit.xml": "71d4fdbf076377ffa703d7236004b7982587d7c6701fb6694b3864154b70f8db",
+      "lite.log": "61fcd37eb1bc6ef1440fee407abcdd7529476b0f17bc12741002c4e8cc08d59d",
+      "native-junit.xml": "4f68842600cbe0ab5bb9d03ca1d0127bb53678ab66a4ec2d7affd6627ffefb4f",
+      "native.log": "94d4c8260a6795163e2b967044792da1e4f24e49b98bca9126fbd7a9db9a43f9",
+      "native-temp/test_inherited_br_promoted_ir_0/browser.xml": "ee82066dca4ae69b6a77d7e3865a941ab2ac4e07838245179aaa9a8449812e0e",
+      "native-temp/test_inherited_br_promoted_ir_0/browser-write.json": "21783f6f4e438222b301bfb8629ecf546f55c2eb2c2a3cca3f44eaa353b96389"
+    },
+    "playwright_cases": {
+      "architecture-margins.spec.ts": 3,
+      "cognitive-center.spec.ts": 2,
+      "delivery-evidence.spec.ts": 2,
+      "evidence-matrix.spec.ts": 1,
+      "lineage-routing.spec.ts": 1
+    },
+    "native_pytest_cases": 1
+  },
+  "runtime_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "runtime_changed_source_paths": [],
+  "storage": "Disposable SQLite fixture initialized for the tests. Original stores were untouched.",
+  "wheel_provenance": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "0c198485f0fea868c9eb123f0fd5b0932f271a420f579dbc398e0996298fbe13",
+    "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
+    "installed_member_count": 1484
+  },
+  "native_browser_pytest": {
+    "passed": 1,
+    "junit_sha256": "385716f91eb1c149cb9b2284c9966da38bbcd84bf77ec4f4427142cc2be38f5e"
+  },
+  "native_playwright": {
+    "passed": 2,
+    "junit_sha256": "5c67a086774fd912fcadeb03face260a6e76cdf857dd0a40632bfc2e6cd1846c",
+    "spec": "frontend/tests/canvas/delivery-evidence.spec.ts",
+    "cases": [
+      "native partial proof stays blocked in the read-only Spec rollup",
+      "records authentic proof through the Card endpoint and reads it in the native interface"
+    ]
+  },
+  "supporting_pytest": {
+    "passed": 37,
+    "junit_sha256": "7e3256a0cdf829db0a490a51e2ac58a6487bf3685d1081f6cc06cbc02d0b6a20",
+    "files": [
+      "tests/test_lite_delivery_transport.py",
+      "tests/test_delivery_readiness_surfaces.py",
+      "tests/test_requirement_verification_read.py"
+    ]
+  },
+  "native_projection_and_history": {
+    "before": {
+      "projection_version": 1,
+      "generation_id": "87ffb99904c9451a9dde49a7b0ebb9fe",
+      "snapshot_id": "2bc9debf0a2464eded207337ef457e8c7ffb7af01079d043c5959ed67c02bb32",
+      "source_revision": 26,
+      "target_revision": 26,
+      "evaluated_at": "2026-11-24T08:25:37.933769+00:00",
+      "evaluator_version": "delivery-readiness-evaluator/v13",
+      "freshness": "current",
+      "error_code": null
+    },
+    "after": {
+      "projection_version": 1,
+      "generation_id": "72c70e9357a643c9b89ff369013e6619",
+      "snapshot_id": "7e27b746ed7983be50f67b6c9b15738a822bd6d47eb031a4163d5494d2b64407",
+      "source_revision": 27,
+      "target_revision": 27,
+      "evaluated_at": "2026-11-24T08:26:05.009957+00:00",
+      "evaluator_version": "delivery-readiness-evaluator/v13",
+      "freshness": "current",
+      "error_code": null
+    },
+    "spec_metrics": {
+      "implementation": {
+        "applicable": 7,
+        "counts_by_state": {
+          "conflict": 0,
+          "failed": 0,
+          "missing": 4,
+          "not_applicable": 0,
+          "partial": 0,
+          "satisfied": 3,
+          "stale": 0,
+          "unknown": 0,
+          "waived": 0
+        },
+        "known_counts": null,
+        "not_applicable": 0,
+        "percent": 42,
+        "reason_codes": [
+          "implementation_missing"
+        ],
+        "satisfied": 3,
+        "status": "known",
+        "total": 7,
+        "unit": "obligation",
+        "unknown": 0,
+        "unresolved": 4,
+        "waived": 0
+      },
+      "verification": {
+        "applicable": 7,
+        "counts_by_state": {
+          "conflict": 0,
+          "failed": 0,
+          "missing": 4,
+          "not_applicable": 0,
+          "partial": 0,
+          "satisfied": 3,
+          "stale": 0,
+          "unknown": 0,
+          "waived": 0
+        },
+        "known_counts": null,
+        "not_applicable": 0,
+        "percent": 42,
+        "reason_codes": [
+          "verification_dependency_pending"
+        ],
+        "satisfied": 3,
+        "status": "known",
+        "total": 7,
+        "unit": "obligation",
+        "unknown": 0,
+        "unresolved": 4,
+        "waived": 0
+      }
+    },
+    "delivery_gate": "blocked",
+    "records": 4,
+    "association": {
+      "actor_id": "author",
+      "actor_kind": "human",
+      "card_id": "test-card"
+    },
+    "replayed": true,
+    "rest_and_native_mcp_agreed": true,
+    "appended_records": 1
+  },
+  "screenshots": [
+    {
+      "path": "output/playwright/r5-native-delivery-canvas/native-delivery.png",
+      "sha256": "f56a506797a0fe5bc07b0a642a10e26d2802ca74c47a90a9a41cc93fbec39134",
+      "width": 1440,
+      "height": 2440
+    },
+    {
+      "path": "output/playwright/r5-native-delivery-canvas/native-card-association.png",
+      "sha256": "381a856f99aee2e066b04a0a3e4221c66fb6f9096f94c3d24f25059c4339424b",
+      "width": 1440,
+      "height": 1194
+    }
+  ]
+}

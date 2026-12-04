@@ -1,0 +1,155 @@
+{
+  "scope": "Shared native Board, Card and Spec projections and context, public symbol authorities, and installed F16. The aggregate R5 qualification remains open.",
+  "parent_commit": "d47f329b4da304fe5a76c9e4b8799e5316d3d1e9",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "previous_installed_check": "inventory/r5-installed-f16-boundary.json",
+  "implementation": {
+    "relocated_definition_comparison": {
+      "entity_context": {
+        "definitions": 26,
+        "structurally_unchanged": 21,
+        "explicit_uow_factory_changes": [
+          "_entity_context_uow",
+          "read_native_card_context",
+          "read_native_ideation_context",
+          "read_native_refinement_context",
+          "read_native_spec_context"
+        ]
+      },
+      "entity_projection": {
+        "definitions": 15,
+        "structurally_unchanged": 15,
+        "explicit_uow_factory_changes": []
+      }
+    },
+    "native_resource_and_tool_manifests": "both current in the release installation",
+    "focused_wheel_distribution": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "5669cbba4746030eab79276c935cd48b4439241a6d0de7b15879ee30c8823d2c",
+      "wheel_sha256": "bef3d2d57295cde8a178ebff3526c7298f4424fc6a3ad4880700b0ce347f1845",
+      "installed_member_count": 1486,
+      "added_members": [
+        "core/mcp/entity_context.py",
+        "core/mcp/entity_projection.py"
+      ],
+      "removed_members": [],
+      "changed_members": [
+        "core/application/boundary/public_contract_manifest.py",
+        "core/application/use_cases/spec_dependencies.py",
+        "core/mcp/server.py",
+        "okto_pulse_lite-0.4.3.dist-info/RECORD",
+        "pulse_lite/adapters/adapter_provenance.py",
+        "pulse_lite/inbound/lite_mcp_list.py",
+        "pulse_lite/inbound/lite_mcp_planning_context.py",
+        "pulse_lite/inbound/lite_mcp_read.py",
+        "pulse_lite/inbound/lite_mcp_relation.py"
+      ]
+    },
+    "release_metadata_changes_relative_to_focused_wheel": [
+      "METADATA",
+      "RECORD"
+    ]
+  },
+  "release_wheel_sha256": "f946942625f6f8322abdba41b3f64197d5bf902af14989ac75068bd341a1ecde",
+  "installed_f16": {
+    "ok": true,
+    "report_sha256": "627cd25b5f7339633c1e0e040b5cb276e1565f0e95556f49ad44b6ca7a042ee8",
+    "ownership_rows": 9856,
+    "findings": [],
+    "documentation_findings": [],
+    "budget_current_and_limit": {
+      "import_boundary_baseline": [
+        0,
+        0
+      ],
+      "singleton_baseline": [
+        0,
+        0
+      ],
+      "dependency_temporary_exceptions": [
+        0,
+        0
+      ],
+      "graph_runtime_compatibility": [
+        0,
+        0
+      ],
+      "rebuild_artifact_compatibility": [
+        0,
+        0
+      ],
+      "community_private_reach_ins": [
+        0,
+        0
+      ],
+      "community_adapter_bridges": [
+        0,
+        0
+      ],
+      "af35_relational_residue": [
+        0,
+        0
+      ]
+    },
+    "checks": {
+      "af35_s5_ok": true,
+      "community_to_core_import_rows": 1609,
+      "conformance_matrix_ok": true,
+      "core_import_rows": 8217,
+      "dependency_rows": 30,
+      "distribution_report_ok": true,
+      "rebuild_storage_violation_count": 0,
+      "singleton_gate_scanned_file_count": 900,
+      "singleton_gate_status": "passed"
+    }
+  },
+  "installed_contract_comparison": {
+    "reference_wheel_sha256": "8d642c1e8a5ac1e891666de61313effdb82f7fba549b2154d09d77b49193877b",
+    "native_tools": 290,
+    "lite_tools": 19,
+    "lite_resources": 8,
+    "openapi_operations": 463,
+    "sha256": {
+      "lite": "ef8194ab7597dd26f20a59913bfe6a19259b2e25c1f4a405576c9b9120ff7216",
+      "native_tools": "07731c9bd585b0ae80d11b79af4037f9f5b6fd57c8a664b55c735d138cd2b636",
+      "rest": "2cedac696f5dd69d9c30980aa83e1c84beb4aa5b64f950f73b0b066fa994d58e"
+    },
+    "exact_match": true
+  },
+  "focused_tests": {
+    "core_source": {
+      "passed": 172,
+      "junit_sha256": "e426c4ebd8ddbd3f33063bef7893bf6eb1cc4a7a14f4d9a78add95d8174a14fe"
+    },
+    "lite_source": {
+      "passed": 26,
+      "junit_sha256": "353b9e6d4b7c88f7b5e0e02ac8923bfd1fe332106de7a861a7dc5776c94074a7"
+    },
+    "installed_core": {
+      "passed": 172,
+      "junit_sha256": "f465fdafd3e3668b7c575340dea3170384c766579127c74bd4264302f9761e78"
+    },
+    "installed_lite": {
+      "passed": 26,
+      "junit_sha256": "c61e2684e350d28d1e6b7799d7373ccd1a7db86d01fca41bad22b0b4fd4693b0"
+    },
+    "installed_core_fixture": "The documentation lookup points to the installed core package. Test helpers use the checkout fixtures."
+  },
+  "focused_wheel_smoke": {
+    "report_sha256": "151d5552261762e75cb3786ab343d3fa978b852c7ac23aeb5dc31a8895a4c29e",
+    "disposable_runtime": true,
+    "public_mcp_tools": 19,
+    "public_mcp_resources": 8,
+    "restart": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "selectors": [
+    "tests/test_delivery_progress_read.py",
+    "tests/test_delivery_readiness_error_routes.py",
+    "tests/test_delivery_readiness_surfaces.py",
+    "tests/test_delivery_report.py",
+    "tests/test_delivery_resume_limits.py",
+    "tests/test_delivery_resume_related_tests.py",
+    "tests/test_lite_delivery_transport.py"
+  ],
+  "test_blobs": {
+    "tests/test_delivery_progress_read.py": "3e34635383cf83d2451f70d620e5296da8145960",
+    "tests/test_delivery_readiness_error_routes.py": "fa7407937598e42f560682ce3b78904b912e3769",
+    "tests/test_delivery_readiness_surfaces.py": "7accde25615665240b4815744101cad34c66ff22",
+    "tests/test_delivery_report.py": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+    "tests/test_delivery_resume_limits.py": "7a33e637d15014e7b819c64f2274a35481166806",
+    "tests/test_delivery_resume_related_tests.py": "0bc71d3df5215df0ce130f63a0287364a9cea2ff",
+    "tests/test_lite_delivery_transport.py": "3487758107773071952b3de68e23ac0c46924cbd"
+  },
+  "marker_expression": "not e2e and not stress",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]"
+}

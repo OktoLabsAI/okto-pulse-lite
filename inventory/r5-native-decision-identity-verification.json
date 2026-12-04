@@ -1,0 +1,207 @@
+{
+  "authority": [
+    "M11",
+    "M02",
+    "K15",
+    "K17",
+    "R08",
+    "A1-04"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "previous_wheel": {
+    "source_commit": "d7267e8ca5b6078e53a1126c199d57ceadbc8a00",
+    "sha256": "6e9289ea6de0643f421b1926675767cba73e830dcd4a2f9c0d80c65fbd1142c7"
+  },
+  "corrected_wheel": {
+    "source_commit": "ee0c7774c065659d5976712d139b74289ddf3821",
+    "sha256": "d4fe052664479ada1fabf61d4a962fa8203e2d7203d975d9f28bb3913653672c"
+  },
+  "scope": "Isolated wheel interpreters for deterministic projection, and disposable SQLite for scoped native ledger tests.",
+  "whole_projection_hashes_identical": {
+    "forward_history": {
+      "projection_sha256": "4961dee3025487e54e7ee845e2ad5f246e0feae15595383d9b25dbe41a2bd173",
+      "decision_refs": [
+        "spec:spec:decision:current",
+        "spec:spec:decision:earlier_choice"
+      ],
+      "supersedes": [
+        [
+          "spec:spec:decision:current",
+          "spec:spec:decision:earlier_choice"
+        ]
+      ],
+      "findings": []
+    },
+    "reordered_history": {
+      "projection_sha256": "8d027ca90da3ccaf5a6d4e6a373bc8949f11ec6c68da09b9c1f66fa3f9be2316",
+      "decision_refs": [
+        "spec:spec:decision:current",
+        "spec:spec:decision:earlier_choice"
+      ],
+      "supersedes": [
+        [
+          "spec:spec:decision:current",
+          "spec:spec:decision:earlier_choice"
+        ]
+      ],
+      "findings": []
+    },
+    "missing_predecessor": {
+      "projection_sha256": "fa45e3369148304d47cc13855069c352ad755df031d798b336cebac19c4dded2",
+      "decision_refs": [
+        "spec:spec:decision:current"
+      ],
+      "supersedes": [],
+      "findings": [
+        "decision_predecessor_missing"
+      ]
+    },
+    "withdrawn_link": {
+      "projection_sha256": "3f8a167ca073e03c24f5d12b4f6e472b6201b9790a35317c8799dc1afcd41ea0",
+      "decision_refs": [
+        "spec:spec:decision:current",
+        "spec:spec:decision:earlier_choice"
+      ],
+      "supersedes": [],
+      "findings": []
+    }
+  },
+  "invalid_inputs_previous": {
+    "missing": {
+      "type": "KeyError",
+      "message": "'id'"
+    },
+    "decision_alias": {
+      "type": "KeyError",
+      "message": "'id'"
+    },
+    "scenario_alias": {
+      "type": "KeyError",
+      "message": "'id'"
+    },
+    "contract_alias": {
+      "type": "KeyError",
+      "message": "'id'"
+    },
+    "rule_alias": {
+      "type": "KeyError",
+      "message": "'id'"
+    },
+    "unhashable_list": {
+      "type": "TypeError",
+      "message": "unhashable type: 'list'"
+    },
+    "unhashable_object": {
+      "type": "TypeError",
+      "message": "unhashable type: 'dict'"
+    },
+    "null": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "blank": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "number": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "boolean": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    }
+  },
+  "invalid_inputs_corrected": {
+    "missing": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "decision_alias": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "scenario_alias": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "contract_alias": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "rule_alias": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "unhashable_list": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "unhashable_object": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "null": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "blank": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "number": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    },
+    "boolean": {
+      "type": "ValueError",
+      "message": "spec_child_identity_required"
+    }
+  },
+  "focused_retests": {
+    "core": {
+      "passed": 163,
+      "junit_sha256": "ef331e62392df721db085bc3d484156fc6397154ea2e665532a94f3d69efba31",
+      "targets": [
+        "upstream.core.tests.test_decision_impact",
+        "upstream.core.tests.test_explicit_decision_projection",
+        "upstream.core.tests.test_kg_decision_declared_relationships",
+        "upstream.core.tests.test_kg_deterministic_worker",
+        "upstream.core.tests.test_kg_native_child_identity"
+      ]
+    },
+    "community": {
+      "passed": 12,
+      "junit_sha256": "e793cd9eb01fc8d636878885b1e3e0109a13326161e9e43538f554753e61815f",
+      "targets": [
+        "tests.test_code_traceability_kg_rebuild_e2e",
+        "tests.test_grafx_explicit_decision_compensation",
+        "tests.test_lite_mcp_spec_children",
+        "tests.test_native_explicit_decision_supersedence"
+      ]
+    }
+  },
+  "research_decision_list": {
+    "native_tool": "okto_pulse_list_research_decisions",
+    "rest_route": "api_routes:community:GET:/api/v1/refinements/{refinement_id}/research-decisions",
+    "parity": "Three persisted entries matched exactly across two native MCP cursor pages and one REST offset page with exact totals. The ledger and status filters also matched.",
+    "contract_tests": {
+      "passed": 30,
+      "junit_sha256": "a2ac740cc7c97101ed2d5c6dacd6ddddd34d25e5929080db88c2d805b08d5ea8",
+      "targets": [
+        "tests.test_research_decision_ledger_route",
+        "tests.test_sqlalchemy_research_decision_ledger"
+      ]
+    },
+    "verified_route_in_wheel": true,
+    "verified_rest_destinations": 95
+  },
+  "registry": {
+    "rest_routes": 457,
+    "native_tools": 290,
+    "public_tools": 19,
+    "unchanged_openapi_sha256": "3d043178e12c944f246271f036332adb81caa84992cdfd96014b07ed5cac690e",
+    "mcp_report_sha256": "78b274897bc7b2eb456c332fbe0d52ebdbed87984a6a475f9dc0351d45f047ce",
+    "rest_report_sha256": "8b52c4696515fcb2dfe35daf5b46df5482ca4fe7eea896a3c052cf9432adaa29"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "scope": "SQLite schema and verified copy upgrades using disposable test artifacts.",
+  "databases": {
+    "baseline": {
+      "version": 408,
+      "schema_sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+      "database_sha256": "03000daccfdbe3cabca83ef5407d4e5f52aeda1470f34aff21dfe730c572a070"
+    },
+    "installed": {
+      "version": 411,
+      "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+      "database_sha256": "b9e6435a2f94c2d94b93ef684be8433795e4d629f6609d1005461ce11df0328e"
+    },
+    "restored": {
+      "version": 411,
+      "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+      "database_sha256": "383a4a2b939686e53259d50bfd3b34d96a70845ac3e27c151cb82f60a7fb5117"
+    }
+  },
+  "baseline_objects_preserved": 1043,
+  "installed_objects": 1058,
+  "removed_or_changed_baseline_objects": 0,
+  "baseline_startup_refusal": {
+    "exit_code": 2,
+    "reason": "STORE_INCOMPATIBLE",
+    "database_sha256_before_and_after": "03000daccfdbe3cabca83ef5407d4e5f52aeda1470f34aff21dfe730c572a070",
+    "home_paths_before_and_after": [
+      "data",
+      "data/pulse.db"
+    ]
+  },
+  "steps": [
+    {
+      "source_version": 408,
+      "target_version": 409,
+      "authority": [
+        "M01",
+        "M05",
+        "M12",
+        "R03",
+        "A1-05"
+      ],
+      "target_schema_sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+      "unchanged_schema_objects": 1043,
+      "preserved_tables": 168,
+      "preserved_tables_sha256": "6744b421e2fe174a704a6e0386d449cb0b0aa9858e5a9b9d12dcc6da2cfa5c39",
+      "source_database_unchanged": true,
+      "added_objects": [
+        {
+          "kind": "index",
+          "name": "ix_lite_progress_board",
+          "table": "lite_progress_results"
+        },
+        {
+          "kind": "index",
+          "name": "ix_lite_progress_card",
+          "table": "lite_progress_results"
+        },
+        {
+          "kind": "table",
+          "name": "lite_mutation_receipts",
+          "table": "lite_mutation_receipts"
+        },
+        {
+          "kind": "table",
+          "name": "lite_progress_results",
+          "table": "lite_progress_results"
+        },
+        {
+          "kind": "trigger",
+          "name": "trg_lite_mutation_receipt_delete",
+          "table": "lite_mutation_receipts"
+        },
+        {
+          "kind": "trigger",
+          "name": "trg_lite_mutation_receipt_update",
+          "table": "lite_mutation_receipts"
+        },
+        {
+          "kind": "trigger",
+          "name": "trg_lite_progress_scope_insert",
+          "table": "lite_progress_results"
+        },
+        {
+          "kind": "trigger",
+          "name": "trg_lite_progress_scope_update",
+          "table": "lite_progress_results"
+        }
+      ]
+    },
+    {
+      "source_version": 409,
+      "target_version": 410,
+      "authority": [
+        "M06",
+        "M07",
+        "M12"
+      ],
+      "target_schema_sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+      "unchanged_schema_objects": 1051,
+      "preserved_tables": 170,
+      "preserved_tables_sha256": "963562829206fab90e4bafce2e4680aa4826243c41e3b7aae529d39f25cad8de",
+      "source_database_unchanged": true,
+      "added_objects": [
+        {
+          "kind": "index",
+          "name": "ix_lite_corrective_origin",
+          "table": "lite_corrective_links"
+        },
+        {
+          "kind": "index",
+          "name": "ix_lite_corrective_spec",
+          "table": "lite_corrective_links"
+        },
+        {
+          "kind": "index",
+          "name": "ux_lite_corrective_bug_active",
+          "table": "lite_corrective_links"
+        },
+        {
+          "kind": "table",
+          "name": "lite_corrective_links",
+          "table": "lite_corrective_links"
+        },
+        {
+          "kind": "trigger",
+          "name": "trg_lite_corrective_history_update",
+          "table": "lite_corrective_links"
+        },
+        {
+          "kind": "trigger",
+          "name": "trg_lite_corrective_scope_insert",
+          "table": "lite_corrective_links"
+        }
+      ]
+    },
+    {
+      "source_version": 410,
+      "target_version": 411,
+      "authority": [
+        "M05",
+        "M08",
+        "M12",
+        "A1-07"
+      ],
+      "target_schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+      "unchanged_schema_objects": 1057,
+      "preserved_tables": 171,
+      "preserved_tables_sha256": "817e4892c2c109e6c9970985ffc8f48fb4def1c6531e92d38000e249bf08447b",
+      "source_database_unchanged": true,
+      "added_objects": [
+        {
+          "kind": "table",
+          "name": "lite_card_progress_revisions",
+          "table": "lite_card_progress_revisions"
+        }
+      ]
+    }
+  ],
+  "wheel_sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6",
+  "wheel_source_commit": "716931378abcee46b45a37ef8be06f86884f6626"
+}

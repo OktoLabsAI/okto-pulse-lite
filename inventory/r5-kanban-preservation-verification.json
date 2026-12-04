@@ -1,0 +1,105 @@
+{
+  "authority": [
+    "K11",
+    "K14",
+    "K15",
+    "M07",
+    "R06",
+    "A07",
+    "A55",
+    "A63",
+    "A64"
+  ],
+  "upstream": {
+    "tag": "v0.4.3",
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_wheel_sha256": "a1cb90d870c76ad96462d964bb164276648a1ea8c120c10e7f6d91a664811dab",
+  "isolation": "Tagged server and installed wheel on loopback. Each runtime restarted with its own disposable SQLite home and served its actual frontend.",
+  "paired_kanban_and_story": {
+    "kanban": {
+      "task": "normal",
+      "test": "test",
+      "bug": "bug",
+      "taskState": "not_started",
+      "originState": "done",
+      "scenario": "scenario-shared",
+      "dependency": "Verify saved-record retrieval 1",
+      "expectedBehavior": "Search shows the empty-state message.",
+      "observedBehavior": "The empty-state message is absent.",
+      "discardedStatus": 404
+    },
+    "story": {
+      "description": "Keep the last saved search result visible after reloading.",
+      "actor": "search operator",
+      "goal": "to find the last result",
+      "benefit": "I can resume the search",
+      "archiveStatus": 200,
+      "archivedAfterRestore": false
+    }
+  },
+  "kanban_browser": {
+    "card_types_created": [
+      "normal",
+      "test",
+      "bug"
+    ],
+    "inline_title_update": true,
+    "test_type_filter": "Hides the Test while the Task and Bug remain. Restoring the filter shows the Test again.",
+    "task_delete_status": 204,
+    "linked_test_scenario_reopened_in_ui": true,
+    "bug_origin_shows_title_and_done_after_restart": true,
+    "dependencies_reopened_in_ui": true
+  },
+  "story_browser": {
+    "create": true,
+    "search": true,
+    "edit": true,
+    "archive_hidden_from_active_list": true,
+    "restored_from_archive": true,
+    "restored_story_reopened_after_restart": true
+  },
+  "lite_corrects": {
+    "origin_status_before_during_and_after": [
+      "done",
+      "done",
+      "done"
+    ],
+    "status_agrees_on_rest_and_mcp": true,
+    "replayed_exact_add": true,
+    "same_relation_id_on_unlink": true,
+    "native_origin_still_linked": true
+  },
+  "additional_restart_evidence": [
+    "inventory/r5-guidelines-parity-verification.json",
+    "inventory/r5-knowledge-resources-verification.json",
+    "inventory/r5-scope-amendment-verification.json",
+    "inventory/r5-gate-policy-verification.json"
+  ],
+  "tests": {
+    "chromium_each": 3,
+    "lite_frontend": 222,
+    "lite_backend": 8,
+    "browser_spec": "frontend/tests/e2e/installed-kanban-preservation.spec.ts",
+    "focused_backend": [
+      "tests/test_lite_mcp_cards.py",
+      "tests/test_lite_mcp_corrections.py",
+      "tests/test_lite_scenario_card_coverage.py"
+    ]
+  },
+  "screenshots": {
+    "tagged": {
+      "output/playwright/r5-kanban-preservation/baseline/card-types-filter.png": "c60ca50501c7917faf0e184c1bc749eb52c0f9e39f066ae4453b5fde0b29a03d",
+      "output/playwright/r5-kanban-preservation/baseline/story-restored.png": "28a433cfc0babab3c97f708cbd8fcf206bc84328e2adfa2b9915ff9e07e346c5",
+      "output/playwright/r5-kanban-preservation/baseline/bug-origin.png": "9ab5eb60371a9726d209a93c4e597a6cddc3464a06e0128f3a169627771694f0",
+      "output/playwright/r5-kanban-preservation/baseline/test-scenario.png": "ad842bb567a5f97950ce6465e471586223c3d7ebd4acdfa857c7c37f2b5d88c3"
+    },
+    "lite": {
+      "output/playwright/r5-kanban-preservation/lite/card-types-filter.png": "bed3f9b91da847ddb0f34014631b88bd4746e17870c24c6ff49b50afe5bd9b80",
+      "output/playwright/r5-kanban-preservation/lite/story-restored.png": "2dafc700a186b96913fb24bd536a0062fc7aa606aec588dfafbc363ff8a0dc50",
+      "output/playwright/r5-kanban-preservation/lite/bug-origin.png": "9ab5eb60371a9726d209a93c4e597a6cddc3464a06e0128f3a169627771694f0",
+      "output/playwright/r5-kanban-preservation/lite/test-scenario.png": "83105b19998889fce9c78171572c41abe82d7e0ff2ea10d769ebcb7c188a2e66"
+    }
+  }
+}

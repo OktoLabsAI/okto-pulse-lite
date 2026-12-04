@@ -1,0 +1,10 @@
+{
+  "fixture.arch.create": {
+    "method": "POST",
+    "route": "/api/v1/specs/{spec_id}/architecture",
+    "status": 422,
+    "body": {
+      "detail": "Architecture payload rejected: 1 issue(s): diagrams[0].format='mermaid' is unsupported. Architecture Design diagrams must use format='excalidraw_json'. Mermaid, PlantUML, C4, SVG, and raw snippets are accepted only as descriptive text in entity responsibility, boundaries, notes, or global_description; they cannot be registered as diagram formats."
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "scope": "Successful Lite REST readiness diagnostics, existing UI presentation and native/default paging.",
+  "authority": [
+    "M01",
+    "M02",
+    "R08",
+    "K15",
+    "K17",
+    "A45",
+    "A92"
+  ],
+  "source_commit": "ad72d8ca398d5a4b55247a21cb2c157483b79c3c",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "12a09b95ae74d51e03c9d99f922c2251fbeb0134a07b6dd4de955f9d590b457a",
+    "wheel_sha256": "1d73373fda4045196e78a7084b4000b8946fdfdec216a87a0c2844a2bb0f2f50",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "actions": {
+    "association": "POST scoped Card Delivery evidence with the known evidence argument as the body.",
+    "review_decision": "GET retained scoped Decision review.",
+    "inspect_lifecycle": "GET retained Board allowed transitions for the subject.",
+    "restore_evaluation": "GET retained readiness query in the native scope.",
+    "protected": "Forbidden, unavailable or unscoped actions publish no route. State, permission and inputs are retained.",
+    "ui": "The method, route and any evidence body appear in the existing action details and copied diagnostic without submitting requests.",
+    "paging": "The sizing path measures projected REST action bytes before determining the page and cursor. The unmodified renderer is still used by native clients."
+  },
+  "tests": {
+    "after": {
+      "passed": 58,
+      "files": 6,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/after.xml",
+        "sha256": "7ab54aa2727c1d8ac8137807ea61d8d713617eff7f30defe0e099eef0892ef2b"
+      }
+    },
+    "core": {
+      "passed": 40,
+      "files": 2,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/core.xml",
+        "sha256": "b239f0a56e8a7f9b851b41b5327e8e0af0e3838aeef8b205b742439eeb0b1bff"
+      }
+    },
+    "size": {
+      "passed": 1,
+      "files": 1,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/size.xml",
+        "sha256": "a11867c61c018cc432eab14f6e977e2e31b85458d356653356dc1bf36d9a9715"
+      }
+    },
+    "browser": {
+      "passed": 1,
+      "files": 1,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/browser.xml",
+        "sha256": "58c44a294f86772c2d38b14d38fd84267553ee2648d4c7fbefcfc07087a307b2"
+      }
+    },
+    "vitest": {
+      "passed": 3156,
+      "initial_passes": 3151,
+      "initial_timeouts": [
+        [
+          "src/components/layout/Header.board-settings.test.tsx",
+          "Header Board settings resource automation > reads the Bug regression policy from the current Board and patches only the edited field"
+        ],
+        [
+          "src/components/help/__tests__/HelpPanel.lite.test.tsx",
+          "Pulse Lite Help > explains local startup and the public MCP catalog"
+        ],
+        [
+          "src/components/help/__tests__/HelpPanel.lite.test.tsx",
+          "Pulse Lite Help > describes the optional review and Test Card paths alongside the remaining gates"
+        ],
+        [
+          "src/components/kanban/__tests__/CardModal.test.tsx",
+          "CardModal > clears foreign Spec context during a pending or failed header refresh"
+        ],
+        [
+          "src/components/kanban/__tests__/CardModal.test.tsx",
+          "CardModal > clears foreign Spec context during a pending or failed external revision"
+        ]
+      ],
+      "initial_junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/vitest.xml",
+        "sha256": "3cafc20aa1b64f6fb2a63b5b4a5ba6d917d41182108d96cd5dd5d7118361101d"
+      },
+      "serial_retest": {
+        "passed": 148,
+        "files": 3,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/vitest-retest.xml",
+          "sha256": "d81725c55bb4868e36f52ac9c851698df8e705f60b87fd4c3952bb5ebd42b1a3"
+        }
+      },
+      "timeout_ms_unchanged": 5000
+    }
+  },
+  "frontend": {
+    "git_tree": "5fc0f7f5dd95c1513878e750bf709f263708bd26",
+    "embedded_git_tree": "210dfe002d17cf46ea8db068553874074c95738e",
+    "keep_ui_declarations": 950,
+    "diagram_modules": 27,
+    "live": {
+      "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/live.json",
+      "sha256": "cafcdfdf7ff341f81459248dc01fb105725eae0787149e2ab9f789360ad92c70"
+    },
+    "served_manifest_assets": 79,
+    "browser_observation": {
+      "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/browser-tests/test_installed_spa_preserves_n0/installed-browser-result.json",
+      "sha256": "a2089eb72067574497413404297839e69427055347d9e8401e894902ba9471f7"
+    }
+  },
+  "rest": {
+    "installed_registrations": 464,
+    "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/rest-registry.json",
+      "sha256": "eaaaf62bf3f34301c1414a75a3a9d5c09714cb156294a0bff29803c5fef357c5"
+    }
+  },
+  "mcp": {
+    "public_tools": 19,
+    "pinned_tools_checked": 290,
+    "evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/readiness-action-855ec629/mcp-crosswalk.json",
+      "sha256": "7f28e39229e11d11bbd027f29501d73d8a0936a2d76a8ee2e59c1ec7524aa895"
+    }
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": "A92 remains open."
+}

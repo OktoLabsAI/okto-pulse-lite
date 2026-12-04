@@ -1,0 +1,140 @@
+[project]
+name = "okto-pulse-lite"
+version = "0.4.3"
+description = "Okto Pulse — spec-driven project management with AI agents via MCP. Local-first, single command setup."
+requires-python = ">=3.11"
+license = {text = "Elastic-2.0"}
+authors = [
+    {name = "Okto Labs", email = "dev@oktolabs.ai"},
+]
+keywords = [
+    "kanban", "project-management", "mcp", "ai-agents", "spec-driven",
+    "claude", "cursor", "windsurf", "developer-tools",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Office/Business :: Scheduling",
+    "Framework :: FastAPI",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "orjson>=3.11.0,<4.0.0",
+    "typing-extensions>=4.14.1,<5.0.0",
+    "PyYAML>=6.0.0,<7.0.0",
+    # 0.137.0 regressed include_router for empty collection paths; 0.137.1 fixed it.
+    "fastapi>=0.109.0,!=0.137.0,<1.0.0",
+    "starlette>=0.35.0,<2.0.0",
+    "pydantic>=2.12.0,<2.14",
+    "pydantic-core>=2.14.1,<3.0.0",
+    "pydantic-settings>=2.1.0,<3.0.0",
+    "python-multipart>=0.0.6,<1.0.0",
+    # Emergency recovery fingerprints require the vetted release build exactly.
+    "sqlalchemy[asyncio]==2.0.49",
+    "aiosqlite>=0.19.0,<1.0.0",
+    "anyio>=4.0.0,<5.0.0",
+    "mini-racer>=0.14.1,<0.15.0",
+    "httpx>=0.27.0,<1.0.0",
+    "fastmcp>=2.0.0,<3.0.0",
+    # FastMCP 2.14.x still imports authlib.jose, but Authlib 1.6.x has
+    # signature/authentication bypasses fixed by 1.9.1. Keep the secure line
+    # until the Community MCP host migrates to FastMCP 3 / joserfc.
+    "authlib>=1.9.1,<2.0.0",
+    "mcp>=1.20.0,<2.0.0",
+    "jsonschema>=4.20.0,<5.0.0",
+    "uvicorn[standard]>=0.27.0,<1.0.0",
+    "wsproto>=1.2.0,<2.0.0",
+    "apscheduler>=3.10.0,<4.0.0",
+    "okto-grafx[accel]==0.0.8",
+    "requests>=2.32.0,<3.0.0",
+    "filelock>=4.2.1,<5.0.0",
+    "chardet>=3.0.2,<6.0.0",
+    "sentence-transformers>=2.5.0,<6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2.0,<2.0.0",
+    "psutil>=6.0.0,<9.0.0",
+    "pytest>=8.0.0,<10.0.0",
+    "pytest-asyncio>=0.24.0,<2.0.0",
+    "tiktoken>=0.8.0,<1.0.0",
+    "uv>=0.8.0,<1.0.0",
+    "pyright>=1.1.390,<2.0.0",
+    "ruff>=0.9.0,<1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/OktoLabsAI/okto-pulse"
+Documentation = "https://github.com/OktoLabsAI/okto-pulse#readme"
+Repository = "https://github.com/OktoLabsAI/okto-pulse"
+Issues = "https://github.com/OktoLabsAI/okto-pulse/issues"
+Changelog = "https://github.com/OktoLabsAI/okto-pulse/blob/main/CHANGELOG.md"
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[project.scripts]
+pulse-lite = "pulse_lite.cli:main"
+okto-pulse-core-boundary = "core.application.boundary.cli:main"
+okto-pulse-saas-closure = "pulse_lite.saas_closure:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/core", "src/pulse_lite"]
+artifacts = [
+    "src/pulse_lite/frontend_dist/**",
+    "src/pulse_lite/banner.txt",
+    "src/pulse_lite/resources/lite/**",
+    "src/core/mcp/resources/**",
+    "src/core/mcp/agent_instructions.md",
+    "src/core/application/processors/tech_entities.yml",
+    "src/core/services/mermaid_parser.js",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/core",
+    "src/pulse_lite",
+    "contracts/migration",
+    "README.md",
+    "LICENSE",
+    "CLA.md",
+    "TRADEMARKS.md",
+]
+
+artifacts = [
+    "src/pulse_lite/frontend_dist/**",
+    "src/pulse_lite/banner.txt",
+    "src/pulse_lite/resources/lite/**",
+    "src/core/mcp/resources/**",
+    "src/core/mcp/agent_instructions.md",
+    "src/core/application/processors/tech_entities.yml",
+    "src/core/services/mermaid_parser.js",
+]
+
+[tool.hatch.build.targets.wheel.force-include]
+"contracts/migration" = "pulse_lite/resources/mcp-contracts"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+# Keep each async test fixture on the test's function-scoped loop.  A session
+# default lets loop-bound clients and database runtimes leak between tests and
+# eventually fail during teardown with ``Event loop is closed``.
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "e2e: end-to-end integration tests excluded from the fast suite",
+    "slow: long-running local runtime tests",
+    "stress: destructive or high-volume stress tests",
+]

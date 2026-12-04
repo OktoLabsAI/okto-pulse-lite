@@ -1,0 +1,9 @@
+{
+  "review": "governance",
+  "group": "community",
+  "selectors": [
+    "tests/test_af21_core_import_boundary.py",
+    "tests/test_c3_adapter_contract.py",
+    "tests/test_r05b_community_adapters.py"
+  ]
+}

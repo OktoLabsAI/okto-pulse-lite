@@ -1,0 +1,562 @@
+{
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "candidate_commit": "abff0099978a20ec255d74056c1ca9aaa0217e0a",
+  "lite_wheel_build_commit": "566950cd08850f7265928aff23397a56d62021e5",
+  "wheels": {
+    "baseline": [
+      {
+        "path": "D:/tmp/r5-flow-health-pair/baseline-wheels/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      },
+      {
+        "path": "D:/tmp/r5-flow-health-pair/baseline-wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      }
+    ],
+    "lite": {
+      "path": "D:/tmp/r5-reinstall-566950/artifact/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "734197659d5b8d86dec53a6ae27a8665070b7e7eff5b50994c69625d96291007"
+    }
+  },
+  "runtime": "Windows, shared Python 3.12 dependency environment with each edition installed into a separate package target.",
+  "browser": "Chromium via Playwright CLI 0.1.25",
+  "scope": "Check the Board Flow Health editor, keyboard save and restore, revision conflicts, effective thresholds and restart persistence.",
+  "fixture": "Create one Spec and Card through native REST on each disposable Board. Compare the same pending episode at a fixed as_of across its policy versions.",
+  "native_probe": {
+    "path": "D:/tmp/r5-flow-health-pair/probe.py",
+    "sha256": "785380b57d1a2b7015e7d31ef7a34039cc12b2be437f184f00ed41c3704bf7de"
+  },
+  "server_launcher": {
+    "path": "D:/tmp/r5-flow-health-pair/serve.py",
+    "sha256": "bf61bbd90757a9c21a0f227108ce0b6b12852efc789f4ee325dc980d600a274a"
+  },
+  "results": {
+    "baseline": {
+      "fresh_browser_after_restart": true,
+      "processes": [
+        {
+          "process": 22380,
+          "board_id": "82e3bc79-601c-4a5e-a8ae-eb5430b3bb80"
+        },
+        {
+          "process": 34256,
+          "board_id": "82e3bc79-601c-4a5e-a8ae-eb5430b3bb80"
+        }
+      ],
+      "served_bundle_assets": {
+        "/assets/array-BifhSqXX.js": "63126646dbf611a0cf9e2293a9f636ac3c93c815a8f7d1e97d783151ab8529b9",
+        "/assets/chunk-3OPIFGDE-BXDUXTe8.js": "291e1d29f20ba2090ab608e856d7f76726d32a489124c9ee6f5121aa165548b8",
+        "/assets/chunk-5ZQYHXKU-D0E2hIGz.js": "91bf9c402cf09b76323b9e150b9001a8b5a89d92cf0dd8b63807060884fbc2f3",
+        "/assets/chunk-BSJP7CBP-ixL7P0PJ.js": "f85cdfbdd7f68e027712a35817b8707d9a3a4010fdf48b02cdaf19c38780a9aa",
+        "/assets/chunk-CSCIHK7Q-DlaI-3Hx.js": "ce3026828c507cdb86eb8668daca6d5e127c0b189cde97d61a3ebdd7d2672a8d",
+        "/assets/chunk-L5ZTLDWV-C9FD4JxW.js": "f482bb6097cbcef067b905789eafdb9a57ea1325d113e2659ed2fe1a33e07f95",
+        "/assets/chunk-NZK2D7GU-BEs8jJr4.js": "96aa8b06e82a3b7e2bcea00988673188fc5d8f485d13754dacf056749262597e",
+        "/assets/chunk-O5CBEL6O-DJQds4QX.js": "b8973369e5f9e4fe809c61356d38651c28f4dba0608d849b444a292035034b42",
+        "/assets/dist-Beqw4fXJ.js": "55a911a2ec5684a3e0a690e39a04b37d1f9d903944aa78da2fcce990e680c2da",
+        "/assets/index-ChlOiHX9.css": "678f53885a9fe4bc83bcdaec001dae613579a1a5ee70e0e75da382c96b433eca",
+        "/assets/index-gtAlzE4A.js": "e79bd20160ab59ffe62295bf619bc791fd7c93c75a8f3f287bb81a4537358128",
+        "/assets/line-CIOEpePV.js": "72217640cbac3787de80b8f5c0f3c5c0cef370ae7993bfd8ed1b2964f2284037",
+        "/assets/path-BWPyau1x.js": "e3b0ca84b7bceaa14bd9d1e7edade835ead13c7e6fa81710e709d299c0784e86",
+        "/assets/pulse-icon-DpkC5foU.svg": "b3f34de019c849faf8ac09ae5836486f82c1d97704f8fd63e1d6606e85f22ae4",
+        "/assets/rough.esm-CSKSodPl.js": "447fb203355631984196c1886d546c179beeb235230efefbe667080aab58d5e2",
+        "/assets/src-BKR-Ap-5.js": "1cda5c6f9eea0569bf05820224ebe375257f2421fc583befb2095615ca6f6848"
+      },
+      "native_observations": {
+        "initial": {
+          "policy": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          },
+          "health": "healthy",
+          "effective_threshold_hours": 72,
+          "provenance": "default",
+          "episode_age_seconds": 43200,
+          "reasons": [],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/baseline/native-initial.json",
+            "sha256": "3d853419c4faebd3f0e97725b58b2f0b33e5b1092b1d5878d5caad605d9a8da4"
+          }
+        },
+        "saved": {
+          "policy": {
+            "version": 2,
+            "general_stale_hours": 24,
+            "rejected_stale_hours": 36,
+            "overrides": {
+              "backlog": 2
+            }
+          },
+          "health": "healthy",
+          "effective_threshold_hours": 24,
+          "provenance": "default",
+          "episode_age_seconds": 43200,
+          "reasons": [],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/baseline/native-saved.json",
+            "sha256": "a5cf2891e14a12fa69aa353f21ee79dd0cb84cdc2bc74813319045e3df569711"
+          },
+          "stale_revision_http_409": {
+            "code": "flow_health_settings_version_conflict",
+            "expected_version": 1,
+            "current_version": 2
+          }
+        },
+        "applied": {
+          "policy": {
+            "version": 3,
+            "general_stale_hours": 24,
+            "rejected_stale_hours": 36,
+            "overrides": {
+              "backlog": 2,
+              "pending": 3
+            }
+          },
+          "health": "stale",
+          "effective_threshold_hours": 3,
+          "provenance": "override",
+          "episode_age_seconds": 43200,
+          "reasons": [
+            "stale_current_episode"
+          ],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/baseline/native-applied.json",
+            "sha256": "a66d383e6964e80fca286171aeff31bf7e8b25deb20e4a7f8da60e8b8a590dd4"
+          }
+        },
+        "restarted": {
+          "policy": {
+            "version": 3,
+            "general_stale_hours": 24,
+            "rejected_stale_hours": 36,
+            "overrides": {
+              "backlog": 2,
+              "pending": 3
+            }
+          },
+          "health": "stale",
+          "effective_threshold_hours": 3,
+          "provenance": "override",
+          "episode_age_seconds": 43200,
+          "reasons": [
+            "stale_current_episode"
+          ],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/baseline/native-restarted.json",
+            "sha256": "a66d383e6964e80fca286171aeff31bf7e8b25deb20e4a7f8da60e8b8a590dd4"
+          }
+        },
+        "restored": {
+          "policy": {
+            "version": 4,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          },
+          "health": "healthy",
+          "effective_threshold_hours": 72,
+          "provenance": "default",
+          "episode_age_seconds": 43200,
+          "reasons": [],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/baseline/native-restored.json",
+            "sha256": "45b49f0585a2220075f108e13a88a9f9336fea2b5eb95729953bbbf49a490eb4"
+          }
+        }
+      },
+      "browser_snapshots": {
+        "desktop-initial": {
+          "path": "D:/tmp/r5-flow-health-pair/baseline/desktop-initial.snapshot.txt",
+          "sha256": "76feb9106d355431ba27d0fa6e95b7a6ce062bc05eef827780cdd7499897793e"
+        },
+        "desktop-saved": {
+          "path": "D:/tmp/r5-flow-health-pair/baseline/desktop-saved.snapshot.txt",
+          "sha256": "3aecca7bb37ac64f9177a938c7b5dbd193df33bf63d6967ef894209217c99abd"
+        },
+        "desktop-override": {
+          "path": "D:/tmp/r5-flow-health-pair/baseline/desktop-override.snapshot.txt",
+          "sha256": "e332cb3910b0a25a74aba77e4f520adff83d43bed2dd03ddaa33e2d076d8ab93"
+        },
+        "mobile-restarted": {
+          "path": "D:/tmp/r5-flow-health-pair/baseline/mobile-restarted.snapshot.txt",
+          "sha256": "ca905309d5892d3fde2d04fdf815a4b327191c95c98a193723cad33b562eb43e"
+        },
+        "mobile-restore-focus": {
+          "path": "D:/tmp/r5-flow-health-pair/baseline/mobile-restore-focus.snapshot.txt",
+          "sha256": "b277ae0d260d5f6d8b2c5f3879a8af03dd402606d2a2a1bf7f16c2c1aeada024"
+        },
+        "mobile-restored": {
+          "path": "D:/tmp/r5-flow-health-pair/baseline/mobile-restored.snapshot.txt",
+          "sha256": "05ec0c75f50db1ff06a85fc7492a70b83e09bb4e88849a6b92aadda9dbd52f95"
+        }
+      },
+      "sqlite_after_shutdown": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 4,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "readback": {
+          "path": "D:/tmp/r5-flow-health-pair/baseline/native-board-settings.json",
+          "sha256": "549713806df70fb81c294feb10192755657ecb91087bec1cb1d5fe023ede5398"
+        }
+      },
+      "screenshots": {
+        "output/playwright/r5-flow-health-policy/baseline/desktop-default.png": "526a5fcd915816e83458aeeba141467622d33b2e20b88ea3967f87533bd975c0",
+        "output/playwright/r5-flow-health-policy/baseline/desktop-saved.png": "7c0ec13514a475a3da65278b16c75f874ce67dd6571fa9309b483f06d0ccd95d",
+        "output/playwright/r5-flow-health-policy/baseline/desktop-override.png": "fbfbceb964589591ae9176ef106a8382432ad387993771caf099248e4dcba079",
+        "output/playwright/r5-flow-health-policy/baseline/mobile-restarted.png": "18ca7e59c28eb4b924f88dcf7ee7f5d0564fcc3e38092142637c8601b4e2c228",
+        "output/playwright/r5-flow-health-policy/baseline/mobile-restored.png": "f0e1eddaf2c95ff62aec277f08c13803bfc91d4f164cf13194a1a8898d6fc03e"
+      }
+    },
+    "lite": {
+      "fresh_browser_after_restart": true,
+      "processes": [
+        {
+          "process": 11364,
+          "board_id": "57a65269-104d-4d4d-9857-17b5c9106f37"
+        },
+        {
+          "process": 36112,
+          "board_id": "57a65269-104d-4d4d-9857-17b5c9106f37"
+        }
+      ],
+      "served_bundle_assets": {
+        "/assets/array-BifhSqXX.js": "63126646dbf611a0cf9e2293a9f636ac3c93c815a8f7d1e97d783151ab8529b9",
+        "/assets/chunk-3OPIFGDE-BXDUXTe8.js": "291e1d29f20ba2090ab608e856d7f76726d32a489124c9ee6f5121aa165548b8",
+        "/assets/chunk-5ZQYHXKU-D0E2hIGz.js": "91bf9c402cf09b76323b9e150b9001a8b5a89d92cf0dd8b63807060884fbc2f3",
+        "/assets/chunk-BSJP7CBP-ixL7P0PJ.js": "f85cdfbdd7f68e027712a35817b8707d9a3a4010fdf48b02cdaf19c38780a9aa",
+        "/assets/chunk-CSCIHK7Q-DlaI-3Hx.js": "ce3026828c507cdb86eb8668daca6d5e127c0b189cde97d61a3ebdd7d2672a8d",
+        "/assets/chunk-L5ZTLDWV-C9FD4JxW.js": "f482bb6097cbcef067b905789eafdb9a57ea1325d113e2659ed2fe1a33e07f95",
+        "/assets/chunk-NZK2D7GU-BEs8jJr4.js": "96aa8b06e82a3b7e2bcea00988673188fc5d8f485d13754dacf056749262597e",
+        "/assets/chunk-O5CBEL6O-DJQds4QX.js": "b8973369e5f9e4fe809c61356d38651c28f4dba0608d849b444a292035034b42",
+        "/assets/dist-Beqw4fXJ.js": "55a911a2ec5684a3e0a690e39a04b37d1f9d903944aa78da2fcce990e680c2da",
+        "/assets/index-DF3vOeLB.js": "18f68aae7ce22998f358596d9436e3cbadc47fcb5844ff79a9e6b2ba44cc2814",
+        "/assets/index-DeVqBc2b.css": "ddd425392641295fca2aea50b3cf6c29853699d9c6a91ed8d06559bfa9507c57",
+        "/assets/line-CIOEpePV.js": "72217640cbac3787de80b8f5c0f3c5c0cef370ae7993bfd8ed1b2964f2284037",
+        "/assets/path-BWPyau1x.js": "e3b0ca84b7bceaa14bd9d1e7edade835ead13c7e6fa81710e709d299c0784e86",
+        "/assets/pulse-icon-DpkC5foU.svg": "b3f34de019c849faf8ac09ae5836486f82c1d97704f8fd63e1d6606e85f22ae4",
+        "/assets/rough.esm-CSKSodPl.js": "447fb203355631984196c1886d546c179beeb235230efefbe667080aab58d5e2",
+        "/assets/src-BKR-Ap-5.js": "1cda5c6f9eea0569bf05820224ebe375257f2421fc583befb2095615ca6f6848"
+      },
+      "native_observations": {
+        "initial": {
+          "policy": {
+            "version": 1,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          },
+          "health": "healthy",
+          "effective_threshold_hours": 72,
+          "provenance": "default",
+          "episode_age_seconds": 43200,
+          "reasons": [],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/lite/native-initial.json",
+            "sha256": "10b4a4337326a2a6925a3c76e925c70be039a1388a1a906b161bc17139fd0da0"
+          }
+        },
+        "saved": {
+          "policy": {
+            "version": 2,
+            "general_stale_hours": 24,
+            "rejected_stale_hours": 36,
+            "overrides": {
+              "backlog": 2
+            }
+          },
+          "health": "healthy",
+          "effective_threshold_hours": 24,
+          "provenance": "default",
+          "episode_age_seconds": 43200,
+          "reasons": [],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/lite/native-saved.json",
+            "sha256": "6181aed611cb63f3c4318927c15b5e7cdfee66f0173cf2b4f93c676960fea6f1"
+          },
+          "stale_revision_http_409": {
+            "code": "flow_health_settings_version_conflict",
+            "expected_version": 1,
+            "current_version": 2
+          }
+        },
+        "applied": {
+          "policy": {
+            "version": 3,
+            "general_stale_hours": 24,
+            "rejected_stale_hours": 36,
+            "overrides": {
+              "backlog": 2,
+              "pending": 3
+            }
+          },
+          "health": "stale",
+          "effective_threshold_hours": 3,
+          "provenance": "override",
+          "episode_age_seconds": 43200,
+          "reasons": [
+            "stale_current_episode"
+          ],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/lite/native-applied.json",
+            "sha256": "3dcd0c5e9bc6cbbcb367b9ece425832a51b31aea6d3071f1503700f60f2efbd3"
+          }
+        },
+        "restarted": {
+          "policy": {
+            "version": 3,
+            "general_stale_hours": 24,
+            "rejected_stale_hours": 36,
+            "overrides": {
+              "backlog": 2,
+              "pending": 3
+            }
+          },
+          "health": "stale",
+          "effective_threshold_hours": 3,
+          "provenance": "override",
+          "episode_age_seconds": 43200,
+          "reasons": [
+            "stale_current_episode"
+          ],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/lite/native-restarted.json",
+            "sha256": "3dcd0c5e9bc6cbbcb367b9ece425832a51b31aea6d3071f1503700f60f2efbd3"
+          }
+        },
+        "restored": {
+          "policy": {
+            "version": 4,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          },
+          "health": "healthy",
+          "effective_threshold_hours": 72,
+          "provenance": "default",
+          "episode_age_seconds": 43200,
+          "reasons": [],
+          "evidence": {
+            "path": "D:/tmp/r5-flow-health-pair/lite/native-restored.json",
+            "sha256": "418655a0e75de0d684758b3a159db7e6d6bf55bf2cf89520230c53c3308b5dd3"
+          }
+        }
+      },
+      "browser_snapshots": {
+        "desktop-initial": {
+          "path": "D:/tmp/r5-flow-health-pair/lite/desktop-initial.snapshot.txt",
+          "sha256": "9885fd02cd892af92db3aba32d88aa95e68a227d927a394e6245296246a02df0"
+        },
+        "desktop-saved": {
+          "path": "D:/tmp/r5-flow-health-pair/lite/desktop-saved.snapshot.txt",
+          "sha256": "d30cef0775c953f926b0dac6caa9b4a01dfa1f7802ae7cad993c86f6ce263ebf"
+        },
+        "desktop-override": {
+          "path": "D:/tmp/r5-flow-health-pair/lite/desktop-override.snapshot.txt",
+          "sha256": "962641a3f091fbfe74abc7a7798343a229589f56f8e2c4c37cf85395016756b7"
+        },
+        "mobile-restarted": {
+          "path": "D:/tmp/r5-flow-health-pair/lite/mobile-restarted.snapshot.txt",
+          "sha256": "6998d10b6e9b808357b549cabe23e5d867c14debbded746f7c3b43ffe9a845da"
+        },
+        "mobile-restore-focus": {
+          "path": "D:/tmp/r5-flow-health-pair/lite/mobile-restore-focus.snapshot.txt",
+          "sha256": "9c88797ab41fd9edac3fcc3c765663705f261f3612f037a9a8055c3e4c33af33"
+        },
+        "mobile-restored": {
+          "path": "D:/tmp/r5-flow-health-pair/lite/mobile-restored.snapshot.txt",
+          "sha256": "5bdb6aebf5441a7a158046820a8dce420bc114f0503637d1f93d9b15bdaa3456"
+        }
+      },
+      "sqlite_after_shutdown": {
+        "analytics": {
+          "version": 1,
+          "flow_health": {
+            "version": 4,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        },
+        "readback": {
+          "path": "D:/tmp/r5-flow-health-pair/lite/native-board-settings.json",
+          "sha256": "549713806df70fb81c294feb10192755657ecb91087bec1cb1d5fe023ede5398"
+        }
+      },
+      "screenshots": {
+        "output/playwright/r5-flow-health-policy/lite/desktop-default.png": "526a5fcd915816e83458aeeba141467622d33b2e20b88ea3967f87533bd975c0",
+        "output/playwright/r5-flow-health-policy/lite/desktop-saved.png": "7c0ec13514a475a3da65278b16c75f874ce67dd6571fa9309b483f06d0ccd95d",
+        "output/playwright/r5-flow-health-policy/lite/desktop-override.png": "fbfbceb964589591ae9176ef106a8382432ad387993771caf099248e4dcba079",
+        "output/playwright/r5-flow-health-policy/lite/mobile-restarted.png": "18ca7e59c28eb4b924f88dcf7ee7f5d0564fcc3e38092142637c8601b4e2c228",
+        "output/playwright/r5-flow-health-policy/lite/mobile-restored.png": "f0e1eddaf2c95ff62aec277f08c13803bfc91d4f164cf13194a1a8898d6fc03e"
+      }
+    }
+  },
+  "screenshot_comparison": {
+    "desktop-default": {
+      "baseline": "output/playwright/r5-flow-health-policy/baseline/desktop-default.png",
+      "lite": "output/playwright/r5-flow-health-policy/lite/desktop-default.png",
+      "size": [
+        1440,
+        960
+      ],
+      "different_pixels": 0
+    },
+    "desktop-saved": {
+      "baseline": "output/playwright/r5-flow-health-policy/baseline/desktop-saved.png",
+      "lite": "output/playwright/r5-flow-health-policy/lite/desktop-saved.png",
+      "size": [
+        1440,
+        960
+      ],
+      "different_pixels": 0
+    },
+    "desktop-override": {
+      "baseline": "output/playwright/r5-flow-health-policy/baseline/desktop-override.png",
+      "lite": "output/playwright/r5-flow-health-policy/lite/desktop-override.png",
+      "size": [
+        1440,
+        960
+      ],
+      "different_pixels": 0
+    },
+    "mobile-restarted": {
+      "baseline": "output/playwright/r5-flow-health-policy/baseline/mobile-restarted.png",
+      "lite": "output/playwright/r5-flow-health-policy/lite/mobile-restarted.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels": 0
+    },
+    "mobile-restored": {
+      "baseline": "output/playwright/r5-flow-health-policy/baseline/mobile-restored.png",
+      "lite": "output/playwright/r5-flow-health-policy/lite/mobile-restored.png",
+      "size": [
+        390,
+        844
+      ],
+      "different_pixels": 0
+    }
+  },
+  "tests": {
+    "baseline_core": {
+      "passed": 25,
+      "tests": [
+        "test_board_service_lost_update_race_fails_before_mutation",
+        "test_board_service_write_fences_the_full_settings_document",
+        "test_board_settings_publish_closed_versioned_flow_health_defaults",
+        "test_board_totals_reconcile_to_actor_accessible_rows_and_echo_policy",
+        "test_cancelled_and_archived_work_are_excluded_from_active_projection",
+        "test_cancelled_rows_are_excluded_and_policy_override_is_board_owned",
+        "test_card_episode_uses_governed_event_time_and_ignores_updated_at",
+        "test_current_episode_age_uses_latest_transition_not_created_or_updated_time",
+        "test_current_validation_blocks_but_effective_skip_does_not_claim_coverage",
+        "test_default_and_override_threshold_policy_is_versioned",
+        "test_flow_projection_resolves_the_typed_nested_policy",
+        "test_invalid_threshold_hours_fail_closed[-1]",
+        "test_invalid_threshold_hours_fail_closed[0]",
+        "test_invalid_threshold_hours_fail_closed[1.5]",
+        "test_invalid_threshold_hours_fail_closed[True]",
+        "test_lifecycle_gap_or_wrong_predecessor_is_inconsistent_not_silently_aged",
+        "test_missing_contradictory_and_restricted_authority_never_guess_healthy[inconsistent-inconsistent]",
+        "test_missing_contradictory_and_restricted_authority_never_guess_healthy[missing-unavailable]",
+        "test_missing_contradictory_and_restricted_authority_never_guess_healthy[stale-unavailable]",
+        "test_missing_or_contradictory_event_authority_never_guesses_health",
+        "test_rejected_progress_done_and_repeat_rejection_preserve_attempts",
+        "test_rejection_companion_preserves_actionable_rework_detail",
+        "test_restore_uses_defaults_and_advances_revision",
+        "test_restricted_work_is_aggregate_only_and_never_leaks_subject_facts",
+        "test_successor_policy_preserves_the_complete_board_settings_document"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5-flow-health-pair/native-baseline-core/junit.xml",
+        "sha256": "f6dfd9b87d687ed755b1e330461565ff88b76aa1306abaf701e03a670ba985e8"
+      },
+      "log": {
+        "path": "D:/tmp/r5-flow-health-pair/native-baseline-core/pytest.log",
+        "sha256": "a8d2b589ed8e1833ca454ab804a2fcbef27dccb1d74301d16a828ed546092811"
+      }
+    },
+    "baseline_community": {
+      "passed": 5,
+      "tests": [
+        "test_canonical_a3_a4_dtos_keep_every_public_core_field",
+        "test_canonical_routes_publish_closed_response_models",
+        "test_flow_health_settings_cas_conflict_is_http_409",
+        "test_flow_health_settings_get_patch_and_restore_use_core_contracts",
+        "test_flow_health_settings_permission_denial_is_http_403"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5-flow-health-pair/native-baseline-community/junit.xml",
+        "sha256": "9fcd596567401487ab290d9ff82cd4ddcf4f8f9f5472dc896d85e8d73cc046fc"
+      },
+      "log": {
+        "path": "D:/tmp/r5-flow-health-pair/native-baseline-community/pytest.log",
+        "sha256": "795b56a769e754352a07b924293c56256837f2f5d8fc0da495490e8aaf3b1b2c"
+      }
+    },
+    "lite": {
+      "passed": 30,
+      "tests": [
+        "test_board_service_lost_update_race_fails_before_mutation",
+        "test_board_service_write_fences_the_full_settings_document",
+        "test_board_settings_publish_closed_versioned_flow_health_defaults",
+        "test_board_totals_reconcile_to_actor_accessible_rows_and_echo_policy",
+        "test_cancelled_and_archived_work_are_excluded_from_active_projection",
+        "test_cancelled_rows_are_excluded_and_policy_override_is_board_owned",
+        "test_canonical_a3_a4_dtos_keep_every_public_core_field",
+        "test_canonical_routes_publish_closed_response_models",
+        "test_card_episode_uses_governed_event_time_and_ignores_updated_at",
+        "test_current_episode_age_uses_latest_transition_not_created_or_updated_time",
+        "test_current_validation_blocks_but_effective_skip_does_not_claim_coverage",
+        "test_default_and_override_threshold_policy_is_versioned",
+        "test_flow_health_settings_cas_conflict_is_http_409",
+        "test_flow_health_settings_get_patch_and_restore_use_core_contracts",
+        "test_flow_health_settings_permission_denial_is_http_403",
+        "test_flow_projection_resolves_the_typed_nested_policy",
+        "test_invalid_threshold_hours_fail_closed[-1]",
+        "test_invalid_threshold_hours_fail_closed[0]",
+        "test_invalid_threshold_hours_fail_closed[1.5]",
+        "test_invalid_threshold_hours_fail_closed[True]",
+        "test_lifecycle_gap_or_wrong_predecessor_is_inconsistent_not_silently_aged",
+        "test_missing_contradictory_and_restricted_authority_never_guess_healthy[inconsistent-inconsistent]",
+        "test_missing_contradictory_and_restricted_authority_never_guess_healthy[missing-unavailable]",
+        "test_missing_contradictory_and_restricted_authority_never_guess_healthy[stale-unavailable]",
+        "test_missing_or_contradictory_event_authority_never_guesses_health",
+        "test_rejected_progress_done_and_repeat_rejection_preserve_attempts",
+        "test_rejection_companion_preserves_actionable_rework_detail",
+        "test_restore_uses_defaults_and_advances_revision",
+        "test_restricted_work_is_aggregate_only_and_never_leaks_subject_facts",
+        "test_successor_policy_preserves_the_complete_board_settings_document"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5-flow-health-pair/native/junit.xml",
+        "sha256": "827bbc64707e49c983d4390a0313ac1485ec30f65af171711fe0ac7f7003d843"
+      },
+      "log": {
+        "path": "D:/tmp/r5-flow-health-pair/native/pytest.log",
+        "sha256": "cfa219500c33363a66c61fc39ea53f1a16e6d1d8febfa09a2dd58104e59950d2"
+      }
+    }
+  },
+  "keyboard_save_and_restore": true,
+  "stored_board_settings": [
+    "analytics",
+    "analytics.version",
+    "analytics.flow_health",
+    "analytics.flow_health.version",
+    "analytics.flow_health.general_stale_hours",
+    "analytics.flow_health.rejected_stale_hours",
+    "analytics.flow_health.overrides"
+  ]
+}

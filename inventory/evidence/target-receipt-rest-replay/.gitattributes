@@ -1,0 +1,3 @@
+* text eol=lf
+replay.py -text -diff
+observe-target.py whitespace=-blank-at-eof

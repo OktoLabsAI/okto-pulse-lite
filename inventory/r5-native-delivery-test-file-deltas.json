@@ -1,0 +1,143 @@
+{
+  "acceptance": [
+    "A04",
+    "A68"
+  ],
+  "scope": "Native Delivery transport, canvas and single-wheel browser tests with disposable stores.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source_commit": "5b4892de476f66874949f06d3f81f327db533611",
+  "files": {
+    "frontend/tests/canvas/delivery-evidence.spec.ts": {
+      "id": "files:community:frontend/tests/canvas/delivery-evidence.spec.ts",
+      "authority": "K01/K15/K17/A1-04/A1-05",
+      "baseline_blob": "4773a45d3249c848c4ba120fc58d021923708bb2",
+      "candidate_blob": "fbc4134952c4f3408658d0e5647a06bf18d45d08",
+      "authorized_delta": "Run the two native canvas scenarios against the same disposable backend. Keep read-only blocked coverage, verify the authenticated evidence write and confirm its history is visible.",
+      "replays": [
+        "inventory/evidence/native-delivery-test-file-deltas/native-playwright.xml"
+      ]
+    },
+    "frontend/tests/e2e/installed-delivery.spec.ts": {
+      "id": "files:community:frontend/tests/e2e/installed-delivery.spec.ts",
+      "authority": "M01/K01/K15/K17/A1-04/A1-05/A62",
+      "baseline_blob": "6a9cba54543da81cebc13d06f8e6c6564b277e4a",
+      "candidate_blob": "6fd0ec9dd431b01fd2cfc865cf47360a315440f8",
+      "authorized_delta": "Use the installed SPA to observe exact partial readiness, accessible progress bars and the recorded Test Card evidence. Recheck blocked coverage after the association.",
+      "replays": [
+        "inventory/evidence/native-delivery-test-file-deltas/installed-playwright.xml"
+      ]
+    },
+    "tests/test_installed_delivery_browser.py": {
+      "id": "files:community:tests/test_installed_delivery_browser.py",
+      "authority": "M01/K15/K17/A1-04/A1-05",
+      "baseline_blob": "3f21e09d76b6bc9bfaeef3f29ff8d8fd2bd646b5",
+      "candidate_blob": "0bbf604921ac51366f9da240778dc3c54dff2a26",
+      "authorized_delta": "Install and validate the single-wheel server on a copied SQLite fixture. Compare served HTML and JS to wheel members and assert one authenticated record is appended without changing prior records or the fixture.",
+      "replays": [
+        "inventory/evidence/native-delivery-test-file-deltas/installed-pytest.xml"
+      ]
+    },
+    "tests/test_native_verification_context.py": {
+      "id": "files:community:tests/test_native_verification_context.py",
+      "authority": "K15/K17/A1-04/A1-05",
+      "baseline_blob": "38798116f9e28404b3e750b7da6fdee305495a45",
+      "candidate_blob": "3f1e4581390ec8f846316921b3cac76b30aaa374",
+      "authorized_delta": "Keep the exact native and REST Delivery and requirements assertions. For resume, assert both exact follow-up contracts and exact equality of all shared fields.",
+      "replays": [
+        "inventory/evidence/native-delivery-test-file-deltas/standard.xml",
+        "inventory/evidence/native-delivery-test-file-deltas/native-pytest.xml"
+      ]
+    }
+  },
+  "packaged_sources": {},
+  "replays": [
+    {
+      "runner": "pytest",
+      "passed": 5,
+      "files": {
+        "tests/test_native_verification_context.py": "3f1e4581390ec8f846316921b3cac76b30aaa374",
+        "tests/test_lite_delivery_transport.py": "3487758107773071952b3de68e23ac0c46924cbd"
+      },
+      "junit": {
+        "path": "inventory/evidence/native-delivery-test-file-deltas/standard.xml",
+        "sha256": "54f3de3b11d2313365849208f771c8b65d6d1f41c223344e873db93052c18a3d"
+      },
+      "original_junit_sha256": "72bd4aa3e0851c9e37013b4e0ed000b930acd219d03069583fe8bb3186b06724"
+    },
+    {
+      "runner": "pytest",
+      "passed": 1,
+      "files": {
+        "tests/test_native_verification_context.py": "3f1e4581390ec8f846316921b3cac76b30aaa374"
+      },
+      "junit": {
+        "path": "inventory/evidence/native-delivery-test-file-deltas/native-pytest.xml",
+        "sha256": "a15b1b67eb3e2861d29978a95829febae6fdf17619727ebb659d6edcf925361b"
+      },
+      "original_junit_sha256": "0e041293d279338d60b67fe9df0edbc8e10f948f62e83caca2891c1436122333"
+    },
+    {
+      "runner": "playwright",
+      "passed": 2,
+      "files": {
+        "frontend/tests/canvas/delivery-evidence.spec.ts": "fbc4134952c4f3408658d0e5647a06bf18d45d08"
+      },
+      "junit": {
+        "path": "inventory/evidence/native-delivery-test-file-deltas/native-playwright.xml",
+        "sha256": "f8ff1d2710f25b57a9c2b29bbaf3af43ce1d54855328b6017d0554e9555c70c7"
+      },
+      "original_junit_sha256": "a44c94788e1bc607cc0e6b1f71da4e57c9fe18a84072157cd28d23bcabcca199"
+    },
+    {
+      "runner": "pytest",
+      "passed": 1,
+      "files": {
+        "tests/test_installed_delivery_browser.py": "0bbf604921ac51366f9da240778dc3c54dff2a26"
+      },
+      "junit": {
+        "path": "inventory/evidence/native-delivery-test-file-deltas/installed-pytest.xml",
+        "sha256": "0be6d8570de3019d1f7f22a7e4e18dcb991b94a4cfa5c752752f3005dd163b18"
+      },
+      "original_junit_sha256": "5c4229c0fecd14d3c0b773a987a9fbe9fa643ce8f6d53ed5f8494df95ec6a24f"
+    },
+    {
+      "runner": "playwright",
+      "passed": 2,
+      "files": {
+        "frontend/tests/e2e/installed-delivery.spec.ts": "6fd0ec9dd431b01fd2cfc865cf47360a315440f8"
+      },
+      "junit": {
+        "path": "inventory/evidence/native-delivery-test-file-deltas/installed-playwright.xml",
+        "sha256": "4a57eaa325eb38f7f4fd5a6a676e14f5920357835d4f72e71c48dd3dee1b7f2e"
+      },
+      "original_junit_sha256": "9d3eb0f1a9565a792fae0d39efa33db2b73f29b487435acd1f4a75df78be6e83"
+    }
+  ],
+  "installed_replay_references": [],
+  "test_failure_observations": [
+    {
+      "source_path": "tests/test_native_verification_context.py",
+      "source_blob": "c2a7d532ad222393d3308999ddfb0f500d5017b7",
+      "case": "test_inherited_br_promoted_ir_and_partial_work_remain_distinct[native_schema]",
+      "observation": "The exact payload comparison failed on follow_up. The other 25 fields matched. The REST response uses method and path links while the native MCP response uses legacy tool names.",
+      "junit": {
+        "path": "inventory/evidence/graph-planning-file-deltas/native-oracle.xml",
+        "sha256": "da4a063cd8314f20d5baf32db69ecd121fdd860a55723a261690e751e104dbad"
+      },
+      "original_junit_sha256": "b8f834227c2c0b122de535fee1d82636cc0c305d1ece2670b74c2d156547c5ab",
+      "source_commit": "00cc118b63b68f804a18e84019884d908ebf29aa",
+      "resolved_by": "inventory/evidence/native-delivery-test-file-deltas/native-pytest.xml"
+    }
+  ],
+  "behavior_observations": [
+    {
+      "path": "inventory/evidence/native-delivery-test-file-deltas/native-projection.json",
+      "sha256": "c34d772f17a583322dcaf250e98ba3e9863648f3ab89d28798b4b4ac55aa9122"
+    },
+    {
+      "path": "inventory/evidence/native-delivery-test-file-deltas/installed-wheel-observation.json",
+      "sha256": "6c8daaf008aa666b7120e6440703e8ff4b068fe494a092146be3e73fbcc08ef3"
+    }
+  ]
+}

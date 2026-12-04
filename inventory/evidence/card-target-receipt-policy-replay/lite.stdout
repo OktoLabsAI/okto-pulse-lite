@@ -1,0 +1,7 @@
+lite edited.initial allowed
+lite control.initial allowed
+lite edited.expired code_investigation_receipt_expired: The target resolution receipt is not current and compatible.
+lite control.current allowed
+lite edited.corroborated code_investigation_trust_insufficient: The target resolution receipt is not current and compatible.
+lite edited.required_move allowed
+lite persisted Card receipt gate qualified

@@ -1,0 +1,1760 @@
+{
+  "authority": [
+    "A16",
+    "M08",
+    "A1-07"
+  ],
+  "runtime_source_commit": "4d297ff69b88a572153d7b3814e73af6edc6528f",
+  "wheel_sha256": "1d205fa261a4b303a78d95b6c077849164d04f9fb8066a451829dfd53e7bea38",
+  "installed_members_verified": 1486,
+  "scope": "Board Code Traceability mode editing, REST readback, and the effective native Card-start gate on the installed wheel. The fixture uses the real route and relational unit of work. Earlier live restart evidence covers the stored mode. Aggregate A16 is partial.",
+  "controls": {
+    "board_setting:code_traceability.mode": {
+      "patch_and_get": "/api/v1/boards/{board_id}",
+      "state_read_from_fresh_sqlite_sessions": true,
+      "same_stored_task_state": "not_started",
+      "native_gate_edge": [
+        "not_started",
+        "in_progress"
+      ],
+      "diagnostic": "implementation_target_invalid",
+      "reason": "active_target_required",
+      "blocking": {
+        "allowed": false,
+        "blocking": true,
+        "enforcement": "typed rejection"
+      },
+      "advisory": {
+        "allowed": true,
+        "blocking": false,
+        "enforcement": "passes with visible diagnostic"
+      },
+      "incompatible_mode": {
+        "input": "off",
+        "http_status": 422,
+        "stored_mode_after_request": "advisory"
+      }
+    }
+  },
+  "installed_tests": {
+    "passed": 2,
+    "selected": {
+      "tests/test_spec_planning_code_evidence_parity.py": [
+        "test_board_traceability_mode_patch_reaches_the_card_start_gate"
+      ],
+      "upstream/core/tests/test_e2e_contract_friction_repairs.py": [
+        "test_legacy_decision_gate_requires_a_verification_plan"
+      ]
+    },
+    "source_sha256_lf": {
+      "tests/test_spec_planning_code_evidence_parity.py": "afcef23cc57fc5b0aab6c9a2a8f01b85d055935136e12e084b0784b9ab62411d",
+      "upstream/core/tests/test_e2e_contract_friction_repairs.py": "71eef8aa0d184c4373620c0992ce09c3afbc524663392902b33f68d19c4a17cc"
+    },
+    "junit_sha256": "306d6b60a768271d21e3f46f4e5a0eba5d16621985d64a7e9a7c04f2d409c4e6",
+    "measurement_sha256": "263f79677b6c0ae2819ee3f5f878dfc77a528df157a266ce33fbb2c7d5eec825"
+  },
+  "frontend": {
+    "passed": 79,
+    "report_sha256": "1fa4b205887c7222dc9db6776ba72852b22ccc9da77b7bf19f4da7a461bc9a0a",
+    "direct_cases": [
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation refuses incompatible Code Traceability response null"
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation refuses incompatible Code Traceability response {\"mode\":\"off\"}"
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation preserves stored Blocking policy"
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "case": "BoardSettingsForm — agent-mediated Code Traceability offers only Advisory and Blocking, with Advisory as the safe default"
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "case": "BoardSettingsForm — agent-mediated Code Traceability refuses incompatible policy null without a write"
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "case": "BoardSettingsForm — agent-mediated Code Traceability refuses incompatible policy {\"mode\":\"off\"} without a write"
+      }
+    ]
+  },
+  "prior_board_restart_evidence": "inventory/r5-board-settings-runtime-verification.json",
+  "legacy_decision_gate": {
+    "tagged_service_sha256": "71c48ab4e3b0772ad0f0fb0f25a3238eaae71b267fe947499bbd9c2f3834333e",
+    "tagged_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "tagged_results_sha256": "270ca176fb1c0c0264a8a09815618d88ed03b827b6ccbe6efefbd1fa95ceb7ed",
+    "verified_equivalent_outcomes": {
+      "legacy_default": "decision_verification_plan_incomplete: decision-active: decision_verification_required",
+      "legacy_skip_flags": "decision_verification_plan_incomplete: decision-active: decision_verification_required",
+      "valid_plan": true
+    }
+  },
+  "receipt_policy_verification": {
+    "runtime_source_commit": "33572a3aeb595c61d6968c381625f877ed333850",
+    "wheel_sha256": "4fcf96aa06e4193780a6ff31649d856d7a040f9b4c5fc8c8eef75b05a93b1b65",
+    "installed_members_verified": 1486,
+    "scope": "Existing Board Settings form and REST PATCH/GET, fresh SQLite sessions and the native Card-start gate consuming the same persisted receipt. The evaluator uses a fixed clock offset from capture. The full Card transition and restart for these three receipt settings remain outside this probe.",
+    "settings": [
+      "target_resolution",
+      "preflight_freshness_seconds",
+      "minimum_trust"
+    ],
+    "policy_trials": [
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 1800,
+        "minimum_trust": "single_attestation",
+        "receipt": "current",
+        "allowed": true
+      },
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "receipt": "expired",
+        "allowed": false,
+        "diagnostic": "code_investigation_receipt_expired"
+      },
+      {
+        "resolution": "required",
+        "freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "receipt": "expired",
+        "allowed": true,
+        "diagnostic": "code_investigation_receipt_expired"
+      },
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 1800,
+        "minimum_trust": "corroborated",
+        "receipt": "trust_insufficient",
+        "allowed": false,
+        "diagnostic": "code_investigation_trust_insufficient"
+      }
+    ],
+    "below_minimum_freshness": {
+      "input": 59,
+      "status": 422,
+      "preserves_stored_settings": true
+    },
+    "source_tests": {
+      "junit_sha256": "ce427403dfe0bce96538aa30e4761b1defce1da047eb10420f6c3c3211c7bb32",
+      "results": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_file": {
+        "tests/test_spec_planning_code_evidence_parity.py": 1
+      }
+    },
+    "receipt_seed_regression": {
+      "junit_sha256": "b61f8ac9fc00e3a771fcc464dcd08408b0eed207e880cc52ed0174c56a402722",
+      "results": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_file": {
+        "tests/test_code_traceability_kg_rebuild_e2e.py": 6
+      }
+    },
+    "installed_tests": {
+      "junit_sha256": "26acc9174163890a9dd23770cf525c3946c69e8a025672c07bcfe9b9ee613f7e",
+      "results": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_file": {
+        "tests/test_spec_planning_code_evidence_parity.py": 2
+      },
+      "selected_tests": {
+        "tests/test_spec_planning_code_evidence_parity.py": [
+          "test_board_traceability_mode_patch_reaches_the_card_start_gate",
+          "test_board_receipt_policy_patch_reaches_the_card_start_gate"
+        ]
+      },
+      "source_sha256_lf": {
+        "tests/test_spec_planning_code_evidence_parity.py": "0179b45e4dbf1aa55348913b355eabfbb7404c97491868a54b47e0b2d09678f7",
+        "tests/test_code_traceability_kg_rebuild_e2e.py": "fe8d399dfa483d5d80dead0f6359f90b0852ee488ad8cc3450d6f047f0cc75aa"
+      },
+      "measurement_sha256": "a4f342f8ab6129f8275bcf7f927f03611579be0c5935503830a58e9734f98763"
+    },
+    "frontend": {
+      "passed": 34,
+      "case": "BoardSettingsForm — agent-mediated Code Traceability edits receipt resolution, freshness in minutes and minimum trust",
+      "report_sha256": "a8334208dbfc8fa413f18289c92b3169b34395141e008f0461732a42f6f5c514",
+      "test_source_sha256_lf": {
+        "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": "714bda0fe4d6b387b6ccc386cf7b4766579ad536c728b293a80e1052ba07944a"
+      }
+    }
+  },
+  "native_card_move_verification": {
+    "source_commit": "162ad179c49273331bd21d5a9537bfa77febfbba",
+    "route": "POST /api/v1/cards/{card_id}/move",
+    "board_policy_route": "PATCH /api/v1/boards/{board_id}",
+    "scope": "Board policy write, REST readback, fresh SQLite readback and native Card move of the same stored Task. The test fixes the receipt evaluation clock and does not restart the process.",
+    "previous": {
+      "runtime_source_commit": "20afb7b7",
+      "http_status": 409,
+      "response": {
+        "detail": "The target resolution receipt is not current and compatible."
+      },
+      "reproduction": {
+        "junit_sha256": "73400ea8a20241ff7244082f5e59e6c80953831d290de2d4194e0021682ad05a",
+        "results": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_module": {
+          "tests.test_spec_planning_code_evidence_parity": 1
+        }
+      },
+      "wheel_sha256": "4fcf96aa06e4193780a6ff31649d856d7a040f9b4c5fc8c8eef75b05a93b1b65"
+    },
+    "decisions": [
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "http_status": 409,
+        "code": "code_investigation_receipt_expired",
+        "stored_status": "not_started"
+      },
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 1800,
+        "minimum_trust": "corroborated",
+        "http_status": 409,
+        "code": "code_investigation_trust_insufficient",
+        "stored_status": "not_started"
+      },
+      {
+        "resolution": "required",
+        "freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "http_status": 200,
+        "diagnostic": "code_investigation_receipt_expired",
+        "diagnostic_scope": "native evaluator, advisory for this policy",
+        "stored_status": "in_progress"
+      }
+    ],
+    "conflict_fields": [
+      "detail.code",
+      "detail.message",
+      "detail.details",
+      "detail.remediation"
+    ],
+    "invalid_freshness": {
+      "seconds": 59,
+      "http_status": 422,
+      "previous_policy_preserved": true
+    },
+    "wheel": {
+      "sha256": "76d3d280fedcfa484f1518f0961e13327111b325e89dd18715669500689fec24",
+      "source_payload_sha256": "488df89fda69fff45f9531d58ff17bbee7b83961c3aeb1ffb86d810a7e836f5b",
+      "verified_members": 1486,
+      "changed_runtime_members": [
+        "pulse_lite/api/cards.py"
+      ],
+      "registration_count": 464,
+      "identical_openapi_and_registrations_sha256": "925d9e4b7e0dec99c8fac23ba9b5b65610dd4bf0a38a203ead5870af06a0085e",
+      "proof_sha256": "3eed458fa7d05f91ea483bcb994514ef965ec8605affcda4fa516fc583062af5"
+    },
+    "test_sources_sha256_lf": {
+      "tests/test_card_move_route_contract.py": "418e0f94e0c34b176dc1b38e17c2e2ccd05ae9eea3ea8b7d1376b86db7e7a1e5",
+      "tests/test_lite_bug_regression.py": "fed21ff821f0395c2cb9b30c7096d45e775419f45e688c632cf3dd49386311e7",
+      "tests/test_spec_planning_code_evidence_parity.py": "a68c621a6e61f8759a52072c456aaecd94ecc578036ea29d8942100b335ca0be",
+      "tests/test_spec_planning_lint_parity.py": "1ba3ca9bbaadb1bd16c1e9559d180e25d82cdb10c386d9fc980676ac9d37c836"
+    },
+    "selectors": [
+      "tests/test_spec_planning_code_evidence_parity.py::test_board_receipt_policy_patch_reaches_the_card_start_gate",
+      "tests/test_card_move_route_contract.py",
+      "tests/test_lite_bug_regression.py"
+    ],
+    "source": {
+      "junit_sha256": "6cb82793d07f12dec58f728190e4d2e51150f0ec9dee8b88f48579311cbec124",
+      "results": {
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "tests.test_card_move_route_contract": 19,
+        "tests.test_lite_bug_regression": 11,
+        "tests.test_spec_planning_code_evidence_parity": 1
+      }
+    },
+    "installed": {
+      "junit_sha256": "f37224ce6ebaefa7dafb2ebe31e18990c761f2b1881c6f074033c147ab94e230",
+      "results": {
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "tests.test_card_move_route_contract": 19,
+        "tests.test_lite_bug_regression": 11,
+        "tests.test_spec_planning_code_evidence_parity": 1
+      }
+    }
+  },
+  "advanced_policy_controls_verification": {
+    "scope": "Paired source comparison, rendered form callbacks and existing domain tests. The installed REST restart and persistence proof ran separately.",
+    "tagged_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "tagged_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "runtime_source_commit": "062f5e0fdec6cea0cf4011b26ab23a9d513a0b98",
+    "form_source": "frontend/src/components/board/BoardSettingsForm.tsx",
+    "form_source_sha256_lf": "8c1bc7c7930e7f858030bff6477fc3d6dd143576d71381ee45a3ba86b791da1c",
+    "fields": {
+      "accepted_attestor_policy": {
+        "label": "Accepted attestor policy",
+        "edited_value": "granular_permission_and_board_allowlist",
+        "matching_tagged_control_sha256_trimmed_lines": "9c7943b37eb38a4faa19ff52d73108103e285689522337f6f3d375b092d020c0",
+        "matching_tagged_typed_field_sha256_ast": "774d2289ea4caf39bc1fb62e4bcb9d969576dd609528b9f9086d7825fa11faac"
+      },
+      "evidence_attestation": {
+        "label": "Evidence receipt requirement",
+        "edited_value": "required",
+        "matching_tagged_control_sha256_trimmed_lines": "8a6ada623d1941df3c6998ea645152880e2d324641fbe9f4c09f76d8f210669e",
+        "matching_tagged_typed_field_sha256_ast": "e1dbbbc3c540da9f483f41d9588a9c28db818c56155c4ff9edf7abe6187c34d1"
+      },
+      "overlap_policy": {
+        "label": "Implementation overlap policy",
+        "edited_value": "block_parallel",
+        "matching_tagged_control_sha256_trimmed_lines": "19911c257843e6b6b7f9ab0b2aa98babae46340e20286711d148db999ea72084",
+        "matching_tagged_typed_field_sha256_ast": "a09ab69f709837d628ece0f156c215cad445423d6c8f4d037c4ca5018f3c7bd4"
+      },
+      "observed_state_policy": {
+        "label": "Observed source state policy",
+        "edited_value": "require_committed_attestation",
+        "matching_tagged_control_sha256_trimmed_lines": "c9c68fac9a494526f827a6ae143c98466885fc37956d627f557d07c1468ebdbe",
+        "matching_tagged_typed_field_sha256_ast": "473f27450899499f91a89b7a07b86276868530a82701b8d0aef2a12a58882d96"
+      },
+      "receipt_content": {
+        "label": "Receipt content retention",
+        "edited_value": "metadata_only",
+        "matching_tagged_control_sha256_trimmed_lines": "c8bbcc34d8d9b2754560da77b1606c2d31323ed0ec6b2624ffb61071bb31fa4f",
+        "matching_tagged_typed_field_sha256_ast": "87fb2a1ceea1741b03425d80e88f67c29a4953e1df4bcbfc661f02561e37013a"
+      }
+    },
+    "frontend": {
+      "junit_sha256": "0389ad2c5815bea5317764b1b88046ee4d9c9ab7ffeef76cd5665356000c655b",
+      "results": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "src/components/board/__tests__/BoardSettingsForm.test.tsx": 39
+      },
+      "target": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+      "test_source_sha256_lf": "59a9c0893752dec11a08ff1090e371c8c8235297e0edd9d95439ca3dd12776d3",
+      "typescript_no_emit_exit_code": 0,
+      "assertions": [
+        "Each named combobox displays the prior value.",
+        "Editing sends the full policy with one changed field.",
+        "The control renders the edited value when the settings prop updates."
+      ]
+    },
+    "domain_source": {
+      "junit_sha256": "30cbd3ec73e08e09336c316196465a2e0f6e6ff08946015d07e512f908b9392e",
+      "results": {
+        "tests": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "tests.test_delivery_inline_execution": 15,
+        "upstream.core.tests.test_code_traceability_application": 32,
+        "upstream.core.tests.test_code_traceability_gate": 17
+      },
+      "targets": [
+        "upstream/core/tests/test_code_traceability_application.py",
+        "upstream/core/tests/test_code_traceability_gate.py",
+        "tests/test_delivery_inline_execution.py"
+      ],
+      "test_sources_sha256_lf": {
+        "upstream/core/tests/test_code_traceability_application.py": "8c494be6752574eca5b116fc0c7211e712b447d05fbf99280f18207c3f049ff4",
+        "upstream/core/tests/test_code_traceability_gate.py": "761974822fc59140c5e7b4a7e14850670adfcd22c81724b45f09173d4fe35a3d",
+        "tests/test_delivery_inline_execution.py": "a49f5b8c6503ddf9b456fdd2dc044f654263f9e0ca6d64f9c51345160aa640bf"
+      },
+      "selected_cases": [
+        "test_replay_rechecks_current_attestor_allowlist",
+        "test_card_gate_checks_current_resolution_overlap_and_advisory_mode",
+        "test_evidence_is_server_owned_immutable_and_superseded_atomically",
+        "test_resolution_and_execution_replay_ignore_later_live_target_state",
+        "test_partial_receipt_records_missing_capability_but_cannot_authorize_it"
+      ]
+    },
+    "prior_rest_restart_evidence": {
+      "path": "inventory/r5-board-settings-runtime-verification.json",
+      "source_commit": "3c70be7dee2b5f50eb357070a6677c45e420a9d9"
+    }
+  },
+  "public_receipt_gate_transport_verification": {
+    "test_parent_commit": "e1db30ecc3275bfc7f0edf05cc9caad939d549a9",
+    "test_source": "tests/test_spec_planning_code_evidence_parity.py",
+    "test_source_sha256_lf": "3d7dd7e0be5e46e018e172ba765463bccb45e5cadf1f213952965848e64824de",
+    "test_case": "test_board_receipt_policy_patch_reaches_the_card_start_gate",
+    "scope": "Board Settings REST and fresh SQLite sessions with a fixed clock and one Task, resolution and accepted technical receipt. FastMCP Client exercises the public Lite host in process.",
+    "mode": "blocking",
+    "policy_trials": [
+      {
+        "target_resolution": "required_current_receipt",
+        "preflight_freshness_seconds": 1800,
+        "minimum_trust": "single_attestation",
+        "native_receipt_currentness": "current",
+        "public_gate_result": "pass",
+        "blocked_reason_code": null
+      },
+      {
+        "target_resolution": "required_current_receipt",
+        "preflight_freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "native_receipt_currentness": "expired",
+        "public_gate_result": "fail",
+        "blocked_reason_code": "code_investigation_receipt_expired"
+      },
+      {
+        "target_resolution": "required",
+        "preflight_freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "native_receipt_currentness": "expired",
+        "public_gate_result": "pass",
+        "blocked_reason_code": null
+      },
+      {
+        "target_resolution": "required_current_receipt",
+        "preflight_freshness_seconds": 1800,
+        "minimum_trust": "corroborated",
+        "native_receipt_currentness": "trust_insufficient",
+        "public_gate_result": "fail",
+        "blocked_reason_code": "code_investigation_trust_insufficient"
+      }
+    ],
+    "transport_checks": [
+      "pulse_next shows the saved settings and distinct policy revisions for the four configurations.",
+      "The Task start gate identifies the target Task and carries the guide's subject revision.",
+      "The REST preview and pulse_next give the same start eligibility and identical blocking explanations.",
+      "Both blocked configurations omit the start recommendation. pulse_transition and the Card Move route return the corresponding typed reason. A fresh SQLite read after both attempts confirms the Task remains not_started.",
+      "The native evaluator retains the expiry diagnostic under the resolved-target policy. The guide reports pass, and a final REST move under that policy persists in_progress."
+    ],
+    "focused_source": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-outcome-repro/junit.xml",
+        "sha256": "ee2c08a5f410b5d6ccca7ee8fcdeb128faeead3331c085edd044bf4ca57948ee"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-outcome-repro/pytest.log",
+        "sha256": "4e67325d7fa9f1ec4a67fdb5412e7635de6f11eabe3ac86d0c372e4f7cd54cdc"
+      }
+    },
+    "related_source": {
+      "verified_test_source_commit": "5a649c322498b54b876063bf662f0d661e606c37",
+      "tests": 120,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 120,
+      "modules": [
+        "tests/test_lite_completion.py",
+        "tests/test_lite_lifecycle_transition_transport.py",
+        "tests/test_native_operational_remediation.py",
+        "tests/test_spec_planning_code_evidence_parity.py",
+        "tests/test_spec_planning_critical_context_parity.py",
+        "tests/test_spec_planning_dependency_parity.py",
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_planning_policy_parity.py",
+        "tests/test_spec_planning_resource_parity.py"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-qualified-retest/junit.xml",
+        "sha256": "97f4aed23513e95455326c7feedcec33d5c3596d9280069827b4c16093a1c2b6"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-qualified-retest/pytest.log",
+        "sha256": "d72b1ef87b82d10e616b22655172389cc36c328ad0229be96c15894d38d6fa97"
+      }
+    },
+    "fixture_isolation": {
+      "symptom": "Completion returned the legacy task_validation_required after the planning fixture. Completion passed when executed alone.",
+      "cause": "The first deferred import of the Lite completion service bound a mocked resolver from the planning fixture.",
+      "change": "Register the fixture adapter in the runtime registry. The existing test isolation restores its baseline between cases.",
+      "fixture_source": "tests/test_spec_planning_lint_parity.py",
+      "fixture_source_sha256_lf": "b0fd18f1a94c992e5e0f03ba595fcecb03f66b776c6ecc90c07e75ae06167810",
+      "first_combined_run": {
+        "tests": 41,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 40,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-qualified/junit.xml",
+          "sha256": "a50ec6d20a8d13feeb047617ed15da1bc9cf1cacaef34144063288a2f5e6a64b"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-qualified/pytest.log",
+          "sha256": "418a61fa9e46ff5d25d6b6119f5c5c31e6bf35b040cca68b80aca0920599a9f1"
+        }
+      },
+      "completion_in_isolation": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/completion-qualifier-isolation-repro/junit.xml",
+          "sha256": "d6bdd43878b8a571081650d2e93237803da6809c009c91b3ede1089c1aac83b7"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/completion-qualifier-isolation-repro/pytest.log",
+          "sha256": "a350059b9b908216f7b0f6a7f5127b98b407e7def252282065f518a038c10e09"
+        }
+      },
+      "ordered_retest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-ordered-retest/junit.xml",
+          "sha256": "bb14cfaae10b3f82d6066b1b155d48cde28c1f1050399dcc3e462ef03dd54141"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-ordered-retest/pytest.log",
+          "sha256": "d401a23da0e27514b7ebe2ace58c0a22ef3b9885b26cf354e1303ce4b72a2737"
+        }
+      }
+    }
+  },
+  "observed_state_gate_verification": {
+    "test_parent_commit": "5a649c322498b54b876063bf662f0d661e606c37",
+    "test_case": "test_board_receipt_policy_patch_reaches_the_card_start_gate[dirty_worktree]",
+    "test_sources_sha256_lf": {
+      "tests/test_spec_planning_code_evidence_parity.py": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34",
+      "tests/test_code_traceability_kg_rebuild_e2e.py": "4116047ff5f1090ddf898842b43696b4a08b41f852c37214884a512463473535"
+    },
+    "scope": "Real Board Settings and allowed-transitions routes, SQLite, and the in-process public Lite MCP host.",
+    "fixture": {
+      "declared_dirty": true,
+      "reproducibility_claim": "worktree_snapshot",
+      "attestation_state": "agent_attested_worktree",
+      "baseline_presence": "preexisting_worktree",
+      "baseline_provenance_note": "The module was present before this investigation.",
+      "mode": "blocking",
+      "target_resolution": "required_current_receipt",
+      "preflight_freshness_seconds": 1800,
+      "minimum_trust": "single_attestation"
+    },
+    "policies": {
+      "allow_dirty_attestation": {
+        "native_currentness": "current",
+        "public_gate_result": "pass"
+      },
+      "require_committed_attestation": {
+        "native_currentness": "committed_attestation_required",
+        "public_gate_result": "fail",
+        "typed_reason": "code_investigation_unavailable",
+        "rest_status": 409
+      }
+    },
+    "checks": [
+      "Both saved policy versions were read back from SQLite and reflected in the public guide.",
+      "The same current receipt and target resolution were used for both policies.",
+      "The strict policy blocked the Task start in native evaluation, the REST preview and public pulse_next.",
+      "Both start transports rejected the strict policy with the same reason and left the Task not_started.",
+      "Restoring allow_dirty_attestation permitted the same Task start and REST persisted in_progress."
+    ],
+    "source": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8,
+      "passed": 8,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-observed-state-gate-verified/junit.xml",
+        "sha256": "fb0457b62aa1c9df02f85af5bf88c0727e47a98d7221b757a5bc1459b5593d91"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-observed-state-gate-verified/pytest.log",
+        "sha256": "6dbebd26363343a9a36ee9f3d834391468cf30a2cdb9f36cd6316ceeab3257b6"
+      }
+    }
+  },
+  "overlap_policy_gate_verification": {
+    "test_parent_commit": "4db997a0",
+    "test_source": "tests/test_native_target_overlap_projection.py",
+    "test_source_sha256_lf": "32ed8e9330b26f6322fd734b3637de74d2b761c0d04c37f6ae33bc550b62529d",
+    "test_case": "test_board_overlap_policy_blocks_only_while_the_other_card_is_active",
+    "scope": "Board Settings and Card transition REST routes, native Code Traceability evaluation and public Lite MCP over SQLite.",
+    "fixture": {
+      "card_to_start": "card-2",
+      "other_card": "card",
+      "target_ids": [
+        "target-1",
+        "target-2"
+      ],
+      "overlap_severity": "high",
+      "shared_path": "src/module.py",
+      "acknowledged": false,
+      "target_resolution": "required_current_receipt",
+      "receipt_currentness": "current"
+    },
+    "trials": [
+      {
+        "overlap_policy": "off",
+        "other_card_state": "in_progress",
+        "public_gate_result": "pass"
+      },
+      {
+        "overlap_policy": "warn",
+        "other_card_state": "in_progress",
+        "public_gate_result": "pass"
+      },
+      {
+        "overlap_policy": "block_parallel",
+        "other_card_state": "in_progress",
+        "public_gate_result": "fail",
+        "typed_reason": "implementation_overlap_blocking",
+        "rest_status": 409
+      },
+      {
+        "overlap_policy": "block_parallel",
+        "other_card_state": "done",
+        "public_gate_result": "pass",
+        "persisted_card_state_after_mcp_start": "in_progress"
+      }
+    ],
+    "checks": [
+      "Each policy was read from a fresh SQLite session and shown by pulse_next.",
+      "The native overlap report retained the same high-severity pair under every policy while the other Card was active.",
+      "Native evaluation named the overlapping peer and pair of targets. The REST preview and public guide showed the same blocking explanation.",
+      "The blocked guide omitted the start action. Both mutation transports returned the same typed reason and SQLite retained not_started.",
+      "The fixture set the other Card to done. The saved policy stayed block_parallel, both previews allowed the start and pulse_transition persisted in_progress."
+    ],
+    "focused_source": {
+      "tests": 1,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-policy-focused-final/junit.xml",
+        "sha256": "5c15e1b7d0c02b0f2757fe46b0625cd97fd069c770876230915890d5ac73a01e"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-policy-focused-final/pytest.log",
+        "sha256": "fff2ab49ad1a93a07a4a8f767fe14fb84a774eaaad2da5c5ad22c7f759ef36e1"
+      }
+    },
+    "overlap_persistence_source": {
+      "tests": 14,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 14,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-relational-coverage/junit.xml",
+        "sha256": "3467c66bbfb7b02021a2ffcd476fc64f9851cb9977e64700f07037d5aff6eaaf"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-relational-coverage/pytest.log",
+        "sha256": "f41db757746207134be7aea6891cbe54f32251d053e29b23cf4ea936d03f88a1"
+      }
+    },
+    "final_combined_source": {
+      "test_source_commit": "1ba822b7a379d466c1d15c7e4970a0ecc17bc989",
+      "tests": 20,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 20,
+      "passed_by_module": {
+        "tests/test_native_target_overlap_projection.py": 6,
+        "tests/test_code_traceability_persistence.py": 14
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-policy-final/junit.xml",
+        "sha256": "cd9ab90b8be0e6791267d5f6177072f6d0c9822214c5fefe542efc53ed19fb74"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-policy-final/pytest.log",
+        "sha256": "4ef2d682b6c0538c3b5eef9498ac27097fc516f007471f74662f13dbbf499b73"
+      }
+    },
+    "retained_graph_check": {
+      "initial_run": {
+        "tests": 6,
+        "errors": 0,
+        "failures": 2,
+        "skipped": 0,
+        "passed": 4,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-runtime-cas/junit.xml",
+          "sha256": "cf00573393810f986f9075ae7de7b8e034f3796470b7f6eb59fa8ba09da9a9f2"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-runtime-cas/pytest.log",
+          "sha256": "777dfb050aca5afb518a0d3cdfac574ac54bd6d14e5e459829389a0f1b67b76b"
+        }
+      },
+      "initial_run_scope": "The new case initially failed on a missing fixture timestamp. A separate retained case failed closed at the graph health deadline.",
+      "isolation_control_source_commit": "4db997a0",
+      "original_retained_case_in_isolation": {
+        "tests": 1,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "passed": 1,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-retained-control-isolated/junit.xml",
+          "sha256": "891184ee64c8e61d16c4ddf8791cb601c0197e3393aafc56d013b5d90a2a24c2"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-retained-control-isolated/pytest.log",
+          "sha256": "519bf3f77edba83ac460aedc4cd6af3989f0f6d6c3d0a2b92a8c8910c3cc302d"
+        }
+      }
+    }
+  },
+  "receipt_content_policy_verification": {
+    "test_parent_commit": "0dddb1ff8d9aa5d328ca6dcf895d67bf995598bb",
+    "verified_test_source_commit": "0ee36659384f247bf8a27c0a4b11337a612efa43",
+    "test_source": "tests/test_code_traceability_rest.py",
+    "test_source_sha256_lf": "cb55253097384578a5feb95bdf6b9288df68a72311420c2abcae0092be8afa3b",
+    "test_case": "test_saved_board_receipt_content_controls_real_evidence_writes",
+    "scope": "Board Settings and native Code Traceability REST with real request transaction, SQLite and Board assignment. The test supplies the authenticated owner and agent principals.",
+    "safe_excerpt": {
+      "persisted_setting": "safe_excerpt",
+      "preflight_requires_safe_excerpt": true,
+      "evidence_submission_status": 201,
+      "excerpt_and_digest_read_back": true
+    },
+    "metadata_only": {
+      "persisted_setting": "metadata_only",
+      "preflight_requires_safe_excerpt": false,
+      "refused_operations": [
+        "same idempotency key replay",
+        "new evidence",
+        "supersession"
+      ],
+      "refused_excerpt_status": 409,
+      "refused_excerpt_code": "code_evidence_submission_failed",
+      "refused_excerpt_reason": "excerpt_forbidden_by_receipt_content",
+      "accepts_metadata_with_existing_receipt": true,
+      "accepts_metadata_with_reduced_capabilities_for_new_revision": true,
+      "metadata_persistence": "Both new evidence rows had null excerpt and excerpt digest.",
+      "historical_evidence": "The original evidence remained active with its original excerpt, digest and REST detail."
+    },
+    "same_revision_capability_change": {
+      "observed_reason": "code_investigation_receipt_conflicted",
+      "scope": "Initial check with the same declared revision, source and selector scope and a reduced capability set at the successor receipt.",
+      "tagged_core_sha": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "matching_core_ast_sha256": {
+        "src/core/services/code_investigation.py": "9da4ac1217e905956054748258d5668c2389a1e04a24ba942a0eca594fab7a64",
+        "src/core/services/code_evidence.py": "60adfc41138d45eeca265c58666c9365abc9faaf8e07459da63eaa6715fb262a"
+      },
+      "normalization": "Core package namespace relocation",
+      "initial_reproduction": {
+        "tests": 1,
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0,
+        "passed": 0,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-transport-repro/junit.xml",
+          "sha256": "74ab2fbd8dda7e3bb1403f1ba4067588bb07834754fa17fd101db1d340d9cb49"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-transport-repro/pytest.log",
+          "sha256": "a9e23d74f51f0a4d7a3e62f6a2bda6f0383fc63ed78e2ae7f88155f926ed7e89"
+        }
+      }
+    },
+    "rest_and_transport_source": {
+      "tests": 44,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 44,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-native-rest-verified/junit.xml",
+        "sha256": "d24dae4eb1ed7ae0b92be6cd0ac11d015b912ea0c514be1fb1dfd64665be5093"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-native-rest-verified/pytest.log",
+        "sha256": "4c0770d3cdb0c642e73af951a59ec0a58b5b5f7f5be4e00c9b45a7355ca84fc7"
+      }
+    },
+    "retained_core_source": {
+      "tests": 32,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 32,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-core-verified/junit.xml",
+        "sha256": "07c7bbee58d45718f5361e252005db3250045e02a6642ce2388ec4046f45cc72"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-core-verified/pytest.log",
+        "sha256": "db9c78d5e1ac2da67e4cc49be457c8fecbee946377c8d90d2980c55dad8766d4"
+      }
+    }
+  },
+  "refinement_evidence_attestation_verification": {
+    "verified_test_source_commit": "3dfccf45baa83b7f57d0b3850e15beccc2ef8f2a",
+    "test_parent_commit": "0ee36659384f247bf8a27c0a4b11337a612efa43",
+    "test_source": "tests/test_code_traceability_rest.py",
+    "test_source_sha256_lf": "2bc40f496864ec6e81b080a20191c2e99c275cc49acbb50aa822022ede970189",
+    "test_case": "test_required_refinement_evidence_gates_completion",
+    "rest_source": "src/pulse_lite/api/refinements.py",
+    "rest_source_sha256_lf": "d8f2e197fcc513ff66cede6dccc853002b676b81a84251e2fdc8732cfd01229e",
+    "scope": "Source runtime with real SQLite, Board Settings REST, relational and graph adapters, and public in-process MCP. The fixture supplies authenticated Board owner and agent principals.",
+    "policy": {
+      "mode": "blocking",
+      "receipt_content": "metadata_only",
+      "persisted_evidence_attestation": [
+        "none",
+        "preferred",
+        "required"
+      ]
+    },
+    "without_evidence": {
+      "none_and_preferred": "Native missing-evidence diagnostic is advisory and REST preview permits completion.",
+      "required": "Native evaluation blocks. The REST preview and public guide agree on the reason. The guide carries the Refinement scope and revision and omits transition:done.",
+      "reason": "code_evidence_attestation_required",
+      "before_rest_status": 400,
+      "before_rest_detail": "A current, materially compatible Code Evidence mapping is required.",
+      "after_rest_status": 409,
+      "after_rest_detail_fields": [
+        "code",
+        "details.refinement_id"
+      ],
+      "mcp": "pulse_transition rejects completion with the same typed reason.",
+      "persistence": "Both rejected mutations leave the Refinement in Review at version 1 without a snapshot."
+    },
+    "with_technical_evidence": {
+      "uncited_reason": "code_evidence_materiality_link_required",
+      "current_citation": "Review to Draft advances the subject version. A fresh receipt and evidence for that version use the same source. Adding evidence:<id> to the existing analysis preserves the current Draft version.",
+      "outcome": "Under the same required policy, REST preview allows completion, the public guide passes the gate, and MCP completes the Refinement.",
+      "snapshot": "The immutable snapshot retains both active evidence records and lists only the current receipt in its current receipts manifest."
+    },
+    "before_change_reproduction": {
+      "tests": 1,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "passed": 0,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-composed-envelope-repro/junit.xml",
+        "sha256": "e9be51be1c7c8fa512a5cb2e732355ad066b257372a883ea83a2b0ea53bb0dfa"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-composed-envelope-repro/pytest.log",
+        "sha256": "651d554ed412a9904108bfa7c06b1bb4a1ce84a786e3288a34678d7bf564e8c8"
+      }
+    },
+    "rest_and_transport_source": {
+      "tests": 47,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 47,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/junit.xml",
+        "sha256": "cb28d6c6408cfe774f349d3e56aeb0d9bd06f4ecff546aa9397c0938c36d16a3"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/pytest.log",
+        "sha256": "a27dc91ac14ea2bb69ac9ae6245659bb0c51eee5330250f69199bbd62011bb1c"
+      },
+      "files": [
+        "tests/test_code_traceability_rest.py",
+        "tests/test_code_traceability_transport_parity.py",
+        "tests/test_lite_lifecycle_transition_transport.py",
+        "tests/test_lite_completion.py"
+      ]
+    },
+    "retained_core_source": {
+      "tests": 49,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 49,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-core-policy/junit.xml",
+        "sha256": "c7c7ef40192f2a4620ff53459d39d3b1dd26e2c1336c5554b3e256df9c043b0a"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-core-policy/pytest.log",
+        "sha256": "fe65a2d54633687afedc74a462b79d9bfe3bbefc4f0550bba713a72d469f2323"
+      },
+      "files": [
+        "upstream/core/tests/test_code_traceability_gate.py",
+        "upstream/core/tests/test_code_traceability_application.py"
+      ]
+    },
+    "frontend_consumers": {
+      "tests": 52,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 52,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-frontend-consumers/junit.xml",
+        "sha256": "47437dbb1173f2bd8e26aad0701b9b26fdd81429608a249f10a31970333c04d4"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-frontend-consumers/vitest.log",
+        "sha256": "b17793bf6e0f07f2207d6ac3939f03359b1820f60f26bd3826f313273cda82c6"
+      },
+      "scope": "Existing authFetch and RefinementModal suites covering response parsing, lifecycle, cancellation and ambiguity."
+    },
+    "generated_refinement_router_openapi": {
+      "paths": 16,
+      "openapi_sha256": "a87602809ff1a989abe835df7a614045b7fe11d13e3187948bef05e2f4123ae0",
+      "matches_previous_source_router": true,
+      "artifact": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/router-openapi-comparison.json",
+        "sha256": "bdf9acb8f7a969de4c0905ec3c235352497281da8bf751da25d09480b76af055"
+      }
+    },
+    "installed_wheel_verification": {
+      "candidate_commit": "3dfccf45baa83b7f57d0b3850e15beccc2ef8f2a",
+      "scope": "Wheel installed outside the checkout using the existing dependency environment. The frontend audit compares pinned Git source and the archive includes the committed frontend bundle.",
+      "wheel": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "75d281f91f85741c0670ada4655852c3e279ae146752d198d2f3ea0342687cee"
+      },
+      "archive": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "48ad164e9b6ad9f6b560cafbd2c1523437108f38af84f3d4c87d276bbac0a13f",
+        "record_path": "okto_pulse_lite-0.4.3.dist-info/RECORD",
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/verified-wheel-archive.json",
+          "sha256": "0efdd549ce9bd776a38c03733874acac57a2ab57d33c08b90dc177b5748dce10"
+        }
+      },
+      "policy_tests": {
+        "passed": 2,
+        "cases": [
+          "test_required_refinement_evidence_gates_completion",
+          "test_saved_board_receipt_content_controls_real_evidence_writes"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-validation/junit.xml",
+          "sha256": "847143e3d767c166cd5d4311fba918a256dd92186505350f20e44a050add12e4"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-validation/pytest.log",
+          "sha256": "5917af6e86fe12947d9606303b000614d5aa22f08610c32cf5a4932473f39869"
+        }
+      },
+      "catalog_and_resource_tests": {
+        "passed": 5,
+        "cases": [
+          "test_lite_protocol_validates_scope_schema_and_guide_fallback",
+          "test_catalog_lists_eight_metadata_entries_without_reading_markdown",
+          "test_each_guide_matches_its_contract_and_metadata",
+          "test_unknown_guide_is_not_resolved_as_a_file",
+          "test_mcp_resource_projection_matches_fallback_reads_without_eager_bodies"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-validation/catalog-junit.xml",
+          "sha256": "e0e7de86af6685f2e60fda5dbd4d7e88a78c788f32015e6830f644c4e39640af"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-validation/catalog-pytest.log",
+          "sha256": "743757b9f79058cc3deb719bb682c3a4d7c7f6d469d07d29873cb3c4dca53c7f"
+        },
+        "public_tool_schemas_verified": 38,
+        "public_operational_resources": 8,
+        "scope": "Public catalog, matching native and pulse_read guide content, and lazy resource enumeration."
+      },
+      "mcp_crosswalk": {
+        "baseline_tool_count": 290,
+        "native_tool_count": 290,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-mcp-crosswalk.json",
+          "sha256": "6903ab17980bdf088a7a467dab6f583c50096cdd628270cb61e1e14831022725"
+        },
+        "public_tool_count": 19,
+        "previous_report_with_equal_contract_measurements": "inventory/r5-installed-mcp-crosswalk.json"
+      },
+      "rest_contract": {
+        "baseline_route_registrations": 425,
+        "installed_route_registrations": 464,
+        "installed_openapi_canonical_sha256": "f47b4ae45eb7d36f24808f33e155dc2dda2fdc7c09e766c69b8f9f5c7f722528",
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-rest-contract.json",
+          "sha256": "f9390a62b887707745d944f325b5f900586b93f77f826e4fc95d8235e757e75a"
+        },
+        "removed_operations": 0,
+        "classified_additions": 39,
+        "changed_operation_declarations": 18,
+        "previous_report_with_equal_contract_measurements": "inventory/r5-a92-installed-rest-contract.json"
+      },
+      "frontend_source": {
+        "original_paths": 736,
+        "unchanged_paths": 673,
+        "modified_paths": 63,
+        "added_paths": 6,
+        "removed_paths": 0,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/ui-source-audit.json",
+          "sha256": "3fe216ed37a0002343e830561001077275ebb6669fc53b35806dfb089231e1ce"
+        }
+      },
+      "sqlite": {
+        "scope": "Installed relational metadata and in-memory SQLite schema. Existing database files were not opened.",
+        "format": 411,
+        "preserved_models": 168,
+        "preserved_tables": 168,
+        "preserved_sqlite_objects": 1043,
+        "added_authorized_sqlite_objects": 15,
+        "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "baseline_schema_sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+        "source_files": {
+          "pulse_lite.adapters.current_relational_schema": {
+            "path": "pulse_lite/adapters/current_relational_schema.py",
+            "sha256": "d0150ead93ec92216e7ac972aabb5d6480e19e6449fbe301c9f2e487d2eb3097"
+          },
+          "pulse_lite.adapters.sqlalchemy_models": {
+            "path": "pulse_lite/adapters/sqlalchemy_models.py",
+            "sha256": "ace797fe7feb11438a74474fae4de93029283d3da11dd07678c0b02a2251717d"
+          }
+        },
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-relational-comparison.json",
+          "sha256": "a6f603c3d65681f587e43a8a3ca4ecde6e1981ea971b11e9284846d51d8c7d63"
+        }
+      }
+    }
+  },
+  "card_execution_policy_verification": {
+    "test_parent_commit": "ee096cdfe503eac34a3bb85aa250c6b747b31154",
+    "test_source": "tests/test_code_traceability_rest.py",
+    "test_source_sha256_lf": "9261af9425acec18065512b070ebf2465195bf5b8422e9cc278829e4d66e688b",
+    "test_case": "test_saved_board_code_traceability_controls_card_completion",
+    "scope": "Card completion from In Progress, using saved Board Settings REST, the real SQLite Unit of Work, native Code Traceability routes, REST transition preview and Card move, and the public Lite MCP host. The fixture supplies the local owner and Board-assigned agent identities.",
+    "without_execution_record": {
+      "advisory_mode": "The native evaluator reports target_execution_disposition_required as advisory. REST and the MCP guide allow completion.",
+      "blocking_mode": "The native diagnostic blocks. REST preview and the MCP guide report the same reason. REST returns HTTP 409 and pulse_transition returns the typed reason. SQLite retains In Progress.",
+      "seed": "One active implementation target and a prior accepted technical receipt establish that the contextual receipt alone does not satisfy completion."
+    },
+    "with_execution_record": {
+      "saved": "The Board-assigned agent opens an investigation, submits the result receipt through native REST, then records the target revision as touched.",
+      "corroborated": "The existing single-attestor execution receipt is insufficient after the saved trust increase. Both previews and writes use code_investigation_trust_insufficient. SQLite retains In Progress.",
+      "single_attestation": "Restoring single-attestation trust passes the same blocking mode. Both REST and MCP move the Card to Done in independent fixtures. The stored execution record still names the same result receipt, target revision and agent."
+    },
+    "source_regression": {
+      "tests": 49,
+      "passed": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/combined-source/junit.xml",
+        "sha256": "d557b0aef37655d4c6d395f382ba286ef227145ac1fe112ee0569d469f88707f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/combined-source/pytest.log",
+        "sha256": "79e9b3f81a0fe42447e021793c08cc7b6ba7a79cd6fbe747fc3dfa5c27cdbb87"
+      },
+      "files": [
+        "tests/test_code_traceability_rest.py",
+        "tests/test_code_traceability_transport_parity.py",
+        "tests/test_lite_lifecycle_transition_transport.py",
+        "tests/test_lite_completion.py"
+      ]
+    },
+    "retained_core_evaluator": {
+      "tests": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/native-evaluator/junit.xml",
+        "sha256": "71b83a20ec8a479c9a3ae05b6f42a2cf27189bfdcecd47c5ff21c608016ded2d"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/native-evaluator/pytest.log",
+        "sha256": "1d582d50b940aeabcd20401d4312f21f0e98a90631c2fb13d82bad60f09c6d87"
+      },
+      "file": "upstream/core/tests/test_code_traceability_gate.py"
+    },
+    "installed_regression": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/installed/junit.xml",
+        "sha256": "4d319b36bbbd7f29011c3c294955f9c66adab0b4cf22c28fa208bf5f62584168"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/installed/pytest.log",
+        "sha256": "7bc62870b75b09541c8731088bdbea79be554b4f8fec7e42d753150dc2428023"
+      },
+      "source_commit": "3dfccf45baa83b7f57d0b3850e15beccc2ef8f2a",
+      "wheel": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "75d281f91f85741c0670ada4655852c3e279ae146752d198d2f3ea0342687cee"
+      },
+      "test_import_scope": "All loaded Core and Pulse Lite modules resolve from the installed wheel outside the checkout."
+    }
+  },
+  "current_attestor_and_refinement_verification": {
+    "previous_runtime_commit": "122fa69cf2dd49227140fcfa5476c485e1e06762",
+    "runtime_commit": "0a2cbe9c4a42af44e696b674a5ee10035889091b",
+    "gate_inventory": "gate_contract:code_attestor_admission",
+    "test_source": "tests/test_code_traceability_rest.py",
+    "test_source_sha256_lf": "b4a3f76d9bd97afa20fe29845e6da54c1d598907e32f99385f9fb0616451da8b",
+    "scope": "The isolated SQLite fixture supplies the authenticated Board owner and agent. Native REST Board Settings, the real Unit of Work, investigation admission, and the public Refinement transitions run in the new candidate.",
+    "attestor_admission": {
+      "assigned_under_board_allowlist": "Native REST opened the investigation.",
+      "revoked_under_board_allowlist": "Core refused replay with code_investigation_attestor_mismatch and actor_not_in_board_allowlist.",
+      "revoked_under_granular_permission": "The pre-authorized Core command replayed the original request. REST still refused with 404. SQLite contained exactly one request."
+    },
+    "refinement_review_compatibility": {
+      "previous": "The saved evidence appeared missing after Draft to Review wrote a quality assessment projection history row.",
+      "current": "A current uncited receipt reports code_evidence_materiality_link_required. A later cited current receipt passes and the completed snapshot preserves historical evidence and the current receipt.",
+      "compatibility_rule": "Ignore only the exact Review admission projection audit when evaluating the contiguous equal-digest source history. Preserve the existing Review-to-Approved audit compatibility."
+    },
+    "previous_source_regression": {
+      "outcomes": {
+        "passed": 32,
+        "failure": 1
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 18,
+        "tests.test_delivery_inline_execution": 15
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/regression.xml",
+        "sha256": "3e535921c83260b9518dbc8432e6d56c2033566c3fee15b32c569ef452339d1c"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/regression.log",
+        "sha256": "a4ff9429a5fce2ab5393158214f056f2370b8f84cf36c4ead9d81fde8a6474c1"
+      }
+    },
+    "isolated_previous_reproduction": {
+      "outcomes": {
+        "failure": 1
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/refinement-alone.xml",
+        "sha256": "18b709c5cc65a1abd2b18ecf8968f50bf8c7b391dcc6993f753b61a1fd6044ef"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/refinement-alone.log",
+        "sha256": "f653fcbe3ec2a3d8849130bbb459c8bb6520ac27a9d33e38d840cc59593240da"
+      }
+    },
+    "current_source_regression": {
+      "outcomes": {
+        "passed": 80
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 18,
+        "tests.test_delivery_inline_execution": 15,
+        "tests.test_lite_review_policy": 2,
+        "upstream.core.tests.test_e2e043_source_context": 45
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/corrected.xml",
+        "sha256": "55a60851eeb1dd74aad6a8fcc4db6af2ba287f1de87f9c8b412217ad159f1bdd"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/corrected.log",
+        "sha256": "3c42a96110b52a1b5fb978c95d97b0c63209684b1e87b97e491ec864e566b5fb"
+      }
+    },
+    "installed_regression": {
+      "outcomes": {
+        "passed": 2
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 2
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/installed-fixed.xml",
+        "sha256": "8a5fac3a8a4ffc48ce5da9f9c7c035877ab6b2d3583aab97fae6d532d3ffab5f"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/installed-fixed.log",
+        "sha256": "dfbcc4a074b77815437bc8d86a3f81808708f0c7f79e05852f0828e399337060"
+      },
+      "changed_runtime_payload": [
+        "core/domain/refinement_source_compatibility.py"
+      ],
+      "application_import_provenance": "881 modules resolved within the installation outside the checkout.",
+      "wheel": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1484,
+        "payload_sha256": "7121f6a5e8a6087ea7db78de7ea49c7331b7573d32d4542f445a80058afe7f5a",
+        "wheel_sha256": "ccebfdd06041287c26271d1f05f45bbcb93da5267601662a23d4c23768a71c36",
+        "installed_member_count": 1488
+      }
+    },
+    "previous_board_restart": "inventory/r5-board-settings-runtime-verification.json"
+  },
+  "live_policy_restart_verification": {
+    "scope": "Installed CLI, public MCP HTTP, native Board Settings, transition preview and Card move routes. A synthetic accepted receipt and implementation target were inserted while the disposable home was stopped. Real schema constraints and the real clock remained active.",
+    "runtime_wheel_source_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+    "authority": [
+      "K06",
+      "M08",
+      "A16",
+      "A17",
+      "A68",
+      "A92"
+    ],
+    "settings": [
+      "code_traceability.minimum_trust",
+      "code_traceability.preflight_freshness_seconds",
+      "code_traceability.target_resolution"
+    ],
+    "installed_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+      "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+      "installed_member_count": 1488
+    },
+    "cases": {
+      "expired": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 300,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": "code_investigation_receipt_expired: The target resolution receipt is not current and compatible.",
+        "public_mcp_gate": "fail",
+        "public_mcp_reason": "code_investigation_receipt_expired",
+        "move_http": 409,
+        "stored_status": "not_started",
+        "observed_at": "2026-11-27T16:59:56.068711+00:00"
+      },
+      "insufficient_trust": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "corroborated",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": "code_investigation_trust_insufficient: The target resolution receipt is not current and compatible.",
+        "public_mcp_gate": "fail",
+        "public_mcp_reason": "code_investigation_trust_insufficient",
+        "move_http": 409,
+        "stored_status": "not_started",
+        "observed_at": "2026-11-27T17:00:29.359277+00:00"
+      },
+      "target_required": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 300,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": null,
+        "public_mcp_gate": "pass",
+        "public_mcp_reason": null,
+        "move_http": 200,
+        "stored_status": "in_progress",
+        "observed_at": "2026-11-27T17:00:51.628547+00:00"
+      }
+    },
+    "control_board_unchanged": true,
+    "invalid_write_http": 422,
+    "artifact": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-traceability-restart-04b91ba7-03/traceability-restart.json",
+      "sha256": "5f480703becfb161d14a19f15736b62152cbce9fc55e42629e1b790e2adc654c"
+    },
+    "source_regressions": {
+      "passed": 3,
+      "source": "tests/test_spec_planning_code_evidence_parity.py",
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-traceability-restart-04b91ba7-02-source.xml",
+        "sha256": "724e87e0f22fb1f4d7909fec05b0c6644b214e91896b8f97b3c32f2b8bddf9c9"
+      }
+    },
+    "qualified_replay": {
+      "runner": {
+        "path": "inventory/evidence/traceability-policy-restarts/traceability-restart.py",
+        "sha256": "4adfa21d433b3cdf038deed560da941a37d35e07070fc5e311fa141fb97e9e18"
+      },
+      "observations": {
+        "path": "inventory/evidence/traceability-policy-restarts/traceability-restart.json",
+        "sha256": "65d41fa5625a06ff5dbf4e71e9def60f3fbc135c21b6566268e2ff24c8914e34"
+      },
+      "junit": {
+        "path": "inventory/evidence/traceability-policy-restarts/source.xml",
+        "sha256": "6adfcfcad65adb9cc4bb512b6832f97722b35127ff04ec1ea3baeb4f64a2c979"
+      },
+      "source": {
+        "path": "tests/test_spec_planning_code_evidence_parity.py",
+        "commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+        "sha256_lf": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34"
+      }
+    }
+  },
+  "refinement_evidence_attestation_after_restart": {
+    "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "control_board_unchanged": true,
+    "fixtures": "Two identical brownfield Refinements with absent attestations and resource not-applicable records.",
+    "observed": {
+      "preferred": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "rest_blocked_reason": null,
+        "mcp_gate_result": "pass",
+        "mcp_gate_reason": "The transition preview allows this edge.",
+        "rest_move_status": 200,
+        "stored_status": "done"
+      },
+      "required": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "rest_blocked_reason": "code_evidence_attestation_required: A current, materially compatible Code Evidence mapping is required.",
+        "mcp_gate_result": "fail",
+        "mcp_gate_reason": "code_evidence_attestation_required: A current, materially compatible Code Evidence mapping is required.",
+        "rest_move_status": 409,
+        "public_mcp_transition_blocked": true,
+        "stored_status": "review"
+      }
+    },
+    "runtime_wheel_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+    "artifacts": {
+      "observations": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.json",
+        "sha256": "7c9ac403e87aaa7aa5007754041765bb4e7fcf567b047c59ec178209a9cf65ce"
+      },
+      "script": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.py",
+        "sha256": "817d57c5da848b94624a06fb28af2dc59e57aad60c616e22cfdedcd4d2b18934"
+      },
+      "log": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.log",
+        "sha256": "1f802db2d76fa2e0b9954fa35135ec5b4e94565c18504e1d4722b0ef3005f309"
+      },
+      "terminal": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/refinement-policy.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "runtime_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+      "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    }
+  },
+  "additional_policy_restarts": {
+    "runtime_wheel_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+    "tested_checkout": "7cec19fbc95d3f8f0aa704fa121deb374235792b",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+      "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "trials": {
+      "observed-state": {
+        "policy_field": "observed_state_policy",
+        "strict": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "require_committed_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": "code_investigation_unavailable: The target resolution receipt is not current and compatible.",
+          "public_gate_result": "fail",
+          "policy_revision": "a883f2684d2559b67ac6ca78c787385d97d91b5f29aa7c045ecbaa1d7d5175d7",
+          "rest_move_status": 409,
+          "public_transition_reason": "code_investigation_unavailable",
+          "stored_status": "not_started",
+          "card_unchanged": true
+        },
+        "relaxed": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": null,
+          "public_gate_result": "pass",
+          "policy_revision": "0900073cc9ed5424ae6519372a7b147933a41a5d42cac217eeba6d4a2c3c934f",
+          "public_transition_reason": null,
+          "stored_status": "in_progress"
+        },
+        "origins": "Disposable homes. Only the starting Spec, Task and traceability records were staged offline.",
+        "control_board_unchanged": true,
+        "seed_evidence_unchanged": {
+          "receipts": 1,
+          "targets": 1,
+          "sha256": "f010193269fdf0100da136acdce436a6835d964af4e82b973118e5c9a5e1dcba"
+        },
+        "overlap_peer_stayed_active": false,
+        "report": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/observed-state.json",
+          "sha256": "feb6adb2def8e7cfdfd21e303cd3d822e02833e8f3f08bfc5e771404a7445aac"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/observed-state.log",
+          "sha256": "23cd5d5c97755fd9f3f9a09b5b3aec820a04652b9138a2413cb580f0ca7b71f8"
+        },
+        "terminal": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/observed-state.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "script": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/live.py",
+          "sha256": "0da9cd1c49b6aad9bc78b625d9280a2b992c61a83658fefe3fb1fa111922cc15"
+        }
+      },
+      "overlap": {
+        "policy_field": "overlap_policy",
+        "strict": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "block_parallel",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": "implementation_overlap_blocking: Another active Card has a high overlap on the current target.",
+          "public_gate_result": "fail",
+          "policy_revision": "1c60828feb7317dec00e8a85fb65c517bfada8b2ebe880100e4a1aeddc672490",
+          "rest_move_status": 409,
+          "public_transition_reason": "implementation_overlap_blocking",
+          "stored_status": "not_started",
+          "card_unchanged": true
+        },
+        "relaxed": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": null,
+          "public_gate_result": "pass",
+          "policy_revision": "0900073cc9ed5424ae6519372a7b147933a41a5d42cac217eeba6d4a2c3c934f",
+          "public_transition_reason": null,
+          "stored_status": "in_progress"
+        },
+        "origins": "Disposable homes. Only the starting Spec, Task and traceability records were staged offline.",
+        "control_board_unchanged": true,
+        "seed_evidence_unchanged": {
+          "receipts": 2,
+          "targets": 2,
+          "sha256": "c9934c024cc4793b70a252d9aabf8d10c2db089b2a7db0fe116f0d773b85a048"
+        },
+        "overlap_peer_stayed_active": true,
+        "report": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/overlap.json",
+          "sha256": "504cba9cd13e077ab73fc3618e974529fd71c1d5d9beaf77bb274554cb6a5221"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/overlap.log",
+          "sha256": "f50e5006b8724b6eff2ea2b90bc9e0469db9b9a866b4491d02a8a002ecfcf9ff"
+        },
+        "terminal": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/overlap.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "script": {
+          "path": "inventory/evidence/traceability-policy-restarts/historical/overlap-replay.py",
+          "sha256": "40aecbb903ed15f74d789f07ff4031a4f40fc98bba3805789ed15edcce753276"
+        }
+      }
+    },
+    "receipt_content": {
+      "initial_policy": {
+        "mode": "advisory",
+        "evidence_attestation": "preferred",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "safe_excerpt"
+      },
+      "policy_read_back_after_restart": {
+        "mode": "advisory",
+        "evidence_attestation": "preferred",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "control_board_unchanged": true,
+      "observed": {
+        "rejected_writes": {
+          "same_request": {
+            "http": 409,
+            "code": "code_evidence_submission_failed",
+            "reason": "excerpt_forbidden_by_receipt_content"
+          },
+          "fresh_request": {
+            "http": 409,
+            "code": "code_evidence_submission_failed",
+            "reason": "excerpt_forbidden_by_receipt_content"
+          },
+          "supersede": {
+            "http": 409,
+            "code": "code_evidence_submission_failed",
+            "reason": "excerpt_forbidden_by_receipt_content"
+          }
+        },
+        "metadata_only_http": 201,
+        "excerpt_omitted_reason": "not_submitted",
+        "historical_excerpt_unchanged": true
+      },
+      "report": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/receipt-content.json",
+        "sha256": "e62ce45307ac20b06111ef48669abefd655625a618141fc60d4c52d4d3db5f15"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/receipt-content.log",
+        "sha256": "3dff12871a387a657a955b2e2f361b0bda8a84fe75eaf8fcd286099faac34364"
+      },
+      "terminal": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/receipt-content.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "script": {
+        "path": "inventory/evidence/traceability-policy-restarts/historical/receipt-content.py",
+        "sha256": "b81dcb7dfa8502e0b41251c6fa6f06fa3a61120c26dc87a08a1cd35f7f0ae96c"
+      }
+    },
+    "source_regressions": {
+      "passed": 3,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/regressions.xml",
+        "sha256": "fbb5628f6423edfdc61da5f96d5b8e21c3893f9daa6fba3b5846e1ce28b0c11d"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/regressions.log",
+        "sha256": "f0eb909c187ef950393bfbd3859b73d1b67ef347e0cb7eb4a6cf461eb93af1ad"
+      }
+    },
+    "qualified_logs": {
+      "observed-state": {
+        "path": "inventory/evidence/traceability-policy-restarts/observed-state.log",
+        "sha256": "5442ae52523fe49447291336aff1a49e8f654c52d794482cc9158f291660695f"
+      },
+      "overlap": {
+        "path": "inventory/evidence/traceability-policy-restarts/overlap.log",
+        "sha256": "d6d44f8e726cda02a0f3b8c29721afdb8260e8311b5badd022072679fb6a0375"
+      },
+      "receipt-content": {
+        "path": "inventory/evidence/traceability-policy-restarts/receipt-content.log",
+        "sha256": "4921aa4b5e660cf9bfaf929f76f13b1bf95d5d4836981ca3ca66af65fd95932c"
+      }
+    },
+    "qualified_source_regressions": {
+      "junit": {
+        "path": "inventory/evidence/traceability-policy-restarts/regressions.xml",
+        "sha256": "c29f7192d137a608d03d19b6f759dacc50263195184b63488a77e3578470a00e"
+      },
+      "log": {
+        "path": "inventory/evidence/traceability-policy-restarts/regressions.log",
+        "sha256": "83749741072d79cc1aebdc082142808c40c868b78d4b955ea53a35941664b08d"
+      },
+      "sources": [
+        {
+          "path": "tests/test_spec_planning_code_evidence_parity.py",
+          "commit": "ff8b62c015f23940f90a02d807df23c010939840",
+          "sha256_lf": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34"
+        },
+        {
+          "path": "tests/test_native_target_overlap_projection.py",
+          "commit": "ff8b62c015f23940f90a02d807df23c010939840",
+          "sha256_lf": "32ed8e9330b26f6322fd734b3637de74d2b761c0d04c37f6ae33bc550b62529d"
+        }
+      ]
+    }
+  },
+  "paired_receipt_expiry": {
+    "scope": "The installed editions issue receipts at 60 and 1800 seconds after saving the Board field and restarting. A receipt that expires naturally stays expired after restoring the original setting and restarting. An exact replay keeps the same receipt. Native admission refuses new evidence using that expired receipt and accepts the control and the new receipt for the same source.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "runner": {
+      "path": "inventory/evidence/receipt-expiry-restart/receipt-expiry.py",
+      "sha256": "a233269f9a2629ec67bafaf6c799ad2e988db709e1c69ad35bed4f40e75e35ca"
+    },
+    "editions": {
+      "tagged": {
+        "observed": {
+          "path": "inventory/evidence/receipt-expiry-restart/tagged/observed.json.gz",
+          "sha256": "674192e70c52d785d42a12b453c3c799c15c053f4af8e1887b592b33928a9ca8"
+        },
+        "terminal": {
+          "path": "inventory/evidence/receipt-expiry-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/receipt-expiry-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "observed": {
+          "path": "inventory/evidence/receipt-expiry-restart/lite/observed.json.gz",
+          "sha256": "439528b3396c8d3d993096b5ac6d17b7703c72435cc3884af44f37686301ffeb"
+        },
+        "terminal": {
+          "path": "inventory/evidence/receipt-expiry-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/receipt-expiry-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  },
+  "paired_refinement_attestation_after_restart": {
+    "scope": "Current Lite and v0.4.3 Community create initial Ideations and Refinements through native REST. The installed editions compare three saved attestation policies, require evidence on one Board, and read the cited evidence and receipt in its immutable snapshot. After restoring preferred and restarting, the same previously refused Refinement completes without fabricated evidence.",
+    "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+    "editions": {
+      "tagged": {
+        "runner": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/runner.py",
+          "sha256": "b1737c06417f8d591c8925cfede7b457554aa24040704a164c57b3eca81b7030"
+        },
+        "observed": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/observed.json.gz",
+          "sha256": "9d63f0dfda8bd6f219d70ae48ecc79db69a7896f7d0357c02b6010083839f080"
+        },
+        "terminal": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/refinement-attestation-restart/tagged/installed.json",
+          "sha256": "abfd9d7dddbdb230e62d78524217e2f54e1d905873e483129040e2bb4d5aeb50"
+        }
+      },
+      "lite": {
+        "runner": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/runner.py",
+          "sha256": "52188c9be9fd98c2d4c95daddf4868947fdb97a4a7a122dba13e8811489a75d2"
+        },
+        "observed": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/observed.json.gz",
+          "sha256": "fe108f602522ee737700679292191002f9130a5906a326a5a48be8c403cbe923"
+        },
+        "terminal": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/terminal.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "installed": {
+          "path": "inventory/evidence/refinement-attestation-restart/lite/installed.json",
+          "sha256": "b8ee8dfebca20b0a5930bb8d74f9a5cbdfdbaf3ff30457bf0469addcc81c8893"
+        }
+      }
+    }
+  }
+}

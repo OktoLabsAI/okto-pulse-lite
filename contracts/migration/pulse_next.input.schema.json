@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_next:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
+  "properties": {
+    "board_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36
+    },
+    "target_type": {
+      "type": "string",
+      "enum": [
+        "board",
+        "story",
+        "ideation",
+        "refinement",
+        "spec",
+        "task",
+        "test",
+        "bug"
+      ]
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25
+    },
+    "validation_cycle": {
+      "type": "object",
+      "properties": {
+        "include_previous": {
+          "type": "boolean",
+          "default": false
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 25
+        },
+        "include_planning": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "validation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "board_blockers": {
+      "type": "object",
+      "properties": {
+        "stale_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 72
+        },
+        "filter_type": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "board_id",
+    "target_type",
+    "target_id"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "board_blockers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "const": "board"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "validation_cycle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "const": "spec"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "validation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "task",
+              "test",
+              "bug"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

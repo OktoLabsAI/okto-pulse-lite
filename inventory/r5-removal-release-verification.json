@@ -1,0 +1,786 @@
+{
+  "acceptance": {
+    "A05": "PASS",
+    "A92": "PENDING"
+  },
+  "upstream": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "changes": {
+    "R01": {
+      "justification": "Allow a local actor to advance without a mandatory human approval.",
+      "effect": "Direct Ideation evaluation and Refinement completion paths retain configured structural checks. Optional review remains available.",
+      "verification": [
+        "tests/test_lite_ideation_lifecycle.py",
+        "tests/test_lite_completion.py",
+        "inventory/r5-gate-policy-verification.json"
+      ]
+    },
+    "R02": {
+      "justification": "Let one actor perform the work and review it while retaining attribution.",
+      "effect": "Same-actor answers and reviewer admission are allowed. The stored enforce setting yields a warning and keeps the conflict references.",
+      "verification": [
+        "tests/test_lite_reviewer_attribution.py",
+        "tests/test_lite_mcp_messages.py",
+        "frontend/src/components/layout/Header.board-settings.test.tsx"
+      ]
+    },
+    "R03": {
+      "justification": "Remove mandatory Lite receipt emission and role reservations from the forward workflow.",
+      "effect": "The Lite registry omits the two formal receipt emitters. Conclusion and transition tests pass with an empty formal proof ledger. Historical authority records remain readable.",
+      "verification": [
+        "tests/test_lite_completion.py",
+        "tests/test_lite_mcp_host.py",
+        "MCP_TOOL_CROSSWALK.csv",
+        "inventory/r5-code-evidence-verification.json",
+        "tests/test_readiness_invalidation.py::test_target_execution_receipt_and_revocation_invalidate_consumer"
+      ]
+    },
+    "R04": {
+      "justification": "Use local keys with binary board assignment for Lite access.",
+      "effect": "The Lite agent panel grants or revokes access without editing a preset or a ceiling. The installed read and project create remain available despite stored negative legacy flags.",
+      "verification": [
+        "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "tests/test_lite_mcp_host.py",
+        "scripts/smoke_lite_wheel.py"
+      ]
+    },
+    "R05": {
+      "justification": "Keep user-recorded outcomes usable when no formal collector runs.",
+      "effect": "A scoped outcome can allow a configured completion check. The proof ledger and readiness views still read prior evidence.",
+      "verification": [
+        "tests/test_lite_completion.py",
+        "inventory/r5-scope-amendment-verification.json",
+        "inventory/r5-analytics-preservation-verification.json"
+      ]
+    },
+    "R06": {
+      "justification": "Permit direct regression validation without forcing a Test Card for every workflow.",
+      "effect": "Eligible direct scenario links can satisfy the regression gate with a current pass. Test Cards retain native creation and linked scenario detail.",
+      "verification": [
+        "tests/test_lite_bug_regression.py",
+        "tests/test_lite_scenario_card_coverage.py",
+        "inventory/r5-kanban-preservation-verification.json"
+      ]
+    },
+    "R07": {
+      "justification": "Publish Core and Community compatibility code as one Lite distribution from one checkout.",
+      "effect": "The live workflows use the root project and single-wheel build. The retained release builder delegates without deleting the output directory. Production Compose identifies a Lite-only store volume.",
+      "verification": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "scripts/build-community-release.sh",
+        "scripts/smoke_lite_wheel.py",
+        "scripts/verify_lite_wheel.py",
+        "tests/test_lite_release_artifact.py",
+        "inventory/lite-ancestry-wheel-verification.json"
+      ]
+    },
+    "R08": {
+      "justification": "Reduce the public agent surface while preserving the operator's native UI and services.",
+      "effect": "The installed registry has 19 named tools and eight resource URIs. The same runtime serves REST-only operations.",
+      "verification": [
+        "tests/test_lite_mcp_host.py",
+        "tests/test_lite_operational_resources.py",
+        "inventory/r5-mcp-rest-boundary-verification.json"
+      ]
+    },
+    "A1-13": {
+      "justification": "Remove authoring of custom Guideline metrics and threshold overrides.",
+      "effect": "New revision, import and adoption requests cannot author those fields. Old immutable revisions, supported exports and existing settings retain their historical values.",
+      "verification": [
+        "inventory/r5-a1-guideline-revision-verification.json",
+        "inventory/r5-a1-guideline-import-verification.json",
+        "inventory/r5-a1-guideline-overrides-verification.json"
+      ]
+    }
+  },
+  "latest_checks": {
+    "workflow_actionlint": "passed for CI and Release",
+    "production_compose_resolution": {
+      "image": "pulse-lite:0.4.3",
+      "target": "pypi-runtime",
+      "volume": "pulse-lite-data:/data"
+    },
+    "focused_lite_backend_passed": 31,
+    "focused_frontend_passed": 152,
+    "core_spec_permissions_and_requirements_passed": 28,
+    "selected_python_tests_collected": {
+      "merged_application": 7799,
+      "transplanted_core": 15672
+    },
+    "release_artifact_and_registry_injection_tests_passed": 18,
+    "distribution_ownership_audit": {
+      "ledger": "F14.2-R5",
+      "direct_dependencies_matching_ledger_manifest_lock_and_wheel": 26,
+      "source_and_wheel_external_import_tokens": {
+        "core": 7,
+        "community": 18
+      },
+      "wheel_sha256": "a58a6ee042ea01e1776dd28f7cc53b6f1fe6cd61e6f8e89e0b9850acf4c5f4c8",
+      "pinned_pair_source_audit_passed": true,
+      "pinned_pair_direct_dependencies": {
+        "core": 5,
+        "community": 23
+      },
+      "lite_installed_app_suite_passed": 5,
+      "core_distribution_suite_passed": 14,
+      "packaged_core_imported_without_edition_runtimes": true,
+      "final_focused_source_and_wheel_edge_tests_passed": 4,
+      "f16_distribution_report_ok": true,
+      "f16_actual_wheel_cli_exit_code": 1,
+      "f16_readme_projection_findings": 2,
+      "f16_findings": {
+        "before_f14_r5": 97,
+        "after_f14_r5": 26
+      }
+    },
+    "unified_core_conformance_audit": {
+      "wheel_sha256": "0e640b601e698d0a31428ee9b1616c27ddc2e0739ec6c7adc36f5e21feb57e34",
+      "source_to_wheel_runtime_members_equal": 1464,
+      "payload_sha256": "22b8b55556cda8a17fd72fd6494851517b3f580228d5b1d4829b06bc9106bed0",
+      "audited_surfaces": [
+        "ledger",
+        "manifest",
+        "lock",
+        "source",
+        "wheel"
+      ],
+      "accepted_edition_dependency_declarations": 15,
+      "core_files_scanned": 891,
+      "core_import_boundary_violations": 0,
+      "unclassified_core_files": 0,
+      "core_conformance_regression_tests_passed": 40,
+      "lite_conformance_and_distribution_tests_passed": 8,
+      "mcp_tests_passed": 12,
+      "f16_distribution_report_ok": true,
+      "f16_conformance_matrix_ok": true,
+      "f16_findings": {
+        "before": 26,
+        "after": 15
+      },
+      "adapter_provenance_bridges": {
+        "before": 34,
+        "after": 26
+      }
+    },
+    "terminal_f16_audit": {
+      "wheel_sha256": "fd9f10aefb2e057fc2faf7b5fd3585953161d8d553a0937882a7c9ea2af0cde7",
+      "ownership_rows": 9626,
+      "source_findings": 0,
+      "installed_findings": 0,
+      "installed_readme_projection_findings": 0,
+      "adapter_provenance_bridges": 0,
+      "transitional_budgets_nonzero": 0,
+      "locked_install_hash_check_and_pip_check_passed": true,
+      "installed_wheel_smoke": {
+        "first_run_startup_timeout_seconds": 90,
+        "retry_startup_timeout_seconds": 240,
+        "retry_passed": true,
+        "source_member_count": 1466,
+        "installed_member_count": 1470,
+        "payload_sha256": "21a54e9f569127270b18463265672f7743a94d4d710b9e642267970493645463",
+        "public_mcp_tools": 19,
+        "public_mcp_resources": 8,
+        "backup_source_files": 1681,
+        "full_backup_restored": true,
+        "preserved_incompatible_test_store": true
+      },
+      "focused_lite_runtime_cases_passed": 11,
+      "f16_af21_and_f13_tests_passed": 28,
+      "board_governance_tests_passed_after_reconciliation": 10,
+      "native_board_and_reviewer_comparison_before_fixture_reconciliation": {
+        "control_commit": "88216342",
+        "control_passed": 43,
+        "candidate_passed": 43,
+        "same_failing_cases": 12
+      }
+    },
+    "reviewer_policy_reconciliation": {
+      "inherits_delta": [
+        "M03",
+        "M04",
+        "M08",
+        "R02"
+      ],
+      "native_board_and_review_cases_passed": 56,
+      "native_handoff_and_lite_attribution_cases_passed": 9,
+      "currentness_and_decision_review_cases_passed": 20,
+      "lite_lifecycle_completion_and_messages_cases_passed": 7,
+      "frontend_cases_passed": 209,
+      "frontend_contract_files_verified": 80,
+      "frontend_tree_sha256": "6041ad2210bf5f6d763b6694453688a7e79bc6aa7a28ce7dc681629a4e8c2a75",
+      "af25_documentation_cases_passed": 4,
+      "structured_requirement_cases_passed": 15,
+      "installed_runtime_smoke": {
+        "wheel_sha256": "64c6558b296139530476d9e66b1fa509d2d89460d7c34e1f3baaa40e5d982300",
+        "payload_sha256": "dcf8ffcb901306c3b2cdfbe2fc8c0e9430bb8dc740e31b2f23ffbd325438b892",
+        "passed": true,
+        "startup_timeout_seconds": 240,
+        "restored_backup_files": 1681,
+        "preserved_incompatible_test_store": true
+      },
+      "first_broad_pytest_runs": {
+        "community": {
+          "passed": 285,
+          "stopped_at": "tests/test_af25_docs_truthfulness.py::test_dockerfile_uses_community_mcp_host_without_patching_core"
+        },
+        "core": {
+          "passed": 82,
+          "stopped_at": "upstream/core/tests/test_add_business_rule_structured_fr.py::test_update_api_contract_tr_id_structured_requirement"
+        }
+      },
+      "second_broad_pytest_runs": {
+        "community": {
+          "passed": 336,
+          "stopped_at": "tests/test_af33_capstone_community_readiness.py::test_af33_community_readme_matches_core_capstone_matrix"
+        },
+        "core": {
+          "passed": 179,
+          "stopped_at": "upstream/core/tests/test_af03_llm_provider_bridge_cache.py::test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper"
+        }
+      }
+    },
+    "singleton_gate_source_reconciliation": {
+      "previous_source_layout_could_skip_relocated_core": true,
+      "source_files_scanned": 893,
+      "singleton_findings": 0,
+      "singleton_and_bridge_cases_passed": 17,
+      "af33_cases_passed": 5,
+      "f16_source_cases_passed": 1,
+      "installed_f16": {
+        "ok": true,
+        "singleton_gate_scanned_file_count": 893,
+        "ownership_rows": 9626,
+        "findings": 0,
+        "documentation_findings": 0
+      },
+      "audited_wheel_provenance": {
+        "wheel_sha256": "8dc43da0b1ecdc76c47e530e46a58080feef60343702a6505491993a05c74f86",
+        "payload_sha256": "52b7fb3be20d875d23e88f621a7951c00b092aadbb4ac7562bf99fd8c7c80861",
+        "source_members": 1466,
+        "installed_members": 1470,
+        "locked_install_hash_check_and_pip_check_passed": true
+      }
+    },
+    "guideline_same_assessor_verification": {
+      "acceptance": "A48",
+      "authority": [
+        "M03",
+        "M08",
+        "R02"
+      ],
+      "core_cases_passed": 63,
+      "storage_and_history_cases_passed": 36,
+      "rest_contract_and_attribution_cases_passed": 50,
+      "minimum_confidence_enforced_before_write": true,
+      "actor_attribution_and_idempotency_verified": true,
+      "third_core_run_before_boundary_corrections": {
+        "passed": 208,
+        "failed": 4
+      },
+      "core_boundary_cases_passed_after_correction": 41,
+      "storage_occurrence_audit": {
+        "python_versions": [
+          "3.11.14",
+          "3.12.12",
+          "3.13.1",
+          "3.14.3"
+        ],
+        "scanned_files": 30,
+        "frozen_occurrence_keys_matched": 11,
+        "unregistered_occurrences": 0
+      },
+      "installed_wheel": {
+        "wheel_sha256": "aba64ab5f273deee643cf42a4f19c24670c1c55f9e953a97051796da111e4209",
+        "payload_sha256": "3eb5031852a52d801fce3c630d93670c6a63991304e77e84495182c45b0f98cc",
+        "source_members": 1466,
+        "installed_members": 1470,
+        "locked_install_hash_check_and_pip_check_passed": true,
+        "f16_ownership_rows": 9626,
+        "f16_findings": 0,
+        "f16_documentation_findings": 0,
+        "singleton_gate_scanned_file_count": 893,
+        "runtime_smoke": {
+          "tools": 19,
+          "resources": 8,
+          "restart": true,
+          "full_backup_restored": true,
+          "backup_source_files": 1681,
+          "preserved_unmarked_store": true
+        }
+      }
+    },
+    "spec_review_validation_verification": {
+      "acceptance": "A49",
+      "authority": [
+        "M03",
+        "M04",
+        "M08",
+        "R01",
+        "A1-06"
+      ],
+      "lite_mcp_integration_cases_passed": 1,
+      "native_rest_and_mcp_lint_cases_passed": 24,
+      "semantic_policy_registry_cases_passed": 18,
+      "blocking_guideline_api_cases_passed": 3,
+      "frontend_gate_cases_passed": 3,
+      "frontend_spec_validation_cases_passed": 104,
+      "start_before_configured_validation_blocked": true,
+      "low_confidence_audited_without_promotion": true,
+      "identical_replay_and_stale_head_verified": true,
+      "started_with_validation_enabled_and_without_approval": true,
+      "installed_wheel": {
+        "source_commit": "b8d73243",
+        "wheel_sha256": "fae476023b0cc80bf46e85533c4bc641cd5f68a7c321f59e04110e67575b499e",
+        "payload_sha256": "c91051efe166ee12572fa96ef959130c1d3f2f07a3eafb14ef8b4f9d1abcca15",
+        "source_members": 1466,
+        "installed_members": 1470,
+        "frontend_tree_sha256": "a3e66ec8f35fa00d1ddfda191659301087cfa52138926edcaa72c0193e03b5aa",
+        "locked_install_hash_check_and_pip_check_passed": true,
+        "f16_ownership_rows": 9634,
+        "f16_findings": 0,
+        "f16_documentation_findings": 0,
+        "singleton_gate_scanned_file_count": 893,
+        "tools": 19,
+        "resources": 8,
+        "restart": true,
+        "full_backup_restored": true,
+        "backup_source_files": 1681,
+        "preserved_unmarked_store": true
+      }
+    },
+    "monorepo_boundary_test_reconciliation": {
+      "prior_core_full_run": {
+        "passed_before_cutoff": 260,
+        "failed": 6
+      },
+      "prior_community_full_run": {
+        "passed_before_cutoff": 568,
+        "failed": 4
+      },
+      "generation_facade_and_query_scope_core_cases_passed": 24,
+      "graph_boundary_and_permissions_core_cases_passed": 38,
+      "community_followup_cases_passed": 8,
+      "production_graph_scan_files": 806,
+      "empty_core_graph_scan_is_rejected": true,
+      "built_in_presets_resolved": 6,
+      "preset_cleanup_preserves_active_draft_to_evaluating_flag": true,
+      "full_suite_reruns": "in_progress"
+    },
+    "mcp_schema_regeneration": {
+      "authority": [
+        "M02",
+        "R08",
+        "A1-10"
+      ],
+      "input_schemas": 19,
+      "output_schemas": 19,
+      "baseline_tool_diffs": 290,
+      "checked_schema_artifacts": 40,
+      "semantic_differences": 0,
+      "architecture_resource_formats": [
+        "mermaid",
+        "excalidraw_json"
+      ],
+      "integration": "tests/test_lite_mcp_resources.py"
+    },
+    "relocated_runtime_auditors": {
+      "authority": [
+        "M01",
+        "R07",
+        "M08",
+        "A1-06",
+        "A1-10"
+      ],
+      "initial_relocated_core_batch_passes": 108,
+      "core_settings_and_af33_capstone_followup_passes": 2,
+      "scheduler_production_files_scanned_per_entrypoint": 893,
+      "focused_context_and_analytics_passes": 8,
+      "governance_and_boundary_documentation_passes": 22,
+      "architecture_authoring_guard_passes": 5,
+      "boundary_wheel": {
+        "source_commit": "243e3472",
+        "wheel_sha256": "c5cde13f747fe7725b135a30fc76bcd731a085b049674daef95a4b8d65714e5f",
+        "payload_sha256": "12215b4926e283ed0db2878f194300cf19eb15f9266c3b0bc2c5687ab95cf28c",
+        "source_members": 1466,
+        "installed_members": 1470,
+        "f16_ownership_rows": 9635,
+        "f16_findings": 0,
+        "f16_documentation_findings": 0,
+        "fresh_test_home_retry_startup_timeout_seconds": 300,
+        "tools": 19,
+        "resources": 8,
+        "restart": true,
+        "full_backup_restored": true,
+        "backup_source_files": 1681,
+        "preserved_unmarked_store": true
+      }
+    },
+    "single_distribution_audits": {
+      "source_commit": "4ce8865e",
+      "wheel_sha256": "26aedf3cbfe7c16f67d75aedb09079fec019e155366f7f8d4cf8b96d5ee91e10",
+      "payload_sha256": "adc5f6a6a836f78311893a007249150834386f935c7c239b30762c0fb0bf61a3",
+      "source_members": 1466,
+      "installed_members": 1470,
+      "af41_surfaces": [
+        "manifest",
+        "lock",
+        "source",
+        "ledger",
+        "wheel"
+      ],
+      "af41_findings": 0,
+      "f16_ownership_rows": 9636,
+      "f16_findings": 0,
+      "f16_documentation_findings": 0,
+      "runtime_smoke": {
+        "tools": 19,
+        "resources": 8,
+        "restart": true,
+        "full_backup_restored": true,
+        "backup_source_files": 1681,
+        "preserved_unmarked_store": true
+      }
+    },
+    "sqlite_revision_and_lock_verification": {
+      "acceptance": "A39",
+      "tests_passed": 40,
+      "real_writer_contention_and_exactly_once_recovery": true,
+      "http_write_reservation_and_rollback": true,
+      "optimistic_board_revision": true,
+      "test_home_identity_and_lock": true
+    },
+    "baseline_fixture_reconciliation": {
+      "reproduced_on_pinned_core": [
+        "amendment_consumability",
+        "worker_cancellation"
+      ],
+      "amendment_and_worker_cases_passed": 5,
+      "card_filters_and_archived_projection_cases_passed": 17
+    },
+    "source_boundary_audit": {
+      "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "pinned_pair_ownership_rows": 9328,
+      "pinned_pair_findings": 0,
+      "r5_ownership_rows": 9613,
+      "r5_findings": 97,
+      "r5_core_source_import_rows": 8130,
+      "r5_adapter_to_core_import_rows": 1455,
+      "r5_adapter_private_reach_ins": {
+        "before_knowledge_accessors": 4,
+        "after_knowledge_accessors": 2
+      },
+      "r5_adapter_boundary_violations": {
+        "before_knowledge_accessors": 18,
+        "after_knowledge_accessors": 16
+      },
+      "r5_adapter_provenance_bridges": {
+        "before_knowledge_accessors": 38,
+        "after_knowledge_accessors": 34
+      },
+      "r5_singleton_gate_status": "passed",
+      "r5_af35_s5_ok": true,
+      "r5_rebuild_storage_violation_count": 0,
+      "af21_selected_tests_passed": 22,
+      "knowledge_tests_passed": 2,
+      "core_checkout_and_boundary_tests": {
+        "control_commit": "832dc0ed",
+        "control_passed": 47,
+        "control_failed": 14,
+        "candidate_passed": 49,
+        "candidate_failed": 12,
+        "fixed": [
+          "src/core/domain/x.py",
+          "src/core/application/use_cases/y.py"
+        ],
+        "new_failures": 0
+      }
+    },
+    "pinned_core_release_registry": {
+      "tools": 290,
+      "resources": 54,
+      "aliases": {},
+      "tool_inventory_sha256": "3bcaac044f088f67412fb41d1e9303c5c216425ab46b06866471ef9698bae899"
+    },
+    "isolated_build": {
+      "source": "Git archive of the monorepo, with the updated builder and README. No sibling Core or Community checkout.",
+      "entry_point": "scripts/build-community-release.sh",
+      "wheel_count": 1,
+      "wheel_sha256": "6b30aa750337effab29a453e414280e673c5d73afa6511ee3d17703e0912fb27",
+      "frontend_tree_sha256": "267d5b9d1f187534755840e566f0422c693cd6f3b299b7cce9b96d2c60409327",
+      "single_distribution_contains_core_lite_and_spa": true,
+      "requires_separate_pulse_distribution": false,
+      "fresh_install_live_release_smoke_passed": true,
+      "lockfile_install_hash_check_and_pip_check_passed": true,
+      "live_release_smoke_on_locked_install_passed": true,
+      "combined_provenance_and_runtime_smoke_passed": true,
+      "full_backup_and_restore_verified_files": 1681,
+      "byte_provenance": {
+        "runtime_members_equal_in_source_and_wheel": 1464,
+        "wheel_members_equal_after_installation_excluding_rewritten_record": 1468,
+        "payload_sha256": "938892a18fe972869f8b544ecc8f9bd2cdb60409ef6e36daee734673a805232b",
+        "record_verified": true,
+        "isolated_import_origins_verified": true
+      }
+    },
+    "installed_reference_wheel_sha256": "a1cb90d870c76ad96462d964bb164276648a1ea8c120c10e7f6d91a664811dab",
+    "installed_reference_smoke": {
+      "create_and_restart": true,
+      "backup_and_restore": true,
+      "rejected_unmarked_store_unchanged": true,
+      "restored_files": 1681
+    },
+    "live_release_smoke": {
+      "one_use_key_handoff": true,
+      "spa_rest_and_mcp_read": true,
+      "tools": 19,
+      "schemas": 38,
+      "resources": 8
+    },
+    "removal_matrix_verification": {
+      "tested_source_commit": "6aea464182313334e1e36dac5d2931fdb7c8fe77",
+      "wheel_runtime_commit": "fc0edd790b5b3cf255ef884ab91a0f3e97143510",
+      "wheel_sha256": "10c8abd3dc9105207a6d13c309308f6234bb5731a725d7fdcf628d0f4b9a29d9",
+      "runtime_sources_identical": true,
+      "removed_matrix_entries_verified": [
+        "A1-13",
+        "mcp_tools:core:okto_pulse_submit_code_investigation_receipt",
+        "mcp_tools:core:okto_pulse_submit_implementation_target_execution_receipt"
+      ],
+      "native_receipt_tool_schemas_unchanged": true,
+      "installed_loopback": {
+        "disposable_home": true,
+        "public_tools": 19,
+        "operational_resources": 8,
+        "direct_receipt_calls": {
+          "okto_pulse_submit_code_investigation_receipt": "unknown_tool",
+          "okto_pulse_submit_implementation_target_execution_receipt": "unknown_tool"
+        },
+        "native_rest_owner_denial": true,
+        "optional_source_receipt_assigned_agent_missing_request": "code_investigation_request_not_found",
+        "receipt_history_unchanged": true,
+        "source_receipt_missing_request_status": 409
+      },
+      "receipt_and_completion_backend": {
+        "passed": 33,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 1,
+        "junit_sha256": "90227c9d47bce5bf2b2900716fdf8e3b32cf0e315bcbef0c7d13801a98b9cb28",
+        "case_ids": [
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[acknowledge-overlap]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[clear-waiver]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[create-target]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[get-evidence]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[get-investigation-receipt]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[get-overlaps]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[link-evidence]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[list-evidence]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[list-targets]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[mark-waiver]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[set-evidence-disposition]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[start-investigation]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-evidence]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-investigation-receipt]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-target-execution]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-target-resolution]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[supersede-evidence]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[unlink-evidence]",
+          "tests.test_code_traceability_transport_parity::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[update-target]",
+          "tests.test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[code-evidence-supersession]",
+          "tests.test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[code-evidence]",
+          "tests.test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[investigation-receipt]",
+          "tests.test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[target-execution]",
+          "tests.test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[target-resolution]",
+          "tests.test_lite_completion::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests.test_lite_mcp_host::test_lite_admission_saturation_uses_the_public_error_contract",
+          "tests.test_lite_mcp_host::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+          "tests.test_lite_mcp_host::test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+          "tests.test_lite_mcp_host::test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+          "tests.test_lite_mcp_host::test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+          "tests.test_readiness_invalidation::test_target_execution_receipt_and_revocation_invalidate_consumer[native_schema]",
+          "upstream.core.tests.test_current_receipt_contract::test_frozen_receipt_requires_authored_context_without_inference",
+          "upstream.core.tests.test_current_receipt_contract::test_receipt_projects_only_current_outcome_and_refuses_null_context"
+        ]
+      },
+      "configured_governance_and_guideline_backend": {
+        "passed": 33,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 1,
+        "junit_sha256": "faf5bf62f79b053ed934dd5daa142c428b0fcb678d02eed096c3534c135ce3ae",
+        "case_ids": [
+          "tests.test_lite_bug_regression::test_direct_regression_allows_entry_without_a_test_card",
+          "tests.test_lite_bug_regression::test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-01T00:00:00Z-False]",
+          "tests.test_lite_bug_regression::test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-03T00:00:00Z-True]",
+          "tests.test_lite_bug_regression::test_direct_regression_refuses_an_unrelated_origin",
+          "tests.test_lite_ideation_lifecycle::test_ideation_can_enter_evaluation_and_return_to_draft",
+          "tests.test_lite_ideation_lifecycle::test_ideation_completion_reuses_structural_gates",
+          "tests.test_lite_ideation_lifecycle::test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation",
+          "tests.test_lite_ideation_lifecycle::test_new_transitions_use_a_separate_permission_generation",
+          "tests.test_lite_ideation_lifecycle::test_refinement_can_complete_from_review_with_the_existing_gates",
+          "tests.test_lite_mcp_messages::test_native_message_threads_across_rest_and_lite_mcp",
+          "tests.test_lite_operational_resources::test_catalog_lists_eight_metadata_entries_without_reading_markdown",
+          "tests.test_lite_operational_resources::test_each_guide_matches_its_contract_and_metadata",
+          "tests.test_lite_operational_resources::test_mcp_resource_projection_matches_fallback_reads_without_eager_bodies",
+          "tests.test_lite_operational_resources::test_unknown_guide_is_not_resolved_as_a_file",
+          "tests.test_lite_release_artifact::test_installed_wheel_must_match_the_qualified_archive",
+          "tests.test_lite_release_artifact::test_wheel_cannot_depend_on_a_separate_core",
+          "tests.test_lite_release_artifact::test_wheel_cannot_omit_a_packaged_contract",
+          "tests.test_lite_release_artifact::test_wheel_record_cannot_describe_different_bytes",
+          "tests.test_lite_release_artifact::test_wheel_with_a_valid_record_must_match_its_source",
+          "tests.test_lite_reviewer_attribution::test_existing_self_answering_setting_is_retained_and_admission_is_permitted",
+          "tests.test_lite_reviewer_attribution::test_same_actor_can_validate_with_original_attribution[enforce-True]",
+          "tests.test_lite_reviewer_attribution::test_same_actor_can_validate_with_original_attribution[off-False]",
+          "tests.test_lite_reviewer_attribution::test_same_actor_can_validate_with_original_attribution[warn-True]",
+          "tests.test_lite_reviewer_attribution::test_validation_preserves_rejection_of_an_incompatible_conclusion",
+          "tests.test_lite_scenario_card_coverage::test_active_task_scenario_reference_counts_without_a_test_card",
+          "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_accepts_scenarios_linked_to_active_cards[bug]",
+          "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_accepts_scenarios_linked_to_active_cards[normal]",
+          "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_accepts_scenarios_linked_to_active_cards[test]",
+          "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_still_rejects_inactive_links[cancelled-False]",
+          "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_still_rejects_inactive_links[done-True]",
+          "tests.test_skb_b04_guideline_lifecycle_persistence::test_lite_adoption_preserves_legacy_thresholds_and_exact_replay",
+          "tests.test_skb_b04_guideline_lifecycle_persistence::test_lite_revision_rest_keeps_legacy_metrics_after_reconnect",
+          "tests.test_skb_b12_guideline_import_export_persistence::test_lite_text_import_preserves_existing_metric_definitions"
+        ]
+      },
+      "guideline_agent_and_settings_frontend": {
+        "passed": 92,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 5,
+        "junit_sha256": "789bfa3540f505f34f06703287a91789f82e120eb651b90ce80115729a8c8a85",
+        "case_ids": [
+          "src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx::GuidelineImpactDialog semantic board configuration > adopts using the preview identity and binding-head fence",
+          "src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx::GuidelineImpactDialog semantic board configuration > explains context-only adoption with the existing enforcement rules",
+          "src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx::GuidelineImpactDialog semantic board configuration > fails closed on a wrapped or malformed preview response",
+          "src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx::GuidelineImpactDialog semantic board configuration > invalidates a preview whenever a board setting changes",
+          "src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx::GuidelineImpactDialog semantic board configuration > previews enforcement and confidence changes with read-only legacy thresholds",
+          "src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx::GuidelineImpactDialog semantic board configuration > surfaces stale binding conflicts and requires a fresh preview",
+          "src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx::GuidelineImpactDialog semantic board configuration > uses the immutable affected-item set sealed by the receipt",
+          "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx::GuidelineRevisionEditor > fails closed when revision-create authority is absent",
+          "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx::GuidelineRevisionEditor > keeps edits and the idempotency key on retry, but changes the key for a new payload",
+          "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx::GuidelineRevisionEditor > opens the dedicated semantic help from the editor",
+          "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx::GuidelineRevisionEditor > preserves current metrics in a text-only revision without metric-author authority",
+          "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx::GuidelineRevisionEditor > reports a native noop without claiming that a revision was created",
+          "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx::GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring",
+          "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx::GuidelineRevisionEditor > shows the required bump and preserves the draft after semantic rejection",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > accepts multiple v3 files and dry-runs all before the first commit",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > does not commit after a partial dry-run response",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > dry-runs a v3 import before committing and refreshes policy lists",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > exports guideline-export/v3 semantic metrics without a legacy envelope",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > exports one complete guideline aggregate by stable id",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > fails closed when an imported semantic metric cannot be classified",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > fails closed when export returns an unknown v3 envelope shape",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > imports a metric-free policy with revision authority alone",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects a binding revision that is absent from revision history before the dry-run",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects a head that does not identify the latest revision before the dry-run",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects a malformed evidence reference before the dry-run",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects a malformed revision digest before the dry-run",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects a malformed revision timestamp before the dry-run",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects an entire selection with a legacy metric file (metric author false)",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects an entire selection with a legacy metric file (metric author true)",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects an unknown identity field before the dry-run",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects an unknown logical binding field before the dry-run",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects an unknown retirement field before the dry-run",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects an unknown revision field before the dry-run",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects baseline-only history before API access",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects legacy and malformed envelopes before any API mutation",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects removed binding metadata legacy_guideline_version before API access",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects removed binding metadata legacy_source_id before API access",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects removed binding metadata legacy_template_id before API access",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects removed binding metadata legacy_template_version before API access",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects removed binding metadata legacy_version_unresolvable before API access",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects removed revision metadata legacy_tags before API access",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects removed revision metadata legacy_version before API access",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > rejects removed revision metadata legacy_version_unresolvable before API access",
+          "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx::GuidelinesPanel immutable policy import/export > stops after a conflicting dry-run and never overwrites history",
+          "src/components/layout/AgentsModal.reveal-once.test.tsx::AgentsModal reveal-once credentials > clears revealed keys on close and does not rehydrate them after reopen",
+          "src/components/layout/AgentsModal.reveal-once.test.tsx::AgentsModal reveal-once credentials > does not issue agent reads when the exact read leaves are denied",
+          "src/components/layout/AgentsModal.reveal-once.test.tsx::AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling",
+          "src/components/layout/AgentsModal.reveal-once.test.tsx::AgentsModal reveal-once credentials > keeps the reveal-once buffer while switching between agent panels",
+          "src/components/layout/AgentsModal.reveal-once.test.tsx::AgentsModal reveal-once credentials > replaces the copied Codex credential after key rotation and honors the runtime MCP URL",
+          "src/components/layout/AgentsModal.reveal-once.test.tsx::AgentsModal reveal-once credentials > requires agent.api_key.rotate before invoking key rotation",
+          "src/components/layout/AgentsModal.reveal-once.test.tsx::AgentsModal reveal-once credentials > stores regenerated keys only in local reveal state for copy/config actions",
+          "src/components/layout/AgentsModal.reveal-once.test.tsx::AgentsModal reveal-once credentials > uses the configured fallback port and URL-encodes credentials in the Codex command",
+          "src/components/layout/AgentsModal.reveal-once.test.tsx::AgentsModal reveal-once credentials > uses the native Agent contract and reveals only newly created keys",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > disables board admin and agent menu actions when their exact leaves are denied",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > does not read board guidelines when revision-read authority is denied",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > does not send an invalid payload when removing the last active resource type",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > does not update board settings without board.admin.edit",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > enabling automation with no selected types sends all resource types",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > hides the Guidelines entry while authority is 'explicit deny'",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > hides the Guidelines entry while authority is 'loading'",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > hides the Guidelines entry while authority is 'owner review'",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > hides the Guidelines entry while authority is 'permission error'",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > hides the ideation ambiguity threshold selector until the gate is enabled",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > ignores retired runtime handoff for decaytick even with the old permission",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > ignores retired runtime handoff for eventqueue even with the old permission",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > ignores retired runtime handoff for graphdb even with the old permission",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > keeps Board and Metrics in the menu without runtime tuning",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > keeps the refinement threshold hidden until its policy is enabled",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > opens board settings in the standard modal shell",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > opens contextual checklist help without discarding an unsaved mode",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > opens the requested Help section through the typed contextual event",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > persists full-context critical action enforcement without blocking an empty board warning",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > persists ideation ambiguity threshold 1 without using free-text input",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > persists selected resource types while automation is active",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > persists the Board-wide Code Evidence Matrix coverage skip",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > persists the board-level cognitive closeout skip without changing other settings",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > persists the ideation ambiguity gate toggle through the existing board update flow",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > persists the independent reviewer policy through the board update flow",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > persists the refinement ambiguity policy and its bounded 1..5 threshold",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > preserves historical self-answering settings when another policy changes",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > preserves stored Blocking policy",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > refuses incompatible Code Traceability response null",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > refuses incompatible Code Traceability response {\"mode\":\"off\"}",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > renders Agent Governance controls inside the board settings modal",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > renders and persists the Design System mockup gate mode",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > renders the ideation ambiguity threshold as five discrete buttons and persists selection",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > separates board config and global defaults into dedicated tabs",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > shows Grafx attribution in About independently of graph loading",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > shows Grafx attribution in Knowledge Graph independently of graph loading",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > shows the Guidelines entry for an authorized revision creator",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > shows the Guidelines entry for an authorized revision reader",
+          "src/components/layout/Header.board-settings.test.tsx::Header Board settings resource automation > shows the Guidelines entry for an authorized waiver reader"
+        ]
+      },
+      "generated_public_input_and_output_schemas_unchanged": 38,
+      "generated_baseline_tool_diffs_changed": [
+        "okto_pulse_submit_code_investigation_receipt",
+        "okto_pulse_submit_implementation_target_execution_receipt"
+      ],
+      "original_stores_used": false
+    }
+  },
+  "installed_init_admission_wheel": {
+    "source_commit": "ce398c2b",
+    "wheel_sha256": "7ba256f68763126fe92783eda86efff337a7c36086b016a12f7c57a7b76f1801",
+    "source_and_wheel_runtime_members": 1466,
+    "installed_member_count": 1470,
+    "payload_sha256": "102a8a0f5a93131d7ffcb253446f842d99b07961bf20c723ceb334c9de936605",
+    "locked_dependencies_verified": true,
+    "af41_passed": true,
+    "f16_ownership_rows": 9636,
+    "f16_findings": 0,
+    "f16_documentation_findings": 0,
+    "init_refused_live_local_lock_without_creating_marker": true,
+    "init_restart_and_external_wheel_smoke_passed": true,
+    "full_restore_files": 1681,
+    "sqlite_preservation": "inventory/r5-installed-sqlite-preservation.json",
+    "grafx_catalog_preservation": "inventory/r5-installed-grafx-preservation.json"
+  },
+  "local_container_runtime": "inventory/r5-docker-runtime-verification.json",
+  "remaining": [
+    "Tag-triggered image scan, attestation and signing remain part of release execution.",
+    "Remaining assertions from the historical paired-runtime storage and Grafx scenarios are tracked with the single-wheel acceptance run.",
+    "The complete Python run and the exhaustive A92 preservation audit remain open."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "cases": {
+    "desktop": {
+      "version": 2,
+      "boundaries": [
+        "Inside module, read only",
+        "Public: read; write, only by owner"
+      ],
+      "payload_sha256": "36f8e93c826f40b9bc332cf8ddf9c1d481e0c508acbbd614d6cbc482520eaf6d",
+      "same_after_restart": true,
+      "unacknowledged_patch_status_after_restart": 409,
+      "refusal_preserved_version": true
+    },
+    "mobile": {
+      "version": 2,
+      "boundaries": [
+        "Inside module, read only",
+        "Public: read; write, only by owner"
+      ],
+      "payload_sha256": "0c03e8ead961ec82f731d3be9b40b15bfa61078dc58d149d8b69381b8ba3ab63",
+      "same_after_restart": true,
+      "unacknowledged_patch_status_after_restart": 409,
+      "refusal_preserved_version": true
+    }
+  },
+  "original_stores_used": false
+}

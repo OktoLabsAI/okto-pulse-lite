@@ -1,0 +1,70 @@
+{
+  "packages": [
+    {
+      "proof": {
+        "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b"
+      },
+      "package_members": 1485
+    }
+  ],
+  "original_stores_used": false,
+  "before_toggle": {
+    "raw_legacy_policy": "blocking",
+    "skip_consolidation": false
+  },
+  "after_toggle": {
+    "raw_legacy_policy": "blocking",
+    "skip_consolidation": true
+  },
+  "after_restart": {
+    "raw_legacy_policy": "blocking",
+    "skip_consolidation": true
+  },
+  "decisions": {
+    "pending": {
+      "reason": "cognitive_consolidation_pending",
+      "http": 409,
+      "status": "in_progress",
+      "moves": 1
+    },
+    "pending_with_skip": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    },
+    "expired": {
+      "reason": "skip_expired",
+      "http": 409,
+      "status": "in_progress",
+      "moves": 1
+    },
+    "valid": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    },
+    "ready": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    },
+    "advisory_expired": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    },
+    "rollout_disabled": {
+      "reason": null,
+      "http": 200,
+      "status": "done",
+      "moves": 2
+    }
+  },
+  "ledger_unchanged": true,
+  "completion_count": 5
+}

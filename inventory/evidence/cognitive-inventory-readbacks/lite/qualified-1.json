@@ -1,0 +1,423 @@
+{
+  "cases": {
+    "all": {
+      "body": {
+        "artifact_filter": null,
+        "artifacts": [
+          {
+            "artifact_ref": "spec:00000000-1111-4000-8000-000000000002",
+            "artifact_type": "spec",
+            "confidence": "observed",
+            "dead_letter_ids": [],
+            "detail": "candidate registered, awaiting persist",
+            "edge_counts": {},
+            "evidence_source": "consolidation_item",
+            "inference_reason": null,
+            "inferred_candidate": false,
+            "next_action": "Await consolidation worker or inspect the pending item.",
+            "node_counts": {},
+            "reason_code": null,
+            "remediation": "Await consolidation worker or inspect the pending item.",
+            "source_ref_original": "spec:00000000-1111-4000-8000-000000000002",
+            "state": "extracted_candidate"
+          },
+          {
+            "artifact_ref": "task:00000000-1111-4000-8000-000000000003",
+            "artifact_type": "task",
+            "confidence": "observed",
+            "dead_letter_ids": [],
+            "detail": "",
+            "edge_counts": {},
+            "evidence_source": "consolidation_item",
+            "inference_reason": null,
+            "inferred_candidate": false,
+            "next_action": "Closeout resolved with no cognitive node required.",
+            "node_counts": {},
+            "reason_code": null,
+            "remediation": "Closeout resolved with no cognitive node required.",
+            "source_ref_original": "task:00000000-1111-4000-8000-000000000003",
+            "state": "no_action_required"
+          }
+        ],
+        "cognitive_graph": {
+          "edge_type_counts": {
+            "contradicts": 0,
+            "depends_on": 0,
+            "derives_from": 0,
+            "relates_to": 0,
+            "supersedes": 0,
+            "validates": 0
+          },
+          "node_type_counts": {
+            "Alternative": 0,
+            "Assumption": 0,
+            "Decision": 0,
+            "Learning": 0
+          }
+        },
+        "cognitively_effective": true,
+        "effectiveness_blockers": [],
+        "graph_layer": "all",
+        "kg_projection_available": true,
+        "read_only": true,
+        "totals": {
+          "attempted": 2,
+          "dlq": 0,
+          "extracted_candidate": 1,
+          "extractor_triggered_but_not_persisted": 0,
+          "no_action_required": 1,
+          "no_material": 0,
+          "not_applicable": 0,
+          "persisted_or_consolidated": 0,
+          "skipped": 0
+        }
+      },
+      "status": 200
+    },
+    "include_candidate_logs": {
+      "body": {
+        "artifact_filter": "spec:00000000-1111-4000-8000-000000000002",
+        "artifacts": [
+          {
+            "artifact_ref": "spec:00000000-1111-4000-8000-000000000002",
+            "artifact_type": "spec",
+            "candidate_log_refs": [],
+            "confidence": "observed",
+            "dead_letter_ids": [],
+            "detail": "candidate registered, awaiting persist",
+            "edge_counts": {},
+            "evidence_source": "consolidation_item",
+            "inference_reason": null,
+            "inferred_candidate": false,
+            "next_action": "Await consolidation worker or inspect the pending item.",
+            "node_counts": {},
+            "reason_code": null,
+            "remediation": "Await consolidation worker or inspect the pending item.",
+            "source_ref_original": "spec:00000000-1111-4000-8000-000000000002",
+            "state": "extracted_candidate"
+          }
+        ],
+        "cognitive_graph": {
+          "edge_type_counts": {
+            "contradicts": 0,
+            "depends_on": 0,
+            "derives_from": 0,
+            "relates_to": 0,
+            "supersedes": 0,
+            "validates": 0
+          },
+          "node_type_counts": {
+            "Alternative": 0,
+            "Assumption": 0,
+            "Decision": 0,
+            "Learning": 0
+          }
+        },
+        "cognitively_effective": true,
+        "effectiveness_blockers": [],
+        "graph_layer": "canonical",
+        "kg_projection_available": true,
+        "read_only": true,
+        "totals": {
+          "attempted": 1,
+          "dlq": 0,
+          "extracted_candidate": 1,
+          "extractor_triggered_but_not_persisted": 0,
+          "no_action_required": 0,
+          "no_material": 0,
+          "not_applicable": 0,
+          "persisted_or_consolidated": 0,
+          "skipped": 0
+        }
+      },
+      "status": 200
+    },
+    "invalid_filter": {
+      "body": {
+        "detail": {
+          "error": "invalid_artifact_filter",
+          "message": "artifact_id must be a ref of the form <type>:<id> (e.g. card:<uuid>, spec:<id>)",
+          "status_code": 400
+        }
+      },
+      "status": 400
+    },
+    "invalid_layer": {
+      "body": {
+        "detail": {
+          "error": "invalid_artifact_filter",
+          "message": "graph_layer must be one of ('canonical', 'working', 'all')",
+          "status_code": 400
+        }
+      },
+      "status": 400
+    },
+    "inventory": {
+      "body": {
+        "artifact_filter": null,
+        "artifacts": [
+          {
+            "artifact_ref": "spec:00000000-1111-4000-8000-000000000002",
+            "artifact_type": "spec",
+            "confidence": "observed",
+            "dead_letter_ids": [],
+            "detail": "candidate registered, awaiting persist",
+            "edge_counts": {},
+            "evidence_source": "consolidation_item",
+            "inference_reason": null,
+            "inferred_candidate": false,
+            "next_action": "Await consolidation worker or inspect the pending item.",
+            "node_counts": {},
+            "reason_code": null,
+            "remediation": "Await consolidation worker or inspect the pending item.",
+            "source_ref_original": "spec:00000000-1111-4000-8000-000000000002",
+            "state": "extracted_candidate"
+          },
+          {
+            "artifact_ref": "task:00000000-1111-4000-8000-000000000003",
+            "artifact_type": "task",
+            "confidence": "observed",
+            "dead_letter_ids": [],
+            "detail": "",
+            "edge_counts": {},
+            "evidence_source": "consolidation_item",
+            "inference_reason": null,
+            "inferred_candidate": false,
+            "next_action": "Closeout resolved with no cognitive node required.",
+            "node_counts": {},
+            "reason_code": null,
+            "remediation": "Closeout resolved with no cognitive node required.",
+            "source_ref_original": "task:00000000-1111-4000-8000-000000000003",
+            "state": "no_action_required"
+          }
+        ],
+        "cognitive_graph": {
+          "edge_type_counts": {
+            "contradicts": 0,
+            "depends_on": 0,
+            "derives_from": 0,
+            "relates_to": 0,
+            "supersedes": 0,
+            "validates": 0
+          },
+          "node_type_counts": {
+            "Alternative": 0,
+            "Assumption": 0,
+            "Decision": 0,
+            "Learning": 0
+          }
+        },
+        "cognitively_effective": true,
+        "effectiveness_blockers": [],
+        "graph_layer": "canonical",
+        "kg_projection_available": true,
+        "read_only": true,
+        "totals": {
+          "attempted": 2,
+          "dlq": 0,
+          "extracted_candidate": 1,
+          "extractor_triggered_but_not_persisted": 0,
+          "no_action_required": 1,
+          "no_material": 0,
+          "not_applicable": 0,
+          "persisted_or_consolidated": 0,
+          "skipped": 0
+        }
+      },
+      "status": 200
+    },
+    "matching_filter": {
+      "body": {
+        "artifact_filter": "spec:00000000-1111-4000-8000-000000000002",
+        "artifacts": [
+          {
+            "artifact_ref": "spec:00000000-1111-4000-8000-000000000002",
+            "artifact_type": "spec",
+            "confidence": "observed",
+            "dead_letter_ids": [],
+            "detail": "candidate registered, awaiting persist",
+            "edge_counts": {},
+            "evidence_source": "consolidation_item",
+            "inference_reason": null,
+            "inferred_candidate": false,
+            "next_action": "Await consolidation worker or inspect the pending item.",
+            "node_counts": {},
+            "reason_code": null,
+            "remediation": "Await consolidation worker or inspect the pending item.",
+            "source_ref_original": "spec:00000000-1111-4000-8000-000000000002",
+            "state": "extracted_candidate"
+          }
+        ],
+        "cognitive_graph": {
+          "edge_type_counts": {
+            "contradicts": 0,
+            "depends_on": 0,
+            "derives_from": 0,
+            "relates_to": 0,
+            "supersedes": 0,
+            "validates": 0
+          },
+          "node_type_counts": {
+            "Alternative": 0,
+            "Assumption": 0,
+            "Decision": 0,
+            "Learning": 0
+          }
+        },
+        "cognitively_effective": true,
+        "effectiveness_blockers": [],
+        "graph_layer": "canonical",
+        "kg_projection_available": true,
+        "read_only": true,
+        "totals": {
+          "attempted": 1,
+          "dlq": 0,
+          "extracted_candidate": 1,
+          "extractor_triggered_but_not_persisted": 0,
+          "no_action_required": 0,
+          "no_material": 0,
+          "not_applicable": 0,
+          "persisted_or_consolidated": 0,
+          "skipped": 0
+        }
+      },
+      "status": 200
+    },
+    "materialized_metrics_unavailable": {
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      },
+      "status": 503
+    },
+    "missing_board": {
+      "body": {
+        "detail": "Board not found"
+      },
+      "status": 404
+    },
+    "unknown_filter": {
+      "body": {
+        "artifact_filter": "spec:00000000-1111-4000-8000-000000000001",
+        "artifacts": [],
+        "cognitive_graph": {
+          "edge_type_counts": {
+            "contradicts": 0,
+            "depends_on": 0,
+            "derives_from": 0,
+            "relates_to": 0,
+            "supersedes": 0,
+            "validates": 0
+          },
+          "node_type_counts": {
+            "Alternative": 0,
+            "Assumption": 0,
+            "Decision": 0,
+            "Learning": 0
+          }
+        },
+        "cognitively_effective": true,
+        "effectiveness_blockers": [],
+        "graph_layer": "canonical",
+        "kg_projection_available": true,
+        "read_only": true,
+        "totals": {
+          "attempted": 0,
+          "dlq": 0,
+          "extracted_candidate": 0,
+          "extractor_triggered_but_not_persisted": 0,
+          "no_action_required": 0,
+          "no_material": 0,
+          "not_applicable": 0,
+          "persisted_or_consolidated": 0,
+          "skipped": 0
+        }
+      },
+      "status": 200
+    },
+    "working": {
+      "body": {
+        "artifact_filter": null,
+        "artifacts": [
+          {
+            "artifact_ref": "spec:00000000-1111-4000-8000-000000000002",
+            "artifact_type": "spec",
+            "confidence": "observed",
+            "dead_letter_ids": [],
+            "detail": "candidate registered, awaiting persist",
+            "edge_counts": {},
+            "evidence_source": "consolidation_item",
+            "inference_reason": null,
+            "inferred_candidate": false,
+            "next_action": "Await consolidation worker or inspect the pending item.",
+            "node_counts": {},
+            "reason_code": null,
+            "remediation": "Await consolidation worker or inspect the pending item.",
+            "source_ref_original": "spec:00000000-1111-4000-8000-000000000002",
+            "state": "extracted_candidate"
+          },
+          {
+            "artifact_ref": "task:00000000-1111-4000-8000-000000000003",
+            "artifact_type": "task",
+            "confidence": "observed",
+            "dead_letter_ids": [],
+            "detail": "",
+            "edge_counts": {},
+            "evidence_source": "consolidation_item",
+            "inference_reason": null,
+            "inferred_candidate": false,
+            "next_action": "Closeout resolved with no cognitive node required.",
+            "node_counts": {},
+            "reason_code": null,
+            "remediation": "Closeout resolved with no cognitive node required.",
+            "source_ref_original": "task:00000000-1111-4000-8000-000000000003",
+            "state": "no_action_required"
+          }
+        ],
+        "cognitive_graph": {
+          "edge_type_counts": {
+            "contradicts": 0,
+            "depends_on": 0,
+            "derives_from": 0,
+            "relates_to": 0,
+            "supersedes": 0,
+            "validates": 0
+          },
+          "node_type_counts": {
+            "Alternative": 0,
+            "Assumption": 0,
+            "Decision": 0,
+            "Learning": 0
+          }
+        },
+        "cognitively_effective": true,
+        "effectiveness_blockers": [],
+        "graph_layer": "working",
+        "kg_projection_available": true,
+        "read_only": true,
+        "totals": {
+          "attempted": 2,
+          "dlq": 0,
+          "extracted_candidate": 1,
+          "extractor_triggered_but_not_persisted": 0,
+          "no_action_required": 1,
+          "no_material": 0,
+          "not_applicable": 0,
+          "persisted_or_consolidated": 0,
+          "skipped": 0
+        }
+      },
+      "status": 200
+    }
+  },
+  "health": {
+    "classification_reason": "empty_board_not_materialized",
+    "materialization_state": "not_materialized",
+    "metric_status": "available",
+    "source_count": 0
+  },
+  "ledger_unchanged": true
+}

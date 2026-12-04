@@ -1,0 +1,26 @@
+{
+  "module": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+  "module_sha256": "66eb6600d1433bc51fcaddf8a583eaed08dd16f420ff8124ee9a7b54f49fd363",
+  "decisions": {
+    "native_permissions": [
+      true,
+      false
+    ],
+    "callable_permissions": [
+      true,
+      false
+    ],
+    "unknown_permissions": [
+      false,
+      false
+    ],
+    "native_method_takes_precedence": [
+      false,
+      false
+    ],
+    "invalid_native_method": [
+      false,
+      false
+    ]
+  }
+}

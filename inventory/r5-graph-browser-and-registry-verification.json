@@ -1,0 +1,175 @@
+{
+  "scope": "Paired Chromium on the shipped v0.4.3 Community frontend and the verified single Lite wheel. Each server used a fresh disposable home on loopback. Frontend tests imported tagged or Lite source for the architecture registry and unit cases.",
+  "baseline": {
+    "core_v0.4.3": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_v0.4.3": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "runtime_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "runtime_audit": {
+    "tag": {
+      "served_entrypoint": "/assets/index-gtAlzE4A.js",
+      "served_entrypoint_sha256": "e79bd20160ab59ffe62295bf619bc791fd7c93c75a8f3f287bb81a4537358128",
+      "native_empty_graph": {
+        "http": 200,
+        "nodes": 0,
+        "edges": 0,
+        "cursor": null
+      }
+    },
+    "lite": {
+      "served_entrypoint": "/assets/index-CvK6Ykch.js",
+      "served_entrypoint_sha256": "2687bc0c08a744a0373eda411a9ea1126b98e748744e13172919e09d66a4d36a",
+      "native_empty_graph": {
+        "http": 200,
+        "nodes": 0,
+        "edges": 0,
+        "cursor": null
+      }
+    },
+    "wheel_provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1480,
+      "payload_sha256": "0c198485f0fea868c9eb123f0fd5b0932f271a420f579dbc398e0996298fbe13",
+      "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
+      "installed_member_count": 1484
+    },
+    "matched_pinned_frontend_git_blobs": 802,
+    "tag_blobs_with_windows_newline_conversion": 796,
+    "browser_and_unit_runner_versions": {
+      "@playwright/test": "1.59.1",
+      "vitest": "4.1.4"
+    }
+  },
+  "tag_test_overlay_only": {
+    "frontend/tests/e2e/graph-empty-states.spec.ts": "d462805789bfeb977bb799d5a0a87762cf21dc58",
+    "frontend/tests/e2e/graph-filters.spec.ts": "3737eac719a94ff7ba015444cf41908c8835ee0d",
+    "frontend/tests/e2e/graph-pagination.spec.ts": "1d0ca704c1d44911e30810fc69aa9c3e3433b653",
+    "frontend/tests/fixtures/installed-kg-graph.ts": "fae70ed7f3ae72805ea64b2691f707e58c36bf59"
+  },
+  "browser_data_sources": {
+    "empty_board": "Actual GET /api/v1/kg/boards/{board_id}/graph on the initialized empty Board. Both returned HTTP 200 with zero nodes, zero edges and a null cursor.",
+    "retry_filters_pagination": "Controlled read responses served only to the browser graph endpoint. The Board menu and other requests used each real application. The cursor fixture includes a repeated boundary node and 5 new nodes.",
+    "edge_switch": "The separate supports switch stays enabled while the violates switch removes its inferred-origin annotation and leaves the 3 nodes visible."
+  },
+  "paired_results": {
+    "tag": {
+      "shipped_graph_browser": {
+        "passed": 7,
+        "junit_sha256": "a0f26c20993e3d53603c6b2ec2bcba96c29f6e9bb870ce07a4b52e82ed46703c",
+        "cases": [
+          "filtered-empty state shows when every node is filtered out (AC-19)",
+          "empty-yet state renders when the board has no nodes (AC-19)",
+          "error state exposes Retry and re-runs the fetch (AC-20)",
+          "edge chip toggle hides only the targeted edge type (AC-5)",
+          "minimum relevance filters nodes in real time (AC-6)",
+          "changing node-limit dropdown refetches and updates node count (AC-9)",
+          "Load More appends a page once and hides when the cursor is exhausted (AC-17)"
+        ]
+      },
+      "architecture_registry_browser": {
+        "passed": 2,
+        "junit_sha256": "9d517d9eaba7987c7d93395a2cfc1b8f487a2bc0df6b66fbeb194ee56089ac3b",
+        "cases": [
+          "Architecture visual resolver screenshots › renders semantic matrix in light mode",
+          "Architecture visual resolver screenshots › renders semantic matrix in dark mode"
+        ]
+      },
+      "components_and_live_event_hook": {
+        "passed": 305,
+        "junit_sha256": "f6cad085b0480aac6c1157570c8c98538ce54d180e35b69f554f0e7e3751f945"
+      },
+      "screenshots": [
+        {
+          "path": "output/playwright/r5-graph-browser/tag/graph-filtered-empty.png",
+          "sha256": "3251e0c3fd5885952e980b351f8f789a10662b3644138ccbd61bca822e4f966f",
+          "width": 1019,
+          "height": 665
+        },
+        {
+          "path": "output/playwright/r5-graph-browser/tag/graph-board-empty.png",
+          "sha256": "4b314f36e828f22b0dc9968a5f4f5e114db05e8fdfaeb4578fafe4a656152292",
+          "width": 1019,
+          "height": 665
+        },
+        {
+          "path": "output/playwright/r5-graph-browser/tag/graph-load-more.png",
+          "sha256": "6370d70a66fbefa6209880be68b0fd496e5eea1f646e67468f041d906475b528",
+          "width": 113,
+          "height": 28
+        }
+      ]
+    },
+    "lite": {
+      "shipped_graph_browser": {
+        "passed": 7,
+        "junit_sha256": "d04a0fd091c029daf5246a0acc84459da508fbc140014e59a5474a6579608d57",
+        "cases": [
+          "filtered-empty state shows when every node is filtered out (AC-19)",
+          "empty-yet state renders when the board has no nodes (AC-19)",
+          "error state exposes Retry and re-runs the fetch (AC-20)",
+          "edge chip toggle hides only the targeted edge type (AC-5)",
+          "minimum relevance filters nodes in real time (AC-6)",
+          "changing node-limit dropdown refetches and updates node count (AC-9)",
+          "Load More appends a page once and hides when the cursor is exhausted (AC-17)"
+        ]
+      },
+      "architecture_registry_browser": {
+        "passed": 2,
+        "junit_sha256": "34da070ee5685f8c9eec662fe479cc6eb5655581b4b98b3bfdc4d6f5173e53b6",
+        "cases": [
+          "Architecture visual resolver screenshots › renders semantic matrix in light mode",
+          "Architecture visual resolver screenshots › renders semantic matrix in dark mode"
+        ]
+      },
+      "components_and_live_event_hook": {
+        "passed": 305,
+        "junit_sha256": "d635fef7fcec2a9f23ef207988d09e241dc43d7ea40dd273091cd456f74c53b4"
+      },
+      "screenshots": [
+        {
+          "path": "output/playwright/r5-graph-browser/lite/graph-filtered-empty.png",
+          "sha256": "3251e0c3fd5885952e980b351f8f789a10662b3644138ccbd61bca822e4f966f",
+          "width": 1019,
+          "height": 665
+        },
+        {
+          "path": "output/playwright/r5-graph-browser/lite/graph-board-empty.png",
+          "sha256": "4b314f36e828f22b0dc9968a5f4f5e114db05e8fdfaeb4578fafe4a656152292",
+          "width": 1019,
+          "height": 665
+        },
+        {
+          "path": "output/playwright/r5-graph-browser/lite/graph-load-more.png",
+          "sha256": "6370d70a66fbefa6209880be68b0fd496e5eea1f646e67468f041d906475b528",
+          "width": 113,
+          "height": 28
+        }
+      ]
+    }
+  },
+  "unit_case_name_sets_equal": true,
+  "architecture_snapshots": {
+    "max_diff_pixel_ratio": 0.01,
+    "snapshot_updates": "none",
+    "committed_references": {
+      "light": {
+        "path": "frontend/tests/visual/architecture-visual-registry.spec.ts-snapshots/architecture-visual-registry-light-visual-regression-win32.png",
+        "git_blob": "ac0b326a208e4a1d48e7941bd0e510d2bed0e5f4",
+        "sha256": "29283974d6af996abb924caad21bffde9a6b5e718810f98617b4edfc9fdb78da"
+      },
+      "dark": {
+        "path": "frontend/tests/visual/architecture-visual-registry.spec.ts-snapshots/architecture-visual-registry-dark-visual-regression-win32.png",
+        "git_blob": "fccff90ba6fdc0711186cc590ac9989e41f52218",
+        "sha256": "37641b4d4cd399f32263ce441de30fae94208ed3eedfe6ebf7c1973a9087f7bc"
+      }
+    }
+  },
+  "committed_test_overlay": {
+    "frontend/tests/e2e/graph-empty-states.spec.ts": "fbd44996559da4418fb199c68dc9ce3844880a04",
+    "frontend/tests/e2e/graph-filters.spec.ts": "905cacc1ae656e4e9a93cc3c89cc836b3231fbe8",
+    "frontend/tests/e2e/graph-pagination.spec.ts": "73367e1e91399af585707ce095df47f95a7b76fa",
+    "frontend/tests/fixtures/installed-kg-graph.ts": "fae70ed7f3ae72805ea64b2691f707e58c36bf59"
+  },
+  "test_overlay_finalization": "Three test files had only extra trailing line breaks removed after execution."
+}

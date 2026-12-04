@@ -1,0 +1,178 @@
+{
+  "installed_wheel_sha256": "55e8660c6ad2428428c8c20e89d0ea1f950a7e7bf8de36c5e496ac9a5b4d3f1e",
+  "frontend_tree_sha256": "c657b6d936a1cbc69cd6e3ebd661ea2e025afa22c3da0d3d3fd42b4f53988b82",
+  "isolation": "Installed wheel outside the checkout, disposable SQLite home and loopback REST/MCP.",
+  "fixture": "Three active Specs with distinct authored scope sizes, one with a zero denominator and one with a Bug with a failed scenario.",
+  "board_before_bug_report": {
+    "revision": 4441276629536821,
+    "implementation": {
+      "completed": 1,
+      "total": 4,
+      "percent": 25
+    },
+    "validation": {
+      "completed": 1,
+      "total": 3,
+      "percent": 33
+    }
+  },
+  "board_after_bug_report": {
+    "board_id": "1a104923-8e53-405a-beef-4eb8311cac76",
+    "revision": 1279024179051067,
+    "snapshot_id": "48b4405d9fa3aae93d3edba9941ad6d86c9a92b21233fb284e2ea0ee44d9bb6e",
+    "implementation": {
+      "completed": 2,
+      "total": 4,
+      "percent": 50
+    },
+    "validation": {
+      "completed": 1,
+      "total": 3,
+      "percent": 33
+    },
+    "blocking_count": 6,
+    "total_specs": 3,
+    "specs": [
+      {
+        "spec_id": "progress-fixture-empty",
+        "title": "Empty delivery scope fixture",
+        "spec_revision": 1,
+        "lifecycle": "in_progress",
+        "implementation": {
+          "completed": 0,
+          "total": 0,
+          "percent": "unknown"
+        },
+        "validation": {
+          "completed": 0,
+          "total": 0,
+          "percent": "unknown"
+        },
+        "blocking_count": 1,
+        "pending_count": 1
+      },
+      {
+        "spec_id": "progress-fixture-regression",
+        "title": "Search regression fixture",
+        "spec_revision": 1,
+        "lifecycle": "in_progress",
+        "implementation": {
+          "completed": 1,
+          "total": 1,
+          "percent": 100
+        },
+        "validation": {
+          "completed": 0,
+          "total": 1,
+          "percent": 0
+        },
+        "blocking_count": 2,
+        "pending_count": 2
+      },
+      {
+        "spec_id": "progress-fixture-spec",
+        "title": "Delivery progress fixture",
+        "spec_revision": 2,
+        "lifecycle": "in_progress",
+        "implementation": {
+          "completed": 1,
+          "total": 3,
+          "percent": 33
+        },
+        "validation": {
+          "completed": 1,
+          "total": 2,
+          "percent": 50
+        },
+        "blocking_count": 3,
+        "pending_count": 3
+      }
+    ],
+    "next_cursor": null
+  },
+  "bug_card": {
+    "board_id": "1a104923-8e53-405a-beef-4eb8311cac76",
+    "spec_id": "progress-fixture-regression",
+    "card_id": "progress-fixture-bug",
+    "revision": 2,
+    "spec_revision": 1,
+    "lifecycle": "in_progress",
+    "implementation": {
+      "completed": 1,
+      "total": 1,
+      "percent": 100
+    },
+    "validation": {
+      "completed": 0,
+      "total": 1,
+      "percent": 0
+    },
+    "blocking_count": 1,
+    "snapshot_id": "d212deca72a80e5494393d1cac364524820fa1e6ab162b68f971e991aaf05b32",
+    "items": [
+      {
+        "kind": "criterion",
+        "id": "criterion-regression",
+        "label": "Keep empty search stable",
+        "status": "done",
+        "blocking": false,
+        "reason": null
+      },
+      {
+        "kind": "scenario",
+        "id": "scenario-regression",
+        "label": "Read the empty search",
+        "status": "failed",
+        "blocking": true,
+        "reason": "The latest scenario result failed."
+      }
+    ],
+    "next_cursor": null
+  },
+  "board_mcp": {
+    "revision": 1279024179051067,
+    "metrics": {
+      "implementation": {
+        "completed": 2,
+        "total": 4,
+        "percent": 50
+      },
+      "validation": {
+        "completed": 1,
+        "total": 3,
+        "percent": 33
+      }
+    },
+    "total_pending": 3
+  },
+  "mcp_tool_count": 19,
+  "board_pagination_spec_ids": [
+    "progress-fixture-empty",
+    "progress-fixture-regression",
+    "progress-fixture-spec"
+  ],
+  "board_stale_cursor_rejected": true,
+  "board_cross_purpose_cursor_rejected": true,
+  "restart": {
+    "rest_board_spec_and_bug_match": true,
+    "mcp_board_guide_and_bug_metrics_match": true,
+    "original_rest_readiness_contract": "delivery-readiness/v1"
+  },
+  "openapi_comparison": "inventory/r5-board-scope-progress-openapi-diff.json",
+  "tests": {
+    "pytest_passed": 17,
+    "vitest_passed": 88,
+    "installed_chromium_passed": 2
+  },
+  "installed_chromium_scope": [
+    "Board",
+    "Spec",
+    "Task",
+    "Test",
+    "Bug"
+  ],
+  "screenshots": {
+    "output/playwright/r5-board-scope-progress/installed-board-progress.png": "2510e9ba93b08732e8a9dc311468e3d6ffda6f619dd5b7f1c259ec283890de88",
+    "output/playwright/r5-board-scope-progress/installed-bug-progress.png": "d23a1162f8d9dc1899c06d322dd444d3c590ea55bc832d6f7e8fca31e5055569"
+  }
+}

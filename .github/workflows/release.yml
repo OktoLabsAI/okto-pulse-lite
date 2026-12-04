@@ -1,0 +1,358 @@
+name: Release
+
+# The repository tag qualifies one Pulse Lite wheel and its container image.
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+  packages: write
+  # Required for cosign keyless signing via Sigstore Fulcio (OIDC).
+  # Closes audit C5 (no image signing) and C6 (no SLSA provenance).
+  id-token: write
+
+# Don't cancel mid-publish — partial pushes leave half-tagged images on GHCR.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/oktolabsai/okto-pulse-lite
+
+jobs:
+  release:
+    name: gate + publish ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Verify the project version matches the tag
+        id: version
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::The release version does not match the repository tag"
+            exit 1
+          fi
+          echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build and qualify one installed wheel
+        run: |
+          python -m pip install uv
+          bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"
+          wheels=("$RUNNER_TEMP"/lite-dist/*.whl)
+          test "${#wheels[@]}" -eq 1
+          test -f "${wheels[0]}"
+          python -m venv "$RUNNER_TEMP/lite-installed"
+          installed="$RUNNER_TEMP/lite-installed/bin/python"
+          uv export --locked --no-dev --no-emit-project -o "$RUNNER_TEMP/lite-runtime.txt"
+          uv pip sync --require-hashes --python "$installed" "$RUNNER_TEMP/lite-runtime.txt"
+          uv pip install --no-deps --python "$installed" "${wheels[0]}"
+          uv pip check --python "$installed"
+          "$installed" -I -m core.mcp.ska_resource_manifest --check
+          "$installed" -I -m core.mcp.ska_tool_manifest --check
+          "$installed" -I -m pulse_lite.saas_closure --core-repo "$PWD" \
+            --community-repo "$PWD" --lite-wheel "${wheels[0]}"
+          python -B scripts/smoke_lite_wheel.py --python "$installed" --wheel "${wheels[0]}" \
+            --workdir "$RUNNER_TEMP/lite-smoke" --startup-timeout 240
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Install cosign
+        # Pinned to commit SHA of v4.1.1 (released 2026-03-26) for
+        # supply-chain integrity. Used to sign + verify images keylessly
+        # via Sigstore Fulcio + Rekor.
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4.5.2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute image tags + labels
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          # Standard semver tags driven by the git tag (vMAJOR.MINOR.PATCH).
+          # docker/metadata-action strips the "v" prefix automatically.
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+            type=sha,format=short,prefix=sha-
+
+      - name: Build image (load locally for smoke test, no push yet)
+        # Two-build pattern: this load-into-daemon build cannot include
+        # provenance/SBOM attestations because newer buildx (>=0.13)
+        # produces a manifest list when those are enabled, and `load: true`
+        # cannot import manifest lists into the local Docker daemon
+        # ("docker exporter does not currently support exporting manifest
+        # lists"). The release-push step below rebuilds with provenance +
+        # SBOM enabled, hitting the buildx cache so the rebuild is cheap.
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: local-runtime
+          push: false
+          load: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: false
+          sbom: false
+
+      - name: Scan image for HIGH/CRITICAL vulns (trivy)
+        # Pinned to commit SHA of v0.36.0 (released 2026-04-22) for
+        # supply-chain integrity. Closes audit H6: no vulnerability scan
+        # of the released image. ignore-unfixed=true skips findings with
+        # no upstream fix yet — those would block every release on
+        # vendor patch latency.
+        # .trivyignore lists CVEs that have been
+        # triaged and accepted (e.g., fastmcp 2.x CVEs whose fix requires
+        # a major-version bump tracked in a follow-up).
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ steps.version.outputs.version }}
+          format: table
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
+          ignore-unfixed: true
+          trivyignores: .trivyignore
+
+      - name: Spin up container
+        run: |
+          # Pre-initialize explicitly so the freshly generated reveal-once key
+          # can cross into the replay step without ever being recovered from
+          # agents.api_key (which stores only a marker/hash). The handoff lives
+          # on a private tmpfs and `serve` starts only after init succeeds.
+          docker run -d \
+            --name okto-pulse-ci \
+            -e HOST=0.0.0.0 \
+            -e MCP_HOST=0.0.0.0 \
+            -e DATA_DIR=/data \
+            -e KG_BASE_DIR=/data \
+            -p 127.0.0.1:8100:8100 \
+            -p 127.0.0.1:8101:8101 \
+            --tmpfs /run/okto-pulse-release:rw,noexec,nosuid,nodev,mode=0700 \
+            "${{ env.IMAGE }}:${{ steps.version.outputs.version }}" \
+            sh -ec 'pulse-lite init --home /data \
+              --bootstrap-key-handoff /run/okto-pulse-release/bootstrap-api-key; \
+              exec pulse-lite serve --home /data --accept-terms'
+
+      - name: Wait for container to become healthy
+        run: |
+          started_at=$SECONDS
+          while (( SECONDS - started_at < 300 )); do
+            STATUS=$(docker inspect okto-pulse-ci --format '{{.State.Health.Status}}' 2>/dev/null || echo "missing")
+            elapsed=$((SECONDS - started_at))
+            echo "[${elapsed}s/300s] health=$STATUS"
+            if [ "$STATUS" = "healthy" ]; then
+              echo "Container healthy after ${elapsed}s"
+              exit 0
+            fi
+            if [ "$STATUS" = "unhealthy" ]; then
+              echo "::error::Container went unhealthy"
+              docker logs okto-pulse-ci | tail -80
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "::error::Container did not become healthy within 300s"
+          docker logs okto-pulse-ci | tail -80
+          exit 1
+
+      - name: Extract API key from container
+        id: apikey
+        run: |
+          # Atomically claim and delete the reveal-once tmpfs handoff. The
+          # command never queries the database and a second read must fail.
+          API_KEY=$(docker exec okto-pulse-ci pulse-lite api-key \
+            --handoff-file /run/okto-pulse-release/bootstrap-api-key \
+            2>/dev/null | tr -d '\r\n')
+          if [ -n "$API_KEY" ]; then
+            echo "::add-mask::$API_KEY"
+          fi
+          if [ -z "$API_KEY" ] || ! echo "$API_KEY" | grep -qE '^dash_[a-f0-9]{48}$'; then
+            echo "::error::pulse-lite api-key did not return a valid reveal-once key"
+            docker logs okto-pulse-ci | tail -30
+            exit 1
+          fi
+          if docker exec okto-pulse-ci pulse-lite api-key \
+            --handoff-file /run/okto-pulse-release/bootstrap-api-key \
+            >/dev/null 2>&1; then
+            echo "::error::bootstrap API key handoff was readable more than once"
+            exit 1
+          fi
+          echo "key=$API_KEY" >> "$GITHUB_OUTPUT"
+          echo "Reveal-once API key consumed (masked)"
+
+      - name: Verify the container's Lite UI, REST and MCP contract
+        shell: bash
+        env:
+          API_KEY: ${{ steps.apikey.outputs.key }}
+          TAG_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          python -B scripts/smoke_lite_wheel.py --api-origin http://127.0.0.1:8100 \
+            --mcp-origin http://127.0.0.1:8101 --version "$TAG_VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Replay gate (logs + container health)
+        run: |
+          LOGS=$(docker logs okto-pulse-ci 2>&1)
+
+          if echo "$LOGS" | grep -iE 'sigbus|sigsegv|segmentation|bus error'; then
+            echo "::error::Container logs contain crash signal (SIGBUS/SIGSEGV/segfault)"
+            exit 1
+          fi
+          if echo "$LOGS" | grep -iE 'ResourceWarning|RuntimeError.*Failed to open'; then
+            echo "::error::Container logs contain ResourceWarning or file-handle RuntimeError"
+            exit 1
+          fi
+
+          STATUS=$(docker inspect okto-pulse-ci --format '{{.State.Health.Status}}')
+          if [ "$STATUS" != "healthy" ]; then
+            echo "::error::Container is not healthy after replay (status=$STATUS)"
+            echo "$LOGS" | tail -50
+            exit 1
+          fi
+
+          echo "All replay gates passed"
+
+      - name: Build and push to GHCR with attestations
+        # Second build: rebuilds with the same context + Dockerfile so the
+        # buildx cache from the smoke-test build is reused (cheap), then
+        # pushes to GHCR with provenance + SBOM attestations attached.
+        # We can't reuse the locally-loaded image because that build had
+        # provenance/sbom disabled (manifest-list incompatibility with
+        # `load: true`). Closes audit C6 (SLSA provenance) + C5 (signed
+        # supply chain — cosign signs the pushed manifest list below).
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: local-runtime
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: true
+          sbom: true
+
+      - name: Sign images (cosign keyless)
+        # Sign each pushed tag with a Sigstore-issued certificate (no
+        # long-lived keys). The certificate identity is the GitHub
+        # workflow URL; verification proves the image was built by THIS
+        # workflow on a tagged commit. Closes audit C5.
+        env:
+          COSIGN_YES: "true"
+          DOCKER_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          while IFS= read -r tag; do
+            [ -z "$tag" ] && continue
+            echo "Signing $tag"
+            cosign sign --yes "$tag"
+          done <<< "$DOCKER_TAGS"
+
+      - name: Verify signature (smoke check on the freshly signed image)
+        env:
+          IMAGE_REF: ${{ env.IMAGE }}:${{ steps.version.outputs.version }}
+        run: |
+          cosign verify "$IMAGE_REF" \
+            --certificate-identity-regexp '^https://github.com/OktoLabsAI/okto-pulse-lite/\.github/workflows/release\.yml@refs/tags/' \
+            --certificate-oidc-issuer 'https://token.actions.githubusercontent.com'
+
+      - name: Cleanup container
+        if: always()
+        run: |
+          docker rm -f okto-pulse-ci 2>/dev/null || true
+
+      - name: Store the verified Lite wheel
+        uses: actions/upload-artifact@v4
+        with:
+          name: pulse-lite-wheel
+          path: ${{ runner.temp }}/lite-dist/okto_pulse_lite-*.whl
+          if-no-files-found: error
+
+      - name: Notify Slack on failure
+        # Posts a one-line failure to the webhook stored in the
+        # RELEASE_FAILURE_WEBHOOK repo secret. If the secret is unset,
+        # the step logs a warning and exits 0 (release pipeline state is
+        # already "failed" — we don't want this notification step to
+        # mask the original failure).
+        # Closes audit Phase 4e.
+        if: failure()
+        env:
+          WEBHOOK: ${{ secrets.RELEASE_FAILURE_WEBHOOK }}
+          TAG: ${{ steps.version.outputs.tag }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "::warning::RELEASE_FAILURE_WEBHOOK secret is not set — skipping Slack notification."
+            echo "::warning::To enable, set RELEASE_FAILURE_WEBHOOK in the Pulse Lite repository."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error \
+            -X POST -H 'Content-Type: application/json' \
+            --data @- \
+            "$WEBHOOK" <<EOF
+          {"text": ":rotating_light: Pulse Lite release \`${TAG:-(unknown)}\` failed.\nRun: ${RUN_URL}"}
+          EOF
+
+      - name: Job summary
+        if: success()
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+          DOCKER_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          {
+            echo "## Released ${TAG}"
+            echo
+            echo "### Image"
+            echo '```'
+            echo "${IMAGE}:${VERSION}"
+            echo '```'
+            echo
+            echo "### All tags pushed"
+            echo '```'
+            echo "${DOCKER_TAGS}"
+            echo '```'
+            echo
+            echo "### Pull"
+            echo '```bash'
+            echo "docker pull ${IMAGE}:${VERSION}"
+            echo '```'
+            echo
+            echo "### Verify signature (cosign keyless)"
+            echo '```bash'
+            echo "cosign verify ${IMAGE}:${VERSION} \\"
+            echo "  --certificate-identity-regexp '^https://github.com/OktoLabsAI/okto-pulse-lite/\.github/workflows/release\.yml@refs/tags/' \\"
+            echo "  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com'"
+            echo '```'
+            echo
+            echo "### Inspect attestations (SBOM + SLSA provenance)"
+            echo '```bash'
+            echo "cosign download attestation ${IMAGE}:${VERSION} \\"
+            echo "  --predicate-type slsaprovenance"
+            echo "cosign download attestation ${IMAGE}:${VERSION} \\"
+            echo "  --predicate-type cyclonedx"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

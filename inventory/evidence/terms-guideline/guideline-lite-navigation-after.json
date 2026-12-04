@@ -1,0 +1,25 @@
+{
+  "storage": {
+    "boards": [
+      {
+        "id": "909879ea-623e-4252-8cc5-89b049ed81a3",
+        "name": "Guideline configuration fixture"
+      },
+      {
+        "id": "c3b94088-861d-4112-9fcc-10b79a515305",
+        "name": "My Board"
+      },
+      {
+        "id": "899053b4-c8ce-445b-bca5-ac9ea7f5557f",
+        "name": "Stage creation fixture"
+      }
+    ],
+    "domain_counts": {
+      "boards": 3,
+      "stories": 0,
+      "specs": 0,
+      "cards": 0
+    },
+    "sqlite_quick_check": "ok"
+  }
+}

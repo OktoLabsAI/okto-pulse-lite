@@ -1,0 +1,1685 @@
+{
+  "distributions": {
+    "okto-pulse-lite": "0.4.3"
+  },
+  "observations": {
+    "empty": {
+      "kg": {
+        "contract_version": "2",
+        "foundation_version": "3",
+        "query_fingerprint": "3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449",
+        "query": {
+          "window": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "cognitive_status": [],
+          "artifact_types": [],
+          "cursor": null,
+          "limit": 500
+        },
+        "filters": [],
+        "as_of": "2026-08-20T12:00:00.000000Z",
+        "board_id": "00000000-0000-4000-8000-000000000001",
+        "result_state": "partial",
+        "provenance": {
+          "observed_at": "2026-08-20T12:00:00.000000Z",
+          "currentness": "partial",
+          "reason": "kg_health_evidence_partial",
+          "sources": [
+            {
+              "authority": "community_relational_kg_evidence",
+              "reference": "board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2",
+              "timestamp_field": "observed_at"
+            }
+          ]
+        },
+        "health": {
+          "state": "at_risk",
+          "classification_reason": "graph_metrics_observation_incomplete",
+          "reason_codes": [
+            "graph:metric.unavailable"
+          ],
+          "availability": {
+            "discovery": "available",
+            "graph": "unavailable",
+            "active_queue": "empty",
+            "technical_dlq": "empty",
+            "canonical_debt": "empty",
+            "policy_projection_debt": "empty",
+            "cognitive_backlog": "empty"
+          },
+          "components": [
+            {
+              "component": "discovery",
+              "health_state": "healthy",
+              "result_state": "available",
+              "classification_reason": "board_graph_metadata_present"
+            },
+            {
+              "component": "graph",
+              "health_state": "at_risk",
+              "result_state": "unavailable",
+              "classification_reason": "graph_metrics_observation_incomplete"
+            }
+          ]
+        },
+        "domains": [
+          {
+            "domain": "active_queue",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "technical_dlq",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "canonical_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "policy_projection_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "cognitive_backlog",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          }
+        ],
+        "cognitive_inventory": {
+          "result_state": "empty",
+          "by_status": {
+            "pending": 0,
+            "in_progress": 0,
+            "consolidated": 0,
+            "skipped": 0,
+            "failed": 0,
+            "no_action": 0
+          },
+          "total": 0,
+          "overdue_revisits": 0,
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "reason": null
+        },
+        "effectiveness": {
+          "state": "empty",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "candidate_count": 0,
+          "persisted_count": 0,
+          "conversion_rate": null,
+          "method_version": "cognitive-effectiveness-v1",
+          "sample_period": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "timing": {
+            "state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "reason": "empty_cognitive_denominator"
+          },
+          "reason": "empty_cognitive_denominator"
+        },
+        "provenance_mix": {
+          "result_state": "empty",
+          "total": 0,
+          "by_kind": {
+            "deterministic": {
+              "count": 0,
+              "rate": null
+            },
+            "cognitive": {
+              "count": 0,
+              "rate": null
+            },
+            "fallback": {
+              "count": 0,
+              "rate": null
+            },
+            "legacy": {
+              "count": 0,
+              "rate": null
+            }
+          },
+          "reason": "empty_cognitive_inventory"
+        },
+        "diagnostics": [
+          {
+            "domain": "health:graph",
+            "severity": "at_risk",
+            "reason": "graph_metrics_observation_incomplete",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          }
+        ],
+        "redactions": [],
+        "population_scope": {
+          "scope_ref": "actor:local-user",
+          "accessible_count": 1,
+          "excluded_count": 0
+        },
+        "exclusions": {
+          "restricted_count": 0,
+          "excluded_count": 0,
+          "reasons": []
+        },
+        "next_cursor": null
+      },
+      "kg-effectiveness": {
+        "contract_version": "2",
+        "foundation_version": "3",
+        "query_fingerprint": "3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449",
+        "query": {
+          "window": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "cognitive_status": [],
+          "artifact_types": [],
+          "cursor": null,
+          "limit": 500
+        },
+        "filters": [],
+        "as_of": "2026-08-20T12:00:00.000000Z",
+        "board_id": "00000000-0000-4000-8000-000000000001",
+        "result_state": "partial",
+        "provenance": {
+          "observed_at": "2026-08-20T12:00:00.000000Z",
+          "currentness": "partial",
+          "reason": "kg_health_evidence_partial",
+          "sources": [
+            {
+              "authority": "community_relational_kg_evidence",
+              "reference": "board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2",
+              "timestamp_field": "observed_at"
+            }
+          ]
+        },
+        "health": {
+          "state": "at_risk",
+          "classification_reason": "graph_metrics_observation_incomplete",
+          "reason_codes": [
+            "graph:metric.unavailable"
+          ],
+          "availability": {
+            "discovery": "available",
+            "graph": "unavailable",
+            "active_queue": "empty",
+            "technical_dlq": "empty",
+            "canonical_debt": "empty",
+            "policy_projection_debt": "empty",
+            "cognitive_backlog": "empty"
+          },
+          "components": [
+            {
+              "component": "discovery",
+              "health_state": "healthy",
+              "result_state": "available",
+              "classification_reason": "board_graph_metadata_present"
+            },
+            {
+              "component": "graph",
+              "health_state": "at_risk",
+              "result_state": "unavailable",
+              "classification_reason": "graph_metrics_observation_incomplete"
+            }
+          ]
+        },
+        "domains": [
+          {
+            "domain": "active_queue",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "technical_dlq",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "canonical_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "policy_projection_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "cognitive_backlog",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          }
+        ],
+        "cognitive_inventory": {
+          "result_state": "empty",
+          "by_status": {
+            "pending": 0,
+            "in_progress": 0,
+            "consolidated": 0,
+            "skipped": 0,
+            "failed": 0,
+            "no_action": 0
+          },
+          "total": 0,
+          "overdue_revisits": 0,
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "reason": null
+        },
+        "effectiveness": {
+          "state": "empty",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "candidate_count": 0,
+          "persisted_count": 0,
+          "conversion_rate": null,
+          "method_version": "cognitive-effectiveness-v1",
+          "sample_period": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "timing": {
+            "state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "reason": "empty_cognitive_denominator"
+          },
+          "reason": "empty_cognitive_denominator"
+        },
+        "provenance_mix": {
+          "result_state": "empty",
+          "total": 0,
+          "by_kind": {
+            "deterministic": {
+              "count": 0,
+              "rate": null
+            },
+            "cognitive": {
+              "count": 0,
+              "rate": null
+            },
+            "fallback": {
+              "count": 0,
+              "rate": null
+            },
+            "legacy": {
+              "count": 0,
+              "rate": null
+            }
+          },
+          "reason": "empty_cognitive_inventory"
+        },
+        "diagnostics": [
+          {
+            "domain": "health:graph",
+            "severity": "at_risk",
+            "reason": "graph_metrics_observation_incomplete",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          }
+        ],
+        "redactions": [],
+        "population_scope": {
+          "scope_ref": "actor:local-user",
+          "accessible_count": 1,
+          "excluded_count": 0
+        },
+        "exclusions": {
+          "restricted_count": 0,
+          "excluded_count": 0,
+          "reasons": []
+        },
+        "next_cursor": null
+      },
+      "kg/export": "path,json_value\r\n$.as_of,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.board_id,\"\"\"00000000-0000-4000-8000-000000000001\"\"\"\r\n$.cognitive_inventory.age.oldest_hours,null\r\n$.cognitive_inventory.age.p50_hours,null\r\n$.cognitive_inventory.age.p95_hours,null\r\n$.cognitive_inventory.age.reason,\"\"\"no_age_samples\"\"\"\r\n$.cognitive_inventory.age.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.age.sample_count,0\r\n$.cognitive_inventory.by_status.consolidated,0\r\n$.cognitive_inventory.by_status.failed,0\r\n$.cognitive_inventory.by_status.in_progress,0\r\n$.cognitive_inventory.by_status.no_action,0\r\n$.cognitive_inventory.by_status.pending,0\r\n$.cognitive_inventory.by_status.skipped,0\r\n$.cognitive_inventory.overdue_revisits,0\r\n$.cognitive_inventory.reason,null\r\n$.cognitive_inventory.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.total,0\r\n$.contract_version,\"\"\"2\"\"\"\r\n$.diagnostics[0].domain,\"\"\"health:graph\"\"\"\r\n$.diagnostics[0].next_step.allowed,true\r\n$.diagnostics[0].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[0].reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.diagnostics[0].severity,\"\"\"at_risk\"\"\"\r\n$.domains[0].age.oldest_hours,null\r\n$.domains[0].age.p50_hours,null\r\n$.domains[0].age.p95_hours,null\r\n$.domains[0].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[0].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[0].age.sample_count,0\r\n$.domains[0].count,0\r\n$.domains[0].domain,\"\"\"active_queue\"\"\"\r\n$.domains[0].drill_down.allowed,true\r\n$.domains[0].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[0].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[0].result_state,\"\"\"empty\"\"\"\r\n$.domains[0].severity,\"\"\"informational\"\"\"\r\n$.domains[1].age.oldest_hours,null\r\n$.domains[1].age.p50_hours,null\r\n$.domains[1].age.p95_hours,null\r\n$.domains[1].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[1].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[1].age.sample_count,0\r\n$.domains[1].count,0\r\n$.domains[1].domain,\"\"\"technical_dlq\"\"\"\r\n$.domains[1].drill_down.allowed,true\r\n$.domains[1].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[1].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[1].result_state,\"\"\"empty\"\"\"\r\n$.domains[1].severity,\"\"\"informational\"\"\"\r\n$.domains[2].age.oldest_hours,null\r\n$.domains[2].age.p50_hours,null\r\n$.domains[2].age.p95_hours,null\r\n$.domains[2].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[2].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[2].age.sample_count,0\r\n$.domains[2].count,0\r\n$.domains[2].domain,\"\"\"canonical_debt\"\"\"\r\n$.domains[2].drill_down.allowed,true\r\n$.domains[2].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[2].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[2].result_state,\"\"\"empty\"\"\"\r\n$.domains[2].severity,\"\"\"informational\"\"\"\r\n$.domains[3].age.oldest_hours,null\r\n$.domains[3].age.p50_hours,null\r\n$.domains[3].age.p95_hours,null\r\n$.domains[3].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[3].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[3].age.sample_count,0\r\n$.domains[3].count,0\r\n$.domains[3].domain,\"\"\"policy_projection_debt\"\"\"\r\n$.domains[3].drill_down.allowed,true\r\n$.domains[3].drill_down.target,\"\"\"/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[3].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[3].result_state,\"\"\"empty\"\"\"\r\n$.domains[3].severity,\"\"\"informational\"\"\"\r\n$.domains[4].age.oldest_hours,null\r\n$.domains[4].age.p50_hours,null\r\n$.domains[4].age.p95_hours,null\r\n$.domains[4].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[4].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[4].age.sample_count,0\r\n$.domains[4].count,0\r\n$.domains[4].domain,\"\"\"cognitive_backlog\"\"\"\r\n$.domains[4].drill_down.allowed,true\r\n$.domains[4].drill_down.target,\"\"\"/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[4].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[4].result_state,\"\"\"empty\"\"\"\r\n$.domains[4].severity,\"\"\"informational\"\"\"\r\n$.effectiveness.candidate_count,0\r\n$.effectiveness.conversion_rate,null\r\n$.effectiveness.denominator,0\r\n$.effectiveness.method_version,\"\"\"cognitive-effectiveness-v1\"\"\"\r\n$.effectiveness.numerator,0\r\n$.effectiveness.persisted_count,0\r\n$.effectiveness.rate,null\r\n$.effectiveness.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.sample_period.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.effectiveness.sample_period.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.effectiveness.state,\"\"\"empty\"\"\"\r\n$.effectiveness.timing.p50_hours,null\r\n$.effectiveness.timing.p95_hours,null\r\n$.effectiveness.timing.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.timing.sample_count,0\r\n$.effectiveness.timing.state,\"\"\"empty\"\"\"\r\n$.exclusions.excluded_count,0\r\n$.exclusions.reasons,[]\r\n$.exclusions.restricted_count,0\r\n$.filters,[]\r\n$.foundation_version,\"\"\"3\"\"\"\r\n$.health.availability.active_queue,\"\"\"empty\"\"\"\r\n$.health.availability.canonical_debt,\"\"\"empty\"\"\"\r\n$.health.availability.cognitive_backlog,\"\"\"empty\"\"\"\r\n$.health.availability.discovery,\"\"\"available\"\"\"\r\n$.health.availability.graph,\"\"\"unavailable\"\"\"\r\n$.health.availability.policy_projection_debt,\"\"\"empty\"\"\"\r\n$.health.availability.technical_dlq,\"\"\"empty\"\"\"\r\n$.health.classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[0].classification_reason,\"\"\"board_graph_metadata_present\"\"\"\r\n$.health.components[0].component,\"\"\"discovery\"\"\"\r\n$.health.components[0].health_state,\"\"\"healthy\"\"\"\r\n$.health.components[0].result_state,\"\"\"available\"\"\"\r\n$.health.components[1].classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[1].component,\"\"\"graph\"\"\"\r\n$.health.components[1].health_state,\"\"\"at_risk\"\"\"\r\n$.health.components[1].result_state,\"\"\"unavailable\"\"\"\r\n$.health.reason_codes[0],\"\"\"graph:metric.unavailable\"\"\"\r\n$.health.state,\"\"\"at_risk\"\"\"\r\n$.next_cursor,null\r\n$.population_scope.accessible_count,1\r\n$.population_scope.excluded_count,0\r\n$.population_scope.scope_ref,\"\"\"actor:local-user\"\"\"\r\n$.provenance.currentness,\"\"\"partial\"\"\"\r\n$.provenance.observed_at,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.provenance.reason,\"\"\"kg_health_evidence_partial\"\"\"\r\n$.provenance.sources[0].authority,\"\"\"community_relational_kg_evidence\"\"\"\r\n$.provenance.sources[0].reference,\"\"\"board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2\"\"\"\r\n$.provenance.sources[0].timestamp_field,\"\"\"observed_at\"\"\"\r\n$.provenance_mix.by_kind.cognitive.count,0\r\n$.provenance_mix.by_kind.cognitive.rate,null\r\n$.provenance_mix.by_kind.deterministic.count,0\r\n$.provenance_mix.by_kind.deterministic.rate,null\r\n$.provenance_mix.by_kind.fallback.count,0\r\n$.provenance_mix.by_kind.fallback.rate,null\r\n$.provenance_mix.by_kind.legacy.count,0\r\n$.provenance_mix.by_kind.legacy.rate,null\r\n$.provenance_mix.reason,\"\"\"empty_cognitive_inventory\"\"\"\r\n$.provenance_mix.result_state,\"\"\"empty\"\"\"\r\n$.provenance_mix.total,0\r\n$.query.artifact_types,[]\r\n$.query.cognitive_status,[]\r\n$.query.cursor,null\r\n$.query.limit,500\r\n$.query.window.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.query.window.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.query_fingerprint,\"\"\"3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449\"\"\"\r\n$.redactions,[]\r\n$.result_state,\"\"\"partial\"\"\"\r\n",
+      "kg-effectiveness/export": "path,json_value\r\n$.as_of,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.board_id,\"\"\"00000000-0000-4000-8000-000000000001\"\"\"\r\n$.cognitive_inventory.age.oldest_hours,null\r\n$.cognitive_inventory.age.p50_hours,null\r\n$.cognitive_inventory.age.p95_hours,null\r\n$.cognitive_inventory.age.reason,\"\"\"no_age_samples\"\"\"\r\n$.cognitive_inventory.age.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.age.sample_count,0\r\n$.cognitive_inventory.by_status.consolidated,0\r\n$.cognitive_inventory.by_status.failed,0\r\n$.cognitive_inventory.by_status.in_progress,0\r\n$.cognitive_inventory.by_status.no_action,0\r\n$.cognitive_inventory.by_status.pending,0\r\n$.cognitive_inventory.by_status.skipped,0\r\n$.cognitive_inventory.overdue_revisits,0\r\n$.cognitive_inventory.reason,null\r\n$.cognitive_inventory.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.total,0\r\n$.contract_version,\"\"\"2\"\"\"\r\n$.diagnostics[0].domain,\"\"\"health:graph\"\"\"\r\n$.diagnostics[0].next_step.allowed,true\r\n$.diagnostics[0].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[0].reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.diagnostics[0].severity,\"\"\"at_risk\"\"\"\r\n$.domains[0].age.oldest_hours,null\r\n$.domains[0].age.p50_hours,null\r\n$.domains[0].age.p95_hours,null\r\n$.domains[0].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[0].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[0].age.sample_count,0\r\n$.domains[0].count,0\r\n$.domains[0].domain,\"\"\"active_queue\"\"\"\r\n$.domains[0].drill_down.allowed,true\r\n$.domains[0].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[0].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[0].result_state,\"\"\"empty\"\"\"\r\n$.domains[0].severity,\"\"\"informational\"\"\"\r\n$.domains[1].age.oldest_hours,null\r\n$.domains[1].age.p50_hours,null\r\n$.domains[1].age.p95_hours,null\r\n$.domains[1].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[1].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[1].age.sample_count,0\r\n$.domains[1].count,0\r\n$.domains[1].domain,\"\"\"technical_dlq\"\"\"\r\n$.domains[1].drill_down.allowed,true\r\n$.domains[1].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[1].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[1].result_state,\"\"\"empty\"\"\"\r\n$.domains[1].severity,\"\"\"informational\"\"\"\r\n$.domains[2].age.oldest_hours,null\r\n$.domains[2].age.p50_hours,null\r\n$.domains[2].age.p95_hours,null\r\n$.domains[2].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[2].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[2].age.sample_count,0\r\n$.domains[2].count,0\r\n$.domains[2].domain,\"\"\"canonical_debt\"\"\"\r\n$.domains[2].drill_down.allowed,true\r\n$.domains[2].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[2].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[2].result_state,\"\"\"empty\"\"\"\r\n$.domains[2].severity,\"\"\"informational\"\"\"\r\n$.domains[3].age.oldest_hours,null\r\n$.domains[3].age.p50_hours,null\r\n$.domains[3].age.p95_hours,null\r\n$.domains[3].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[3].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[3].age.sample_count,0\r\n$.domains[3].count,0\r\n$.domains[3].domain,\"\"\"policy_projection_debt\"\"\"\r\n$.domains[3].drill_down.allowed,true\r\n$.domains[3].drill_down.target,\"\"\"/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[3].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[3].result_state,\"\"\"empty\"\"\"\r\n$.domains[3].severity,\"\"\"informational\"\"\"\r\n$.domains[4].age.oldest_hours,null\r\n$.domains[4].age.p50_hours,null\r\n$.domains[4].age.p95_hours,null\r\n$.domains[4].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[4].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[4].age.sample_count,0\r\n$.domains[4].count,0\r\n$.domains[4].domain,\"\"\"cognitive_backlog\"\"\"\r\n$.domains[4].drill_down.allowed,true\r\n$.domains[4].drill_down.target,\"\"\"/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[4].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[4].result_state,\"\"\"empty\"\"\"\r\n$.domains[4].severity,\"\"\"informational\"\"\"\r\n$.effectiveness.candidate_count,0\r\n$.effectiveness.conversion_rate,null\r\n$.effectiveness.denominator,0\r\n$.effectiveness.method_version,\"\"\"cognitive-effectiveness-v1\"\"\"\r\n$.effectiveness.numerator,0\r\n$.effectiveness.persisted_count,0\r\n$.effectiveness.rate,null\r\n$.effectiveness.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.sample_period.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.effectiveness.sample_period.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.effectiveness.state,\"\"\"empty\"\"\"\r\n$.effectiveness.timing.p50_hours,null\r\n$.effectiveness.timing.p95_hours,null\r\n$.effectiveness.timing.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.timing.sample_count,0\r\n$.effectiveness.timing.state,\"\"\"empty\"\"\"\r\n$.exclusions.excluded_count,0\r\n$.exclusions.reasons,[]\r\n$.exclusions.restricted_count,0\r\n$.filters,[]\r\n$.foundation_version,\"\"\"3\"\"\"\r\n$.health.availability.active_queue,\"\"\"empty\"\"\"\r\n$.health.availability.canonical_debt,\"\"\"empty\"\"\"\r\n$.health.availability.cognitive_backlog,\"\"\"empty\"\"\"\r\n$.health.availability.discovery,\"\"\"available\"\"\"\r\n$.health.availability.graph,\"\"\"unavailable\"\"\"\r\n$.health.availability.policy_projection_debt,\"\"\"empty\"\"\"\r\n$.health.availability.technical_dlq,\"\"\"empty\"\"\"\r\n$.health.classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[0].classification_reason,\"\"\"board_graph_metadata_present\"\"\"\r\n$.health.components[0].component,\"\"\"discovery\"\"\"\r\n$.health.components[0].health_state,\"\"\"healthy\"\"\"\r\n$.health.components[0].result_state,\"\"\"available\"\"\"\r\n$.health.components[1].classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[1].component,\"\"\"graph\"\"\"\r\n$.health.components[1].health_state,\"\"\"at_risk\"\"\"\r\n$.health.components[1].result_state,\"\"\"unavailable\"\"\"\r\n$.health.reason_codes[0],\"\"\"graph:metric.unavailable\"\"\"\r\n$.health.state,\"\"\"at_risk\"\"\"\r\n$.next_cursor,null\r\n$.population_scope.accessible_count,1\r\n$.population_scope.excluded_count,0\r\n$.population_scope.scope_ref,\"\"\"actor:local-user\"\"\"\r\n$.provenance.currentness,\"\"\"partial\"\"\"\r\n$.provenance.observed_at,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.provenance.reason,\"\"\"kg_health_evidence_partial\"\"\"\r\n$.provenance.sources[0].authority,\"\"\"community_relational_kg_evidence\"\"\"\r\n$.provenance.sources[0].reference,\"\"\"board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2\"\"\"\r\n$.provenance.sources[0].timestamp_field,\"\"\"observed_at\"\"\"\r\n$.provenance_mix.by_kind.cognitive.count,0\r\n$.provenance_mix.by_kind.cognitive.rate,null\r\n$.provenance_mix.by_kind.deterministic.count,0\r\n$.provenance_mix.by_kind.deterministic.rate,null\r\n$.provenance_mix.by_kind.fallback.count,0\r\n$.provenance_mix.by_kind.fallback.rate,null\r\n$.provenance_mix.by_kind.legacy.count,0\r\n$.provenance_mix.by_kind.legacy.rate,null\r\n$.provenance_mix.reason,\"\"\"empty_cognitive_inventory\"\"\"\r\n$.provenance_mix.result_state,\"\"\"empty\"\"\"\r\n$.provenance_mix.total,0\r\n$.query.artifact_types,[]\r\n$.query.cognitive_status,[]\r\n$.query.cursor,null\r\n$.query.limit,500\r\n$.query.window.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.query.window.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.query_fingerprint,\"\"\"3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449\"\"\"\r\n$.redactions,[]\r\n$.result_state,\"\"\"partial\"\"\"\r\n"
+    },
+    "active": {
+      "kg": {
+        "contract_version": "2",
+        "foundation_version": "3",
+        "query_fingerprint": "3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449",
+        "query": {
+          "window": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "cognitive_status": [],
+          "artifact_types": [],
+          "cursor": null,
+          "limit": 500
+        },
+        "filters": [],
+        "as_of": "2026-08-20T12:00:00.000000Z",
+        "board_id": "00000000-0000-4000-8000-000000000001",
+        "result_state": "partial",
+        "provenance": {
+          "observed_at": "2026-08-20T12:00:00.000000Z",
+          "currentness": "partial",
+          "reason": "kg_health_evidence_partial",
+          "sources": [
+            {
+              "authority": "community_relational_kg_evidence",
+              "reference": "board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2",
+              "timestamp_field": "observed_at"
+            }
+          ]
+        },
+        "health": {
+          "state": "at_risk",
+          "classification_reason": "graph_metrics_observation_incomplete",
+          "reason_codes": [
+            "graph:metric.unavailable"
+          ],
+          "availability": {
+            "discovery": "available",
+            "graph": "unavailable",
+            "active_queue": "available",
+            "technical_dlq": "available",
+            "canonical_debt": "empty",
+            "policy_projection_debt": "empty",
+            "cognitive_backlog": "empty"
+          },
+          "components": [
+            {
+              "component": "discovery",
+              "health_state": "healthy",
+              "result_state": "available",
+              "classification_reason": "board_graph_metadata_present"
+            },
+            {
+              "component": "graph",
+              "health_state": "at_risk",
+              "result_state": "unavailable",
+              "classification_reason": "graph_metrics_observation_incomplete"
+            }
+          ]
+        },
+        "domains": [
+          {
+            "domain": "active_queue",
+            "result_state": "available",
+            "count": 2,
+            "severity": "at_risk",
+            "age": {
+              "result_state": "available",
+              "sample_count": 2,
+              "p50_hours": 3.0,
+              "p95_hours": 3.9,
+              "oldest_hours": 4.0,
+              "reason": null
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "open_operational_debt"
+          },
+          {
+            "domain": "technical_dlq",
+            "result_state": "available",
+            "count": 1,
+            "severity": "blocking",
+            "age": {
+              "result_state": "available",
+              "sample_count": 1,
+              "p50_hours": 6.0,
+              "p95_hours": 6.0,
+              "oldest_hours": 6.0,
+              "reason": null
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "open_operational_debt"
+          },
+          {
+            "domain": "canonical_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "policy_projection_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "cognitive_backlog",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          }
+        ],
+        "cognitive_inventory": {
+          "result_state": "empty",
+          "by_status": {
+            "pending": 0,
+            "in_progress": 0,
+            "consolidated": 0,
+            "skipped": 0,
+            "failed": 0,
+            "no_action": 0
+          },
+          "total": 0,
+          "overdue_revisits": 0,
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "reason": null
+        },
+        "effectiveness": {
+          "state": "empty",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "candidate_count": 0,
+          "persisted_count": 0,
+          "conversion_rate": null,
+          "method_version": "cognitive-effectiveness-v1",
+          "sample_period": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "timing": {
+            "state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "reason": "empty_cognitive_denominator"
+          },
+          "reason": "empty_cognitive_denominator"
+        },
+        "provenance_mix": {
+          "result_state": "empty",
+          "total": 0,
+          "by_kind": {
+            "deterministic": {
+              "count": 0,
+              "rate": null
+            },
+            "cognitive": {
+              "count": 0,
+              "rate": null
+            },
+            "fallback": {
+              "count": 0,
+              "rate": null
+            },
+            "legacy": {
+              "count": 0,
+              "rate": null
+            }
+          },
+          "reason": "empty_cognitive_inventory"
+        },
+        "diagnostics": [
+          {
+            "domain": "health:graph",
+            "severity": "at_risk",
+            "reason": "graph_metrics_observation_incomplete",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "domain": "active_queue",
+            "severity": "at_risk",
+            "reason": "open_operational_debt",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "domain": "technical_dlq",
+            "severity": "blocking",
+            "reason": "open_operational_debt",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          }
+        ],
+        "redactions": [],
+        "population_scope": {
+          "scope_ref": "actor:local-user",
+          "accessible_count": 1,
+          "excluded_count": 0
+        },
+        "exclusions": {
+          "restricted_count": 0,
+          "excluded_count": 0,
+          "reasons": []
+        },
+        "next_cursor": null
+      },
+      "kg-effectiveness": {
+        "contract_version": "2",
+        "foundation_version": "3",
+        "query_fingerprint": "3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449",
+        "query": {
+          "window": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "cognitive_status": [],
+          "artifact_types": [],
+          "cursor": null,
+          "limit": 500
+        },
+        "filters": [],
+        "as_of": "2026-08-20T12:00:00.000000Z",
+        "board_id": "00000000-0000-4000-8000-000000000001",
+        "result_state": "partial",
+        "provenance": {
+          "observed_at": "2026-08-20T12:00:00.000000Z",
+          "currentness": "partial",
+          "reason": "kg_health_evidence_partial",
+          "sources": [
+            {
+              "authority": "community_relational_kg_evidence",
+              "reference": "board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2",
+              "timestamp_field": "observed_at"
+            }
+          ]
+        },
+        "health": {
+          "state": "at_risk",
+          "classification_reason": "graph_metrics_observation_incomplete",
+          "reason_codes": [
+            "graph:metric.unavailable"
+          ],
+          "availability": {
+            "discovery": "available",
+            "graph": "unavailable",
+            "active_queue": "available",
+            "technical_dlq": "available",
+            "canonical_debt": "empty",
+            "policy_projection_debt": "empty",
+            "cognitive_backlog": "empty"
+          },
+          "components": [
+            {
+              "component": "discovery",
+              "health_state": "healthy",
+              "result_state": "available",
+              "classification_reason": "board_graph_metadata_present"
+            },
+            {
+              "component": "graph",
+              "health_state": "at_risk",
+              "result_state": "unavailable",
+              "classification_reason": "graph_metrics_observation_incomplete"
+            }
+          ]
+        },
+        "domains": [
+          {
+            "domain": "active_queue",
+            "result_state": "available",
+            "count": 2,
+            "severity": "at_risk",
+            "age": {
+              "result_state": "available",
+              "sample_count": 2,
+              "p50_hours": 3.0,
+              "p95_hours": 3.9,
+              "oldest_hours": 4.0,
+              "reason": null
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "open_operational_debt"
+          },
+          {
+            "domain": "technical_dlq",
+            "result_state": "available",
+            "count": 1,
+            "severity": "blocking",
+            "age": {
+              "result_state": "available",
+              "sample_count": 1,
+              "p50_hours": 6.0,
+              "p95_hours": 6.0,
+              "oldest_hours": 6.0,
+              "reason": null
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "open_operational_debt"
+          },
+          {
+            "domain": "canonical_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "policy_projection_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "cognitive_backlog",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          }
+        ],
+        "cognitive_inventory": {
+          "result_state": "empty",
+          "by_status": {
+            "pending": 0,
+            "in_progress": 0,
+            "consolidated": 0,
+            "skipped": 0,
+            "failed": 0,
+            "no_action": 0
+          },
+          "total": 0,
+          "overdue_revisits": 0,
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "reason": null
+        },
+        "effectiveness": {
+          "state": "empty",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "candidate_count": 0,
+          "persisted_count": 0,
+          "conversion_rate": null,
+          "method_version": "cognitive-effectiveness-v1",
+          "sample_period": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "timing": {
+            "state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "reason": "empty_cognitive_denominator"
+          },
+          "reason": "empty_cognitive_denominator"
+        },
+        "provenance_mix": {
+          "result_state": "empty",
+          "total": 0,
+          "by_kind": {
+            "deterministic": {
+              "count": 0,
+              "rate": null
+            },
+            "cognitive": {
+              "count": 0,
+              "rate": null
+            },
+            "fallback": {
+              "count": 0,
+              "rate": null
+            },
+            "legacy": {
+              "count": 0,
+              "rate": null
+            }
+          },
+          "reason": "empty_cognitive_inventory"
+        },
+        "diagnostics": [
+          {
+            "domain": "health:graph",
+            "severity": "at_risk",
+            "reason": "graph_metrics_observation_incomplete",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "domain": "active_queue",
+            "severity": "at_risk",
+            "reason": "open_operational_debt",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "domain": "technical_dlq",
+            "severity": "blocking",
+            "reason": "open_operational_debt",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          }
+        ],
+        "redactions": [],
+        "population_scope": {
+          "scope_ref": "actor:local-user",
+          "accessible_count": 1,
+          "excluded_count": 0
+        },
+        "exclusions": {
+          "restricted_count": 0,
+          "excluded_count": 0,
+          "reasons": []
+        },
+        "next_cursor": null
+      },
+      "kg/export": "path,json_value\r\n$.as_of,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.board_id,\"\"\"00000000-0000-4000-8000-000000000001\"\"\"\r\n$.cognitive_inventory.age.oldest_hours,null\r\n$.cognitive_inventory.age.p50_hours,null\r\n$.cognitive_inventory.age.p95_hours,null\r\n$.cognitive_inventory.age.reason,\"\"\"no_age_samples\"\"\"\r\n$.cognitive_inventory.age.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.age.sample_count,0\r\n$.cognitive_inventory.by_status.consolidated,0\r\n$.cognitive_inventory.by_status.failed,0\r\n$.cognitive_inventory.by_status.in_progress,0\r\n$.cognitive_inventory.by_status.no_action,0\r\n$.cognitive_inventory.by_status.pending,0\r\n$.cognitive_inventory.by_status.skipped,0\r\n$.cognitive_inventory.overdue_revisits,0\r\n$.cognitive_inventory.reason,null\r\n$.cognitive_inventory.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.total,0\r\n$.contract_version,\"\"\"2\"\"\"\r\n$.diagnostics[0].domain,\"\"\"health:graph\"\"\"\r\n$.diagnostics[0].next_step.allowed,true\r\n$.diagnostics[0].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[0].reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.diagnostics[0].severity,\"\"\"at_risk\"\"\"\r\n$.diagnostics[1].domain,\"\"\"active_queue\"\"\"\r\n$.diagnostics[1].next_step.allowed,true\r\n$.diagnostics[1].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[1].reason,\"\"\"open_operational_debt\"\"\"\r\n$.diagnostics[1].severity,\"\"\"at_risk\"\"\"\r\n$.diagnostics[2].domain,\"\"\"technical_dlq\"\"\"\r\n$.diagnostics[2].next_step.allowed,true\r\n$.diagnostics[2].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[2].reason,\"\"\"open_operational_debt\"\"\"\r\n$.diagnostics[2].severity,\"\"\"blocking\"\"\"\r\n$.domains[0].age.oldest_hours,4.0\r\n$.domains[0].age.p50_hours,3.0\r\n$.domains[0].age.p95_hours,3.9\r\n$.domains[0].age.reason,null\r\n$.domains[0].age.result_state,\"\"\"available\"\"\"\r\n$.domains[0].age.sample_count,2\r\n$.domains[0].count,2\r\n$.domains[0].domain,\"\"\"active_queue\"\"\"\r\n$.domains[0].drill_down.allowed,true\r\n$.domains[0].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[0].reason,\"\"\"open_operational_debt\"\"\"\r\n$.domains[0].result_state,\"\"\"available\"\"\"\r\n$.domains[0].severity,\"\"\"at_risk\"\"\"\r\n$.domains[1].age.oldest_hours,6.0\r\n$.domains[1].age.p50_hours,6.0\r\n$.domains[1].age.p95_hours,6.0\r\n$.domains[1].age.reason,null\r\n$.domains[1].age.result_state,\"\"\"available\"\"\"\r\n$.domains[1].age.sample_count,1\r\n$.domains[1].count,1\r\n$.domains[1].domain,\"\"\"technical_dlq\"\"\"\r\n$.domains[1].drill_down.allowed,true\r\n$.domains[1].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[1].reason,\"\"\"open_operational_debt\"\"\"\r\n$.domains[1].result_state,\"\"\"available\"\"\"\r\n$.domains[1].severity,\"\"\"blocking\"\"\"\r\n$.domains[2].age.oldest_hours,null\r\n$.domains[2].age.p50_hours,null\r\n$.domains[2].age.p95_hours,null\r\n$.domains[2].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[2].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[2].age.sample_count,0\r\n$.domains[2].count,0\r\n$.domains[2].domain,\"\"\"canonical_debt\"\"\"\r\n$.domains[2].drill_down.allowed,true\r\n$.domains[2].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[2].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[2].result_state,\"\"\"empty\"\"\"\r\n$.domains[2].severity,\"\"\"informational\"\"\"\r\n$.domains[3].age.oldest_hours,null\r\n$.domains[3].age.p50_hours,null\r\n$.domains[3].age.p95_hours,null\r\n$.domains[3].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[3].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[3].age.sample_count,0\r\n$.domains[3].count,0\r\n$.domains[3].domain,\"\"\"policy_projection_debt\"\"\"\r\n$.domains[3].drill_down.allowed,true\r\n$.domains[3].drill_down.target,\"\"\"/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[3].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[3].result_state,\"\"\"empty\"\"\"\r\n$.domains[3].severity,\"\"\"informational\"\"\"\r\n$.domains[4].age.oldest_hours,null\r\n$.domains[4].age.p50_hours,null\r\n$.domains[4].age.p95_hours,null\r\n$.domains[4].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[4].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[4].age.sample_count,0\r\n$.domains[4].count,0\r\n$.domains[4].domain,\"\"\"cognitive_backlog\"\"\"\r\n$.domains[4].drill_down.allowed,true\r\n$.domains[4].drill_down.target,\"\"\"/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[4].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[4].result_state,\"\"\"empty\"\"\"\r\n$.domains[4].severity,\"\"\"informational\"\"\"\r\n$.effectiveness.candidate_count,0\r\n$.effectiveness.conversion_rate,null\r\n$.effectiveness.denominator,0\r\n$.effectiveness.method_version,\"\"\"cognitive-effectiveness-v1\"\"\"\r\n$.effectiveness.numerator,0\r\n$.effectiveness.persisted_count,0\r\n$.effectiveness.rate,null\r\n$.effectiveness.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.sample_period.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.effectiveness.sample_period.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.effectiveness.state,\"\"\"empty\"\"\"\r\n$.effectiveness.timing.p50_hours,null\r\n$.effectiveness.timing.p95_hours,null\r\n$.effectiveness.timing.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.timing.sample_count,0\r\n$.effectiveness.timing.state,\"\"\"empty\"\"\"\r\n$.exclusions.excluded_count,0\r\n$.exclusions.reasons,[]\r\n$.exclusions.restricted_count,0\r\n$.filters,[]\r\n$.foundation_version,\"\"\"3\"\"\"\r\n$.health.availability.active_queue,\"\"\"available\"\"\"\r\n$.health.availability.canonical_debt,\"\"\"empty\"\"\"\r\n$.health.availability.cognitive_backlog,\"\"\"empty\"\"\"\r\n$.health.availability.discovery,\"\"\"available\"\"\"\r\n$.health.availability.graph,\"\"\"unavailable\"\"\"\r\n$.health.availability.policy_projection_debt,\"\"\"empty\"\"\"\r\n$.health.availability.technical_dlq,\"\"\"available\"\"\"\r\n$.health.classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[0].classification_reason,\"\"\"board_graph_metadata_present\"\"\"\r\n$.health.components[0].component,\"\"\"discovery\"\"\"\r\n$.health.components[0].health_state,\"\"\"healthy\"\"\"\r\n$.health.components[0].result_state,\"\"\"available\"\"\"\r\n$.health.components[1].classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[1].component,\"\"\"graph\"\"\"\r\n$.health.components[1].health_state,\"\"\"at_risk\"\"\"\r\n$.health.components[1].result_state,\"\"\"unavailable\"\"\"\r\n$.health.reason_codes[0],\"\"\"graph:metric.unavailable\"\"\"\r\n$.health.state,\"\"\"at_risk\"\"\"\r\n$.next_cursor,null\r\n$.population_scope.accessible_count,1\r\n$.population_scope.excluded_count,0\r\n$.population_scope.scope_ref,\"\"\"actor:local-user\"\"\"\r\n$.provenance.currentness,\"\"\"partial\"\"\"\r\n$.provenance.observed_at,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.provenance.reason,\"\"\"kg_health_evidence_partial\"\"\"\r\n$.provenance.sources[0].authority,\"\"\"community_relational_kg_evidence\"\"\"\r\n$.provenance.sources[0].reference,\"\"\"board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2\"\"\"\r\n$.provenance.sources[0].timestamp_field,\"\"\"observed_at\"\"\"\r\n$.provenance_mix.by_kind.cognitive.count,0\r\n$.provenance_mix.by_kind.cognitive.rate,null\r\n$.provenance_mix.by_kind.deterministic.count,0\r\n$.provenance_mix.by_kind.deterministic.rate,null\r\n$.provenance_mix.by_kind.fallback.count,0\r\n$.provenance_mix.by_kind.fallback.rate,null\r\n$.provenance_mix.by_kind.legacy.count,0\r\n$.provenance_mix.by_kind.legacy.rate,null\r\n$.provenance_mix.reason,\"\"\"empty_cognitive_inventory\"\"\"\r\n$.provenance_mix.result_state,\"\"\"empty\"\"\"\r\n$.provenance_mix.total,0\r\n$.query.artifact_types,[]\r\n$.query.cognitive_status,[]\r\n$.query.cursor,null\r\n$.query.limit,500\r\n$.query.window.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.query.window.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.query_fingerprint,\"\"\"3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449\"\"\"\r\n$.redactions,[]\r\n$.result_state,\"\"\"partial\"\"\"\r\n",
+      "kg-effectiveness/export": "path,json_value\r\n$.as_of,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.board_id,\"\"\"00000000-0000-4000-8000-000000000001\"\"\"\r\n$.cognitive_inventory.age.oldest_hours,null\r\n$.cognitive_inventory.age.p50_hours,null\r\n$.cognitive_inventory.age.p95_hours,null\r\n$.cognitive_inventory.age.reason,\"\"\"no_age_samples\"\"\"\r\n$.cognitive_inventory.age.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.age.sample_count,0\r\n$.cognitive_inventory.by_status.consolidated,0\r\n$.cognitive_inventory.by_status.failed,0\r\n$.cognitive_inventory.by_status.in_progress,0\r\n$.cognitive_inventory.by_status.no_action,0\r\n$.cognitive_inventory.by_status.pending,0\r\n$.cognitive_inventory.by_status.skipped,0\r\n$.cognitive_inventory.overdue_revisits,0\r\n$.cognitive_inventory.reason,null\r\n$.cognitive_inventory.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.total,0\r\n$.contract_version,\"\"\"2\"\"\"\r\n$.diagnostics[0].domain,\"\"\"health:graph\"\"\"\r\n$.diagnostics[0].next_step.allowed,true\r\n$.diagnostics[0].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[0].reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.diagnostics[0].severity,\"\"\"at_risk\"\"\"\r\n$.diagnostics[1].domain,\"\"\"active_queue\"\"\"\r\n$.diagnostics[1].next_step.allowed,true\r\n$.diagnostics[1].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[1].reason,\"\"\"open_operational_debt\"\"\"\r\n$.diagnostics[1].severity,\"\"\"at_risk\"\"\"\r\n$.diagnostics[2].domain,\"\"\"technical_dlq\"\"\"\r\n$.diagnostics[2].next_step.allowed,true\r\n$.diagnostics[2].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[2].reason,\"\"\"open_operational_debt\"\"\"\r\n$.diagnostics[2].severity,\"\"\"blocking\"\"\"\r\n$.domains[0].age.oldest_hours,4.0\r\n$.domains[0].age.p50_hours,3.0\r\n$.domains[0].age.p95_hours,3.9\r\n$.domains[0].age.reason,null\r\n$.domains[0].age.result_state,\"\"\"available\"\"\"\r\n$.domains[0].age.sample_count,2\r\n$.domains[0].count,2\r\n$.domains[0].domain,\"\"\"active_queue\"\"\"\r\n$.domains[0].drill_down.allowed,true\r\n$.domains[0].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[0].reason,\"\"\"open_operational_debt\"\"\"\r\n$.domains[0].result_state,\"\"\"available\"\"\"\r\n$.domains[0].severity,\"\"\"at_risk\"\"\"\r\n$.domains[1].age.oldest_hours,6.0\r\n$.domains[1].age.p50_hours,6.0\r\n$.domains[1].age.p95_hours,6.0\r\n$.domains[1].age.reason,null\r\n$.domains[1].age.result_state,\"\"\"available\"\"\"\r\n$.domains[1].age.sample_count,1\r\n$.domains[1].count,1\r\n$.domains[1].domain,\"\"\"technical_dlq\"\"\"\r\n$.domains[1].drill_down.allowed,true\r\n$.domains[1].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[1].reason,\"\"\"open_operational_debt\"\"\"\r\n$.domains[1].result_state,\"\"\"available\"\"\"\r\n$.domains[1].severity,\"\"\"blocking\"\"\"\r\n$.domains[2].age.oldest_hours,null\r\n$.domains[2].age.p50_hours,null\r\n$.domains[2].age.p95_hours,null\r\n$.domains[2].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[2].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[2].age.sample_count,0\r\n$.domains[2].count,0\r\n$.domains[2].domain,\"\"\"canonical_debt\"\"\"\r\n$.domains[2].drill_down.allowed,true\r\n$.domains[2].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[2].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[2].result_state,\"\"\"empty\"\"\"\r\n$.domains[2].severity,\"\"\"informational\"\"\"\r\n$.domains[3].age.oldest_hours,null\r\n$.domains[3].age.p50_hours,null\r\n$.domains[3].age.p95_hours,null\r\n$.domains[3].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[3].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[3].age.sample_count,0\r\n$.domains[3].count,0\r\n$.domains[3].domain,\"\"\"policy_projection_debt\"\"\"\r\n$.domains[3].drill_down.allowed,true\r\n$.domains[3].drill_down.target,\"\"\"/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[3].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[3].result_state,\"\"\"empty\"\"\"\r\n$.domains[3].severity,\"\"\"informational\"\"\"\r\n$.domains[4].age.oldest_hours,null\r\n$.domains[4].age.p50_hours,null\r\n$.domains[4].age.p95_hours,null\r\n$.domains[4].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[4].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[4].age.sample_count,0\r\n$.domains[4].count,0\r\n$.domains[4].domain,\"\"\"cognitive_backlog\"\"\"\r\n$.domains[4].drill_down.allowed,true\r\n$.domains[4].drill_down.target,\"\"\"/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[4].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[4].result_state,\"\"\"empty\"\"\"\r\n$.domains[4].severity,\"\"\"informational\"\"\"\r\n$.effectiveness.candidate_count,0\r\n$.effectiveness.conversion_rate,null\r\n$.effectiveness.denominator,0\r\n$.effectiveness.method_version,\"\"\"cognitive-effectiveness-v1\"\"\"\r\n$.effectiveness.numerator,0\r\n$.effectiveness.persisted_count,0\r\n$.effectiveness.rate,null\r\n$.effectiveness.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.sample_period.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.effectiveness.sample_period.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.effectiveness.state,\"\"\"empty\"\"\"\r\n$.effectiveness.timing.p50_hours,null\r\n$.effectiveness.timing.p95_hours,null\r\n$.effectiveness.timing.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.timing.sample_count,0\r\n$.effectiveness.timing.state,\"\"\"empty\"\"\"\r\n$.exclusions.excluded_count,0\r\n$.exclusions.reasons,[]\r\n$.exclusions.restricted_count,0\r\n$.filters,[]\r\n$.foundation_version,\"\"\"3\"\"\"\r\n$.health.availability.active_queue,\"\"\"available\"\"\"\r\n$.health.availability.canonical_debt,\"\"\"empty\"\"\"\r\n$.health.availability.cognitive_backlog,\"\"\"empty\"\"\"\r\n$.health.availability.discovery,\"\"\"available\"\"\"\r\n$.health.availability.graph,\"\"\"unavailable\"\"\"\r\n$.health.availability.policy_projection_debt,\"\"\"empty\"\"\"\r\n$.health.availability.technical_dlq,\"\"\"available\"\"\"\r\n$.health.classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[0].classification_reason,\"\"\"board_graph_metadata_present\"\"\"\r\n$.health.components[0].component,\"\"\"discovery\"\"\"\r\n$.health.components[0].health_state,\"\"\"healthy\"\"\"\r\n$.health.components[0].result_state,\"\"\"available\"\"\"\r\n$.health.components[1].classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[1].component,\"\"\"graph\"\"\"\r\n$.health.components[1].health_state,\"\"\"at_risk\"\"\"\r\n$.health.components[1].result_state,\"\"\"unavailable\"\"\"\r\n$.health.reason_codes[0],\"\"\"graph:metric.unavailable\"\"\"\r\n$.health.state,\"\"\"at_risk\"\"\"\r\n$.next_cursor,null\r\n$.population_scope.accessible_count,1\r\n$.population_scope.excluded_count,0\r\n$.population_scope.scope_ref,\"\"\"actor:local-user\"\"\"\r\n$.provenance.currentness,\"\"\"partial\"\"\"\r\n$.provenance.observed_at,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.provenance.reason,\"\"\"kg_health_evidence_partial\"\"\"\r\n$.provenance.sources[0].authority,\"\"\"community_relational_kg_evidence\"\"\"\r\n$.provenance.sources[0].reference,\"\"\"board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2\"\"\"\r\n$.provenance.sources[0].timestamp_field,\"\"\"observed_at\"\"\"\r\n$.provenance_mix.by_kind.cognitive.count,0\r\n$.provenance_mix.by_kind.cognitive.rate,null\r\n$.provenance_mix.by_kind.deterministic.count,0\r\n$.provenance_mix.by_kind.deterministic.rate,null\r\n$.provenance_mix.by_kind.fallback.count,0\r\n$.provenance_mix.by_kind.fallback.rate,null\r\n$.provenance_mix.by_kind.legacy.count,0\r\n$.provenance_mix.by_kind.legacy.rate,null\r\n$.provenance_mix.reason,\"\"\"empty_cognitive_inventory\"\"\"\r\n$.provenance_mix.result_state,\"\"\"empty\"\"\"\r\n$.provenance_mix.total,0\r\n$.query.artifact_types,[]\r\n$.query.cognitive_status,[]\r\n$.query.cursor,null\r\n$.query.limit,500\r\n$.query.window.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.query.window.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.query_fingerprint,\"\"\"3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449\"\"\"\r\n$.redactions,[]\r\n$.result_state,\"\"\"partial\"\"\"\r\n"
+    },
+    "completed": {
+      "kg": {
+        "contract_version": "2",
+        "foundation_version": "3",
+        "query_fingerprint": "3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449",
+        "query": {
+          "window": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "cognitive_status": [],
+          "artifact_types": [],
+          "cursor": null,
+          "limit": 500
+        },
+        "filters": [],
+        "as_of": "2026-08-20T12:00:00.000000Z",
+        "board_id": "00000000-0000-4000-8000-000000000001",
+        "result_state": "partial",
+        "provenance": {
+          "observed_at": "2026-08-20T12:00:00.000000Z",
+          "currentness": "partial",
+          "reason": "kg_health_evidence_partial",
+          "sources": [
+            {
+              "authority": "community_relational_kg_evidence",
+              "reference": "board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2",
+              "timestamp_field": "observed_at"
+            }
+          ]
+        },
+        "health": {
+          "state": "at_risk",
+          "classification_reason": "graph_metrics_observation_incomplete",
+          "reason_codes": [
+            "graph:metric.unavailable"
+          ],
+          "availability": {
+            "discovery": "available",
+            "graph": "unavailable",
+            "active_queue": "empty",
+            "technical_dlq": "available",
+            "canonical_debt": "empty",
+            "policy_projection_debt": "empty",
+            "cognitive_backlog": "empty"
+          },
+          "components": [
+            {
+              "component": "discovery",
+              "health_state": "healthy",
+              "result_state": "available",
+              "classification_reason": "board_graph_metadata_present"
+            },
+            {
+              "component": "graph",
+              "health_state": "at_risk",
+              "result_state": "unavailable",
+              "classification_reason": "graph_metrics_observation_incomplete"
+            }
+          ]
+        },
+        "domains": [
+          {
+            "domain": "active_queue",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "technical_dlq",
+            "result_state": "available",
+            "count": 1,
+            "severity": "blocking",
+            "age": {
+              "result_state": "available",
+              "sample_count": 1,
+              "p50_hours": 6.0,
+              "p95_hours": 6.0,
+              "oldest_hours": 6.0,
+              "reason": null
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "open_operational_debt"
+          },
+          {
+            "domain": "canonical_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "policy_projection_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "cognitive_backlog",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          }
+        ],
+        "cognitive_inventory": {
+          "result_state": "empty",
+          "by_status": {
+            "pending": 0,
+            "in_progress": 0,
+            "consolidated": 0,
+            "skipped": 0,
+            "failed": 0,
+            "no_action": 0
+          },
+          "total": 0,
+          "overdue_revisits": 0,
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "reason": null
+        },
+        "effectiveness": {
+          "state": "empty",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "candidate_count": 0,
+          "persisted_count": 0,
+          "conversion_rate": null,
+          "method_version": "cognitive-effectiveness-v1",
+          "sample_period": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "timing": {
+            "state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "reason": "empty_cognitive_denominator"
+          },
+          "reason": "empty_cognitive_denominator"
+        },
+        "provenance_mix": {
+          "result_state": "empty",
+          "total": 0,
+          "by_kind": {
+            "deterministic": {
+              "count": 0,
+              "rate": null
+            },
+            "cognitive": {
+              "count": 0,
+              "rate": null
+            },
+            "fallback": {
+              "count": 0,
+              "rate": null
+            },
+            "legacy": {
+              "count": 0,
+              "rate": null
+            }
+          },
+          "reason": "empty_cognitive_inventory"
+        },
+        "diagnostics": [
+          {
+            "domain": "health:graph",
+            "severity": "at_risk",
+            "reason": "graph_metrics_observation_incomplete",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "domain": "technical_dlq",
+            "severity": "blocking",
+            "reason": "open_operational_debt",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          }
+        ],
+        "redactions": [],
+        "population_scope": {
+          "scope_ref": "actor:local-user",
+          "accessible_count": 1,
+          "excluded_count": 0
+        },
+        "exclusions": {
+          "restricted_count": 0,
+          "excluded_count": 0,
+          "reasons": []
+        },
+        "next_cursor": null
+      },
+      "kg-effectiveness": {
+        "contract_version": "2",
+        "foundation_version": "3",
+        "query_fingerprint": "3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449",
+        "query": {
+          "window": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "cognitive_status": [],
+          "artifact_types": [],
+          "cursor": null,
+          "limit": 500
+        },
+        "filters": [],
+        "as_of": "2026-08-20T12:00:00.000000Z",
+        "board_id": "00000000-0000-4000-8000-000000000001",
+        "result_state": "partial",
+        "provenance": {
+          "observed_at": "2026-08-20T12:00:00.000000Z",
+          "currentness": "partial",
+          "reason": "kg_health_evidence_partial",
+          "sources": [
+            {
+              "authority": "community_relational_kg_evidence",
+              "reference": "board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2",
+              "timestamp_field": "observed_at"
+            }
+          ]
+        },
+        "health": {
+          "state": "at_risk",
+          "classification_reason": "graph_metrics_observation_incomplete",
+          "reason_codes": [
+            "graph:metric.unavailable"
+          ],
+          "availability": {
+            "discovery": "available",
+            "graph": "unavailable",
+            "active_queue": "empty",
+            "technical_dlq": "available",
+            "canonical_debt": "empty",
+            "policy_projection_debt": "empty",
+            "cognitive_backlog": "empty"
+          },
+          "components": [
+            {
+              "component": "discovery",
+              "health_state": "healthy",
+              "result_state": "available",
+              "classification_reason": "board_graph_metadata_present"
+            },
+            {
+              "component": "graph",
+              "health_state": "at_risk",
+              "result_state": "unavailable",
+              "classification_reason": "graph_metrics_observation_incomplete"
+            }
+          ]
+        },
+        "domains": [
+          {
+            "domain": "active_queue",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "technical_dlq",
+            "result_state": "available",
+            "count": 1,
+            "severity": "blocking",
+            "age": {
+              "result_state": "available",
+              "sample_count": 1,
+              "p50_hours": 6.0,
+              "p95_hours": 6.0,
+              "oldest_hours": 6.0,
+              "reason": null
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "open_operational_debt"
+          },
+          {
+            "domain": "canonical_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "policy_projection_debt",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          },
+          {
+            "domain": "cognitive_backlog",
+            "result_state": "empty",
+            "count": 0,
+            "severity": "informational",
+            "age": {
+              "result_state": "empty",
+              "sample_count": 0,
+              "p50_hours": null,
+              "p95_hours": null,
+              "oldest_hours": null,
+              "reason": "no_age_samples"
+            },
+            "drill_down": {
+              "allowed": true,
+              "target": "/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001"
+            },
+            "reason": "no_open_operational_debt"
+          }
+        ],
+        "cognitive_inventory": {
+          "result_state": "empty",
+          "by_status": {
+            "pending": 0,
+            "in_progress": 0,
+            "consolidated": 0,
+            "skipped": 0,
+            "failed": 0,
+            "no_action": 0
+          },
+          "total": 0,
+          "overdue_revisits": 0,
+          "age": {
+            "result_state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "oldest_hours": null,
+            "reason": "no_age_samples"
+          },
+          "reason": null
+        },
+        "effectiveness": {
+          "state": "empty",
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "candidate_count": 0,
+          "persisted_count": 0,
+          "conversion_rate": null,
+          "method_version": "cognitive-effectiveness-v1",
+          "sample_period": {
+            "from": "2026-08-19T00:00:00.000000Z",
+            "to": "2026-08-21T00:00:00.000000Z"
+          },
+          "timing": {
+            "state": "empty",
+            "sample_count": 0,
+            "p50_hours": null,
+            "p95_hours": null,
+            "reason": "empty_cognitive_denominator"
+          },
+          "reason": "empty_cognitive_denominator"
+        },
+        "provenance_mix": {
+          "result_state": "empty",
+          "total": 0,
+          "by_kind": {
+            "deterministic": {
+              "count": 0,
+              "rate": null
+            },
+            "cognitive": {
+              "count": 0,
+              "rate": null
+            },
+            "fallback": {
+              "count": 0,
+              "rate": null
+            },
+            "legacy": {
+              "count": 0,
+              "rate": null
+            }
+          },
+          "reason": "empty_cognitive_inventory"
+        },
+        "diagnostics": [
+          {
+            "domain": "health:graph",
+            "severity": "at_risk",
+            "reason": "graph_metrics_observation_incomplete",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "domain": "technical_dlq",
+            "severity": "blocking",
+            "reason": "open_operational_debt",
+            "next_step": {
+              "allowed": true,
+              "target": "/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001"
+            }
+          }
+        ],
+        "redactions": [],
+        "population_scope": {
+          "scope_ref": "actor:local-user",
+          "accessible_count": 1,
+          "excluded_count": 0
+        },
+        "exclusions": {
+          "restricted_count": 0,
+          "excluded_count": 0,
+          "reasons": []
+        },
+        "next_cursor": null
+      },
+      "kg/export": "path,json_value\r\n$.as_of,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.board_id,\"\"\"00000000-0000-4000-8000-000000000001\"\"\"\r\n$.cognitive_inventory.age.oldest_hours,null\r\n$.cognitive_inventory.age.p50_hours,null\r\n$.cognitive_inventory.age.p95_hours,null\r\n$.cognitive_inventory.age.reason,\"\"\"no_age_samples\"\"\"\r\n$.cognitive_inventory.age.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.age.sample_count,0\r\n$.cognitive_inventory.by_status.consolidated,0\r\n$.cognitive_inventory.by_status.failed,0\r\n$.cognitive_inventory.by_status.in_progress,0\r\n$.cognitive_inventory.by_status.no_action,0\r\n$.cognitive_inventory.by_status.pending,0\r\n$.cognitive_inventory.by_status.skipped,0\r\n$.cognitive_inventory.overdue_revisits,0\r\n$.cognitive_inventory.reason,null\r\n$.cognitive_inventory.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.total,0\r\n$.contract_version,\"\"\"2\"\"\"\r\n$.diagnostics[0].domain,\"\"\"health:graph\"\"\"\r\n$.diagnostics[0].next_step.allowed,true\r\n$.diagnostics[0].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[0].reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.diagnostics[0].severity,\"\"\"at_risk\"\"\"\r\n$.diagnostics[1].domain,\"\"\"technical_dlq\"\"\"\r\n$.diagnostics[1].next_step.allowed,true\r\n$.diagnostics[1].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[1].reason,\"\"\"open_operational_debt\"\"\"\r\n$.diagnostics[1].severity,\"\"\"blocking\"\"\"\r\n$.domains[0].age.oldest_hours,null\r\n$.domains[0].age.p50_hours,null\r\n$.domains[0].age.p95_hours,null\r\n$.domains[0].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[0].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[0].age.sample_count,0\r\n$.domains[0].count,0\r\n$.domains[0].domain,\"\"\"active_queue\"\"\"\r\n$.domains[0].drill_down.allowed,true\r\n$.domains[0].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[0].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[0].result_state,\"\"\"empty\"\"\"\r\n$.domains[0].severity,\"\"\"informational\"\"\"\r\n$.domains[1].age.oldest_hours,6.0\r\n$.domains[1].age.p50_hours,6.0\r\n$.domains[1].age.p95_hours,6.0\r\n$.domains[1].age.reason,null\r\n$.domains[1].age.result_state,\"\"\"available\"\"\"\r\n$.domains[1].age.sample_count,1\r\n$.domains[1].count,1\r\n$.domains[1].domain,\"\"\"technical_dlq\"\"\"\r\n$.domains[1].drill_down.allowed,true\r\n$.domains[1].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[1].reason,\"\"\"open_operational_debt\"\"\"\r\n$.domains[1].result_state,\"\"\"available\"\"\"\r\n$.domains[1].severity,\"\"\"blocking\"\"\"\r\n$.domains[2].age.oldest_hours,null\r\n$.domains[2].age.p50_hours,null\r\n$.domains[2].age.p95_hours,null\r\n$.domains[2].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[2].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[2].age.sample_count,0\r\n$.domains[2].count,0\r\n$.domains[2].domain,\"\"\"canonical_debt\"\"\"\r\n$.domains[2].drill_down.allowed,true\r\n$.domains[2].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[2].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[2].result_state,\"\"\"empty\"\"\"\r\n$.domains[2].severity,\"\"\"informational\"\"\"\r\n$.domains[3].age.oldest_hours,null\r\n$.domains[3].age.p50_hours,null\r\n$.domains[3].age.p95_hours,null\r\n$.domains[3].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[3].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[3].age.sample_count,0\r\n$.domains[3].count,0\r\n$.domains[3].domain,\"\"\"policy_projection_debt\"\"\"\r\n$.domains[3].drill_down.allowed,true\r\n$.domains[3].drill_down.target,\"\"\"/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[3].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[3].result_state,\"\"\"empty\"\"\"\r\n$.domains[3].severity,\"\"\"informational\"\"\"\r\n$.domains[4].age.oldest_hours,null\r\n$.domains[4].age.p50_hours,null\r\n$.domains[4].age.p95_hours,null\r\n$.domains[4].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[4].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[4].age.sample_count,0\r\n$.domains[4].count,0\r\n$.domains[4].domain,\"\"\"cognitive_backlog\"\"\"\r\n$.domains[4].drill_down.allowed,true\r\n$.domains[4].drill_down.target,\"\"\"/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[4].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[4].result_state,\"\"\"empty\"\"\"\r\n$.domains[4].severity,\"\"\"informational\"\"\"\r\n$.effectiveness.candidate_count,0\r\n$.effectiveness.conversion_rate,null\r\n$.effectiveness.denominator,0\r\n$.effectiveness.method_version,\"\"\"cognitive-effectiveness-v1\"\"\"\r\n$.effectiveness.numerator,0\r\n$.effectiveness.persisted_count,0\r\n$.effectiveness.rate,null\r\n$.effectiveness.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.sample_period.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.effectiveness.sample_period.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.effectiveness.state,\"\"\"empty\"\"\"\r\n$.effectiveness.timing.p50_hours,null\r\n$.effectiveness.timing.p95_hours,null\r\n$.effectiveness.timing.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.timing.sample_count,0\r\n$.effectiveness.timing.state,\"\"\"empty\"\"\"\r\n$.exclusions.excluded_count,0\r\n$.exclusions.reasons,[]\r\n$.exclusions.restricted_count,0\r\n$.filters,[]\r\n$.foundation_version,\"\"\"3\"\"\"\r\n$.health.availability.active_queue,\"\"\"empty\"\"\"\r\n$.health.availability.canonical_debt,\"\"\"empty\"\"\"\r\n$.health.availability.cognitive_backlog,\"\"\"empty\"\"\"\r\n$.health.availability.discovery,\"\"\"available\"\"\"\r\n$.health.availability.graph,\"\"\"unavailable\"\"\"\r\n$.health.availability.policy_projection_debt,\"\"\"empty\"\"\"\r\n$.health.availability.technical_dlq,\"\"\"available\"\"\"\r\n$.health.classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[0].classification_reason,\"\"\"board_graph_metadata_present\"\"\"\r\n$.health.components[0].component,\"\"\"discovery\"\"\"\r\n$.health.components[0].health_state,\"\"\"healthy\"\"\"\r\n$.health.components[0].result_state,\"\"\"available\"\"\"\r\n$.health.components[1].classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[1].component,\"\"\"graph\"\"\"\r\n$.health.components[1].health_state,\"\"\"at_risk\"\"\"\r\n$.health.components[1].result_state,\"\"\"unavailable\"\"\"\r\n$.health.reason_codes[0],\"\"\"graph:metric.unavailable\"\"\"\r\n$.health.state,\"\"\"at_risk\"\"\"\r\n$.next_cursor,null\r\n$.population_scope.accessible_count,1\r\n$.population_scope.excluded_count,0\r\n$.population_scope.scope_ref,\"\"\"actor:local-user\"\"\"\r\n$.provenance.currentness,\"\"\"partial\"\"\"\r\n$.provenance.observed_at,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.provenance.reason,\"\"\"kg_health_evidence_partial\"\"\"\r\n$.provenance.sources[0].authority,\"\"\"community_relational_kg_evidence\"\"\"\r\n$.provenance.sources[0].reference,\"\"\"board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2\"\"\"\r\n$.provenance.sources[0].timestamp_field,\"\"\"observed_at\"\"\"\r\n$.provenance_mix.by_kind.cognitive.count,0\r\n$.provenance_mix.by_kind.cognitive.rate,null\r\n$.provenance_mix.by_kind.deterministic.count,0\r\n$.provenance_mix.by_kind.deterministic.rate,null\r\n$.provenance_mix.by_kind.fallback.count,0\r\n$.provenance_mix.by_kind.fallback.rate,null\r\n$.provenance_mix.by_kind.legacy.count,0\r\n$.provenance_mix.by_kind.legacy.rate,null\r\n$.provenance_mix.reason,\"\"\"empty_cognitive_inventory\"\"\"\r\n$.provenance_mix.result_state,\"\"\"empty\"\"\"\r\n$.provenance_mix.total,0\r\n$.query.artifact_types,[]\r\n$.query.cognitive_status,[]\r\n$.query.cursor,null\r\n$.query.limit,500\r\n$.query.window.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.query.window.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.query_fingerprint,\"\"\"3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449\"\"\"\r\n$.redactions,[]\r\n$.result_state,\"\"\"partial\"\"\"\r\n",
+      "kg-effectiveness/export": "path,json_value\r\n$.as_of,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.board_id,\"\"\"00000000-0000-4000-8000-000000000001\"\"\"\r\n$.cognitive_inventory.age.oldest_hours,null\r\n$.cognitive_inventory.age.p50_hours,null\r\n$.cognitive_inventory.age.p95_hours,null\r\n$.cognitive_inventory.age.reason,\"\"\"no_age_samples\"\"\"\r\n$.cognitive_inventory.age.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.age.sample_count,0\r\n$.cognitive_inventory.by_status.consolidated,0\r\n$.cognitive_inventory.by_status.failed,0\r\n$.cognitive_inventory.by_status.in_progress,0\r\n$.cognitive_inventory.by_status.no_action,0\r\n$.cognitive_inventory.by_status.pending,0\r\n$.cognitive_inventory.by_status.skipped,0\r\n$.cognitive_inventory.overdue_revisits,0\r\n$.cognitive_inventory.reason,null\r\n$.cognitive_inventory.result_state,\"\"\"empty\"\"\"\r\n$.cognitive_inventory.total,0\r\n$.contract_version,\"\"\"2\"\"\"\r\n$.diagnostics[0].domain,\"\"\"health:graph\"\"\"\r\n$.diagnostics[0].next_step.allowed,true\r\n$.diagnostics[0].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[0].reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.diagnostics[0].severity,\"\"\"at_risk\"\"\"\r\n$.diagnostics[1].domain,\"\"\"technical_dlq\"\"\"\r\n$.diagnostics[1].next_step.allowed,true\r\n$.diagnostics[1].next_step.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.diagnostics[1].reason,\"\"\"open_operational_debt\"\"\"\r\n$.diagnostics[1].severity,\"\"\"blocking\"\"\"\r\n$.domains[0].age.oldest_hours,null\r\n$.domains[0].age.p50_hours,null\r\n$.domains[0].age.p95_hours,null\r\n$.domains[0].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[0].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[0].age.sample_count,0\r\n$.domains[0].count,0\r\n$.domains[0].domain,\"\"\"active_queue\"\"\"\r\n$.domains[0].drill_down.allowed,true\r\n$.domains[0].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[0].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[0].result_state,\"\"\"empty\"\"\"\r\n$.domains[0].severity,\"\"\"informational\"\"\"\r\n$.domains[1].age.oldest_hours,6.0\r\n$.domains[1].age.p50_hours,6.0\r\n$.domains[1].age.p95_hours,6.0\r\n$.domains[1].age.reason,null\r\n$.domains[1].age.result_state,\"\"\"available\"\"\"\r\n$.domains[1].age.sample_count,1\r\n$.domains[1].count,1\r\n$.domains[1].domain,\"\"\"technical_dlq\"\"\"\r\n$.domains[1].drill_down.allowed,true\r\n$.domains[1].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[1].reason,\"\"\"open_operational_debt\"\"\"\r\n$.domains[1].result_state,\"\"\"available\"\"\"\r\n$.domains[1].severity,\"\"\"blocking\"\"\"\r\n$.domains[2].age.oldest_hours,null\r\n$.domains[2].age.p50_hours,null\r\n$.domains[2].age.p95_hours,null\r\n$.domains[2].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[2].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[2].age.sample_count,0\r\n$.domains[2].count,0\r\n$.domains[2].domain,\"\"\"canonical_debt\"\"\"\r\n$.domains[2].drill_down.allowed,true\r\n$.domains[2].drill_down.target,\"\"\"/api/v1/kg/health?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[2].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[2].result_state,\"\"\"empty\"\"\"\r\n$.domains[2].severity,\"\"\"informational\"\"\"\r\n$.domains[3].age.oldest_hours,null\r\n$.domains[3].age.p50_hours,null\r\n$.domains[3].age.p95_hours,null\r\n$.domains[3].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[3].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[3].age.sample_count,0\r\n$.domains[3].count,0\r\n$.domains[3].domain,\"\"\"policy_projection_debt\"\"\"\r\n$.domains[3].drill_down.allowed,true\r\n$.domains[3].drill_down.target,\"\"\"/api/v1/kg/health-readiness?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[3].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[3].result_state,\"\"\"empty\"\"\"\r\n$.domains[3].severity,\"\"\"informational\"\"\"\r\n$.domains[4].age.oldest_hours,null\r\n$.domains[4].age.p50_hours,null\r\n$.domains[4].age.p95_hours,null\r\n$.domains[4].age.reason,\"\"\"no_age_samples\"\"\"\r\n$.domains[4].age.result_state,\"\"\"empty\"\"\"\r\n$.domains[4].age.sample_count,0\r\n$.domains[4].count,0\r\n$.domains[4].domain,\"\"\"cognitive_backlog\"\"\"\r\n$.domains[4].drill_down.allowed,true\r\n$.domains[4].drill_down.target,\"\"\"/api/v1/kg/cognitive-effectiveness/inventory?board_id=00000000-0000-4000-8000-000000000001\"\"\"\r\n$.domains[4].reason,\"\"\"no_open_operational_debt\"\"\"\r\n$.domains[4].result_state,\"\"\"empty\"\"\"\r\n$.domains[4].severity,\"\"\"informational\"\"\"\r\n$.effectiveness.candidate_count,0\r\n$.effectiveness.conversion_rate,null\r\n$.effectiveness.denominator,0\r\n$.effectiveness.method_version,\"\"\"cognitive-effectiveness-v1\"\"\"\r\n$.effectiveness.numerator,0\r\n$.effectiveness.persisted_count,0\r\n$.effectiveness.rate,null\r\n$.effectiveness.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.sample_period.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.effectiveness.sample_period.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.effectiveness.state,\"\"\"empty\"\"\"\r\n$.effectiveness.timing.p50_hours,null\r\n$.effectiveness.timing.p95_hours,null\r\n$.effectiveness.timing.reason,\"\"\"empty_cognitive_denominator\"\"\"\r\n$.effectiveness.timing.sample_count,0\r\n$.effectiveness.timing.state,\"\"\"empty\"\"\"\r\n$.exclusions.excluded_count,0\r\n$.exclusions.reasons,[]\r\n$.exclusions.restricted_count,0\r\n$.filters,[]\r\n$.foundation_version,\"\"\"3\"\"\"\r\n$.health.availability.active_queue,\"\"\"empty\"\"\"\r\n$.health.availability.canonical_debt,\"\"\"empty\"\"\"\r\n$.health.availability.cognitive_backlog,\"\"\"empty\"\"\"\r\n$.health.availability.discovery,\"\"\"available\"\"\"\r\n$.health.availability.graph,\"\"\"unavailable\"\"\"\r\n$.health.availability.policy_projection_debt,\"\"\"empty\"\"\"\r\n$.health.availability.technical_dlq,\"\"\"available\"\"\"\r\n$.health.classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[0].classification_reason,\"\"\"board_graph_metadata_present\"\"\"\r\n$.health.components[0].component,\"\"\"discovery\"\"\"\r\n$.health.components[0].health_state,\"\"\"healthy\"\"\"\r\n$.health.components[0].result_state,\"\"\"available\"\"\"\r\n$.health.components[1].classification_reason,\"\"\"graph_metrics_observation_incomplete\"\"\"\r\n$.health.components[1].component,\"\"\"graph\"\"\"\r\n$.health.components[1].health_state,\"\"\"at_risk\"\"\"\r\n$.health.components[1].result_state,\"\"\"unavailable\"\"\"\r\n$.health.reason_codes[0],\"\"\"graph:metric.unavailable\"\"\"\r\n$.health.state,\"\"\"at_risk\"\"\"\r\n$.next_cursor,null\r\n$.population_scope.accessible_count,1\r\n$.population_scope.excluded_count,0\r\n$.population_scope.scope_ref,\"\"\"actor:local-user\"\"\"\r\n$.provenance.currentness,\"\"\"partial\"\"\"\r\n$.provenance.observed_at,\"\"\"2026-08-20T12:00:00.000000Z\"\"\"\r\n$.provenance.reason,\"\"\"kg_health_evidence_partial\"\"\"\r\n$.provenance.sources[0].authority,\"\"\"community_relational_kg_evidence\"\"\"\r\n$.provenance.sources[0].reference,\"\"\"board:00000000-0000-4000-8000-000000000001:kg-operational-domains:v2\"\"\"\r\n$.provenance.sources[0].timestamp_field,\"\"\"observed_at\"\"\"\r\n$.provenance_mix.by_kind.cognitive.count,0\r\n$.provenance_mix.by_kind.cognitive.rate,null\r\n$.provenance_mix.by_kind.deterministic.count,0\r\n$.provenance_mix.by_kind.deterministic.rate,null\r\n$.provenance_mix.by_kind.fallback.count,0\r\n$.provenance_mix.by_kind.fallback.rate,null\r\n$.provenance_mix.by_kind.legacy.count,0\r\n$.provenance_mix.by_kind.legacy.rate,null\r\n$.provenance_mix.reason,\"\"\"empty_cognitive_inventory\"\"\"\r\n$.provenance_mix.result_state,\"\"\"empty\"\"\"\r\n$.provenance_mix.total,0\r\n$.query.artifact_types,[]\r\n$.query.cognitive_status,[]\r\n$.query.cursor,null\r\n$.query.limit,500\r\n$.query.window.from,\"\"\"2026-08-19T00:00:00.000000Z\"\"\"\r\n$.query.window.to,\"\"\"2026-08-21T00:00:00.000000Z\"\"\"\r\n$.query_fingerprint,\"\"\"3efa570de1a9e08b5c405e43c1e9af7ef5d35961cbc9ade2482c4252ba60c449\"\"\"\r\n$.redactions,[]\r\n$.result_state,\"\"\"partial\"\"\"\r\n"
+    },
+    "errors": {
+      "kg/invalid_window": {
+        "status": 400,
+        "detail": {
+          "code": "analytics_query_invalid",
+          "message": "analytics_temporal_query_invalid"
+        }
+      },
+      "kg/historical_as_of": {
+        "status": 409,
+        "detail": {
+          "error": "analytics_historical_as_of_unsupported",
+          "message": "Historical as_of is unsupported by this live projection.",
+          "status_code": 409
+        }
+      },
+      "kg/other_owner": {
+        "status": 404,
+        "detail": {
+          "code": "board_not_found",
+          "message": "Board not found"
+        }
+      },
+      "kg-effectiveness/invalid_window": {
+        "status": 400,
+        "detail": {
+          "code": "analytics_query_invalid",
+          "message": "analytics_temporal_query_invalid"
+        }
+      },
+      "kg-effectiveness/historical_as_of": {
+        "status": 409,
+        "detail": {
+          "error": "analytics_historical_as_of_unsupported",
+          "message": "Historical as_of is unsupported by this live projection.",
+          "status_code": 409
+        }
+      },
+      "kg-effectiveness/other_owner": {
+        "status": 404,
+        "detail": {
+          "code": "board_not_found",
+          "message": "Board not found"
+        }
+      },
+      "kg/export/invalid_window": {
+        "status": 400,
+        "detail": {
+          "code": "analytics_query_invalid",
+          "message": "analytics_temporal_query_invalid"
+        }
+      },
+      "kg/export/historical_as_of": {
+        "status": 409,
+        "detail": {
+          "error": "analytics_historical_as_of_unsupported",
+          "message": "Historical as_of is unsupported by this live projection.",
+          "status_code": 409
+        }
+      },
+      "kg/export/other_owner": {
+        "status": 404,
+        "detail": {
+          "code": "board_not_found",
+          "message": "Board not found"
+        }
+      },
+      "kg-effectiveness/export/invalid_window": {
+        "status": 400,
+        "detail": {
+          "code": "analytics_query_invalid",
+          "message": "analytics_temporal_query_invalid"
+        }
+      },
+      "kg-effectiveness/export/historical_as_of": {
+        "status": 409,
+        "detail": {
+          "error": "analytics_historical_as_of_unsupported",
+          "message": "Historical as_of is unsupported by this live projection.",
+          "status_code": 409
+        }
+      },
+      "kg-effectiveness/export/other_owner": {
+        "status": 404,
+        "detail": {
+          "code": "board_not_found",
+          "message": "Board not found"
+        }
+      }
+    },
+    "cognitive_paging": {
+      "kg": {
+        "route_pending_counts": [
+          500,
+          1
+        ],
+        "export_pending_total": 501,
+        "export_pages": 2,
+        "fixture_excluded_bugs": 1
+      },
+      "kg-effectiveness": {
+        "route_pending_counts": [
+          500,
+          1
+        ],
+        "export_pending_total": 501,
+        "export_pages": 2,
+        "fixture_excluded_bugs": 1
+      }
+    },
+    "stored_queue": [
+      [
+        "00000000-0000-4000-8000-000000000001",
+        "completed"
+      ],
+      [
+        "00000000-0000-4000-8000-000000000001",
+        "completed"
+      ],
+      [
+        "00000000-0000-4000-8000-000000000002",
+        "pending"
+      ]
+    ]
+  }
+}

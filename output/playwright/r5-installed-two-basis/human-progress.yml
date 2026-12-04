@@ -1,0 +1,357 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - button "Hide sidebar" [ref=e7] [cursor=pointer]
+        - img "Okto Pulse" [ref=e12]
+        - generic [ref=e77]: / Delivery two-basis fixture
+      - generic [ref=e78]:
+        - button "Refresh board" [ref=e79] [cursor=pointer]
+        - button "Board and application menu" [ref=e86] [cursor=pointer]
+  - generic [ref=e13]:
+    - complementary [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e17]:
+          - heading "Boards" [level=2] [ref=e18]
+          - button "New board" [ref=e19] [cursor=pointer]
+        - navigation [ref=e21]:
+          - generic [ref=e22]:
+            - heading "My Boards" [level=3] [ref=e23]
+            - list [ref=e90]:
+              - listitem [ref=e91]:
+                - button "Delivery two-basis fixture" [ref=e92] [cursor=pointer]
+    - main [ref=e26]:
+      - group "Board views" [ref=e99]:
+        - button "Stories" [ref=e100] [cursor=pointer]
+        - button "Ideations" [ref=e104] [cursor=pointer]
+        - button "Refinements" [ref=e107] [cursor=pointer]
+        - button "Specs" [ref=e112] [cursor=pointer]
+        - button "Tasks" [pressed] [ref=e117] [cursor=pointer]
+      - generic [ref=e283]:
+        - generic [ref=e284]:
+          - textbox "Search cards…" [ref=e286]
+          - button "Unlinked" [ref=e289] [cursor=pointer]
+          - button "Filter specs..." [ref=e291] [cursor=pointer]
+          - button "Show archived" [ref=e295] [cursor=pointer]
+        - generic [ref=e296]:
+          - generic [ref=e297]:
+            - generic [ref=e298]:
+              - generic [ref=e300]:
+                - generic [ref=e301]:
+                  - generic [ref=e302]:
+                    - heading "Not Started" [level=3] [ref=e303]
+                    - generic "0 total cards" [ref=e304]: "0"
+                  - generic [ref=e305]:
+                    - button "0 task cards" [pressed] [ref=e306] [cursor=pointer]:
+                      - generic [ref=e307]: Task
+                      - generic [ref=e312]: "0"
+                    - button "0 test cards" [pressed] [ref=e313] [cursor=pointer]:
+                      - generic [ref=e314]: Test
+                      - generic [ref=e318]: "0"
+                    - button "0 bug cards" [pressed] [ref=e319] [cursor=pointer]:
+                      - generic [ref=e320]: Bug
+                      - generic [ref=e331]: "0"
+                - button "Add card to Not Started" [ref=e332] [cursor=pointer]
+              - generic [ref=e334]: No cards
+            - generic [ref=e336]:
+              - generic [ref=e339]:
+                - generic [ref=e340]:
+                  - heading "In Progress" [level=3] [ref=e341]
+                  - generic "1 total cards" [ref=e342]: "1"
+                - generic [ref=e343]:
+                  - button "1 task cards" [pressed] [ref=e344] [cursor=pointer]:
+                    - generic [ref=e345]: Task
+                    - generic [ref=e350]: "1"
+                  - button "0 test cards" [pressed] [ref=e351] [cursor=pointer]:
+                    - generic [ref=e352]: Test
+                    - generic [ref=e356]: "0"
+                  - button "0 bug cards" [pressed] [ref=e357] [cursor=pointer]:
+                    - generic [ref=e358]: Bug
+                    - generic [ref=e369]: "0"
+              - 'button "task spec Delivery readiness C: owner A: Owner" [ref=e371]':
+                - generic [ref=e372]:
+                  - generic "Move card" [ref=e373]
+                  - generic [ref=e381] [cursor=pointer]:
+                    - generic [ref=e382]:
+                      - heading "task" [level=4] [ref=e383]
+                      - generic "Linked to a spec" [ref=e384]: spec
+                    - region "Delivery readiness" [ref=e388]:
+                      - generic [ref=e389]:
+                        - generic [ref=e390]:
+                          - generic [ref=e391]: Implementation
+                          - strong [ref=e393]: …
+                        - generic [ref=e396]:
+                          - generic [ref=e397]: Verification
+                          - strong [ref=e399]: …
+                      - button "Open delivery details" [disabled] [ref=e401]
+                    - generic [ref=e403]:
+                      - 'generic "Creator: owner" [ref=e404]': "C: owner"
+                      - 'generic "Assignee: local-user" [ref=e405]': "A: Owner"
+            - generic [ref=e406]:
+              - generic [ref=e409]:
+                - generic [ref=e410]:
+                  - heading "Validation" [level=3] [ref=e411]
+                  - generic "0 total cards" [ref=e412]: "0"
+                - generic [ref=e413]:
+                  - button "0 task cards" [pressed] [ref=e414] [cursor=pointer]:
+                    - generic [ref=e415]: Task
+                    - generic [ref=e420]: "0"
+                  - button "0 test cards" [pressed] [ref=e421] [cursor=pointer]:
+                    - generic [ref=e422]: Test
+                    - generic [ref=e426]: "0"
+                  - button "0 bug cards" [pressed] [ref=e427] [cursor=pointer]:
+                    - generic [ref=e428]: Bug
+                    - generic [ref=e439]: "0"
+              - generic [ref=e440]: No cards
+            - generic [ref=e442]:
+              - generic [ref=e445]:
+                - generic [ref=e446]:
+                  - heading "Rejected" [level=3] [ref=e447]
+                  - generic "0 total cards" [ref=e448]: "0"
+                - generic [ref=e449]:
+                  - button "0 task cards" [pressed] [ref=e450] [cursor=pointer]:
+                    - generic [ref=e451]: Task
+                    - generic [ref=e456]: "0"
+                  - button "0 bug cards" [pressed] [ref=e457] [cursor=pointer]:
+                    - generic [ref=e458]: Bug
+                    - generic [ref=e469]: "0"
+              - generic [ref=e470]: No cards requiring rework
+            - generic [ref=e472]:
+              - generic [ref=e475]:
+                - generic [ref=e476]:
+                  - heading "On Hold" [level=3] [ref=e477]
+                  - generic "0 total cards" [ref=e478]: "0"
+                - generic [ref=e479]:
+                  - button "0 task cards" [pressed] [ref=e480] [cursor=pointer]:
+                    - generic [ref=e481]: Task
+                    - generic [ref=e486]: "0"
+                  - button "0 test cards" [pressed] [ref=e487] [cursor=pointer]:
+                    - generic [ref=e488]: Test
+                    - generic [ref=e492]: "0"
+                  - button "0 bug cards" [pressed] [ref=e493] [cursor=pointer]:
+                    - generic [ref=e494]: Bug
+                    - generic [ref=e505]: "0"
+              - generic [ref=e506]: No cards
+            - generic [ref=e508]:
+              - generic [ref=e511]:
+                - generic [ref=e512]:
+                  - heading "Done" [level=3] [ref=e513]
+                  - generic "2 total cards" [ref=e514]: "2"
+                - generic [ref=e515]:
+                  - button "1 task cards" [pressed] [ref=e516] [cursor=pointer]:
+                    - generic [ref=e517]: Task
+                    - generic [ref=e522]: "1"
+                  - button "1 test cards" [pressed] [ref=e523] [cursor=pointer]:
+                    - generic [ref=e524]: Test
+                    - generic [ref=e528]: "1"
+                  - button "0 bug cards" [pressed] [ref=e529] [cursor=pointer]:
+                    - generic [ref=e530]: Bug
+                    - generic [ref=e541]: "0"
+              - generic [ref=e542]:
+                - 'button "test test spec Delivery readiness 1 scenario linked C: owner A: Owner" [ref=e543]':
+                  - generic [ref=e544]:
+                    - generic "Move card" [ref=e545]
+                    - generic [ref=e553] [cursor=pointer]:
+                      - generic [ref=e554]:
+                        - generic [ref=e555]: test
+                        - heading "test" [level=4] [ref=e558]
+                        - generic "Linked to a spec" [ref=e559]: spec
+                      - region "Delivery readiness" [ref=e563]:
+                        - generic [ref=e564]:
+                          - generic [ref=e683]:
+                            - generic [ref=e684]: Implementation
+                            - strong [ref=e686]: …
+                          - generic [ref=e565]:
+                            - generic [ref=e566]: Verification
+                            - strong [ref=e568]: …
+                        - button "Open delivery details" [disabled] [ref=e570]
+                      - generic [ref=e571]: 1 scenario linked
+                      - generic [ref=e576]:
+                        - 'generic "Creator: owner" [ref=e577]': "C: owner"
+                        - 'generic "Assignee: local-user" [ref=e578]': "A: Owner"
+                - 'button "Authorization spec Delivery readiness C: owner A: Owner" [ref=e579]':
+                  - generic [ref=e580]:
+                    - generic "Move card" [ref=e581]
+                    - generic [ref=e589] [cursor=pointer]:
+                      - generic [ref=e590]:
+                        - heading "Authorization" [level=4] [ref=e591]
+                        - generic "Linked to a spec" [ref=e592]: spec
+                      - region "Delivery readiness" [ref=e596]:
+                        - generic [ref=e597]:
+                          - generic [ref=e598]:
+                            - generic [ref=e599]: Implementation
+                            - strong [ref=e601]: …
+                          - generic [ref=e604]:
+                            - generic [ref=e605]: Verification
+                            - strong [ref=e607]: …
+                        - button "Open delivery details" [disabled] [ref=e609]
+                      - generic [ref=e611]:
+                        - 'generic "Creator: owner" [ref=e612]': "C: owner"
+                        - 'generic "Assignee: local-user" [ref=e613]': "A: Owner"
+            - generic [ref=e614]:
+              - generic [ref=e617]:
+                - generic [ref=e618]:
+                  - heading "Cancelled" [level=3] [ref=e619]
+                  - generic "0 total cards" [ref=e620]: "0"
+                - generic [ref=e621]:
+                  - button "0 task cards" [pressed] [ref=e622] [cursor=pointer]:
+                    - generic [ref=e623]: Task
+                    - generic [ref=e628]: "0"
+                  - button "0 test cards" [pressed] [ref=e629] [cursor=pointer]:
+                    - generic [ref=e630]: Test
+                    - generic [ref=e634]: "0"
+                  - button "0 bug cards" [pressed] [ref=e635] [cursor=pointer]:
+                    - generic [ref=e636]: Bug
+                    - generic [ref=e647]: "0"
+              - generic [ref=e648]: No cards
+          - status [ref=e650]
+        - generic [ref=e689]:
+          - generic [ref=e690]:
+            - generic [ref=e691]:
+              - combobox "Card status" [disabled] [ref=e692]:
+                - option "In Progress" [selected]
+              - heading "task" [level=2] [ref=e693]
+            - button "Spec" [ref=e698] [cursor=pointer]
+            - generic [ref=e703]:
+              - button "Open lineage graph" [ref=e704] [cursor=pointer]
+              - button "Export report" [ref=e709] [cursor=pointer]
+              - button "Refresh card" [ref=e713] [cursor=pointer]
+              - button "Expand" [ref=e719] [cursor=pointer]
+              - button "Close card dialog" [ref=e725] [cursor=pointer]
+          - generic [ref=e729]:
+            - tablist "Card sections" [ref=e730]:
+              - tab "Details" [ref=e731] [cursor=pointer]
+              - tab "Implementation Targets" [ref=e736] [cursor=pointer]
+              - tab "Delivery" [selected] [ref=e742] [cursor=pointer]
+              - tab "Resources" [ref=e747] [cursor=pointer]
+              - tab "Q&A" [ref=e753] [cursor=pointer]
+              - tab "Comments" [ref=e758] [cursor=pointer]
+              - tab "References" [ref=e762] [cursor=pointer]
+              - tab "Validation" [ref=e767] [cursor=pointer]
+              - tab "Activity" [ref=e771] [cursor=pointer]
+            - button "Scroll Card sections right" [ref=e777] [cursor=pointer]
+          - tabpanel "Delivery" [ref=e781]:
+            - region "Recorded progress" [ref=e783]:
+              - generic [ref=e784]:
+                - heading "Recorded progress" [level=4] [ref=e785]
+                - button "Refresh progress" [ref=e786] [cursor=pointer]
+              - paragraph [ref=e999]: Spec revision 1 · Card revision 1 · in progress
+              - generic [ref=e1000]:
+                - generic [ref=e1001]:
+                  - paragraph [ref=e1002]: Implementation
+                  - progressbar "Implementation" [ref=e1003]
+                  - paragraph [ref=e1004]: 0% · 0 of 1 criteria completed
+                - generic [ref=e1005]:
+                  - paragraph [ref=e1006]: Validation
+                  - paragraph [ref=e1007]: Unknown · 0 of 0 scenarios passed
+              - paragraph [ref=e1008]: Blocking items 2
+              - group [ref=e1009]:
+                - generic "Scope completion gate · Blocked" [ref=e1010] [cursor=pointer]
+              - group [ref=e1011]:
+                - generic "Criteria and scenarios" [ref=e1012] [cursor=pointer]
+            - region "Task delivery" [ref=e801]:
+              - generic [ref=e802]:
+                - heading "Delivery" [level=3] [ref=e803]
+                - button "How this works" [ref=e804] [cursor=pointer]
+              - generic [ref=e812]:
+                - status [ref=e813]: Awaiting verification
+                - paragraph [ref=e814]: Verification is still pending for this delivery.
+              - generic [ref=e815]:
+                - generic "Delivery progress" [ref=e816]:
+                  - generic [ref=e817]:
+                    - term [ref=e818]: Implementation
+                    - definition [ref=e819]:
+                      - generic [ref=e820]: 100%
+                      - progressbar "Implementation" [ref=e1013]
+                  - generic [ref=e821]:
+                    - term [ref=e822]: Verification
+                    - definition [ref=e823]:
+                      - generic [ref=e824]: 0%
+                      - progressbar "Verification" [ref=e1015]
+                - region "Requirement delivery matrix" [ref=e825]:
+                  - table "Implementation and verification by requirement" [ref=e826]:
+                    - rowgroup [ref=e827]:
+                      - row [ref=e828]:
+                        - columnheader "Requirement / Objective" [ref=e829]
+                        - columnheader "Implementation" [ref=e830]
+                        - columnheader "Verification" [ref=e831]
+                    - rowgroup [ref=e832]:
+                      - row [ref=e1016]:
+                        - rowheader "Acceptance criterion Payment form displays the amount" [ref=e834]:
+                          - generic [ref=e835]: Acceptance criterion
+                          - text: Payment form displays the amount
+                        - cell "Implemented" [ref=e1017]
+                        - cell [ref=e1021]:
+                          - generic [ref=e842]: Pending
+                          - paragraph [ref=e1022]: Have the responsible agent run the check and record the actual result.
+                      - row [ref=e1023]:
+                        - rowheader "Functional requirement Payment form displays the amount" [ref=e847]:
+                          - generic [ref=e848]: Functional requirement
+                          - text: Payment form displays the amount
+                        - cell "Implemented" [ref=e1024]
+                        - cell [ref=e1028]:
+                          - generic [ref=e855]: Pending
+                          - paragraph [ref=e1029]: Have the responsible agent run the check and record the actual result.
+              - region "Task requirement" [ref=e859]:
+                - generic [ref=e860]:
+                  - button "Hide details" [expanded] [ref=e861] [cursor=pointer]
+                  - button "Change task requirements" [ref=e864] [cursor=pointer]
+              - generic [ref=e866]:
+                - heading "Delivery details" [level=4] [ref=e867]
+                - region "Pending work and verification" [ref=e868]:
+                  - heading "Pending work and verification" [level=4] [ref=e869]
+                  - region "Requirements and verification" [ref=e1031]:
+                    - heading "Requirements and verification" [level=5] [ref=e1032]
+                    - table "Requirements and verification" [ref=e1034]:
+                      - rowgroup [ref=e1035]:
+                        - row [ref=e1036]:
+                          - columnheader "Requirement / Objective" [ref=e1037]
+                          - columnheader "Affected stage" [ref=e1038]
+                          - columnheader "What needs attention" [ref=e1039]
+                          - columnheader "Next step" [ref=e1040]
+                      - rowgroup [ref=e1041]:
+                        - row [ref=e1042]:
+                          - rowheader "Acceptance criterion Payment form displays the amount Functional requirement Payment form displays the amount" [ref=e1043]:
+                            - generic [ref=e1044]:
+                              - generic [ref=e1045]:
+                                - paragraph [ref=e1046]: Acceptance criterion
+                                - paragraph [ref=e1047]: Payment form displays the amount
+                              - generic [ref=e1048]:
+                                - paragraph [ref=e1049]: Functional requirement
+                                - paragraph [ref=e1050]: Payment form displays the amount
+                          - cell "Verification" [ref=e1051]
+                          - cell [ref=e1052]:
+                            - paragraph [ref=e1053]: There is no valid execution of the required check.
+                            - generic [ref=e1054]:
+                              - paragraph [ref=e1055]: "Verification checks:"
+                              - list [ref=e1056]:
+                                - listitem [ref=e1057]: Payment display and authorization
+                          - cell [ref=e1058]:
+                            - generic [ref=e1059]:
+                              - generic [ref=e1060]:
+                                - paragraph [ref=e1061]: Permission is required. Ask an authorized person to perform this step.
+                                - paragraph [ref=e1062]: Have the responsible agent run the required check against the current implementation and record the result.
+                              - paragraph [ref=e1063]:
+                                - text: "Responsible task:"
+                                - button "test" [ref=e1064] [cursor=pointer]
+                        - row [ref=e1065]:
+                          - cell [ref=e1066]:
+                            - group [ref=e1067]:
+                              - generic "Evidence and technical details" [ref=e1068] [cursor=pointer]
+                - paragraph [ref=e870]: Updates are declarations. Technical verification and completion are assessed separately.
+                - generic [ref=e991]:
+                  - heading "Last recorded update" [level=4] [ref=e992]
+                  - paragraph [ref=e993]:
+                    - text: Recorded on
+                    - time [ref=e994]: 11/25/2026, 8:41:31 PM
+                    - text: . This is a historical declaration; the current status and matrix above determine what remains.
+                  - paragraph [ref=e995]: Payment display updated in the isolated two-basis check.
+                  - heading "Work remaining when this update was recorded" [level=4] [ref=e996]
+                  - paragraph [ref=e997]: Restore and bind fresh verification before completion.
+                - status [ref=e998]: Submission saved.
+                - button "Record an update" [ref=e1069] [cursor=pointer]
+                - region "Delivery record history" [ref=e871]:
+                  - heading "Delivery record history" [level=4] [ref=e872]
+                  - paragraph [ref=e873]: Edition 1 · Current
+                  - button "Browse delivery records" [ref=e874] [cursor=pointer]
+          - button "Delete" [ref=e876] [cursor=pointer]

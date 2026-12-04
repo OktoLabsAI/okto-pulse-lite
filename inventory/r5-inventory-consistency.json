@@ -1,0 +1,195 @@
+{
+  "matrix_sha256": "4fe6bc8ada74c35c1873dd23703f1be7e2ecaca3f39973430668c93f7fd30c09",
+  "baseline_git_files": {
+    "core": 2649,
+    "community": 2689
+  },
+  "source_inventory_counts": {
+    "architecture": 1234,
+    "domain": 2596,
+    "files": 5338,
+    "frontend_test_files": 330,
+    "gate_candidates": 1166,
+    "resource_candidates": 407,
+    "test_baseline": 14763
+  },
+  "derived_inventories": {
+    "rest_application_registrations": 425,
+    "rest_framework_registrations": [
+      "GET:/docs",
+      "GET:/docs/oauth2-redirect",
+      "GET:/openapi.json",
+      "GET:/redoc",
+      "HEAD:/docs",
+      "HEAD:/docs/oauth2-redirect",
+      "HEAD:/openapi.json",
+      "HEAD:/redoc"
+    ],
+    "rest_openapi_operations": 424,
+    "rest_excluded_application_operations": [
+      "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
+    ],
+    "mcp_tools": 290,
+    "mcp_resources": 54,
+    "ui_declarations": 3762,
+    "gate_contract_and_setting_rows": 77,
+    "ui_baseline_capture_bindings": 20,
+    "ui_baseline_capture_files": 16,
+    "relational_models": 168,
+    "relational_tables": 168,
+    "relational_columns": 2250,
+    "relational_foreign_keys": 276,
+    "relational_relationships": 87,
+    "relational_sqlite_objects": 1043,
+    "addendum_rows": 15,
+    "lite_additions": 94
+  },
+  "matrix_rows": 30559,
+  "matrix_dispositions": {
+    "KEEP": 26427,
+    "MODIFY": 4129,
+    "REMOVE": 3
+  },
+  "rows_with_evidence_links": {
+    "KEEP": 15225,
+    "MODIFY": 1257,
+    "REMOVE": 3
+  },
+  "distinct_evidence_paths": 171,
+  "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
+  "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "rows_without_evidence_links": 14074,
+  "installed_rest": {
+    "source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+    "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
+    "application_registrations": 464,
+    "framework_registrations": {
+      "GET:/docs": "swagger_ui_html",
+      "GET:/docs/oauth2-redirect": "swagger_ui_redirect",
+      "GET:/openapi.json": "openapi",
+      "GET:/redoc": "redoc_html",
+      "HEAD:/docs": "swagger_ui_html",
+      "HEAD:/docs/oauth2-redirect": "swagger_ui_redirect",
+      "HEAD:/openapi.json": "openapi",
+      "HEAD:/redoc": "redoc_html"
+    },
+    "total_registrations": 472,
+    "rest_audit": {
+      "path": "inventory/r5-a92-installed-rest-contract.json",
+      "sha256": "4cee197607feeaca2f2bd29c3723a0027c4aa389fb484386660524bbe834267e"
+    },
+    "mcp_audit": {
+      "path": "inventory/r5-installed-mcp-crosswalk.json",
+      "sha256": "8d66152818e506385fdafdfa44ee1b21398c6fcc18153b11a6bde9da8637f5ac"
+    }
+  },
+  "rejects_injected_inconsistencies": {
+    "cases": 5,
+    "log": {
+      "path": "D:/tmp/r5q/inventory-consistency-negative.log",
+      "sha256": "37fcc4e54400436dd7c35dc177d8c1e86d9945dae92f8d6bebebff80b7aca5ff"
+    }
+  },
+  "transplant_recheck": {
+    "path": "D:/tmp/r5q/transplant-blob-verification-rechecked.json",
+    "sha256": "8efc2ac98c753883e79b22331cc714235804fdb24025f2235d3f5fef1ce7258e"
+  },
+  "retained_pytest_observations": {
+    "recorded_declarations": 14651,
+    "linked_declarations": 13189
+  },
+  "change_matrix_replay": {
+    "classifications_verified": 30559,
+    "rest_inventory_classifications_verified": 433,
+    "original_authority_or_justification_differences": 41,
+    "stale_rest_dispositions_corrected": 39,
+    "source_census_python": "3.13.1",
+    "typescript_parser": "5.6.3",
+    "fresh_pinned_replay": {
+      "fresh_pinned_registry": {
+        "python": "3.11.14",
+        "dependencies": {
+          "fastapi": "0.136.1",
+          "fastmcp": "2.14.7",
+          "mcp": "1.27.0",
+          "pydantic": "2.13.3"
+        },
+        "core_and_transport_tool_count": 290,
+        "community_resource_count": 54,
+        "http_route_method_count": 433,
+        "websocket_route_count": 0,
+        "scope": "Registration and contract introspection only. No app lifespan, store, or tools called."
+      },
+      "fresh_registry_all_rest_rows_start_keep": true,
+      "reviewed_rest_rows": 433,
+      "reviewed_rest_modify_rows": 56,
+      "logical_comparison": {
+        "matched": 27,
+        "differences": {},
+        "canonical_sha256": {
+          "CHANGE_MATRIX.csv": "b952c3e06b5f754a00517c642ad560289a7b03bd14c5c383b643528843e5ee6c",
+          "MCP_TOOL_CROSSWALK.csv": "532055cb9b294180156c55979b201fdd29fe524a75bd211debbdf5b6e5968493",
+          "GATE_MATRIX.csv": "e1b14a005e01b4afff7a34bf9740bc610f9929367688ed5ec11a1392c0219949",
+          "inventory/SOURCE_CHANGE_MATRIX.csv": "edd82ee9d3687484ad06000eb0fc8100c1431ce3f90fb97e924d79dac36a97c6",
+          "inventory/api_routes.csv": "30fb97eb03f30a6d3c02a79448fa1417935edfb58c3715373101bb4ad52e4b98",
+          "inventory/architecture.csv": "9c7f6e074a0a295bfffbe1b4cbf39b21adf0e544b9760fa525cb52eb7378547b",
+          "inventory/baseline-contract-counts.json": "63a9002a2ca0c034c0e79b17e41de587f2d05f3ba127033242588342080e66b0",
+          "inventory/baseline-identity.json": "c90896d37399054e5697c3da6466d1e4d8c10603042cdf9469a2a5d5dbfbb860",
+          "inventory/baseline-mcp-resources.json": "4ae9567de596385875415b48a9037b82abb43996c309e0d13a6170ff3c7395c6",
+          "inventory/baseline-mcp-schemas.json": "df7a091ac0380c61b4f18ec15898cc6fd0e56b1a6e497d32f89089108114bbd1",
+          "inventory/baseline-openapi.json": "8ebddd5f40f2ecd649619d24fb3ff1f40865e561ba54110cf93d531305e9e0da",
+          "inventory/baseline-websockets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "inventory/domain.csv": "ff2bf293bf67dcd03e1c6186a77554d9c222bf80e5437d39bb63beae7a0f9cf7",
+          "inventory/feature-preservation-coverage.json": "81645186d6270d7768ef8157a4d14ea5bae0a0db3c3556d0406338e222851840",
+          "inventory/files.csv": "e546464daa15f90278884d196bd269977fde0d497f2c56706b80cb96d932cb17",
+          "inventory/frontend_api_calls.csv": "7c06bc3f52230fafa8cf573b5f4729af10453ac84d945f433037ee08260de18d",
+          "inventory/frontend_test_files.csv": "aed3747c64fa10d3cdd128405a4e9e9b3ebba22069b7ae579309f13704b14bfb",
+          "inventory/frontend_tests.csv": "09604058df6b2f7f4d72dce814236109f6acb59b53581fdf127793752a5da08b",
+          "inventory/frontend-api-by-module.json": "cc87f75642162a80e0999ce6b1146f34220d869bb433deb1ffd003d088be9920",
+          "inventory/frontend-api-reference-candidates.json": "95cb7600b3449aa6cd948e6d40a167ffb5dd3da7165f8aed702ea0601b822446",
+          "inventory/gate_candidates.csv": "7a63b3f761dba925ef568473824abb5d660690e1900e559de2af6417c3c4472b",
+          "inventory/mcp_tools.csv": "e644316097f90733ac13dc23f34e64b97d6b41a13f8f98274cd9c3ade759c0b7",
+          "inventory/resource_candidates.csv": "c8f0e80578ae472f69d26179d46318a382e90ae694fb9e7b7bac8eb1152e2bd0",
+          "inventory/resources.csv": "34074bd38b1763c93eaa13cca5173d545e1bd65bc6f9df21f4c3eddd492c3274",
+          "inventory/source-census.json": "8d589cc1af0b55ba07bb5d057d5b987b110ee9eeef57db625dd4aed8030bd068",
+          "inventory/test_baseline.csv": "f73501b707523b91a6553fc5e5d61b03fdd56e2d4589af71a37f87e7d1b82429",
+          "inventory/ui_components.csv": "a6f2d3a7767f678f5b5b914d4980a992b6a17fdcbd31f747a28ac664a8859847"
+        }
+      }
+    },
+    "canonicalization": "CSV as ordered rows and JSON as parsed values serialized to UTF-8 with sorted keys and no extra whitespace.",
+    "rejected_injected_deltas": [
+      "matrix authority",
+      "matrix justification",
+      "REST inventory disposition"
+    ],
+    "fresh_replay_matches_commit": "6fdba4a0e210d61346adc686e2f4ad5f11f2f6f0"
+  },
+  "current_file_review_replay": {
+    "candidate_commit": "94e25810680247ca6ab0996104ef10944568efd1",
+    "change_matrix_git_blob": "d45beb5cc43f90de9ae6910f0c462cb1248557b1",
+    "pinned_git_files": 5338,
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review_beyond_namespace_rewrite": 0,
+    "verified_file_reviews": 86,
+    "stale_file_review_ids": [],
+    "embedded_frontend_evidence": "inventory/r5-current-embedded-frontend-verification.json",
+    "packaged_excalidraw_fullscreen_same_png": "1ed81d70f54d619acf9894f0f463f0c32f7d4bb58b3143311b2128ba2cdffa0f"
+  },
+  "addendum_evidence": {
+    "linked_rows": 15,
+    "distinct_reports": 26,
+    "regenerated_addendum_rows_from_crosswalk": 15,
+    "unchanged_unrelated_coverage_rows": 30340,
+    "rejected_injected_inconsistencies": {
+      "missing_normative_row": "R5-A1 addendum: missing ['A1-15'], extra []",
+      "missing_coverage_link": "Missing addendum coverage links for A1-10: ['inventory/r5-a1-mermaid-verification.json']",
+      "duplicate_declared_link": "Invalid addendum evidence references for A1-10",
+      "invalid_baseline_path": "Addendum row A1-15 does not refer to an inventoried baseline file",
+      "dangling_report_path": "Missing preservation evidence: inventory/absent-addendum-evidence-path.json"
+    }
+  },
+  "board_settings_persistence_evidence": 58,
+  "latest_baseline_replay": "inventory/r5-baseline-inventory-replay-verification.json",
+  "latest_relational_domain_replay": "inventory/r5-relational-domain-verification.json"
+}

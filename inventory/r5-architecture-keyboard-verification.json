@@ -1,0 +1,141 @@
+{
+  "authority": [
+    "K13",
+    "A62"
+  ],
+  "scope": "Keyboard navigation and dismissal in an imported Excalidraw architecture diagram.",
+  "product_commit": "c1dbac6bfe35efa927dd3b7724f874e6054bc3bf",
+  "baseline_regression": {
+    "commit": "3e92a2a0783510ca618b76d559a3cfae6b08b8d7",
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/before.xml",
+      "sha256": "93b627563a18230d607e9ffad4dc8033340de20efe15b9419caec712a4402c11",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0
+    },
+    "observed": [
+      "Escape reached the registered parent before closing the fullscreen canvas.",
+      "Shift+Enter could not open shape details and move focus to its Close button."
+    ]
+  },
+  "verification": {
+    "unit": {
+      "files": 308,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/vitest.xml",
+        "sha256": "52e017540be246c7fdf692c38d4d022961debeae4c0c4bafcf23bbed061fa2bf",
+        "tests": 3155,
+        "failures": 0,
+        "errors": 0
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/vitest.log",
+        "sha256": "902a55d8816ba42dcf09e6a1d561e8ec655f7a26f87a9f43779a48e42c58cc15"
+      }
+    },
+    "canvas": {
+      "original_declarations": 3,
+      "supplemental_declarations": 3,
+      "passed": 6,
+      "command": "npm exec playwright test -- --config playwright.architecture.config.ts architecture-margins.spec.ts architecture-keyboard.spec.ts",
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/supplemental.log",
+        "sha256": "e76cd3221def24f8fbf059d2b0c5e9381e30697e3cfa62a62b192b3d090faac6"
+      },
+      "supplemental_test": "frontend/tests/canvas/architecture-keyboard.spec.ts"
+    }
+  },
+  "embedded_bundle_equivalence": {
+    "report": "inventory/r5-architecture-keyboard-verification.json",
+    "embedded_frontend_git_tree": "a602d540d668b6aabf332c0c4b8fe1aeead80c53",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "df39b2deb88da0b3fc3b8164f1c2e1c6a20c79179dd7be455a5d38ae5f1b8fdb",
+    "previous_wheel_sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+  },
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "caf356e44c6750de8a1896677522cfc4c59e339a8004b8c6a96c722771bcd7d9",
+    "wheel_sha256": "df39b2deb88da0b3fc3b8164f1c2e1c6a20c79179dd7be455a5d38ae5f1b8fdb",
+    "installed_member_count": 1486,
+    "byte_identical_non_frontend_members": 1406,
+    "served_frontend_files": 79,
+    "native_import": true,
+    "rest_design_unchanged": true,
+    "browser": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "tab_wrap": true,
+        "delete_isolated": true,
+        "opener_focus_restored": true,
+        "escape_order": [
+          "element details",
+          "fullscreen canvas",
+          "parent Spec"
+        ],
+        "browser_writes": 0,
+        "read_only_validations": 0,
+        "runtime_activations": 0
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "tab_wrap": true,
+        "delete_isolated": true,
+        "opener_focus_restored": true,
+        "escape_order": [
+          "element details",
+          "fullscreen canvas",
+          "parent Spec"
+        ],
+        "browser_writes": 0,
+        "read_only_validations": 0,
+        "runtime_activations": 1
+      }
+    ]
+  },
+  "installed_browser": {
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/installed-final.log",
+      "sha256": "b899f7ec9bb69b609a2fe5bb35c0b70295517694f6ffa0c34f0b23ae6f43e1db"
+    },
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/verify-installed-final.py",
+      "sha256": "3d3ac9cc6aab36247c987ff37c23fcd0a96a2a163fe983a0ff44368ea50181b1"
+    },
+    "keyboard_harness": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/browser.cjs",
+      "sha256": "ac5bab7d8d5568257ac8be7b1602dd3aaa570bd3cef621de02355d7f6d30b6dd"
+    },
+    "write_scope": "Count Board, Spec and Architecture content writes during the keyboard sequence. The read-only Architecture critique and background Board runtime activation are counted separately."
+  },
+  "diagram_assets": {
+    "modules": 27,
+    "evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/frontend-resource-proof.json",
+      "sha256": "50c2318653d9c0b3ef84e6ba0d29b1e68c15c79c1042a54cb95e8977732bd908"
+    }
+  },
+  "screenshots": {
+    "output/playwright/r5-architecture-keyboard/details-1440.png": {
+      "sha256": "17c34104fa1335c63a01f6518936f42ea62f64ec6dc241f71f703dc4131ee001",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-architecture-keyboard/details-390.png": {
+      "sha256": "e0b196bceac9371fca6cec2847996ba75da97a692a90cb7a368eb52099d3265d",
+      "width": 390,
+      "height": 844
+    }
+  }
+}

@@ -1,0 +1,3 @@
+* -text whitespace=cr-at-eol
+browser-1-desktop.log whitespace=-blank-at-eol,cr-at-eol
+focused-vitest.log whitespace=cr-at-eol,-blank-at-eof

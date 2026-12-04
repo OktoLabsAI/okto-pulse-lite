@@ -1,0 +1,347 @@
+{
+  "package_origins": {
+    "core": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\p5target30\\code-evidence-skip30\\installed-release-036fbe8e-replay\\runtime\\Lib\\site-packages\\core\\__init__.py",
+    "pulse_lite": "C:\\Users\\jpamb\\AppData\\Local\\Temp\\p5target30\\code-evidence-skip30\\installed-release-036fbe8e-replay\\runtime\\Lib\\site-packages\\pulse_lite\\__init__.py"
+  },
+  "suite": [
+    "test_code_traceability_rest.py",
+    "test_code_traceability_transport_parity.py"
+  ],
+  "exit": 0,
+  "cases": {
+    "test_code_traceability_rest::test_code_evidence_rest_authenticates_active_agent_and_checks_board": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/code-evidence",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 2
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/code-evidence",
+        "status": 401,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 4
+      },
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/code-evidence",
+        "status": 404,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+        "status": 401,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+        "status": 404,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+        "status": 401,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+        "status": 404,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_rest::test_projection_route_accepts_full_gate_and_executes_use_case": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/code-traceability-projection",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_rest::test_projection_route_maps_detail_gate_contract_error_to_409": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/code-traceability-projection",
+        "status": 409,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_rest::test_required_refinement_evidence_gates_completion": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 5
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 3
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-evidence",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 2
+      }
+    ],
+    "test_code_traceability_rest::test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-evidence-supersession]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_rest::test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-evidence]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-evidence",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_rest::test_rest_selects_explicit_v2_command_without_adapter_semantics[contextual-investigation-receipt]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_rest::test_saved_attestor_policy_rechecks_membership_on_investigation_replay": [
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations",
+        "status": 404,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_rest::test_saved_board_code_traceability_controls_card_completion[mcp]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 4
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 4
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_rest::test_saved_board_code_traceability_controls_card_completion[rest]": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "status": 200,
+        "module": "pulse_lite.api.allowed_transitions",
+        "requests": 4
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 4
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_rest::test_saved_board_receipt_content_controls_real_evidence_writes": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/code-evidence/{evidence_id}",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 4
+      },
+      {
+        "operation": "PATCH:/api/v1/boards/{board_id}",
+        "status": 200,
+        "module": "pulse_lite.api.boards",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-evidence",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 3
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-evidence",
+        "status": 409,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede",
+        "status": 409,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 2
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 2
+      }
+    ],
+    "test_code_traceability_transport_parity::test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations",
+        "status": 201,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      },
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations",
+        "status": 409,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_transport_parity::test_local_rest_keeps_agent_only_start_human_and_returns_typed_403": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations",
+        "status": 403,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[code-evidence-supersession]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede",
+        "status": 403,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[code-evidence]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-evidence",
+        "status": 403,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[investigation-receipt]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts",
+        "status": 403,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[target-execution]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+        "status": 403,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_transport_parity::test_local_rest_rejects_every_other_agent_submission_family[target-resolution]": [
+      {
+        "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+        "status": 403,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ],
+    "test_code_traceability_transport_parity::test_projection_output_parity_covers_every_subject_profile_and_scope": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/code-traceability-projection",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 12
+      }
+    ],
+    "test_code_traceability_transport_parity::test_ts_comm_10_greenfield_absence_has_real_rest_mcp_parity": [
+      {
+        "operation": "GET:/api/v1/boards/{board_id}/code-traceability-projection",
+        "status": 200,
+        "module": "pulse_lite.api.code_traceability",
+        "requests": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+
+ RUN  v4.1.4 D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/frontend
+
+ ✓ src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx (8 tests) 124ms
+ ✓ src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx (5 tests) 344ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  10:35:25
+   Duration  4.70s (transform 288ms, setup 776ms, import 883ms, tests 468ms, environment 4.28s)
+
+JUNIT report written to C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/card-report-browser/focused.xml

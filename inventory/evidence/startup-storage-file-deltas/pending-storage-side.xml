@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="pending-storage-side">
+    <testcase classname="tests.test_seed_demo" name="test_seed_only_my_board_and_agent_is_idempotent[None]" />
+    <testcase classname="tests.test_seed_demo" name="test_seed_only_my_board_and_agent_is_idempotent[0]" />
+    <testcase classname="tests.test_seed_demo" name="test_seed_only_my_board_and_agent_is_idempotent[1]" />
+    <testcase classname="tests.test_seed_demo" name="test_primary_commit_delivers_key_despite_cancellation" />
+    <testcase classname="tests.test_seed_demo" name="test_primary_commit_failure_does_not_deliver_key" />
+    <testcase classname="tests.test_seed_demo" name="test_primary_commit_sink_failure_propagates" />
+    <testcase classname="tests.test_f01_community_orm_ownership" name="test_community_source_has_zero_private_core_reach_ins" />
+    <testcase classname="tests.test_f01_community_orm_ownership" name="test_community_metadata_matches_complete_current_schema_contract" />
+    <testcase classname="tests.test_f01_community_orm_ownership" name="test_schema_contract_hash_preserves_compound_index_expression_order" />
+    <testcase classname="tests.test_f01_community_orm_ownership" name="test_explicit_repository_mappers_keep_domain_free_of_orm_state" />
+    <testcase classname="tests.test_f01_community_orm_ownership" name="test_community_engine_and_session_create_full_schema" />
+    <testcase classname="tests.test_agent_mentions_rest" name="test_agent_mentions_rest_matches_native_and_serializes_seen_replay" />
+  </testsuite>
+</testsuites>

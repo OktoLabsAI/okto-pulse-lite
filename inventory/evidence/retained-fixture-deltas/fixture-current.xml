@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="fixture-current">
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_spec_ledger_rejects_proof_rows_at_storage_boundary[implementation]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_spec_ledger_rejects_proof_rows_at_storage_boundary[test]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_test_record_without_outcome_cannot_borrow_live_scenario_result" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_full_delivery_roundtrip_signed_test_replay_and_read_only_projection" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_maturity_reads_other_cards_authenticated_tests_before_completion" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_currentness_is_rechecked_not_cached[failed]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_currentness_is_rechecked_not_cached[tampered]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_currentness_is_rechecked_not_cached[unlinked]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_currentness_is_rechecked_not_cached[task_is_not_test]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_currentness_is_rechecked_not_cached[archived]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_currentness_is_rechecked_not_cached[requirement_changed]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_currentness_is_rechecked_not_cached[target_changed]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_currentness_is_rechecked_not_cached[receipt_revoked]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_currentness_is_rechecked_not_cached[edition_changed]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_gate_accepts_chain_valid_proof_recorded_before_done[native_schema]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_test_card_done_requires_current_cross_card_delivery_verification[native_schema]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_waiver_is_human_scoped_phase_specific_revocable_and_preserves_done[native_schema]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_rejects_cross_scope_stale_version_unknown_obligation_and_replay_conflict" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_core_use_case_denies_before_persistence_and_agents_cannot_waive" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_real_sqlite_race_has_one_audit_record_and_one_replay" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_database_rejects_audit_rewriting" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_old_signed_test_cannot_be_associated_with_newer_source_observation" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_rest_roundtrip_closed_schema_and_domain_errors[None]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_rest_roundtrip_closed_schema_and_domain_errors[native_schema]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_legacy_spec_proof_writer_rejects_invisible_bindings[None-implementation]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_legacy_spec_proof_writer_rejects_invisible_bindings[None-test]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_legacy_spec_proof_writer_rejects_invisible_bindings[native_schema-implementation]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_legacy_spec_proof_writer_rejects_invisible_bindings[native_schema-test]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_direct_legacy_writer_cannot_bypass_closed_transport[None-implementation]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_direct_legacy_writer_cannot_bypass_closed_transport[None-test]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_direct_legacy_writer_cannot_bypass_closed_transport[native_schema-implementation]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_direct_legacy_writer_cannot_bypass_closed_transport[native_schema-test]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_mcp_runs_same_store_closed_inputs_permissions_and_explicit_errors[None]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_mcp_runs_same_store_closed_inputs_permissions_and_explicit_errors[native_schema]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_spec_level_skip_overrides_the_spec_done_gate[native_schema]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_projection_lists_receipts_of_in_progress_cards" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_spec_gate_refuses_mismatched_edition_through_public_snapshot_port[False]" />
+    <testcase classname="tests.test_delivery_evidence_integration" name="test_spec_gate_refuses_mismatched_edition_through_public_snapshot_port[True]" />
+    <testcase classname="tests.test_delivery_execution_sets" name="test_inline_set_is_atomic_replayable_and_staleness_is_per_binding[composed0]" />
+    <testcase classname="tests.test_delivery_execution_sets" name="test_unadmitted_or_duplicate_resolved_member_rolls_back_whole_batch[foreign-composed0]" />
+    <testcase classname="tests.test_delivery_execution_sets" name="test_unadmitted_or_duplicate_resolved_member_rolls_back_whole_batch[duplicate_alias-composed0]" />
+    <testcase classname="tests.test_delivery_execution_sets" name="test_signed_test_checks_every_member_of_the_named_receipt_set[False]" />
+    <testcase classname="tests.test_delivery_execution_sets" name="test_signed_test_checks_every_member_of_the_named_receipt_set[True]" />
+    <testcase classname="tests.test_delivery_execution_sets" name="test_same_base_is_required_without_git_ancestry_inference" />
+    <testcase classname="tests.test_delivery_progress_currentness" name="test_progress_recomputes_exact_sets_candidates_and_pre_done_gate[targets-composed0]" />
+    <testcase classname="tests.test_delivery_progress_currentness" name="test_progress_recomputes_exact_sets_candidates_and_pre_done_gate[none-composed0]" />
+    <testcase classname="tests.test_delivery_progress_currentness" name="test_progress_recomputes_exact_sets_candidates_and_pre_done_gate[unknown-composed0]" />
+    <testcase classname="tests.test_delivery_progress_currentness" name="test_rebinding_old_observation_or_clean_note_cannot_restore_proof[composed0]" />
+    <testcase classname="tests.test_delivery_progress_currentness" name="test_dirty_checkpoint_hidden_by_summary_cap_still_blocks_and_revoke_is_authorized[composed0]" />
+    <testcase classname="tests.test_delivery_progress_currentness" name="test_dirty_then_inline_old_observation_rolls_back_origin_and_checkpoint">
+      <failure />
+    </testcase>
+    <testcase classname="tests.test_delivery_progress_currentness" name="test_progress_target_source_conflict_is_refused_before_persistence" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_real_report_satisfies_require_from_selected_claims_without_manual_block" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_current_impact_changes_without_rewriting_report_or_delivery_verdict[revision]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_current_impact_changes_without_rewriting_report_or_delivery_verdict[identity]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_current_impact_changes_without_rewriting_report_or_delivery_verdict[revocation]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_current_impact_changes_without_rewriting_report_or_delivery_verdict[conflict]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_reuse_refuses_ambiguous_or_stale_input_without_staging_report[old_observation]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_reuse_refuses_ambiguous_or_stale_input_without_staging_report[missing_identity]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_reuse_refuses_ambiguous_or_stale_input_without_staging_report[manual]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_reuse_refuses_ambiguous_or_stale_input_without_staging_report[unselected_material]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_reuse_refuses_ambiguous_or_stale_input_without_staging_report[revision_mismatch]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_reuse_refuses_ambiguous_or_stale_input_without_staging_report[empty_net]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_reuse_refuses_ambiguous_or_stale_input_without_staging_report[ambiguous_chain]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_same_known_base_observed_again_does_not_invalidate_report" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_completion_impact_policy_is_independent_of_advisory_delivery[off]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_completion_impact_policy_is_independent_of_advisory_delivery[advisory]" />
+    <testcase classname="tests.test_delivery_reused_impact" name="test_completion_impact_policy_is_independent_of_advisory_delivery[require]" />
+    <testcase classname="tests.test_evidence_recovery" name="test_current_report_transport_preserves_signed_evidence" />
+    <testcase classname="tests.test_evidence_recovery" name="test_roundtrip_preserves_acceptance_and_denial_without_issuing" />
+    <testcase classname="tests.test_evidence_recovery" name="test_retained_tampering_is_rejected[receipt]" />
+    <testcase classname="tests.test_evidence_recovery" name="test_retained_tampering_is_rejected[key]" />
+    <testcase classname="tests.test_evidence_recovery" name="test_retained_tampering_is_rejected[manifest]" />
+    <testcase classname="tests.test_evidence_recovery" name="test_retained_tampering_is_rejected[extra]" />
+    <testcase classname="tests.test_evidence_recovery" name="test_live_receipt_append_refuses_restore_and_capture_publication" />
+    <testcase classname="tests.test_evidence_recovery" name="test_live_change_after_copy_refuses_publication" />
+    <testcase classname="tests.test_evidence_recovery" name="test_absent_ledger_remains_absent_without_generating_key" />
+    <testcase classname="tests.test_evidence_recovery" name="test_missing_key_never_reissues_it" />
+    <testcase classname="tests.test_evidence_recovery" name="test_hardlinked_key_is_refused" />
+    <testcase classname="tests.test_evidence_recovery" name="test_nonempty_staging_refuses_capture_without_removing_owned_files[payload]" />
+    <testcase classname="tests.test_evidence_recovery" name="test_nonempty_staging_refuses_capture_without_removing_owned_files[nested_directory]" />
+    <testcase classname="tests.test_evidence_recovery" name="test_staging_write_invalidates_an_existing_capture_guard" />
+    <testcase classname="tests.test_evidence_recovery" name="test_staging_cannot_be_replaced_by_a_regular_file" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_recovery_runtime_composition_uses_live_registry_and_database_url" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_recovery_runtime_teardown_resets_before_off_loop_close" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_recovery_runtime_teardown_timeout_is_fail_closed" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_combined_lifespan_orders_recovery_before_graph_and_database_close" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_real_community_lifespan_publishes_then_resets_control_plane" />
+    <testcase classname="tests.test_global_discovery_recovery_lifespan" name="test_real_lifespan_skips_graph_and_database_when_recovery_drain_fails" />
+    <testcase classname="tests.test_learning_scope_history" name="test_history_is_complete_ordered_scoped_and_includes_staged_writes" />
+    <testcase classname="tests.test_learning_scope_history" name="test_history_selector_rejects_malformed_identity[board_id-]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_history_selector_rejects_malformed_identity[node_id-True]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_history_selector_rejects_malformed_identity[generation-True]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_history_selector_rejects_malformed_identity[generation--1]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_successor_and_target_claim_share_one_conditional_transaction[False]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_successor_and_target_claim_share_one_conditional_transaction[True]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_concurrent_scoped_replacements_have_one_cas_winner_without_arbitrary_chain" />
+    <testcase classname="tests.test_learning_scope_history" name="test_joint_scope_writer_rejects_either_changed_head_without_partial_successor[target]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_joint_scope_writer_rejects_either_changed_head_without_partial_successor[capture]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_later_literal_cannot_hide_a_historical_replacement_claim" />
+    <testcase classname="tests.test_learning_scope_history" name="test_corrupt_unselected_history_is_not_hidden_by_birth_selection" />
+    <testcase classname="tests.test_learning_scope_history" name="test_new_intent_respects_exact_replaced_bug_and_keeps_other_origins_eligible[True-reuse]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_new_intent_respects_exact_replaced_bug_and_keeps_other_origins_eligible[True-supersede]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_new_intent_respects_exact_replaced_bug_and_keeps_other_origins_eligible[False-reuse]" />
+    <testcase classname="tests.test_learning_scope_history" name="test_old_scope_claim_does_not_block_explicit_reassessment_of_current_bug" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[single-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[single-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[batch-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[batch-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[inline-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[inline-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[alias-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[alias-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[report-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_planner_cannot_gain_execution_authority_through_envelopes[report-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_executor_without_target_create_only_binds_existing_target[rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_executor_without_target_create_only_binds_existing_target[mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_tester_can_bind_signed_test_without_implementation_write[rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_tester_can_bind_signed_test_without_implementation_write[mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[actor_id-envelope-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[actor_id-envelope-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[actor_id-entry-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[actor_id-entry-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[verified-envelope-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[verified-envelope-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[verified-entry-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[verified-entry-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[current-envelope-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[current-envelope-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[current-entry-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[current-entry-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[gate_passed-envelope-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[gate_passed-envelope-mcp-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[gate_passed-entry-rest-native_schema]" />
+    <testcase classname="tests.test_native_delivery_authority" name="test_client_cannot_mint_identity_or_trusted_facts[gate_passed-entry-mcp-native_schema]" />
+    <testcase classname="tests.test_spec_b_knowledge_propagation_e2e" name="test_ts_9e54d02f_tri_state_v2_end_to_end" />
+    <testcase classname="tests.test_spec_b_knowledge_propagation_e2e" name="test_ts_1e0f5761_reference_snapshot_temporal_semantics" />
+    <testcase classname="tests.test_spec_b_knowledge_propagation_e2e" name="test_ts_f9c3c8e0_drop_survives_reconcilers_and_source_delete" />
+    <testcase classname="tests.test_spec_b_knowledge_propagation_e2e" name="test_traceability_reports_native_card_knowledge_selection[reference]" />
+    <testcase classname="tests.test_spec_b_knowledge_propagation_e2e" name="test_traceability_reports_native_card_knowledge_selection[snapshot]" />
+    <testcase classname="tests.test_spec_b_knowledge_propagation_e2e" name="test_traceability_reports_native_card_knowledge_selection[drop]" />
+    <testcase classname="tests.test_spec_b_knowledge_propagation_e2e" name="test_traceability_refuses_unavailable_knowledge_without_physical_fallback[True]" />
+    <testcase classname="tests.test_spec_b_knowledge_propagation_e2e" name="test_traceability_refuses_unavailable_knowledge_without_physical_fallback[False]" />
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_business_rule_first_native_fr">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_business_rule_text_reference_rejected">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_business_rule_fr_id_structured_fr">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_business_rule_index_out_of_range">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_api_contract_native_fr">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_api_contract_tr_id_structured_requirement">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_update_api_contract_tr_id_structured_requirement">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_decision_linked_requirements_schema_accepts_native_list" />
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_decision_native_list_persists_and_pipe_is_rejected">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_decision_linked_requirements_rejects_ambiguous_comma_input">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_decision_tr_id_structured_requirement">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_update_decision_tr_id_structured_requirement">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_integration_requirement_tr_id_structured_requirement">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_observability_requirement_native_tr">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_add_business_rule_structured_fr" name="test_add_integration_requirement_unknown_requirement_fails_closed">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_canonical_json_is_sorted_nfc_and_deterministic" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_canonical_parser_rejects_ambiguous_json[duplicate-key]" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_canonical_parser_rejects_ambiguous_json[nan]" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_canonical_parser_rejects_ambiguous_json[infinity]" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_relative_path_validation_is_pure_and_fail_closed" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_path_and_symbol_limits_reject_without_truncation" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_typed_error_has_required_transport_envelope" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_workspace_claim_rejects_dirty_committed_state" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_request_is_single_use_bounded_and_status_coherent" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_request_and_evidence_records_are_immutable" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_receipt_validates_outcome_omissions_and_server_digest" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_receipt_workspace_revision_and_observed_time_are_single_source" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_atomic_commit_bundle_enforces_request_receipt_head_lineage" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_receipt_currentness_is_pure_ledger_classification" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_evidence_accepts_bounded_multiline_excerpt_and_dirty_label" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_evidence_selector_and_excerpt_hash_are_coherent" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_disposition_clearance_state_is_coherent" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_target_selector_requires_semantic_identity" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_resolution_enforces_closed_state_shapes_and_candidate_cap" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_overlap_classification_uses_only_attested_coordinates" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_execution_replacement_requires_another_target" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_overlap_acknowledgement_canonicalizes_pair_with_resolutions" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_waiver_clear_is_monotonic_and_auditable" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_summary_and_gate_contexts_cannot_carry_excerpts" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_projection_query_requires_full_for_gate_scope" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_submission_models_forbid_server_owned_fields" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_evidence_submission_forbids_attestation_and_actor_fields" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_evidence_envelope_limit_rejects_whole_submission" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_resolution_submission_has_no_server_lineage_fields" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_request_view_never_projects_challenge_hash" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_evidence_view_enforces_profile_excerpt_policy" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_start_input_is_closed_and_version_fenced" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_ports_are_runtime_checkable_and_transaction_bound" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_missing_adapters_fail_closed_with_typed_errors" />
+    <testcase classname="upstream.core.tests.test_code_traceability_contracts" name="test_public_contracts_do_not_import_repository_access_mechanisms" />
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_ts_290926c7_read_model_never_writes">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_ts_c66892f6_debt_terminal_dlq">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_ts_95b27c55_skip_valid_vs_expired">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_ts_ee91c90f_card_bug_aliases_one_precedence">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_ts_d3ae61b3_all_tiers_and_task_advisory">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_signal_filter_and_pagination">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_invalid_signal_filter_raises_400">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_source_failure_raises_503">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_route_is_registered" />
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_rest_happy_path">
+      <error />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_rest_invalid_filter_400">
+      <error />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_action_center_s3_1" name="test_rest_source_unavailable_503">
+      <error />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_spec_done_blocks_on_direct_spec_cognitive_item">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_spec_done_blocks_on_active_decision_child_cognitive_item">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_submit_task_validation_records_cognitive_rejection">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_move_card_done_blocks_task_and_test_before_status_mutation[normal-task]">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_move_card_done_blocks_task_and_test_before_status_mutation[test-test]">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_bug_without_regression_cannot_reach_cognitive_closeout">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_board_skip_allows_done_but_keeps_pending_item_visible_and_status_done">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_board_policy_defaults_to_advisory" />
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_blocking_active_needs_both_flag_and_policy" />
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_done_preserves_validation_with_only_projection_debt">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_done_does_not_require_technical_dlq_maintenance">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_advisory_default_board_does_not_block_on_open_debt">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_blocking_policy_no_debt_passes">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_blocking_active_fails_closed_when_readiness_service_errors">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_advisory_default_does_not_instantiate_readiness_service">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_closeout_service_wiring" name="test_blocking_active_fails_closed_when_source_ref_resolution_errors">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_ts_9862838e_list_all_signals">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_ts_e1b66ffa_skip_blocked_by_dlq_409_no_write">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_skip_blocked_by_open_debt_409">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_ts_87b584b4_reason_code_registry_closed">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_revisit_required_needs_future_revisit_at">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_record_then_clear_reopen_central">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_clear_non_skipped_409">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_evaluate_tool_mirrors_service">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_would_block_done_enforcement">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_ts_ee91c90f_mcp_aliases_one_precedence">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_ts_d3ae61b3_mcp_all_tiers_task_advisory">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_ts_d5d8b99e_bug_twin_in_catalog">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_cognitive_mcp_tools_s3_2" name="test_list_invalid_filter_400_via_mcp">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test1_mcp_skip_fails_closed" name="test_ts_c9d10fb7_ambiguity_skip_mcp_fails_closed_no_state_change">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test1_mcp_skip_fails_closed" name="test_ts_4eee7e88_record_cognitive_skip_mcp_fails_closed_ledger_unchanged">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test1_mcp_skip_fails_closed" name="test_ts_4eee7e88_clear_cognitive_skip_mcp_fails_closed_ledger_unchanged">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test1_mcp_skip_fails_closed" name="test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged[skip]">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test1_mcp_skip_fails_closed" name="test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged[no_action]">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test1_mcp_skip_fails_closed" name="test_evaluate_bug_evaluate_and_create_learning_not_refused">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test2_context_skip_overrides_readonly" name="test_ts_62759ca4_ideation_context_exposes_ambiguity_skip_override">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test2_context_skip_overrides_readonly" name="test_ts_62759ca4_spec_context_exposes_cognitive_skip_override">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test2_context_skip_overrides_readonly" name="test_ts_62759ca4_contexts_skip_overrides_empty_when_none">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test2_context_skip_overrides_readonly" name="test_ts_af750802_override_is_read_only_and_agent_skip_refused">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test3_human_controls_and_blocker_visibility" name="test_ts_9455d0bf_human_ambiguity_apply_and_remove_audited">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test3_human_controls_and_blocker_visibility" name="test_ts_9455d0bf_human_cognitive_apply_and_remove_audited">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test3_human_controls_and_blocker_visibility" name="test_ts_85e18262_open_debt_visible_and_blocking_with_active_skip">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test3_human_controls_and_blocker_visibility" name="test_ts_85e18262_dlq_visible_and_blocking_with_active_skip">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_r5_test3_human_controls_and_blocker_visibility" name="test_ts_85e18262_human_skip_cannot_mark_debt_resolved">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_ts1_spec_done_rolls_back_at_each_uow_phase[after_unlink]">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_ts1_spec_done_rolls_back_at_each_uow_phase[after_discard]">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_ts1_spec_done_rolls_back_at_each_uow_phase[after_tombstone]">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_ts1_spec_done_rolls_back_at_each_uow_phase[after_intent]">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_ts1_spec_done_rolls_back_at_each_uow_phase[before_commit]">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_ts45_targeted_intent_crash_retry_is_order_independent">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_spec_delete_mints_only_spec_takedown_without_sprint_lookup">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_ts7_three_delete_uows_converge_independent_intents">
+      <failure />
+    </testcase>
+    <testcase classname="upstream.core.tests.test_spec_takedown_ts1_ts8" name="test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest">
+      <failure />
+    </testcase>
+  </testsuite>
+</testsuites>

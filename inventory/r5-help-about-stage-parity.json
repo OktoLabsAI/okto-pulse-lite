@@ -1,0 +1,684 @@
+{
+  "acceptance": {
+    "A06": "PASS",
+    "A22": "PASS",
+    "A59": "CHECKPOINT",
+    "A60": "CHECKPOINT",
+    "A62": "PARTIAL"
+  },
+  "tag": "v0.4.3",
+  "baseline": {
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+  },
+  "original_stores_used": false,
+  "installed_candidate": {
+    "source_commit": "7a6c4ad83d243927afbad1c1601422cec2cfe488",
+    "wheel_sha256": "50c1b167dce46ee20dab5a9d0084021bec0cfcfddd5b2c57afedb1ec36c53c78",
+    "frontend_tree_sha256": "feeba49b3a70a7bf9f229ccd564a1186375e0523f11b0a762b29c1a68dfeccd1",
+    "verified_frontend_files": 80
+  },
+  "browser": {
+    "spec": "frontend/tests/visual/r5-preservation.spec.ts",
+    "runner": "scripts/run_lite_visual_pair.py",
+    "cases_passed_per_runtime": 20,
+    "playwright_log_sha256": {
+      "baseline": "3e4d6f14e6e3bc2f733a69b9539043a584146ea1a502e9d05aaf06f23eb48577",
+      "lite": "bb8ddb4dc7e85f2886912de433650721ecfe1c5f5998181acc160cd36270de81"
+    },
+    "viewports": {
+      "desktop": [
+        1440,
+        1000
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "subsequent_repeat": {
+      "baseline_failures": [
+        "Mobile Specs tab remained partly clipped after direct keyboard activation before scrolling."
+      ],
+      "candidate_failures": [
+        "Same mobile tab clipping before scrolling.",
+        "The desktop KG empty-state assertion expired while the loading indicator remained visible. The server also recorded activation HTTP 503."
+      ],
+      "resolution": "Repeat the stage captures after scrolling the existing tab strip into view. Qualify graph startup separately in inventory/r5-kg-cold-visual-verification.json. Broader layout coverage remains open."
+    }
+  },
+  "stage_tabs": {
+    "ordered_names": [
+      "Stories",
+      "Ideations",
+      "Refinements",
+      "Specs",
+      "Tasks"
+    ],
+    "shared_git_blobs": {
+      "frontend/src/App.tsx": "3f573fe8a98f21ef2207207549821edb940a2b97",
+      "frontend/src/components/board/BoardStageContent.tsx": "ad8178544b13a3674ccfcff9cbc18082d41686a2",
+      "frontend/src/components/stories/StoriesPanel.tsx": "150b982b7f96bd3120757453049320897e95dc16",
+      "frontend/src/components/ideations/IdeationsPanel.tsx": "30aecbe4b10cd0192d19740d7fb0598c9dba97e8",
+      "frontend/src/components/refinements/RefinementsPanel.tsx": "726faab6c41f4646b246b7881cda3b5b945b905d",
+      "frontend/src/components/specs/SpecsPanel.tsx": "644194f848a0f00acf6b35ba1fd9d2a684d44d03",
+      "frontend/src/components/kanban/KanbanBoard.tsx": "3b679d7055b0012d65c86d23dc388464fbcf2b29"
+    },
+    "focused_browser_cases_per_runtime": 2,
+    "focused_playwright_log_sha256": {
+      "baseline": "caf598691929fba24a3da7b1ba82fd0bb55f2c8e03208f8dd010f3b7800fdaaa",
+      "lite": "6b3569c69b692a2626a5ea3b5d837a9898f9b611645600a9f57ee72ab5074662"
+    },
+    "observed_pixel_differences": {
+      "mobile_ideations_refinements_specs_tasks": {
+        "bounds_xyxy": [14, 69, 390, 163],
+        "visible_cause": "All changed pixels fall within the transient Graph information is being updated notice and its shadow on the Lite capture."
+      },
+      "desktop_tasks": {
+        "bounds_xyxy": [275, 152, 276, 153],
+        "pixels": 1
+      }
+    },
+    "interactions": [
+      "Select each stage",
+      "Verify aria-pressed and that the active tab is in view",
+      "Wait for panel loading to finish",
+      "Collapse the sidebar and scroll the tab strip before keyboard activation on mobile"
+    ],
+    "populated_workflow_evidence": [
+      "inventory/r5-kanban-preservation-verification.json",
+      "inventory/r5-a08-crud-verification.json",
+      "inventory/r5-cross-reference-verification.json"
+    ]
+  },
+  "help": {
+    "topics_opened_per_viewport": 24,
+    "guided_tour_controls": [
+      "Restart all",
+      "Undo Skip all",
+      "Tour list"
+    ],
+    "unchanged_markdown_topics": [
+      "Ideations",
+      "Refinements",
+      "Code Traceability",
+      "Spec validation",
+      "Spec coverage",
+      "Task progress",
+      "Delivery status",
+      "Task requirements",
+      "Questions and recommendations",
+      "Tasks (Kanban)",
+      "Guidelines",
+      "Knowledge Graph",
+      "Board Settings",
+      "Requirement lint"
+    ],
+    "changed_markdown_topics": {
+      "Quickstart": {
+        "authority": "M12/M13 Startup, connection and public Lite operation names",
+        "baseline_rendered_sha256": "57037086563835d312adc04caa56b2ee151b7f84563784da37bc9e39ad1be66c",
+        "candidate_rendered_sha256": "8889a7c1e417a00adade9c1bc8c72aebba43b6fde73089e4dac566de340b2d59"
+      },
+      "Agents & MCP": {
+        "authority": "M02/M13/M14 Public catalogue, guides and local board-scoped credentials",
+        "baseline_rendered_sha256": "06d68607fb2f630ed2537c6871cfd7f7b01d8e484714719996d29588e34dc64a",
+        "candidate_rendered_sha256": "8ed77eaabbd3bbb73763ec65f727a23eca8d2b0f73faeefbf8db7328e482da0d"
+      },
+      "Specs": {
+        "authority": "M03/M04/M08/M13 Optional review and board-scoped planning validation",
+        "baseline_rendered_sha256": "16a27718252f733a640e34da8ee2e4f54e7df0fe3ed365b56c19166406a67224",
+        "candidate_rendered_sha256": "927cd4061c43b9304c3980c87e5237571b4ea54c8f8704d5bdb0c1754d21760f"
+      },
+      "Bug tracking": {
+        "authority": "M07/M08/M13/R06 Corrective Bug workflow and retained cross-Spec regression coverage",
+        "baseline_rendered_sha256": "836f10f39b352b55da8911ce75eadf0865743498485ce97f7088eb62963031a7",
+        "candidate_rendered_sha256": "60fc6893393c9482825f16147135daeb1427c9633c2688e248b7a1921ac7b19a"
+      },
+      "Analytics": {
+        "authority": "M05/M10/M13 Recorded implementation and validation results",
+        "baseline_rendered_sha256": "2de6dae2f73d1e9f4a8eca7b9c51ea0220cefaaad6da4a13a12cc41d1d2460e9",
+        "candidate_rendered_sha256": "bfd97e58a4d08977610c802a7a83c8a875e3e75b1f84f53a8f661df6c15d235e"
+      },
+      "Policy Governance": {
+        "authority": "M13/M14/R04/A1-13 Read-only historical guideline metrics and board authorization",
+        "baseline_rendered_sha256": "236581164a1edce15661b8490eaaab0c470b5f361b62604910c7c3852cb47a80",
+        "candidate_rendered_sha256": "355d963b6dab83a0434c64ec05fdc2bb3716f98db3a4df81e245aecef195f719"
+      },
+      "Semantic guideline metrics": {
+        "authority": "M13/A1-13 Preserved definitions, history and current read-only controls",
+        "baseline_rendered_sha256": "7b70516dc4f673ee9ec82072e2573f63db580474c3c9966047737763ec106590",
+        "candidate_rendered_sha256": "08e48979e129df2ead372f321dcffbaf946a342673e02abcdb576e57b6588166"
+      },
+      "Governance & rules": {
+        "authority": "M03/M04/M08/M13/R06 Optional review, author assessment and Board validation",
+        "baseline_rendered_sha256": "fdb02c8463d42b6d8f916c15a830a1876af289a00b305fc571d915b28badc468",
+        "candidate_rendered_sha256": "daca61dbec2ae0b9d1e31768f4236f5476f513284a9d4a99c429472734cd22d1"
+      },
+      "Curated Spec Checklist": {
+        "authority": "M08/M13/M14 Local application of the retained checklist policy",
+        "baseline_rendered_sha256": "9af4b730bf2abc607f4218ccad016711800fceaed4972e407810f726dffde437",
+        "candidate_rendered_sha256": "66e93415bb3d12af4daa1621db40e9afc32852823b23b1db232c72e5f10480a4"
+      }
+    },
+    "keyboard_close": "Escape",
+    "contextual_help": "Focused Header and Help tests verify deep links and preserve unsaved Board settings after closing Help."
+  },
+  "about": {
+    "keyboard_close": "Escape",
+    "original_title": "Okto Pulse",
+    "lite_edition_line": "Pulse Lite · Local edition · v0.4.3",
+    "verified_notices": [
+      "Okto Grafx attribution",
+      "Elastic License 2.0",
+      "Trademark Policy",
+      "Contributor License Agreement",
+      "Upstream repository link"
+    ],
+    "shared_git_blobs": {
+      "LICENSE": "c4345ebc85f47548dcde23a216e24262e74becbe",
+      "TRADEMARKS.md": "50347e8ae470e83a1f70219efc1d22545f908b7f",
+      "CLA.md": "ccb9af36c7b7014e51917764324da3a23d4b0de1"
+    }
+  },
+  "focused_frontend": {
+    "passed": 99,
+    "junit_sha256": "8d0336ecd8ce19d4f62f2920d8c0d498fdf992699c9803005dd4b56a9b5e5c93"
+  },
+  "captures": {
+    "base": "output/playwright/r5-help-about-stage-parity",
+    "sha256": {
+      "baseline": {
+        "desktop-about.png": "2c276d0153041d9a356a628f2d977dc04b64971b79097ddd8b56ca0c0f46fd21",
+        "desktop-agents-board-access.png": "49da2fd03db772342e8312e8d8e99a5c28de20d88766728fa578e5c551e49af0",
+        "desktop-agents-key-setup.png": "0390d0e104fee5fc134003d4e02fc92cf6557f35fd4ce2d50d48020bd0eccdeb",
+        "desktop-analytics.png": "f6f53cbc250dca82663d1eb30e6a9719ffc68b7d8f045dae397c3fb9ea38e5cc",
+        "desktop-board-settings.png": "f2def11018d8356a216b4ffd098816fd7b3620d66f0c636360b10668ab573022",
+        "desktop-dark-board.png": "ef30d4b3e146308c3525fd06810faee98edc2e4d145a15f6d8ec535836035ac2",
+        "desktop-dark-header-menu.png": "2c5875953fe1c23d6e57398684b96dc62ce19a4a6760bebefc27f6c370218bc4",
+        "desktop-design-system.png": "699781cb80a458bb25e0828470a1011400fa6655bcd7dffa8ef182ddf43156de",
+        "desktop-guidelines.png": "31e6ce4f9526312eebbabe88d362ecf5b81b80c1f369ce23bc6c341be3931baf",
+        "desktop-header-menu.png": "92aa8d510dbab7f10407320e245f989511ff78d4cf1f56865076c911fc9ed6d9",
+        "desktop-help-bug.png": "69a4f13c75ba140688400a034b4f1a4d39292e1800761a9899f3f00135ed77a6",
+        "desktop-help-governance.png": "bec0d02c75b003e8d9fd6ce28f5b8366bd1d1b96aee3ab8aa0145bf773eb2c00",
+        "desktop-help.png": "db2f75e7eef325fde277491a4c0f8692eb70f95a4ece6c93c6bff22b00dcb4ab",
+        "desktop-ideations.png": "742709a5eacd19c7a43490d5cd291706b4b506aa827d9d908b0433a6e202e6c3",
+        "desktop-knowledge-graph.png": "2bd662f4117dd58b99d6a1845a3e16bb83bebe87f3291199573caba71c0e462e",
+        "desktop-refinements.png": "8b64ae636d8c8f9f313b274fa10fb56b7bd90386f1bfd8f7aee7ad814b3a25c1",
+        "desktop-reviewer-policy.png": "86991ae7c0b9df3f6a93188b09d8b542c1153b02ba062a1757e5088f9054bc19",
+        "desktop-specs.png": "958d6af43ee4894c03c6829e35f15d68f5d48fd64fb2bc4dfa0b41a931f6fa9e",
+        "desktop-stories.png": "c6865ca4297d4a71d19ecfb7bebc78eec3329c87ba9cb1006047f8b0ab8470e4",
+        "desktop-tasks.png": "aa151ab9f3e5f9f32ebc968b2ea213fd33de57fa0fcb8def62d218566146e5e8",
+        "mobile-about.png": "4fb6497c4a852e4b295976ddd05df16f8944f3d91710a9d63ffa081216b6f8cf",
+        "mobile-agents-board-access.png": "59e8b2b097f6c9094d36db7ea9d5b9fdf1cbc27e4df569be90faa340c277a0ee",
+        "mobile-agents-key-setup.png": "27f0ef33ee830f99201d6e1cdd55bbe6911b95c810a6da846dacb63eb06a0ee8",
+        "mobile-analytics.png": "23c051eb996cc0dfd48c9475b17a6178e6befda8c8886d7027d896634575936a",
+        "mobile-board-settings.png": "267732198e667af851d50ee2f3196083f7d8f0e3265f62d51ab7abff8cdb8401",
+        "mobile-dark-board.png": "f1f4f6af7da573913c1d201378c3895cdc108c54b1e7733ba6d417dcac17650a",
+        "mobile-dark-header-menu.png": "7728bf051f08528e5806a71fe15f39752e326146712956979e30845098a75f89",
+        "mobile-design-system.png": "8ac970b5b4f08c2a686522a761e60cbfc7e3ae18455a92b0d007bb41f69854bc",
+        "mobile-guidelines.png": "3a9e6bfe52b1b1446000872b87056dd627f7dc680f28a1424447879950d34bb6",
+        "mobile-header-menu.png": "f046810a5c08608efc8da892c5c696af4ee0cff31a15f130862d82e77bf7f783",
+        "mobile-help-bug.png": "c115617e794719cb2633002cafedd4fa7dc50d443827178c60d508c603a99f16",
+        "mobile-help-governance.png": "c743570a8b711faceaef7632a8657456969b3f8e02a743b2d822fbdb7e114c5f",
+        "mobile-help.png": "832a1109e5166c75909c1e290e077834d63c4a7ab43d0675827df5717b2ab9ce",
+        "mobile-ideations.png": "9cd513d96cc6196918ff677f71164f8b1a22f81af31d960d8df03458cb7156bd",
+        "mobile-knowledge-graph.png": "7287064d1c0e3d15fdce3a4df8d98e2dd4a4402095c8d572bd3cf1d653da20ec",
+        "mobile-refinements.png": "6782d582996efb71a7723008d482c41631970bccfc61a2b0acfcad351d3eeadb",
+        "mobile-reviewer-policy.png": "a8cb80d057a20875a48b00ba549c018162052d7bc5bbeeb37a92264ee1bcd420",
+        "mobile-specs.png": "eeb85b532f8ff122a19cbd2f2f2b83c05bd083e25dcd1222c08c1a00e4deea86",
+        "mobile-stories.png": "3f6a2a3b2d58e22e591f90d3d1ef30dd1704f44e462ecf11f753e45ff8f9300e",
+        "mobile-tasks.png": "05ebed9bb75d73ddad47d5a229d5bfdd86262797531dea4e41516c7580b49dab"
+      },
+      "lite": {
+        "desktop-about.png": "95d3563f8ef38e0123a003c4069a22dec846d6628741ef0b79abdf098349eb2c",
+        "desktop-agents-board-access.png": "87a1fc4fc56dcee70411649a1c8ee341b2cff365b2f0e8ae0541fee7e91059f1",
+        "desktop-agents-key-setup.png": "5a1eb3312740241b7093f3eb50c83070b1c44957b8c5ab573cc9edbc8ad73dd9",
+        "desktop-analytics.png": "f6f53cbc250dca82663d1eb30e6a9719ffc68b7d8f045dae397c3fb9ea38e5cc",
+        "desktop-board-settings.png": "f2def11018d8356a216b4ffd098816fd7b3620d66f0c636360b10668ab573022",
+        "desktop-dark-board.png": "315211a8c4b76d2600683e9401ea3e17aa30048617643dda230e8a77f18b00c3",
+        "desktop-dark-header-menu.png": "13c4056a785e041ec53d2b52bb02db678b97b0ee75887d0f7c1c1a4d7f318fc4",
+        "desktop-design-system.png": "699781cb80a458bb25e0828470a1011400fa6655bcd7dffa8ef182ddf43156de",
+        "desktop-guidelines.png": "31e6ce4f9526312eebbabe88d362ecf5b81b80c1f369ce23bc6c341be3931baf",
+        "desktop-header-menu.png": "93679d6acbb7f95489454bbae8954228a58e04d4ebbb2b24ee0522c82d0c454a",
+        "desktop-help-bug.png": "59d45fcd88b23e917e10120893645076f652db33304ff56715cd36fa93a17a97",
+        "desktop-help-governance.png": "8486848e3e5ba81d6136c932713d2e71e119db760588e54c82358faa372c90f4",
+        "desktop-help.png": "a557ebb0676552d8f6bc787da79c49e40c1f7e46a2a286831467d22209682ea3",
+        "desktop-ideations.png": "742709a5eacd19c7a43490d5cd291706b4b506aa827d9d908b0433a6e202e6c3",
+        "desktop-knowledge-graph.png": "375c642bade239231964866d61120fb2fe7212ebb60e678a510f990e73fc9586",
+        "desktop-refinements.png": "8b64ae636d8c8f9f313b274fa10fb56b7bd90386f1bfd8f7aee7ad814b3a25c1",
+        "desktop-reviewer-policy.png": "f43203037e35aaf219f5fd42b04e598a8a3dfdae193009c23abd3415fcc06503",
+        "desktop-specs.png": "958d6af43ee4894c03c6829e35f15d68f5d48fd64fb2bc4dfa0b41a931f6fa9e",
+        "desktop-stories.png": "c6865ca4297d4a71d19ecfb7bebc78eec3329c87ba9cb1006047f8b0ab8470e4",
+        "desktop-tasks.png": "63eb331f5f7adc72b84b09989c2d634dfdeb3b8caa5e4f777cd03b83c019fa61",
+        "mobile-about.png": "fa1f89bf61d1c418fab9f970a90015f82b4588531d2d08e23304d753373747d9",
+        "mobile-agents-board-access.png": "7a8979e6af156d480508eee4b4525613e35c2d1d5b084a17c8bade9a36784aa2",
+        "mobile-agents-key-setup.png": "81d64aab7e3a4053021a71a38a14b152b9305c4417541505eb397481a4e29de0",
+        "mobile-analytics.png": "23c051eb996cc0dfd48c9475b17a6178e6befda8c8886d7027d896634575936a",
+        "mobile-board-settings.png": "267732198e667af851d50ee2f3196083f7d8f0e3265f62d51ab7abff8cdb8401",
+        "mobile-dark-board.png": "ce6ab2fe5a4aea43b57ddc9e988d89613809092f0f5e6bb178ec4265ac241592",
+        "mobile-dark-header-menu.png": "ca5bdb11e489eec793e542a7d21d6a471ccb1354059d5c3d839ad8909fe26865",
+        "mobile-design-system.png": "8ac970b5b4f08c2a686522a761e60cbfc7e3ae18455a92b0d007bb41f69854bc",
+        "mobile-guidelines.png": "3a9e6bfe52b1b1446000872b87056dd627f7dc680f28a1424447879950d34bb6",
+        "mobile-header-menu.png": "6e5885752cac30099aca0c0d629f6eb5f0bb0b554dc1b3ef6016cc848dc41663",
+        "mobile-help-bug.png": "c115617e794719cb2633002cafedd4fa7dc50d443827178c60d508c603a99f16",
+        "mobile-help-governance.png": "e2e3d0317d6e8edda0b0d4cb9c1b191a759c8e5f998827a470fa28b077e7f3b3",
+        "mobile-help.png": "906ab47e6aafb3d526219ab4156f7b682de61c0428359117ab7d6baee8ea6368",
+        "mobile-ideations.png": "662842c03ee6d076afcfda0d9fb223660565a217b616213507dec4ab266f34cf",
+        "mobile-knowledge-graph.png": "b3187ebe709a2054791c7d12f5c7dcb0ece742070db006dd2dbb2da20163c2c8",
+        "mobile-refinements.png": "9abb914767623ee82a6e1e527efa18c5ca20aef4321ea3ba4bceb1f766a43e34",
+        "mobile-reviewer-policy.png": "7488bb64c5905e08301e56fa6179d332ef81dd814e8a8228745abbe3be3c2e39",
+        "mobile-specs.png": "e166ff1e8dded9d2dab35a6d09ad035a4725d598133b561f226a233810107b7d",
+        "mobile-stories.png": "3f6a2a3b2d58e22e591f90d3d1ef30dd1704f44e462ecf11f753e45ff8f9300e",
+        "mobile-tasks.png": "36ea0475cce324f362641e0fac77b6901a94df283fddc9931f89ad56fec332dc"
+      }
+    },
+    "mask": "The Agent board access capture masks the generated Board ID.",
+    "identical_pairs": 14,
+    "pairs": [
+      {
+        "image": "desktop-about.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 1211,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0008409722222222222
+      },
+      {
+        "image": "desktop-agents-board-access.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 33648,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.023366666666666668
+      },
+      {
+        "image": "desktop-agents-key-setup.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 109268,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.07588055555555556
+      },
+      {
+        "image": "desktop-analytics.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-board-settings.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-dark-board.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 2212,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0015361111111111111
+      },
+      {
+        "image": "desktop-dark-header-menu.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 20295,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.01409375
+      },
+      {
+        "image": "desktop-design-system.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-guidelines.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-header-menu.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 20743,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.014404861111111111
+      },
+      {
+        "image": "desktop-help-bug.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 15712,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.010911111111111111
+      },
+      {
+        "image": "desktop-help-governance.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 2153,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.001495138888888889
+      },
+      {
+        "image": "desktop-help.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 146656,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.10184444444444445
+      },
+      {
+        "image": "desktop-ideations.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-knowledge-graph.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 77165,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.053586805555555554
+      },
+      {
+        "image": "desktop-refinements.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-reviewer-policy.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 184597,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.12819236111111112
+      },
+      {
+        "image": "desktop-specs.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-stories.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-tasks.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 1,
+        "pixels_total": 1440000,
+        "fraction_changed": 6.944444444444445e-07
+      },
+      {
+        "image": "mobile-about.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 1211,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0036790618544173047
+      },
+      {
+        "image": "mobile-agents-board-access.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 2875,
+        "pixels_total": 329160,
+        "fraction_changed": 0.008734354113501033
+      },
+      {
+        "image": "mobile-agents-key-setup.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 52368,
+        "pixels_total": 329160,
+        "fraction_changed": 0.15909588042289463
+      },
+      {
+        "image": "mobile-analytics.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "mobile-board-settings.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "mobile-dark-board.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 2212,
+        "pixels_total": 329160,
+        "fraction_changed": 0.00672013610402236
+      },
+      {
+        "image": "mobile-dark-header-menu.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 20318,
+        "pixels_total": 329160,
+        "fraction_changed": 0.06172681978369182
+      },
+      {
+        "image": "mobile-design-system.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "mobile-guidelines.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "mobile-header-menu.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 20754,
+        "pixels_total": 329160,
+        "fraction_changed": 0.06305140357273059
+      },
+      {
+        "image": "mobile-help-bug.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "mobile-help-governance.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 30507,
+        "pixels_total": 329160,
+        "fraction_changed": 0.09268137076193948
+      },
+      {
+        "image": "mobile-help.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 60129,
+        "pixels_total": 329160,
+        "fraction_changed": 0.18267407947502734
+      },
+      {
+        "image": "mobile-ideations.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 32421,
+        "pixels_total": 329160,
+        "fraction_changed": 0.09849617207437113
+      },
+      {
+        "image": "mobile-knowledge-graph.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 45314,
+        "pixels_total": 329160,
+        "fraction_changed": 0.13766557297362986
+      },
+      {
+        "image": "mobile-refinements.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 31868,
+        "pixels_total": 329160,
+        "fraction_changed": 0.09681613804836553
+      },
+      {
+        "image": "mobile-reviewer-policy.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 72388,
+        "pixels_total": 329160,
+        "fraction_changed": 0.21991736541499574
+      },
+      {
+        "image": "mobile-specs.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 32692,
+        "pixels_total": 329160,
+        "fraction_changed": 0.09931947988820027
+      },
+      {
+        "image": "mobile-stories.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "mobile-tasks.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 30082,
+        "pixels_total": 329160,
+        "fraction_changed": 0.09139020537124802
+      }
+    ],
+    "unpaired_baseline": [],
+    "scope": "Raw screenshot differences, including data, transient notices and rendering variation."
+  },
+  "scope": "Five primary board tabs, Help and About, plus the named paired settings and dashboard captures. The broader visual and accessibility audits are still open."
+}

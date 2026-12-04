@@ -1,0 +1,12 @@
+{
+  "review": "recovery",
+  "group": "core",
+  "selectors": [
+    "upstream/core/tests/test_consolidation_post_commit_transaction_recovery.py",
+    "upstream/core/tests/test_kg_attestation_boost_scoring.py",
+    "upstream/core/tests/test_kg_backpressure.py",
+    "upstream/core/tests/test_kg_connectivity_guard.py",
+    "upstream/core/tests/test_kg_rebuild_service.py",
+    "upstream/core/tests/test_kg_transaction.py"
+  ]
+}

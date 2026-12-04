@@ -1,0 +1,71 @@
+{
+  "edition": "tagged",
+  "original_stores_used": false,
+  "integrity": "ok",
+  "before": {
+    "guideline_retirement_impacts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guideline_retirements": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "semantic_guideline_skips": {
+      "rows": 3,
+      "sha256": "7577213b6c6c901fd7c40db913537bfa9f5ebf05d84891aefa288b33612758a3"
+    },
+    "semantic_guideline_waiver_events": {
+      "rows": 1,
+      "sha256": "2e47159487df283f018b29cc620aedfe38e46652eccd9dc1ffca2255a53577f5"
+    },
+    "semantic_guideline_waivers": {
+      "rows": 1,
+      "sha256": "87342d74d050598fa55f6c6d3965d2f10149779b70325e41e2448317dd6e5d24"
+    }
+  },
+  "after": {
+    "guideline_retirement_impacts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guideline_retirements": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "semantic_guideline_skips": {
+      "rows": 3,
+      "sha256": "7577213b6c6c901fd7c40db913537bfa9f5ebf05d84891aefa288b33612758a3"
+    },
+    "semantic_guideline_waiver_events": {
+      "rows": 1,
+      "sha256": "2e47159487df283f018b29cc620aedfe38e46652eccd9dc1ffca2255a53577f5"
+    },
+    "semantic_guideline_waivers": {
+      "rows": 1,
+      "sha256": "87342d74d050598fa55f6c6d3965d2f10149779b70325e41e2448317dd6e5d24"
+    }
+  },
+  "reopened": {
+    "guideline_retirement_impacts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guideline_retirements": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "semantic_guideline_skips": {
+      "rows": 3,
+      "sha256": "7577213b6c6c901fd7c40db913537bfa9f5ebf05d84891aefa288b33612758a3"
+    },
+    "semantic_guideline_waiver_events": {
+      "rows": 1,
+      "sha256": "2e47159487df283f018b29cc620aedfe38e46652eccd9dc1ffca2255a53577f5"
+    },
+    "semantic_guideline_waivers": {
+      "rows": 1,
+      "sha256": "87342d74d050598fa55f6c6d3965d2f10149779b70325e41e2448317dd6e5d24"
+    }
+  }
+}

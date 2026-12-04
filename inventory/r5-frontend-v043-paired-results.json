@@ -1,0 +1,5682 @@
+{
+  "authority": [
+    "K01",
+    "A03",
+    "A68",
+    "A92"
+  ],
+  "runner": {
+    "node": "24.15.0",
+    "vitest": "4.1.4",
+    "workers_per_run": 2,
+    "test_timeout_ms": 15000,
+    "same_package_lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a"
+  },
+  "baseline": {
+    "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "git_frontend_tree": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+    "exit_code": 0,
+    "files": 305,
+    "tests": 3105,
+    "outcomes": {
+      "passed": 3105,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "nonpassing_cases": [],
+    "junit": {
+      "path": "D:/tmp/r5q/frontend-v043-to-current/tag.xml",
+      "sha256": "f56722f3750a8159ab170ee007663ae369832f820db69e1fdfaee0f141f4d347"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/frontend-v043-to-current/tag.log",
+      "sha256": "1ff171032700ab3b34e96938b1610389d95c80b1406d2b4d65fccbc2edde46c1"
+    }
+  },
+  "lite": {
+    "source_commit": "d45a0e66d741e6d71f5fdf8c5084474af0321d57",
+    "git_frontend_tree": "fd9d76e3e87cc7862e04b2d1ef7690c3dcf8095a",
+    "exit_code": 0,
+    "files": 307,
+    "tests": 3111,
+    "outcomes": {
+      "passed": 3111,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "nonpassing_cases": [],
+    "junit": {
+      "path": "D:/tmp/r5q/frontend-v043-to-current/lite.xml",
+      "sha256": "2f44b1b7416a5652f2ed79e16b56e686e65063af7a55e08b8adca10b80f0e3ec"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/frontend-v043-to-current/lite.log",
+      "sha256": "128180a352e52584a6ef99940b6fc864b3391a0bbef361da9f270abdf78c9e02"
+    }
+  },
+  "comparison": {
+    "pinned_test_files": 330,
+    "paired_pinned_test_files": 305,
+    "paired_with_passing_lite_results": 305,
+    "pinned_tag_vitest_files_missing_in_lite": [],
+    "tag_failures_with_passing_lite_counterpart": [],
+    "lite_failures_without_tag_failure": [],
+    "same_case_names_in_both_runs": 3068,
+    "tag_only_case_names": [
+      {
+        "file": "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx",
+        "case": "ArchitectureDiagramEditor > shows non-Excalidraw diagram payloads instead of an empty canvas",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "case": "BoardSettingsForm — independent reviewer policy > patches reviewer_separation_mode when a policy is selected",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "case": "BoardSettingsForm — independent reviewer policy > renders the persisted mode and offers all three policies",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "case": "BoardSettingsForm — independent reviewer policy > uses the creation default and refuses an unknown policy",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+        "case": "DefaultBoardConfigPanel > versions the independent reviewer policy in Global Default",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+        "case": "GuidelineImpactDialog semantic board configuration > keeps context-only adoption understandable and links to metric authoring",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+        "case": "GuidelineImpactDialog semantic board configuration > previews the exact semantic configuration without legacy aliases",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > creates a semantic revision using the native REST patch",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > does not grant metric authoring authority to remove a native target",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > fails closed when metric-author authority is lost after editing metrics",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > fails closed when revision-create authority is absent",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > keeps edits and the idempotency key on retry, but changes the key for a new payload",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > matches Core metric-code syntax and case-insensitive reservations",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > opens the dedicated semantic help from the editor",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > preserves current metrics in a text-only revision without metric-author authority",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > publishes an empty metrics array when returning to context-only",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > refuses an unsupported wire target without offering conversion or writing",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > rejects a threshold outside 0..100",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > removes a native target with explicit version bump and preserves the loaded revision",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > reports a native noop without claiming that a revision was created",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > shows fixed Confidence and removes deterministic authoring controls",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor semantic authoring > shows the required bump and preserves the draft after semantic rejection",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "case": "GuidelinesPanel immutable policy import/export > imports semantic metrics when metric-author authority is granted",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "case": "GuidelinesPanel immutable policy import/export > requires metric-author authority only when the envelope contains semantic metrics",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx",
+        "case": "HelpPanel Policy Governance guide > opens semantic metric authoring and board-configuration guidance",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > edits Full Control from its real preset base and stores a sparse delta",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > edits a preset-linked effective tree and persists only its direct delta",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > keeps selected preset owner-review dangling_base_preset visible while using its fail-closed base",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > keeps selected preset owner-review invalid_permission_migration_review visible while using its fail-closed base",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > keeps selected preset owner-review invalid_preset_flags visible while using its fail-closed base",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > keeps the reveal-once buffer through refetch while the modal stays open",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > resolves a preset-less delta from Full Control when built-ins are shuffled",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > round-trips the projected raw board ceiling against the real agent base",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation > persists agent self-answering through the existing board update flow",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+        "case": "QualityPanel > records a governed assessment with score, pinpoint finding and optional question",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "case": "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker",
+        "count": 1
+      },
+      {
+        "file": "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts",
+        "case": "frontend credential surface gate > allows only reveal-once test sentinels and exact documentation placeholders",
+        "count": 1
+      }
+    ],
+    "lite_only_case_names": [
+      {
+        "file": "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx",
+        "case": "ArchitectureDiagramEditor > renders Mermaid in a sandboxed frame and surfaces a preview error",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "case": "BoardSettingsForm — reviewer attribution > patches reviewer_separation_mode when a policy is selected",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "case": "BoardSettingsForm — reviewer attribution > shows a legacy enforce setting as a warning and offers both advisory modes",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "case": "BoardSettingsForm — reviewer attribution > uses the creation default and refuses an unknown policy",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+        "case": "DefaultBoardConfigPanel > uses Lite authorship defaults when saving the first template",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+        "case": "DefaultBoardConfigPanel > versions the reviewer attribution setting in Global Default",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx",
+        "case": "DesignSystemPanel > keeps structured tokens and rules while editing a payload with prose",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+        "case": "GuidelineImpactDialog semantic board configuration > explains context-only adoption with the existing enforcement rules",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+        "case": "GuidelineImpactDialog semantic board configuration > previews enforcement and confidence changes with read-only legacy thresholds",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor > fails closed when revision-create authority is absent",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor > keeps edits and the idempotency key on retry, but changes the key for a new payload",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor > opens the dedicated semantic help from the editor",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor > preserves current metrics in a text-only revision without metric-author authority",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor > reports a native noop without claiming that a revision was created",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "case": "GuidelineRevisionEditor > shows the required bump and preserves the draft after semantic rejection",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "case": "GuidelinesPanel immutable policy import/export > rejects an entire selection with a legacy metric file (metric author false)",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "case": "GuidelinesPanel immutable policy import/export > rejects an entire selection with a legacy metric file (metric author true)",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+        "case": "Pulse Lite Help > describes the optional review and Test Card paths alongside the remaining gates",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+        "case": "Pulse Lite Help > explains local startup and the public MCP catalog",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx",
+        "case": "HelpPanel Policy Governance guide > opens semantic metric history and board-configuration guidance",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/CardModal.test.tsx",
+        "case": "human delivery from Card status > can use the recorded progress for a native transition from the delivery form",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx",
+        "case": "PathBRemediationPanel > confirms only the Test Card and pending scenario selected for the governing revision",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "case": "AgentsModal reveal-once credentials > keeps the reveal-once buffer while switching between agent panels",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation > announces the menu state and returns keyboard focus after dismissal",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation > keeps keyboard focus inside About and returns it to the Header menu",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation > keeps keyboard focus inside Board and returns it to the Header menu",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation > keeps keyboard focus inside Knowledge Graph and returns it to the Header menu",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation > loads saved closeout and graph query policies and patches only the changed control",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation > preserves historical self-answering settings when another policy changes",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "case": "Header Board settings resource automation > returns focus from Help to the Header menu that opened it",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+        "case": "QualityPanel > records a governed assessment in approved with score, finding and question",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+        "case": "QualityPanel > records a governed assessment in review with score, finding and question",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx",
+        "case": "SpecModal Activity tab > appends a draft scenario to an executing Spec using the current snapshot",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx",
+        "case": "SpecModal Dependencies workspace > describes the validation blocker without attributing it to dependencies",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "case": "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker in approved",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "case": "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker in review",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/components/traceability/LineagePathsPanel.test.tsx",
+        "case": "shows a corrective Bug and the declared source of its link",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/services/__tests__/api.guidelineUnlink.test.ts",
+        "case": "accepts the empty successful guideline unlink response",
+        "count": 1
+      },
+      {
+        "file": "frontend/src/services/__tests__/api.guidelineUnlink.test.ts",
+        "case": "propagates a guideline unlink conflict to the panel",
+        "count": 1
+      },
+      {
+        "file": "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts",
+        "case": "frontend credential surface gate > allows exact reveal-once, documentation and Mermaid literals",
+        "count": 1
+      },
+      {
+        "file": "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts",
+        "case": "frontend credential surface gate > scans the generated Mermaid bundle for standalone credentials",
+        "count": 1
+      }
+    ]
+  },
+  "test_files": {
+    "frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx": {
+      "tag": {
+        "git_blob": "fb747c540fe312bfa0e7488a9626f8b18befbfe4",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "fb747c540fe312bfa0e7488a9626f8b18befbfe4",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx"
+    },
+    "frontend/src/components/analytics/BugClustersView.test.tsx": {
+      "tag": {
+        "git_blob": "6084af1ca4a4af0a2326b700a10590473e683e96",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "6084af1ca4a4af0a2326b700a10590473e683e96",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/BugClustersView.test.tsx"
+    },
+    "frontend/src/components/analytics/DeliveryIntelligenceFullView.test.tsx": {
+      "tag": {
+        "git_blob": "9e9cc42872235fc854c679839a68c2bf9c4c68a7",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9e9cc42872235fc854c679839a68c2bf9c4c68a7",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.test.tsx"
+    },
+    "frontend/src/components/analytics/KgEffectivenessFullView.test.tsx": {
+      "tag": {
+        "git_blob": "5b6491b9e85da74c1fb56be1857597cfbb97535b",
+        "passed": 25,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "5b6491b9e85da74c1fb56be1857597cfbb97535b",
+        "passed": 25,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/KgEffectivenessFullView.test.tsx"
+    },
+    "frontend/src/components/analytics/analyticsBugClustersRoute.test.tsx": {
+      "tag": {
+        "git_blob": "1802a6d3fb459d8cafb394f7459ba3c82bec4361",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1802a6d3fb459d8cafb394f7459ba3c82bec4361",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/analyticsBugClustersRoute.test.tsx"
+    },
+    "frontend/src/components/analytics/analyticsCanonicalPanels.test.tsx": {
+      "tag": {
+        "git_blob": "46c6039f6e44393597b00462fe429b17b2e1c68a",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "46c6039f6e44393597b00462fe429b17b2e1c68a",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/analyticsCanonicalPanels.test.tsx"
+    },
+    "frontend/src/components/analytics/analyticsDeliveryIntelligenceRoutes.test.tsx": {
+      "tag": {
+        "git_blob": "4b9794d62758a7d35ff94cb9810661ac18dc4206",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4b9794d62758a7d35ff94cb9810661ac18dc4206",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/analyticsDeliveryIntelligenceRoutes.test.tsx"
+    },
+    "frontend/src/components/analytics/analyticsDeliveryKgPanels.test.tsx": {
+      "tag": {
+        "git_blob": "c2242a470ec9583f323969c4c75d58628b88024d",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c2242a470ec9583f323969c4c75d58628b88024d",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/analyticsDeliveryKgPanels.test.tsx"
+    },
+    "frontend/src/components/analytics/analyticsFlowHealthRoutes.test.tsx": {
+      "tag": {
+        "git_blob": "df159742d9d0f0fa418845338f856d5d5323e0e0",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "df159742d9d0f0fa418845338f856d5d5323e0e0",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/analyticsFlowHealthRoutes.test.tsx"
+    },
+    "frontend/src/components/analytics/analyticsInitiativeRoutes.test.tsx": {
+      "tag": {
+        "git_blob": "8dbad7821e00ee93956e8b1c8a5a1c68084c4668",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8dbad7821e00ee93956e8b1c8a5a1c68084c4668",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/analyticsInitiativeRoutes.test.tsx"
+    },
+    "frontend/src/components/analytics/analyticsIrOrCoverage.test.tsx": {
+      "tag": {
+        "git_blob": "2e685d2077613e37af6801e8b0f6db08a76cd2f0",
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "2e685d2077613e37af6801e8b0f6db08a76cd2f0",
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/analyticsIrOrCoverage.test.tsx"
+    },
+    "frontend/src/components/analytics/analyticsKgEffectivenessRoute.test.tsx": {
+      "tag": {
+        "git_blob": "6bdecd253c2c172e61b3201b09065401f3189265",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "6bdecd253c2c172e61b3201b09065401f3189265",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/analyticsKgEffectivenessRoute.test.tsx"
+    },
+    "frontend/src/components/analytics/boardDashboardInitiativesIntegration.test.tsx": {
+      "tag": {
+        "git_blob": "69ad4ee2c4fbca5ca8c0bb1944358328e7743fbe",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "69ad4ee2c4fbca5ca8c0bb1944358328e7743fbe",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/boardDashboardInitiativesIntegration.test.tsx"
+    },
+    "frontend/src/components/analytics/canonicalCoverageFullView.test.tsx": {
+      "tag": {
+        "git_blob": "aa6dc767007728a27add5402e519399034d3ca41",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "aa6dc767007728a27add5402e519399034d3ca41",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/canonicalCoverageFullView.test.tsx"
+    },
+    "frontend/src/components/analytics/canonicalCoverageRoute.test.tsx": {
+      "tag": {
+        "git_blob": "a6a5325709fa8312d508a65b4749400ef3c721f9",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "a6a5325709fa8312d508a65b4749400ef3c721f9",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/canonicalCoverageRoute.test.tsx"
+    },
+    "frontend/src/components/analytics/deliveryIntelligenceQueryState.test.ts": {
+      "tag": {
+        "git_blob": "2c3b0fc1c6ad8ab092ba470ecd3de19311fce1ce",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "2c3b0fc1c6ad8ab092ba470ecd3de19311fce1ce",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/deliveryIntelligenceQueryState.test.ts"
+    },
+    "frontend/src/components/analytics/driftIcon.test.ts": {
+      "tag": {
+        "git_blob": "11d0eec06be8730ecd186aac723239922618609a",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "11d0eec06be8730ecd186aac723239922618609a",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/driftIcon.test.ts"
+    },
+    "frontend/src/components/analytics/flowHealthMetrics.test.ts": {
+      "tag": {
+        "git_blob": "1abccf7f3536dfd067512e9453d7ac6a193683dd",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1abccf7f3536dfd067512e9453d7ac6a193683dd",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/flowHealthMetrics.test.ts"
+    },
+    "frontend/src/components/analytics/flowHealthSurfaces.test.tsx": {
+      "tag": {
+        "git_blob": "595a2b076ec78f0ed2888df87eab2313d1a691e8",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "595a2b076ec78f0ed2888df87eab2313d1a691e8",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/flowHealthSurfaces.test.tsx"
+    },
+    "frontend/src/components/analytics/overviewSprintRetirement.test.tsx": {
+      "tag": {
+        "git_blob": "c00e957d812f3eaf326eb906cb099709a0fcc99b",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c00e957d812f3eaf326eb906cb099709a0fcc99b",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/analytics/overviewSprintRetirement.test.tsx"
+    },
+    "frontend/src/components/architecture/__tests__/ArchitectureBoundariesEditor.test.tsx": {
+      "tag": {
+        "git_blob": "a3b161a68147e460ec15c5ddac32bc483375549d",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "a3b161a68147e460ec15c5ddac32bc483375549d",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/architecture/__tests__/ArchitectureBoundariesEditor.test.tsx"
+    },
+    "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": {
+      "tag": {
+        "git_blob": "7ebc8c7c46ad6597968c7a1cea3fec83313e166f",
+        "passed": 16,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "438f23ac11068034f5c56660df2aeda5f657ab45",
+        "passed": 16,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx"
+    },
+    "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {
+      "tag": {
+        "git_blob": "ef4a5baae847d2974a3f2fa700fb070427e95f33",
+        "passed": 31,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "ef4a5baae847d2974a3f2fa700fb070427e95f33",
+        "passed": 31,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx"
+    },
+    "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {
+      "tag": {
+        "git_blob": "dbf41e23e0074ffd206b2a39e3d92ef3ac5afa3d",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dbf41e23e0074ffd206b2a39e3d92ef3ac5afa3d",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx"
+    },
+    "frontend/src/components/architecture/__tests__/architectureVisualRegistry.test.ts": {
+      "tag": {
+        "git_blob": "e83bb5e78e43cf6bfc6690552500a25ba3514734",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e83bb5e78e43cf6bfc6690552500a25ba3514734",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/architecture/__tests__/architectureVisualRegistry.test.ts"
+    },
+    "frontend/src/components/banners/EvidenceGateSkipBanner.test.tsx": {
+      "tag": {
+        "git_blob": "9c89fa5a47b6582366a8ed2ee7ef84020fe8f5ed",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9c89fa5a47b6582366a8ed2ee7ef84020fe8f5ed",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/banners/EvidenceGateSkipBanner.test.tsx"
+    },
+    "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": {
+      "tag": {
+        "git_blob": "64e0781bff0de758edd770fab7f0d3e6e0e68ee5",
+        "passed": 33,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "bcd912b6d5faa1112dbbf00f0df974d55b07f9d1",
+        "passed": 33,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"
+    },
+    "frontend/src/components/board/__tests__/BoardStageContent.test.tsx": {
+      "tag": {
+        "git_blob": "a74ad591b45af8512fa37101c756db777a142404",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "a74ad591b45af8512fa37101c756db777a142404",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx"
+    },
+    "frontend/src/components/board/__tests__/ChecklistBindingSettings.test.tsx": {
+      "tag": {
+        "git_blob": "0a0ff0045470926ce1cf37d86b40de3507bc49a3",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0a0ff0045470926ce1cf37d86b40de3507bc49a3",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/board/__tests__/ChecklistBindingSettings.test.tsx"
+    },
+    "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": {
+      "tag": {
+        "git_blob": "8aed6d655450ee68ea15075b8e5a7b2997d6af17",
+        "passed": 42,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c9966ea05cbf213d192709ac0f01160c57b032d6",
+        "passed": 43,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"
+    },
+    "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": {
+      "tag": {
+        "git_blob": "8499d9e2e2c1e5875768e74320a5ddca717e9235",
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9fc70fddacb5194cb980747fa3d45dd82f20519b",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"
+    },
+    "frontend/src/components/board/refinementAmbiguitySettings.test.ts": {
+      "tag": {
+        "git_blob": "24d02232a4589640e832e5bcab5a2bf06fdd3342",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "24d02232a4589640e832e5bcab5a2bf06fdd3342",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/board/refinementAmbiguitySettings.test.ts"
+    },
+    "frontend/src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx": {
+      "tag": {
+        "git_blob": "f20733f5e50917a3e74b0a2df8860b2fc3e30abd",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f20733f5e50917a3e74b0a2df8860b2fc3e30abd",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx": {
+      "tag": {
+        "git_blob": "02b0945651332667d50749d4acb038341d59181f",
+        "passed": 34,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "02b0945651332667d50749d4acb038341d59181f",
+        "passed": 34,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx": {
+      "tag": {
+        "git_blob": "40419cd6b47131f5d495aec3b048aca28ddf05b1",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "40419cd6b47131f5d495aec3b048aca28ddf05b1",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/CardProgressHistory.test.tsx": {
+      "tag": {
+        "git_blob": "44b417c9dc601a6c9e0923dcffffd42ddbe0d1ec",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "44b417c9dc601a6c9e0923dcffffd42ddbe0d1ec",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardProgressHistory.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/CardProgressPanel.test.tsx": {
+      "tag": {
+        "git_blob": "295b2e1cd94d7b5a54ef0f6ba9bb46b36c26ccf0",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "295b2e1cd94d7b5a54ef0f6ba9bb46b36c26ccf0",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardProgressPanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/CardResumePanel.test.tsx": {
+      "tag": {
+        "git_blob": "1067e360efaf4e35007c0f008ceddc7e01daf320",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1067e360efaf4e35007c0f008ceddc7e01daf320",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardResumePanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx": {
+      "tag": {
+        "git_blob": "96140390de722d2721ddcdc6f6c13063ed3c6c7e",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "96140390de722d2721ddcdc6f6c13063ed3c6c7e",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx": {
+      "tag": {
+        "git_blob": "0e2c1be249396ff01dece556585b728edc374b46",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0e2c1be249396ff01dece556585b728edc374b46",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": {
+      "tag": {
+        "git_blob": "0f286f6ec3209942ec39278876776e573c688fa7",
+        "passed": 41,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0f286f6ec3209942ec39278876776e573c688fa7",
+        "passed": 41,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx": {
+      "tag": {
+        "git_blob": "0300b3aea17ff43e9c7c5320be69adaae6c243da",
+        "passed": 38,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0300b3aea17ff43e9c7c5320be69adaae6c243da",
+        "passed": 38,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/DeliveryExceptionDetails.test.tsx": {
+      "tag": {
+        "git_blob": "dfd2a8dacd1773408639a167f622027b0c5c0a43",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dfd2a8dacd1773408639a167f622027b0c5c0a43",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryExceptionDetails.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/DeliveryNetImpactPanel.test.tsx": {
+      "tag": {
+        "git_blob": "be86991c4bc5e9b82052a70984668ae155f466d7",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "be86991c4bc5e9b82052a70984668ae155f466d7",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryNetImpactPanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx": {
+      "tag": {
+        "git_blob": "d5f1faca6846d17009dd7fbf9350f4e474b4cd60",
+        "passed": 22,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "d5f1faca6846d17009dd7fbf9350f4e474b4cd60",
+        "passed": 22,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx": {
+      "tag": {
+        "git_blob": "cc55068e4cacbbf33ec18a91208fa115bfdc43cd",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "cc55068e4cacbbf33ec18a91208fa115bfdc43cd",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx": {
+      "tag": {
+        "git_blob": "4bd2a16914b0c2c9c3bc4f973a691793d818ab11",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4bd2a16914b0c2c9c3bc4f973a691793d818ab11",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx": {
+      "tag": {
+        "git_blob": "9f03f66a07609c0647e6451839c33568519183e7",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9f03f66a07609c0647e6451839c33568519183e7",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx": {
+      "tag": {
+        "git_blob": "bc85d928d842367b888d09e7de05b95f23655c56",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "bc85d928d842367b888d09e7de05b95f23655c56",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/HumanTaskSubmissionForm.test.tsx": {
+      "tag": {
+        "git_blob": "6b8cae5498a37bb75f318f7964c3774965535b09",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "6b8cae5498a37bb75f318f7964c3774965535b09",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/HumanTaskSubmissionForm.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx": {
+      "tag": {
+        "git_blob": "f21dfab0c53a5e38bbc0bef450da62db221760ae",
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f21dfab0c53a5e38bbc0bef450da62db221760ae",
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx": {
+      "tag": {
+        "git_blob": "80bf0084e2f1f35fef77d62a1daaacb2385242ba",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "80bf0084e2f1f35fef77d62a1daaacb2385242ba",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/TaskRequirementHistory.test.tsx": {
+      "tag": {
+        "git_blob": "8ca1875af0bc340c07fec84d74e0d48ffbc6c1c7",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8ca1875af0bc340c07fec84d74e0d48ffbc6c1c7",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/TaskRequirementHistory.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/readinessNavigation.test.tsx": {
+      "tag": {
+        "git_blob": "e16b0ee6835d164aa6ab86c5bac1702c16af956c",
+        "passed": 33,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e16b0ee6835d164aa6ab86c5bac1702c16af956c",
+        "passed": 33,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/readinessNavigation.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/readinessPolling.test.tsx": {
+      "tag": {
+        "git_blob": "20f9dd5c0983f5ce04b4d7cb3c504185af5511f3",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "20f9dd5c0983f5ce04b4d7cb3c504185af5511f3",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/readinessPolling.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/sourceContextPresentation.test.ts": {
+      "tag": {
+        "git_blob": "af7bbe16e54fe530e982eddf46bcda8f093b13f4",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "af7bbe16e54fe530e982eddf46bcda8f093b13f4",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/sourceContextPresentation.test.ts"
+    },
+    "frontend/src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx": {
+      "tag": {
+        "git_blob": "4ee15fe49257feaa8f0d414d2e66ff29df7eed26",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4ee15fe49257feaa8f0d414d2e66ff29df7eed26",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx"
+    },
+    "frontend/src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx": {
+      "tag": {
+        "git_blob": "308dcf0c6a41afeef478e0e45301dad1287e9519",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "308dcf0c6a41afeef478e0e45301dad1287e9519",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx"
+    },
+    "frontend/src/components/export/EntityExportDialog.test.tsx": {
+      "tag": {
+        "git_blob": "11ec4376c98085f90d52868cd3134c67fa1f51a6",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "11ec4376c98085f90d52868cd3134c67fa1f51a6",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/export/EntityExportDialog.test.tsx"
+    },
+    "frontend/src/components/export/EntityExportWiring.test.ts": {
+      "tag": {
+        "git_blob": "2b1ff448226181360d7861192c9e3e21a99f825d",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "2b1ff448226181360d7861192c9e3e21a99f825d",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/export/EntityExportWiring.test.ts"
+    },
+    "frontend/src/components/guided-help/__tests__/GuidedHelpPopover.test.tsx": {
+      "tag": {
+        "git_blob": "cd2b2ea2e88f5f6a24f09e35d955d4bb9099135f",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "cd2b2ea2e88f5f6a24f09e35d955d4bb9099135f",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guided-help/__tests__/GuidedHelpPopover.test.tsx"
+    },
+    "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {
+      "tag": {
+        "git_blob": "5b36aebccafb03557e33350e8c9624726aeab1b2",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "5b36aebccafb03557e33350e8c9624726aeab1b2",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx"
+    },
+    "frontend/src/components/guided-help/__tests__/anchors.test.ts": {
+      "tag": {
+        "git_blob": "1bec0378cce8b7978a83ebed5d9dec5e7f24f8fa",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1bec0378cce8b7978a83ebed5d9dec5e7f24f8fa",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guided-help/__tests__/anchors.test.ts"
+    },
+    "frontend/src/components/guided-help/__tests__/positioning.test.ts": {
+      "tag": {
+        "git_blob": "113bcd98d306e11d872513a96469931cde36fde1",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "113bcd98d306e11d872513a96469931cde36fde1",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guided-help/__tests__/positioning.test.ts"
+    },
+    "frontend/src/components/guided-help/__tests__/registry.rejected.test.ts": {
+      "tag": {
+        "git_blob": "e614583cd77d352c7631929a049a790676218b0e",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e614583cd77d352c7631929a049a790676218b0e",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guided-help/__tests__/registry.rejected.test.ts"
+    },
+    "frontend/src/components/guided-help/__tests__/storage.test.ts": {
+      "tag": {
+        "git_blob": "846e91d71ac662ebe7451e2941d1812de337d263",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "846e91d71ac662ebe7451e2941d1812de337d263",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guided-help/__tests__/storage.test.ts"
+    },
+    "frontend/src/components/guided-help/__tests__/telemetry.test.ts": {
+      "tag": {
+        "git_blob": "3589b30d205fde0ba9f431d060c637903e9baa67",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "3589b30d205fde0ba9f431d060c637903e9baa67",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guided-help/__tests__/telemetry.test.ts"
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": {
+      "tag": {
+        "git_blob": "cc0d476535ee0cc2f16fa179ec98d46195598668",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4424f51f8b118072552bf6dd2b2729562567c3b2",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
+      "tag": {
+        "git_blob": "5f8172b4f250cbec4d9f3c36c9ae9584b080e998",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "bfbaf4eea44bbeaf8c4521ae090c52fa51ba6deb",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx"
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": {
+      "tag": {
+        "git_blob": "04f704529c714311a13aefcad3e9b8c89e46513a",
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "04f704529c714311a13aefcad3e9b8c89e46513a",
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx"
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": {
+      "tag": {
+        "git_blob": "34ed56f6da6ed43d07cc5765fae86aeca4b63b13",
+        "passed": 30,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9f18ca958cae6f38f2fec31469a41963c59d4d8b",
+        "passed": 30,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx"
+    },
+    "frontend/src/components/guidelines/__tests__/defaultGuidelineRefs.test.ts": {
+      "tag": {
+        "git_blob": "8ecce71a202726ee1aa8458837c79ff41d22ce8b",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8ecce71a202726ee1aa8458837c79ff41d22ce8b",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guidelines/__tests__/defaultGuidelineRefs.test.ts"
+    },
+    "frontend/src/components/guidelines/__tests__/guidelineImpactModel.test.ts": {
+      "tag": {
+        "git_blob": "6dfab4252357106599a90b72a12042569c21fc65",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "6dfab4252357106599a90b72a12042569c21fc65",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/guidelines/__tests__/guidelineImpactModel.test.ts"
+    },
+    "frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx": {
+      "tag": {
+        "git_blob": "d9d0e50b6cfc0865e3f96a2eab388fcbc55f1225",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "d9d0e50b6cfc0865e3f96a2eab388fcbc55f1225",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {
+      "tag": {
+        "git_blob": "8d7ffbcf6ad8fef40802be254338b40c4a0d6a42",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "21888a3d7f94bf7daeaea6d43131d6606b7c8e38",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.codeTraceability.test.tsx": {
+      "tag": {
+        "git_blob": "231a54a966369051b470e333dcb343c0298f0f42",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "231a54a966369051b470e333dcb343c0298f0f42",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.codeTraceability.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx": {
+      "tag": {
+        "git_blob": "9aa26a40eb621af926bc9efbc3a2b258ed2a5e4a",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "a5326cba51d18f9217f707b20edae0f271ff31e6",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.deliveryStatus.test.tsx": {
+      "tag": {
+        "git_blob": "f03e7d374cb45defb9d96274a2935cace8d2a626",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f03e7d374cb45defb9d96274a2935cace8d2a626",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.deliveryStatus.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.guidedTours.test.tsx": {
+      "tag": {
+        "git_blob": "9fadf7256c9bd665ffc7ec6a429b507b5ca78151",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9fadf7256c9bd665ffc7ec6a429b507b5ca78151",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.guidedTours.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": {
+      "tag": null,
+      "lite": {
+        "git_blob": "103a7d5b7002510b50b2f1c98859f7deeaf7d5be",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": null
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {
+      "tag": {
+        "git_blob": "c7dbf1d620980b35aa74b9d8e42cd096198a64a3",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c7dbf1d620980b35aa74b9d8e42cd096198a64a3",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
+      "tag": {
+        "git_blob": "9cec12228f4776049eacddc71071414d3d4bab5b",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "eace7fc40e5ce21783aac0f155e3d9535ef8ac36",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.rejectedLifecycle.test.tsx": {
+      "tag": {
+        "git_blob": "e020b5de99531e021f386d527182e06057c3f801",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e020b5de99531e021f386d527182e06057c3f801",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.rejectedLifecycle.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.requirementLint.test.tsx": {
+      "tag": {
+        "git_blob": "4dd71b49fa60f33277d184235a45076121105a81",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4dd71b49fa60f33277d184235a45076121105a81",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.requirementLint.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.resourceGate.test.tsx": {
+      "tag": {
+        "git_blob": "533e019bf0debdbffa201a44b69eb4a8893d651c",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "533e019bf0debdbffa201a44b69eb4a8893d651c",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.resourceGate.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.specValidation.test.tsx": {
+      "tag": {
+        "git_blob": "b4ca992ea93c43b46386c7d989bf908eb19f5dc9",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "b4ca992ea93c43b46386c7d989bf908eb19f5dc9",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.specValidation.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.taskProgress.test.tsx": {
+      "tag": {
+        "git_blob": "4e198314b25156df339816cd5efdb29fb5d02e9f",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4e198314b25156df339816cd5efdb29fb5d02e9f",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.taskProgress.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.taskRequirements.test.tsx": {
+      "tag": {
+        "git_blob": "ec4ecdb4669da54c858af4acedd6bb8168143e4f",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "ec4ecdb4669da54c858af4acedd6bb8168143e4f",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.taskRequirements.test.tsx"
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.testScenarioSemantics.test.tsx": {
+      "tag": {
+        "git_blob": "bace9565eb29389b356ea7a7d63b6c3976220c6f",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "bace9565eb29389b356ea7a7d63b6c3976220c6f",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.testScenarioSemantics.test.tsx"
+    },
+    "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {
+      "tag": {
+        "git_blob": "c426cc5ce3b3dbd092d0b1a45d46724272da1287",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c426cc5ce3b3dbd092d0b1a45d46724272da1287",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx"
+    },
+    "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": {
+      "tag": {
+        "git_blob": "2c6db51683a0070f1dfdf0c5362b5b65fd29f42a",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "2c6db51683a0070f1dfdf0c5362b5b65fd29f42a",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModal.test.tsx"
+    },
+    "frontend/src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx": {
+      "tag": {
+        "git_blob": "93f8953ea3d9ef4a4886d5bcb76f37e2e257cbd2",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "93f8953ea3d9ef4a4886d5bcb76f37e2e257cbd2",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx"
+    },
+    "frontend/src/components/ideations/__tests__/IdeationReferencesPanel.test.tsx": {
+      "tag": {
+        "git_blob": "57c6bd7079460a479eced42b30dac0aab9b233ea",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "57c6bd7079460a479eced42b30dac0aab9b233ea",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationReferencesPanel.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/CardKnowledgeTab.test.tsx": {
+      "tag": {
+        "git_blob": "1c69410f3e05aedd2fb83455a62ec32f49d2af5f",
+        "passed": 24,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1c69410f3e05aedd2fb83455a62ec32f49d2af5f",
+        "passed": 24,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/CardKnowledgeTab.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/CardModal.test.tsx": {
+      "tag": {
+        "git_blob": "55b0bd19d373dee167efb374010887152f3fba62",
+        "passed": 93,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "31d45245b9224c993b1b6d6e934656c5b37cfeb7",
+        "passed": 94,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/CardScenarioReferenceNotice.test.tsx": {
+      "tag": {
+        "git_blob": "b0162db39e825ee975b8a7172296d84b228933f7",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "b0162db39e825ee975b8a7172296d84b228933f7",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/CardScenarioReferenceNotice.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": {
+      "tag": {
+        "git_blob": "c9c882dd938f4cd8b8861cd2d515e2a0e652366b",
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c9c882dd938f4cd8b8861cd2d515e2a0e652366b",
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx": {
+      "tag": {
+        "git_blob": "fabde22a5df8670bade3b2e4c8035e221e2c9fcb",
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "fabde22a5df8670bade3b2e4c8035e221e2c9fcb",
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/KanbanBoard.refresh.test.tsx": {
+      "tag": {
+        "git_blob": "a09d9ca2f65c48208352ebb9d94d4d7133001940",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "a09d9ca2f65c48208352ebb9d94d4d7133001940",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanBoard.refresh.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx": {
+      "tag": {
+        "git_blob": "a8f27f8d2836db92a54d155433f67f527ba426be",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "a8f27f8d2836db92a54d155433f67f527ba426be",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/KanbanColumn.counts.test.tsx": {
+      "tag": {
+        "git_blob": "ed334b02e5a9da22e95e57f8e24842a37bdaa179",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "ed334b02e5a9da22e95e57f8e24842a37bdaa179",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanColumn.counts.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/KanbanColumnPage.test.tsx": {
+      "tag": {
+        "git_blob": "2d27f37302f07dc7b552b2acd8ac13d1fe3a6e9f",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "2d27f37302f07dc7b552b2acd8ac13d1fe3a6e9f",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanColumnPage.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/LearningCapturePanel.test.tsx": {
+      "tag": {
+        "git_blob": "e2138a919a9b286efabe53c921e658e0cea9b644",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e2138a919a9b286efabe53c921e658e0cea9b644",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/LearningCapturePanel.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/LearningCaptureSelector.test.tsx": {
+      "tag": {
+        "git_blob": "fd2abde9d8dce264c1bdbe5e5a8fbd13c9704933",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "fd2abde9d8dce264c1bdbe5e5a8fbd13c9704933",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/LearningCaptureSelector.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/LearningIntentSelector.test.tsx": {
+      "tag": {
+        "git_blob": "0bf70ede047ca7ce9886b19685c26c33b3731361",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0bf70ede047ca7ce9886b19685c26c33b3731361",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/LearningIntentSelector.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/LearningSubmissionEditor.test.tsx": {
+      "tag": {
+        "git_blob": "eabf101c9d47370528eee2d5b0da109fc8d20582",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "eabf101c9d47370528eee2d5b0da109fc8d20582",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/LearningSubmissionEditor.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {
+      "tag": {
+        "git_blob": "936941dae8e27885487dfc2a1b44c8855d321b23",
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "a61ea70718b25743a36afa00030ee3cdb2aad895",
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx"
+    },
+    "frontend/src/components/kanban/__tests__/cardSemanticAnchors.test.ts": {
+      "tag": {
+        "git_blob": "c49898aca5c597604c20d7401bb7c119202be5dc",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c49898aca5c597604c20d7401bb7c119202be5dc",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/cardSemanticAnchors.test.ts"
+    },
+    "frontend/src/components/kanban/__tests__/kanbanDnd.test.ts": {
+      "tag": {
+        "git_blob": "7ad993017ec2102e486cb4a729ada3b3152f8a9a",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "7ad993017ec2102e486cb4a729ada3b3152f8a9a",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/kanban/__tests__/kanbanDnd.test.ts"
+    },
+    "frontend/src/components/knowledge/CognitiveActionCenterView.test.tsx": {
+      "tag": {
+        "git_blob": "c30dd3d32340875f7b3a8207935dae5dc327a76d",
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c30dd3d32340875f7b3a8207935dae5dc327a76d",
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/CognitiveActionCenterView.test.tsx"
+    },
+    "frontend/src/components/knowledge/EmptyState.test.tsx": {
+      "tag": {
+        "git_blob": "f978f8ed301c277899c4fb8bb1198b4c8a27d54c",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f978f8ed301c277899c4fb8bb1198b4c8a27d54c",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/EmptyState.test.tsx"
+    },
+    "frontend/src/components/knowledge/PrivacyView.test.tsx": {
+      "tag": {
+        "git_blob": "3f887b44bb318958172e26febde8b88048946a63",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "3f887b44bb318958172e26febde8b88048946a63",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/PrivacyView.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/CandidateDecisionPanel.test.tsx": {
+      "tag": {
+        "git_blob": "316d5fb68d6dea82809d0c85ca119c3b147ed0b3",
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "316d5fb68d6dea82809d0c85ca119c3b147ed0b3",
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/CandidateDecisionPanel.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/CognitivePendingBadge.test.tsx": {
+      "tag": {
+        "git_blob": "4a4a952b90c21066564d731b021ed428a1d3c081",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4a4a952b90c21066564d731b021ed428a1d3c081",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/CognitivePendingBadge.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {
+      "tag": {
+        "git_blob": "afabf00c6ca921ee3fe0506c388c91b614de6c7b",
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "afabf00c6ca921ee3fe0506c388c91b614de6c7b",
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/GraphCanvas.selection.test.tsx": {
+      "tag": {
+        "git_blob": "39a084ba007ac3af5d95ffd079d5a3c086195edc",
+        "passed": 17,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "39a084ba007ac3af5d95ffd079d5a3c086195edc",
+        "passed": 17,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GraphCanvas.selection.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/GraphControlsPanel.maintenance.test.tsx": {
+      "tag": {
+        "git_blob": "09e46a88bfcfcb282918bbcaa628edb73e82b130",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "09e46a88bfcfcb282918bbcaa628edb73e82b130",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GraphControlsPanel.maintenance.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/GraphControlsPanel.test.tsx": {
+      "tag": {
+        "git_blob": "7b21e760af6bed85840d2eaec787bff6fb7f3ee2",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "7b21e760af6bed85840d2eaec787bff6fb7f3ee2",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GraphControlsPanel.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/KGHealthCognitivePendingPanel.test.tsx": {
+      "tag": {
+        "git_blob": "2e65a73af3e5f9167f98da17ee319b5b63062710",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "2e65a73af3e5f9167f98da17ee319b5b63062710",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGHealthCognitivePendingPanel.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/KGHealthOverview.test.tsx": {
+      "tag": {
+        "git_blob": "746431122321560e63ecd64604e4fbcb0aee85be",
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "746431122321560e63ecd64604e4fbcb0aee85be",
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGHealthOverview.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/KGHealthView.test.tsx": {
+      "tag": {
+        "git_blob": "dfe8bf3fba44a5c9f42e4a7a8eec9349232dc3fd",
+        "passed": 45,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dfe8bf3fba44a5c9f42e4a7a8eec9349232dc3fd",
+        "passed": 45,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGHealthView.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": {
+      "tag": {
+        "git_blob": "8ca15ca25a7a42f0f3ef794d3604bf956abd4abf",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8ca15ca25a7a42f0f3ef794d3604bf956abd4abf",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/KGQueueProgressToast.test.tsx": {
+      "tag": {
+        "git_blob": "6111d66eae1ee942547cded1a4ef870e77cd361b",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "6111d66eae1ee942547cded1a4ef870e77cd361b",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGQueueProgressToast.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/KGSyncIndicator.test.tsx": {
+      "tag": {
+        "git_blob": "c8aab7864c4e92905fb0c9532ad43a6cf7b375cc",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c8aab7864c4e92905fb0c9532ad43a6cf7b375cc",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGSyncIndicator.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": {
+      "tag": {
+        "git_blob": "c397386f5f64abd64884290ee3dfb40e29e2d507",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c397386f5f64abd64884290ee3dfb40e29e2d507",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/MiniMapColor.test.ts": {
+      "tag": {
+        "git_blob": "a7da1ce77fa98587f4cc2132be3e0138093944ed",
+        "passed": 25,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "a7da1ce77fa98587f4cc2132be3e0138093944ed",
+        "passed": 25,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/MiniMapColor.test.ts"
+    },
+    "frontend/src/components/knowledge/__tests__/NodeDetailPanel.traceability.test.tsx": {
+      "tag": {
+        "git_blob": "82f994ba094893cd0a2cc851eb73beb536fa7414",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "82f994ba094893cd0a2cc851eb73beb536fa7414",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/NodeDetailPanel.traceability.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/NodePreviewPanel.test.tsx": {
+      "tag": {
+        "git_blob": "829d1ae4f9299e13bc75ca252932b328df809562",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "829d1ae4f9299e13bc75ca252932b328df809562",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/NodePreviewPanel.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/NodeSourceLink.test.tsx": {
+      "tag": {
+        "git_blob": "0ed10076ffdbcda5a8752e3c330b566d65fb9c2c",
+        "passed": 17,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0ed10076ffdbcda5a8752e3c330b566d65fb9c2c",
+        "passed": 17,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/NodeSourceLink.test.tsx"
+    },
+    "frontend/src/components/knowledge/__tests__/NodeTooltip.test.tsx": {
+      "tag": {
+        "git_blob": "25ab2417d1218e01a0590f0303a1474aa9208617",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "25ab2417d1218e01a0590f0303a1474aa9208617",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/__tests__/NodeTooltip.test.tsx"
+    },
+    "frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx": {
+      "tag": {
+        "git_blob": "96122478caebb49cb91629c89d37638a8b2c69d1",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "96122478caebb49cb91629c89d37638a8b2c69d1",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx"
+    },
+    "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": {
+      "tag": {
+        "git_blob": "22c32667db0d34bb53d4d3ca498eb336e98b09e5",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f576ae79eafb3f1b6d9526713acd6b3a6dbed20b",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"
+    },
+    "frontend/src/components/layout/Header.board-settings.test.tsx": {
+      "tag": {
+        "git_blob": "32e042694b8eb8a071ab23ed46ea6d46e76b4f19",
+        "passed": 39,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0fd961791e9f7aada33a0fa3af8500598151c735",
+        "passed": 45,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/layout/Header.board-settings.test.tsx"
+    },
+    "frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
+      "tag": {
+        "git_blob": "948124aa49fec7597c30fb09023379b4df47f919",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "948124aa49fec7597c30fb09023379b4df47f919",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
+    },
+    "frontend/src/components/layout/ShareBoardModal.permissions.test.tsx": {
+      "tag": {
+        "git_blob": "8a199ea1d6ab90f4df72ae3a4796af405ce733fc",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8a199ea1d6ab90f4df72ae3a4796af405ce733fc",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/layout/ShareBoardModal.permissions.test.tsx"
+    },
+    "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": {
+      "tag": {
+        "git_blob": "52ca86559d5e9d60eb45f27a6397bd18dee63565",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "52ca86559d5e9d60eb45f27a6397bd18dee63565",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx"
+    },
+    "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {
+      "tag": {
+        "git_blob": "120a299094b17edebcabb950e9422817dbc1d455",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "120a299094b17edebcabb950e9422817dbc1d455",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx"
+    },
+    "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": {
+      "tag": {
+        "git_blob": "f33463ae2a25835fd499d0a23a3bf24b71d62cbc",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f33463ae2a25835fd499d0a23a3bf24b71d62cbc",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
+    },
+    "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx": {
+      "tag": {
+        "git_blob": "1eba385b31b115da945f1049fdf05c3606587f6f",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1eba385b31b115da945f1049fdf05c3606587f6f",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx"
+    },
+    "frontend/src/components/permissions/PermissionDiffView.test.tsx": {
+      "tag": {
+        "git_blob": "dabecd8e982f9948e790a009fd03ef72515f052f",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dabecd8e982f9948e790a009fd03ef72515f052f",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/permissions/PermissionDiffView.test.tsx"
+    },
+    "frontend/src/components/permissions/PermissionFlagsEditor.test.tsx": {
+      "tag": {
+        "git_blob": "3d037821ed42527f6d9b3672784c7c0ab24865d5",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "3d037821ed42527f6d9b3672784c7c0ab24865d5",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/permissions/PermissionFlagsEditor.test.tsx"
+    },
+    "frontend/src/components/permissions/PresetEditorModal.lineage.test.tsx": {
+      "tag": {
+        "git_blob": "d5d8c89ce330d2f2a58f79319e3c15e2d7308791",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "d5d8c89ce330d2f2a58f79319e3c15e2d7308791",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/permissions/PresetEditorModal.lineage.test.tsx"
+    },
+    "frontend/src/components/permissions/PresetListModal.lineage.test.tsx": {
+      "tag": {
+        "git_blob": "bbbc7a8fa8af24f57f801fa7390ba8f24a12f94b",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "bbbc7a8fa8af24f57f801fa7390ba8f24a12f94b",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/permissions/PresetListModal.lineage.test.tsx"
+    },
+    "frontend/src/components/permissions/PresetListModal.permissions.test.tsx": {
+      "tag": {
+        "git_blob": "5b66d909528cac0c0e95291a81c11957c1d8f84e",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "5b66d909528cac0c0e95291a81c11957c1d8f84e",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/permissions/PresetListModal.permissions.test.tsx"
+    },
+    "frontend/src/components/permissions/permissionLabels.test.ts": {
+      "tag": {
+        "git_blob": "41367f1d08be443e2e7f64eb23405705ef134f12",
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "41367f1d08be443e2e7f64eb23405705ef134f12",
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/permissions/permissionLabels.test.ts"
+    },
+    "frontend/src/components/permissions/permissionLayers.test.ts": {
+      "tag": {
+        "git_blob": "b055c027f9a28773e7d8e3f3c6721f51a8ce0b41",
+        "passed": 44,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "b055c027f9a28773e7d8e3f3c6721f51a8ce0b41",
+        "passed": 44,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/permissions/permissionLayers.test.ts"
+    },
+    "frontend/src/components/permissions/presetResolution.test.ts": {
+      "tag": {
+        "git_blob": "e72dc69a9a7f46afcb0d620318a7e185c5bd0163",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e72dc69a9a7f46afcb0d620318a7e185c5bd0163",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/permissions/presetResolution.test.ts"
+    },
+    "frontend/src/components/policy-compliance/__tests__/ActionablePinpoint.test.tsx": {
+      "tag": {
+        "git_blob": "77d63643031112a36fe20aca88c828717ec7d624",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "77d63643031112a36fe20aca88c828717ec7d624",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/ActionablePinpoint.test.tsx"
+    },
+    "frontend/src/components/policy-compliance/__tests__/PolicyCompliancePanel.test.tsx": {
+      "tag": {
+        "git_blob": "02f2b4dfecc65f8dc36c50b53a368613a757931b",
+        "passed": 39,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "02f2b4dfecc65f8dc36c50b53a368613a757931b",
+        "passed": 39,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/PolicyCompliancePanel.test.tsx"
+    },
+    "frontend/src/components/policy-compliance/__tests__/PolicyWaiverDialogs.test.tsx": {
+      "tag": {
+        "git_blob": "dfc04ce2f29abef53da6473dac73164a7c3c2c58",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dfc04ce2f29abef53da6473dac73164a7c3c2c58",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/PolicyWaiverDialogs.test.tsx"
+    },
+    "frontend/src/components/policy-compliance/__tests__/PolicyWaiverPanel.test.tsx": {
+      "tag": {
+        "git_blob": "15cbc1689f9cde83b3f8bb3aef4d7dd03d5ce6f8",
+        "passed": 16,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "15cbc1689f9cde83b3f8bb3aef4d7dd03d5ce6f8",
+        "passed": 16,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/PolicyWaiverPanel.test.tsx"
+    },
+    "frontend/src/components/policy-compliance/__tests__/policyLifecycleSnapshot.test.ts": {
+      "tag": {
+        "git_blob": "59d697c0cb6255ca89cf133fd960d6471ebad676",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "59d697c0cb6255ca89cf133fd960d6471ebad676",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/policyLifecycleSnapshot.test.ts"
+    },
+    "frontend/src/components/policy-compliance/__tests__/policyTransitionPreviewModel.test.ts": {
+      "tag": {
+        "git_blob": "0ac11a371563085ed8baaec8d22be37af80923d8",
+        "passed": 32,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0ac11a371563085ed8baaec8d22be37af80923d8",
+        "passed": 32,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/policyTransitionPreviewModel.test.ts"
+    },
+    "frontend/src/components/policy-compliance/__tests__/policyWaiverModel.test.ts": {
+      "tag": {
+        "git_blob": "03860e9dbc5c5072276933f4c8021a079a26325b",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "03860e9dbc5c5072276933f4c8021a079a26325b",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/policyWaiverModel.test.ts"
+    },
+    "frontend/src/components/policy-compliance/__tests__/semanticPolicyModel.test.ts": {
+      "tag": {
+        "git_blob": "533dd760293882b7d14e501d25f1773e9b60fc70",
+        "passed": 24,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "533dd760293882b7d14e501d25f1773e9b60fc70",
+        "passed": 24,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/semanticPolicyModel.test.ts"
+    },
+    "frontend/src/components/policy-compliance/__tests__/semanticPolicyModel.v2.test.ts": {
+      "tag": {
+        "git_blob": "bc60f7fd5aed1a890623f3cb6e1c4c9c7a8a4614",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "bc60f7fd5aed1a890623f3cb6e1c4c9c7a8a4614",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/semanticPolicyModel.v2.test.ts"
+    },
+    "frontend/src/components/policy-compliance/__tests__/usePolicyTransitionAuthority.test.tsx": {
+      "tag": {
+        "git_blob": "81e6d82897ce2e670acfdc22f0fe69d87bf38e6d",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "81e6d82897ce2e670acfdc22f0fe69d87bf38e6d",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/usePolicyTransitionAuthority.test.tsx"
+    },
+    "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {
+      "tag": {
+        "git_blob": "d330b97a9320e64eebb03e3df90d174d84ed68e7",
+        "passed": 25,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c401538911b8cf943e5bf8fe68cb1eeb23722d44",
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx"
+    },
+    "frontend/src/components/quality/__tests__/QualitySummaryBadges.test.tsx": {
+      "tag": {
+        "git_blob": "7aa32c6e43d5afc27e7015db2e6648ccfa5138d7",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "7aa32c6e43d5afc27e7015db2e6648ccfa5138d7",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/quality/__tests__/QualitySummaryBadges.test.tsx"
+    },
+    "frontend/src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx": {
+      "tag": {
+        "git_blob": "e155d3dfcfd271c4d3f99f792aa7f2bfb93bb88d",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e155d3dfcfd271c4d3f99f792aa7f2bfb93bb88d",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx"
+    },
+    "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": {
+      "tag": {
+        "git_blob": "219ed4acb239b8217f54561979ef5370c74ef9d6",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "219ed4acb239b8217f54561979ef5370c74ef9d6",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx"
+    },
+    "frontend/src/components/refinements/__tests__/RefinementModal.cancellation.test.tsx": {
+      "tag": {
+        "git_blob": "d4f7719e0b04d22401d57558f26e8101d4d6cf8e",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "d4f7719e0b04d22401d57558f26e8101d4d6cf8e",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModal.cancellation.test.tsx"
+    },
+    "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": {
+      "tag": {
+        "git_blob": "059c5e01b690d0dc9250c53a525bd94cdd4e89c2",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "059c5e01b690d0dc9250c53a525bd94cdd4e89c2",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModal.test.tsx"
+    },
+    "frontend/src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx": {
+      "tag": {
+        "git_blob": "58a5e987bbb6ac5be2bce8e443ce85e16dd8f846",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "58a5e987bbb6ac5be2bce8e443ce85e16dd8f846",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx"
+    },
+    "frontend/src/components/refinements/__tests__/RefinementReferencesPanel.test.tsx": {
+      "tag": {
+        "git_blob": "53e50b5f4b593ababd44324c06a6cf51d8cf2b34",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "53e50b5f4b593ababd44324c06a6cf51d8cf2b34",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementReferencesPanel.test.tsx"
+    },
+    "frontend/src/components/refinements/__tests__/RefinementResourcesPanel.test.tsx": {
+      "tag": {
+        "git_blob": "68f0fc1e8e086cbc5abca7461b111014628855be",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "68f0fc1e8e086cbc5abca7461b111014628855be",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementResourcesPanel.test.tsx"
+    },
+    "frontend/src/components/refinements/__tests__/ResearchDecisionPanel.test.tsx": {
+      "tag": {
+        "git_blob": "660f5c972d56012f681961e9b327a1c9c273dd7b",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "660f5c972d56012f681961e9b327a1c9c273dd7b",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/refinements/__tests__/ResearchDecisionPanel.test.tsx"
+    },
+    "frontend/src/components/resources/__tests__/KnowledgeWorkspace.test.tsx": {
+      "tag": {
+        "git_blob": "04822994d9cc970bde4cb34b5742edfc7a4f36a3",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "04822994d9cc970bde4cb34b5742edfc7a4f36a3",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/resources/__tests__/KnowledgeWorkspace.test.tsx"
+    },
+    "frontend/src/components/resources/__tests__/ResourceGateDisclosure.test.tsx": {
+      "tag": {
+        "git_blob": "2c123c717ebb6554e084337b62224f24668346fd",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "2c123c717ebb6554e084337b62224f24668346fd",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/resources/__tests__/ResourceGateDisclosure.test.tsx"
+    },
+    "frontend/src/components/resources/__tests__/ResourceGateSummary.test.tsx": {
+      "tag": {
+        "git_blob": "f2990de194b4976b4ed96170708464b40b730173",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f2990de194b4976b4ed96170708464b40b730173",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/resources/__tests__/ResourceGateSummary.test.tsx"
+    },
+    "frontend/src/components/shared/GrafxBranding.test.tsx": {
+      "tag": {
+        "git_blob": "dd35eaf5d52f2da38aa52d49671c746a975dd2e3",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dd35eaf5d52f2da38aa52d49671c746a975dd2e3",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/GrafxBranding.test.tsx"
+    },
+    "frontend/src/components/shared/ImportExportButtons.test.tsx": {
+      "tag": {
+        "git_blob": "20b247dd6dbe4270f2507ddee8a418c6e51b300d",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "20b247dd6dbe4270f2507ddee8a418c6e51b300d",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/ImportExportButtons.test.tsx"
+    },
+    "frontend/src/components/shared/ValidationGateOverride.test.tsx": {
+      "tag": {
+        "git_blob": "1f3050bab92c0bcbed51ac3855aad22bd59449cb",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1f3050bab92c0bcbed51ac3855aad22bd59449cb",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/ValidationGateOverride.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/AccessiblePaginator.test.tsx": {
+      "tag": {
+        "git_blob": "2b7a86aec996dc34d35b1aeb9ce391ba51e93f5f",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "2b7a86aec996dc34d35b1aeb9ce391ba51e93f5f",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/AccessiblePaginator.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/AccessibleTabs.test.tsx": {
+      "tag": {
+        "git_blob": "e7c52f820909c5cb7a21173de283365ae7877e83",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e7c52f820909c5cb7a21173de283365ae7877e83",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/AccessibleTabs.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/ActivityHistoryList.test.tsx": {
+      "tag": {
+        "git_blob": "7723f417667c160970a52bd4b0e4781332a694d7",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "7723f417667c160970a52bd4b0e4781332a694d7",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/ActivityHistoryList.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/ActivityLogList.test.tsx": {
+      "tag": {
+        "git_blob": "60c1f62f0425094b655ea11694af188392692aea",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "60c1f62f0425094b655ea11694af188392692aea",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/ActivityLogList.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/AmbiguityGateSkipToggle.test.tsx": {
+      "tag": {
+        "git_blob": "b848bd65f97b03a8957bf34cd6514023a0a35c54",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "b848bd65f97b03a8957bf34cd6514023a0a35c54",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/AmbiguityGateSkipToggle.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/CancellationPanel.test.tsx": {
+      "tag": {
+        "git_blob": "f03d1fac8a2875e14797719281f3dd0d5bf09d17",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f03d1fac8a2875e14797719281f3dd0d5bf09d17",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/CancellationPanel.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx": {
+      "tag": {
+        "git_blob": "4502e261c0d77de9ed24741b0ae70ada6879831b",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4502e261c0d77de9ed24741b0ae70ada6879831b",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/ContextSelector.qa.test.ts": {
+      "tag": {
+        "git_blob": "ecd4fce12a9f66899d32924818aa2ecec77e6328",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "ecd4fce12a9f66899d32924818aa2ecec77e6328",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/ContextSelector.qa.test.ts"
+    },
+    "frontend/src/components/shared/__tests__/DerivationPendingBadge.test.tsx": {
+      "tag": {
+        "git_blob": "7bcfb677dae046cacf9a7ed6e2441c1f841c90b0",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "7bcfb677dae046cacf9a7ed6e2441c1f841c90b0",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/DerivationPendingBadge.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/EditableField.liveUpdates.test.tsx": {
+      "tag": {
+        "git_blob": "62819fe1aa42c8c0b5a7a9c09dcc883110dcf344",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "62819fe1aa42c8c0b5a7a9c09dcc883110dcf344",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/EditableField.liveUpdates.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/HierarchicalList.test.tsx": {
+      "tag": {
+        "git_blob": "e29e1e6623766b826e92151e623b8c67256c45ee",
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e29e1e6623766b826e92151e623b8c67256c45ee",
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/HierarchicalList.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/KnowledgePropagationSelector.test.tsx": {
+      "tag": {
+        "git_blob": "62da2981f4ea31ef59b5f8ad9381cfc43ec819bb",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "62da2981f4ea31ef59b5f8ad9381cfc43ec819bb",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/KnowledgePropagationSelector.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/MarkdownContent.test.tsx": {
+      "tag": {
+        "git_blob": "e3776b65ebc14386589fe1c991a3cabd7d199304",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e3776b65ebc14386589fe1c991a3cabd7d199304",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/MarkdownContent.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/MetricScoreRing.test.tsx": {
+      "tag": {
+        "git_blob": "8932f16cc8c917ea60d52ac13f8fa594e7baafcc",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8932f16cc8c917ea60d52ac13f8fa594e7baafcc",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/MetricScoreRing.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": {
+      "tag": {
+        "git_blob": "229b2184a53de4bf5e7abc859c61aa950cd359bd",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "229b2184a53de4bf5e7abc859c61aa950cd359bd",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/PulseLoader.test.tsx": {
+      "tag": {
+        "git_blob": "8ba47ddae6df26e6a9e12c8e1d5129385f73a848",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8ba47ddae6df26e6a9e12c8e1d5129385f73a848",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/PulseLoader.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/PulseToaster.test.tsx": {
+      "tag": {
+        "git_blob": "4e6453812276f330c9b965686240b145596409b9",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4e6453812276f330c9b965686240b145596409b9",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/PulseToaster.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/QABadge.test.tsx": {
+      "tag": {
+        "git_blob": "4b2f1dac51222660fd83d58e4c1f6091f47d95b3",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "4b2f1dac51222660fd83d58e4c1f6091f47d95b3",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/QABadge.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/SearchInput.test.tsx": {
+      "tag": {
+        "git_blob": "24f3b838f12b1d8f099c0a7a5c3d359dfed30d8e",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "24f3b838f12b1d8f099c0a7a5c3d359dfed30d8e",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/SearchInput.test.tsx"
+    },
+    "frontend/src/components/shared/__tests__/tabRouting.test.ts": {
+      "tag": {
+        "git_blob": "31dc3154fc56151c9892b1a8f5fa87e0be362185",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "31dc3154fc56151c9892b1a8f5fa87e0be362185",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/shared/__tests__/tabRouting.test.ts"
+    },
+    "frontend/src/components/specs/DecisionImpactPanel.test.tsx": {
+      "tag": {
+        "git_blob": "60164164dcee54762f5b2c9409fb35dd2047a5de",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "60164164dcee54762f5b2c9409fb35dd2047a5de",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/DecisionImpactPanel.test.tsx"
+    },
+    "frontend/src/components/specs/EvidenceBadge.test.tsx": {
+      "tag": {
+        "git_blob": "79afaafce3c7a01ae92f764ad8f9daf12759f945",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "79afaafce3c7a01ae92f764ad8f9daf12759f945",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/EvidenceBadge.test.tsx"
+    },
+    "frontend/src/components/specs/SpecCoveragePanel.test.tsx": {
+      "tag": {
+        "git_blob": "8114b0d5757ce97b728a44af8a48358bcb7142c3",
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8114b0d5757ce97b728a44af8a48358bcb7142c3",
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/SpecCoveragePanel.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/ArchitectureCandidatesPanel.test.tsx": {
+      "tag": {
+        "git_blob": "703bd45b3a52375bc786eb5a3705f9d5496821f8",
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "703bd45b3a52375bc786eb5a3705f9d5496821f8",
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/ArchitectureCandidatesPanel.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/ArchitectureClassificationAuthoring.test.tsx": {
+      "tag": {
+        "git_blob": "27ed9b48515d1eb66ea50f8f7993c3d4739ef847",
+        "passed": 41,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "27ed9b48515d1eb66ea50f8f7993c3d4739ef847",
+        "passed": 41,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/ArchitectureClassificationAuthoring.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/ArchitectureClassificationsPanel.test.tsx": {
+      "tag": {
+        "git_blob": "5e0b01c726051b1189d836deee9c5aae6b72a2fd",
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "5e0b01c726051b1189d836deee9c5aae6b72a2fd",
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/ArchitectureClassificationsPanel.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/ContractsTab.test.tsx": {
+      "tag": {
+        "git_blob": "e559d86d844201ba9f1f40923ec6bf787523a635",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e559d86d844201ba9f1f40923ec6bf787523a635",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/ContractsTab.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx": {
+      "tag": {
+        "git_blob": "cf9a86a2a1c54031a5ed32b5ee5ec9c2b9799482",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "cf9a86a2a1c54031a5ed32b5ee5ec9c2b9799482",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/CriterionVerificationPanel.test.tsx": {
+      "tag": {
+        "git_blob": "e135a67409fdf1de69b7f2e17d1d0d9ae60fadf3",
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e135a67409fdf1de69b7f2e17d1d0d9ae60fadf3",
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/CriterionVerificationPanel.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/DecisionReviewSection.test.tsx": {
+      "tag": {
+        "git_blob": "42f13ab77a95f7185adffb7e04654ade4ca5c105",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "42f13ab77a95f7185adffb7e04654ade4ca5c105",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/DecisionReviewSection.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/DecisionVerificationEditor.test.tsx": {
+      "tag": {
+        "git_blob": "9b4b62ecbe13797022d9c1e916978617cb813bd7",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9b4b62ecbe13797022d9c1e916978617cb813bd7",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/DecisionVerificationEditor.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/DecisionsTab.badge.test.tsx": {
+      "tag": {
+        "git_blob": "a178f423ee59e33523dad9ded73f58402138687a",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "a178f423ee59e33523dad9ded73f58402138687a",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/DecisionsTab.badge.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/KGValidationTab.test.tsx": {
+      "tag": {
+        "git_blob": "18d43ccf11a025e21b556d4fb7f5fec7e253535b",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "18d43ccf11a025e21b556d4fb7f5fec7e253535b",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/KGValidationTab.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/MockupsTab.designsystem.test.tsx": {
+      "tag": {
+        "git_blob": "e8a337ecce6100d82b51aaa8dad1db09e4bdcba8",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e8a337ecce6100d82b51aaa8dad1db09e4bdcba8",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/MockupsTab.designsystem.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/MockupsTab.synchronization.test.tsx": {
+      "tag": {
+        "git_blob": "5eaecc5c59216b5608e0da6d53fe736b7cff48f6",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "5eaecc5c59216b5608e0da6d53fe736b7cff48f6",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/MockupsTab.synchronization.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/NativeVerificationContext.test.tsx": {
+      "tag": {
+        "git_blob": "435fbc77d65e5c89823d9b413cfac4b0fe137453",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "435fbc77d65e5c89823d9b413cfac4b0fe137453",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/NativeVerificationContext.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/ProjectStructureTab.test.tsx": {
+      "tag": {
+        "git_blob": "be1b59adab59b9f311f28b5d6ee7f49645762b92",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "be1b59adab59b9f311f28b5d6ee7f49645762b92",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/ProjectStructureTab.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx": {
+      "tag": {
+        "git_blob": "538a129f2d2abb9b4a13b43276ddcce03c004efd",
+        "passed": 61,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "538a129f2d2abb9b4a13b43276ddcce03c004efd",
+        "passed": 61,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx": {
+      "tag": {
+        "git_blob": "820dfe9d2c8cefc72a10f32f0c0a0174f2f27904",
+        "passed": 35,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "820dfe9d2c8cefc72a10f32f0c0a0174f2f27904",
+        "passed": 35,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/ScenarioReceiptDetails.test.tsx": {
+      "tag": {
+        "git_blob": "d3c6f545efb7d6736db9ed113201f9ce0387f05e",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "d3c6f545efb7d6736db9ed113201f9ce0387f05e",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/ScenarioReceiptDetails.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/ScenarioTypeBadge.test.tsx": {
+      "tag": {
+        "git_blob": "60c55867fd32d3e64c47226905bd22706ed6aac3",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "60c55867fd32d3e64c47226905bd22706ed6aac3",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/ScenarioTypeBadge.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/ScenarioVerificationMethodEditor.test.tsx": {
+      "tag": {
+        "git_blob": "1227a9d3c040b95ba6a64486feb70a83c8cd626f",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1227a9d3c040b95ba6a64486feb70a83c8cd626f",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/ScenarioVerificationMethodEditor.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx": {
+      "tag": {
+        "git_blob": "452cd24b40936775a9c7800783ed15339f247c73",
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "452cd24b40936775a9c7800783ed15339f247c73",
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx": {
+      "tag": {
+        "git_blob": "300ac9291128a495ddb939c16786d5ea0ce1fca9",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "300ac9291128a495ddb939c16786d5ea0ce1fca9",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecDecompositionHistory.test.tsx": {
+      "tag": {
+        "git_blob": "f3c6983b617f839e8641f487ea86c24d27e0a683",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f3c6983b617f839e8641f487ea86c24d27e0a683",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecDecompositionHistory.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecKnowledgeResources.test.tsx": {
+      "tag": {
+        "git_blob": "7c66a0d812a869fbaccfae6ec8251c57d5abdabe",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "7c66a0d812a869fbaccfae6ec8251c57d5abdabe",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecKnowledgeResources.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
+      "tag": {
+        "git_blob": "4c3c43675ed0bbe0dc32c79773bbc3208b4944c6",
+        "passed": 47,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "08c5baa6a92db7ad120f1268431cec85e9aa8bfe",
+        "passed": 48,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
+      "tag": {
+        "git_blob": "231c22530e052bd6f6d9405cd09dec478223464c",
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "678db9cad08698c2a15a6155bb70a41c5c7c7101",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx": {
+      "tag": {
+        "git_blob": "c5673afbdd476bd7a1f91c4acf440e150ed34c51",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c5673afbdd476bd7a1f91c4acf440e150ed34c51",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.structuredEditing.test.ts": {
+      "tag": {
+        "git_blob": "87230ada13a71f681018575a20686e20c6bb9969",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "87230ada13a71f681018575a20686e20c6bb9969",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.structuredEditing.test.ts"
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": {
+      "tag": {
+        "git_blob": "6ba611f0d61d3d54caf6d6229260d94fdfb23308",
+        "passed": 83,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8e22afe1e4ccf74db55d08e45531fb27e362d627",
+        "passed": 84,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecModalQaAnswer.test.tsx": {
+      "tag": {
+        "git_blob": "743bccd766c6b4b8e0aa7f39002af9f08baab4d4",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "743bccd766c6b4b8e0aa7f39002af9f08baab4d4",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModalQaAnswer.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecValidationHistoryPanel.test.tsx": {
+      "tag": {
+        "git_blob": "6f4cc1054ff884a1007a1a2067c66b3329870d07",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "6f4cc1054ff884a1007a1a2067c66b3329870d07",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecValidationHistoryPanel.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx": {
+      "tag": {
+        "git_blob": "19d2739c2e83970fcb42cf9c46881348f051d058",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "19d2739c2e83970fcb42cf9c46881348f051d058",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx": {
+      "tag": {
+        "git_blob": "1c82fefb45ccc37098762052ee6aa0fb3d1d741c",
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1c82fefb45ccc37098762052ee6aa0fb3d1d741c",
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {
+      "tag": {
+        "git_blob": "61d9de14fa9e2aaf4a4ebb0870588e5cc89d7e54",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "61d9de14fa9e2aaf4a4ebb0870588e5cc89d7e54",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/TestScenarioPolicyCompliance.test.tsx": {
+      "tag": {
+        "git_blob": "8ab5dd34e263db3b1ae28a5e1aadcbc80b69327f",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8ab5dd34e263db3b1ae28a5e1aadcbc80b69327f",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/TestScenarioPolicyCompliance.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/TextRequirementsTab.test.tsx": {
+      "tag": {
+        "git_blob": "9b78a587655c19681c3d6f6b770ad52a2645bd77",
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9b78a587655c19681c3d6f6b770ad52a2645bd77",
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/TextRequirementsTab.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/ValidationErrorDisplay.test.tsx": {
+      "tag": {
+        "git_blob": "dc36d451121f12402ee786bbfdbb84eb2a5234e3",
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dc36d451121f12402ee786bbfdbb84eb2a5234e3",
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/ValidationErrorDisplay.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/VerificationReportSubmission.test.tsx": {
+      "tag": {
+        "git_blob": "e3e369b8c95dbb4183a11e056ab1d105d960f9fa",
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e3e369b8c95dbb4183a11e056ab1d105d960f9fa",
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/VerificationReportSubmission.test.tsx"
+    },
+    "frontend/src/components/specs/__tests__/acceptanceCriteriaCoverage.test.ts": {
+      "tag": {
+        "git_blob": "c2e9d80731bf8bd69c3d0f5335b06d94552eefc3",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c2e9d80731bf8bd69c3d0f5335b06d94552eefc3",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/acceptanceCriteriaCoverage.test.ts"
+    },
+    "frontend/src/components/specs/__tests__/projectStructureModel.test.ts": {
+      "tag": {
+        "git_blob": "e0051d4a93fca02d7d7e973428d1adc7f44aab26",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e0051d4a93fca02d7d7e973428d1adc7f44aab26",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/projectStructureModel.test.ts"
+    },
+    "frontend/src/components/specs/__tests__/specSemanticAnchors.test.ts": {
+      "tag": {
+        "git_blob": "905a5e2abdae35f69ccce22c69b4faa62b8750f7",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "905a5e2abdae35f69ccce22c69b4faa62b8750f7",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/specs/__tests__/specSemanticAnchors.test.ts"
+    },
+    "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": {
+      "tag": {
+        "git_blob": "c42a430232cfea651b785bc44d2fd0298aee6377",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c42a430232cfea651b785bc44d2fd0298aee6377",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/stories/__tests__/StoriesPanel.test.tsx"
+    },
+    "frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
+      "tag": {
+        "git_blob": "1c3ed82afb47dde71dfc9e7e21cc3da5aa37a3df",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "6473341c20de6c3608e3c6383b412b7df59b2e63",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx"
+    },
+    "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {
+      "tag": {
+        "git_blob": "6460b6472456a2d9a6e43e21fc8b3851ed6d2188",
+        "passed": 25,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f2b34c175022cee8a78f5159da5b53eaf304bc9f",
+        "passed": 25,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx"
+    },
+    "frontend/src/components/traceability/__tests__/lineageStatusStyle.test.ts": {
+      "tag": {
+        "git_blob": "235381ad84b4366b02d69854a433614ce5929574",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "235381ad84b4366b02d69854a433614ce5929574",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/traceability/__tests__/lineageStatusStyle.test.ts"
+    },
+    "frontend/src/components/traceability/__tests__/useMeasuredLineageNodes.test.ts": {
+      "tag": {
+        "git_blob": "c908afa5502b8ccf37cbc1f0c90dded42e47f8f4",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c908afa5502b8ccf37cbc1f0c90dded42e47f8f4",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/traceability/__tests__/useMeasuredLineageNodes.test.ts"
+    },
+    "frontend/src/components/validation-cycle/__tests__/ValidationCyclePrimitives.test.tsx": {
+      "tag": {
+        "git_blob": "9a6413784550808418dd4d760feef7410485d24e",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9a6413784550808418dd4d760feef7410485d24e",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/components/validation-cycle/__tests__/ValidationCyclePrimitives.test.tsx"
+    },
+    "frontend/src/contexts/__tests__/ApiContext.identity.test.tsx": {
+      "tag": {
+        "git_blob": "cfb262703739555160f393ceb23cfb642b43963a",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "cfb262703739555160f393ceb23cfb642b43963a",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/contexts/__tests__/ApiContext.identity.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/useCognitivePendingBadges.test.tsx": {
+      "tag": {
+        "git_blob": "5bfb55bbdbc9de7354f57a51ce95722cea20887b",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "5bfb55bbdbc9de7354f57a51ce95722cea20887b",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/useCognitivePendingBadges.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {
+      "tag": {
+        "git_blob": "8e2218a9877aacd01b92a0cfefd3df04c99a5cf4",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8e2218a9877aacd01b92a0cfefd3df04c99a5cf4",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/useEscapeToClose.test.tsx": {
+      "tag": {
+        "git_blob": "fd46843d0c686fb388f39a0b4f19500c9f7e58f6",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "fd46843d0c686fb388f39a0b4f19500c9f7e58f6",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/useEscapeToClose.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/useKgLiveEvents.test.tsx": {
+      "tag": {
+        "git_blob": "64d157e84668ff239290b7f51f5f671ec3b7446b",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "64d157e84668ff239290b7f51f5f671ec3b7446b",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/useKgLiveEvents.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/useListSearch.test.tsx": {
+      "tag": {
+        "git_blob": "437bcacd1f1c311d1cb7c76149ac373b3dfeed67",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "437bcacd1f1c311d1cb7c76149ac373b3dfeed67",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/useListSearch.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/useOpaqueCursorPager.test.tsx": {
+      "tag": {
+        "git_blob": "c6e585961df29a9182fb7db0529b08a6b2ce5010",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c6e585961df29a9182fb7db0529b08a6b2ce5010",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/useOpaqueCursorPager.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/usePermissions.refresh.test.tsx": {
+      "tag": {
+        "git_blob": "963cca4e924e8e8c47e458066829adcd093b2a83",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "963cca4e924e8e8c47e458066829adcd093b2a83",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/usePermissions.refresh.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/usePermissions.ska.test.ts": {
+      "tag": {
+        "git_blob": "dd65e424ce70071b55721f06a91e184f608331e8",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dd65e424ce70071b55721f06a91e184f608331e8",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/usePermissions.ska.test.ts"
+    },
+    "frontend/src/hooks/__tests__/usePermissions.skb.test.ts": {
+      "tag": {
+        "git_blob": "67e190127813a871c1a700237dbe65be9e3fc6ee",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "67e190127813a871c1a700237dbe65be9e3fc6ee",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/usePermissions.skb.test.ts"
+    },
+    "frontend/src/hooks/__tests__/usePermissions.stateful.test.ts": {
+      "tag": {
+        "git_blob": "d4fdc6e5ca2cb0b1a2a05fa7a574cfb6e83190a5",
+        "passed": 34,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "d4fdc6e5ca2cb0b1a2a05fa7a574cfb6e83190a5",
+        "passed": 34,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/usePermissions.stateful.test.ts"
+    },
+    "frontend/src/hooks/__tests__/usePersistedPagination.test.tsx": {
+      "tag": {
+        "git_blob": "aca314884780b631ac35cef12c4e17f9260d3ad0",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "aca314884780b631ac35cef12c4e17f9260d3ad0",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/usePersistedPagination.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/useWorkspaceRevisions.access.test.tsx": {
+      "tag": {
+        "git_blob": "8a2cf4cbb30e8f692d42b76876a90b29d00b5a50",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8a2cf4cbb30e8f692d42b76876a90b29d00b5a50",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/useWorkspaceRevisions.access.test.tsx"
+    },
+    "frontend/src/hooks/__tests__/workspaceRevisionWatch.test.ts": {
+      "tag": {
+        "git_blob": "1728993dbc2d047594d0280fbe464eaae20d0c62",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1728993dbc2d047594d0280fbe464eaae20d0c62",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/__tests__/workspaceRevisionWatch.test.ts"
+    },
+    "frontend/src/hooks/useBoardRuntimeActivation.test.tsx": {
+      "tag": {
+        "git_blob": "78b2707c03763500b14f4e21f1814135e322ea6d",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "78b2707c03763500b14f4e21f1814135e322ea6d",
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/hooks/useBoardRuntimeActivation.test.tsx"
+    },
+    "frontend/src/lib/__tests__/authFetch.test.ts": {
+      "tag": {
+        "git_blob": "e627b1d2984472e20a451b807fe317427e9bd527",
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e627b1d2984472e20a451b807fe317427e9bd527",
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/lib/__tests__/authFetch.test.ts"
+    },
+    "frontend/src/lib/__tests__/exportMarkdown.test.ts": {
+      "tag": {
+        "git_blob": "02219d96ee5e040b6926255143bddd670b8206d7",
+        "passed": 42,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "02219d96ee5e040b6926255143bddd670b8206d7",
+        "passed": 42,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/lib/__tests__/exportMarkdown.test.ts"
+    },
+    "frontend/src/lib/__tests__/getErrorMessage.test.ts": {
+      "tag": {
+        "git_blob": "863bddea1bbd8f2a5021ed3a420ffe53c8280c4c",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "863bddea1bbd8f2a5021ed3a420ffe53c8280c4c",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/lib/__tests__/getErrorMessage.test.ts"
+    },
+    "frontend/src/lib/__tests__/qaAnswerSubmit.test.ts": {
+      "tag": {
+        "git_blob": "e87ba4fbcfae5a88fbc4eeae6e1e7a3d5351d14a",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e87ba4fbcfae5a88fbc4eeae6e1e7a3d5351d14a",
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/lib/__tests__/qaAnswerSubmit.test.ts"
+    },
+    "frontend/src/lib/__tests__/r4ScopeGuard.test.ts": {
+      "tag": {
+        "git_blob": "7a88191d688252750ae88cc0d05ee84e87513433",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "7a88191d688252750ae88cc0d05ee84e87513433",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/lib/__tests__/r4ScopeGuard.test.ts"
+    },
+    "frontend/src/lib/__tests__/readinessEvents.test.tsx": {
+      "tag": {
+        "git_blob": "21b0411113af6be5587b71c31ffcba4387bafad2",
+        "passed": 24,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "21b0411113af6be5587b71c31ffcba4387bafad2",
+        "passed": 24,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/lib/__tests__/readinessEvents.test.tsx"
+    },
+    "frontend/src/lib/__tests__/toastError.test.tsx": {
+      "tag": {
+        "git_blob": "402546b035d087a0a19a6d52c9c8cf06d7435340",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "402546b035d087a0a19a6d52c9c8cf06d7435340",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/lib/__tests__/toastError.test.tsx"
+    },
+    "frontend/src/lib/entity-export/reportRenderers.test.ts": {
+      "tag": {
+        "git_blob": "de2678c5d3be3a9c8531980b967566cbcc72d4cc",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "de2678c5d3be3a9c8531980b967566cbcc72d4cc",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/lib/entity-export/reportRenderers.test.ts"
+    },
+    "frontend/src/services/__tests__/api.architectureCandidates.test.ts": {
+      "tag": {
+        "git_blob": "8d286fafed6e09ab532493e287cdfad548bada15",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "8d286fafed6e09ab532493e287cdfad548bada15",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.architectureCandidates.test.ts"
+    },
+    "frontend/src/services/__tests__/api.architectureClassifications.test.ts": {
+      "tag": {
+        "git_blob": "abc653ad5bdd617585abba64997dcc1bd13068f3",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "abc653ad5bdd617585abba64997dcc1bd13068f3",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.architectureClassifications.test.ts"
+    },
+    "frontend/src/services/__tests__/api.boardDeletion.test.ts": {
+      "tag": {
+        "git_blob": "59137f1bbe2489d64a21084fc6c14e94335ac104",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "59137f1bbe2489d64a21084fc6c14e94335ac104",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.boardDeletion.test.ts"
+    },
+    "frontend/src/services/__tests__/api.checklistBinding.test.ts": {
+      "tag": {
+        "git_blob": "dc1e95c7f8b572b5fdd69ba0302da956ecd38155",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dc1e95c7f8b572b5fdd69ba0302da956ecd38155",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.checklistBinding.test.ts"
+    },
+    "frontend/src/services/__tests__/api.codeTraceability.test.ts": {
+      "tag": {
+        "git_blob": "ab890e2ed6b846a807d3a9b7d1c30dc94ba28bae",
+        "passed": 17,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "ab890e2ed6b846a807d3a9b7d1c30dc94ba28bae",
+        "passed": 17,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.codeTraceability.test.ts"
+    },
+    "frontend/src/services/__tests__/api.guidelineUnlink.test.ts": {
+      "tag": null,
+      "lite": {
+        "git_blob": "4ce1d0dd55872f1b4164fc5dec815a373481184a",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": null
+    },
+    "frontend/src/services/__tests__/api.guidelinesCurrent.test.ts": {
+      "tag": {
+        "git_blob": "e2025e03ced3802d628e46a5cb409009119afe02",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e2025e03ced3802d628e46a5cb409009119afe02",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.guidelinesCurrent.test.ts"
+    },
+    "frontend/src/services/__tests__/api.knowledgePropagation.test.ts": {
+      "tag": {
+        "git_blob": "f0c6f0333df0a2607cd29df7688cad7a806e3a7c",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f0c6f0333df0a2607cd29df7688cad7a806e3a7c",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.knowledgePropagation.test.ts"
+    },
+    "frontend/src/services/__tests__/api.pagination.test.ts": {
+      "tag": {
+        "git_blob": "c76ed7d6ce152037233d2173988f5df3b2bb85ed",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c76ed7d6ce152037233d2173988f5df3b2bb85ed",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.pagination.test.ts"
+    },
+    "frontend/src/services/__tests__/api.permissionPresets.test.ts": {
+      "tag": {
+        "git_blob": "36f40c00e40d7c6ab14e1844f90894a6f6e6b181",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "36f40c00e40d7c6ab14e1844f90894a6f6e6b181",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.permissionPresets.test.ts"
+    },
+    "frontend/src/services/__tests__/api.projectStructure.test.ts": {
+      "tag": {
+        "git_blob": "80b1d122a84898adf172a8ee5e01d3f6fff079fa",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "80b1d122a84898adf172a8ee5e01d3f6fff079fa",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.projectStructure.test.ts"
+    },
+    "frontend/src/services/__tests__/api.qualityAssessments.test.ts": {
+      "tag": {
+        "git_blob": "6af9d60c38a0276b968f73264fc26067b3765cac",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "6af9d60c38a0276b968f73264fc26067b3765cac",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.qualityAssessments.test.ts"
+    },
+    "frontend/src/services/__tests__/api.refinementAmbiguityGate.test.ts": {
+      "tag": {
+        "git_blob": "3778db4903a8740d9f64d2f47adea5190f95f823",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "3778db4903a8740d9f64d2f47adea5190f95f823",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.refinementAmbiguityGate.test.ts"
+    },
+    "frontend/src/services/__tests__/api.requirementVerification.test.ts": {
+      "tag": {
+        "git_blob": "77fc3d889250b5496fdf417ce1d609f8288f2412",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "77fc3d889250b5496fdf417ce1d609f8288f2412",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.requirementVerification.test.ts"
+    },
+    "frontend/src/services/__tests__/api.specDependencies.test.ts": {
+      "tag": {
+        "git_blob": "86c9f1339e4ec2242090246c951167a7e3ce11e6",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "86c9f1339e4ec2242090246c951167a7e3ce11e6",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.specDependencies.test.ts"
+    },
+    "frontend/src/services/__tests__/api.stories.test.ts": {
+      "tag": {
+        "git_blob": "0ad7d3719a04af9a19d877fd9e4cba9d313df497",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0ad7d3719a04af9a19d877fd9e4cba9d313df497",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.stories.test.ts"
+    },
+    "frontend/src/services/__tests__/api.structuredSpecEntities.test.ts": {
+      "tag": {
+        "git_blob": "c8297c759c24e95bd9b766b136d50b8b250cd99e",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c8297c759c24e95bd9b766b136d50b8b250cd99e",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.structuredSpecEntities.test.ts"
+    },
+    "frontend/src/services/__tests__/api.taskValidation.test.ts": {
+      "tag": {
+        "git_blob": "c04ba3d32e15b3317c3e99f6f0c4f2fc0acc6def",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c04ba3d32e15b3317c3e99f6f0c4f2fc0acc6def",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.taskValidation.test.ts"
+    },
+    "frontend/src/services/__tests__/api.testScenarioStatus.test.ts": {
+      "tag": {
+        "git_blob": "d30fd72646c607e408636ebba9a11afd68ee57df",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "d30fd72646c607e408636ebba9a11afd68ee57df",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.testScenarioStatus.test.ts"
+    },
+    "frontend/src/services/__tests__/api.traceability.test.ts": {
+      "tag": {
+        "git_blob": "31721e480c9c06d623398c735a7a21d2437034a3",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "31721e480c9c06d623398c735a7a21d2437034a3",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/api.traceability.test.ts"
+    },
+    "frontend/src/services/__tests__/learning-capture-api.test.tsx": {
+      "tag": {
+        "git_blob": "9a3fbabafd6c9b1b111291d25ea34305f989b994",
+        "passed": 43,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9a3fbabafd6c9b1b111291d25ea34305f989b994",
+        "passed": 43,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/learning-capture-api.test.tsx"
+    },
+    "frontend/src/services/__tests__/policy-compliance-telemetry.test.ts": {
+      "tag": {
+        "git_blob": "b2e3bcd1fd38165dcc7f760f3357c56220e6c376",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "b2e3bcd1fd38165dcc7f760f3357c56220e6c376",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/__tests__/policy-compliance-telemetry.test.ts"
+    },
+    "frontend/src/services/api.bugClusters.test.tsx": {
+      "tag": {
+        "git_blob": "1afc11e3edfbb0efa6862bf0878ee97bda493234",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1afc11e3edfbb0efa6862bf0878ee97bda493234",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/api.bugClusters.test.tsx"
+    },
+    "frontend/src/services/api.decisionImpact.test.tsx": {
+      "tag": {
+        "git_blob": "9b0822b143206568049144faa522eddeb007b511",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "9b0822b143206568049144faa522eddeb007b511",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/api.decisionImpact.test.tsx"
+    },
+    "frontend/src/services/api.designSystems.test.tsx": {
+      "tag": {
+        "git_blob": "0a92a75196f4137f0ba5c1d1aef8577b525cde1f",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "0a92a75196f4137f0ba5c1d1aef8577b525cde1f",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/api.designSystems.test.tsx"
+    },
+    "frontend/src/services/api.kgEffectiveness.test.tsx": {
+      "tag": {
+        "git_blob": "66f952d97b7211256fbc9aaea3d780cac9fb8737",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "66f952d97b7211256fbc9aaea3d780cac9fb8737",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/api.kgEffectiveness.test.tsx"
+    },
+    "frontend/src/services/api.knowledgeWorkspace.test.tsx": {
+      "tag": {
+        "git_blob": "c889ed0c8e603cef9a81e23a2699ea5ca0ea9f54",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c889ed0c8e603cef9a81e23a2699ea5ca0ea9f54",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/api.knowledgeWorkspace.test.tsx"
+    },
+    "frontend/src/services/api.lineageQuery.test.tsx": {
+      "tag": {
+        "git_blob": "1f25a5a0be8e1b05e0a886c2b15b4d2cb1d8a54c",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "1f25a5a0be8e1b05e0a886c2b15b4d2cb1d8a54c",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/api.lineageQuery.test.tsx"
+    },
+    "frontend/src/services/api.specCoverage.test.tsx": {
+      "tag": {
+        "git_blob": "6c85837d75f57d5eb7bb05ec52beaeda9e02e92d",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "6c85837d75f57d5eb7bb05ec52beaeda9e02e92d",
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/api.specCoverage.test.tsx"
+    },
+    "frontend/src/services/cognitive-readiness-api.test.ts": {
+      "tag": {
+        "git_blob": "76e1c226494ae4b805b80746507ae5a2c800b4d4",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "76e1c226494ae4b805b80746507ae5a2c800b4d4",
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/cognitive-readiness-api.test.ts"
+    },
+    "frontend/src/services/effectiveResources.test.ts": {
+      "tag": {
+        "git_blob": "dcb3a811e81bf7de14e40f9cb30c55da6179ba49",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "dcb3a811e81bf7de14e40f9cb30c55da6179ba49",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/effectiveResources.test.ts"
+    },
+    "frontend/src/services/entity-export-api.test.ts": {
+      "tag": {
+        "git_blob": "5e09c432af344be0383fc0a82c36f8ca68abb875",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "5e09c432af344be0383fc0a82c36f8ca68abb875",
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/entity-export-api.test.ts"
+    },
+    "frontend/src/services/kg-api.auth.test.ts": {
+      "tag": {
+        "git_blob": "e943b1f9f1c3d5e51da43a15831dd207bf5916be",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "e943b1f9f1c3d5e51da43a15831dd207bf5916be",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/kg-api.auth.test.ts"
+    },
+    "frontend/src/services/policy-governance-api.test.ts": {
+      "tag": {
+        "git_blob": "2e37e77e6d99932d9c9993e1fed15d24ae3ce0d8",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "541fd36cd3eaf8ee9990d76b5a4e0fd3170fb689",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/policy-governance-api.test.ts"
+    },
+    "frontend/src/services/research-decisions-api.test.ts": {
+      "tag": {
+        "git_blob": "97557769632e843c5732aeebd6bdb811b360fd0a",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "97557769632e843c5732aeebd6bdb811b360fd0a",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/services/research-decisions-api.test.ts"
+    },
+    "frontend/src/store/__tests__/dashboard.addBoard.test.ts": {
+      "tag": {
+        "git_blob": "86e6a715d6eb557fba3d4c018ec7736cfd466dad",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "86e6a715d6eb557fba3d4c018ec7736cfd466dad",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/store/__tests__/dashboard.addBoard.test.ts"
+    },
+    "frontend/src/store/__tests__/dashboard.pagination.test.ts": {
+      "tag": {
+        "git_blob": "d66c20cef1ed49d216bf9f9bee10783f80302a85",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "d66c20cef1ed49d216bf9f9bee10783f80302a85",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/store/__tests__/dashboard.pagination.test.ts"
+    },
+    "frontend/src/types/__tests__/resourceGateTypes.designsystem.test.ts": {
+      "tag": {
+        "git_blob": "f8d37e2ecfa973281cf2d6ecde263956ae1979c4",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "f8d37e2ecfa973281cf2d6ecde263956ae1979c4",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/src/types/__tests__/resourceGateTypes.designsystem.test.ts"
+    },
+    "frontend/tests/unit/forceLayout.bench.test.ts": {
+      "tag": {
+        "git_blob": "c9ced7c889d92fbb7144354e46d1ace1f5c57dff",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "c9ced7c889d92fbb7144354e46d1ace1f5c57dff",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/tests/unit/forceLayout.bench.test.ts"
+    },
+    "frontend/tests/unit/forceLayout.test.ts": {
+      "tag": {
+        "git_blob": "87e599a35d1183cd2ea2ea27739ac673fe5316fa",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "87e599a35d1183cd2ea2ea27739ac673fe5316fa",
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/tests/unit/forceLayout.test.ts"
+    },
+    "frontend/tests/unit/frontendContract.test.mjs": {
+      "tag": {
+        "git_blob": "5e7437a3193641fdcefd3884adb6a36e4b52b6fb",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "5e7437a3193641fdcefd3884adb6a36e4b52b6fb",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/tests/unit/frontendContract.test.mjs"
+    },
+    "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts": {
+      "tag": {
+        "git_blob": "ca0765985604320c7f81871195f45b6acdae2346",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lite": {
+        "git_blob": "931e7aceeeee865935d8997be274ffe4d491d0f8",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "pinned_test_file_id": "frontend_test_files:community:frontend/tests/unit/frontendCredentialSurfaceGate.test.ts"
+    }
+  },
+  "scope": "Completed Vitest selections on the archived Community tag and R5 frontend tree. Browser flow and visual parity are qualified separately."
+}

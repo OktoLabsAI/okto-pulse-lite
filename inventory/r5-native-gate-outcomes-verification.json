@@ -1,0 +1,154 @@
+{
+  "scope": "Native Spec lifecycle and decomposition decisions, and the run-time boundaries of the retained operator override.",
+  "authority": [
+    "M02",
+    "M04",
+    "M08",
+    "R01",
+    "R02",
+    "A1-06",
+    "A1-07",
+    "A16",
+    "A46",
+    "A68"
+  ],
+  "pinned": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "candidate_commit": "dead9c9412de24b294bfb0a98828415cfccb5766",
+  "previous_commit": "e9fa2761510a5d90e1f242944813130cb1813b23",
+  "before": {
+    "focused_regression": {
+      "outcomes": {
+        "failure": 1
+      },
+      "junit_sha256": "314255c380a5f07376af6a663f63ca2b58303d15a3cd1a69e64d01c107c4f627",
+      "files": [
+        "tests.test_lite_completion"
+      ]
+    },
+    "observed_reason": "transition_rejected"
+  },
+  "verified_gate_rows": {
+    "spec_qualitative_evaluation": {
+      "source": "SpecService.spec_decomposition_verdict",
+      "preview": "pulse_read with profile allowed_transitions",
+      "mutation": "pulse_transition with action start",
+      "tested_board_policy": {
+        "auto_validate": false,
+        "require_spec_validation": false
+      },
+      "blocked_without_current_evaluation_reason": "spec_evaluation_required",
+      "blocked_write_preserves_status_revision_and_receipt_absence": true,
+      "stable_codes_exercised_in_installed_domain": [
+        "spec_evaluation_required",
+        "spec_evaluation_below_threshold",
+        "spec_evaluation_rejected"
+      ],
+      "historical_evaluations": "A reopen retains recorded verdicts and scopes them to their original edition."
+    },
+    "state_transition": {
+      "source": "Core SDLC transition registry",
+      "draft_to_execution": {
+        "code": "UNSUPPORTED_ACTION",
+        "reason": "transition_not_available"
+      },
+      "allowed_route": "The same authorized author enters Review, records the required assessments, and starts execution from Validated.",
+      "persisted_author_matches_reviewers": true
+    },
+    "human_control_required": {
+      "lifecycle_admission": "The authorized author can assess and start the same Spec.",
+      "retained_override": "The native MCP explicit ambiguity-skip request is refused without mutation. The existing operator REST action rejects a stale edition and persists a current override with its actor and reason."
+    }
+  },
+  "runtime_scope": "The execution policy and relational state were exercised on disposable test stores.",
+  "test_suites": {
+    "source_transports": {
+      "outcomes": {
+        "passed": 3
+      },
+      "junit_sha256": "dfbbd2ca22df50264a5cbb670467426ce9836b73590d0e9e783e0d8385b2520d",
+      "files": [
+        "tests.test_lite_completion",
+        "tests.test_lite_mcp_allowed_transitions",
+        "tests.test_lite_quality_assessment_transport"
+      ]
+    },
+    "source_decomposition_and_reopen": {
+      "outcomes": {
+        "passed": 25
+      },
+      "junit_sha256": "41d04abc06981dba36d4badcd3a036c03dd9464dc8704720f12c3f331f113d3f",
+      "files": [
+        "tests.test_spec_evaluation_reopen_characterization",
+        "upstream.core.tests.test_spec_evaluation_currentness"
+      ]
+    },
+    "external_wheel": {
+      "outcomes": {
+        "passed": 28
+      },
+      "junit_sha256": "7272832bb5d2b6f3b667a1b9cac717d8e1bd156724a250f80298847d99aaa03d",
+      "files": [
+        "tests.test_lite_completion",
+        "tests.test_lite_mcp_allowed_transitions",
+        "tests.test_lite_quality_assessment_transport",
+        "tests.test_spec_evaluation_currentness",
+        "tests.test_spec_evaluation_reopen_characterization"
+      ],
+      "origins": {
+        "core": "D:\\tmp\\r5-native-gate-outcomes\\venv\\Lib\\site-packages\\core\\__init__.py",
+        "pulse_lite": "D:\\tmp\\r5-native-gate-outcomes\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+      }
+    }
+  },
+  "wheel": {
+    "verification": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "f2db14da10c6376c70818bfd0a4b2af6347ad3a0ad15e7e233d3a7443d65037d",
+      "wheel_sha256": "8b3d10e50a4467eff4edbecbc695a9caae011812c6800f1b9fc3952b040a366a",
+      "installed_member_count": 1486
+    },
+    "preceding_sha256": "e5751b675c1fbaf5c4c9e381d99fef19d27990b1d70d6a90fd38ddf9e817bc57",
+    "changed_members": [
+      "core/application/use_cases/allowed_transitions.py",
+      "core/domain/spec_evaluation.py",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ],
+    "byte_identical_members": 1484
+  },
+  "public_contracts": {
+    "native_tools": 290,
+    "lite_tools": 19,
+    "lite_resources": 8,
+    "openapi_operations": 463,
+    "sha256": {
+      "lite": "ef8194ab7597dd26f20a59913bfe6a19259b2e25c1f4a405576c9b9120ff7216",
+      "native_tools": "07731c9bd585b0ae80d11b79af4037f9f5b6fd57c8a664b55c735d138cd2b636",
+      "rest": "2cedac696f5dd69d9c30980aa83e1c84beb4aa5b64f950f73b0b066fa994d58e"
+    },
+    "exact_match": true
+  },
+  "f16": {
+    "report_sha256": "62c0e61bc98c1702bce2583e74873524c52fa8013b05bd2e9bd83f375019a733",
+    "ownership_rows": 9860,
+    "zero_budgets": [
+      "import_boundary_baseline",
+      "singleton_baseline",
+      "dependency_temporary_exceptions",
+      "graph_runtime_compatibility",
+      "rebuild_artifact_compatibility",
+      "community_private_reach_ins",
+      "community_adapter_bridges",
+      "af35_relational_residue"
+    ]
+  },
+  "file_audit": {
+    "pinned_files": 5338,
+    "verified_file_reviews": 86,
+    "report_sha256": "e47934c44a701e5e8cf07222f11ec4c6c40c7c5b91e47d466fa3b981f513c7f7"
+  }
+}

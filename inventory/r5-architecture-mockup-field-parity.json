@@ -1,0 +1,120 @@
+{
+  "acceptance": [
+    "A24",
+    "A25",
+    "A26",
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A85",
+    "A86",
+    "A88",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "K09",
+    "K15",
+    "K17",
+    "A1-09",
+    "A1-10",
+    "A1-14"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "3dfeba8e4ce45213bc0061dba329202331e12e0fe05fc96073abefcabb534536",
+  "preceding_wheel_sha256": "92f4ecbe8326f96ed8468449fc33e6ff4a68f129405150a2b62173e9410080f1",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_resources.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "pulse_lite/resources/mcp-contracts/pulse_list.input.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_list.output.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_resource_save.input.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_resource_save.output.schema.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "rest_matches_preceding_installed_document": true,
+  "rest_routes_resolved_in_installed_openapi": [
+    "DELETE /api/v1/architecture/{design_id}",
+    "GET /api/v1/architecture/propagation-report",
+    "GET /api/v1/architecture/{design_id}",
+    "GET /api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "GET /api/v1/boards/{board_id}/architecture/schema",
+    "GET /api/v1/cards/{card_id}/architecture",
+    "GET /api/v1/ideations/{ideation_id}/architecture",
+    "GET /api/v1/refinements/{refinement_id}/architecture",
+    "GET /api/v1/specs/{spec_id}/architecture",
+    "PATCH /api/v1/architecture/{design_id}",
+    "PATCH /api/v1/ideations/{ideation_id}",
+    "PATCH /api/v1/refinements/{refinement_id}",
+    "PATCH /api/v1/specs/{spec_id}",
+    "PATCH /api/v1/stories/{story_id}",
+    "PATCH /api/v1/{entity_type}/{entity_id}/screen-mockups/{screen_id}",
+    "POST /api/v1/architecture/validate",
+    "POST /api/v1/architecture/{design_id}/diagrams/import-excalidraw",
+    "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups",
+    "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations",
+    "POST /api/v1/ideations/{ideation_id}/architecture",
+    "POST /api/v1/refinements/{refinement_id}/architecture",
+    "POST /api/v1/specs/{spec_id}/architecture",
+    "POST /api/v1/{entity_type}/{entity_id}/screen-mockups"
+  ],
+  "crosswalk_counts": {
+    "CHECKPOINT": 282,
+    "PASS": 8
+  },
+  "mapped_operations": [
+    "okto_pulse_add_architecture_design",
+    "okto_pulse_add_screen_mockup",
+    "okto_pulse_annotate_mockup",
+    "okto_pulse_copy_mockups_to_card",
+    "okto_pulse_delete_architecture_design",
+    "okto_pulse_delete_screen_mockup",
+    "okto_pulse_dump_architecture_diagram",
+    "okto_pulse_get_architecture_design",
+    "okto_pulse_get_architecture_design_schema",
+    "okto_pulse_import_excalidraw_architecture_diagram",
+    "okto_pulse_list_architecture_designs",
+    "okto_pulse_list_architecture_propagation_report",
+    "okto_pulse_list_screen_mockups",
+    "okto_pulse_update_architecture_design",
+    "okto_pulse_update_screen_mockup",
+    "okto_pulse_validate_architecture_design_payload"
+  ],
+  "pending_field_level_mappings": 104,
+  "verification": {
+    "preceding_wheel_rejects_empty_design_and_html_placeholder": {
+      "expected_failures": 2,
+      "junit_sha256": "9d2185b3509612210279a900a0e460fdf964dd911fd81c393eb3fcf4216d4be3"
+    },
+    "source_before_final_design_system_and_annotation_assertions": {
+      "passed": 4,
+      "failed": 0,
+      "junit_sha256": "f0b70504426d3546929d0271376fc786c64216e628cbb104b0d3474a7e795969"
+    },
+    "installed": {
+      "resources": {
+        "passed": 4,
+        "failed": 0,
+        "junit_sha256": "449be9a0ebf849a688dae9196579789fadc492612acaec2433dcdb0bdcd9b706"
+      },
+      "host": {
+        "passed": 5,
+        "failed": 0,
+        "junit_sha256": "4c39e54e7abc8fe81d6e1eccbf857ec9505303767a2dc4ee2c82b720c68ca976"
+      }
+    }
+  },
+  "runtime_observations": [
+    "Architecture field mappings cover native schema and critique, commit intent, design writes, detail and summary hydration, Excalidraw import and typed payload, propagation reports and versioned deletion. Mermaid source editing, malformed-source rejection and version history passed the retained integration case.",
+    "The direct mockup list preserves parent scope, exact filter and offset selection, total, schema fields and opt-in sanitized HTML across Story, Ideation, Refinement, Spec and Card.",
+    "Mockup saves preserve advisory and passing Design System outcomes and actionable blocking details. A stale edit conflicts and a rejected creation leaves the collection intact. Both recorded Design System identity and evidence are returned on direct list pages.",
+    "Native mockup annotations and selected Card copies stay supported. The retained source collection writes remove the requested screen on the four source types and preserve the Card snapshot."
+  ]
+}

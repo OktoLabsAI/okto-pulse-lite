@@ -1,0 +1,209 @@
+{
+  "authority": [
+    "A1-13",
+    "K09",
+    "K12",
+    "A61",
+    "A68"
+  ],
+  "source_commit": "8d2536682123d3213f09342f48fcaa8fb36d7ad7",
+  "frontend_tree": "b88f65d8b02957f55ca27da7d45a99e684cef862",
+  "scope": "Guideline previews, historical scores, revision authority, transfer and the policy client on the tested frontend.",
+  "passed_cases": 79,
+  "test_files": 7,
+  "typecheck_passed": true,
+  "groups": [
+    {
+      "name": "Impact and fenced adoption",
+      "test": "GuidelineImpactDialog.test.tsx",
+      "titles": [
+        "previews enforcement and confidence changes with read-only legacy thresholds",
+        "adopts using the preview identity and binding-head fence",
+        "surfaces stale binding conflicts and requires a fresh preview"
+      ],
+      "passed_cases_in_file": 7,
+      "test_file": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+      "evidence_links": [
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#<module>::1",
+          "candidate_declaration": "<module>"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307",
+          "candidate_declaration": "GuidelineImpactDialog"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:default:1462",
+          "candidate_declaration": "GuidelineImpactDialog"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialogProps:GuidelineImpactDialogProps:84",
+          "candidate_declaration": "GuidelineImpactDialogProps"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#MetricOverrideCard::232",
+          "candidate_declaration": "MetricThresholdCard"
+        },
+        {
+          "pinned_id": "resource_candidates:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx",
+          "candidate_path": "frontend/src/components/guidelines/GuidelineImpactDialog.tsx"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx#<module>::1",
+          "candidate_declaration": "<module>"
+        },
+        {
+          "pinned_id": "resource_candidates:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+          "candidate_path": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"
+        }
+      ],
+      "source_blobs": {
+        "frontend/src/components/guidelines/GuidelineImpactDialog.tsx": "c631b5288d0057ffd87b7ffa0e07595acf8367aa",
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": "4424f51f8b118072552bf6dd2b2729562567c3b2"
+      }
+    },
+    {
+      "name": "Revision and retained score history",
+      "test": "GuidelineRevisionEditor.test.tsx",
+      "titles": [
+        "shows fixed Confidence and all legacy metrics without exposing authoring",
+        "keeps edits and the idempotency key on retry, but changes the key for a new payload",
+        "preserves current metrics in a text-only revision without metric-author authority"
+      ],
+      "passed_cases_in_file": 7,
+      "test_file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+      "evidence_links": [
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#<module>::1",
+          "candidate_declaration": "<module>"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651",
+          "candidate_declaration": "GuidelineRevisionEditor"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SemanticMetricCard::185",
+          "candidate_declaration": "LegacyMetricCard"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SystemConfidenceCard::128",
+          "candidate_declaration": "SystemConfidenceCard"
+        },
+        {
+          "pinned_id": "resource_candidates:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+          "candidate_path": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx#<module>::1",
+          "candidate_declaration": "<module>"
+        },
+        {
+          "pinned_id": "resource_candidates:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+          "candidate_path": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx"
+        }
+      ],
+      "source_blobs": {
+        "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": "4b891b782dfc7e770a67ee64e041497439b39135",
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": "bfbaf4eea44bbeaf8c4521ae090c52fa51ba6deb"
+      }
+    },
+    {
+      "name": "Policy import, export and validation",
+      "test": "GuidelinesPanel.import-export.test.tsx",
+      "titles": [
+        "exports guideline-export/v3 semantic metrics without a legacy envelope",
+        "dry-runs a v3 import before committing and refreshes policy lists",
+        "stops after a conflicting dry-run and never overwrites history",
+        "rejects legacy and malformed envelopes before any API mutation"
+      ],
+      "passed_cases_in_file": 30,
+      "test_file": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+      "evidence_links": [
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#<module>::1",
+          "candidate_declaration": "<module>"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#GuidelinePolicyTransfer:GuidelinePolicyTransfer:1164",
+          "candidate_declaration": "GuidelinePolicyTransfer"
+        },
+        {
+          "pinned_id": "resource_candidates:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx",
+          "candidate_path": "frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx"
+        },
+        {
+          "pinned_id": "resource_candidates:community:frontend/src/components/guidelines/GuidelinesPanel.tsx",
+          "candidate_path": "frontend/src/components/guidelines/GuidelinesPanel.tsx"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx#<module>::1",
+          "candidate_declaration": "<module>"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx#ENVELOPE::46",
+          "candidate_declaration": "ENVELOPE"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx#METRIC::56",
+          "candidate_declaration": "METRIC"
+        },
+        {
+          "pinned_id": "resource_candidates:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+          "candidate_path": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx"
+        }
+      ],
+      "source_blobs": {
+        "frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx": "e1ec3d074ba9afc2cfccfb2befa5bf0b75150d2e",
+        "frontend/src/components/guidelines/GuidelinesPanel.tsx": "d5e7ccde7f54bf068c556b0cf3c1a3e08a18baea",
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": "9f18ca958cae6f38f2fec31469a41963c59d4d8b"
+      }
+    },
+    {
+      "name": "Policy API request and response shapes",
+      "test": "policy-governance-api.test.ts",
+      "titles": [
+        "covers semantic revision, preview, and adoption with exact binding fences",
+        "round-trips the v3 semantic export/import envelope without stripping null authority",
+        "preserves the canonical structured error and remediation fields"
+      ],
+      "passed_cases_in_file": 8,
+      "test_file": "frontend/src/services/policy-governance-api.test.ts",
+      "evidence_links": [
+        {
+          "pinned_id": "ui_components:community:frontend/src/services/policy-governance-api.ts#<module>::1",
+          "candidate_declaration": "<module>"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/services/policy-governance-api.ts#PolicyGovernanceApi:PolicyGovernanceApi:236",
+          "candidate_declaration": "PolicyGovernanceApi"
+        },
+        {
+          "pinned_id": "ui_components:community:frontend/src/services/policy-governance-api.test.ts#<module>::1",
+          "candidate_declaration": "<module>"
+        }
+      ],
+      "source_blobs": {
+        "frontend/src/services/policy-governance-api.ts": "1683be44d67b85f95f02a41cc85069351e7fb530",
+        "frontend/src/services/policy-governance-api.test.ts": "541fd36cd3eaf8ee9990d76b5a4e0fd3170fb689"
+      }
+    }
+  ],
+  "artifacts": {
+    "vitest_json": {
+      "path": "D:/tmp/r5-igr/8d253668-guideline-frontend/vitest.json",
+      "sha256": "3e3069d27da264fb7996a9bf5daeea48040b8206f3d5e7a24399660fbc23893a"
+    },
+    "vitest_log": {
+      "path": "D:/tmp/r5-igr/8d253668-guideline-frontend/vitest.log",
+      "sha256": "b3260d5bd92f52d8149cc76edacdcf7d1179fb9ebbc768d88f18337304fe6b05"
+    },
+    "typescript_log": {
+      "path": "D:/tmp/r5-igr/8d253668-guideline-frontend/typescript-current.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typescript_exit": {
+      "path": "D:/tmp/r5-igr/8d253668-guideline-frontend/typescript-current-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  }
+}

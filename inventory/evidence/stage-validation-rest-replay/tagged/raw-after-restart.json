@@ -1,0 +1,662 @@
+{
+  "spec.audit.current.restart": {
+    "method": "GET",
+    "route": "/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+    "status": 200,
+    "body": {
+      "subject_type": "spec",
+      "subject_id": "fbc52cee-8505-464c-a5ce-5cbc839b8c0a",
+      "result_id": "qar_882b7655fb374fb6ade010f8f0c7c82e",
+      "result_type": "requirement_lint",
+      "subject_edition": 1,
+      "technical_audit": {
+        "receipt_id": "qar_882b7655fb374fb6ade010f8f0c7c82e",
+        "subject_version": 3,
+        "head_revision": 1,
+        "digests": {
+          "content": "e5a456a880d31276c9fc1330ec493801dfaa24b542153149027cbd6aa8b66d61",
+          "clarification": "f177a798966971458314efc8c1856bbd534b75e1bc6afb1761a6d46dcbb35301",
+          "ruleset": "e297657e5b9492373cb0c6cd84adb8460819fa828be4618b5bb1ce98c5a9cea0",
+          "taxonomy": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy": "79377bf60b6e96efea22d079d89abc11b46165913168f5e5589b61cd36782a48",
+          "input": "58a30575a7f90f00c4f8e076b9d588faef660780a079cd119e2c816863e15d98"
+        },
+        "visible_exception_types": [
+          "policy_skip",
+          "policy_waiver"
+        ],
+        "exceptions": []
+      }
+    }
+  },
+  "export.preflight.current.restart": {
+    "method": "POST",
+    "route": "/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/preflight",
+    "status": 200,
+    "body": {
+      "schema_version": "entity-export-bundle/v1",
+      "formats": [
+        "markdown",
+        "html"
+      ],
+      "scope": "current",
+      "identity": {
+        "entity_type": "ideation",
+        "entity_id": "497cea29-0954-44b5-81c2-b1b5d6908ce8",
+        "title": "Export layout proof revised",
+        "status": "draft",
+        "version": 2,
+        "edition": 1
+      },
+      "entity": {
+        "entity_type": "ideation",
+        "entity_id": "497cea29-0954-44b5-81c2-b1b5d6908ce8",
+        "title": "Export layout proof revised",
+        "status": "draft",
+        "version": 2,
+        "edition": 1
+      },
+      "snapshot_fingerprint": "cf7eea87c2d919d93ad47175b88cb60c079f9a19f13a6709aaf6b76385315c67",
+      "sections": [
+        {
+          "section_key": "base",
+          "status": "included",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "schema_version": "entity-export-base/v1",
+          "required_permission": "ideation.entity.read",
+          "total_count": 1,
+          "included_count": 1,
+          "pagination_complete": true,
+          "state": "included"
+        },
+        {
+          "section_key": "stories",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "story.entity.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "refinements",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "refinement.entity.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "specs",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "spec.entity.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "qa",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.qa.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "knowledge",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.knowledge.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "mockups",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.mockups.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "architecture",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.architecture.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "history",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.history_read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "snapshots",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.versions_read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "ambiguity_assessments",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.quality.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "policy_compliance",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "guidelines.assessments.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "policy_waivers",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "guidelines.waiver.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "resource_decisions",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "state": "omitted"
+        }
+      ],
+      "manifest": [
+        {
+          "section_key": "base",
+          "status": "included",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "schema_version": "entity-export-base/v1",
+          "required_permission": "ideation.entity.read",
+          "total_count": 1,
+          "included_count": 1,
+          "pagination_complete": true,
+          "state": "included"
+        },
+        {
+          "section_key": "stories",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "story.entity.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "refinements",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "refinement.entity.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "specs",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "spec.entity.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "qa",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.qa.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "knowledge",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.knowledge.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "mockups",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.mockups.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "architecture",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.architecture.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "history",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.history_read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "snapshots",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.versions_read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "ambiguity_assessments",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "ideation.quality.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "policy_compliance",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "guidelines.assessments.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "policy_waivers",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "required_permission": "guidelines.waiver.read",
+          "state": "omitted"
+        },
+        {
+          "section_key": "resource_decisions",
+          "status": "omitted",
+          "complete_for_actor": true,
+          "source_complete": true,
+          "reason_code": "not_requested",
+          "state": "omitted"
+        }
+      ],
+      "complete_for_actor": true,
+      "source_complete": true,
+      "limits": {
+        "max_sections": 128,
+        "max_output_bytes": 26214400
+      }
+    }
+  },
+  "workspace.final.restart": {
+    "method": "POST",
+    "route": "/api/v1/workspace-revisions/query",
+    "status": 200,
+    "body": {
+      "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+      "authority": {
+        "incarnation": "d0d03408c257c4979a46a55e18a8ca16",
+        "revision": 4
+      },
+      "subjects": [
+        {
+          "subject_type": "spec",
+          "subject_id": "fbc52cee-8505-464c-a5ce-5cbc839b8c0a",
+          "token": {
+            "incarnation": "294eef145bc40938e64bed178be3645f",
+            "revision": 11
+          }
+        },
+        {
+          "subject_type": "spec",
+          "subject_id": "8ddb72da-dff6-4086-b7ae-66f53d00288d",
+          "token": null
+        },
+        {
+          "subject_type": "spec_collection",
+          "subject_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+          "token": {
+            "incarnation": "186694270ea94cf8cd7b84868e1ec725",
+            "revision": 13
+          }
+        }
+      ]
+    }
+  },
+  "ideation.audit.current.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+    "status": 200,
+    "body": {
+      "subject_type": "ideation",
+      "subject_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+      "result_id": "qar_41e9a0d6a13748d8af450e9f4f6cb79e",
+      "result_type": "ambiguity_assessment",
+      "subject_edition": 1,
+      "technical_audit": {
+        "receipt_id": "qar_41e9a0d6a13748d8af450e9f4f6cb79e",
+        "subject_version": 5,
+        "head_revision": 1,
+        "digests": {
+          "content": "ab7ae94250b380cff5f6ec769f7837336ae8e7e272bd7ba76cdbfc3e3f7530c2",
+          "clarification": "f177a798966971458314efc8c1856bbd534b75e1bc6afb1761a6d46dcbb35301",
+          "ruleset": "e587d7ec90e9c652fcc9082e51c325d068c3638ffba3f8df8391272b98bd19d6",
+          "taxonomy": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy": "c59fcc368a2c8a549e27ab7f8c8448a5baa7c1bfa1add6c660d8511bfc651b55",
+          "input": "d5d7745c8075fa8a2c905b6875420c5521ae35139a1615b19524afee36b3d4ec"
+        },
+        "visible_exception_types": [
+          "ambiguity_gate_skip",
+          "policy_waiver"
+        ],
+        "exceptions": []
+      }
+    }
+  },
+  "ideation.snapshots.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/snapshots",
+    "status": 200,
+    "body": [
+      {
+        "id": "186fe4fe-bc40-4d5e-953a-a3f848cef4fa",
+        "version": 5,
+        "title": "Durable validation shared path",
+        "complexity": "large",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:47:39"
+      }
+    ]
+  },
+  "refinement.research.head.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/research-decisions/head",
+    "status": 200,
+    "body": {
+      "entry": {
+        "id": "rdle_db53fe12b95f44e99663dda4b9c139d6",
+        "ledger_id": "rdl_32dd99899ae64594a5a80b7e532eb035",
+        "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+        "refinement_id": "5f577a95-6b83-49af-9c9d-7f239429d34c",
+        "refinement_version": 3,
+        "predecessor_entry_id": null,
+        "content": {
+          "unknown": "Which filter should remain persisted?",
+          "status": "open",
+          "anchor": {
+            "anchor_type": "qa",
+            "anchor_ref": "eef2e23c-2212-44de-9f4d-aa547f090891"
+          },
+          "evidence_refs": [],
+          "alternatives": [],
+          "decision": null,
+          "rationale": null,
+          "confidence": null,
+          "evidence_absence_justification": null
+        },
+        "content_digest": "48f7b69ed1b97e87a92e1e0a63042e06dd5976cf654302aada3200c2fd2603ee",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:47:40.416235Z"
+      },
+      "head_revision": 1
+    }
+  },
+  "ideation.snapshots.readback.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{ideation_id}/snapshots",
+    "status": 200,
+    "body": [
+      {
+        "id": "186fe4fe-bc40-4d5e-953a-a3f848cef4fa",
+        "version": 5,
+        "title": "Durable validation shared path",
+        "complexity": "large",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:47:39"
+      }
+    ]
+  },
+  "ideation.cycle.completed.restart": {
+    "method": "GET",
+    "route": "/api/v1/ideations/{subject_id}/validation-cycle",
+    "status": 200,
+    "body": {
+      "subject_type": "ideation",
+      "subject_id": "17b7cdf9-8367-4bbc-b96f-043447665c1a",
+      "edition": 1,
+      "subject_status": "done",
+      "visible_sections": [
+        "ambiguity_assessment"
+      ],
+      "cycle_state": "completed",
+      "current_result": {
+        "result_id": "qar_41e9a0d6a13748d8af450e9f4f6cb79e",
+        "result_type": "ambiguity_assessment",
+        "subject_edition": 1,
+        "status": "passed",
+        "summary": {
+          "score": 0.0,
+          "scale_minimum": 0.0,
+          "scale_maximum": 5.0,
+          "scale_direction": "lower_better",
+          "justification": "Independent fixture ambiguity review.",
+          "created_at": "2026-11-30T05:47:39.282576+00:00",
+          "enabled": false,
+          "allowed": true,
+          "reason_code": "ambiguity_gate_disabled",
+          "threshold": 3,
+          "skipped": false,
+          "headline": "Ambiguity gate is disabled",
+          "created_by": "local-user"
+        }
+      },
+      "previous_result_count": 0,
+      "previous_results": [],
+      "submission_fence": {
+        "expected_validation_edition": 1,
+        "expected_subject_version": 6,
+        "expected_head_revision": 1
+      }
+    }
+  },
+  "refinement.snapshots.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/snapshots",
+    "status": 200,
+    "body": [
+      {
+        "id": "a33effe6-2d56-47d2-8c8b-72bec9f364fe",
+        "version": 5,
+        "delivery_context": "greenfield",
+        "title": "Qualified refinement",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:47:47"
+      }
+    ]
+  },
+  "refinement.audit.with_override.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{subject_id}/validation-cycle/results/{result_id}/technical-audit",
+    "status": 200,
+    "body": {
+      "subject_type": "refinement",
+      "subject_id": "b44ddb14-0478-4b02-96ce-d9b420a320a7",
+      "result_id": "qar_6da73ba76e6a42029961a4b1a48103a3",
+      "result_type": "ambiguity_assessment",
+      "subject_edition": 1,
+      "technical_audit": {
+        "receipt_id": "qar_6da73ba76e6a42029961a4b1a48103a3",
+        "subject_version": 3,
+        "head_revision": 1,
+        "digests": {
+          "content": "2c5f24cdac68af7cb0754fdf591ea64feca9f813bac518736092e909aeffbe7b",
+          "clarification": "f177a798966971458314efc8c1856bbd534b75e1bc6afb1761a6d46dcbb35301",
+          "ruleset": "e587d7ec90e9c652fcc9082e51c325d068c3638ffba3f8df8391272b98bd19d6",
+          "taxonomy": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy": "ba5a109358085ca8488814df0549cfebe9bc3c6dbe68246604e8b8365ea69375",
+          "input": "04eb7f30ae7b85213dd37343558835a96ce3d934a81b9da4ba68951e788c8992"
+        },
+        "visible_exception_types": [
+          "ambiguity_gate_skip",
+          "policy_waiver"
+        ],
+        "exceptions": [
+          {
+            "exception_id": "8770119f-8c1d-44da-a26f-a8816c524997",
+            "exception_type": "ambiguity_gate_skip",
+            "subject_edition": 1,
+            "status": "active",
+            "reason": "An audited exception for the controlled fixture.",
+            "actor_id": "local-user",
+            "recorded_at": "2026-11-30T05:47:46+00:00"
+          }
+        ]
+      }
+    }
+  },
+  "refinement.cycle.completed.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{subject_id}/validation-cycle",
+    "status": 200,
+    "body": {
+      "subject_type": "refinement",
+      "subject_id": "b44ddb14-0478-4b02-96ce-d9b420a320a7",
+      "edition": 1,
+      "subject_status": "done",
+      "visible_sections": [
+        "ambiguity_assessment"
+      ],
+      "cycle_state": "completed",
+      "current_result": {
+        "result_id": "qar_6da73ba76e6a42029961a4b1a48103a3",
+        "result_type": "ambiguity_assessment",
+        "subject_edition": 1,
+        "status": "passed",
+        "summary": {
+          "score": 0.0,
+          "scale_minimum": 0.0,
+          "scale_maximum": 5.0,
+          "scale_direction": "lower_better",
+          "justification": "Independent fixture ambiguity review.",
+          "created_at": "2026-11-30T05:47:46.387538+00:00",
+          "enabled": false,
+          "allowed": true,
+          "reason_code": "ambiguity_gate_disabled",
+          "threshold": 3,
+          "skipped": true,
+          "headline": "Ambiguity gate is disabled",
+          "created_by": "local-user"
+        }
+      },
+      "previous_result_count": 0,
+      "previous_results": [],
+      "submission_fence": {
+        "expected_validation_edition": 1,
+        "expected_subject_version": 5,
+        "expected_head_revision": 1
+      }
+    }
+  },
+  "refinement.quality.after_done.restart": {
+    "method": "GET",
+    "route": "/api/v1/refinements/{refinement_id}/quality-assessments/current",
+    "status": 200,
+    "body": {
+      "receipt": {
+        "id": "qar_6da73ba76e6a42029961a4b1a48103a3",
+        "board_id": "234eaf2c-f428-4dd3-ad77-14adefefaa7d",
+        "subject_type": "refinement",
+        "subject_id": "b44ddb14-0478-4b02-96ce-d9b420a320a7",
+        "subject_version": 3,
+        "subject_edition": 1,
+        "assessment_kind": "ambiguity",
+        "origin": "human_or_agent",
+        "source": "native",
+        "channel": "rest:quality_assess",
+        "outcome": "recorded",
+        "scale": {
+          "kind": "ambiguity_score",
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "direction": "lower_better"
+        },
+        "score": 0.0,
+        "justification": "Independent fixture ambiguity review.",
+        "digests": {
+          "content_digest": "2c5f24cdac68af7cb0754fdf591ea64feca9f813bac518736092e909aeffbe7b",
+          "clarification_digest": "f177a798966971458314efc8c1856bbd534b75e1bc6afb1761a6d46dcbb35301",
+          "ruleset_digest": "e587d7ec90e9c652fcc9082e51c325d068c3638ffba3f8df8391272b98bd19d6",
+          "taxonomy_digest": "936698f9d4d2a7b4433a42b0fae6b3a5ba6616d68e30111bd2b87aeedcb2f439",
+          "policy_digest": "ba5a109358085ca8488814df0549cfebe9bc3c6dbe68246604e8b8365ea69375",
+          "input_digest": "04eb7f30ae7b85213dd37343558835a96ce3d934a81b9da4ba68951e788c8992",
+          "canonicalization_version": "canonical-json/v1"
+        },
+        "versions": {
+          "ruleset_version": "ambiguity-assessment-ruleset/v1",
+          "taxonomy_version": "ambiguity_taxonomy/v1",
+          "analyzer_version": "ambiguity-assessment-analyzer/v1",
+          "policy_version": "ambiguity-assessment-policy/v1"
+        },
+        "run_identity_digest": "5cdb503511de06fd9b823e8549512f905989adfcca6b43c76a7058c358a37e6e",
+        "authority_digest": "e567fe3129343b2f345c801dbeaf6b742f6e3cf23949786bfdbc9cc0bcde33d7",
+        "idempotency_key": "r5-refinement-paired_final",
+        "request_digest": "ffa13df0085d6cf526e084804099ca7cc5b204cd4a34bc828e302e0ae2be8a0e",
+        "created_by": "local-user",
+        "created_at": "2026-11-30T05:47:46.387538+00:00",
+        "predecessor_receipt_id": null,
+        "contract_version": "quality-assessment/v1"
+      },
+      "edition": 1,
+      "lifecycle_state": "current",
+      "head_revision": 1,
+      "currentness": "current",
+      "stale_reasons": [],
+      "gate_preview": {
+        "applicable": true,
+        "enabled": false,
+        "allowed": true,
+        "reason_code": "ambiguity_gate_disabled",
+        "threshold": 3,
+        "score": 0.0,
+        "skipped": true
+      }
+    }
+  }
+}

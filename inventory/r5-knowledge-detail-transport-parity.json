@@ -1,0 +1,175 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K09",
+    "K12",
+    "K15",
+    "K17",
+    "A1-08"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "137284e2d34dbbcc9797025c881ef582b65dc6cb5605ea2062f10ac361b272e5",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "core/services/knowledge_governance_projection.py",
+    "core/application/effective_knowledge_read.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_resources.py",
+    "pulse_lite/resources/lite/knowledge.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_knowledge_guide": {
+    "name": "knowledge",
+    "uri": "pulse-lite://guides/knowledge",
+    "version": 4,
+    "sha256": "a77e0d3d9e2de99321aed2f586b1df1a5781672f461bbeb5ef4cb289f9debe2c",
+    "content_bytes": 756,
+    "token_budget": 768,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_knowledge_detail_in_preceding_wheel": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "a7b51b3a19f0396648cbcd183f2121500346227ca4b07173a6a230287eb44c67"
+    },
+    "pinned_native_card_knowledge_and_governance": {
+      "passed": 13,
+      "failed": 0,
+      "junit_sha256": "c3563cc6961cb20c382dc54145c2350fa1068791ba19ce5c0f345ef50d56425a"
+    },
+    "retained_native_card_knowledge_and_governance": {
+      "passed": 13,
+      "failed": 0,
+      "junit_sha256": "4aadac7c3e851bfdd2f49a1f2ccb5f5d15501f5eb4cd8e77941de07880a3549b"
+    },
+    "installed_knowledge_detail_community_resources_host_and_guides": {
+      "passed": 14,
+      "failed": 0,
+      "junit_sha256": "04e25c7cd2c74fff7261a609df25b589baab91c948926f6c2130f93626af22b0"
+    },
+    "installed_native_traceability_and_separate_lite_card_knowledge_witnesses": {
+      "passed": 6,
+      "failed": 0,
+      "junit_sha256": "3b7b73aa389d6da3f3e44e3cfa21aa2533eeb4e427f46eea8d56b69f9d7ba50a"
+    }
+  },
+  "runtime_tests": [
+    "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance",
+    "tests/test_lite_mcp_knowledge_detail.py::test_card_knowledge_detail_preserves_effective_assignments"
+  ],
+  "schema_cases_verified": {
+    "inputs": 18,
+    "outputs": 11
+  },
+  "observed": [
+    "The preceding installed wheel rejected the Knowledge profile in the input schema.",
+    "Nine records created through native MCP, Lite MCP and REST were retrieved as exact native Knowledge projections for Ideation, Refinement and Spec.",
+    "The Card projection matched the native reader for selected references and snapshots. An unselected or dropped source was unavailable. The dedicated Lite test leaves the native traceability fixture source intact.",
+    "The Lite response has a typed Knowledge profile marker, scoped provenance and a revision digest while preserving the complete native result object.",
+    "The schema requires a parent and Knowledge ID, and rejects paging fields and invalid body and assignment types for this profile."
+  ],
+  "fixture": "Disposable SQLite using the native Knowledge and Resource Gate adapters.",
+  "operations": [
+    {
+      "source": "okto_pulse_get_ideation_knowledge",
+      "destination": "pulse_read",
+      "selectors": {
+        "target_type": "resource",
+        "profile": "knowledge",
+        "scope_ref.type": "ideation"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "ideation_id": "scope_ref.id",
+        "knowledge_id": "target_id"
+      },
+      "result_mapping": {
+        "$": "result"
+      },
+      "native_use_cases": [
+        "McpGetIdeationKnowledgeUseCase"
+      ]
+    },
+    {
+      "source": "okto_pulse_get_refinement_knowledge",
+      "destination": "pulse_read",
+      "selectors": {
+        "target_type": "resource",
+        "profile": "knowledge",
+        "scope_ref.type": "refinement"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "refinement_id": "scope_ref.id",
+        "knowledge_id": "target_id"
+      },
+      "result_mapping": {
+        "$": "result"
+      },
+      "native_use_cases": [
+        "McpGetRefinementKnowledgeUseCase"
+      ]
+    },
+    {
+      "source": "okto_pulse_get_spec_knowledge",
+      "destination": "pulse_read",
+      "selectors": {
+        "target_type": "resource",
+        "profile": "knowledge",
+        "scope_ref.type": "spec"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "scope_ref.id",
+        "knowledge_id": "target_id"
+      },
+      "result_mapping": {
+        "$": "result"
+      },
+      "native_use_cases": [
+        "GetSpecKnowledgeUseCase"
+      ]
+    },
+    {
+      "source": "okto_pulse_get_card_knowledge",
+      "destination": "pulse_read",
+      "selectors": {
+        "target_type": "resource",
+        "profile": "knowledge",
+        "scope_ref.type": "card"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "card_id": "scope_ref.id",
+        "knowledge_id": "target_id"
+      },
+      "result_mapping": {
+        "knowledge": "result"
+      },
+      "native_use_cases": [
+        "McpGetCardKnowledgeUseCase"
+      ]
+    }
+  ],
+  "mcp_crosswalk": {
+    "CHECKPOINT": 245,
+    "PENDING": 37,
+    "PASS": 8
+  },
+  "qualification": "Selected Knowledge single-item coverage. Aggregate A44 and A92 remain open."
+}

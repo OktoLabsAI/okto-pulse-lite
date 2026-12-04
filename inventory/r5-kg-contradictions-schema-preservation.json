@@ -1,0 +1,107 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "5692aa5aebebc3b21643f98e051998bb1071ea52",
+  "baseline_contradictions_method_matches_prior_r5": true,
+  "authority": [
+    "M02",
+    "M11",
+    "R08",
+    "K17"
+  ],
+  "destinations": {
+    "okto_pulse_kg_find_contradictions": "GET /api/v1/kg/boards/{board_id}/contradictions",
+    "okto_pulse_kg_schema_info": "GET /api/v1/kg/schema"
+  },
+  "input_mapping": {
+    "okto_pulse_kg_find_contradictions": {
+      "board_id": "path.board_id within the accessible Board",
+      "node_id": "query.node_id. Omission or an empty value returns pairs across the Board",
+      "max_rows": "query.max_rows overrides the legacy REST limit. With neither parameter the limit is 50. Explicit zero uses the native service default"
+    },
+    "okto_pulse_kg_schema_info": {
+      "board_id": "query.board_id within the accessible Board. Omission or empty selects static public contract metadata"
+    }
+  },
+  "output_mapping": {
+    "okto_pulse_kg_find_contradictions": {
+      "pairs": "contradictions",
+      "count": "total"
+    },
+    "okto_pulse_kg_schema_info": "same public JSON document"
+  },
+  "prechange_probe": {
+    "passed": 1,
+    "failed": 1,
+    "errors": 0,
+    "seconds": 86.589,
+    "junit_sha256": "f3b3ffd42d3191226da89ca1a186a83ad98e1363dbe25ef7415acdea9a37ca21"
+  },
+  "focused_group": {
+    "passed": 121,
+    "failed": 1,
+    "errors": 0,
+    "seconds": 122.237,
+    "junit_sha256": "2986602e85fc06e0d80b4d79716db4adb0b32595b1de2cd414007f6648ecfa6e"
+  },
+  "relocated_core_docs_suite": {
+    "passed": 7,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 41.864,
+    "junit_sha256": "238b8b75b1235d80d73bb5eabc85384fad82ce0c106a2491b112ac610c2c1d0e"
+  },
+  "isolated_fixture_repair": "Resolve the native Core reference document through the shared checkout helper. Assertions preserved.",
+  "verified_cases": [
+    "Native and REST pair identity, confidence and titles",
+    "Native limits and legacy REST limits with a shared warm cache",
+    "Board node filter and missing node",
+    "Unchanged existing REST envelope and validation for limit",
+    "Global metadata without a board lookup and Board metadata under board authorization",
+    "Storage internals refused before provider access"
+  ],
+  "openapi": {
+    "paths": 373,
+    "schemas": 800,
+    "only_changed_route": "/api/v1/kg/boards/{board_id}/contradictions",
+    "added_parameter": {
+      "name": "max_rows",
+      "in": "query",
+      "required": false,
+      "schema": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Max Rows"
+      }
+    },
+    "all_existing_parameters_preserved": true,
+    "components_identical": true
+  },
+  "installed": {
+    "schema_global_matches_board": true,
+    "internal_schema_status": 400,
+    "unknown_schema_board_status": 404,
+    "existing_limit_outside_bounds_status": 422,
+    "native_max_rows_201_status": 200,
+    "zero_max_rows_status": 200,
+    "empty_contradictions": {
+      "contradictions": [],
+      "total": 0
+    },
+    "scratch_store": true
+  },
+  "wheel_sha256": "7cb9f970335bf7bfacb34d105eb8e77bddf5726af8499e74bbe6d9e00d1c5fc5",
+  "coverage_matrix_rows_linked": 13,
+  "original_stores_used": false,
+  "installed_registry": {
+    "report": "inventory/r5-installed-mcp-crosswalk.json",
+    "verified_rest_mappings": 77,
+    "sha256": "e9d183b616acad53bb457e91f2ad179d462122ec9c377d677ce3cc575367eab8"
+  }
+}

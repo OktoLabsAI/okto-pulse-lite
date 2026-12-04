@@ -1,0 +1,101 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_scope": "Earlier live R5 worktree. The branch advanced during the test run. The run does not qualify a fixed candidate.",
+  "head_at_launch_from_reflog": "b8d732434f3c9b6f050393b3819ec1ea4672fba1",
+  "selector": "tests",
+  "marker_expression": "not e2e and not stress",
+  "failed": 266,
+  "passed": 7438,
+  "skipped": 3,
+  "deselected": 14,
+  "warnings": 55,
+  "errors": 117,
+  "duration_seconds": 32829.12,
+  "source_log_snapshot_sha256": "73e8f4cd398b014fe9e41c8bfd2857f400221cd25b92892f4160cbf5f68da44f",
+  "pytest_footer": "266 failed, 7438 passed, 3 skipped, 14 deselected, 55 warnings, 117 errors in 32829.12s (9:07:09)",
+  "largest_failure_clusters": [
+    {
+      "result": "failed",
+      "file": "tests/test_cli_removed_maintenance.py",
+      "count": 60
+    },
+    {
+      "result": "failed",
+      "file": "tests/test_native_delivery_authority.py",
+      "count": 30
+    },
+    {
+      "result": "error",
+      "file": "tests/test_verification_storage_upgrade.py",
+      "count": 29
+    },
+    {
+      "result": "failed",
+      "file": "tests/test_native_delivery_board_isolation.py",
+      "count": 20
+    },
+    {
+      "result": "failed",
+      "file": "tests/test_evidence_recovery.py",
+      "count": 14
+    },
+    {
+      "result": "error",
+      "file": "tests/test_learning_materialization_writer.py",
+      "count": 11
+    },
+    {
+      "result": "error",
+      "file": "tests/test_learning_scope_history.py",
+      "count": 10
+    },
+    {
+      "result": "error",
+      "file": "tests/test_authored_learning_debt_recovery.py",
+      "count": 9
+    },
+    {
+      "result": "error",
+      "file": "tests/test_learning_reuse_closeout.py",
+      "count": 9
+    },
+    {
+      "result": "failed",
+      "file": "tests/test_skb_b10_policy_transition_rest.py",
+      "count": 7
+    },
+    {
+      "result": "error",
+      "file": "tests/test_learning_scoped_materialization.py",
+      "count": 6
+    }
+  ],
+  "observed_setup_problems": [
+    "Installed CLI launcher tests were run from a development environment without the installed console script.",
+    "Several graph-backed Learning tests could not import the relocated Core test helper kg_registry_testing."
+  ],
+  "result": "failed",
+  "focused_retests": {
+    "candidate_runtime_source_commit": "9e950700d813d90c25f3c34e1ae21d23f14e57ec",
+    "cli": {
+      "suite": "tests/test_cli_removed_maintenance.py",
+      "wheel_sha256": "a7342d73886c87bafc7994d3c49cbae351328018f4d24365d9e926e7bb23a710",
+      "external_venv_console_script_verified": true,
+      "installed_launcher_passes": 60,
+      "passed": 93,
+      "duration_seconds": 66.37,
+      "junit_sha256": "e1068224108f72ea6767f45daf1763a66bb1dd105757621ac6df819d143be50e"
+    },
+    "graph_backed_learning": {
+      "test_nodes": [
+        "tests/test_learning_materialization_writer.py::test_authored_materialization_keeps_birth_and_replays_literal_revision",
+        "tests/test_learning_scope_history.py::test_history_is_complete_ordered_scoped_and_includes_staged_writes"
+      ],
+      "passed": 2,
+      "duration_seconds": 66.097,
+      "junit_sha256": "184e01707753a132322a8d68ce1f15f1f1a57f5cac67c62024bb235e163d3dae"
+    },
+    "original_stores_used": false
+  }
+}

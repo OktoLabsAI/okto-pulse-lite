@@ -1,0 +1,94 @@
+{
+  "spec_id": "5e15fb6b-1308-4bd2-a816-6fbe30ec55c5",
+  "strict_edge": {
+    "to_status": "review",
+    "label": "Review",
+    "gate": "none",
+    "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition.",
+    "blocked_facts": null,
+    "preconditions": [],
+    "capabilities": [],
+    "effects": [
+      "status_changed",
+      "activity_logged"
+    ],
+    "reason_codes": [
+      "transition_not_allowed"
+    ],
+    "policy_compliance": false,
+    "policy_compliance_decision": null
+  },
+  "strict_http": 409,
+  "refusal": {
+    "code": "code_evidence_disposition_required",
+    "message": "Every active inherited Evidence needs a link or final disposition.",
+    "details": {
+      "evidence_pending_ids": [
+        "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+      ],
+      "evidence_disposition_coverage_pct": 0.0,
+      "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132",
+      "gate_phases": [
+        "spec_evidence_disposition"
+      ],
+      "blockers": [
+        {
+          "code": "code_evidence_disposition_required",
+          "message": "Every active inherited Evidence needs a link or final disposition.",
+          "blocking": true,
+          "details": {
+            "evidence_pending_ids": [
+              "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+            ],
+            "evidence_disposition_coverage_pct": 0.0,
+            "source_refinement_snapshot_id": "4912ec7f-453b-4347-8844-56c7dfa28132"
+          },
+          "remediation": [
+            {
+              "action": "link_evidence_or_set_final_disposition",
+              "tool": "okto_pulse_link_code_evidence"
+            }
+          ]
+        }
+      ]
+    },
+    "remediation": [
+      {
+        "action": "link_evidence_or_set_final_disposition",
+        "tool": "okto_pulse_link_code_evidence"
+      }
+    ]
+  },
+  "quiescent_after_refusal": true,
+  "exception_edge": {
+    "to_status": "review",
+    "label": "Review",
+    "gate": "none",
+    "blocked_reason": null,
+    "blocked_facts": null,
+    "preconditions": [],
+    "capabilities": [],
+    "effects": [
+      "status_changed",
+      "activity_logged"
+    ],
+    "reason_codes": [
+      "transition_not_allowed"
+    ],
+    "policy_compliance": false,
+    "policy_compliance_decision": null
+  },
+  "exception_http": 200,
+  "stored_status": "review",
+  "coverage_after_review": {
+    "total": 1,
+    "linked": 0,
+    "dispositioned": 0,
+    "pending": 1,
+    "pending_ids": [
+      "code_evidence_9c35bda4b74e4ac09a6a165d69f0e453"
+    ],
+    "coverage_pct": 0.0,
+    "skipped": true
+  }
+}

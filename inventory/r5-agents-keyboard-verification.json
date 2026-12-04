@@ -1,0 +1,121 @@
+{
+  "candidate": "4e61dc297f4e063417d48dcae673200dbe9001e7",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "authority": [
+    "M14",
+    "R04",
+    "A62"
+  ],
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "3302dbec9251815ab82daf7916de3cddf67a968d0c987cac1235ca1f0be86d8b",
+    "wheel_sha256": "ce1b9cc3c5323a2b59537a8a9a8c65ba872bb0882395423874df7acb4f7b1c9f",
+    "installed_member_count": 1486
+  },
+  "wheel_predecessor_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+  "wheel_delta": {
+    "added_frontend_members": 29,
+    "superseded_hashed_frontend_members": 29,
+    "changed_stable_members": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/frontend_dist/index.html",
+      "pulse_lite/frontend_dist/pulse-frontend-contract.json"
+    ],
+    "native_members_byte_identical_to_predecessor": true
+  },
+  "source_control": {
+    "selector": "keeps focus inside Agents and returns it to the Header menu after Escape",
+    "failure": "The retained UI did not expose a dialog named Agents.",
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/control.xml",
+      "sha256": "744c8b80118c207bc1bdfe379498d0ce748a0cd53983c385f9cb5e4b403d846a"
+    }
+  },
+  "focused_frontend": {
+    "passed": 60,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/focused.xml",
+      "sha256": "41802d071847797d1dcd2ec9355343f08b7ffe1e70648308ce979d6e8b6bc06c"
+    }
+  },
+  "frontend_bundle": {
+    "git_tree": "baebc6b4f25bd69a2b6ff692ff94d758b3dc9d9c",
+    "manifest_entries": 79,
+    "files_including_manifest": 80,
+    "diagram_resources_checked": 27,
+    "diagram_comparison": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/packaged-diagrams.json",
+      "sha256": "023f68ea16308b4371f51ad48eccd931df39545ca91b440234ff7d540d64099f"
+    }
+  },
+  "preserved_declarations_report": "inventory/r5-ui-declaration-source-evidence.json",
+  "scope": "Initial focus, focus wrapping, Board Access and Escape return in the original Agents panel.",
+  "installed_browser": {
+    "installed_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "3302dbec9251815ab82daf7916de3cddf67a968d0c987cac1235ca1f0be86d8b",
+      "wheel_sha256": "ce1b9cc3c5323a2b59537a8a9a8c65ba872bb0882395423874df7acb4f7b1c9f",
+      "installed_member_count": 1486
+    },
+    "served_index_sha256": "c5194fb1ce5309b237a97dab3a742b4c291d011d45e61852ec1ec124607b5cf3",
+    "served_javascript_sha256": "43d3d784cdac0bc2b99edfb1720a662611ed477dba2dc49f5fd99028198106e6",
+    "served_javascript_matches_wheel": true,
+    "checks": [
+      "visible named modal after keyboard activation",
+      "initial focus on Close Agents",
+      "Tab and Shift+Tab wrap inside the modal",
+      "existing Board Access view remains available",
+      "Escape restores the Header menu focus"
+    ],
+    "manifest_entries_served": 79,
+    "screenshots": {
+      "1440": {
+        "path": "output/playwright/r5-agents-keyboard/agents-keyboard-1440.png",
+        "sha256": "41775bb94cc25fa54f846047b27816387548d68d7a3c8fbc64630de6c7a11552",
+        "width": 1440,
+        "height": 1000
+      },
+      "390": {
+        "path": "output/playwright/r5-agents-keyboard/agents-keyboard-390.png",
+        "sha256": "8f573e570248068eab3790b25d4b7b8186de1973f1e43a391705142ceb5c2643",
+        "width": 390,
+        "height": 844
+      }
+    },
+    "executor": "Playwright CLI Chromium",
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/browser-check-board.py",
+      "sha256": "a0241d696b457569638aaa4015041790d4b42f215e8e7985337fde3534bca8ac"
+    },
+    "interactions": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/browser-check-board.js",
+      "sha256": "5d604545e5f41c9d6850e7f5e967b10ff108498b57a2423e9410e8e58964548a"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/browser-board/verify.log",
+      "sha256": "e0ae26eb880d3dded5b37c9e7fd81987ecf0acebe2bdca6a23c1d00ca32a13b6"
+    }
+  },
+  "full_frontend": {
+    "test_files": 308,
+    "counts": {
+      "passed": 3143,
+      "failures": 0,
+      "skipped": 0
+    },
+    "max_workers": 2,
+    "test_timeout_ms": 15000,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/frontend-full.xml",
+      "sha256": "73008bd40e4465ea8b8d7d28c105ef91d65f665630fc50bdfe0340552c6fb8b2"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/frontend-full.log",
+      "sha256": "c04d1701d468b55b9d3b7e8fe464d8c42f893bfc23cae9b14781031a51c6a3bd"
+    }
+  }
+}

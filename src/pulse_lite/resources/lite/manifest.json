@@ -1,0 +1,68 @@
+{
+  "resources": [
+    {
+      "name": "bootstrap",
+      "uri": "pulse-lite://guides/bootstrap",
+      "version": 10,
+      "sha256": "78b68871d5b4322da3053d33b4926945e8c5b40aea0b53266ccda53333fd9ea8",
+      "content_bytes": 4193,
+      "token_budget": 4193
+    },
+    {
+      "name": "discovery",
+      "uri": "pulse-lite://guides/discovery",
+      "version": 19,
+      "sha256": "acf7047821209a4b03065b88df94496c17d085306ef34cc4d9ef7eb5986b80ef",
+      "content_bytes": 13181,
+      "token_budget": 13181
+    },
+    {
+      "name": "specification",
+      "uri": "pulse-lite://guides/specification",
+      "version": 35,
+      "sha256": "700b243557878e39508329b8e41a344b0a41f412b75b3029ff0aada8e4c52c02",
+      "content_bytes": 25169,
+      "token_budget": 25169
+    },
+    {
+      "name": "execution",
+      "uri": "pulse-lite://guides/execution",
+      "version": 21,
+      "sha256": "a60de44a8fe53acaff389869599f73b77563917b59a3578aab7b1cd6f2344817",
+      "content_bytes": 4591,
+      "token_budget": 4591
+    },
+    {
+      "name": "progress",
+      "uri": "pulse-lite://guides/progress",
+      "version": 16,
+      "sha256": "b1f9bff85641d6dce80b38ec5475b1e09d5609514efbe174ddee0438a0b303f1",
+      "content_bytes": 14348,
+      "token_budget": 14348
+    },
+    {
+      "name": "project-resources",
+      "uri": "pulse-lite://guides/project-resources",
+      "version": 13,
+      "sha256": "8fa86cacd114384f4387ccb1a5bb269f1e9c3da930062ff2598c32bd681799c5",
+      "content_bytes": 4502,
+      "token_budget": 4502
+    },
+    {
+      "name": "knowledge",
+      "uri": "pulse-lite://guides/knowledge",
+      "version": 7,
+      "sha256": "70fa2921a64ae952a0bf16311664be43639028f791ea0a228c11515be90370bb",
+      "content_bytes": 2061,
+      "token_budget": 2061
+    },
+    {
+      "name": "recovery",
+      "uri": "pulse-lite://guides/recovery",
+      "version": 4,
+      "sha256": "ea046a94eafdcc8096b644e7a173262dd4dc69594f2c796bf922a2b2315b7240",
+      "content_bytes": 691,
+      "token_budget": 768
+    }
+  ]
+}

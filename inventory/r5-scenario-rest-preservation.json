@@ -1,0 +1,72 @@
+{
+  "acceptance": ["A44", "A47"],
+  "authority": ["M02", "R08", "K17"],
+  "source_commit": "6ee4824ec1d744b2b82ee3e675136b3d3981de50",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "consumer": "frontend/src/components/specs/SpecModal.tsx",
+  "legacy_operation": "okto_pulse_delete_test_scenario",
+  "route": "PATCH /api/v1/specs/{spec_id}",
+  "wire_contract": {
+    "collection": "test_scenarios",
+    "preconditions": ["expected_spec_version", "expected_scenario_snapshot"],
+    "stale_snapshot": {"status": 409, "detail": "scenario_snapshot_conflict"},
+    "rejected_handoff": {"status": 409, "detail_code": "card_rejected_rework_handoff_required"}
+  },
+  "before": {
+    "collection_removal_left_card_scenario_reference": true,
+    "collection_removal_allowed_with_rejected_card": true,
+    "regression_cases_reproduced": 2
+  },
+  "installed_wheel": {
+    "sha256": "965771861dc31766dcc0d96a1d266f6dd4099c0dbff6bb3224ad653af033d6f4",
+    "installed_archive_members_verified": 1470,
+    "store": "Fresh disposable SQLite home created by the installed Windows CLI.",
+    "fixture": "Created the Draft Spec and scenarios through REST. Seeded two linked Cards and a Rejected handoff in the disposable database.",
+    "linked_cards": 2,
+    "blocked_write_preserves_scenarios_and_all_card_links": true,
+    "authorized_removal_status": 200,
+    "authorized_removal_increments_spec_version": true,
+    "retained_card_links_verified_by_rest_and_sqlite_readback": true,
+    "exit_code": 0
+  },
+  "source_test_runs": [
+    {
+      "passed": 116,
+      "failed": 0,
+      "files": [
+        "upstream/core/tests/test_r01a_spec_crud_uow.py",
+        "upstream/core/tests/test_card_scenario_invalidation.py",
+        "upstream/core/tests/test_bug_regression_preview.py",
+        "upstream/core/tests/test_spec_structured_entities.py"
+      ],
+      "covered": "Scoped legacy deletion and public collection replacement re-enqueue both sides of scenario traceability."
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "selector": "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_snapshots_preserve_legacy_list",
+      "covered": "Native Ideation and Refinement snapshot list responses reproduce the legacy snapshot entry fields."
+    }
+  ],
+  "legacy_invalid_type_comparison": {
+    "files": [
+      "upstream/core/tests/test_scenario_type_rest_contract.py",
+      "upstream/core/tests/test_scenario_verification_method.py",
+      "upstream/core/tests/test_scenario_type_fail_closed.py"
+    ],
+    "lite": {"passed": 71, "failed": 5},
+    "reproduced_on": {
+      "lite_parent_commit": "80547999c21289624e01af68a41a0af4a61e3f54",
+      "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+    },
+    "failures": [
+      "test_update_spec_omitted_type_refuses_unknown_stored_value",
+      "test_update_spec_refuses_unchanged_invalid_type",
+      "test_update_spec_changing_legacy_to_invalid_rejected",
+      "test_update_spec_changing_legacy_to_valid_ok",
+      "test_real_fastmcp_transport_rejects_invalid_value_and_type_alias"
+    ],
+    "observed": "Four cases fail when the snapshot serializes a stored invalid scenario_type. The native FastMCP validation diagnostic reports <item> as the unexpected field in the fifth case."
+  }
+}

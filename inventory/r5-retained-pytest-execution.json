@@ -1,0 +1,3244 @@
+{
+  "candidate_for_test_source_comparison": "d45a0e66d741e6d71f5fdf8c5084474af0321d57",
+  "results_file": "r5-retained-pytest-results.csv",
+  "results_sha256": "fb9c234cef9cb816b26fa270ce931754951fa54b4a482ef412be5a0431b242f0",
+  "editions": {
+    "core": {
+      "pinned_declarations": 10196,
+      "declarations_with_results": 10177,
+      "declarations_with_only_passed_records": 9894,
+      "linkable_declarations": 9116
+    },
+    "community": {
+      "pinned_declarations": 4567,
+      "declarations_with_results": 4474,
+      "declarations_with_only_passed_records": 4416,
+      "linkable_declarations": 4073
+    }
+  },
+  "runs": {
+    "core": {
+      "edition": "core",
+      "checkpoint": "inventory/r5-core-and-opt-in-qualification.json",
+      "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+      "marker_expression": "not e2e and not stress",
+      "junit_sha256": "e5d0b9838091478ab98df973b6fb38c0ed3c4ae2dd8b7274354d5283019cb851",
+      "junit_records": 15811,
+      "outcomes": {
+        "passed": 15483,
+        "failures": 306,
+        "errors": 5,
+        "skipped": 17
+      },
+      "outside_pinned_declarations": {
+        "passed": 47,
+        "failures": 1,
+        "errors": 1,
+        "skipped": 1
+      }
+    },
+    "community-01": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "b14f49ff19f98f71e1b2fff4387833aa274aa373d4ca5e36d100cc9a27864fd2",
+      "junit_records": 255,
+      "outcomes": {
+        "passed": 255,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-02": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "2b0be92dc00d63a5d33d57dd707a1381ab94b8687a445c1d4629876c5e38e17f",
+      "junit_records": 237,
+      "outcomes": {
+        "passed": 237,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-03": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "b5062c8b0e2c94785eb8cc31dae11cea888311d8f33c4046e0dc16ec503385ec",
+      "junit_records": 249,
+      "outcomes": {
+        "passed": 249,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-04": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "68870ab97c225a508af9366eda56bb6eaf9b6f58d39f39dd07f8c14d77a29967",
+      "junit_records": 254,
+      "outcomes": {
+        "passed": 253,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-05": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "61f18aec7317773c1529b830bed7f0fffee0024f8c4b09dc420258cd75c2d496",
+      "junit_records": 256,
+      "outcomes": {
+        "passed": 255,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-06": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "180ce3a104aa6fd856a96393f6218efa1ac9f97a70f4b023946d43aaedcc711f",
+      "junit_records": 260,
+      "outcomes": {
+        "passed": 260,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-07": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "4f40812fd67cc55c55e7916ebbc8581093a00938468222d2835bd0fef10c2b5d",
+      "junit_records": 249,
+      "outcomes": {
+        "passed": 246,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 1
+      },
+      "outside_pinned_declarations": {
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-08": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "3141b8978eed5e97e7f8d529eafc67ba94ca83b90909aff2f195dca65f4fe2fd",
+      "junit_records": 236,
+      "outcomes": {
+        "passed": 230,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-09": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "0e8cf7e06014ebf6dfbc4a35ad0d367e222efceb7f378803fcc896b98885b451",
+      "junit_records": 257,
+      "outcomes": {
+        "passed": 252,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-10": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "0f6b67e5d4d9fee688822a76097ce5a42b008a58970dfee2931e6fa3275fd1e2",
+      "junit_records": 254,
+      "outcomes": {
+        "passed": 252,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-11": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "6ca99a8d8b6b1230d4d2bf5a357a07406c4140c499a5d7a095df60a24f0fe421",
+      "junit_records": 257,
+      "outcomes": {
+        "passed": 252,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 1
+      },
+      "outside_pinned_declarations": {
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    "community-12": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "8ed10664081cab9917b486bab7c51d055dac7bbdef3b96d8626b830d4bf7a519",
+      "junit_records": 242,
+      "outcomes": {
+        "passed": 240,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-13": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "fdbf3b06b5aefac8a1f6f2f3b15b54b171e6cee34638e526060c7bf26c209ec8",
+      "junit_records": 258,
+      "outcomes": {
+        "passed": 258,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-14": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "f0e3a160521e9fcaecd74d0f3cc067345deebb6208daf2af26794cde2edffb59",
+      "junit_records": 251,
+      "outcomes": {
+        "passed": 251,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-15": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "69d27185a62b2d33e2b97e155327e35b83ca9eaff2be8eb5bba0875430701d2f",
+      "junit_records": 245,
+      "outcomes": {
+        "passed": 244,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-16": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "5af60648fb2110faf12d13f365e79671d1e8c1eb145c1e86e66e46914c1c6e64",
+      "junit_records": 257,
+      "outcomes": {
+        "passed": 257,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-17": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "df6ae6e916626d4fa7e84dc4166618e3933f00c5ef2438f39578f50cab702e07",
+      "junit_records": 241,
+      "outcomes": {
+        "passed": 235,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-18": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "3e2fa17cdd2c2b46963bc5bd584a62b4cc1161ed1f69d0fb9c514a926a1e1711",
+      "junit_records": 254,
+      "outcomes": {
+        "passed": 252,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-19": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "d3959604e9fb0b8ad19db80a3c486eaf02388b9289b6e4e0d05c88d3fded0bde",
+      "junit_records": 258,
+      "outcomes": {
+        "passed": 256,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 1
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-20": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "430610dcb2bfba31e58f0bf980f02a3578107e158f6d17d2c2e14de97e92f640",
+      "junit_records": 229,
+      "outcomes": {
+        "passed": 229,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-21": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "6405e91ebcc2392257041ec9285617e6e8ae1d2f640c5f3786df6255ff9cf08a",
+      "junit_records": 260,
+      "outcomes": {
+        "passed": 256,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 37,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-22": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "31b5518cbcf240e0abb0019b1058235858087dffaa8692f64f40937386b88040",
+      "junit_records": 237,
+      "outcomes": {
+        "passed": 231,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-23": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "f421f8c6d44e5e912b35123d21b20ac514f2401101b2d15942212f283ffda74f",
+      "junit_records": 90,
+      "outcomes": {
+        "passed": 83,
+        "failures": 7,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-24": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "c7cbbf8ea67a76e2959a26f35084c059eff7739993cd8eb5393654228090c7d4",
+      "junit_records": 253,
+      "outcomes": {
+        "passed": 249,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-25": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "5bd514addcb2a9a48809de849de53337085d5ac03c1fa6088deff9644e9f68ed",
+      "junit_records": 227,
+      "outcomes": {
+        "passed": 220,
+        "failures": 7,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-26": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "ff30b32174525e967609f9dea4e9d3297506ac844cbc58c817b193e6dfeea71b",
+      "junit_records": 230,
+      "outcomes": {
+        "passed": 227,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-27": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "347f659b538148ab8b6df426a52a7c2b1dc4024609c8c6092730eb3b4d21fe12",
+      "junit_records": 244,
+      "outcomes": {
+        "passed": 242,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-28": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "b913378292bb51c401d2f38ef479f1ba7be0cddf9d925189b895557252f18ac4",
+      "junit_records": 240,
+      "outcomes": {
+        "passed": 234,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-29": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "e80f816558752540113a47f935c20c81c9e4d90c8ad7712f5c19a3ed01801493",
+      "junit_records": 247,
+      "outcomes": {
+        "passed": 247,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-30": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "43b7b406bd2bc5c98a075d5d6f60e1c929b945594123375a191f5bc75cb86d1c",
+      "junit_records": 242,
+      "outcomes": {
+        "passed": 241,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-31": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "6477141c6a3c9c5d9472f8ccaded2d836f9674e64d2e34faf638483e9216c5bb",
+      "junit_records": 258,
+      "outcomes": {
+        "passed": 258,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-32": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "0f3507b50826ccc32041e82f2a3568bd8c31c7456e70856421dbf10ce1f14b26",
+      "junit_records": 247,
+      "outcomes": {
+        "passed": 247,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-33": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "55047fb1343b1c10ee7d49f40fef04f22e4cad60a86d0eb1aad5a5c6a5bbb474",
+      "junit_records": 86,
+      "outcomes": {
+        "passed": 86,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "scope": "Historical execution under each recorded revision, wheel and marker selection. Links cover declarations whose observed records all passed and whose Git test file matches the candidate. Application and release qualification require their own evidence. The candidate blob overrides record the newer files exercised in the public transport, relocated Core and scenario test qualifications.",
+  "candidate_test_source_blob_overrides": {
+    "upstream/core/tests/test_mcp_context_projection.py": "e697bf69979a52040507e0d42049ddcdafbb656c",
+    "upstream/core/tests/test_mcp_current_validation_context.py": "303fb6ce496168851b1e8c91f478a80487a8290d",
+    "upstream/core/tests/test_r01a_mcp_refinement_uow.py": "2c13f802d5fa103d2e2895781d6503d62e4e9bfc",
+    "upstream/core/tests/test_f01_repository_domain_ports.py": "ac16bdaea24dbefed91e64ee9b64872e4954649d",
+    "upstream/core/tests/test_f02_fake_saas_uow.py": "5977ffc65d05643ee58d48f4b958bdad759b42f3",
+    "upstream/core/tests/test_f06_rebuild_processor.py": "017cdc552b9d0bb5050494fc2144e84eef6f849a",
+    "upstream/core/tests/test_fcc01b2_amendment_revision_api_port.py": "3d1f61f188c53c873facc59aa71ef5a08e9a9c28",
+    "upstream/core/tests/test_ir_or_contract_not_applicable.py": "8dc7e8c650dbf512b01beffbad4ded4bb4965722",
+    "upstream/core/tests/test_kg_decay_tick_resilience.py": "c5076f9d7137815420374d8390d9c865592fb762",
+    "upstream/core/tests/test_kg_health.py": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+    "upstream/core/tests/test_mcp_consolidated_list_handlers.py": "4c2b4ae29c67634723e2ec206c3b63b83cec6d5c",
+    "upstream/core/tests/test_mcp_gap_core_authorization.py": "2c5bcdfb418a6f40e44b8a2e96c387e5397d2e74",
+    "upstream/core/tests/test_mcp_payload_budget.py": "255bf2c1549434e03b815c22f5bfded63eb3d144",
+    "upstream/core/tests/test_permission_policy_port_contract.py": "3a502101d63bde193bb6f56db236ec9ffc2526d3",
+    "upstream/core/tests/test_r01c_imp2_relational_lifecycle_decomposition.py": "d963024b0e95b4305ff2fd4c86d7f44d1af7f8c2",
+    "upstream/core/tests/test_r3a_schema_honesty.py": "dbd2157b76a49298d0dd071dd245e64f763061fe",
+    "upstream/core/tests/test_r3b_canonical_id.py": "02791835bbadd70638725298b2bfeb54430d703a",
+    "upstream/core/tests/test_r5_imp4_human_only_remediation_text.py": "0fd2ab19323cb2ce72d5cff6c918fbbf15aeac63",
+    "upstream/core/tests/test_s02_rest_uow_boundary.py": "22c62d0dbeaf556712805f5651a9ef101231f6a7",
+    "upstream/core/tests/test_s04_mcp_uow_session_boundary.py": "524502d0e24559f611e45a646300207bb75aa012",
+    "upstream/core/tests/test_s05_cursor_codec_boundary.py": "f69f7ea2950d0a93fd4bb6d1d3c84c795cadd105",
+    "upstream/core/tests/test_skb3_semantic_guideline_assessment_domain.py": "3ddb51a33d58e36f6f0f327c1123d9960bff08bd",
+    "upstream/core/tests/test_skb_guideline_domain_contract.py": "e2346bb2922620d3f9ecc8eda90aaa4e58ca485e",
+    "upstream/core/tests/test_skb_guideline_policy_port_contract.py": "688692d69d372d85d65d9a5c055b60935ca57ae1",
+    "upstream/core/tests/test_telemetry_event_contract.py": "716e29056198f105bdab02de9fd22c37c7984e49",
+    "upstream/core/tests/test_r1_tool_compaction.py": "e9cefaf542e8db630fee563afa7ac4c5bd06a4d4",
+    "upstream/core/tests/test_kg_spec_draft_canonical_leak.py": "7a95cd3bcaebeb926c583b97509f0ab379647de8",
+    "upstream/core/tests/test_scenario_type_fail_closed.py": "03368c00075d93a587ff5a7262922a0ebd478cf0",
+    "upstream/core/tests/test_scenario_type_rest_contract.py": "582c5a57abdab5f5a1181ac1e5060fad52271370",
+    "upstream/core/tests/test_scenario_verification_method.py": "d08872304e0cf2c8afabef8e4b9c4275ca93357f",
+    "upstream/core/tests/test_board_governance_critical_context_wiring.py": "7f5c71f6c040a607f0acab00fdd1e9b54011fd07"
+  },
+  "current_candidate_collection": {
+    "commit": "5adaad186ceb7267f5249c26c382e2628f168549",
+    "scope": "Collection of both Python CI suites using the repository root import path. The restored psutil and tiktoken versions are pinned in uv.lock. It does not execute the collected cases.",
+    "marker_selection": "not e2e and not stress",
+    "suites": {
+      "community": {
+        "suite": "tests",
+        "selected": 7945,
+        "nodeids_sha256": "4dfa1e07271b53c102b6e3ebd0913f38e23f5c8962f43646bfbce2a075563511",
+        "collection_log_sha256": "a37e1f696056496eccf0186e0b868401876c0c93838f993703f2a919a26b4549"
+      },
+      "core": {
+        "suite": "upstream/core/tests",
+        "selected": 15819,
+        "nodeids_sha256": "6c0a3a44c2af5cf1f67226987012664cd53308bf73892cd9ccbbd05a8030da6a",
+        "collection_log_sha256": "6a77b14a779b36669b98392e1f8b83046217856afe3c447eeb32771962a5c8a3"
+      }
+    }
+  },
+  "first_current_community_execution": {
+    "suite": "tests",
+    "source_commit": "5adaad186ceb7267f5249c26c382e2628f168549",
+    "final_commit": "5adaad186ceb7267f5249c26c382e2628f168549",
+    "exit_code": 1,
+    "pytest_log_sha256": "ae28f0c09aacfe2b4d4f5d1a97f754cb5969931b37a5ec63ee9e57be9260dff1",
+    "junit_sha256": "094b51719e97a5e5077bc81fddcd244be47abfe993dc3d2350d5244feb3a99dc",
+    "marker_selection": "not e2e and not stress",
+    "selected": 7945,
+    "passed_before_fail_fast_stop": 287,
+    "first_failure": "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+    "cause": "Architecture documentation still reported 1519 imports. The measured current inventory has 1613 public contracts and zero private reach-ins.",
+    "focused_first_attempt": {
+      "passed": 10,
+      "setup_errors": 17,
+      "junit_sha256": "e57bdf83071db9d69bbc02cc0f0973c370795ed0d7496c736b3f3429505e1f0c",
+      "cause": "The requested pytest basetemp parent had not been created."
+    },
+    "focused_retest": {
+      "commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+      "passed": 27,
+      "junit_sha256": "2fff8c9d50b649a7d20a35b85f8566ae40d96b45d678d776c67dfe05db5ec150",
+      "test_source_sha256_lf": {
+        "tests/test_af21_core_import_boundary.py": "ef179c36a3e25edec9919d9c7ddf9a81f74c2438ebcf6daed2360ca85d24b2b2",
+        "tests/test_af25_docs_truthfulness.py": "3b68fdbaefe2ad733d50ee19af9b54ead37f607ed8b3e845a9ed7b9fb4cb7709"
+      },
+      "cases": [
+        "tests/test_af21_core_import_boundary.py::test_af28_core_global_discovery_ddl_import_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af28_dynamic_private_getattr_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af28_dynamic_private_import_module_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af28_private_core_symbol_import_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af28_s2_dynamic_internal_access_reports_structured_violations",
+        "tests/test_af21_core_import_boundary.py::test_af28_s2_tracked_af30_getattrs_and_broad_allowlist_fail_closed",
+        "tests/test_af21_core_import_boundary.py::test_af42_full_inventory_classifies_every_core_import",
+        "tests/test_af21_core_import_boundary.py::test_af42_governed_baseline_growth_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af42_private_mcp_server_and_kg_worker_imports_fail_closed",
+        "tests/test_af21_core_import_boundary.py::test_af42_stale_or_incomplete_ledger_blocks_validation",
+        "tests/test_af21_core_import_boundary.py::test_board_kg_analytics_adapter_uses_only_the_public_analytics_facade",
+        "tests/test_af21_core_import_boundary.py::test_boundary_audits_scan_the_lite_package_and_preserve_private_import_checks",
+        "tests/test_af21_core_import_boundary.py::test_core_ownership_detects_policy_imports_in_relocated_core",
+        "tests/test_af21_core_import_boundary.py::test_public_allowlist_is_sourced_from_installed_core_manifest",
+        "tests/test_af21_core_import_boundary.py::test_ts_33e252d6_current_private_core_reach_ins_are_ledgered",
+        "tests/test_af21_core_import_boundary.py::test_ts_33e252d6_ledger_entries_have_withdrawal_criteria",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_core_infra_database_reexport_guard_matches_core",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_core_infra_database_reexports_fail_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_core_services_reexported_service_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_get_kg_registry_package_reexport_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_new_private_core_import_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_private_submodule_via_parent_package_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_public_core_ports_are_not_private_reach_ins",
+        "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+        "tests/test_af25_docs_truthfulness.py::test_dockerfile_uses_community_mcp_host_without_patching_core",
+        "tests/test_af25_docs_truthfulness.py::test_release_docs_match_current_dockerfile_claims",
+        "tests/test_af25_docs_truthfulness.py::test_release_notes_document_implemented_terms_and_metric_guarantees"
+      ]
+    }
+  },
+  "second_current_community_execution": {
+    "suite": "tests",
+    "source_commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+    "final_commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+    "exit_code": 1,
+    "pytest_log_sha256": "bd2b842a432c663743b2778f6c8a123c039e13a43ea8444427ef71ec102101a2",
+    "junit_sha256": "0716f31eafc194a16eda2734ff2087d55ca85278150ddf93dad00d9625c51092",
+    "selected": 7945,
+    "passed_before_fail_fast_stop": 320,
+    "boundary_documentation_case_passed": true,
+    "first_failure": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_protocol_marker_from_crashed_recoverer_is_reclaimed_under_kernel_mutex",
+    "first_failure_observation": "The parent stopped waiting for the child event after 20 seconds. The recovery marker was present in the disposable test directory after the failed run.",
+    "recovery_marker_delay_after_primary_lock_seconds": 27.522,
+    "startup_and_recovery_probe": {
+      "spawn_to_child_entry_seconds": 10.454,
+      "child_entry_to_marker_seconds": 0.004,
+      "child_exit_code": 0,
+      "stale_marker_recovered_under_mutex": true
+    },
+    "startup_and_recovery_measurement_sha256": "6047dce16883ea9eab90543197c3bb541a297286b9e4ce8af5ee9d19bb27c58a",
+    "unchanged_focused_retest": {
+      "passed": 3,
+      "junit_sha256": "3157e97d60295c31cde872f3032b2e180fe47fb415004f0c0d48807741acb59b",
+      "source_sha256_lf": "d5d380c18b1c890a9a334625fca7c7561a29fda7ba63edb58a8ab0313598ff57",
+      "cases": [
+        "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_kernel_mutex_allows_only_one_multiprocess_stale_recoverer",
+        "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_live_kernel_mutex_blocks_acquire_renew_and_release_without_mutation",
+        "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_protocol_marker_from_crashed_recoverer_is_reclaimed_under_kernel_mutex"
+      ]
+    }
+  },
+  "first_current_core_execution": {
+    "suite": "upstream/core/tests",
+    "source_commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+    "final_commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+    "exit_code": 2,
+    "pytest_log_sha256": "67c12fd7eb5e1c0468740782364807cc11661846a551213b93922267d30244ad",
+    "junit_sha256": "89af23f647780f1e33f613e15603dd9293f9a04517a3460a495b421f5f179c1d",
+    "collected": 15810,
+    "selected_before_collection_error": 15808,
+    "collection_error": "upstream/core/tests/test_r05a_adapter_readiness_inventory.py",
+    "collection_error_type": "RepositoryCheckoutNotFound",
+    "initial_focused_retest": {
+      "passed": 9,
+      "failed": 2,
+      "reason": "The gate still resolved its deferred marker scan under the original package path.",
+      "junit_sha256": "880216777cafd5bbbeb6e457fa68112f7bc6ebe8c49e24bc9e4b5b09a5a58840"
+    },
+    "corrected_focused_retest": {
+      "passed": 11,
+      "failed": 0,
+      "junit_sha256": "b77ddf486e5e10659aa8ff10d1bfbc618260eaf776ca92cdec7f78aa21930e3d",
+      "core_inventory_git_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+      "core_inventory_test_git_blob": "60a32d28405eb2e3900906f19333550c464291e5",
+      "scope": "Source-tree execution with checkout overrides cleared. The original provider reconciliation, marker path and isolation checks passed."
+    },
+    "corrected_installed_retest": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "prior_wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+      "wheel_sha256": "bd7dc01784b04718570b5e7fcbd4b7cd249048087b5b12a2a1cc35ecc0964238",
+      "installed_members_verified": 1486,
+      "changed_runtime_modules": [
+        "core/application/boundary/adapter_readiness_inventory.py"
+      ],
+      "raw_report_sha256": "68e6c1cece369c94019f11a23539cfd1f2d9795faa4bf7eb474327788f121027",
+      "passing_layouts": ["installed_default", "relocated_explicit", "tagged_explicit"],
+      "missing_source_fails_closed": true,
+      "marker_files": [
+        "okto_pulse/core/application/boundary/composition_gate.py",
+        "okto_pulse/core/composition.py"
+      ],
+      "reconciled_provider_keys": ["kg_registry", "kuzu_store"]
+    },
+    "corrected_detached_collection": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "marker_expression": "not e2e and not stress",
+      "collected": 15821,
+      "deselected": 2,
+      "selected": 15819,
+      "collection_errors": 0,
+      "scope": "Collection succeeded and the broad run entered test execution. Its final result is tracked separately."
+    }
+  },
+  "structured_scenario_fixture_retest": {
+    "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "failed_case": "upstream/core/tests/test_add_test_scenario_structured.py::test_ac_id_persists_ac_id",
+    "reproduction_junit_sha256": "06e042104b4f17554b3b1146135e602a6c055dcb3764722f301b5bc6716828fc",
+    "cause": "The fixture supplied board:read and specs:update. The pinned Core handler and the Lite internal Core handler both check spec.tests.create before validating or persisting scenarios.",
+    "fixture_git_blob": "b8779f251cfcaa6e91db4ec2eec6ac7e854e7e16",
+    "corrected_junit_sha256": "30194abb1738eb6699c69da2926644add165ccf166e086d8a103636023cbae6b",
+    "corrected_passed_by_file": {
+      "upstream/core/tests/test_add_test_scenario_structured.py": 12,
+      "upstream/core/tests/test_scenario_type_fail_closed.py": 20
+    }
+  },
+  "rest_mcp_scenario_link_fixture_retest": {
+    "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "failed_case": "upstream/core/tests/test_af24_rest_mcp_parity.py::test_rest_and_mcp_link_task_to_scenario_persist_same_bidirectional_shape",
+    "reproduction_junit_sha256": "ad26afce36a27bc0bce601a0e8df5de81276da924cdca3c7494b34b8946caeac",
+    "cause": "The test stub used a permission list that omitted card.link_to.scenario, checked by both the tagged and transplanted internal MCP handlers.",
+    "fixture_git_blob": "4803509738dfb6b9f869f10f601df32b463b250f",
+    "corrected_junit_sha256": "be76a95627650db929042f09ca9b5a83e2bc08e25eb52c8efa0dbfc80ed9c751",
+    "corrected_passed": 8,
+    "scope": "All cases in the retained parity file passed, including bidirectional persistence and the four non-mutating error cases."
+  },
+  "architecture_propagation_fixture_retest": {
+    "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "failed_case": "upstream/core/tests/test_architecture_propagation_enforcement.py::test_ts_b2_mcp_copy_returns_canonical_error",
+    "reproduction_junit_sha256": "9895acc6981ad3be6d86ec86c6ed4ef7033ba049cee019c804947afd39ed06df",
+    "original_error": "Permission denied: requires 'card.copy_from_spec.architecture'",
+    "fixture_git_blob": "d750969019a92b0f370485fc989eb23bae970645",
+    "corrected_junit_sha256": "aa0579d64de3628978ab7e294838d912afd9131443bcab5a34593c948154576a",
+    "corrected_passed": 11,
+    "scope": "The retained MCP copy case reached the architecture gate and verified its canonical code and finding keys. All cases in the retained enforcement file passed."
+  },
+  "core_wheel_metadata_retest": {
+    "source_commit_before_correction": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "failed_case": "upstream/core/tests/test_boundary_wheel_metadata_input.py::test_all_boundary_consumers_fail_closed_on_ambiguous_wheel",
+    "reproduction_junit_sha256": "d768e39f1b00f5d0139feed1ef8592d843e8f4972d01592984e4aae5a505e93f",
+    "cause": "The merged ownership audit selected the first metadata member and omitted the original ambiguity diagnostic.",
+    "corrected_junit_sha256": "11f854b9c3bf688e23331bb47a2bff60a290462421da9bf69822c7f9df2da5c8",
+    "corrected_outcomes": {"passed": 29, "skipped": 2, "errors": 1},
+    "corrected_f14_setup_error": "The uv wheel build subprocess exited 2 on the first run.",
+    "f14_isolated_retest_junit_sha256": "3be5f8d2c041738d04b6ca97c02e91c712de79ae2f3f20680bbabf028d9fbed7",
+    "f14_isolated_retest_passed": 1,
+    "wheel_sha256": "f7eb8ce138a1b661f5aa3c49e2d3bb5f52ba5f29c9b2a9fa707a4edc94277eb2",
+    "wheel_payload_sha256": "982322d11aa5d3f4b96be4315d61b6bf4923c66521ed12bd501a753cd9a99046",
+    "raw_wheel_proof_sha256": "3bdb337695e40a6c2daf8192196a86ee2e2eaf8c8cd12e7787cc369ca770d42d",
+    "valid_gate_inputs": ["built_archive", "metadata_file", "metadata_directory"],
+    "unmodified_checkout_activation_retest": {
+      "case": "upstream/core/tests/test_c11_repository_checkout_resolution.py::test_c11_activation_removes_legacy_roots_from_parent_and_child_paths",
+      "passed": true,
+      "junit_sha256": "d768e39f1b00f5d0139feed1ef8592d843e8f4972d01592984e4aae5a505e93f"
+    }
+  },
+  "card_knowledge_and_cognitive_inventory_retest": {
+    "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "unchanged_retest_passed": 5,
+    "junit_sha256": "9038acaab2c5005e362b2429ed4e12ceeb10aa7d880924d12e32328051a5e448",
+    "scope": "Three card Knowledge MCP failures and one cognitive inventory failure from the broad run passed in isolation. The adjacent missing-Knowledge case passed too. The original broad failures remain in its execution record."
+  },
+  "conformance_source_layout_retest": {
+    "source_commit_before_correction": "6c5c0013e6e139e30cf3c6870eb108a6dae0bbbd",
+    "frozen_reproduction_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "frozen_reproduction_junit_sha256": "31b0dffb4c5f04e5cd88a5e93b8956385607a238635c6bbc13dc9ca384f275b3",
+    "before_source_report_sha256": "e9e69e654dabe9c094cf449f2ddd411873f4dacce10acc074596d148f530e909",
+    "before_source_report": {
+      "provider_registration_findings": 0,
+      "provider_registration_owner": null,
+      "lifecycle_fallback": "core_source_not_found",
+      "global_discovery_consumer": "core_source_not_found",
+      "settings_effect_split": "settings_service_not_found",
+      "source_read_consumer_files_scanned": 1282,
+      "source_read_consumer_offenders_in_pulse_lite": 27
+    },
+    "corrected_junit_sha256": "fd0fa776b7fc46cddeab4adbf8d219e77a982ae43bc025baf817bcd83a6a62ee",
+    "corrected_passed_by_file": {
+      "upstream/core/tests/test_conformance_suite_15.py": 16,
+      "upstream/core/tests/test_lifespan_replay_boundary_03b.py": 30,
+      "upstream/core/tests/test_r10a_board_source_reader.py": 8
+    },
+    "wheel_sha256": "1d205fa261a4b303a78d95b6c077849164d04f9fb8066a451829dfd53e7bea38",
+    "wheel_archive_proof_sha256": "158a73bd281c88240bf3d57afad53e583e40b1c17e0ac8402d7211b41571c031",
+    "wheel_source_payload_sha256": "664c128798614d267fdba97d8b382e7595bdd62a38696c93b0a7ab142360c75d",
+    "wheel_source_commit": "4d297ff69b88a572153d7b3814e73af6edc6528f",
+    "installed_axes_report_sha256": "c731a00f32b99b5add87542f15c08479859e396ed9dabdac9b4f10c823eb9c6f",
+    "installed_axes": {
+      "blocking_axes": [],
+      "provider_registration": {"owner": "okto-pulse-core/architecture", "advisory_findings": 25},
+      "lifecycle_fallback": {"status": "passed", "scanned_files": ["okto_pulse/core/composition.py"]},
+      "global_discovery_consumer": {"status": "passed", "scanned_core_files": 900, "offenders": 0},
+      "source_read_consumer": {"status": "passed", "scanned_core_files": 900, "offenders": 0},
+      "runtime_settings_effect_split": {"status": "baseline"}
+    }
+  },
+  "decision_bug_and_knowledge_projection_retests": {
+    "frozen_reproduction_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "frozen_reproduction_junit_sha256": "a25b76dc3bac4ac0e7e23af4e5f049784d45a22778b9efba9bbeb28e8372cc06",
+    "frozen_failures": 4,
+    "corrected_junit_sha256": "3ffc3d14c8db245c07d79bcd7b04edfd2efb9f03f3d0c9e3827aa2f306389da7",
+    "corrected_passed_by_file": {
+      "upstream/core/tests/test_e2e_contract_friction_repairs.py": 3,
+      "upstream/core/tests/test_e2e_regression_hardening.py": 4,
+      "upstream/core/tests/test_effective_knowledge_write_projection_order.py": 8
+    },
+    "legacy_decision_replacement": "upstream/core/tests/test_e2e_contract_friction_repairs.py::test_legacy_decision_gate_requires_a_verification_plan",
+    "tagged_decision_gate_results_sha256": "270ca176fb1c0c0264a8a09815618d88ed03b827b6ccbe6efefbd1fa95ceb7ed",
+    "scope": "The tagged and Lite Decision gates require the same verification plan on the legacy shape and accept the same valid requirement reference. The Bug fixture exercises the valid In Progress to Validation transition with regression coverage missing. The Knowledge fixtures exercise commit and post-commit reads on the current Card start edge."
+  },
+  "core_packaging_and_admission_boundary_retests": {
+    "candidate_source_commit": "33572a3aeb595c61d6968c381625f877ed333850",
+    "packaging_reproduction": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "junit_sha256": "a329104b598849d58d918ec49915ae57007da22e33915069ce2a862d2598349d",
+      "results": {
+        "tests": 6,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failed_cases": [
+        "upstream/core/tests/test_f10_worker_processor_boundary.py::test_processor_resource_packaging_paths_exist",
+        "upstream/core/tests/test_f12_thin_inbound_boundaries.py::test_f12_mcp_uses_public_uow_catalog_and_removed_legacy_scopes",
+        "upstream/core/tests/test_f15_persistence_edition_gate.py::test_f15_real_core_persistence_contracts_are_edition_neutral",
+        "upstream/core/tests/test_f16_saas_closure_report.py::test_f16_zero_compatibility_budget_cannot_hide_backend_surface_violation",
+        "upstream/core/tests/test_fcc02a_rebuild_ledger_and_ports.py::test_fcc02a_rebuild_contract_module_is_pure_and_importable",
+        "upstream/core/tests/test_fcc02a_rebuild_ledger_and_ports.py::test_fcc02a_preserves_current_raw_adapter_placement"
+      ]
+    },
+    "packaging_retest": {
+      "junit_sha256": "d254e821d3c556bfd9923b5b6884c62a3100779579b3470f6e8309a166280834",
+      "results": {
+        "tests": 40,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed_by_file": {
+        "upstream/core/tests/test_f10_worker_processor_boundary.py": 4,
+        "upstream/core/tests/test_f12_thin_inbound_boundaries.py": 3,
+        "upstream/core/tests/test_f15_persistence_edition_gate.py": 7,
+        "upstream/core/tests/test_f16_saas_closure_report.py": 23,
+        "upstream/core/tests/test_fcc02a_rebuild_ledger_and_ports.py": 3
+      }
+    },
+    "admission_and_worker_reproduction": {
+      "source_commit": "3bd3117bd786572652b4f7e05eddd142b0b566e3",
+      "junit_sha256": "6123db3fe325b09b16a889aaf25b45abc7868cdf310e727c9f33c23ecdd64438",
+      "results": {
+        "tests": 9,
+        "failures": 7,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed_by_file": {
+        "upstream/core/tests/test_f3_done_spec_admission.py": 2
+      },
+      "failed_cases": [
+        "upstream/core/tests/test_f3_done_spec_admission.py::test_done_spec_execution_preview_matches_mutation[not_started-started]",
+        "upstream/core/tests/test_f3_done_spec_admission.py::test_done_spec_execution_preview_matches_mutation[started-in_progress]",
+        "upstream/core/tests/test_f3_done_spec_admission.py::test_done_spec_normal_card_keeps_collaboration_and_reads",
+        "upstream/core/tests/test_f3_native_execution_admission.py::test_native_normal_start_preview_and_mutation_need_no_sprint",
+        "upstream/core/tests/test_governed_queue_worker_card4.py::test_exact_post_commit_error_is_part_of_public_port_contract",
+        "upstream/core/tests/test_governed_queue_worker_card4.py::test_delete_between_extraction_and_publish_blocks_commit",
+        "upstream/core/tests/test_inbound_adapters_09.py::test_mcp_submit_spec_validation_missing_spec_envelope"
+      ]
+    },
+    "admission_and_worker_retest": {
+      "junit_sha256": "8cbdde66e70ec335fa1318188b120648c69096f7d39546b6e27cbbfdb92365c7",
+      "results": {
+        "tests": 109,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed_by_file": {
+        "upstream/core/tests/test_f3_done_spec_admission.py": 28,
+        "upstream/core/tests/test_f3_native_execution_admission.py": 2,
+        "upstream/core/tests/test_governed_queue_worker_card4.py": 68,
+        "upstream/core/tests/test_inbound_adapters_09.py": 11
+      }
+    },
+    "legacy_lifecycle_reconciliation": {
+      "declaration": "upstream/core/tests/test_f3_done_spec_admission.py::test_done_spec_execution_preview_matches_mutation",
+      "retired_parameters": [
+        "not_started-started",
+        "started-in_progress"
+      ],
+      "direct_execution_parameter": "not_started-in_progress",
+      "retained_parameters": [
+        "on_hold-in_progress",
+        "done-in_progress"
+      ]
+    },
+    "tagged_sprint_contract": {
+      "tag_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "exact_membership_types": [
+        "amendment_hotfix_revision",
+        "bug",
+        "card",
+        "code_evidence",
+        "code_investigation_receipt",
+        "ideation",
+        "implementation_target",
+        "refinement",
+        "spec",
+        "sprint",
+        "story",
+        "task",
+        "test"
+      ],
+      "deterministic_rebuild_input_types": [
+        "amendment_hotfix_revision",
+        "bug",
+        "card",
+        "code_evidence",
+        "code_investigation_receipt",
+        "ideation",
+        "implementation_target",
+        "refinement",
+        "spec",
+        "story",
+        "task",
+        "test"
+      ],
+      "same_at_candidate": true
+    },
+    "installed": {
+      "wheel_sha256": "4fcf96aa06e4193780a6ff31649d856d7a040f9b4c5fc8c8eef75b05a93b1b65",
+      "raw_probe_sha256": "da73ab90f8d56045a3c5492d86284a9ec6643cef9fc9fb201b5b362ddbe9eed2",
+      "source_payload_sha256": "e5efcacae2759d38d6daccfa82eea72a63b1307666a44125a84369eaa476c6cd",
+      "wheel_source_members": 1482,
+      "installed_members_verified": 1486,
+      "persistence_gate": {
+        "status": "passed",
+        "scanned_core_files": 311,
+        "offenders": [],
+        "missing_sources_status": "blocking",
+        "missing_sources_error": "persistence_sources_unavailable"
+      },
+      "processor_resource": {
+        "path": "core/application/processors/tech_entities.yml",
+        "sha256": "d9543bd430f530f0be7928e1771aaca00dc242227342146b5ddef57775c6ac8f"
+      },
+      "core_inbound_mcp": {
+        "ok": true,
+        "scanned_files": 1,
+        "finding_count": 0,
+        "findings": [],
+        "allowances": [],
+        "public_uow_factory_calls": 213
+      },
+      "public_mcp_tool_count": 19,
+      "public_mcp_resource_count": 8
+    },
+    "scope": "The architecture group checks the single package, Core MCP boundary, persistence scan, graph ownership report and edition adapter placement. The Card tests exercise direct start, same-author and independent Q&A on Done content, and the Sprint-free native start. The worker tests cover the tagged membership distinction and verify a lost claim after deterministic and architecture preparation prevents publishing. The native validation fixture supplies both required inputs and preserves the missing-Spec error. The installed inbound scan covers Core MCP; Community REST is exercised separately."
+  },
+  "decision_projection_history_retests": {
+    "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "tagged_worker_normalized_sha256": "1689fff2ef641def86eecacfe02f90c0d452b5628fed4fb5d6d350558faaa41e",
+    "candidate_runtime_commit": "33572a3aeb595c61d6968c381625f877ed333850",
+    "candidate_wheel_sha256": "4fcf96aa06e4193780a6ff31649d856d7a040f9b4c5fc8c8eef75b05a93b1b65",
+    "paired_projection_sha256": "3ea261b382f46331d5bb152cdbd420bc40a6dd28aa8d93d589869f773eddfb31",
+    "observed": {
+      "authored_decision_ids": ["dec_ts9_one", "dec_ts9_revoked", "dec_ts9_two"],
+      "same_with_mixed_narrative_context": true,
+      "narrative_only_decisions": 0
+    },
+    "reproduction_junit_sha256": "406e5a8bc4f3f8da739796bae1830fcbaeb4eba76c555b26dbf90c4b8626a5b4",
+    "corrected_junit_sha256": "30491796e7a5820fdc4402c0c61de119985bfbe7d69c100b3e74c9a17692f09b",
+    "corrected_passed": 11,
+    "tested_files": [
+      "upstream/core/tests/test_explicit_decision_projection.py",
+      "upstream/core/tests/test_kg_decisions.py"
+    ],
+    "tagged_dedup_reproduction": {
+      "tagged_junit_sha256": "95464a9be239d85ca650a66c9aafecaa430ccda25f1c497c588a073b080375da",
+      "verified_tagged_source_normalized_sha256": {
+        "tests/test_kg_dedup_nc8.py": "c137c621118ed58ccda8cbce5e5b8403df47bb851b30da17ce59d05ec2a4a1c5",
+        "src/okto_pulse/core/kg/primitives.py": "e2cb890cfa1c330b15c3e01b3eead799f2c1749f3f8463394ea538cbce4cced7"
+      },
+      "matching_failure_diagnostics": {
+        "test_decision_same_title_semantic_change_creates_supersedence_trail": "cognitive_source_replay_conflict",
+        "test_kgdet_multi_item_refs_preserve_siblings_on_reprocess": "KG node connectivity guard rejected the commit before graph mutation."
+      },
+      "status": "reconciled_in_current_test_fixtures"
+    },
+    "scope": "The tagged and installed deterministic workers project the same explicit author references and content, including revoked Decision history. The worker emits no Decision node for narrative context alone. The paired projection and the subsequent graph commit retests are recorded separately."
+  },
+  "core_kg_native_ledger_and_workflow_retests": {
+    "previous_source_commit": "0458d1d20526a5d97c8c2a5792127e8300b6fcfa",
+    "core_kg_dedup": {
+      "matching_tagged_failure_evidence": "decision_projection_history_retests.tagged_dedup_reproduction",
+      "selected_retest": {
+        "junit_sha256": "b6d5b1963aee875b733d61094a0acee5d73948be3c9be7a4634644c1376d231d",
+        "results": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_file": {
+          "upstream/core/tests/test_kg_dedup_nc8.py": 2
+        }
+      },
+      "module_retest": {
+        "junit_sha256": "5fbe53d440336190f62fb0de3f6644a460675fa4f2b8730ba76e25390e12441b",
+        "results": {
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_file": {
+          "upstream/core/tests/test_kg_dedup_nc8.py": 12,
+          "upstream/core/tests/test_kg_nc8_supersede_trail.py": 4
+        }
+      },
+      "tested_source_sha256_lf": {
+        "upstream/core/tests/test_kg_dedup_nc8.py": "dfb4e2f6e4b4d5568af1d53585d52c505a1da38d6f4f350eedb9a704b5f7f0cb",
+        "upstream/core/tests/test_kg_nc8_supersede_trail.py": "6def4730a73a7b71ca69ccff4bb88ec229d5caa382c3763bca40bf7185606490"
+      },
+      "assertions": [
+        "The native SQLite ledger enumerates both Decision generations with the same identities and contents as the committed graph.",
+        "The worker inputs carry stable requirement and criterion IDs and the native active-set declarations.",
+        "The same authored children remain present without duplicates after a second consolidation."
+      ]
+    },
+    "derived_draft_and_workflow": {
+      "reproduced": {
+        "junit_sha256": "0de2c754781bdd70fb87b43c38fc312638c65b744b4da069ee989e6ee5b03b6b",
+        "results": {
+          "tests": 3,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_file": {
+          "upstream/core/tests/test_kg_derived_draft_bootstrap.py": 2,
+          "upstream/core/tests/test_kg_global_discovery_recovery.py": 1
+        },
+        "failed_cases": [
+          "test_refinement_derived_draft_is_acked_without_dead_letter[empty]",
+          "test_refinement_derived_draft_is_acked_without_dead_letter[acceptance-criteria-only]",
+          "test_workflow_adds_candidate_before_similarity_and_proposal"
+        ]
+      },
+      "module_retest": {
+        "junit_sha256": "94937ff9e00be0841d3fb3b829631477e28e8674bffd2f6d2a4a20fdd9fdda1a",
+        "results": {
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_file": {
+          "upstream/core/tests/test_kg_derived_draft_bootstrap.py": 6,
+          "upstream/core/tests/test_kg_global_discovery_recovery.py": 1
+        }
+      },
+      "tested_source_sha256_lf": {
+        "upstream/core/tests/test_kg_derived_draft_bootstrap.py": "3fa03a99b8e872d0618961e82dfd7b943211fec992a20de4a4705eca0046ec8c",
+        "upstream/core/tests/test_kg_global_discovery_recovery.py": "cc9e7365da76a21d2e4028f0c8a367fc13baba139e920a13e369baaf47079113"
+      },
+      "assertions": [
+        "Empty and criterion-only derived draft Specs are acknowledged by the production queue and leave no dead letter.",
+        "The packaged Core guide orders candidate addition before similarity lookup and proposal."
+      ]
+    },
+    "scope": "Retained test composition and worker resource lookup. Application code is identical to the prior wheel."
+  },
+  "kg_memory_pressure_clock_retest": {
+    "initial_failure": {
+      "junit_sha256": "af123af4d3ebab33cd3e6cc0e5c0073c3c91031fe39258fb6ed824ee6d76b3b4",
+      "results": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_memory_pressure_proxy": 1
+      }
+    },
+    "instrumented_clock_sha256": "303036eb265c3e5effc2eb8d966b2de467c8f4cbce26f9b0a675c3f89c2a9982",
+    "instrumented_observation": {
+      "samples": [
+        {
+          "timestamp": "2026-11-25T03:12:47.086756+00:00",
+          "pct": 92.5,
+          "graph": "board"
+        },
+        {
+          "timestamp": "2026-11-25T03:12:47.086756+00:00",
+          "pct": 92.5,
+          "graph": "board"
+        },
+        {
+          "timestamp": "2026-11-25T03:12:47.086756+00:00",
+          "pct": 92.5,
+          "graph": "board"
+        }
+      ],
+      "failures": [
+        {
+          "timestamp": "2026-11-25T03:12:47.086756+00:00",
+          "kind": "kg.commit.failed",
+          "graph": "board"
+        }
+      ],
+      "matched": 0,
+      "reason": "only_0_samples_over_90pct_need_3"
+    },
+    "corrected_fixture_sample_offsets_seconds": [
+      -3,
+      -2,
+      -1
+    ],
+    "corrected_fixture": {
+      "junit_sha256": "0d75a018aa0c548a13b0fc0e94880c843eb31b57c2890a9a5c388da72ddf6532",
+      "results": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_memory_pressure_collector": 5,
+        "upstream.core.tests.test_kg_memory_pressure_proxy": 6
+      }
+    },
+    "scope": "Production percentage proxy, recorder and correlator. The fixture supplies graph store footprint and failure event. This proof does not measure physical file reads."
+  },
+  "kg_inbound_digest_inventory_retest": {
+    "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "relocated_reproduction_runtime_commit": "162ad179c49273331bd21d5a9537bfa77febfbba",
+    "tagged_snapshot_and_relocated_sources": {
+      "tests/test_kg_r1_imp1.py": {
+        "tagged_sha256_lf": "b2703e8f6c157634735f7a706768319a8859ddd6ea56e53781c697eed92fda7d",
+        "relocated_before_retest_sha256_lf": "52cb61cbaf9599eb0e4c31cdc11ce9739bdc6d8f67f1c3d070dc7fd667b7b1f9",
+        "relocated_path": "upstream/core/tests/test_kg_r1_imp1.py"
+      },
+      "src/okto_pulse/core/application/processors/global_outbox.py": {
+        "tagged_sha256_lf": "dbba25cab9b523c20182c155e96962a5c2b30107362fb069ad9e3c67a91e509b",
+        "relocated_before_retest_sha256_lf": "1b49526b6ee2a2f2b1aa51fcf8edf294741f85605f80a9e575cbaac2be7fbb28",
+        "relocated_path": "src/core/application/processors/global_outbox.py"
+      }
+    },
+    "pinned_reproduction": {
+      "junit_sha256": "443f83e54172a55bbb8d5feaf307e5ce21dc6b5c4a56458deccbba788daee311",
+      "results": {
+        "tests": 5,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "tests.test_kg_r1_imp1": 5
+      }
+    },
+    "relocated_reproduction": {
+      "junit_sha256": "9fcdf27d564b95170f5ec7cae45079a18bac5287976b891a0cd42558bda28637",
+      "results": {
+        "tests": 5,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_r1_imp1": 5
+      }
+    },
+    "matching_failures": {
+      "outdated_inbound_query_stub": [
+        "test_digest_verifier_rejects_cross_board_or_unstable_contains_edge",
+        "test_reconcile_collapses_duplicate_contains_without_replacing_digest",
+        "test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_digest",
+        "test_reconcile_restores_missing_board_digest_edge_without_republish"
+      ],
+      "duplicate_primary_key_refusal": [
+        "test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback"
+      ]
+    },
+    "changes": [
+      "Port fixtures model the tagged inbound aggregate including a zero-count row for each unlinked target.",
+      "Distinct physical digest keys tied to the same source are repaired and verified on repeat reconciliation.",
+      "Repeated physical primary keys reject the ambiguous inventory before digest replacement and leave digest rows unchanged."
+    ],
+    "combined_retest": {
+      "junit_sha256": "54483272e63b7a5841c8462ec2440f8df8ae9c7b9404ede8a679fc995a3c3f36",
+      "results": {
+        "tests": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_global_outbox_edge_inventory_cost": 44,
+        "upstream.core.tests.test_kg_memory_pressure_collector": 5,
+        "upstream.core.tests.test_kg_memory_pressure_proxy": 6,
+        "upstream.core.tests.test_kg_r1_imp1": 25
+      },
+      "selectors": [
+        "upstream/core/tests/test_kg_r1_imp1.py",
+        "upstream/core/tests/test_global_outbox_edge_inventory_cost.py",
+        "upstream/core/tests/test_kg_memory_pressure_proxy.py",
+        "upstream/core/tests/test_kg_memory_pressure_collector.py"
+      ],
+      "tested_source_sha256_lf": {
+        "upstream/core/tests/test_kg_r1_imp1.py": "b9876211a862e732876c0b51fa2feb63d0d947d34cf374bcbb0a9f26bd7dd196",
+        "upstream/core/tests/test_global_outbox_edge_inventory_cost.py": "806a4c5d01fd89a5ed998217af1baa934a046d5afbbdfbf6feb44eaf276f06d8",
+        "upstream/core/tests/test_kg_memory_pressure_proxy.py": "62c814a9fc9c7efb3cc1d97aefc33e6f36728f9ea39ac1f232cf262f83a77202",
+        "upstream/core/tests/test_kg_memory_pressure_collector.py": "2fddf61a51a126b1d413b2de5c90a99a5770ff8bdf17a5da6cef4d0d5c8fc841"
+      }
+    },
+    "scope": "Retained fixture, scalar edge inventory, reconciliation and pressure tests. Production Core digest reconciliation has only the recorded namespace rewrite."
+  },
+  "kg_post_commit_debt_replay_retest": {
+    "tagged_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "relocated_reproduction_commit": "64025f0b045f804c9102f7b7c03e27839c28f605",
+    "tagged_test_sha256_lf": "4b369dd9e07a5b682157778b72f22240783a1d5b3fe4dd3a058d27ae250687f3",
+    "relocated_original_test_sha256_lf": "7132d5d3882ea31fe97a7c97fc212e38562bb86dcf39725a23473474cd54f396",
+    "test_module": "upstream/core/tests/test_kg_r2_imp3.py",
+    "corrected_test_sha256_lf": "77c3a70759bb2cf9febe80a8c8598e39717c9f0ba2943e343a3b42086ca75c28",
+    "initial_tag_and_candidate": {
+      "tagged": {
+        "junit_sha256": "55f36c602bfac6e9ad04b8adc5504cb582b4fb4cf494dee94abf5e14b65b42de",
+        "results": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "selected": [
+          "test_worker_post_commit_chain_triggers_replay"
+        ],
+        "failed": {
+          "test_worker_post_commit_chain_triggers_replay": "assert 0 == 1"
+        }
+      },
+      "candidate": {
+        "junit_sha256": "52b3d91e0c9eea4391bdbfbf352eb952ec20863bc47fce7cfe98e592eafd6f8e",
+        "results": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "selected": [
+          "test_worker_post_commit_chain_triggers_replay"
+        ],
+        "failed": {
+          "test_worker_post_commit_chain_triggers_replay": "assert 0 == 1"
+        }
+      },
+      "worker_log_error": "spec_child_identity_required"
+    },
+    "seed_with_ids_only": {
+      "junit_sha256": "4939627289610f713aa75e059403a04ae71071474494a5fb7507539d086556d3",
+      "results": {
+        "tests": 4,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "selected": [
+        "test_replay_closes_debt_only_after_source_matures_canonical",
+        "test_replay_does_not_close_on_hash_mismatch",
+        "test_replay_does_not_touch_cognitive_pending",
+        "test_worker_post_commit_chain_triggers_replay"
+      ],
+      "failed": {
+        "test_worker_post_commit_chain_triggers_replay": "assert 0 == 1"
+      },
+      "worker_log_error": "TestSqlAlchemyStructuredSpecStore has no attribute list_architecture_decisions"
+    },
+    "r5_retest": {
+      "junit_sha256": "4f431cb7ad2058f69ef0d83ccfbed919a1a3b4a733805948b75a441ace575673",
+      "results": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "selected": [
+        "test_replay_closes_debt_only_after_source_matures_canonical",
+        "test_replay_does_not_close_on_hash_mismatch",
+        "test_replay_does_not_touch_cognitive_pending",
+        "test_worker_post_commit_chain_triggers_replay"
+      ],
+      "failed": {}
+    },
+    "assertions": [
+      "The production batch processes one queue entry, removes it from the queue and closes the matching canonical debt.",
+      "Replay keeps immature sources open, refuses changed content hashes and preserves independent cognitive pending work."
+    ],
+    "scope": "Corrected test fixture against the production processor and edition structured store. The application processor is unchanged by this retest."
+  },
+  "kg_registration_preflight_and_closeout_retest": {
+    "core_tag": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_tag": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "r5_pre_fix_commit": "83fb97adea8cc44b9eb41fb9aa34e3d1b99effbc",
+    "tagged_reproduction": {
+      "junit_sha256": "f4d31544872a0666ec24e91f0d102c7b716d4d63a61165011fcebe840bf14864",
+      "pytest_log_sha256": "96c8eeba886d61dd580c7cfe904a4d325d112dad3c132f68f57c2e8aa9884136",
+      "results": {
+        "tests": 6,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-True]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-True]"
+      ],
+      "cases_by_module": {
+        "tests.test_kg_rest_api.TestEndpointRegistration": 1,
+        "tests.test_kg_transaction": 1,
+        "tests.test_learning_closeout_characterization": 4
+      }
+    },
+    "r5_reproduction": {
+      "junit_sha256": "77df31c1134601ede2004b60ece54aa325ab227e38bb2a8045023a03f45533e3",
+      "pytest_log_sha256": "7bb3b175137e1d61edb7d19b450c045790aa7811a5ba23611f826e5cded3a4d2",
+      "results": {
+        "tests": 6,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [
+        "test_endpoint_count",
+        "test_agent_instructions_contract_matches_current_mcp_surface",
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-True]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-True]"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_rest_api.TestEndpointRegistration": 1,
+        "upstream.core.tests.test_kg_transaction": 1,
+        "upstream.core.tests.test_learning_closeout_characterization": 4
+      }
+    },
+    "diagnosis": {
+      "registration": "The retained count expected 18 routes. The tag has 18 and R5 adds six REST destinations, all classified under M02/R08.",
+      "preflight": "The old combined-string assertion expected the former heading. The current bootstrap links to all five retained sections.",
+      "bug_closeout": "All four cognitive policy cases hit the unrelated Bug regression gate on both versions. Selecting the supported Board policy exposed the old fixture assertion for a superseded port."
+    },
+    "board_policy_only_retest": {
+      "junit_sha256": "9ba8b6ed21ad50c2cf6c6d72e80f7ac071f04ce0687005230d2ba91ada357605",
+      "pytest_log_sha256": "380e8c0050b7d52ecc736eb559a43e5d4541b7fd01e85164372b8b2b89279d7b",
+      "results": {
+        "tests": 20,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-True]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-True]"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_cognitive_closeout_service_wiring": 1,
+        "upstream.core.tests.test_kg_rest_api.TestCursorPagination": 3,
+        "upstream.core.tests.test_kg_rest_api.TestCypherDelegate": 1,
+        "upstream.core.tests.test_kg_rest_api.TestDeleteKG": 1,
+        "upstream.core.tests.test_kg_rest_api.TestEndpointRegistration": 2,
+        "upstream.core.tests.test_kg_rest_api.TestHistoricalEndpoints": 1,
+        "upstream.core.tests.test_kg_rest_api.TestNewEndpoints": 3,
+        "upstream.core.tests.test_kg_rest_api.TestProblemDetail": 1,
+        "upstream.core.tests.test_kg_rest_api.TestSchemaEndpoint": 1,
+        "upstream.core.tests.test_kg_rest_api.TestStreamingExport": 1,
+        "upstream.core.tests.test_kg_transaction": 1,
+        "upstream.core.tests.test_learning_closeout_characterization": 4
+      }
+    },
+    "verified_source_retest": {
+      "junit_sha256": "f26b9aee76322719504177a83c622ed52e7d93619b496f02d582c6add82293e1",
+      "pytest_log_sha256": "63836d74f95059489d3cca2637098fb08267c38e3c59fc98286ea94fc41cd4a2",
+      "results": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [],
+      "cases_by_module": {
+        "upstream.core.tests.test_cognitive_closeout_service_wiring": 1,
+        "upstream.core.tests.test_kg_rest_api.TestCursorPagination": 3,
+        "upstream.core.tests.test_kg_rest_api.TestCypherDelegate": 1,
+        "upstream.core.tests.test_kg_rest_api.TestDeleteKG": 1,
+        "upstream.core.tests.test_kg_rest_api.TestEndpointRegistration": 2,
+        "upstream.core.tests.test_kg_rest_api.TestHistoricalEndpoints": 1,
+        "upstream.core.tests.test_kg_rest_api.TestNewEndpoints": 3,
+        "upstream.core.tests.test_kg_rest_api.TestProblemDetail": 1,
+        "upstream.core.tests.test_kg_rest_api.TestSchemaEndpoint": 1,
+        "upstream.core.tests.test_kg_rest_api.TestStreamingExport": 1,
+        "upstream.core.tests.test_kg_transaction": 1,
+        "upstream.core.tests.test_learning_closeout_characterization": 4
+      }
+    },
+    "source_scope": "Registration and prompt checks, four cognitive closeout configurations with scoped synthetic Delivery proof, and a negative control with regression required.",
+    "installed_router": {
+      "fastapi_version": "0.165.0",
+      "baseline_routes": 18,
+      "retained_routes": 18,
+      "additional_routes": 6,
+      "retained_fields": [
+        "method",
+        "path",
+        "handler",
+        "include_in_schema",
+        "status_code",
+        "dependency_tree"
+      ],
+      "tagged_capture_sha256": "567268cee2d9b78bde18ee19b8fed31ec072ad8ca1b99951dc88425d2c0645bb",
+      "lite_capture_sha256": "62b5305d6fc82fb21b6aff21aaa7f9c9cf8e9fc2e24e73c3985252d82910692a",
+      "candidate_wheel_sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+      "routes": {
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/audit": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/audit",
+          "handler": "list_audit",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/audit/export": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/audit/export",
+          "handler": "export_audit",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/audit/takedown": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/audit/takedown",
+          "handler": "get_takedown_status",
+          "authority": "M02/M11/R08/K15/K17",
+          "registration": "approved REST destination"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/bug-learnings",
+          "handler": "get_learning_from_bugs",
+          "authority": "M02/M11/R08/K17",
+          "registration": "approved REST destination"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context",
+          "handler": "explain_constraint",
+          "authority": "M02/M11/R08/K17/A1-04",
+          "registration": "approved REST destination"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/contradictions",
+          "handler": "find_contradictions",
+          "authority": "M01/M02/M11/R08/K17",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:POST:/api/v1/kg/boards/{board_id}/cypher": {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/cypher",
+          "handler": "cypher_query",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/history": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/decisions/history",
+          "handler": "get_decision_history",
+          "authority": "M02/M11/R08/K17/A1-04",
+          "registration": "approved REST destination"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives",
+          "handler": "list_alternatives",
+          "authority": "M02/M11/R08/K17/A1-04",
+          "registration": "approved REST destination"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/events": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/events",
+          "handler": "stream_kg_events",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/events/poll": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/events/poll",
+          "handler": "poll_kg_events",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/graph": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/graph",
+          "handler": "get_subgraph",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/grounding": {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/grounding",
+          "handler": "verify_answer_grounding",
+          "authority": "M02/M11/R08/K17",
+          "registration": "approved REST destination"
+        },
+        "api_routes:community:DELETE:/api/v1/kg/boards/{board_id}/kg": {
+          "method": "DELETE",
+          "path": "/api/v1/kg/boards/{board_id}/kg",
+          "handler": "delete_board_kg",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/metrics": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/metrics",
+          "handler": "get_kg_metrics",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/nodes": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/nodes",
+          "handler": "list_nodes",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/nodes/{node_id}": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/nodes/{node_id}",
+          "handler": "get_node_detail",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/nodes/{node_id}/source": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/nodes/{node_id}/source",
+          "handler": "get_node_source",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/similar": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/similar",
+          "handler": "find_similar",
+          "authority": "M02/M11/R08/K17",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/stats": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/stats",
+          "handler": "get_stats",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/supersedence/{decision_id}",
+          "handler": "get_supersedence",
+          "authority": "M02/M11/R08/K17/A1-04",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/global/search": {
+          "method": "GET",
+          "path": "/api/v1/kg/global/search",
+          "handler": "global_search",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/openapi.json": {
+          "method": "GET",
+          "path": "/api/v1/kg/openapi.json",
+          "handler": "openapi_spec",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/schema": {
+          "method": "GET",
+          "path": "/api/v1/kg/schema",
+          "handler": "schema_info",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        }
+      }
+    },
+    "tested_sources": {
+      "upstream/core/tests/test_kg_rest_api.py": {
+        "tagged_sha256_lf": "9cacf1c77c7b8fc96ea8613e31084747584af4b719269f3542324fe792ca3390",
+        "pre_fix_sha256_lf": "56728ab59f1ff4c9f6e2cc2633d98f40af80711db04e69615fe53a3a9396f0c0",
+        "verified_sha256_lf": "21fb38ada817c1d13b329c6b19f349c8222e1327604d83bdde79a1acd1a7dd20"
+      },
+      "upstream/core/tests/test_kg_transaction.py": {
+        "tagged_sha256_lf": "d1d320a6ef5f46288b238731b8ede8dffb9a05147b4f92d4547c9cff89a85bf6",
+        "pre_fix_sha256_lf": "94229869a8688fd48e6dfbb58a824635f62747beaeb2a6282cf67b8dd8f6e959",
+        "verified_sha256_lf": "f2a5049d0f14a5a0bf9ee991f751aa74cd879fa435c365d8dbcdf4dc998063bb"
+      },
+      "upstream/core/tests/test_learning_closeout_characterization.py": {
+        "tagged_sha256_lf": "582ba4ca9e24f7fb784bcd1b824bc03f6523800ba44c9ee637c9bc8b358e3f45",
+        "pre_fix_sha256_lf": "c13b0ad77575bd5dab64916c4310e2140c5ae0b2ea85103b54921b87fc1fbca5",
+        "verified_sha256_lf": "320f563277934ae2b98636f098b5c2911797f641def36a03170285bcdfa31bd2"
+      }
+    }
+  },
+  "project_metadata_and_lifespan_gate_retest": {
+    "r5_pre_fix_commit": "83fb97adea8cc44b9eb41fb9aa34e3d1b99effbc",
+    "core_tag": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "tagged_tests": {
+      "junit_sha256": "7efbfd594cead0ae7385969606741a025b76bee41f39c5bce35bb66ca2420745",
+      "pytest_log_sha256": "5ac981f3acc6b533bf0da767d93543e0e0822764010babeb9e3b9d75231f05af",
+      "results": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [],
+      "cases_by_module": {
+        "tests.test_lifespan_replay_boundary_03b": 2,
+        "tests.test_project_metadata": 2
+      }
+    },
+    "r5_initial_checks": {
+      "junit_sha256": "d5b8c88a810afbb6709d0a375250a2b9664070604907d375731cecc115397548",
+      "pytest_log_sha256": "32cacbcaf2a2d006418a57a369839199e3d6fdb58f442f322617e01f637ee880",
+      "results": {
+        "tests": 4,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [
+        "test_public_project_urls_point_to_expected_https_destinations",
+        "test_dev_extra_contains_the_standard_contributor_tooling"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_lifespan_replay_boundary_03b": 2,
+        "upstream.core.tests.test_project_metadata": 2
+      }
+    },
+    "r5_verified_checks": {
+      "junit_sha256": "2d2ab5828722183bcbec518a81bcc167ab6783ce3f5e498b1de41188632a7c37",
+      "pytest_log_sha256": "95bbf71d4bd42acf1715497dfed0a8f491877acaa04fe2b761e78d04a47e3f1c",
+      "results": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [],
+      "cases_by_module": {
+        "upstream.core.tests.test_lifespan_replay_boundary_03b": 2,
+        "upstream.core.tests.test_project_metadata": 2
+      }
+    },
+    "scope": "Two relocated composition gates and two project metadata tests. Both composition gates passed on the current tree before the metadata fixture changed.",
+    "wheel": {
+      "sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+      "metadata_sha256": "b0c9174e36d3d2698d80a7843d8fe62cf663404fef2a0efe91c43d46da838334",
+      "name": "okto-pulse-lite",
+      "urls": {
+        "Homepage": "https://github.com/OktoLabsAI/okto-pulse",
+        "Documentation": "https://github.com/OktoLabsAI/okto-pulse#readme",
+        "Repository": "https://github.com/OktoLabsAI/okto-pulse",
+        "Issues": "https://github.com/OktoLabsAI/okto-pulse/issues",
+        "Changelog": "https://github.com/OktoLabsAI/okto-pulse/blob/main/CHANGELOG.md"
+      },
+      "runtime_persistence": [
+        "sqlalchemy",
+        "aiosqlite"
+      ],
+      "dev_contributor_tools": [
+        "build",
+        "pyright",
+        "pytest",
+        "pytest-asyncio",
+        "ruff"
+      ],
+      "separate_pulse_dependencies": []
+    },
+    "tested_sources": {
+      "upstream/core/tests/test_project_metadata.py": {
+        "tagged_sha256_lf": "3b10363a6b575f549c7c61635bfd4d4a8e55a977ee2819f993ccefeaba2278f0",
+        "pre_fix_sha256_lf": "3b10363a6b575f549c7c61635bfd4d4a8e55a977ee2819f993ccefeaba2278f0",
+        "verified_sha256_lf": "653ddd3a8a4f4dddd18a291fe977a865d291daf3f1309729f1aa3d3aa45beae2"
+      }
+    }
+  },
+  "third_current_community_execution": {
+    "candidate_commit": "daa4ec84e9b6629c02efa5a80d9c26785fbd71a0",
+    "test_root": "tests",
+    "filter": "not e2e and not stress",
+    "workspace": "detached worktree and isolated scratch DATA_DIR",
+    "runner_sha256": "92d332fa176965dd9c6cf0efe20bc0378519150344959cd6242e482287bd0659",
+    "collection": {
+      "collected": 7961,
+      "deselected": 14,
+      "selected": 7947
+    },
+    "state_when_recorded": "running",
+    "first_observed_documentation_failure": "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+    "architecture_documentation_retest": {
+      "frozen_documented_count": 1613,
+      "measured_public_contracts": 1614,
+      "measured_private_reach_ins": 0,
+      "verified_retest": {
+        "results": {
+          "tests": 27,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_sha256": "57a08ac774d9c1f9e76140bb147f514e388fc72b678021092feb025f0df20deb",
+        "pytest_log_sha256": "9ca28437583f2f042aab7789fcf8706f3c8de8dad1fd2ec43a3f82742c6060aa",
+        "failed_tests": [],
+        "cases_by_module": {
+          "tests.test_af21_core_import_boundary": 23,
+          "tests.test_af25_docs_truthfulness": 4
+        }
+      }
+    }
+  },
+  "current_traceability_regression_reproductions": {
+    "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "candidate_commit": "daa4ec84e9b6629c02efa5a80d9c26785fbd71a0",
+    "status": "passed after fixture correction",
+    "tagged_control": {
+      "results": {
+        "tests": 50,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "46bc97d7499b687374b46a4ee76189b8e2982e068c296e56f001f57d82123d96",
+      "pytest_log_sha256": "5e7947407e6194b5f376d6fa4aff9a490c536e6a22fca101ebfae7f81d5cbe0c",
+      "failed_tests": [],
+      "cases_by_module": {
+        "tests.test_link_task_dispatcher": 48,
+        "tests.test_mcp_traceability_report": 1,
+        "tests.test_missing_link_context": 1
+      }
+    },
+    "r5_reproduction": {
+      "results": {
+        "tests": 50,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "e5e4dba72d4df9a2ba260a52d393ee86222b99ade56ccb6c3f5831b07d5d51ba",
+      "pytest_log_sha256": "8c52b543f409165a8eff7b7866ade8a450b3e8ef1634fb000ff37c044f3795ad",
+      "failed_tests": [
+        "test_fr_target_persists_direct_traceability_without_closing_fr_coverage",
+        "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[fr-fr_locked-functional_requirements]",
+        "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[tr-tr_locked-technical_requirements]",
+        "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[decision-dec_locked-decisions]",
+        "test_traceability_report_lists_sdlc_chain_without_duplicate_direct_specs",
+        "test_spec_rest_model_and_mcp_context_show_same_authorized_observation"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_link_task_dispatcher": 48,
+        "upstream.core.tests.test_mcp_traceability_report": 1,
+        "upstream.core.tests.test_missing_link_context": 1
+      }
+    },
+    "direct_fr_link": {
+      "reproduction": {
+        "results": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_sha256": "d907df88ea8c2ada7436040430e4ba9d4d36cd98c733e166e55d038330ddc638",
+        "pytest_log_sha256": "acee0f7752ed8b3f759c50685fb128b5830682a9f414b25c78fdc8800ba5e7dc",
+        "failed_tests": [
+          "test_fr_target_persists_direct_traceability_without_closing_fr_coverage"
+        ],
+        "cases_by_module": {
+          "upstream.core.tests.test_link_task_dispatcher": 1
+        }
+      },
+      "observed_response_error": "Permission denied: requires spec.structured_entity.functional_requirement.link_task"
+    },
+    "other_observations": [
+      "The SDLC chain test returned an empty Architecture collection where the tagged control returned the two seeded designs.",
+      "The legacy Spec context handler denied the limited reader with code_traceability.investigation.read before returning the Missing Link observation."
+    ],
+    "resolution": {
+      "runtime_source_commit": "0c0d316f0abaca0c5e4bb027951ab9b2fd5cf658",
+      "runtime_changed_by_retest": false,
+      "tagged_and_relocated_link_permission_checks": {
+        "_link_task_to_fr_internal": [
+          "spec.structured_entity.functional_requirement.link_task"
+        ],
+        "_link_task_to_tr_internal": [
+          "card.link_to.tr"
+        ],
+        "_link_task_to_decision_internal": [
+          "spec.structured_entity.decision.link_task"
+        ]
+      },
+      "tagged_architecture_permission_projection_ast_equal": true,
+      "fixture_changes": [
+        "Grant each linked target its exact tagged permission and exercise native authorization directly.",
+        "Give the Task context reader the Card and Spec Architecture permissions so both seeded designs are visible.",
+        "Use the same scoped reader through the REST model and MCP context. Invoke the real Code Traceability projection before comparing Missing Link values."
+      ],
+      "core_source_retest": {
+        "results": {
+          "tests": 59,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_sha256": "6966aa08d6c2be5f87e8fd393e7f479f96e0d38a31620674b5426cd7c3a52fd7",
+        "pytest_log_sha256": "fd1cacdaf826a27022f9f1ea75e06f74fcad33fcab2f38e05d6943bda2cceb1a",
+        "cases_by_module": {
+          "upstream.core.tests.test_link_task_dispatcher": 48,
+          "upstream.core.tests.test_mcp_traceability_report": 2,
+          "upstream.core.tests.test_missing_link_context": 9
+        },
+        "test_sources_sha256_lf": {
+          "upstream/core/tests/test_link_task_dispatcher.py": "9103feacad31237fa0a0a76addfb9e56e478a79fc9991e8806e980afcdbfc9dc",
+          "upstream/core/tests/test_mcp_traceability_report.py": "f963fdb47a193305107f06f1cef5172ddf894e4715dad8e11535108ce48f70d0",
+          "upstream/core/tests/test_missing_link_context.py": "03b50ea08bfc86a3a9b46ceeab1d5f6c3bc619981e84676a3c2a1430c4527ec5"
+        }
+      },
+      "installed_transport_retest": {
+        "results": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_sha256": "f502b278a69a7e8a0bc8cd17544f7b512e269a6328b9524cd5bf66f078bcc857",
+        "pytest_log_sha256": "f36ed88a43943717d8282cceed12e1abf7d86257969ea0e099da1f12d1944c73",
+        "cases_by_module": {
+          "": 6
+        },
+        "wheel_sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+        "selectors": [
+          "tests/test_lite_mcp_planning_context.py",
+          "tests/test_lite_task_link_transport.py",
+          "tests/test_lite_traceability_report_transport.py"
+        ],
+        "test_source_sha256_lf": {
+          "tests/test_lite_mcp_planning_context.py": "a34445123935cb7c7f665b00ff1dda341854127a369dc11359e0b4e4e5cd6774",
+          "tests/test_lite_task_link_transport.py": "897efcd225780dc7518f0a9af549187dd65c114d1ca8bd914e42cb491266970f",
+          "tests/test_lite_traceability_report_transport.py": "9037701001e0b2377401d0e264d92f7b34ac927dd642b4fe857db5e537790d67"
+        },
+        "installation_probe_sha256": "090441b8a8b9939a1a6f87accb09ad971a82a93f2760d0f168de1176ec5005d2"
+      }
+    }
+  },
+  "credential_gate_layout_and_ownership_retest": {
+    "previous_candidate_commit": "a06c71bf3d28552974db35d6bd2a46d0cb337052",
+    "source_reproduction": {
+      "results": {
+        "tests": 21,
+        "failures": 7,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "57c9e758fe15110a6ce9451a88881e7658c777b28b9f4912524d4a4f78fd1aa4",
+      "pytest_log_sha256": "bda6797a93859e7c67e9a70968bb9d0c121d6c2e64e08682a6e736ec567cf9ed",
+      "failed_tests": [
+        "test_core_database_has_no_dormant_schema_lifecycle_sql_residue",
+        "test_gate_green_on_real_core_tree",
+        "test_new_consumer_outside_allowlist_fails",
+        "test_verify_migrated_detects_still_coupled",
+        "test_ts_2411ba5b_real_core_has_no_new_credential_violations",
+        "test_ts_3e57f597_inventory_of_migrated_call_sites",
+        "test_community_entrypoints_share_configure_community_kg_registry"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_r01c_imp1_ownership_contracts": 1,
+        "upstream.core.tests.test_r01c_imp2_core_orm_import_gate": 15,
+        "upstream.core.tests.test_r01c_imp2_orm_consumer_split_inventory": 1,
+        "upstream.core.tests.test_r08a_mcp_auth_port": 1,
+        "upstream.core.tests.test_r08c_facade_migration": 1,
+        "upstream.core.tests.test_r10a_board_source_reader": 1,
+        "upstream.core.tests.test_r10b_rebuild_ingestion_port": 1
+      }
+    },
+    "source_retest": {
+      "results": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "06c3057ae1b73a895bad9dc3377b6185a7cb23b6070c4a7af5b8fef2c245dc5f",
+      "pytest_log_sha256": "128473af1c4d8b39586b3457108d7f28d2f62c9c54d0bae9abfe918b99984a2c",
+      "failed_tests": [],
+      "cases_by_module": {
+        "upstream.core.tests.test_r01c_imp1_ownership_contracts": 1,
+        "upstream.core.tests.test_r01c_imp2_core_orm_import_gate": 15,
+        "upstream.core.tests.test_r01c_imp2_orm_consumer_split_inventory": 1,
+        "upstream.core.tests.test_r08a_mcp_auth_port": 3,
+        "upstream.core.tests.test_r08c_facade_migration": 2,
+        "upstream.core.tests.test_r10a_board_source_reader": 1,
+        "upstream.core.tests.test_r10b_rebuild_ingestion_port": 1
+      }
+    },
+    "test_and_gate_sources_sha256_lf": {
+      "upstream/core/tests/test_r01c_imp1_ownership_contracts.py": "7d865d1b73d229cd355064481aa4e05716abe031ca2200c8004a4945342eb07c",
+      "upstream/core/tests/test_r01c_imp2_core_orm_import_gate.py": "051a9f70fe6ddd4800c73ac79d975cf8cb93d5caa19aaab7e5599862c3ae7c76",
+      "upstream/core/tests/test_r01c_imp2_orm_consumer_split_inventory.py": "1837ce53223cb11336c1d189843f93e3e715136dd3837aa4bd44c8f0c951bcac",
+      "upstream/core/tests/test_r08a_mcp_auth_port.py": "b52ff42bcdc8117798b46b4c38d6bc9f8de0ce92ba3528f9dc19194a4c8b5af6",
+      "upstream/core/tests/test_r08c_facade_migration.py": "425591c7bdcd081c37ec99d912e7cad5b5c46ec2bfd4dfd19215f42ec2e50b3e",
+      "upstream/core/tests/test_r10b_rebuild_ingestion_port.py": "1955655263cda96d470a1a58e7cee0c0c54039b9fcafca5e3a13d8e5ee6d5de7",
+      "src/core/application/boundary/mcp_credential_usage_gate.py": "cc3be2afbb2f4dc73b09f56eb2f64d7faeb1878bbc6406d3b498d881472b3c54"
+    },
+    "prior_wheel": {
+      "sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+      "observation": {
+        "audit_module": "D:\\tmp\\r5-board-reference-closeout\\reference-gate\\mcp-operational-catalog-audit\\site-packages\\core\\application\\boundary\\mcp_credential_usage_gate.py",
+        "default_scan_target": "D:\\tmp\\r5-board-reference-closeout\\reference-gate\\mcp-operational-catalog-audit\\okto_pulse\\core",
+        "target_exists": false,
+        "reported_ok": true,
+        "findings": 0
+      },
+      "probe_sha256": "474e8cc533bb51da677097a7724bd47638c4fb61da853d30953df3034454b8f7"
+    },
+    "installed_new_wheel": {
+      "wheel_sha256": "41946113bab03230819f4c925f337c1e2549c563c502d7552a4992aa029b6137",
+      "preceding_wheel_sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+      "payload_sha256": "92557824d2da3c31e01517a8900191642a77e73a2fb157881d0627f4898a0adc",
+      "installed_members_verified": 1486,
+      "changed_runtime_members": [
+        "core/application/boundary/mcp_credential_usage_gate.py"
+      ],
+      "scan_origin": "D:\\tmp\\r5-board-reference-closeout\\reference-gate\\credential-usage-gate-artifact\\site-packages\\core\\application\\boundary\\mcp_credential_usage_gate.py",
+      "scanned_python_files": 900,
+      "findings": 7,
+      "finding_files": [
+        "okto_pulse/core/application/service_catalog.py",
+        "okto_pulse/core/application/use_cases/list_boards_for_agent.py",
+        "okto_pulse/core/application/use_cases/mcp_profile_activity.py",
+        "okto_pulse/core/mcp/__init__.py",
+        "okto_pulse/core/mcp/server.py"
+      ],
+      "violations": 0,
+      "injected_controls": {
+        "relocated": {
+          "symbol": "_get_agent_ctx",
+          "canonical_file": "okto_pulse/core/services/negative_check.py",
+          "blocked": true
+        },
+        "tagged_layout": {
+          "symbol": "_get_agent_ctx",
+          "canonical_file": "okto_pulse/core/services/negative_check.py",
+          "blocked": true
+        }
+      },
+      "missing_core_root_refused": true,
+      "probe_sha256": "b2512c45fde93f4f7d9f70c1f4caa46ae8e77e5f08a4057b567f0f15a2b1cbfa"
+    },
+    "scope": "Credential scanner source resolution and ownership tests. The gate report retains the original canonical labels and the existing allowlist."
+  },
+  "uow_session_layout_retest": {
+    "source_parent_commit": "4d53aad42cfff4293148e7b63217f3efe913508a",
+    "prior_gate_on_real_checkout": {
+      "previous_status": "passed",
+      "previous_scanned_files": 0,
+      "actual_scope": "src/core/application/use_cases",
+      "actual_python_files": 86,
+      "actual_findings": [
+        {
+          "file": "src/core/application/use_cases/bug_allocation_repair.py",
+          "line": 25,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/code_traceability.py",
+          "line": 1873,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/decision_review.py",
+          "line": 9,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/decision_review.py",
+          "line": 21,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/decision_review.py",
+          "line": 27,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/missing_link_context.py",
+          "line": 22,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/missing_link_context.py",
+          "line": 44,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/task_requirement_decision.py",
+          "line": 8,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/task_requirement_decision.py",
+          "line": 17,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/task_requirement_decision.py",
+          "line": 31,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/task_requirement_decision.py",
+          "line": 45,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        }
+      ],
+      "probe_sha256": "e3a0db8e48e8d1a6eafb9a9f9af07807e90d890de42176cbfb1c7f3a222d5e94"
+    },
+    "source_reproduction": {
+      "junit_sha256": "20f4356f1ea7ae2fcce7370b140e01458aa860d8f055de15b5fb784458f56a87",
+      "pytest_log_sha256": "bdb4d44eaeca44bcc0895696cb54a182a322534713f7c053b1c4ccac5626a85d",
+      "results": {
+        "tests": 20,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_f02_uow_session_boundary": 3,
+        "upstream.core.tests.test_r_p2_01_sqlite_raw_ledger": 3,
+        "upstream.core.tests.test_r_p2_06b_scheduler_extraction": 2,
+        "upstream.core.tests.test_r_p2_06c_settings_effects_contract": 12
+      },
+      "failed_cases": [
+        "test_core_rebuild_contract_no_longer_uses_raw_sqlite",
+        "test_community_rebuild_ingestion_owns_raw_sqlite_adapter",
+        "test_settings_service_does_not_reach_singleton_or_adapter"
+      ]
+    },
+    "source_retest": {
+      "junit_sha256": "3708384252a1a4ddfc877be702cc8c08625fa5d2359521762d1766b9350504d4",
+      "pytest_log_sha256": "29b7890e7c985b020e80cc84063e4a7bc6bfd5e969361f1460394ce143c127e9",
+      "results": {
+        "tests": 99,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_code_traceability_application": 1,
+        "upstream.core.tests.test_decision_review": 14,
+        "upstream.core.tests.test_e2e043_bug_allocations": 18,
+        "upstream.core.tests.test_f02_uow_session_boundary": 7,
+        "upstream.core.tests.test_missing_link_context": 9,
+        "upstream.core.tests.test_r08a_mcp_auth_port": 3,
+        "upstream.core.tests.test_r_p2_01_sqlite_raw_ledger": 3,
+        "upstream.core.tests.test_r_p2_06b_scheduler_extraction": 2,
+        "upstream.core.tests.test_r_p2_06c_settings_effects_contract": 12,
+        "upstream.core.tests.test_task_requirement_decision": 30
+      },
+      "failed_cases": []
+    },
+    "installed_wheel": {
+      "wheel_sha256": "6e8fdfa0a37d692d1999a2b22d6f3be4ae851dcbe1a217ee2ca297dc986e11cc",
+      "previous_wheel_sha256": "41946113bab03230819f4c925f337c1e2549c563c502d7552a4992aa029b6137",
+      "payload_sha256": "af673ddd9e897f4446edee536986b2f04b13ae8aa335f2776a1f578715d24627",
+      "verified_installed_members": 1486,
+      "changed_members": [
+        "core/application/boundary/repository_checkout.py",
+        "core/application/boundary/uow_session_gate.py",
+        "core/application/use_cases/bug_allocation_repair.py",
+        "core/application/use_cases/code_traceability.py",
+        "core/application/use_cases/decision_review.py",
+        "core/application/use_cases/missing_link_context.py",
+        "core/application/use_cases/task_requirement_decision.py"
+      ],
+      "annotations_added": {
+        "core/application/use_cases/bug_allocation_repair.py": 1,
+        "core/application/use_cases/code_traceability.py": 1,
+        "core/application/use_cases/decision_review.py": 3,
+        "core/application/use_cases/missing_link_context.py": 2,
+        "core/application/use_cases/task_requirement_decision.py": 4
+      },
+      "use_case_ast_equal_after_removing_uow_annotations_and_port_imports": true,
+      "scanned_files": 86,
+      "scanned_files_sha256": "65ca262eb9d157ec4c9a18c5a13b0c0fb21848b94df96d6e21387ffaad8575bd",
+      "missing_package_blocked": true,
+      "offenders": 0,
+      "fixture_results": {
+        "src/core": {
+          "blocked": true,
+          "scanned": [
+            "src/core/application/use_cases/escaped.py"
+          ],
+          "reason": "uow_session_escape"
+        },
+        "src/okto_pulse/core": {
+          "blocked": true,
+          "scanned": [
+            "src/okto_pulse/core/application/use_cases/escaped.py"
+          ],
+          "reason": "uow_session_escape"
+        },
+        "core": {
+          "blocked": true,
+          "scanned": [
+            "core/application/use_cases/escaped.py"
+          ],
+          "reason": "uow_session_escape"
+        },
+        "okto_pulse/core": {
+          "blocked": true,
+          "scanned": [
+            "okto_pulse/core/application/use_cases/escaped.py"
+          ],
+          "reason": "uow_session_escape"
+        }
+      },
+      "probe_sha256": "5a6a547753563d6dc75ab8c350666a47ce3aa8293a461cb07db5feb562cf89ee"
+    },
+    "tested_source_sha256_lf": {
+      "src/core/application/boundary/uow_session_gate.py": "e5709a6f5d552da1fcf2d2b3d673243e5d04581b1e92c5ea9ac51afcae571c8d",
+      "src/core/application/boundary/repository_checkout.py": "e673b0eef72b97bfcedb43e7d1c38a0b2e593faebf33fbb5ea88877943298172",
+      "src/core/application/use_cases/bug_allocation_repair.py": "88eece0baed3b2746b2d0ed2b7315a84163c6b978b09ad17104323d172562322",
+      "src/core/application/use_cases/code_traceability.py": "22d4092cd1d025919ddc291b38483d05604d708bede0d843013988fb25c73226",
+      "src/core/application/use_cases/decision_review.py": "69fe602863d3da4cdae9f3a55f2dfaf15396e355fa0e21b5ae0354776b674075",
+      "src/core/application/use_cases/missing_link_context.py": "a4070defd8f86f4b8b9b910f17f1278aa4345da3d49bfcdcb0d504d645a41ec2",
+      "src/core/application/use_cases/task_requirement_decision.py": "1f1f991b5390355969efdffbd475078b930720bea7b920dadd59d5bf3dd26691",
+      "upstream/core/tests/test_f02_uow_session_boundary.py": "87d5ddb29796c41f404a6b51cd625edf3b7027686bc1b4a493f8b6358e2a688e",
+      "upstream/core/tests/test_r_p2_01_sqlite_raw_ledger.py": "1fd9b483e80c81ec483b389459c343d10c2df01775dd5d80e8f2304700b0dbcb",
+      "upstream/core/tests/test_r_p2_06b_scheduler_extraction.py": "3103fa4399e85881ae681a43f800b1660b9667327af54408c126b749747b0787"
+    },
+    "scope": "Static UnitOfWork gate with real package source enumeration. The source tests also exercise the affected use cases and retained settings, scheduler and SQLite rebuild checks."
+  },
+  "cognitive_control_native_ledger_retest": {
+    "reference": {
+      "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "tests": 17,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 11,
+      "failed_cases": [
+        "test_record_cognitive_skip_mcp_is_human_only",
+        "test_clear_cognitive_skip_mcp_is_human_only",
+        "test_cognitive_human_apply_and_remove_are_audited",
+        "test_counter_not_incremented_on_human_rest_skip",
+        "test_skip_never_masks_open_debt_in_verdict",
+        "test_ambiguity_skip_does_not_mask_cognitive_technical_blocker"
+      ],
+      "module_counts": {
+        "tests.test_r5_imp1_human_only_skip": 7,
+        "tests.test_r5_imp3_human_skip_controls_audit": 4,
+        "tests.test_r5_imp5_technical_blockers_and_metric": 6
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-tagged-repro/junit.xml",
+        "sha256": "5f0408cdffc900d82582d981b383acdd7f54c955116ff203a0c5ee3b2d086366"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-tagged-repro/pytest.log",
+        "sha256": "c2234be15e71a87ab58373d8bbea9a603415f10a9e78b5611dd300b5f388d3bb"
+      }
+    },
+    "before_fixture_update": {
+      "source_commit": "cfe5eb44743a3a99c9328f280a9da35502961081",
+      "tests": 17,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 11,
+      "failed_cases": [
+        "test_record_cognitive_skip_mcp_is_human_only",
+        "test_clear_cognitive_skip_mcp_is_human_only",
+        "test_cognitive_human_apply_and_remove_are_audited",
+        "test_counter_not_incremented_on_human_rest_skip",
+        "test_skip_never_masks_open_debt_in_verdict",
+        "test_ambiguity_skip_does_not_mask_cognitive_technical_blocker"
+      ],
+      "module_counts": {
+        "upstream.core.tests.test_r5_imp1_human_only_skip": 7,
+        "upstream.core.tests.test_r5_imp3_human_skip_controls_audit": 4,
+        "upstream.core.tests.test_r5_imp5_technical_blockers_and_metric": 6
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-current-repro/junit.xml",
+        "sha256": "1aff47a13ca47d07b3eefe41617e39ef0b3d22ec01056edca850f29684f4a26e"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-current-repro/pytest.log",
+        "sha256": "df7e55d6ab97ada8aeb035a5ce5edd794c2d982bbeba10485f690ed0f717529f"
+      }
+    },
+    "after_fixture_update": {
+      "source_parent": "cfe5eb44743a3a99c9328f280a9da35502961081",
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 31,
+      "failed_cases": [],
+      "module_counts": {
+        "upstream.core.tests.test_cognitive_closure_store_s1": 14,
+        "upstream.core.tests.test_r5_imp1_human_only_skip": 7,
+        "upstream.core.tests.test_r5_imp3_human_skip_controls_audit": 4,
+        "upstream.core.tests.test_r5_imp5_technical_blockers_and_metric": 6
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-current-native-fixtures/junit.xml",
+        "sha256": "e759c190328b1b4b794ab98d6ae2543cb54ba031c4fc3421d12c82b3164c23e9"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-current-native-fixtures/pytest.log",
+        "sha256": "8e236d34e5872e54a6d2bb4d7ee1a6a3e8dad7e82899d569f20c7a363e90f39d"
+      }
+    },
+    "tested_fixture_sha256_lf": {
+      "upstream/core/tests/test_r5_imp1_human_only_skip.py": "6835b59c77862a8d28448f6be583cde3024a11ba391fc8d60b058674c51c67bd",
+      "upstream/core/tests/test_r5_imp3_human_skip_controls_audit.py": "289d5ea1530107f523ef3685cf71e4c2a63276148b7a4d01d3484c89a5c66e1d",
+      "upstream/core/tests/test_r5_imp5_technical_blockers_and_metric.py": "bed9882fdeb7dc6cd641f5ae27cee03f923ee50438f68a5c6e9889e5effc1ab5"
+    },
+    "scope": "The same six cases in both versions seed item dictionaries missing required native fields. The three fixtures now use CognitiveConsolidationItem.to_dict for the recorded items. Production sources and test assertions are identical to the immediate candidate parent. Six incomplete-item controls still verify rejection and storage immutability."
+  },
+  "resource_lineage_isolated_countercheck": {
+    "frozen_full_run": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "live_log": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/core-layout-corrected-full/pytest.log",
+      "observed_failures": {
+        "test_lineage_counts_label_raw_vs_effective": "upstream/core/tests/test_r6_imp4_lineage_root_immediate_and_counts.py::test_lineage_counts_label_raw_vs_effective FAILED [ 81%]",
+        "test_ts_0143209c_spec_context_kb_single_prefix_after_two_hops": "upstream/core/tests/test_r6_test1_kb_propagation_context_counts.py::test_ts_0143209c_spec_context_kb_single_prefix_after_two_hops FAILED [ 81%]",
+        "test_ts_3c459332_spec_context_lineage_counts_unambiguous": "upstream/core/tests/test_r6_test1_kb_propagation_context_counts.py::test_ts_3c459332_spec_context_lineage_counts_unambiguous FAILED [ 81%]",
+        "test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks": "upstream/core/tests/test_resource_gate_service.py::test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks FAILED [ 83%]",
+        "test_resource_gate_copied_card_kb_source_covers_spec_kb_by_origin": "upstream/core/tests/test_resource_gate_service.py::test_resource_gate_copied_card_kb_source_covers_spec_kb_by_origin FAILED [ 83%]"
+      }
+    },
+    "focused_same_commit": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 28,
+      "failed_cases": [],
+      "module_counts": {
+        "upstream.core.tests.test_r6_imp4_lineage_root_immediate_and_counts": 2,
+        "upstream.core.tests.test_r6_test1_kb_propagation_context_counts": 3,
+        "upstream.core.tests.test_resource_gate_service": 23
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-lineage-frozen-repro/junit.xml",
+        "sha256": "90e15aafdf6e0f272d7c554947a113e9ecaa241072a1c4204e70fd4e4fc15d2f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-lineage-frozen-repro/pytest.log",
+        "sha256": "a1e196867bbf8c05c27c028f9cbaee85093a4791b4c4218f4aa9df3ac6c99fa1"
+      }
+    },
+    "focused_current_commit": {
+      "source_commit": "cfe5eb44743a3a99c9328f280a9da35502961081",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 28,
+      "failed_cases": [],
+      "module_counts": {
+        "upstream.core.tests.test_r6_imp4_lineage_root_immediate_and_counts": 2,
+        "upstream.core.tests.test_r6_test1_kb_propagation_context_counts": 3,
+        "upstream.core.tests.test_resource_gate_service": 23
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-lineage-failure-repro/junit.xml",
+        "sha256": "9a15d2fafbba2041582cc015138222eaed6bc9b74ef0ca3e059a2f5f3f269de3"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-lineage-failure-repro/pytest.log",
+        "sha256": "d583d22cf89bc36d894a13b44a4ca1c5ed9673ca5ba58f830f649b01ef2b639d"
+      }
+    },
+    "scope": "All five reported failures pass in the focused three-module group at the same frozen revision. The full-suite failures remain open for interaction diagnosis from the completed trace. The focused evidence does not supersede the full-suite results."
+  },
+  "readme_public_mcp_and_saas_boundary_retest": {
+    "candidate_source_parent": "ce8e8608f9ed13ffff3d7a5a46c6174e77d653b8",
+    "baseline": {
+      "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "tests": 16,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 13,
+      "failed_cases": [
+        "test_s01_saas_adapter_exposes_quality_assessment_seam_fail_closed",
+        "test_core_readme_live_counters_match_mechanical_sources",
+        "test_community_readme_live_mcp_count_and_source_map_match_filesystem"
+      ],
+      "skipped_cases": [],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/tagged-host-test-boundaries-control/junit.xml",
+        "sha256": "3e04910c34503cffe2da21d1f7d66189bc1be04f47a5e020b127982fdaedc0d4"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/tagged-host-test-boundaries-control/pytest.log",
+        "sha256": "f33c77093609d635ab540c3062bce345754da2ee35c051eb25c7290562f4cd76"
+      }
+    },
+    "initial_candidate": {
+      "tests": 16,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 10,
+      "failed_cases": [
+        "test_s01_saas_adapter_exposes_quality_assessment_seam_fail_closed",
+        "test_s01_saas_fake_has_no_local_first_or_orm_dependency",
+        "test_auth_registration_seam_has_no_fastapi_ast_import",
+        "test_core_readme_live_counters_match_mechanical_sources"
+      ],
+      "skipped_cases": [
+        "test_community_readme_live_mcp_count_and_source_map_match_filesystem",
+        "test_af41_readmes_pin_mcp_runtime_ownership_and_provider_preservation"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/offline-host-test-boundaries-repro/junit.xml",
+        "sha256": "097c8ca598ce536a196aac3af18bf0bbd6f3519a577a4ad7a94aefb9ed5f8480"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/offline-host-test-boundaries-repro/pytest.log",
+        "sha256": "a94ed21b0ebc1fe2694d387a373b08f8c6d70286ab35b65c5642d60e35ca41de"
+      }
+    },
+    "qualified_core": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 17,
+      "failed_cases": [],
+      "skipped_cases": [],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/offline-host-test-boundaries-qualified/junit.xml",
+        "sha256": "fe706a6e3910177f738a88ecf8c1f1a1cc1f0ae21c48e57c2287f476a97a7b62"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/offline-host-test-boundaries-qualified/pytest.log",
+        "sha256": "265b32bcaaa6ecea9c480c9aa13dca03d6afd9d47da79005ecc2931f829d6852"
+      }
+    },
+    "qualified_community_docs": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4,
+      "failed_cases": [],
+      "skipped_cases": [],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/lite-docs-guard-final/junit.xml",
+        "sha256": "be95f0340637698f4e8e7d92c4623f71372f0e97f8c470962ec82f02fe3b911d"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/lite-docs-guard-final/pytest.log",
+        "sha256": "3682b158b505bcdefa5af7ee3494182c5328b66cdbf0443431e84beab2a457b9"
+      }
+    },
+    "native_public_counts": {
+      "baseline_native_tools": 290,
+      "current_internal_commands": 290,
+      "observed_public_tools": 19,
+      "observed_public_resources": 8
+    },
+    "adapter_module_count": 263,
+    "independently_installed_catalog": {
+      "wheel": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/uow-relocation-audit-final/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "6e8fdfa0a37d692d1999a2b22d6f3be4ae851dcbe1a217ee2ca297dc986e11cc"
+      },
+      "catalog_modules_normalized_sha256": {
+        "core/mcp/server.py": "2479f90004661d0166e01c43f72bc2297677e3134ebd0ecc8c2131f1cde029d2",
+        "pulse_lite/adapters/lite_mcp_host.py": "0caa7363c1b83d7481e9fa7e987419b5f87feba04694184c90d44f1e8eb0b668"
+      },
+      "scope": "In-process MCP protocol listing from the independently installed wheel. The two measured modules have identical source bytes in R5 after line-ending normalization."
+    },
+    "qualified_files_normalized_sha256": {
+      "README.md": "ddbfab75d3f11007a3a19c94f898bddef070cfc830a6f2603d5aced90d000304",
+      "docs/ARCHITECTURE.md": "9d152e00f326a2fae3264968fd967850e8f7a7501f55c5b91deab716ca17a2f2",
+      "upstream/core/README.md": "c33635843a9f4e1abb4f7e92253f5cc6783a1d043179b015a9d3891324f4119f",
+      "src/core/testing/fake_saas_relational.py": "0ed0bf51a967f008a668dc7b08a7a0416af35a06d6e1332230b6b3b75bed8239",
+      "upstream/core/tests/test_readme_live_counters_guard.py": "c5350f934cc9a128e9f81459f4af5ed5976a59c965d2733ed9bbac87956b20f9",
+      "upstream/core/tests/test_s01_fake_saas_relational_adapter.py": "6c7375aa828dfc98604dddb0628008eca4539408f7f68c12f9af347e6df5eb35",
+      "upstream/core/tests/test_s03_auth_boundary.py": "d80ba1aacb7dfb16b3f0f5928c724f0d6237af65be625a4f8c3ab30e156edf47"
+    },
+    "scope": "The relocated static guards now read the active package. The candidate host catalog is listed over the MCP protocol without opening a transaction. The SaaS test double conforms to the existing interface and refuses operations it does not implement."
+  },
+  "frozen_core_full_suite_and_harness_retests": {
+    "full_frozen_core": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "runner_exit": 1,
+      "tests": 15819,
+      "failures": 151,
+      "errors": 1,
+      "skipped": 18,
+      "passed": 15649,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/core-layout-corrected-full/junit.xml",
+        "sha256": "4cb9d689c0b853da8e8a12c3de90c81395e80bc287642b2e6d47fb4e74ee596f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/core-layout-corrected-full/pytest.log",
+        "sha256": "4722046e7935d136b3fe58f5d69f3e68e87e60388a273a1546a85ee0b3f72273"
+      },
+      "runner_result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/core-layout-corrected-full/result.json",
+        "sha256": "98c4cdc562328590836f565e6d490ead0fc9afa8bbe532c4d24d23eb20f17ddd"
+      },
+      "scope": "Core tests selected by the full runner, excluding the e2e and stress markers. Two cases were deselected.",
+      "top_failure_modules": {
+        "upstream.core.tests.test_r3_imp1_create_spec_effective": 12,
+        "upstream.core.tests.test_add_test_scenario_structured": 8,
+        "upstream.core.tests.test_af24_rest_mcp_parity": 5,
+        "upstream.core.tests.test_kg_r1_imp1": 5,
+        "upstream.core.tests.test_learning_closeout_characterization": 4,
+        "upstream.core.tests.test_link_task_dispatcher": 4,
+        "upstream.core.tests.test_card_knowledge_mcp": 3,
+        "upstream.core.tests.test_f3_done_spec_admission": 3,
+        "upstream.core.tests.test_r5_imp5_technical_blockers_and_metric": 3,
+        "upstream.core.tests.test_task_rejected_lifecycle_core": 3,
+        "upstream.core.tests.test_effective_knowledge_write_projection_order": 2,
+        "upstream.core.tests.test_evidence_v2_gate_integration": 2
+      },
+      "runner_cleanup": {
+        "orphan_pid": 15024,
+        "pytest_pid": 28768,
+        "test_case": "test_c11_activation_removes_legacy_roots_from_parent_and_child_paths",
+        "operation": "The JUnit failure identified the unjoined child. It was stopped after pytest had emitted its terminal report so the launcher could exit and attest both hashes."
+      }
+    },
+    "replay_source_parent": "0b148276e4054d5b87596ceefb30ce5d33ec9b77",
+    "provider_leak_reproduction": {
+      "tests": 29,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 24,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-leak-repro/junit.xml",
+        "sha256": "8620018380a5dadc894183ea4e332ff84772bbe0e9dee4fd32edb71ff4989fd8"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-leak-repro/pytest.log",
+        "sha256": "2e966d2d7ea15c28a8803bb9ed3e82e046fdf9c5f558e0ca4ed0bcf2e5911bb7"
+      },
+      "failed_cases": [
+        "test_lineage_counts_label_raw_vs_effective",
+        "test_ts_0143209c_spec_context_kb_single_prefix_after_two_hops",
+        "test_ts_3c459332_spec_context_lineage_counts_unambiguous",
+        "test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks",
+        "test_resource_gate_copied_card_kb_source_covers_spec_kb_by_origin"
+      ]
+    },
+    "same_order_after_isolation": {
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 29,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-leak-verified/junit.xml",
+        "sha256": "326f6026cd7a0d55e5aa77c610fa39ce4919ff1009e7533d8fc1d3d96cfc4c09"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-leak-verified/pytest.log",
+        "sha256": "fcfbdbe7e7542dac9dd94c74f5598b44f2a3bd6a12bf43446a81c33090419d12"
+      }
+    },
+    "expanded_isolation": {
+      "tests": 109,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 109,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-isolation-expanded/junit.xml",
+        "sha256": "38d65c1feb89b429f85681916d1c23d624942c51cecbc4f20c02ea9dbf71a46c"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-isolation-expanded/pytest.log",
+        "sha256": "6a3c7519b43b1c22b86014b616381501119894b016da655f57c16fa4778d3010"
+      }
+    },
+    "large_spawn_result_retest": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 17,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/checkout-spawn-queue-retest/junit.xml",
+        "sha256": "c0688df64ad78d085e1a39b4461e3d1ee4d44ddf334173d9fa3c48a94f4b0801"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/checkout-spawn-queue-retest/pytest.log",
+        "sha256": "4528e04bf640c33f8ee33357eb4d4df4baa20a72284152bd96311fcc762edefa"
+      }
+    },
+    "tested_sources_normalized_sha256": {
+      "upstream/core/tests/conftest.py": "47d101f16e4a68bf863d2bc028fb6a36ebabc0f3c4c940d7e700963bc138eedd",
+      "upstream/core/tests/test_c11_repository_checkout_resolution.py": "eec2da07f934e81d908ff9a24015d45214b94d34572b6c071fa4444cfca1295d"
+    },
+    "scope": "Fixture and harness tests only. The full frozen Core proof does not certify the current candidate."
+  },
+  "spec_creation_and_requirement_authoring_retest": {
+    "source_parent": "07ab7c11e3a21a1bf28155611450260115917fe4",
+    "pinned_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "pinned_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "pinned_pair": {
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 33,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-tagged-control/junit.xml",
+        "sha256": "2e012a982680bd251d8c96ac47cc1375d0d67f4aead75eb98f059af9854f8f3f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-tagged-control/pytest.log",
+        "sha256": "bdff389c39c12491a35dc8a9dee91a292cc68cab74e493df0dfeadfe7c4743cb"
+      }
+    },
+    "initial_candidate": {
+      "tests": 33,
+      "failures": 13,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 20,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-candidate-repro/junit.xml",
+        "sha256": "cd8fa98f9a29302af0603e8125925a682d8e2e98041d282af73c8e56a0d3ff61"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-candidate-repro/pytest.log",
+        "sha256": "e5d92c4dd0e5703f136375cc98203baa332d74bd1250b1ac59f886d10b705564"
+      },
+      "failed_cases": [
+        "test_create_spec_inherits_direct_refinement_resources",
+        "test_create_spec_effective_fallback_from_ideation",
+        "test_create_spec_without_resources_reports_without_required",
+        "test_create_spec_without_refinement_has_no_propagation_field",
+        "test_create_spec_with_valid_ideation_only",
+        "test_create_spec_lifecycle_preflight_has_stable_mcp_error_and_no_write[draft-small-spec_ideation_not_done]",
+        "test_create_spec_lifecycle_preflight_has_stable_mcp_error_and_no_write[done-large-spec_refinement_required]",
+        "test_create_spec_with_valid_ideation_and_refinement",
+        "test_create_spec_rejects_incompatible_ideation_and_refinement",
+        "test_lineage_resolution_failure_persists_no_spec",
+        "test_ideation_lineage_resolution_failure_persists_no_spec",
+        "test_propagation_failure_is_structured_and_rolls_back",
+        "test_mcp_authors_objects_updates_ids_and_clears_collection"
+      ]
+    },
+    "corrected_core": {
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 45,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-post-reboot/junit.xml",
+        "sha256": "2662766c85204b1b6e42756b413d3345983bf38e2c0a1762987e79ab3918875f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-post-reboot/pytest.log",
+        "sha256": "9d9a6b102e7427c2cbd3534f7f418ffb6671a131f5fd231c94b76ef384d30723"
+      }
+    },
+    "public_lite_mcp": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-public-transport/junit.xml",
+        "sha256": "2bed51b46da0820f4bc0762f84220aadfbb618bc2364e95586db5b29b2358dbc"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-public-transport/pytest.log",
+        "sha256": "deee7cd18fa583f3dd842796728f68a5a7a4d40661aec101def61f41c94817b1"
+      }
+    },
+    "fixture_sha256_lf": "e831a8757d9d0c4e9bef99d49b301ba6aee7cb271f7eb3b2b66c7201b760964b",
+    "scope": "The first 33 cases cover the same test identities and the corrected run includes 12 additional structured scenario checks. The fixture now supplies the two native grants to the real permission checker. The public run verifies Spec snapshot checks and typed requirement persistence and replay through the Lite transport."
+  },
+  "native_task_link_parity_retest": {
+    "tests": 56,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 56,
+    "junit": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/link-and-native-parity-repro/junit.xml",
+      "sha256": "511293dbe40403dd6e558d7045e520e42bffaca0b12d677a75f8480ce5359db5"
+    },
+    "log": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/link-and-native-parity-repro/pytest.log",
+      "sha256": "ab28b2b860e8d5d4bf1a90278ee174551fc1ee2b34d6563a5606a2873e41f096"
+    },
+    "scope": "Current R5 whole-module rerun. Six frozen failed node IDs matched exactly and three matched the same locked-Spec inputs with an added permission parameter.",
+    "matched_frozen_failures": [
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_link_task_to_scenario_persist_same_bidirectional_shape",
+        "current_case": "test_rest_and_mcp_link_task_to_scenario_persist_same_bidirectional_shape"
+      },
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_missing_card_errors_do_not_leave_orphan_scenario_links",
+        "current_case": "test_rest_and_mcp_missing_card_errors_do_not_leave_orphan_scenario_links"
+      },
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_missing_scenario_errors_are_equivalent_and_non_mutating",
+        "current_case": "test_rest_and_mcp_missing_scenario_errors_are_equivalent_and_non_mutating"
+      },
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating",
+        "current_case": "test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating"
+      },
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_wrong_board_errors_are_equivalent_and_non_mutating",
+        "current_case": "test_rest_and_mcp_wrong_board_errors_are_equivalent_and_non_mutating"
+      },
+      {
+        "module": "upstream.core.tests.test_link_task_dispatcher",
+        "frozen_case": "test_fr_target_persists_direct_traceability_without_closing_fr_coverage",
+        "current_case": "test_fr_target_persists_direct_traceability_without_closing_fr_coverage"
+      },
+      {
+        "module": "upstream.core.tests.test_link_task_dispatcher",
+        "frozen_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[decision-dec_locked-decisions]",
+        "current_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[decision-dec_locked-decisions-spec.structured_entity.decision.link_task]"
+      },
+      {
+        "module": "upstream.core.tests.test_link_task_dispatcher",
+        "frozen_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[fr-fr_locked-functional_requirements]",
+        "current_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[fr-fr_locked-functional_requirements-spec.structured_entity.functional_requirement.link_task]"
+      },
+      {
+        "module": "upstream.core.tests.test_link_task_dispatcher",
+        "frozen_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[tr-tr_locked-technical_requirements]",
+        "current_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[tr-tr_locked-technical_requirements-card.link_to.tr]"
+      }
+    ],
+    "source_parent": "07ab7c11e3a21a1bf28155611450260115917fe4"
+  },
+  "community_full_suite_windows_restart": {
+    "interrupted_source": "daa4ec84e9b6629c02efa5a80d9c26785fbd71a0",
+    "interrupted_log": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-layout-corrected-full/pytest.log",
+      "sha256": "b1b3d9c03a41630d234381e5fb3e5788fff49c18df7e99d6b9ba7c48b4f48744"
+    },
+    "interrupted_observed_case_lines": 2263,
+    "interruption": "Windows boot time 2026-11-25 02:31:10 America/Sao_Paulo, after the last log entry. Launcher and pytest process were absent and the launcher had left no terminal result.",
+    "replacement_source": "07ab7c11e3a21a1bf28155611450260115917fe4",
+    "replacement_worktree": "D:/tmp/r5-board-reference-closeout/reference-gate/community-after-restart-source",
+    "replacement_artifacts": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-after-windows-restart",
+    "launcher": {
+      "path": "D:/tmp/r5-board-reference-closeout/run_community_after_restart.py",
+      "sha256": "c20269f036b771bcdffe1c14e20c6d53564fc959e5da769980de2032c8eb8746"
+    },
+    "scope": "An independently frozen Community run on the replacement commit with separate data and temp roots. The interrupted log is retained as partial evidence."
+  },
+  "distribution_dependency_and_clean_core_retest": {
+    "wheel": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-current-packaging-retest/pytest/f14-current-wheel0/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "28bc565db165166d15456bf45c28ade03af57fc7161393cbab247a5f574cbeb0"
+    },
+    "source_objects": {
+      "src": "63fa5bcdae7633e6b5aab30e716aa105fd094b08",
+      "pyproject.toml": "2cda4743d3992e6aa1f2fb555ba29d9135ff5662",
+      "uv.lock": "3c5c943d8e65f9c0741f94661d2bd02031658e92"
+    },
+    "source_revisions": [
+      "07ab7c11",
+      "d16a9a48"
+    ],
+    "focused_pytest": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 13,
+      "skipped_case": "test_packaged_core_imports_in_clean_environment_without_edition_runtimes",
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-current-packaging-retest/junit.xml",
+        "sha256": "536f074e769546edf72476cc87b7385ed528b9f0284022556c7ad33d22511e5d"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-current-packaging-retest/pytest.log",
+        "sha256": "249f05a06b2238325c9a7e98198c86761d7241f33a55f4af9888efc018f67e0a"
+      }
+    },
+    "isolated_smoke": {
+      "wheel": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-current-packaging-retest/pytest/f14-current-wheel0/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "28bc565db165166d15456bf45c28ade03af57fc7161393cbab247a5f574cbeb0",
+      "passed": true,
+      "test": "test_packaged_core_imports_in_clean_environment_without_edition_runtimes",
+      "offline": true,
+      "result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-reuse-built-wheel-smoke/result.json",
+        "sha256": "a473f393411fb892b58cb6fe5d4b0330b04d65924822ea5bf2c288ac91efa95e"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-reuse-built-wheel-smoke/smoke.log",
+        "sha256": "332fde85cc568ee0ef020264ed5e94d5b51ffbde995618b0ed6da505524c9203"
+      },
+      "scope": "The existing F14 smoke body ran directly on the same wheel. A clean environment installed the Core dependencies offline. Edition packages were absent and the import hook refused any Lite adapter import."
+    },
+    "scope": "Focused wheel ownership rerun and clean wheel Core import smoke."
+  },
+  "current_f14_f16_candidate_reconciliation": {
+    "source_base_commit": "56dd43020ea2e6bad78df1b48b42480bb028674a",
+    "scope": "Reproduce three failures observed in the ongoing detached Community run and confirm their corrections on the current source tree.",
+    "f14": {
+      "candidate_test_source": "tests/test_f14_distribution_packaging.py",
+      "candidate_test_source_sha256_lf": "390f580a528536b7ad539cf6efdb68d28ba4933442903503b533207e7c588544",
+      "original_failure": "The synthetic wheel omitted Metadata-Version, so the strict metadata reader stopped before the import ownership assertions.",
+      "correction": "Give the synthetic artifact valid 2.3 metadata. The two tests verify source and wheel enforcement after passing the metadata boundary.",
+      "before": {
+        "tests": 2,
+        "passed": 0,
+        "failures": 2,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f14-import-boundary-repro/junit.xml",
+          "sha256": "ac41094da48674a410e38265fb3bbde6a4d700bce89f5443f018fe82a401e67e"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f14-import-boundary-repro/pytest.log",
+          "sha256": "60c3ce50169ea7df527518d0593f3387007539a47b2bb2e67284f574713acfb9"
+        }
+      },
+      "after": {
+        "tests": 9,
+        "passed": 9,
+        "failures": 0,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f14-import-boundary-verified/junit.xml",
+          "sha256": "c1fd406e00707118b0a6e02c20b6ba6b44f7423e86cdc812c1d8fbdc7d59dd66"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f14-import-boundary-verified/pytest.log",
+          "sha256": "220eb7042a6114ce4248e5dacb4acc3f1df5ae01be7f0250f434dcf1c59693a9"
+        }
+      },
+      "clean_install_wheel": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "75d281f91f85741c0670ada4655852c3e279ae146752d198d2f3ea0342687cee",
+        "source_commit": "3dfccf45baa83b7f57d0b3850e15beccc2ef8f2a"
+      },
+      "clean_install_scope": "Offline locked dependency installation in a new virtual environment. The test verified installed archive members, composed the application from the installed package, checked disposable home paths and read OpenAPI outside the source checkout."
+    },
+    "f16": {
+      "candidate_readme_sha256_lf": "10221f8fbf71ae6285e183684e184ff08bb9dbf9ca0f329a4ea4bf92dad5b269",
+      "original_failure": "The runtime closure passed its boundary checks. Exact README verification found stale import counts in the single monorepo README projection.",
+      "before": {
+        "tests": 1,
+        "passed": 0,
+        "failures": 1,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-repro/junit.xml",
+          "sha256": "25f0d88d17a11bf8dccb19a57af305b60465ae0300f4501b4734cff19c7de7f4"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-repro/pytest.log",
+          "sha256": "92969020c207e7a3612db8b17e91ff3dc790d461d27912e57c80f99e8ed8e8f7"
+        }
+      },
+      "after": {
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-verified/junit.xml",
+          "sha256": "b4dea9105ef1b136712016d1cc8b0b53cf7e725412bf0cdbb10bd40b162f6998"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-verified/pytest.log",
+          "sha256": "4098c7b2f2069c81cf5b697e4a965f2545724d7ee6acf6f8b50746656374b9e8"
+        }
+      },
+      "projection": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-repro/generated-readme-block.md",
+        "sha256": "93c332fa1c045546ed173e70c3b7d3a6ea50835e00c6a8e877c3cca8f479e78d"
+      },
+      "measured_rows": {
+        "Core import rows": 8232,
+        "Community-to-Core import rows": 1615,
+        "Direct dependency rows": 30
+      },
+      "budgets_at_zero": 8
+    },
+    "completed_full_suite_evidence": "community_frozen_full_suite"
+  },
+  "community_frozen_full_suite": {
+    "source_commit": "07ab7c11e3a21a1bf28155611450260115917fe4",
+    "selection": "tests -m 'not e2e and not stress'",
+    "exit_code": 1,
+    "outcomes": {
+      "passed": 7936,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 3,
+      "deselected": 14,
+      "warnings": 469
+    },
+    "duration_seconds": 33712.2,
+    "failed_test_nodes": [
+      "tests/test_f14_distribution_packaging.py::test_lite_audit_keeps_core_to_adapter_imports_forbidden[source]",
+      "tests/test_f14_distribution_packaging.py::test_lite_audit_keeps_core_to_adapter_imports_forbidden[wheel]",
+      "tests/test_f16_saas_closure.py::test_f16_real_core_community_closure_is_terminal",
+      "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+      "tests/test_r05d_data_adapters.py::test_ts5_kg_config_effective_values_match",
+      "tests/test_recovery_materialization_observation.py::test_recovery_still_discards_observation_after_its_original_deadline",
+      "tests/test_skb3_semantic_policy_governance_rest.py::test_nullable_required_fields_distinguish_missing_from_null",
+      "tests/test_skb3_semantic_policy_governance_rest.py::test_semantic_mutation_bodies_are_exact_recursively_closed"
+    ],
+    "skipped_test_nodes": [
+      {
+        "test": "tests/test_community_local_secrets.py::test_existing_key_permissions_are_restricted",
+        "reason": "POSIX permission bits only"
+      },
+      {
+        "test": "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata",
+        "reason": "Set OKTO_RUN_F14_WHEEL_SMOKE=1 for clean-wheel acceptance."
+      },
+      {
+        "test": "tests/test_kgd01_close_guard_failclosed.py::test_s10_run_kg_tick_once_refuses_live_serve_lock",
+        "reason": "checkout do core ausente neste ambiente"
+      }
+    ],
+    "artifacts": {
+      "terminal_result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-after-windows-restart/result.json",
+        "sha256": "fb9b9bf9a72f2419758ad844c06cac6ebae17e00cd01fbe06feea7919a5a2267"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-after-windows-restart/junit.xml",
+        "sha256": "ec586a47c8844878bd5bb2b705a95d07fbc2ae6111da4f424c286b1ab83e82fd"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-after-windows-restart/pytest.log",
+        "sha256": "5d0676c2d97ba80c02ae6b8a49235387fc81acb5090458c3dc6e19b7f645e8f4"
+      }
+    },
+    "current_failure_rechecks": {
+      "source_commit": "abba9f9e728153e8ac649c5a7060b15041380613",
+      "passed": 8,
+      "scope": "Only cases that failed in the frozen run. The frozen suite totals remain historical.",
+      "waiver_rest": {
+        "tests": [
+          "tests/test_skb3_semantic_policy_governance_rest.py::test_nullable_required_fields_distinguish_missing_from_null",
+          "tests/test_skb3_semantic_policy_governance_rest.py::test_semantic_mutation_bodies_are_exact_recursively_closed"
+        ],
+        "verification": "inventory/r5-waiver-rest-contract-verification.json"
+      },
+      "remaining": {
+        "tests": [
+          "tests/test_f14_distribution_packaging.py::test_lite_audit_keeps_core_to_adapter_imports_forbidden[source]",
+          "tests/test_f14_distribution_packaging.py::test_lite_audit_keeps_core_to_adapter_imports_forbidden[wheel]",
+          "tests/test_f16_saas_closure.py::test_f16_real_core_community_closure_is_terminal",
+          "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+          "tests/test_r05d_data_adapters.py::test_ts5_kg_config_effective_values_match",
+          "tests/test_recovery_materialization_observation.py::test_recovery_still_discards_observation_after_its_original_deadline"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5-waiver-rest-contract/community-failure-rechecks/junit.xml",
+          "sha256": "97228bf95ab57e57e8644aab0b9d3849212d88a14ecf0694508761ae4413f86f"
+        },
+        "log": {
+          "path": "D:/tmp/r5-waiver-rest-contract/community-failure-rechecks/pytest.log",
+          "sha256": "56bdbdfd5601cb5b7cf334daa81e159e20bd4ee67cbe2df44421b24016dc4c85"
+        },
+        "environment": [
+          "Each test ran in the R5 source checkout with a disposable data home.",
+          "The vector driver used an explicit local Grafx checkout with bench/recall_corpus.py.",
+          "The Graph settings recheck left the cleanup setting at its default. The frozen suite set KG_CLEANUP_ENABLED=false."
+        ]
+      }
+    }
+  }
+}

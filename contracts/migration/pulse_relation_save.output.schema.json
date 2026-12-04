@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_relation_save:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "source": {
+              "$ref": "#/$defs/LiteEntityReference"
+            },
+            "target": {
+              "$ref": "#/$defs/LiteEntityReference"
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "operation": {
+              "type": "string",
+              "enum": [
+                "add",
+                "remove"
+              ]
+            },
+            "criterion_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            },
+            "scenario_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "target",
+            "type",
+            "operation"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "graph_impacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiteEntityReference"
+          }
+        },
+        "task_link": {
+          "type": "object",
+          "properties": {
+            "card_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "link_changed": {
+              "type": "boolean"
+            },
+            "traceability_only": {
+              "type": "boolean"
+            },
+            "linked_task_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "minItems": 1
+            },
+            "saturation": {
+              "type": "object",
+              "properties": {
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "blocking": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "pct",
+                "blocking"
+              ]
+            },
+            "coverage_note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "card_revision",
+            "link_changed",
+            "traceability_only",
+            "linked_task_ids"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "relation",
+        "revision",
+        "graph_impacts"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "relation": {
+                "properties": {
+                  "type": {
+                    "const": "link_task"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "task_link"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "task_link"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "LiteEntityReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    }
+  }
+}

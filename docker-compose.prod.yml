@@ -1,0 +1,36 @@
+# Prod compose installs the selected Pulse Lite release from PyPI.
+#
+# Usage from the repository root after the version is published on PyPI:
+#   docker compose -f docker-compose.prod.yml build
+#   docker compose -f docker-compose.prod.yml up -d
+
+services:
+  pulse-lite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: pypi-runtime
+      args:
+        PULSE_LITE_VERSION: "${PULSE_LITE_VERSION:-0.4.3}"
+    image: pulse-lite:${PULSE_LITE_VERSION:-0.4.3}
+    container_name: pulse-lite
+    ports:
+      - "127.0.0.1:8100:8100"
+      - "127.0.0.1:8101:8101"
+    environment:
+      HOST: "0.0.0.0"
+      MCP_HOST: "0.0.0.0"
+      DATA_DIR: "/data"
+      KG_BASE_DIR: "/data"
+      METRICS_BEACON_URL: "https://metrics.oktolabs.ai"
+      HF_HOME: "/opt/hf-cache"
+      # Set MCP_TRACE_ENABLED=1 in your shell to record every MCP tool call to
+      # /data/mcp_traces/session_*.jsonl for replay testing. Off by default.
+      MCP_TRACE_ENABLED: "${MCP_TRACE_ENABLED:-}"
+      MCP_TRACE_DIR: "${MCP_TRACE_DIR:-/data/mcp_traces}"
+    volumes:
+      - pulse-lite-data:/data
+    restart: unless-stopped
+
+volumes:
+  pulse-lite-data:

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="13" failures="0" errors="0" time="0.4676658">
+    <testsuite name="src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx" timestamp="2026-11-30T13:35:29.769Z" hostname="Alienware_m15" tests="8" failures="0" errors="0" skipped="0" time="0.1237394">
+        <testcase classname="src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx" name="ImpactEvidenceEditor (SK-B2-S1 shared surface) &gt; starts collapsed with zero rows and never pre-populates content" time="0.0461833">
+        </testcase>
+        <testcase classname="src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx" name="ImpactEvidenceEditor (SK-B2-S1 shared surface) &gt; Add creates an empty row and Remove deletes the LAST remaining row" time="0.0327002">
+        </testcase>
+        <testcase classname="src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx" name="ImpactEvidenceEditor (SK-B2-S1 shared surface) &gt; note and test_function are reachable, not just serializable" time="0.0175435">
+        </testcase>
+        <testcase classname="src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx" name="ImpactEvidenceEditor (SK-B2-S1 shared surface) &gt; a new row inherits the repo of the previous one" time="0.0112625">
+        </testcase>
+        <testcase classname="src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx" name="ImpactEvidenceEditor (SK-B2-S1 shared surface) &gt; renamed change kind exposes the previous_path input" time="0.0093026">
+        </testcase>
+        <testcase classname="src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx" name="buildImpactEvidencePayload (AC-10) &gt; returns undefined for zero rows so the move omits the field" time="0.0004284">
+        </testcase>
+        <testcase classname="src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx" name="buildImpactEvidencePayload (AC-10) &gt; builds schema v1 with trimmed values and omitted empty optionals" time="0.0006522">
+        </testcase>
+        <testcase classname="src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx" name="buildImpactEvidencePayload (AC-10) &gt; previous_path only ships for renamed files" time="0.0010771">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" timestamp="2026-11-30T13:35:29.773Z" hostname="Alienware_m15" tests="5" failures="0" errors="0" skipped="0" time="0.3439264">
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="loads exact IDs and revisions and permits a narrower explicit selection" time="0.0830497">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="keeps submission pending on read failure and refreshes before retry" time="0.2104361">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="does not fabricate a revision or accept another card’s records" time="0.0141194">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="does not silently select a truncated population" time="0.015417">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx" name="turning off selection cancels a pending response" time="0.0166266">
+        </testcase>
+    </testsuite>
+</testsuites>

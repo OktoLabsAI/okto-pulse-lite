@@ -1,0 +1,183 @@
+{
+  "acceptance": [
+    "A44",
+    "A45",
+    "A46",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M11",
+    "M14",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "bf2b78d8c29e3b3d4feb7c0b4a5c00a6a25dfbc8a9bfde9e4d6e95ff63de5bcd",
+    "wheel_sha256": "5abc7e10ade3377b6f7af3636c1dba25e47c33645ec843cbc9be7b4b8dc4583f",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "cb19f6d689fb9ecd1b1b7e8596fd9834cef7c05cb1ecaf6d5316ef7080be855e",
+  "wheel_members_changed": [
+    "core/mcp/kg_power_tools.py",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/kg_agent_workflows.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "public_mcp_contract_schemas_unchanged": 38,
+  "operation_mappings": {
+    "okto_pulse_kg_query_cypher": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/query/cypher"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "cypher": "body.cypher",
+        "include_working": "body.include_working",
+        "max_rows": "body.max_rows",
+        "params": "body.params",
+        "timeout_ms": "body.timeout_ms"
+      },
+      "result_mapping": {
+        "data": "Native query result in the REST response body"
+      },
+      "transport_rules": [
+        "Use the assigned Board's read-only query. Bind values through params rather than the query text.",
+        "The native default returns a bounded 200-row agent page. Positive windows up to 1000 are accepted.",
+        "The native projection strips embeddings, reports the row bounds and rounds numeric scores."
+      ]
+    },
+    "okto_pulse_kg_query_global": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/query/global"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "body.board_id",
+        "graph_layer": "body.graph_layer",
+        "nl_query": "body.nl_query",
+        "top_k": "body.top_k"
+      },
+      "result_mapping": {
+        "data": "Native query result in the REST response body"
+      },
+      "transport_rules": [
+        "An empty Board ID searches all assigned Boards. A supplied ID scopes the query to that assigned Board.",
+        "The native requested graph layer, result count and digest ordering apply."
+      ]
+    },
+    "okto_pulse_kg_query_natural": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/query/natural"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "graph_layer": "body.graph_layer",
+        "limit": "body.limit",
+        "min_confidence": "body.min_confidence",
+        "nl_query": "body.nl_query",
+        "since": "body.since",
+        "timeout_ms": "body.timeout_ms",
+        "until": "body.until"
+      },
+      "result_mapping": {
+        "data": "Native query result in the REST response body"
+      },
+      "transport_rules": [
+        "Use since and until as latest source-update bounds. The native result includes the applied layer and audit.",
+        "The Board deadline, natural-query length limit and serialized response budget continue to apply."
+      ]
+    }
+  },
+  "input_bindings_verified": 18,
+  "pending_full_crosswalk": {
+    "before": 3,
+    "after": 0
+  },
+  "crosswalk_destination_corrections": {
+    "okto_pulse_kg_query_global": {
+      "before": "pulse_knowledge_search",
+      "after": "REST/UI-only"
+    },
+    "okto_pulse_kg_query_natural": {
+      "before": "pulse_knowledge_search",
+      "after": "REST/UI-only"
+    }
+  },
+  "preceding_wheel_regression": {
+    "failed_cases": [
+      "test_agent_cypher_preserves_projection_and_read_only_bounds",
+      "test_agent_global_query_preserves_native_scope_and_layers",
+      "test_agent_natural_query_preserves_source_time_and_layer"
+    ],
+    "junit_sha256": "2bc0b60a1a8b8fcae9c80ab19fed8882dece98acec4f9f3ec03162bc9aa493aa",
+    "original_routes_missing_http_status": 404
+  },
+  "installed_tests": {
+    "native_core_query_guards_and_policies": {
+      "passed": 71,
+      "junit_sha256": "202ab01e77cbfabd0a8429505e65317e511b6e58259b825fee7befc046608442"
+    },
+    "community_agent_graph_workflows": {
+      "passed": 10,
+      "junit_sha256": "ae86ac931eddd9f4bfbb08a58d2c70bee488daf630245ff8d564203ccee0d8f1"
+    },
+    "community_query_provider_and_access_contracts": {
+      "passed": 87,
+      "junit_sha256": "551e9320116aee4173cf59d20825e9ae30f010198cf4f9e8c291431b9e6aa2dd"
+    },
+    "public_mcp_host_and_knowledge": {
+      "passed": 7,
+      "junit_sha256": "179a0ca3679783a71eb6baeeff2cff4c56956df4ae20eda4593845c44234aff0"
+    },
+    "core_fixture_origin_guard": "Retained conftest with the origin assertion pointed to the installed wheel.",
+    "databases": "Disposable SQLite and Grafx stores."
+  },
+  "tested_behavior": {
+    "missing_bearer_http_status": 401,
+    "unassigned_board_http_status": 404,
+    "natural_source_update_window_confidence_limit_and_working_layer_match_native": true,
+    "natural_oversized_query_rejected_before_embedding": true,
+    "global_working_and_default_canonical_digest_results_match_native": true,
+    "global_provider_received_only_assigned_board_ids": true,
+    "cypher_bound_params_native_agent_response_projection_and_hit_accounting": true,
+    "cypher_rejects_mutation_and_requests_above_native_hard_cap": true,
+    "cypher_canonical_default_filters_working_nodes": true
+  },
+  "preceding_openapi_comparison": {
+    "before_sha256": "e4887f8431cf5f3a1faf96664a2794a5d1b847632c9ca8efb565f7a8ce9aedb6",
+    "after_sha256": "e58da39ac5a674f648eee047b86fed7ce86b00cadb66f2e1dd98f4d690125fc5",
+    "added_operations": [
+      "POST:/api/v1/kg/boards/{board_id}/query/natural",
+      "POST:/api/v1/kg/query/global",
+      "POST:/api/v1/kg/boards/{board_id}/query/cypher"
+    ],
+    "added_components": [
+      "CypherQueryBody",
+      "GlobalQueryBody",
+      "GlobalQueryResponse",
+      "GlobalResult",
+      "NaturalQueryBody"
+    ],
+    "all_preexisting_paths_components_and_security_unchanged": true,
+    "paths": 379,
+    "component_schemas": 816
+  }
+}

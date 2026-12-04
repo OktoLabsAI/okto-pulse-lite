@@ -1,0 +1,157 @@
+{
+  "scope": "Condense repeated native MCP initialization prose within the retained budget. Ship the same resource bodies, catalog and executable code.",
+  "parent_commit": "396d8cf3900d1d778f3a914137395bfc17bf6fd1",
+  "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "previous_budget_failures": "inventory/r5-core-relocated-test-qualification.json",
+  "resolved_native_budget_selectors": [
+    "test_live_tool_description_budget_passes_after_compaction",
+    "test_r1_uses_shared_scanner_tool_descriptions_profile_and_live_passes",
+    "test_safety_guidance_discoverable_after_compaction"
+  ],
+  "installed_initialize_and_resource_reads": {
+    "character_limit": 11250,
+    "tokenizer": {
+      "name": "cl100k_base",
+      "tiktoken": "0.14.0"
+    },
+    "initialize_instructions": {
+      "prior_native": {
+        "characters": 12276,
+        "utf8_bytes": 12337,
+        "tokens": 2744,
+        "sha256": "2d602853b6407d253b16915a235738f3c6ed8651de4384df8936b18e80015f81"
+      },
+      "current_native": {
+        "characters": 11116,
+        "utf8_bytes": 11164,
+        "tokens": 2491,
+        "sha256": "fd34fe5bfb16839615857178ea779d09bf3da1c4bfffc219542fee1b5b374f9a"
+      },
+      "public_lite_both_wheels": {
+        "characters": 95,
+        "utf8_bytes": 95,
+        "tokens": 19,
+        "sha256": "8df6248aff448402f6ab09ab8688808e9d39326834eb86930df4080648dcc205"
+      }
+    },
+    "native_tool_count": 290,
+    "native_resource_count": 54,
+    "same_registered_resource_uris": true,
+    "retained_reference_content_sha256": {
+      "okto-pulse://reference/card_types": "58161cefc1c3f392f6b32791f89deb072d606cd8098cb3f41652cf3fb152081f",
+      "okto-pulse://reference/code-traceability": "a0e0b45e69015627e84490b6bc82fa818164b7d349e061962b104a07653eee1d",
+      "okto-pulse://reference/destructive_ops": "c62e0d063b4f50dc53b7fab57a9add5a246540fa8f80f38edeae83a93cf58821",
+      "okto-pulse://reference/errors": "e0ab1e82e79d1c808772d3a21aad4bbb1d2006be54ef3326b52418ba3a1b938a",
+      "okto-pulse://reference/kg-health": "a7a164dee86a00dbdcfccb7e261c3d52e137cd6d7f83f5dba0c32de634d70797",
+      "okto-pulse://reference/knowledge-governance": "6efa1b6d6e9836082468d730d9892439b306b760b8383e3c8e1f11fd31e00535",
+      "okto-pulse://reference/list_tools": "3010bb858da05a27b908bb2d778759d6e41fcd8573b198a3682322d4e810b6c4",
+      "okto-pulse://reference/multivalue": "06cdfe5d3ed6d35a1b65fc44066f1f5d3880c074e48af6184a45b68d7d73557a",
+      "okto-pulse://reference/policy-compliance": "ead4acb1b052c3125130de505eff1186eafb0386eb7484b706cdddc9af584e5f",
+      "okto-pulse://reference/project-structure": "6fd1a04b5dadd02c97c1ee62556ff62e2b5806f0af7a2e3ee14559f38c44a145",
+      "okto-pulse://reference/projection-profiles": "58b6ccf87743b9a4c9bb9a025828c471d7aff61fa09091a80c392f5a096b93f2",
+      "okto-pulse://reference/quality-assessments": "c93d572ad00e40cb499060565fd27682b4e1165d11034cc5800a4b96a7e243e2",
+      "okto-pulse://reference/spec_gates": "4b481dd1e676d75f869432cc02c16a64fe6d3d8f794ddd4083f7daccfb9886ed",
+      "okto-pulse://reference/tool-families/qa_ask": "2e351de10a00cf2993678b562c07cfa8243b0a5a0b48c0e2ac3f98afb477298b",
+      "okto-pulse://reference/tool-families/spec_entity_remove": "b9d8dc88ebf683259aea31c3d315dd0dda27827eed9bb032614c7ddbbd3bcc2f",
+      "okto-pulse://reference/tools_catalog": "b807f4265250564e912ae8ec4f77a75c2f397b167e70ea59e04a83a58ad29247",
+      "okto-pulse://reference/transitions": "2ea46625cc8888d921ee9e3398ca427c7e183d47066c059491e0d8ed92ee4100",
+      "okto-pulse://workflows/cards": "86fcc36bdaded5f8e20c5e03983e781c5f0821ab3446c3365e3e2b6d5a767656",
+      "okto-pulse://workflows/ideations": "063ebec1aa977cbf9867943f22b1bb8028b0872f8dc37b38125178cde9d5507f",
+      "okto-pulse://workflows/kg": "4f9878488fbb4a74156c80232e18109683b8ac76c77b84dc5d346cd8e2f3cb74",
+      "okto-pulse://workflows/preflight": "ee62b1368669aa9cc79b355e63c78cc51b9a6e7a72a6e9fdbb54e11d71f2de83",
+      "okto-pulse://workflows/refinements": "f3062862ede203e9a6aebb1eecae071e3acd7d2dc65d0076a4925af122cb6b2f",
+      "okto-pulse://workflows/specs": "4471f526b97737ecfe72a5f1449d05b00c7c18d3eeb8adb907222bd4702f3742",
+      "okto-pulse://workflows/stories": "14d1e13d605ed30bbbebfd1a63bf62d3643ca5f7f13e6cca83f8924661384c0b"
+    },
+    "public_lite_tool_count": 19,
+    "public_lite_resource_count": 8
+  },
+  "native_resource_manifest": {
+    "changed_digests": {
+      "manifest_sha256": [
+        "0d39f7c4b667b48b12333230143686b5fbfa58e2da89b441666e3bbcead00db5",
+        "9534c567662c090661c33bec5c2b6d7ba21f974bb22b2e70b96d03b25b162f47"
+      ],
+      "bootstrap_content_sha256": [
+        "2d602853b6407d253b16915a235738f3c6ed8651de4384df8936b18e80015f81",
+        "fd34fe5bfb16839615857178ea779d09bf3da1c4bfffc219542fee1b5b374f9a"
+      ]
+    },
+    "same_authorities_and_links": true
+  },
+  "focused_tests": {
+    "source": {
+      "outcomes": {
+        "passed": 128
+      },
+      "junit_sha256": "3dd4df72ec25414d39ccb749155c2ae1465b614bbeb789e4377e713e7fecb2a8"
+    },
+    "installed": {
+      "outcomes": {
+        "passed": 128
+      },
+      "junit_sha256": "6aca4a4d9c8e36d7478fbe802fef7f5d7fdaf176c72401a1aa23323ef74b0d55"
+    },
+    "installed_fixture": "Read test documentation from the installed package. Source tests and their fixture files were staged externally with lookup paths adjusted to that layout."
+  },
+  "installed_contracts": {
+    "native_tools": 290,
+    "lite_tools": 19,
+    "lite_resources": 8,
+    "openapi_operations": 463,
+    "sha256": {
+      "lite": "ef8194ab7597dd26f20a59913bfe6a19259b2e25c1f4a405576c9b9120ff7216",
+      "native_tools": "07731c9bd585b0ae80d11b79af4037f9f5b6fd57c8a664b55c735d138cd2b636",
+      "rest": "2cedac696f5dd69d9c30980aa83e1c84beb4aa5b64f950f73b0b066fa994d58e"
+    },
+    "exact_match": true
+  },
+  "wheel": {
+    "previous_wheel_sha256": "3d23f4002b16296a4cb8863e914ab934b3b68112eb0acc203fd14848176a51ad",
+    "wheel_sha256": "374b67525b16f114d7dbfa07deaffe74f65c44f0f74131fafbb37ec7aae8b66b",
+    "archive_members": 1487,
+    "changed_members": [
+      "core/mcp/agent_instructions.md",
+      "core/mcp/resources/ska_resource_manifest.json",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ]
+  },
+  "installed_distribution": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "0d07e37f164fd286e3a52cf1d55e68c34ad5f595a5267a3c8beaa192ab20b752",
+    "wheel_sha256": "374b67525b16f114d7dbfa07deaffe74f65c44f0f74131fafbb37ec7aae8b66b",
+    "installed_member_count": 1486
+  },
+  "installed_f16": {
+    "ok": true,
+    "report_sha256": "5bfb5bde5010ee49cac9415a4511978f4631c9c56d510c3c62766a9e6878ed2f",
+    "ownership_rows": 9857,
+    "findings": [],
+    "documentation_findings": [],
+    "zero_budgets": [
+      "import_boundary_baseline",
+      "singleton_baseline",
+      "dependency_temporary_exceptions",
+      "graph_runtime_compatibility",
+      "rebuild_artifact_compatibility",
+      "community_private_reach_ins",
+      "community_adapter_bridges",
+      "af35_relational_residue"
+    ],
+    "checks": {
+      "af35_s5_ok": true,
+      "community_to_core_import_rows": 1609,
+      "conformance_matrix_ok": true,
+      "core_import_rows": 8218,
+      "dependency_rows": 30,
+      "distribution_report_ok": true,
+      "rebuild_storage_violation_count": 0,
+      "singleton_gate_scanned_file_count": 900,
+      "singleton_gate_status": "passed"
+    }
+  },
+  "preceding_executable_wheel_runtime_check": "inventory/r5-legacy-scenario-fence-verification.json"
+}

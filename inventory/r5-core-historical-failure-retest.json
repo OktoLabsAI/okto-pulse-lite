@@ -1,0 +1,1572 @@
+{
+  "scope": "Re-execute the exact still-collected Core cases behind frozen failures and errors. Include the current cases from the four modules whose selectors changed.",
+  "checked_out_source_commit": "4f40876d52279ac466055868139063c5f74aa1ea",
+  "frozen_source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+  "frozen_junit_sha256": "e5d0b9838091478ab98df973b6fb38c0ed3c4ae2dd8b7274354d5283019cb851",
+  "marker_expression": "not e2e and not stress",
+  "frozen_failure_or_error_cases": 311,
+  "exact_rerun_cases": 296,
+  "exact_outcomes": {
+    "passed": 151,
+    "failure": 144,
+    "skipped": 1
+  },
+  "current_only_cases_in_affected_modules": 76,
+  "current_only_case_outcomes": {
+    "passed": 76
+  },
+  "uncollected_frozen_cases": [
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_403_with_reason",
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_absent_when_not_approved",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac11_all_active_handlers_reject_same_principal",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac8_qa_service_flag_off_same_principal_accepted",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_ideation_qa_service_flag_on_same_principal_rejected",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_qa_service_flag_on_same_principal_rejected",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_refinement_qa_service_flag_on_same_principal_rejected",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_spec_qa_service_flag_on_same_principal_rejected",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_fr8_error_message_contains_remediation",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_mcp_card_qa_answer_returns_typed_self_answering_denial",
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_answer_returns_typed_self_answering_denial",
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[cancelled-False-test-False]",
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[done-True-test-False]",
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[in_progress-False-normal-False]",
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[in_progress-False-test-True]"
+  ],
+  "verified_replacements": "inventory/r5-retained-test-replacements.json",
+  "shards": {
+    "1": {
+      "selection": 1,
+      "outcomes": {
+        "passed": 1
+      },
+      "junit_sha256": "d41a5260f860af2d6ff30fe1c114b26d56c138d983cddfd72495d535c661d35b",
+      "log_sha256": "6d8853d02c3ec0649d8a4b750d4e222629a051574fd6dd230881d8ed4e4f14c6"
+    },
+    "2": {
+      "selection": 111,
+      "outcomes": {
+        "passed": 64,
+        "failure": 47
+      },
+      "junit_sha256": "cd1331bd8a41c2df58d7017669c109a7a67755a1e6705a8f343b4721cfd0cf20",
+      "log_sha256": "0f3e193f36b58022026527044851285bcc63dff2e00ebd8ccdf00d58e617a983"
+    },
+    "3": {
+      "selection": 131,
+      "outcomes": {
+        "passed": 83,
+        "failure": 47,
+        "skipped": 1
+      },
+      "junit_sha256": "8f4fdf4cf365d9a6b3a4450f75649d7f3836276681fe61ab3c5784f39913c9a9",
+      "log_sha256": "dd27c35cc7fc4ff3666a5b38909b7c2f9afd43f47e8c45d3c65d63caedbc1b51"
+    },
+    "4": {
+      "selection": 129,
+      "outcomes": {
+        "passed": 79,
+        "failure": 50
+      },
+      "junit_sha256": "d33cde4007018bfb7fd53eb13e7035c2d6011e07933f6c880f543566b20a5115",
+      "log_sha256": "32e3090e965ed41670f5826921c505e2311ecad6f86c97a57bf511a270d9c612"
+    }
+  },
+  "recovered_collection_error": "Shard 2 initially could not infer the paired roles from the detached checkout location. It reran with both repository paths pointing explicitly to the monorepo.",
+  "exact_cases": {
+    "upstream/core/tests/test_boundary_wheel_metadata_input.py::test_all_boundary_consumers_fail_closed_on_ambiguous_wheel": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_bug_workflow_remediation.py::test_builder_formats_path_b_coverage_pending_without_path_a_guidance": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_c9_quality_mcp_regression.py::test_checked_in_ska_resource_manifest_is_current_and_drift_fails": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_card_resequence.py::test_minus_one_and_none_append_to_end_of_active_range": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_card_resequence.py::test_positional_move_resequences_both_columns": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_card_resequence_contract.py::test_move_card_forwards_anchor_selectors": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_code_traceability_application.py::test_application_layer_has_no_repository_reader_imports": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_code_traceability_contracts.py::test_public_contracts_do_not_import_repository_access_mechanisms": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_code_traceability_events_kg.py::test_event_registry_contains_exact_current_traceability_event_names": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_code_traceability_mcp_surface.py::test_mcp_adapter_has_no_source_acquisition_capability": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_action_center_s3_1.py::test_rest_happy_path": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_cognitive_action_center_s3_1.py::test_signal_filter_and_pagination": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_cognitive_action_center_s3_1.py::test_ts_290926c7_read_model_never_writes": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_cognitive_action_center_s3_1.py::test_ts_95b27c55_skip_valid_vs_expired": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_cognitive_action_center_s3_1.py::test_ts_d3ae61b3_all_tiers_and_task_advisory": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_cognitive_action_center_s3_1.py::test_ts_ee91c90f_card_bug_aliases_one_precedence": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_advisory_default_board_does_not_block_on_open_debt": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_advisory_default_does_not_instantiate_readiness_service": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_blocking_policy_no_debt_passes": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_board_skip_allows_done_but_keeps_pending_item_visible_and_status_done": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_done_does_not_require_technical_dlq_maintenance": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_done_preserves_validation_with_only_projection_debt": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_move_card_done_blocks_task_and_test_before_status_mutation[normal-task]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_cognitive_closeout_service_wiring.py::test_submit_task_validation_records_cognitive_rejection": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_cognitive_effectiveness_inventory_rkg01.py::test_ts2_extractor_triggered_but_not_persisted_inferred": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_evaluate_tool_mirrors_service": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_record_then_clear_reopen_central": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_revisit_required_needs_future_revisit_at": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_87b584b4_reason_code_registry_closed": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_9862838e_list_all_signals": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_d3ae61b3_mcp_all_tiers_task_advisory": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_d5d8b99e_bug_twin_in_catalog": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_e1b66ffa_skip_blocked_by_dlq_409_no_write": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_ts_ee91c90f_mcp_aliases_one_precedence": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py::test_would_block_done_enforcement": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_conformance_suite_15.py::test_conformance_suite_reports_per_axis": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_e2e_contract_friction_repairs.py::test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_e2e_regression_hardening.py::test_bug_regression_gate_blocks_direct_jump_to_validation": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_effective_knowledge_write_projection_order.py::test_commit_precedes_refetch_and_effective_knowledge_projection[move-card]": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_effective_knowledge_write_projection_order.py::test_missing_post_commit_refetch_is_explicit_and_not_projected[move-card]": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_evidence_v2_gate_integration.py::test_failed_test_execution_can_finish_without_claiming_product_passed": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_evidence_v2_gate_integration.py::test_status_and_whole_spec_paths_reject_same_runtime_false": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_execution_use_case_binds_receipt_to_full_scope": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_execution_use_case_passes_inline_replay_as_opaque_transport": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_issuer_output_is_reverified_before_return": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[mixed_failure]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[publication]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[verification]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_evidence_adapter_routes_inline_replay_without_filesystem_input": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_mcp_status_adapter_projects_service_verification_status": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_evidence_v2_mcp_boundary.py::test_status_use_case_delegates_to_central_service_write_gate": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_f01_repository_domain_ports.py::test_f01_repository_ports_use_pure_domain_entities": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_f02_fake_saas_uow.py::test_f02_fake_uow_has_no_orm_or_local_first_dependency": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_f05_service_ownership.py::test_f05_classifies_every_function_in_mixed_files_before_migration": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_f06_rebuild_processor.py::test_f06_processor_has_no_local_runtime_primitives": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_f10_worker_processor_boundary.py::test_processor_resource_packaging_paths_exist": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_f12_thin_inbound_boundaries.py::test_f12_mcp_uses_public_uow_catalog_and_removed_legacy_scopes": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_f15_persistence_edition_gate.py::test_f15_real_core_persistence_contracts_are_edition_neutral": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_f16_saas_closure_report.py::test_f16_zero_compatibility_budget_cannot_hide_backend_surface_violation": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_f3_done_spec_admission.py::test_done_spec_execution_preview_matches_mutation[not_started-started]": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_f3_done_spec_admission.py::test_done_spec_execution_preview_matches_mutation[started-in_progress]": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_f3_done_spec_admission.py::test_done_spec_normal_card_keeps_collaboration_and_reads": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_f3_native_execution_admission.py::test_native_normal_start_preview_and_mutation_need_no_sprint": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_fcc01b2_amendment_revision_api_port.py::test_amendment_revision_api_service_has_no_direct_relational_imports": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_fcc02a_rebuild_ledger_and_ports.py::test_fcc02a_preserves_current_raw_adapter_placement": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_fcc02a_rebuild_ledger_and_ports.py::test_fcc02a_rebuild_contract_module_is_pure_and_importable": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_governed_queue_worker_card4.py::test_delete_between_extraction_and_publish_blocks_commit": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_governed_queue_worker_card4.py::test_exact_post_commit_error_is_part_of_public_port_contract": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_inbound_adapters_09.py::test_mcp_submit_spec_validation_missing_spec_envelope": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_ir_or_contract_not_applicable.py::test_ac6_machinery_unchanged": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_kg_decay_tick_resilience.py::test_ac7_events_types_docstring_no_cron_utc": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_decay_tick_resilience.py::test_ac7_module_docstring_no_cron_utc": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_decisions.py::test_context_markdown_is_not_converted_into_decisions[True]": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_kg_decisions.py::test_ts9_process_spec_emits_formalized_decisions": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_kg_dedup_nc8.py::test_decision_same_title_semantic_change_creates_supersedence_trail": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_kg_dedup_nc8.py::test_kgdet_multi_item_refs_preserve_siblings_on_reprocess": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_kg_derived_draft_bootstrap.py::test_refinement_derived_draft_is_acked_without_dead_letter[acceptance-criteria-only]": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_derived_draft_bootstrap.py::test_refinement_derived_draft_is_acked_without_dead_letter[empty]": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_global_discovery_recovery.py::test_core_recovery_fake_satisfies_unified_protocol_and_delegates": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_global_discovery_recovery.py::test_workflow_adds_candidate_before_similarity_and_proposal": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_health.py::test_agent_instructions_documents_kg_health_subsection": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_health.py::test_cypher_templates_order_by_relevance_score_unchanged": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_layer_propagation.py::test_mcp_get_related_context_default_canonical_no_leak": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_layer_propagation.py::test_mcp_invalid_graph_layer_returns_structured_error": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_layer_propagation.py::test_mcp_query_global_default_canonical_no_leak": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_layer_propagation.py::test_query_global_all_preserves_authorized_board_boundary": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_layer_propagation.py::test_query_global_filters_stale_digest_ids": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_memory_pressure_proxy.py::test_proxy_drives_correlation_e2e": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_native_child_identity.py::test_projection_rejects_missing_native_child_identity[identity0-decisions-decision]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_native_child_identity.py::test_projection_rejects_missing_native_child_identity[identity6-decisions-decision]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_native_child_identity.py::test_projection_rejects_missing_native_child_identity[identity7-decisions-decision]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_native_child_identity.py::test_projection_rejects_missing_native_child_identity[identity8-decisions-decision]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_native_child_identity.py::test_projection_rejects_missing_native_child_identity[identity9-decisions-decision]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_query_contract_v1.py::test_resource_documents_the_same_contract_and_real_reflective_loop": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_r1_imp1.py::test_digest_verifier_rejects_cross_board_or_unstable_contains_edge": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_r1_imp1.py::test_reconcile_collapses_duplicate_contains_without_replacing_digest": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_r1_imp1.py::test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_digest": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_r1_imp1.py::test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_r1_imp1.py::test_reconcile_restores_missing_board_digest_edge_without_republish": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_r2_imp3.py::test_worker_post_commit_chain_triggers_replay": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_kg_r7_imp3.py::test_rebuild_maintenance_does_not_close_debt_with_working_evidence": {
+      "outcome": "passed",
+      "shard": 1
+    },
+    "upstream/core/tests/test_kg_rest_api.py::TestEndpointRegistration::test_endpoint_count": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_done_spec_materializes_canonical_positive_control": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[approved]": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[draft]": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[review]": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[validated]": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_closeout_characterization.py::test_characterize_empty_queue_bug_done_without_learning[advisory-False]": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_learning_closeout_characterization.py::test_characterize_empty_queue_bug_done_without_learning[advisory-True]": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_learning_closeout_characterization.py::test_characterize_empty_queue_bug_done_without_learning[blocking-False]": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_learning_closeout_characterization.py::test_characterize_empty_queue_bug_done_without_learning[blocking-True]": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[detect-blocked]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[detect-dlq]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[detect-reason]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[detect-target]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_reconciliation_preserves_mixed_restrictions[reconcile-dlq]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[missing_version]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[superseded_bug]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[superseded_learning]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[working_bug]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_learning_partition_reconciliation_scope.py::test_partition_requires_matching_current_evidence[wrong_origin]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_lifespan_replay_boundary_03b.py::test_boundary_gate_real_tree_has_no_new_blocking": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_lifespan_replay_boundary_03b.py::test_lifecycle_fallback_gate_real_tree_passes": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_lifespan_replay_boundary_03b.py::test_runtime_worker_boundary_gate_real_core_tree_passes": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_agent_instructions_do_not_reference_legacy_list_tools": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_mcp_gap_core_authorization.py::test_migrated_mcp_handlers_have_no_coarse_adapter_precheck": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_list_card_knowledge_is_bounded_no_content_leak": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_same_board_copy_mockup_crud_and_lists_remain_functional": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_mcp_mutation_granular_permissions.py::test_submit_spec_validation_precheck_accepts_canonical_permission": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_mcp_payload_budget.py::test_agent_guidance_references_projection_and_keeps_full_context_rule": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_mcp_permission_registry.py::test_conditional_and_dynamic_tools_match_reviewed_semantic_contract": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_native_projection_preparation.py::test_declared_requirement_links_reach_live_admission[integration_requirements-integration_requirement-ir_requirement]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_native_projection_preparation.py::test_declared_requirement_links_reach_live_admission[observability_requirements-observability_requirement-or_requirement]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_native_projection_preparation.py::test_live_admission_preserves_source_dates_and_root_metadata": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_open_qa_count_badges.py::test_inherited_answered_qa_does_not_inflate_open_qa_count": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_permission_policy_port_contract.py::test_permission_domain_module_has_only_stdlib_and_canonical_domain_imports": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_permission_policy_port_contract.py::test_retired_permission_facade_and_constants_are_absent": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_presets.py::test_reporter_preset_exists": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_project_metadata.py::test_dev_extra_contains_the_standard_contributor_tooling": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_project_metadata.py::test_public_project_urls_point_to_expected_https_destinations": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_quality_resources_proposed_questions_doc.py::test_quality_assessments_drops_never_materialize_claim": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_quality_resources_proposed_questions_doc.py::test_quality_tool_docs_drops_never_create_or_mutate_claim": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_quality_resources_proposed_questions_doc.py::test_resources_state_questions_are_materialized[path0]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_quality_resources_proposed_questions_doc.py::test_resources_state_questions_are_materialized[path1]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01a_cards_knowledge_activity_uow.py::test_download_knowledge_200_markdown": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01a_cards_knowledge_activity_uow.py::test_get_knowledge_200_and_404s": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01a_cards_knowledge_activity_uow.py::test_list_knowledge_200_envelope": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01a_mcp_card_uow.py::test_move_tool_forwards_typed_delivery_selection_to_report_writer": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01a_mcp_consolidation_uow.py::test_consolidation_commit_failure_persists_no_partial_node": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01a_mcp_consolidation_uow.py::test_rest_consolidation_session_persists_and_hides_foreign_sessions": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01a_mcp_ideation_uow.py::test_qa_ask_and_answer": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_mcp_refinement_uow.py::test_qa_ask_and_answer": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01a_mcp_spec_uow.py::test_spec_evaluation_same_board_read_and_delete": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r01a_mcp_spec_uow.py::test_spec_knowledge_same_board_lifecycle": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r01a_mcp_spec_uow.py::test_spec_parent_operations_fail_closed_cross_board_without_audit[submit_spec_validation]": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_knowledge_lifecycle_create_get_list_delete": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_governance_round_trip_and_invalid_write": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_structured_validation_uow.py::test_submit_validation_missing_spec_404": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_structured_validation_uow.py::test_validation_read_and_submit_foreign_board_fail_closed_without_audit": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01c_imp1_ownership_contracts.py::test_core_database_has_no_dormant_schema_lifecycle_sql_residue": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r01c_imp2_core_orm_import_gate.py::test_gate_green_on_real_core_tree": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01c_imp2_core_orm_import_gate.py::test_new_consumer_outside_allowlist_fails": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01c_imp2_orm_consumer_split_inventory.py::test_verify_migrated_detects_still_coupled": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01c_imp2_relational_lifecycle_decomposition.py::test_parity_catches_concrete_runtime_reintroduction": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r01c_imp2_relational_lifecycle_decomposition.py::test_parity_catches_missing_startup_api": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r05a_adapter_readiness_inventory.py::test_ts_106fe9f2_inventory_moves_nothing_and_imports_no_concretes": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r05a_adapter_readiness_inventory.py::test_ts_a5c3c55c_deferred_to_05_reconciles_with_adapter_key": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r05a_adapter_readiness_inventory.py::test_ts_a5c3c55c_marker_files_point_to_real_sources_not_self": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content": {
+      "outcome": "skipped",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r08a_mcp_auth_port.py::test_ts_2411ba5b_real_core_has_no_new_credential_violations": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r08c_facade_migration.py::test_ts_3e57f597_inventory_of_migrated_call_sites": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r10a_board_source_reader.py::test_source_read_gate_passes_real_core_and_blocks_direct_consumer": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r10b_rebuild_ingestion_port.py::test_community_entrypoints_share_configure_community_kg_registry": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r17_core_settings_defaults_gate.py::test_community_settings_effective_values_match_r17_installed_parity": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r1_budget_gate.py::test_r1_uses_shared_scanner_tool_descriptions_profile_and_live_passes": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r1_tool_compaction.py::test_live_tool_description_budget_passes_after_compaction": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r1_tool_compaction.py::test_safety_guidance_discoverable_after_compaction": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[card]": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[test-scenario]": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r1_tool_compaction.py::test_tool_names_stable_after_compaction": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r3a_schema_honesty.py::test_ac8_scope_guard_no_sweep_strict_mode_intact": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r3b_canonical_id.py::test_no_requirement_migration_in_write_surfaces": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r5_imp1_human_only_skip.py::test_clear_cognitive_skip_mcp_is_human_only": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r5_imp1_human_only_skip.py::test_record_cognitive_skip_mcp_is_human_only": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r5_imp2_skip_overrides.py::test_cognitive_skip_does_not_mask_open_canonical_debt": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r5_imp2_skip_overrides.py::test_spec_cognitive_skip_expired_when_revisit_past": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r5_imp2_skip_overrides.py::test_spec_cognitive_skip_override_full_fields": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r5_imp2_skip_overrides.py::test_spec_skip_filters_to_spec_cards": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r5_imp3_human_skip_controls_audit.py::test_cognitive_human_apply_and_remove_are_audited": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_imp4_human_only_remediation_text.py::test_ideation_tool_doc_skip_section_is_human_only": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r5_imp5_technical_blockers_and_metric.py::test_ambiguity_skip_does_not_mask_cognitive_technical_blocker": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_imp5_technical_blockers_and_metric.py::test_counter_not_incremented_on_human_rest_skip": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_imp5_technical_blockers_and_metric.py::test_skip_never_masks_open_debt_in_verdict": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py::test_ts_4eee7e88_clear_cognitive_skip_mcp_fails_closed_ledger_unchanged": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py::test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged[no_action]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py::test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged[skip]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py::test_ts_4eee7e88_record_cognitive_skip_mcp_fails_closed_ledger_unchanged": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_test2_context_skip_overrides_readonly.py::test_ts_62759ca4_spec_context_exposes_cognitive_skip_override": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py::test_ts_85e18262_dlq_visible_and_blocking_with_active_skip": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py::test_ts_85e18262_human_skip_cannot_mark_debt_resolved": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py::test_ts_85e18262_open_debt_visible_and_blocking_with_active_skip": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py::test_ts_9455d0bf_human_cognitive_apply_and_remove_audited": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_get_related_context_accepts_typed_uuid_refs": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_get_related_context_echoes_and_fails_closed": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_get_related_context_rejects_raw_uuid_before_graph_lookup": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_query_global_all_recovers_working_via_linear_fallback": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_query_global_echoes_applied_graph_layer": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py::test_query_global_invalid_graph_layer_fails_closed": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r6_imp4_lineage_root_immediate_and_counts.py::test_lineage_counts_label_raw_vs_effective": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r6_test1_kb_propagation_context_counts.py::test_ts_0143209c_spec_context_kb_single_prefix_after_two_hops": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r6_test1_kb_propagation_context_counts.py::test_ts_3c459332_spec_context_lineage_counts_unambiguous": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r_p2_01_sqlite_raw_ledger.py::test_community_rebuild_ingestion_owns_raw_sqlite_adapter": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r_p2_01_sqlite_raw_ledger.py::test_core_rebuild_contract_no_longer_uses_raw_sqlite": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r_p2_06b_scheduler_extraction.py::test_settings_service_does_not_reach_singleton_or_adapter": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_r_p2_06c_settings_effects_contract.py::test_startup_boundary_gate_passes_real_facade": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_readme_live_counters_guard.py::test_core_readme_live_counters_match_mechanical_sources": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_refinement_cognitive_done_integration.py::test_refinement_with_design_finishes_without_spec_candidate_approval": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_resource_gate_service.py::test_resource_gate_copied_card_kb_source_covers_spec_kb_by_origin": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_resource_gate_service.py::test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_rkg04_connectivity_dlq_reprocess.py::test_ts2_connectivity_dlq_drains_to_graph": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_rkg07_replay_regression.py::test_ts1_classification_no_material_not_applicable_skipped": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_rkg07_replay_regression.py::test_ts2_candidate_without_persistence_is_extractor_triggered_but_not_persisted": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_rkg07_replay_regression.py::test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_s01_fake_saas_relational_adapter.py::test_s01_saas_adapter_exposes_quality_assessment_seam_fail_closed": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_s01_fake_saas_relational_adapter.py::test_s01_saas_fake_has_no_local_first_or_orm_dependency": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_s02_rest_uow_boundary.py::test_s02_generic_events_hub_has_no_sqlalchemy_or_database_factory": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_s02_rest_uow_boundary.py::test_s02_uow_context_bridge_is_absent": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_s03_auth_boundary.py::test_auth_registration_seam_has_no_fastapi_ast_import": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_s04_mcp_uow_session_boundary.py::test_mcp_catalog_has_no_direct_database_scope_openers": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_s04_mcp_uow_session_boundary.py::test_mcp_host_calls_are_absent_from_the_core_catalog": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_s05_cursor_codec_boundary.py::test_cursor_codec_has_no_framework_or_persistence_imports": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_scenario_type_fail_closed.py::test_real_fastmcp_transport_rejects_invalid_value_and_type_alias": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_scenario_type_fail_closed.py::test_update_spec_changing_legacy_to_invalid_rejected": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_scenario_type_fail_closed.py::test_update_spec_changing_legacy_to_valid_ok": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_scenario_type_fail_closed.py::test_update_spec_omitted_type_refuses_unknown_stored_value": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_scenario_type_fail_closed.py::test_update_spec_refuses_unchanged_invalid_type": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_sdlc_sprint_authority_v2.py::test_reviewer_separation_modes_are_explicit[None-False-False-board_default]": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_sdlc_sprint_authority_v2.py::test_reviewer_separation_modes_are_explicit[enforce-False-False-board_settings]": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_ska_tool_manifest.py::test_checked_in_ska_tool_manifest_matches_live_catalog": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_skb3_semantic_guideline_assessment_domain.py::test_domain_vertical_has_no_transport_persistence_or_model_provider_import": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_skb_b10_policy_transition_transport.py::test_mcp_mutations_catch_policy_rejection_before_value_error[okto_pulse_move_card]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_skb_b10_policy_transition_transport.py::test_mcp_mutations_catch_policy_rejection_before_value_error[okto_pulse_move_ideation]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_skb_b10_policy_transition_transport.py::test_mcp_mutations_catch_policy_rejection_before_value_error[okto_pulse_move_refinement]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_skb_b10_policy_transition_transport.py::test_mcp_mutations_catch_policy_rejection_before_value_error[okto_pulse_move_spec]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_skb_b10_policy_transition_transport.py::test_mcp_mutations_catch_policy_rejection_before_value_error[okto_pulse_submit_spec_validation]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_skb_b10_policy_transition_transport.py::test_mcp_mutations_catch_policy_rejection_before_value_error[okto_pulse_submit_task_validation]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_skb_b10_policy_transition_transport.py::test_mcp_mutations_catch_policy_rejection_before_value_error[okto_pulse_update_test_scenario_status]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_skb_b13_policy_governance_use_cases.py::test_import_export_capabilities_fail_before_uow_access": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_skb_b14_policy_governance_mcp.py::test_policy_resource_contract_and_pointer_cardinality": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_skb_guideline_domain_contract.py::test_domain_module_is_stdlib_only_and_active_public_surface_is_v2": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_skb_guideline_policy_port_contract.py::test_port_is_runtime_checkable_and_framework_free": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_skm_read_snapshot_closure.py::test_get_spec_starts_snapshot_before_every_composite_projection_read": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_dependencies_core.py::test_validated_and_done_specs_can_enter_execution": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_spec_evaluation_rest_parity.py::test_evaluation_rejected_in_draft": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_spec_evaluation_rest_parity.py::test_mcp_tool_shares_service_write_path": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_spec_lineage_graph_reconciliation.py::test_real_worker_lifecycle_explicit_clear_removes_only_spec_parent": {
+      "outcome": "failure",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_planning_readiness.py::test_prevalidation_status_never_becomes_validated_from_green_components[review]": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_spec_rest_scope_hardening.py::test_viewer_reads_but_representative_writes_are_hidden": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_takedown_ts17_ts27.py::test_ts24_post_recheck_stale_publication_is_observable_then_converges": {
+      "outcome": "failure",
+      "shard": 2
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_spec_delete_mints_only_spec_takedown_without_sprint_lookup": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_discard]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_intent]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[after_tombstone]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts1_spec_done_rolls_back_at_each_uow_phase[before_commit]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts45_targeted_intent_crash_retry_is_order_independent": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts7_three_delete_uows_converge_independent_intents": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py::test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_bug_completion_rechecks_missing_regression_evidence": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_card_create_schema_exposes_only_lifecycle_entry_states": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_mcp_create_rejects_consequence_only_initial_status_before_uow": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_task_requirement_link_gate.py::test_card_start_allows_board_skip": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_task_requirement_link_gate.py::test_card_start_allows_human_card_skip": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_task_requirement_link_gate.py::test_card_start_allows_structured_fr_link": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_task_requirement_link_gate.py::test_card_start_requires_direct_requirement_link": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_task_requirement_link_gate.py::test_card_without_spec_id_is_out_of_scope_for_requirement_gate": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_task_requirement_link_gate.py::test_cross_spec_requirement_link_does_not_satisfy_card_gate": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_task_requirement_link_gate.py::test_missing_gate_key_uses_current_default_and_requires_link": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_telemetry_event_contract.py::test_wired_types_have_real_emitter_and_live_aggregate": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_test_card_creation_atomicity.py::test_foreign_scenario_refuses_whole_create_even_with_valid_first_id[False]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_test_card_creation_atomicity.py::test_foreign_scenario_refuses_whole_create_even_with_valid_first_id[True]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_done_spec_test_card_can_record_evidence_then_move_done": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_rest_status_endpoint_gate_and_scoped": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_allowed_in_progress_blocked_validated_done": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[done]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[validated]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_path_does_not_call_update_spec": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_test_scenario_lifecycle.py::test_status_path_preserves_non_target_scenarios": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_transition_core_authorization.py::test_canonical_permission_authorizes_same_status_scenario_evidence": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_transition_core_authorization.py::test_test_scenario_same_status_evidence_uses_execute_permission": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py::test_ts_1aebc702_b8_reuses_resource_lineage_v2_and_keeps_core_pure": {
+      "outcome": "failure",
+      "shard": 3
+    },
+    "upstream/core/tests/test_ts_3ab9c08b_resource_gate_authority.py::test_ts_3ab9c08b_level2_kb_is_history_not_blocking_obligation[spec_done]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_ts_3ab9c08b_resource_gate_authority.py::test_ts_3ab9c08b_level2_kb_is_history_not_blocking_obligation[spec_validation]": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_validation_gates_unchanged.py::TestValidationGatesUnchanged::test_submit_spec_validation_has_marker_strings": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_validation_gates_unchanged.py::TestValidationGatesUnchanged::test_versioned_baseline_hashes_are_unchanged": {
+      "outcome": "passed",
+      "shard": 3
+    }
+  },
+  "current_only_cases": {
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_missing_qa_404": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_success_when_asker_differs": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_create_knowledge_missing_spec_404": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_knowledge_missing_404": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_delete_question_and_missing_404": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_knowledge_and_evaluations_are_fail_closed": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_foreign_spec_qa_fails_closed_without_audit": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_fu3d_s4_endpoints_take_uow_not_raw_session": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_cross_spec_404": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_get_knowledge_use_case_raises_for_missing": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_evaluations_200_and_missing_404": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_list_knowledge_unknown_spec_is_not_found": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_qa_create_list_and_missing_spec_404": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_specs_router_has_no_endpoint_on_get_db": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_missing_spec_404": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_submit_evaluation_not_validated_409": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_get_spec_context_counts_checklist_readiness_in_summary_payload": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_get_spec_context_exposes_spec_validation_gate": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_get_spec_context_no_gate_when_validation_disabled": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_get_spec_context_omits_checklist_readiness_without_leaf_permission": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_get_task_context_normal_card_advisory_by_default": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_get_task_context_test_card_gate_matches_operational_flow": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_checklist_gate_is_active_when_approved_blocking_and_unsatisfied": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_checklist_readiness_is_visible_in_draft_without_a_premature_gate": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_does_not_aggregate_card_cognitive_verdicts": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_absent_when_not_required": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_applies_in_review_and_approved": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_surfaced_when_approved_and_required": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_task_advisory_when_enforcement_off_does_not_block_or_gate": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_task_consistency_detects_non_enforcement_aware_would_block_done": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_task_enforced_and_blocking_blocks_done_and_surfaces_cognitive_gate": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_task_no_verdict_means_no_gate": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_task_test_card_blocked_transition_none_without_status": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_task_test_card_reuses_operational_flow_single_source": {
+      "outcome": "passed",
+      "shard": 4
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac10_qa_service_flag_on_different_principal_accepted": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac10_spec_qa_service_flag_on_different_principal_accepted": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_all_active_qa_services_record_same_actor_on_one_board": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_board_settings_refuses_retired_role_separation[False]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_board_settings_refuses_retired_role_separation[True]": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_accepts_same_actor_with_legacy_false_flag": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_preserves_legacy_setting_and_records_same_actor": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ideation_qa_accepts_same_actor_with_legacy_false_flag": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_mcp_card_qa_answer_records_same_actor_and_audit": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_refinement_qa_accepts_same_actor_with_legacy_false_flag": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_answer_records_same_actor_and_audit": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_hides_questions_on_an_inaccessible_board": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_legacy_false_flag": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_stored_allow_flag": {
+      "outcome": "passed",
+      "shard": 2
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestACFRCoverageUnaffected::test_ac_coverage_unchanged_when_card_cancelled": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestACFRCoverageUnaffected::test_fr_coverage_unchanged_when_card_cancelled": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestBRDrop::test_br_drop_when_only_card_cancelled": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestBackwardCompat::test_cards_with_no_cancellations_equals_no_cards_path": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestBackwardCompat::test_no_cards_kwarg_returns_baseline_shape": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestContractDrop::test_contract_drop_when_only_card_cancelled": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestCoverageRowForSpecExtension::test_cancelled_card_propagates_to_extended_shape": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestCoverageRowForSpecExtension::test_cancelled_card_propagates_to_ir_or_row_shape": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestCoverageRowForSpecExtension::test_extended_shape_includes_14_new_fields": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestDecisionDropAndUncoveredIds::test_decision_drop_includes_uncovered_id": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestIRORDrop::test_ir_drop_when_only_card_cancelled": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestIRORDrop::test_or_drop_when_only_card_cancelled": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestRevokedSupersededRegression::test_revoked_and_superseded_decisions_excluded_from_total": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestStatusRestore::test_restore_brings_back_coverage": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestTRDrop::test_tr_drop_when_only_card_cancelled": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestTSDrop::test_active_normal_card_does_not_satisfy_scenario_linkage": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestTSDrop::test_active_test_card_satisfies_scenario_linkage": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestTSDrop::test_archived_test_card_does_not_satisfy_scenario_linkage": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestTSDrop::test_authoritative_empty_card_set_does_not_count_dangling_link": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestTSDrop::test_card_counts_distinguish_raw_from_gate_effective": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::TestTSDrop::test_ts_drop_when_only_card_cancelled": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[cancelled-False-test-False]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[done-True-test-False]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-bug-True]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-normal-True]": {
+      "outcome": "passed",
+      "shard": 3
+    },
+    "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-test-True]": {
+      "outcome": "passed",
+      "shard": 3
+    }
+  },
+  "later_fixes": [
+    "inventory/r5-native-manifest-regeneration.json"
+  ],
+  "isolation": "Detached worktree and disposable per-shard SQLite and graph directories.",
+  "linked_exact_test_declarations": 120
+}

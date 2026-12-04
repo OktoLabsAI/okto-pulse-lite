@@ -1,0 +1,334 @@
+{
+  "scope": "Native Spec-start dependency decisions and dependency edits on the installed wheel.",
+  "authority": [
+    "K06",
+    "A1-06",
+    "A1-07"
+  ],
+  "runtime_source_commit": "bc7c12a714cb1cc07bd24efb0409dabbb852acad",
+  "qualification_checkout_commit": "940270fb0967dcf983107340fa940268f0e4cc84",
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "89d553d0b382bc7f7eacc7de213b5f9351dd3f330a33a4c5b51bb1a1fa0314c0",
+    "wheel_sha256": "aa34c0691b58c2b34141913521cdebef23ece0fb214666b3e728940ef7bdc357",
+    "installed_member_count": 1488
+  },
+  "previous_candidate_reproduction": {
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "9f4bd1303919137e12ed44a1d36efdd95be084097680072949d653be0c62a4c2",
+      "wheel_sha256": "04da59bb6c34d24b2577328ccd44ee8d057a82467323a28ae886f3faafdba4e6",
+      "installed_member_count": 1488
+    },
+    "http_after_dependency_edit": 409,
+    "reason": "semantic_subject_authority_missing_or_stale",
+    "observed_after_edits_read_only": [
+      {
+        "board": "Dependency gate Control",
+        "status": "review",
+        "spec_version": 6,
+        "semantic_subject_version": 6,
+        "active_dependency": true
+      },
+      {
+        "board": "Dependency gate Edited",
+        "status": "review",
+        "spec_version": 7,
+        "semantic_subject_version": 6,
+        "active_dependency": false
+      },
+      {
+        "board": "Dependency gate Edited",
+        "status": "review",
+        "spec_version": 7,
+        "semantic_subject_version": 6,
+        "active_dependency": false
+      }
+    ],
+    "source_regression": {
+      "junit_sha256": "cc645d676823ad217aac0ca06baedf2ddc532ae3288d506e3756fe121e1c3b28",
+      "expected_attributed_events": 4,
+      "observed_attributed_events": 0
+    }
+  },
+  "qualification_scope": "Ordinary authorized dependency edits capture the new version using the existing semantic writer transaction. Existing data was read only in the previous test fixture.",
+  "wheel_source_changes": [
+    "pulse_lite/adapters/sqlalchemy_spec_dependency.py"
+  ],
+  "replay": {
+    "script": "scripts/verify_lite_spec_dependency_gate.py",
+    "source_sha256": "5e8f7548e83dab04527c9eae581bd7436d015955a9a528f6b5ccbd5f1ba8054c",
+    "result_sha256": "c2a2d32914b4b104504b30d169c73ffaf6937418ecd9ebaf900be6a7e15d52cb",
+    "fixture": "Two disposable Boards and three dependent Specs, authored through public REST. Each dependent had a ready execution plan and an approved decomposition in Review.",
+    "api_authoring_and_mutation": true,
+    "original_user_stores_opened": false,
+    "initial": {
+      "rest": {
+        "status": "review",
+        "version": 6,
+        "edition": 1,
+        "readiness": false,
+        "blocker_count": 1,
+        "native_reason": "spec_dependencies_incomplete: All prerequisite Specs must be Done before execution can start. (1 blocking).",
+        "mcp_gate_result": "fail",
+        "blocking_dependencies": [
+          {
+            "dependency_id": "7807c8c1-91e4-4972-80c3-193c6cf85a6c",
+            "target_spec_id": "08058ad1-7d9b-4e13-99ee-f1d7ae1543af",
+            "target_title": "Prepare prerequisite",
+            "target_status": "draft",
+            "target_archived": false
+          }
+        ]
+      },
+      "mcp": {
+        "status": "review",
+        "version": 6,
+        "edition": 1,
+        "readiness": false,
+        "blocker_count": 1,
+        "native_reason": "spec_dependencies_incomplete: All prerequisite Specs must be Done before execution can start. (1 blocking).",
+        "mcp_gate_result": "fail",
+        "blocking_dependencies": [
+          {
+            "dependency_id": "0e144759-92f8-421f-850b-49c614da56ee",
+            "target_spec_id": "08058ad1-7d9b-4e13-99ee-f1d7ae1543af",
+            "target_title": "Prepare prerequisite",
+            "target_status": "draft",
+            "target_archived": false
+          }
+        ]
+      },
+      "control": {
+        "status": "review",
+        "version": 6,
+        "edition": 1,
+        "readiness": false,
+        "blocker_count": 1,
+        "native_reason": "spec_dependencies_incomplete: All prerequisite Specs must be Done before execution can start. (1 blocking).",
+        "mcp_gate_result": "fail",
+        "blocking_dependencies": [
+          {
+            "dependency_id": "f4d60db4-7669-480b-9116-8b64afcdf774",
+            "target_spec_id": "71adb750-bc63-49e2-ba0e-956e462c118c",
+            "target_title": "Prepare prerequisite",
+            "target_status": "draft",
+            "target_archived": false
+          }
+        ]
+      }
+    },
+    "after_first_restart": {
+      "rest": {
+        "status": "review",
+        "version": 6,
+        "edition": 1,
+        "readiness": false,
+        "blocker_count": 1,
+        "native_reason": "spec_dependencies_incomplete: All prerequisite Specs must be Done before execution can start. (1 blocking).",
+        "mcp_gate_result": "fail",
+        "blocking_dependencies": [
+          {
+            "dependency_id": "7807c8c1-91e4-4972-80c3-193c6cf85a6c",
+            "target_spec_id": "08058ad1-7d9b-4e13-99ee-f1d7ae1543af",
+            "target_title": "Prepare prerequisite",
+            "target_status": "draft",
+            "target_archived": false
+          }
+        ]
+      },
+      "mcp": {
+        "status": "review",
+        "version": 6,
+        "edition": 1,
+        "readiness": false,
+        "blocker_count": 1,
+        "native_reason": "spec_dependencies_incomplete: All prerequisite Specs must be Done before execution can start. (1 blocking).",
+        "mcp_gate_result": "fail",
+        "blocking_dependencies": [
+          {
+            "dependency_id": "0e144759-92f8-421f-850b-49c614da56ee",
+            "target_spec_id": "08058ad1-7d9b-4e13-99ee-f1d7ae1543af",
+            "target_title": "Prepare prerequisite",
+            "target_status": "draft",
+            "target_archived": false
+          }
+        ]
+      },
+      "control": {
+        "status": "review",
+        "version": 6,
+        "edition": 1,
+        "readiness": false,
+        "blocker_count": 1,
+        "native_reason": "spec_dependencies_incomplete: All prerequisite Specs must be Done before execution can start. (1 blocking).",
+        "mcp_gate_result": "fail",
+        "blocking_dependencies": [
+          {
+            "dependency_id": "f4d60db4-7669-480b-9116-8b64afcdf774",
+            "target_spec_id": "71adb750-bc63-49e2-ba0e-956e462c118c",
+            "target_title": "Prepare prerequisite",
+            "target_status": "draft",
+            "target_archived": false
+          }
+        ]
+      }
+    },
+    "after_dependency_edits": {
+      "rest": {
+        "status": "review",
+        "version": 7,
+        "edition": 1,
+        "readiness": true,
+        "blocker_count": 0,
+        "native_reason": null,
+        "mcp_gate_result": "pass",
+        "blocking_dependencies": []
+      },
+      "mcp": {
+        "status": "review",
+        "version": 7,
+        "edition": 1,
+        "readiness": true,
+        "blocker_count": 0,
+        "native_reason": null,
+        "mcp_gate_result": "pass",
+        "blocking_dependencies": []
+      },
+      "control": {
+        "status": "review",
+        "version": 6,
+        "edition": 1,
+        "readiness": false,
+        "blocker_count": 1,
+        "native_reason": "spec_dependencies_incomplete: All prerequisite Specs must be Done before execution can start. (1 blocking).",
+        "mcp_gate_result": "fail",
+        "blocking_dependencies": [
+          {
+            "dependency_id": "f4d60db4-7669-480b-9116-8b64afcdf774",
+            "target_spec_id": "71adb750-bc63-49e2-ba0e-956e462c118c",
+            "target_title": "Prepare prerequisite",
+            "target_status": "draft",
+            "target_archived": false
+          }
+        ]
+      }
+    },
+    "after_second_restart": {
+      "rest": {
+        "status": "review",
+        "version": 7,
+        "edition": 1,
+        "readiness": true,
+        "blocker_count": 0,
+        "native_reason": null,
+        "mcp_gate_result": "pass",
+        "blocking_dependencies": []
+      },
+      "mcp": {
+        "status": "review",
+        "version": 7,
+        "edition": 1,
+        "readiness": true,
+        "blocker_count": 0,
+        "native_reason": null,
+        "mcp_gate_result": "pass",
+        "blocking_dependencies": []
+      },
+      "control": {
+        "status": "review",
+        "version": 6,
+        "edition": 1,
+        "readiness": false,
+        "blocker_count": 1,
+        "native_reason": "spec_dependencies_incomplete: All prerequisite Specs must be Done before execution can start. (1 blocking).",
+        "mcp_gate_result": "fail",
+        "blocking_dependencies": [
+          {
+            "dependency_id": "f4d60db4-7669-480b-9116-8b64afcdf774",
+            "target_spec_id": "71adb750-bc63-49e2-ba0e-956e462c118c",
+            "target_title": "Prepare prerequisite",
+            "target_status": "draft",
+            "target_archived": false
+          }
+        ]
+      }
+    },
+    "final_states": {
+      "rest": {
+        "status": "in_progress",
+        "version": 8,
+        "edition": 1
+      },
+      "mcp": {
+        "status": "in_progress",
+        "version": 8,
+        "edition": 1
+      },
+      "control": {
+        "status": "review",
+        "version": 6,
+        "edition": 1
+      }
+    },
+    "read_agreement": [
+      "allowed-transitions REST",
+      "pulse_read allowed_transitions",
+      "pulse_next"
+    ],
+    "blocked_start": {
+      "rest_http": 409,
+      "mcp_code": "POLICY_BLOCKED",
+      "reason": "spec_dependencies_incomplete",
+      "status_version_edition_preserved": true
+    },
+    "stale_dependency_edit": {
+      "rest_http": 409,
+      "reason": "spec_dependency_version_conflict"
+    },
+    "storage_read_only": {
+      "started_editions": {
+        "rest": 1,
+        "mcp": 1,
+        "control": null
+      },
+      "dependency_receipts": {
+        "add": 3,
+        "remove": 2
+      },
+      "mcp_transition_receipts": [
+        "start-mcp"
+      ]
+    }
+  },
+  "focused_source_suite": {
+    "tests": 129,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "junit_sha256": "b63a88c549c67385af0b239d0b7a4f6a844ba7edd761ea34fc0351f33f467c06",
+    "files": [
+      "tests/test_skm_spec_dependency_rest.py",
+      "tests/test_skm_spec_dependency_persistence.py",
+      "tests/test_lite_lifecycle_transition_transport.py",
+      "tests/test_skb3_semantic_subject_writer_bridge.py",
+      "upstream/core/tests/test_spec_dependencies_core.py"
+    ]
+  },
+  "additional_observation": {
+    "scope": "Initial setup attempted to create a second Spec on the same Board with an already-used scenario ID.",
+    "rest_http": 500,
+    "server_reason": "test_scenario_identity_conflict",
+    "acceptance_script_fixture": "Each Spec in the replay now uses its own scenario ID.",
+    "product_status": "HTTP error normalization for this invalid create request remains open."
+  },
+  "aggregate_acceptance": {
+    "A16": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  }
+}

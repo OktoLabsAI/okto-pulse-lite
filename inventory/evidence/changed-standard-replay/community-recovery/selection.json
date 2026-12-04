@@ -1,0 +1,26 @@
+{
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "selectors": [
+    "tests/test_application_persistence_adapter.py",
+    "tests/test_installed_delivery_browser.py",
+    "tests/test_lite_readiness_recovery.py",
+    "tests/test_lite_readiness_rest_actions.py",
+    "tests/test_lite_task_link_transport.py",
+    "tests/test_routed_board_graph_composition.py",
+    "tests/test_skm_spec_dependency_persistence.py"
+  ],
+  "test_blobs": {
+    "tests/test_application_persistence_adapter.py": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+    "tests/test_installed_delivery_browser.py": "0bbf604921ac51366f9da240778dc3c54dff2a26",
+    "tests/test_lite_readiness_recovery.py": "560201d723c8cac45743967ec7f13e88b04c2462",
+    "tests/test_lite_readiness_rest_actions.py": "0b26230f870134c02149da0889e43f9e3b7f828d",
+    "tests/test_lite_task_link_transport.py": "8b94742436661858deb942a701530e3ab251f6b3",
+    "tests/test_routed_board_graph_composition.py": "45edbc681269701f78911856c388c914f5991158",
+    "tests/test_skm_spec_dependency_persistence.py": "9f9a8726d49f16f10858b0db364c833de0a26181"
+  },
+  "marker_expression": "not e2e and not stress",
+  "pytest": "9.1.1",
+  "pytest_asyncio": "1.4.0",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]"
+}

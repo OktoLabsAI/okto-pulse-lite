@@ -1,0 +1,169 @@
+{
+  "authority": [
+    "M03",
+    "M04",
+    "M08",
+    "R01",
+    "R03",
+    "A1-06"
+  ],
+  "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+  "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+  "frontend_contract_sha256": "6e48031ecad5c363b1adc3d3d445b877b26c42b77747cfa4c9b03b4f4804e0e2",
+  "isolation": "Installed wheel on loopback, disposable initialized home and one synthetic Board, reopened with the same home.",
+  "previous_wheel": {
+    "source_commit": "7a6c4ad83d243927afbad1c1601422cec2cfe488",
+    "wheel_sha256": "50c1b167dce46ee20dab5a9d0084021bec0cfcfddd5b2c57afedb1ec36c53c78",
+    "status": "review",
+    "record_assessment_http": 409,
+    "reason": "assessment_subject_status_conflict"
+  },
+  "configuration": {
+    "interface": "Chromium at 1440 x 1000 using the original Header menu, Board and Board Config.",
+    "initial_settings": {
+      "require_ideation_ambiguity_gate": false,
+      "require_refinement_ambiguity_gate": false,
+      "max_ideation_ambiguity": 5,
+      "max_refinement_ambiguity": 5
+    },
+    "edit": "Clicked each switch and each threshold via Board Config. REST confirmed each update.",
+    "restart": "A fresh Chromium session showed both switches enabled and both limits at 3. The same record IDs, scores, status, version and edition were checked again through REST before changing the thresholds.",
+    "fixture": "The native assessment REST endpoints stored assessments of 4 in Evaluating and Review. Native move endpoints exercised both policies. Resource applicability and cognitive setup were isolated for this proof."
+  },
+  "checks": [
+    {
+      "phase": "initial",
+      "outcome": "blocked",
+      "policy": {
+        "require_ideation_ambiguity_gate": true,
+        "require_refinement_ambiguity_gate": true,
+        "max_ideation_ambiguity": 3,
+        "max_refinement_ambiguity": 3
+      },
+      "results": {
+        "ideation": {
+          "http": 400,
+          "status_before": "evaluating",
+          "status_after": "evaluating",
+          "retained_edition": true,
+          "persisted_assessment_score": 4,
+          "detail": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        },
+        "refinement": {
+          "http": 400,
+          "status_before": "review",
+          "status_after": "review",
+          "retained_edition": true,
+          "persisted_assessment_score": 4,
+          "detail": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        }
+      }
+    },
+    {
+      "phase": "restart",
+      "outcome": "blocked",
+      "policy": {
+        "require_ideation_ambiguity_gate": true,
+        "require_refinement_ambiguity_gate": true,
+        "max_ideation_ambiguity": 3,
+        "max_refinement_ambiguity": 3
+      },
+      "results": {
+        "ideation": {
+          "http": 400,
+          "status_before": "evaluating",
+          "status_after": "evaluating",
+          "retained_edition": true,
+          "persisted_assessment_score": 4,
+          "detail": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        },
+        "refinement": {
+          "http": 400,
+          "status_before": "review",
+          "status_after": "review",
+          "retained_edition": true,
+          "persisted_assessment_score": 4,
+          "detail": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+        }
+      }
+    },
+    {
+      "phase": "restart",
+      "outcome": "allowed",
+      "policy": {
+        "require_ideation_ambiguity_gate": true,
+        "require_refinement_ambiguity_gate": true,
+        "max_ideation_ambiguity": 4,
+        "max_refinement_ambiguity": 4
+      },
+      "results": {
+        "ideation": {
+          "http": 200,
+          "status_before": "evaluating",
+          "status_after": "done",
+          "retained_edition": true,
+          "persisted_assessment_score": 4
+        },
+        "refinement": {
+          "http": 200,
+          "status_before": "review",
+          "status_after": "done",
+          "retained_edition": true,
+          "persisted_assessment_score": 4
+        }
+      }
+    }
+  ],
+  "focused_tests": {
+    "backend": {
+      "passed": 63,
+      "targets": [
+        "tests.test_lite_ideation_lifecycle",
+        "tests.test_quality_assessment_routes_contract",
+        "tests.test_refinement_ambiguity_gate_route"
+      ],
+      "junit_sha256": "cb1e497f533c2a7aff34ec0e4109689c233bae5c548d14284373a5f91175d9ec"
+    },
+    "core_gate": {
+      "passed": 30,
+      "targets": [
+        "upstream.core.tests.test_ambiguity_gate_board_settings",
+        "upstream.core.tests.test_ambiguity_gate_enforcement"
+      ],
+      "junit_sha256": "f71d7c732823a85d4942fb910f2892d014b381c95bc008a6b2e69fd035bd742c"
+    },
+    "frontend": {
+      "passed": 99,
+      "targets": [
+        "src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx",
+        "src/components/layout/Header.board-settings.test.tsx",
+        "src/components/quality/__tests__/QualityPanel.test.tsx"
+      ],
+      "junit_sha256": "1c66752ca309250873052c635c895e50af592f839f9ef45ff290a8924a1325c2"
+    }
+  },
+  "packaged_discovery_guide": {
+    "name": "discovery",
+    "uri": "pulse-lite://guides/discovery",
+    "version": 6,
+    "sha256": "b40e1121ea7516f799a4be82693855c4945b7e0eebac50d88be4cfff1aa747ac",
+    "content_bytes": 762,
+    "token_budget": 768
+  },
+  "crosswalk": {
+    "pinned_tools_checked": 290,
+    "public_tools_checked": 19,
+    "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
+  },
+  "browser_captures_sha256": {
+    "output/playwright/r5-ambiguity-gates/strict-before-restart.png": "fa1f34ac9088a24204fae43c29ad06d55ebea11d5c7e8f7f0fc2312eed766040",
+    "output/playwright/r5-ambiguity-gates/strict-after-restart.png": "ddbaf6255d432643607b55dec83aa3abac0982a3abaf46ffe66d549c882b7ede",
+    "output/playwright/r5-ambiguity-gates/relaxed-after-restart.png": "321efda2bd2c3dc8161d03446ae39fc2464c5f1aff58949882b179abb53bcaf0"
+  },
+  "observations": [
+    "Two Board graph activation calls returned HTTP 503 after settings edits in the first session, between successful activation calls.",
+    "The fixture has no Spec checklist binding. The existing route returned HTTP 422 with checklist_board_binding_missing, handled by the client as an unconfigured policy.",
+    "A16 remains partial across the board setting inventory."
+  ]
+}

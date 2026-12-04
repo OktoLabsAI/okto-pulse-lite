@@ -1,0 +1,2 @@
+* text eol=lf
+/capture-restart.py whitespace=-blank-at-eof

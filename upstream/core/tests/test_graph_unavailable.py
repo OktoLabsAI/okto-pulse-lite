@@ -1,0 +1,377 @@
+"""F4 (spec deb61383) — uniform structured ``graph_unavailable`` across KG read tools.
+
+Integration + unit tests for the shared open-or-classify helper
+(``core/kg/graph_availability.py``) and the vector + Cypher read-path wiring.
+
+TR6 test infra: seed a real board via ``bootstrap_board_graph`` and simulate
+unavailability by making the composed graph providers raise the adapter-level
+``GraphUnavailable`` — the same typed refusal a real edition adapter reports
+when a board graph exists but cannot be opened (we never corrupt on-disk
+files). The MCP tools are driven through a tiny FastMCP double; ACL is
+satisfied by stubbing ``_get_user_boards``.
+
+Scenario -> test-card map:
+  ts_69283d46, ts_b4d2368a  -> card 7d883f70 (AC1/AC2: vector + Cypher open-failure)
+  ts_cd67cf2b, ts_ddffb935  -> card 5e4f1286 (AC3/AC5: uniform code+graph_state, hard-reject)
+  ts_92d7c9e5, ts_753b6aba  -> card 4539b882 (AC4/AC6: empty-vs-failure distinction)
+  ts_e9f925d9, ts_f500022f  -> card 43247872 (AC7/AC8: registered code + guard untouched)
+  ts_d4c8031f               -> card ef476e88 (AC9: full Cypher read family)
+"""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import inspect
+import json
+import uuid
+
+import pytest
+
+import core.mcp.kg_query_tools as kqt
+from core.kg import graph_availability as ga
+from core.kg.backpressure import _RISK_STATE_HARD_REJECT
+from core.kg.cache import clear_cache
+from core.kg.kg_service import (
+    KGToolError,
+    _get_graph_store,
+    reset_kg_service_for_tests,
+)
+from kg_schema_testing import (
+    board_graph_path,
+    bootstrap_board_graph,
+    close_all_connections,
+    reset_bootstrap_cache_for_tests,
+)
+from core.kg.interfaces import get_kg_registry
+from kg_registry_testing import configure_real_graph_test_kg_registry
+
+from core.kg.interfaces.graph_errors import GraphUnavailable
+
+
+# --------------------------------------------------------------------------- #
+# Scaffolding
+# --------------------------------------------------------------------------- #
+
+
+class _MCPRegistryDouble:
+    """Minimal FastMCP double that captures ``@mcp.tool()`` closures by name."""
+
+    def __init__(self) -> None:
+        self.tools: dict = {}
+
+    def tool(self):
+        def _decorator(fn):
+            self.tools[fn.__name__] = fn
+            return fn
+
+        return _decorator
+
+
+def _fresh_board_id() -> str:
+    return f"graph-unavail-{uuid.uuid4().hex[:12]}"
+
+
+def _purge(board_id: str) -> None:
+    close_all_connections()
+    reset_bootstrap_cache_for_tests()
+    reset_kg_service_for_tests()
+    clear_cache()
+
+
+def _register_query_tools(monkeypatch, board_id: str) -> dict:
+    """Register the query tools on a double, granting the test agent access to
+    ``board_id`` only (stub ``_get_user_boards`` so ``check_board_access`` passes
+    without touching the SQLite AgentService)."""
+
+    class _Agent:
+        id = "agent-graph-unavail"
+
+    async def _stub_user_boards(get_agent=None, get_uow=None):
+        return _Agent(), [board_id]
+
+    async def _board_agent(_board_id: str):
+        return _Agent()
+
+    async def _global_agent():
+        return _Agent()
+
+    monkeypatch.setattr(kqt, "_get_user_boards", _stub_user_boards)
+    mcp = _MCPRegistryDouble()
+    kqt.register_kg_query_tools(
+        mcp,
+        get_agent=lambda: None,
+        get_uow=lambda: None,
+        get_board_agent=_board_agent,
+        get_global_agent=_global_agent,
+    )
+    return mcp.tools
+
+
+def _invoke(tool, **kwargs) -> dict:
+    return json.loads(asyncio.run(tool(**kwargs)))
+
+
+@pytest.fixture
+def open_failure_board(monkeypatch):
+    """A real board whose composed graph providers report ``GraphUnavailable``.
+
+    TR6: the on-disk graph is never corrupted; the adapter-level refusal is
+    injected at the port boundary, which is exactly what Core classifies.
+    """
+    configure_real_graph_test_kg_registry()
+    bid = _fresh_board_id()
+    bootstrap_board_graph(bid)
+
+    def _unavailable(*_args, **_kwargs):
+        raise GraphUnavailable(
+            "board graph exists but could not be opened",
+            details={"board_id": bid, "operation": "open"},
+        )
+
+    registry = get_kg_registry()
+    monkeypatch.setattr(registry.cypher_executor, "execute_read_only", _unavailable)
+    # A board graph that cannot be opened refuses EVERY read, not one method,
+    # so every public reader on the composed store reports the same refusal.
+    store = registry.graph_store
+    for name in dir(type(store)):
+        if name.startswith("_"):
+            continue
+        if callable(getattr(store, name, None)):
+            monkeypatch.setattr(store, name, _unavailable, raising=False)
+    reset_kg_service_for_tests()
+    clear_cache()
+    yield bid
+    _purge(bid)
+
+
+@pytest.fixture
+def healthy_empty_board():
+    """A real, seeded board that opens successfully but has no Decision/Learning
+    rows — the genuinely-empty contract (FR8)."""
+    configure_real_graph_test_kg_registry()
+    bid = _fresh_board_id()
+    _purge(bid)
+    bootstrap_board_graph(bid)
+    yield bid
+    _purge(bid)
+
+
+# --------------------------------------------------------------------------- #
+# AC7 / AC8 — card 43247872 (registered code, single predicate, guard untouched)
+# --------------------------------------------------------------------------- #
+
+
+def test_ts_e9f925d9_code_registered_and_single_shared_predicate():
+    # graph_unavailable round-trips through the MCP error envelope, code preserved
+    err = KGToolError(
+        code="graph_unavailable",
+        message="m",
+        details={"graph_state": "recovery_needed"},
+    )
+    assert json.loads(kqt._err(err.code, err.message))["error"]["code"] == "graph_unavailable"
+
+    # the read-tool handlers forward graph_state into the error object (FR7)
+    forwarded = json.loads(kqt._err_from(err))
+    assert forwarded["error"]["code"] == "graph_unavailable"
+    assert forwarded["error"]["graph_state"] == "recovery_needed"
+
+    # TR2: the helper REUSES backpressure._RISK_STATE_HARD_REJECT — the SAME
+    # object, not a parallel literal set (strongest form: identity check).
+    assert ga._RISK_STATE_HARD_REJECT is _RISK_STATE_HARD_REJECT
+    src = inspect.getsource(ga)
+    assert (
+        "from core.kg.backpressure import _RISK_STATE_HARD_REJECT" in src
+    ), "the helper must import the predicate, not redefine it"
+
+    # derive_graph_state always yields a hard-reject member, defaulting to the
+    # conservative recovery_needed for any non-member candidate (FR3)
+    assert ga.derive_graph_state() in _RISK_STATE_HARD_REJECT
+    assert ga.derive_graph_state("quarantined") == "quarantined"
+    assert ga.derive_graph_state("at_risk") == "recovery_needed"
+
+
+def test_ts_f500022f_classification_preserves_storage(open_failure_board, monkeypatch):
+    bid = open_failure_board
+    path = board_graph_path(bid)
+    before = sorted(p.name for p in path.rglob("*"))
+
+    tools = _register_query_tools(monkeypatch, bid)
+    payload = _invoke(tools["okto_pulse_kg_get_learning_from_bugs"], board_id=bid, area="anything")
+    assert payload["error"]["code"] == "graph_unavailable"
+
+    # classification must NOT auto-bootstrap / purge / repair the on-disk graph
+    assert sorted(p.name for p in path.rglob("*")) == before
+
+
+# --------------------------------------------------------------------------- #
+# AC1 / AC2 — card 7d883f70 (vector + Cypher single-tool open-failure)
+# --------------------------------------------------------------------------- #
+
+
+def test_ts_69283d46_vector_open_failure_is_graph_unavailable(open_failure_board, monkeypatch):
+    bid = open_failure_board
+    tools = _register_query_tools(monkeypatch, bid)
+    payload = _invoke(tools["okto_pulse_kg_find_similar_decisions"], board_id=bid, topic="anything")
+    assert payload["error"]["code"] == "graph_unavailable"
+    # NOT the former silent false-empty success envelope
+    assert "decisions" not in payload
+
+
+def test_ts_b4d2368a_cypher_open_failure_is_graph_unavailable(open_failure_board, monkeypatch):
+    bid = open_failure_board
+    tools = _register_query_tools(monkeypatch, bid)
+    payload = _invoke(tools["okto_pulse_kg_get_learning_from_bugs"], board_id=bid, area="anything")
+    assert payload["error"]["code"] == "graph_unavailable"
+    # NOT the former generic graph_error
+    assert payload["error"]["code"] != "graph_error"
+
+
+# --------------------------------------------------------------------------- #
+# AC3 / AC5 — card 5e4f1286 (uniform code + graph_state, hard-reject membership)
+# --------------------------------------------------------------------------- #
+
+
+def test_ts_cd67cf2b_uniform_code_and_graph_state_across_paths(open_failure_board, monkeypatch):
+    bid = open_failure_board
+    tools = _register_query_tools(monkeypatch, bid)
+    vec = _invoke(tools["okto_pulse_kg_find_similar_decisions"], board_id=bid, topic="anything")
+    cyp = _invoke(tools["okto_pulse_kg_get_learning_from_bugs"], board_id=bid, area="anything")
+    # The load-bearing F4 regression: the two formerly-divergent paths now agree.
+    assert vec["error"]["code"] == cyp["error"]["code"] == "graph_unavailable"
+    assert vec["error"]["graph_state"] == cyp["error"]["graph_state"]
+
+
+def test_ts_ddffb935_graph_state_in_hard_reject_set(open_failure_board, monkeypatch):
+    bid = open_failure_board
+    tools = _register_query_tools(monkeypatch, bid)
+    payload = _invoke(tools["okto_pulse_kg_get_learning_from_bugs"], board_id=bid, area="anything")
+    assert payload["error"]["code"] == "graph_unavailable"
+    assert "graph_state" in payload["error"]
+    assert payload["error"]["graph_state"] in _RISK_STATE_HARD_REJECT
+
+
+# --------------------------------------------------------------------------- #
+# AC4 / AC6 — card 4539b882 (empty-vs-failure distinction — load-bearing)
+# --------------------------------------------------------------------------- #
+
+
+def test_ts_92d7c9e5_healthy_empty_stays_empty(healthy_empty_board, monkeypatch):
+    bid = healthy_empty_board
+    tools = _register_query_tools(monkeypatch, bid)
+    vec = _invoke(tools["okto_pulse_kg_find_similar_decisions"], board_id=bid, topic="no-match")
+    cyp = _invoke(tools["okto_pulse_kg_get_learning_from_bugs"], board_id=bid, area="no-match")
+    # Open succeeds, zero rows -> the existing empty contract, NOT an error (FR8)
+    assert "error" not in vec
+    assert vec["decisions"] == [] and vec["count"] == 0
+    assert "error" not in cyp
+    assert cyp["learnings"] == [] and cyp["count"] == 0
+
+
+def test_ts_753b6aba_non_open_failure_stays_narrow(healthy_empty_board, monkeypatch):
+    bid = healthy_empty_board
+
+    # CYPHER: a non-open query error (NOT the bootstrap-probe RuntimeError) must
+    # stay graph_error, never graph_unavailable (TR3 narrowness).
+    store = _get_graph_store()
+
+    def _raise_query_error(*_a, **_k):
+        raise ValueError("simulated malformed cypher query")
+
+    monkeypatch.setattr(store, "get_learnings_for_area", _raise_query_error)
+
+    # VECTOR: a non-open failure inside the swallow site must stay [] — a bare
+    # RuntimeError WITHOUT the fail-closed guard markers.
+    def _raise_non_marker(_board_id):
+        raise RuntimeError("transient lock contention on board graph")
+
+    monkeypatch.setattr(
+        get_kg_registry().cypher_executor,
+        "execute_read_only",
+        _raise_non_marker,
+    )
+
+    tools = _register_query_tools(monkeypatch, bid)
+    cyp = _invoke(tools["okto_pulse_kg_get_learning_from_bugs"], board_id=bid, area="anything")
+    assert cyp["error"]["code"] == "graph_error"
+    assert cyp["error"]["code"] != "graph_unavailable"
+
+    vec = _invoke(tools["okto_pulse_kg_find_similar_decisions"], board_id=bid, topic="anything")
+    assert "error" not in vec
+    assert vec["decisions"] == [] and vec["count"] == 0
+
+
+# --------------------------------------------------------------------------- #
+# AC9 — card ef476e88 (full Cypher read family)
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize(
+    "tool_name,extra_kwargs",
+    [
+        ("okto_pulse_kg_list_alternatives", {"decision_id": "dec-x"}),
+        ("okto_pulse_kg_find_contradictions", {}),
+        ("okto_pulse_kg_get_decision_history", {"topic": "anything"}),
+    ],
+)
+def test_ts_d4c8031f_full_cypher_family_graph_unavailable(
+    open_failure_board, monkeypatch, tool_name, extra_kwargs
+):
+    bid = open_failure_board
+    tools = _register_query_tools(monkeypatch, bid)
+    payload = _invoke(tools[tool_name], board_id=bid, **extra_kwargs)
+    assert payload["error"]["code"] == "graph_unavailable"
+    assert payload["error"]["graph_state"] in _RISK_STATE_HARD_REJECT
+
+
+# --------------------------------------------------------------------------- #
+# Extra coverage (TR3 narrowness at the predicate level + OR or_0a8b78be metric)
+# --------------------------------------------------------------------------- #
+
+
+def test_is_graph_unavailable_error_is_narrow():
+    """The classifier recognizes exactly the adapter's typed unavailability and
+    nothing else (TR3) — no message sniffing, no sibling graph error."""
+    from core.kg.interfaces.graph_errors import (
+        GraphError,
+        GraphInvalidQuery,
+    )
+
+    assert ga.is_graph_unavailable_error(GraphUnavailable("cannot open board graph"))
+
+    # a benign query error is NOT graph unavailability
+    assert not ga.is_graph_unavailable_error(
+        GraphInvalidQuery("Binder exception: table does not exist")
+    )
+    # the generic adapter error is NOT classified
+    assert not ga.is_graph_unavailable_error(GraphError("failed to open the graph"))
+    # look-alike message text on a plain RuntimeError is NOT classified
+    assert not ga.is_graph_unavailable_error(
+        RuntimeError("graph_unavailable: refusing to auto-bootstrap or purge it")
+    )
+
+
+def test_graph_unavailable_metric_emitted(open_failure_board, monkeypatch):
+    """OR or_0a8b78be: every graph_unavailable surfacing is counted via
+    emit_tool_metrics(error_code="graph_unavailable") on BOTH read paths."""
+    import core.kg.cache as cache_module
+
+    calls: list = []
+    real_emit = cache_module.emit_tool_metrics
+
+    def _spy(**kwargs):
+        calls.append(kwargs)
+        return real_emit(**kwargs)
+
+    monkeypatch.setattr(cache_module, "emit_tool_metrics", _spy)
+
+    bid = open_failure_board
+    tools = _register_query_tools(monkeypatch, bid)
+    _invoke(tools["okto_pulse_kg_get_learning_from_bugs"], board_id=bid, area="anything")
+    _invoke(tools["okto_pulse_kg_find_similar_decisions"], board_id=bid, topic="anything")
+
+    gu_tools = {
+        c["tool_name"] for c in calls if c.get("error_code") == "graph_unavailable"
+    }
+    assert "get_learning_from_bugs" in gu_tools  # Cypher path (_cached_call) metric
+    assert "find_similar_decisions" in gu_tools  # vector path metric

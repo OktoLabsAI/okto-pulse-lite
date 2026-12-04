@@ -1,0 +1,36 @@
+{
+  "explicit_init_before_serve": false,
+  "after_delete": {
+    "status": 204,
+    "board_rows": 0,
+    "pending_jobs": 0,
+    "survivor_rows": 1,
+    "global_binding_exists": true
+  },
+  "deletions": {
+    "board.delete": {
+      "method": "DELETE",
+      "route": "/api/v1/boards/{board_id}",
+      "status": 204,
+      "body": null
+    },
+    "board.delete.missing": {
+      "method": "DELETE",
+      "route": "/api/v1/boards/{board_id}",
+      "status": 404,
+      "body": {
+        "detail": "Board not found"
+      }
+    },
+    "board.delete.restart": {
+      "method": "DELETE",
+      "route": "/api/v1/boards/{board_id}",
+      "status": 404,
+      "body": {
+        "detail": "Board not found"
+      }
+    }
+  },
+  "surviving_board_after_restart": true,
+  "global_binding_unchanged_after_restart": true
+}

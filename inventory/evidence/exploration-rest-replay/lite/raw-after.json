@@ -1,0 +1,1259 @@
+{
+  "lineage.read.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 200,
+    "body": {
+      "view": "lineage",
+      "subject_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+      "authority": "informational",
+      "data_source": "relational",
+      "scope": {
+        "max_depth": 3,
+        "path_selection": "one_shortest_path_per_target",
+        "interpretation": "workflow_origins_dependencies_and_amendments_not_execution_or_delivery"
+      },
+      "projection_freshness": {
+        "state": "unknown",
+        "graph_generation": null,
+        "source_checkpoint": "efb9590882f4fc8eab30c26968d5ac18db8bbbfa2ca33c5c4770d36a66993f31",
+        "projection_checkpoint": null,
+        "checked_at": "2026-11-30T05:43:25.152143+00:00"
+      },
+      "completeness": {
+        "complete_for_scope": true,
+        "truncated": false,
+        "limitations": [
+          "workflow_source_lineage_only",
+          "graph_projection_not_read"
+        ]
+      },
+      "counts": {
+        "source_nodes": 3,
+        "source_relations": 3,
+        "reached_targets": 2
+      },
+      "frontier_refs": [],
+      "items": [
+        {
+          "subject_ref": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "entity_type": "spec",
+          "title": "Cedar source",
+          "status": "draft",
+          "depth": 1,
+          "path": [
+            {
+              "source_ref": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+              "target_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+              "relation": "precedes",
+              "provenance_ref": "dependency:05b9084b-bdab-4b74-95b0-8687a134afc3",
+              "direction": "incoming"
+            }
+          ]
+        },
+        {
+          "subject_ref": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "entity_type": "spec",
+          "title": "Cedar intermediate",
+          "status": "draft",
+          "depth": 1,
+          "path": [
+            {
+              "source_ref": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+              "target_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+              "relation": "precedes",
+              "provenance_ref": "dependency:e6107f79-3732-4d5a-baa9-13852acd2123",
+              "direction": "incoming"
+            }
+          ]
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "lineage.first.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 200,
+    "body": {
+      "view": "lineage",
+      "subject_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+      "authority": "informational",
+      "data_source": "relational",
+      "scope": {
+        "max_depth": 3,
+        "path_selection": "one_shortest_path_per_target",
+        "interpretation": "workflow_origins_dependencies_and_amendments_not_execution_or_delivery"
+      },
+      "projection_freshness": {
+        "state": "unknown",
+        "graph_generation": null,
+        "source_checkpoint": "efb9590882f4fc8eab30c26968d5ac18db8bbbfa2ca33c5c4770d36a66993f31",
+        "projection_checkpoint": null,
+        "checked_at": "2026-11-30T05:43:25.227408+00:00"
+      },
+      "completeness": {
+        "complete_for_scope": true,
+        "truncated": false,
+        "limitations": [
+          "workflow_source_lineage_only",
+          "graph_projection_not_read"
+        ]
+      },
+      "counts": {
+        "source_nodes": 3,
+        "source_relations": 3,
+        "reached_targets": 2
+      },
+      "frontier_refs": [],
+      "items": [
+        {
+          "subject_ref": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "entity_type": "spec",
+          "title": "Cedar source",
+          "status": "draft",
+          "depth": 1,
+          "path": [
+            {
+              "source_ref": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+              "target_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+              "relation": "precedes",
+              "provenance_ref": "dependency:05b9084b-bdab-4b74-95b0-8687a134afc3",
+              "direction": "incoming"
+            }
+          ]
+        }
+      ],
+      "next_cursor": "lineage-v1:a99f9b5b29ed4d9af206f08932d1c0f068be5c8329b9149b845f0b952ba78724:1"
+    }
+  },
+  "lineage.next.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 200,
+    "body": {
+      "view": "lineage",
+      "subject_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+      "authority": "informational",
+      "data_source": "relational",
+      "scope": {
+        "max_depth": 3,
+        "path_selection": "one_shortest_path_per_target",
+        "interpretation": "workflow_origins_dependencies_and_amendments_not_execution_or_delivery"
+      },
+      "projection_freshness": {
+        "state": "unknown",
+        "graph_generation": null,
+        "source_checkpoint": "efb9590882f4fc8eab30c26968d5ac18db8bbbfa2ca33c5c4770d36a66993f31",
+        "projection_checkpoint": null,
+        "checked_at": "2026-11-30T05:43:25.288075+00:00"
+      },
+      "completeness": {
+        "complete_for_scope": true,
+        "truncated": false,
+        "limitations": [
+          "workflow_source_lineage_only",
+          "graph_projection_not_read"
+        ]
+      },
+      "counts": {
+        "source_nodes": 3,
+        "source_relations": 3,
+        "reached_targets": 2
+      },
+      "frontier_refs": [],
+      "items": [
+        {
+          "subject_ref": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "entity_type": "spec",
+          "title": "Cedar intermediate",
+          "status": "draft",
+          "depth": 1,
+          "path": [
+            {
+              "source_ref": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+              "target_ref": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+              "relation": "precedes",
+              "provenance_ref": "dependency:e6107f79-3732-4d5a-baa9-13852acd2123",
+              "direction": "incoming"
+            }
+          ]
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "lineage.invalid_cursor.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 400,
+    "body": {
+      "detail": {
+        "code": "lineage_cursor_invalid",
+        "message": "Invalid lineage cursor"
+      }
+    }
+  },
+  "lineage.foreign.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage",
+    "status": 404,
+    "body": {
+      "detail": {
+        "code": "lineage_subject_not_found",
+        "message": "Lineage query unavailable"
+      }
+    }
+  },
+  "lineage.graph.lineage.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage-graph",
+    "status": 200,
+    "body": {
+      "view": "lineage",
+      "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+      "selected": {
+        "entity_type": "spec",
+        "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+      },
+      "root_entity": {
+        "type": "spec",
+        "id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+        "title": "Cedar destination",
+        "status": "draft"
+      },
+      "resolution_path": [
+        {
+          "type": "spec",
+          "id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "entity_type": "spec",
+          "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "title": "Cedar destination",
+          "label": "Cedar destination",
+          "status": "draft",
+          "stage": 2,
+          "summary": {
+            "total": 0,
+            "normal": 0,
+            "test": 0,
+            "bug": 0,
+            "done": 0
+          },
+          "resource_counts": {
+            "unique_effective_count": 0,
+            "unique_root_version_count": 0,
+            "raw_attachment_count": 0,
+            "workspace_item_count": 0
+          }
+        }
+      ],
+      "edges": [],
+      "summary": {
+        "stories": 0,
+        "ideations": 0,
+        "refinements": 0,
+        "specs": 1,
+        "orphan_specs": 1,
+        "cards": 0,
+        "specs_blocked_by_dependencies": 1,
+        "spec_dependency_blockers": 2,
+        "nodes": 1,
+        "edges": 0,
+        "artifacts": 0
+      },
+      "warnings": [
+        "Selected entity is rooted at a standalone spec because no ideation lineage exists."
+      ],
+      "resource_counts": {
+        "unique_effective_count": 0,
+        "unique_root_version_count": 0,
+        "raw_attachment_count": 0,
+        "workspace_item_count": 0
+      }
+    }
+  },
+  "lineage.graph.dependencies.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage-graph",
+    "status": 200,
+    "body": {
+      "view": "dependency",
+      "dependency_scope": "lineage",
+      "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+      "selected": {
+        "entity_type": "spec",
+        "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+      },
+      "root_entity": {
+        "type": "spec",
+        "id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+        "title": "Cedar destination",
+        "status": "draft"
+      },
+      "resolution_path": [
+        {
+          "type": "spec",
+          "id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+        }
+      ],
+      "lineage_node_ids": [
+        "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7"
+      ],
+      "lineage_entities": [
+        {
+          "entity_type": "spec",
+          "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "entity_type": "spec",
+          "entity_id": "010410b4-4ecf-467c-bc64-7f80711256b5",
+          "title": "Cedar source",
+          "label": "Cedar source",
+          "status": "draft",
+          "stage": 0,
+          "summary": {
+            "archived": false,
+            "edition": 1,
+            "version": 1
+          }
+        },
+        {
+          "id": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "entity_type": "spec",
+          "entity_id": "103d14d5-05d7-4ff5-b376-062160efba84",
+          "title": "Cedar intermediate",
+          "label": "Cedar intermediate",
+          "status": "draft",
+          "stage": 1,
+          "summary": {
+            "archived": false,
+            "edition": 1,
+            "version": 2
+          }
+        },
+        {
+          "id": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "entity_type": "spec",
+          "entity_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "title": "Cedar destination",
+          "label": "Cedar destination",
+          "status": "draft",
+          "stage": 2,
+          "summary": {
+            "archived": false,
+            "edition": 1,
+            "version": 3
+          },
+          "resource_counts": {
+            "unique_effective_count": 0,
+            "unique_root_version_count": 0,
+            "raw_attachment_count": 0,
+            "workspace_item_count": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "spec-dependency:ddeab462-11ad-4f80-9699-63d712e734c6",
+          "source": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "target": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "relationship": "precedes",
+          "dependency_id": "ddeab462-11ad-4f80-9699-63d712e734c6"
+        },
+        {
+          "id": "spec-dependency:05b9084b-bdab-4b74-95b0-8687a134afc3",
+          "source": "spec:010410b4-4ecf-467c-bc64-7f80711256b5",
+          "target": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "relationship": "precedes",
+          "dependency_id": "05b9084b-bdab-4b74-95b0-8687a134afc3"
+        },
+        {
+          "id": "spec-dependency:e6107f79-3732-4d5a-baa9-13852acd2123",
+          "source": "spec:103d14d5-05d7-4ff5-b376-062160efba84",
+          "target": "spec:5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "relationship": "precedes",
+          "dependency_id": "e6107f79-3732-4d5a-baa9-13852acd2123"
+        }
+      ],
+      "summary": {
+        "specs": 3,
+        "cards": 0,
+        "nodes": 3,
+        "edges": 3,
+        "lineage_nodes": 1,
+        "artifacts": 0
+      },
+      "warnings": [
+        "Selected entity is rooted at a standalone spec because no ideation lineage exists."
+      ],
+      "resource_counts": {
+        "unique_effective_count": 0,
+        "unique_root_version_count": 0,
+        "raw_attachment_count": 0,
+        "workspace_item_count": 0
+      }
+    }
+  },
+  "lineage.graph.foreign.restart": {
+    "method": "GET",
+    "route": "/api/v1/boards/{board_id}/lineage-graph",
+    "status": 404,
+    "body": {
+      "detail": {
+        "code": "entity_not_found",
+        "message": "Selected spec was not found"
+      }
+    }
+  },
+  "discovery.intents.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/intents",
+    "status": 200,
+    "body": [
+      {
+        "id": "f3c9ebf8-36ce-4fad-98b8-1571069a1135",
+        "name": "recent_activity",
+        "label": "What changed recently on this board?",
+        "description": "Rolls up the activity log for the current board — recent cards, status moves, consolidations, evaluations.",
+        "category": "activity_recency",
+        "tool_binding": "okto_pulse_get_activity_log",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "62dff597-30f5-4c5c-a713-d26ffcef7f41",
+        "name": "my_mentions",
+        "label": "Where was I mentioned?",
+        "description": "Lists the comments and QA items where the current user was @mentioned, so replies don't get lost.",
+        "category": "activity_recency",
+        "tool_binding": "okto_pulse_list_my_mentions",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "754d2ce1-3bc3-4b0f-8c16-24ac809a1c3d",
+        "name": "coverage_for_fr",
+        "label": "What covers this FR?",
+        "description": "Lists cards, scenarios and rules that cover a given functional requirement on the current board.",
+        "category": "coverage_tracing",
+        "tool_binding": "okto_pulse_list_test_scenarios",
+        "params_schema": {
+          "fr_id": {
+            "type": "spec_child_selector",
+            "required": true,
+            "label": "Functional requirement",
+            "child_types": [
+              "functional_requirement"
+            ]
+          }
+        },
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "e59d14fe-17f0-4aff-bb18-0cb8401e85aa",
+        "name": "uncovered_requirements",
+        "label": "Which requirements are uncovered?",
+        "description": "Surfaces FRs / NFRs / TRs that still have no linked card or test scenario — the coverage gap list.",
+        "category": "coverage_tracing",
+        "tool_binding": "okto_pulse_list_uncovered_requirements",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "4237d5dd-13cf-4d59-82a2-8b81de7782be",
+        "name": "scenarios_without_tasks",
+        "label": "Which test scenarios have no task?",
+        "description": "Lists TestScenario nodes that are not linked to any implementation card — coverage gaps on the current board.",
+        "category": "coverage_tracing",
+        "tool_binding": "okto_pulse_list_test_scenarios",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "dc7568cc-f641-46e6-9e04-0285d9b5b855",
+        "name": "decisions_by_topic",
+        "label": "Find decisions about a topic",
+        "description": "Semantic search across decisions on this board for a given topic or phrase — useful when onboarding or revisiting a corner of the product.",
+        "category": "decisions_history",
+        "tool_binding": "okto_pulse_kg_find_similar_decisions",
+        "params_schema": {
+          "topic": {
+            "type": "text",
+            "required": true,
+            "label": "Topic / phrase"
+          }
+        },
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "c48ab1c9-f75b-4ae3-a883-d53c41716807",
+        "name": "key_decisions",
+        "label": "Key Decisions",
+        "description": "The most relevant decisions on this board, ranked by a blend of relevance score and graph connectivity (number of connections) — highest first.",
+        "category": "decisions_history",
+        "tool_binding": "okto_pulse_kg_list_key_decisions",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "45f45f6a-239b-4ad5-9b96-040294999556",
+        "name": "contradictions_in_kg",
+        "label": "Where does the knowledge graph contradict itself?",
+        "description": "Runs the contradiction detector over the current board's KG so mismatched rules, decisions and requirements can be reconciled before they bite.",
+        "category": "decisions_history",
+        "tool_binding": "okto_pulse_kg_find_contradictions",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "77e13ad7-f579-4b7f-9f02-5eda0953c159",
+        "name": "decisions_superseded",
+        "label": "Which decisions were superseded?",
+        "description": "Shows the supersedence chain for decisions on this board — useful for auditing why a choice was replaced.",
+        "category": "decisions_history",
+        "tool_binding": "okto_pulse_list_supersedence_chains",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "783fdc2e-234e-48cb-babe-65083f81844c",
+        "name": "blocked_cards",
+        "label": "What is blocking cards on this board?",
+        "description": "Lists non-archived cards with unresolved dependencies, explicit pauses, required rework, or stale execution on this board.",
+        "category": "dependencies_blockers",
+        "tool_binding": "okto_pulse_list_blockers",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "7b3e34cd-7715-4e43-94a0-a86f5c7cd65c",
+        "name": "dependencies_of_card",
+        "label": "Who depends on this card?",
+        "description": "Reverse-lookup for a given card: which other cards or specs are waiting on it to land before they can move forward.",
+        "category": "dependencies_blockers",
+        "tool_binding": "okto_pulse_get_card_dependencies",
+        "params_schema": {
+          "card_id": {
+            "type": "entity_selector",
+            "entity_type": "card",
+            "required": true,
+            "label": "Card"
+          }
+        },
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "8e18626d-a234-45b6-83ca-65ef2be64b58",
+        "name": "similar_nodes_to_text",
+        "label": "Find similar nodes for a phrase",
+        "description": "Returns the most semantically similar nodes on the board for an arbitrary phrase — handy for duplicate detection and cross-referencing.",
+        "category": "similarity_reuse",
+        "tool_binding": "okto_pulse_kg_query_natural",
+        "params_schema": {
+          "query": {
+            "type": "text",
+            "required": true,
+            "label": "Phrase"
+          }
+        },
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "b5f9a05e-f1d8-4845-87d4-08af5ef067cd",
+        "name": "learnings_by_relevance",
+        "label": "Learnings by relevance",
+        "description": "Lists every Learning node on this board ordered by relevance score, highest first — the institutional memory ranked by how alive each lesson still is.",
+        "category": "similarity_reuse",
+        "tool_binding": "okto_pulse_kg_list_learnings_by_relevance",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      },
+      {
+        "id": "98f0c0bb-b9a8-4fbe-a507-03073ebe82ed",
+        "name": "learning_from_bugs",
+        "label": "Learnings extracted from bugs",
+        "description": "Surfaces the Learning nodes the KG has distilled from closed Bug artifacts — the institutional memory of what broke and why.",
+        "category": "similarity_reuse",
+        "tool_binding": "okto_pulse_kg_get_learning_from_bugs",
+        "params_schema": null,
+        "renderer": "table",
+        "min_permission": "kg.query.global",
+        "active": true,
+        "is_seed": true,
+        "created_at": "2026-11-30T05:40:37",
+        "updated_at": "2026-11-30T05:40:37"
+      }
+    ]
+  },
+  "discovery.saved.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/saved-searches",
+    "status": 200,
+    "body": [
+      {
+        "id": "69d6b53d-9a37-5bf5-8c7b-55882fe70574",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "name": "Pinned fixture lookup",
+        "query": "cedar",
+        "intent_id": null,
+        "filters_json": {
+          "status": "active"
+        },
+        "created_by": "local-user",
+        "created_at": "2026-10-02T00:00:00"
+      }
+    ]
+  },
+  "discovery.history.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/search-history",
+    "status": 200,
+    "body": [
+      {
+        "id": "5992dac6-84fd-5153-8861-623208b51a8c",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 51",
+        "intent_id": null,
+        "result_count": 51,
+        "searched_at": "2026-10-01T00:51:00"
+      },
+      {
+        "id": "b47c3b50-c635-54da-abf6-012656a43117",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 50",
+        "intent_id": null,
+        "result_count": 50,
+        "searched_at": "2026-10-01T00:50:00"
+      },
+      {
+        "id": "39c47a64-ab7b-5fbd-b760-3dc566f53fbc",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 49",
+        "intent_id": null,
+        "result_count": 49,
+        "searched_at": "2026-10-01T00:49:00"
+      },
+      {
+        "id": "c56eedb8-2a93-5de7-9588-2465af9f409a",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 48",
+        "intent_id": null,
+        "result_count": 48,
+        "searched_at": "2026-10-01T00:48:00"
+      },
+      {
+        "id": "b9410230-7fec-540e-88b5-fca0517c477c",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 47",
+        "intent_id": null,
+        "result_count": 47,
+        "searched_at": "2026-10-01T00:47:00"
+      },
+      {
+        "id": "dd59d3ea-e408-5b0d-b7e7-480687c563d4",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 46",
+        "intent_id": null,
+        "result_count": 46,
+        "searched_at": "2026-10-01T00:46:00"
+      },
+      {
+        "id": "011872ae-93be-567c-9679-63b98aa1d4b4",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 45",
+        "intent_id": null,
+        "result_count": 45,
+        "searched_at": "2026-10-01T00:45:00"
+      },
+      {
+        "id": "d1b9c998-a6bc-5c15-8c5d-f93a506e9921",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 44",
+        "intent_id": null,
+        "result_count": 44,
+        "searched_at": "2026-10-01T00:44:00"
+      },
+      {
+        "id": "c31e00b9-ae97-515f-836b-53c1de67252b",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 43",
+        "intent_id": null,
+        "result_count": 43,
+        "searched_at": "2026-10-01T00:43:00"
+      },
+      {
+        "id": "e7071bd9-6d3b-5bd2-ae9c-87abad5e3cbd",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 42",
+        "intent_id": null,
+        "result_count": 42,
+        "searched_at": "2026-10-01T00:42:00"
+      },
+      {
+        "id": "9fd45fe6-9283-554f-ab93-451b43fff5cf",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 41",
+        "intent_id": null,
+        "result_count": 41,
+        "searched_at": "2026-10-01T00:41:00"
+      },
+      {
+        "id": "33536fe9-d409-502b-867c-3b7b3aceb0b7",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 40",
+        "intent_id": null,
+        "result_count": 40,
+        "searched_at": "2026-10-01T00:40:00"
+      },
+      {
+        "id": "25c5b4dc-99c3-5c3b-a97e-4eb8ec7c16f5",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 39",
+        "intent_id": null,
+        "result_count": 39,
+        "searched_at": "2026-10-01T00:39:00"
+      },
+      {
+        "id": "87d821e1-1b7f-5396-aefc-bea063100649",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 38",
+        "intent_id": null,
+        "result_count": 38,
+        "searched_at": "2026-10-01T00:38:00"
+      },
+      {
+        "id": "6985bf1c-6ffa-5a73-9fd0-a5631e2188fb",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 37",
+        "intent_id": null,
+        "result_count": 37,
+        "searched_at": "2026-10-01T00:37:00"
+      },
+      {
+        "id": "5a5325b9-4545-5f5f-b0e2-b59bbee6f81f",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 36",
+        "intent_id": null,
+        "result_count": 36,
+        "searched_at": "2026-10-01T00:36:00"
+      },
+      {
+        "id": "ff6cf332-ed47-539b-97a1-4039ea9dc55a",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 35",
+        "intent_id": null,
+        "result_count": 35,
+        "searched_at": "2026-10-01T00:35:00"
+      },
+      {
+        "id": "0a9ad733-9880-5e55-97ca-b7b7d8c4a8f6",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 34",
+        "intent_id": null,
+        "result_count": 34,
+        "searched_at": "2026-10-01T00:34:00"
+      },
+      {
+        "id": "7cb1ed80-f099-587f-9d69-a1aea32ee7fc",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 33",
+        "intent_id": null,
+        "result_count": 33,
+        "searched_at": "2026-10-01T00:33:00"
+      },
+      {
+        "id": "97f7dfbc-a55b-5e5a-8ab2-9753418ca611",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 32",
+        "intent_id": null,
+        "result_count": 32,
+        "searched_at": "2026-10-01T00:32:00"
+      },
+      {
+        "id": "6a08988f-d219-56be-bca0-a92b4356e72d",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 31",
+        "intent_id": null,
+        "result_count": 31,
+        "searched_at": "2026-10-01T00:31:00"
+      },
+      {
+        "id": "109bcc2c-f9fd-536e-9187-82a3eb1cee2b",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 30",
+        "intent_id": null,
+        "result_count": 30,
+        "searched_at": "2026-10-01T00:30:00"
+      },
+      {
+        "id": "c5978142-7f1b-58bb-a5ab-5b26ce4ca94b",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 29",
+        "intent_id": null,
+        "result_count": 29,
+        "searched_at": "2026-10-01T00:29:00"
+      },
+      {
+        "id": "97244ed5-2336-5b68-af11-2dbbece55847",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 28",
+        "intent_id": null,
+        "result_count": 28,
+        "searched_at": "2026-10-01T00:28:00"
+      },
+      {
+        "id": "302d8e06-946f-559f-a634-290d1266b4e4",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 27",
+        "intent_id": null,
+        "result_count": 27,
+        "searched_at": "2026-10-01T00:27:00"
+      },
+      {
+        "id": "68547745-3ad4-5d3d-bf39-aad64e8c4bb4",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 26",
+        "intent_id": null,
+        "result_count": 26,
+        "searched_at": "2026-10-01T00:26:00"
+      },
+      {
+        "id": "7ab87cb5-e8c9-5de6-9711-4e8d65fb738b",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 25",
+        "intent_id": null,
+        "result_count": 25,
+        "searched_at": "2026-10-01T00:25:00"
+      },
+      {
+        "id": "abea7f02-a04c-5c57-8c59-95e0b0018b0d",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 24",
+        "intent_id": null,
+        "result_count": 24,
+        "searched_at": "2026-10-01T00:24:00"
+      },
+      {
+        "id": "ef3a68de-ce32-54a2-a624-052c4a9cf027",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 23",
+        "intent_id": null,
+        "result_count": 23,
+        "searched_at": "2026-10-01T00:23:00"
+      },
+      {
+        "id": "f4ab3b54-54e7-5500-ab85-0e4f90818eec",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 22",
+        "intent_id": null,
+        "result_count": 22,
+        "searched_at": "2026-10-01T00:22:00"
+      },
+      {
+        "id": "0059838b-9e5f-5fd3-9987-2da3eb28d893",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 21",
+        "intent_id": null,
+        "result_count": 21,
+        "searched_at": "2026-10-01T00:21:00"
+      },
+      {
+        "id": "59feaf30-f113-51d2-9539-8adcd1b86d93",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 20",
+        "intent_id": null,
+        "result_count": 20,
+        "searched_at": "2026-10-01T00:20:00"
+      },
+      {
+        "id": "0df4d0c7-c067-5257-998d-37a8695286a6",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 19",
+        "intent_id": null,
+        "result_count": 19,
+        "searched_at": "2026-10-01T00:19:00"
+      },
+      {
+        "id": "89f40f8b-66c2-5027-8ed6-1796284252c2",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 18",
+        "intent_id": null,
+        "result_count": 18,
+        "searched_at": "2026-10-01T00:18:00"
+      },
+      {
+        "id": "2a4dccdb-7ad1-5174-ad00-952189cb3362",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 17",
+        "intent_id": null,
+        "result_count": 17,
+        "searched_at": "2026-10-01T00:17:00"
+      },
+      {
+        "id": "9c2fe739-a0fb-5eb1-860a-fdefa18031bb",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 16",
+        "intent_id": null,
+        "result_count": 16,
+        "searched_at": "2026-10-01T00:16:00"
+      },
+      {
+        "id": "e9af043c-97a2-5840-8f7b-3b972f6962df",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 15",
+        "intent_id": null,
+        "result_count": 15,
+        "searched_at": "2026-10-01T00:15:00"
+      },
+      {
+        "id": "e5bfb387-886d-5e0d-b4ab-7b7d54e23c1d",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 14",
+        "intent_id": null,
+        "result_count": 14,
+        "searched_at": "2026-10-01T00:14:00"
+      },
+      {
+        "id": "9d345bfa-e11c-5940-955d-16bdee6f0192",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 13",
+        "intent_id": null,
+        "result_count": 13,
+        "searched_at": "2026-10-01T00:13:00"
+      },
+      {
+        "id": "7491626d-06dc-5a2d-90e0-86f5affc69fe",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 12",
+        "intent_id": null,
+        "result_count": 12,
+        "searched_at": "2026-10-01T00:12:00"
+      },
+      {
+        "id": "964195da-eee3-5580-a35d-ed4f77fbdf4a",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 11",
+        "intent_id": null,
+        "result_count": 11,
+        "searched_at": "2026-10-01T00:11:00"
+      },
+      {
+        "id": "b6522520-c403-51b8-8713-a0bb15f7a2af",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 10",
+        "intent_id": null,
+        "result_count": 10,
+        "searched_at": "2026-10-01T00:10:00"
+      },
+      {
+        "id": "a90104c8-4f98-52f5-9d59-5a8c6e74e949",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 09",
+        "intent_id": null,
+        "result_count": 9,
+        "searched_at": "2026-10-01T00:09:00"
+      },
+      {
+        "id": "cab20a81-8dff-5102-bac4-4b5374d8d50c",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 08",
+        "intent_id": null,
+        "result_count": 8,
+        "searched_at": "2026-10-01T00:08:00"
+      },
+      {
+        "id": "a97a0779-2e75-5927-befd-234acc453eb2",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 07",
+        "intent_id": null,
+        "result_count": 7,
+        "searched_at": "2026-10-01T00:07:00"
+      },
+      {
+        "id": "b1f1462d-595b-5af6-8275-3b488c2d1b46",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 06",
+        "intent_id": null,
+        "result_count": 6,
+        "searched_at": "2026-10-01T00:06:00"
+      },
+      {
+        "id": "7dc25118-477a-5746-bf66-891c941c080a",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 05",
+        "intent_id": null,
+        "result_count": 5,
+        "searched_at": "2026-10-01T00:05:00"
+      },
+      {
+        "id": "82433741-c800-59b5-8a06-bc8ebf85af21",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 04",
+        "intent_id": null,
+        "result_count": 4,
+        "searched_at": "2026-10-01T00:04:00"
+      },
+      {
+        "id": "6563b86b-7fba-52e0-ad7f-4423bf18f24e",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 03",
+        "intent_id": null,
+        "result_count": 3,
+        "searched_at": "2026-10-01T00:03:00"
+      },
+      {
+        "id": "72c75dec-8812-56af-b5f7-c0b4f261239e",
+        "board_id": "a76b314f-a5f6-41b6-b695-cc62d2f63b47",
+        "user_id": "local-user",
+        "query": "fixture query 02",
+        "intent_id": null,
+        "result_count": 2,
+        "searched_at": "2026-10-01T00:02:00"
+      }
+    ]
+  },
+  "discovery.saved.peer.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/saved-searches",
+    "status": 200,
+    "body": [
+      {
+        "id": "a0fa0152-557e-54aa-8fa9-43e909578a0a",
+        "board_id": "7d845ad9-7f59-4199-8e01-c146ed9f43e8",
+        "name": "Peer-only lookup",
+        "query": "tulip",
+        "intent_id": null,
+        "filters_json": {
+          "status": "active"
+        },
+        "created_by": "peer-user",
+        "created_at": "2026-10-01T00:00:00"
+      }
+    ]
+  },
+  "discovery.history.peer.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/search-history",
+    "status": 200,
+    "body": [
+      {
+        "id": "bb6893db-c522-57dd-b0d8-e5547efe5488",
+        "board_id": "7d845ad9-7f59-4199-8e01-c146ed9f43e8",
+        "user_id": "local-user",
+        "query": "peer board history",
+        "intent_id": null,
+        "result_count": 8,
+        "searched_at": "2026-10-04T00:00:00"
+      }
+    ]
+  },
+  "discovery.saved.missing.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/saved-searches",
+    "status": 404,
+    "body": {
+      "detail": "Board not found"
+    }
+  },
+  "discovery.history.missing.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/search-history",
+    "status": 404,
+    "body": {
+      "detail": "Board not found"
+    }
+  },
+  "discovery.select.first.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/selector-options",
+    "status": 200,
+    "body": {
+      "options": [
+        {
+          "id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "label": "Cedar destination",
+          "entity_type": "spec",
+          "spec_id": "5c2153c6-feb7-4e49-8652-720b290b6eb7",
+          "spec_title": "Cedar destination",
+          "status": "draft",
+          "version": 3
+        }
+      ],
+      "source": "board_db_spec_json",
+      "cache_status": "miss",
+      "global_refs_used": false
+    }
+  },
+  "discovery.select.second.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/selector-options",
+    "status": 200,
+    "body": {
+      "options": [
+        {
+          "id": "103d14d5-05d7-4ff5-b376-062160efba84",
+          "label": "Cedar intermediate",
+          "entity_type": "spec",
+          "spec_id": "103d14d5-05d7-4ff5-b376-062160efba84",
+          "spec_title": "Cedar intermediate",
+          "status": "draft",
+          "version": 2
+        },
+        {
+          "id": "010410b4-4ecf-467c-bc64-7f80711256b5",
+          "label": "Cedar source",
+          "entity_type": "spec",
+          "spec_id": "010410b4-4ecf-467c-bc64-7f80711256b5",
+          "spec_title": "Cedar source",
+          "status": "draft",
+          "version": 1
+        }
+      ],
+      "source": "board_db_spec_json",
+      "cache_status": "miss",
+      "global_refs_used": false
+    }
+  },
+  "discovery.select.unsupported.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/selector-options",
+    "status": 400,
+    "body": {
+      "detail": {
+        "error": "unsupported_selector_kind"
+      }
+    }
+  },
+  "discovery.select.missing.restart": {
+    "method": "GET",
+    "route": "/api/v1/discovery/boards/{board_id}/selector-options",
+    "status": 403,
+    "body": {
+      "detail": {
+        "error": "selector_access_denied"
+      }
+    }
+  }
+}

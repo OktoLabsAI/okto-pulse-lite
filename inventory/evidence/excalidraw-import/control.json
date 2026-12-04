@@ -1,0 +1,36 @@
+{
+  "wheel": {
+    "path": "dist/story-accessibility/fixed/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "0cd89fae7ed5e858d2c43605cd43477a64814777e83672a2a0d755a00203e7a6"
+  },
+  "source_commit": "89ed749aca5456cd63cabbbf269efbc9805912a3",
+  "installed_package_members": 1485,
+  "original_stores_used": false,
+  "restart_readbacks": 0,
+  "runs": [
+    {
+      "width": 1440,
+      "named": false,
+      "modal": false,
+      "focusEntered": false,
+      "layout": {
+        "modalFits": true,
+        "editorWidth": 582,
+        "submitFits": true
+      },
+      "restored": false
+    },
+    {
+      "width": 390,
+      "named": false,
+      "modal": false,
+      "focusEntered": false,
+      "layout": {
+        "modalFits": true,
+        "editorWidth": 44,
+        "submitFits": true
+      },
+      "restored": false
+    }
+  ]
+}

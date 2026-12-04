@@ -1,0 +1,1810 @@
+{
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "original_stores_used": false,
+  "control_board_unchanged": true,
+  "cases": {
+    "restore_content": {
+      "board": "6d19236a-d748-4b9b-801e-5e84792f384f",
+      "subject": "refinement-mode-restore_content",
+      "base": {
+        "mode": "blocking",
+        "evidence_attestation": "required",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 3600,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "receipt": {
+        "id": "code_receipt_3eb13cc575a849aba24442584031c86f",
+        "request_id": "code_request_3d064bf3ec314400a82689d6627e0d76",
+        "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+        "subject_type": "refinement",
+        "subject_id": "refinement-mode-restore_content",
+        "subject_version": 1,
+        "attestor_actor_id": "83f1ceb4-de2c-43d7-aed8-21f6a69be2aa",
+        "generation": 1,
+        "trust_level": "single_attestation",
+        "acceptance_status": "accepted",
+        "capabilities": [
+          "binary_detection",
+          "file_read",
+          "path_containment",
+          "revision_identity",
+          "secret_scan",
+          "source_identity",
+          "symlink_containment",
+          "workspace_fingerprint"
+        ],
+        "source_ref": "source_db59beb940fc49f0bc266e17d1dce1e8",
+        "source_identity_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "canonicalization_profile": "pulse-code-receipt-c14n-v1",
+        "limits_profile": "pulse-code-receipt-limits-v1",
+        "selector_scope_digest": "2984ef1f214bd9b69fdc59958f14e5a647976698b464071d8461c9f7f3f508db",
+        "declared_revision": "fixture-restore_content",
+        "workspace_state": {
+          "declared_revision": "fixture-restore_content",
+          "workspace_state_id": "known-worktree-restore_content",
+          "declared_dirty": true,
+          "observed_at": "2026-11-30T09:30:07.059114Z",
+          "reproducibility_claim": "worktree_snapshot",
+          "fingerprint_algorithm": "sha256",
+          "manifest_digest": "7fd6b333e320b6867bc98ca49c730be189ca5fe86ba33c6002261c2e0587e90f",
+          "manifest_entry_count": 1
+        },
+        "omission_manifest": [],
+        "omission_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "omission_count": 0,
+        "tooling": {
+          "tool_id": "fixture-agent",
+          "tool_version": "1",
+          "method_id": "fixture"
+        },
+        "observed_at": "2026-11-30T09:30:07.059114Z",
+        "received_at": "2026-11-30T09:30:07.098863Z",
+        "expires_at": "2026-11-30T10:30:07.098863Z",
+        "observation_sha256": "c1d277c9df8bbd28b098d245ac7c28895439ef41c545352364b36ebeefe1b638",
+        "payload_sha256": "c839e95840e02d9d228ca553de64fa9625885929124f84bd6c804b882da22a22",
+        "idempotency_key": "capture-restore_content",
+        "delivery_context": "brownfield",
+        "contextual_outcome": "evidence_applicable",
+        "context_contract_version": 2
+      },
+      "evidence": {
+        "id": "code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+        "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+        "investigation_receipt_id": "code_receipt_3eb13cc575a849aba24442584031c86f",
+        "source_ref": "source_db59beb940fc49f0bc266e17d1dce1e8",
+        "parent_type": "refinement",
+        "parent_id": "refinement-mode-restore_content",
+        "parent_version": 1,
+        "evidence_type": "structure",
+        "claim": "The current module implements this behavior.",
+        "workspace_state": {
+          "declared_revision": "fixture-restore_content",
+          "workspace_state_id": "known-worktree-restore_content",
+          "declared_dirty": true,
+          "observed_at": "2026-11-30T09:30:07.059114+00:00",
+          "reproducibility_claim": "worktree_snapshot",
+          "fingerprint_algorithm": "sha256",
+          "manifest_digest": "7fd6b333e320b6867bc98ca49c730be189ca5fe86ba33c6002261c2e0587e90f",
+          "manifest_entry_count": 1
+        },
+        "selector_kind": "file",
+        "relative_path": "src/module.py",
+        "declared_source_content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "excerpt_omitted_reason": "not_submitted",
+        "attestation_state": "agent_attested_worktree",
+        "attestation_basis": "authenticated_agent_receipt",
+        "lifecycle_status": "active",
+        "submitted_by": "83f1ceb4-de2c-43d7-aed8-21f6a69be2aa",
+        "received_at": "2026-11-30T09:30:07.215035+00:00",
+        "payload_sha256": "e85dec5567cd4f08d39bc05e29ef85f4267762f67380c446411b0ad7cc1701dc",
+        "idempotency_key": "evidence-restore_content",
+        "source_role": "current_implementation",
+        "context_contract_version": 2,
+        "relevance_summary": "This module is within the Refinement scope.",
+        "scope_relation": "The current module is the starting state.",
+        "source_origin": "Preexisting worktree observed by the fixture agent.",
+        "baseline_provenance": {
+          "presence": "preexisting_worktree",
+          "workspace_state_id": "known-worktree-restore_content",
+          "provenance_note": "The module was present before the Refinement."
+        }
+      },
+      "initial": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "rest_preview": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "refinement_done",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [
+            "ambiguity_gate_ready",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "ambiguity_assessment_missing",
+            "ambiguity_assessment_stale",
+            "ambiguity_score_exceeds_threshold",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": true,
+          "policy_compliance_decision": {
+            "projection": "full",
+            "state": "policy_compliance_not_applicable",
+            "allowed": true,
+            "policy_compliance_required": true,
+            "reason_codes": [
+              "policy_compliance_not_applicable"
+            ],
+            "decision_digest": "f39ab1cdfd94a312fa445c4a28511162ddb2ccf5cf3a5e241e0e451978253197",
+            "fence_digest": "ff9589f25b11c5231f92fd8b20d8bbc05dd543e7a94eb90d49e1eb49b41b8a2e",
+            "receipt_ids": [],
+            "currentness": null,
+            "currentness_reasons": [],
+            "applicable_metric_count": 0,
+            "applicable_blocking_metric_count": 0,
+            "failed_metric_count": 0,
+            "blocking_metric_count": 0,
+            "waived_metric_count": 0,
+            "advisory_issue_count": 0,
+            "skipped_binding_count": 0,
+            "diagnostic_codes": [],
+            "binding_decisions": []
+          }
+        },
+        "mcp_gate": {
+          "id": "refinement.done.refinement_done",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "refinement-mode-restore_content"
+          },
+          "revision": 2,
+          "origin": "core_sdlc_registry_v1",
+          "configuration": {
+            "registry_gate": "refinement_done",
+            "preconditions": [
+              "ambiguity_gate_ready",
+              "resource_gate_ready",
+              "cognitive_gate_ready"
+            ],
+            "policy_compliance": true
+          },
+          "evaluation_reason": "The transition preview allows this edge.",
+          "result": "pass"
+        },
+        "before": {
+          "id": "refinement-mode-restore_content",
+          "ideation_id": "refinement-mode-restore_content-idea",
+          "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:07",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-restore_content",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        },
+        "after": {
+          "id": "refinement-mode-restore_content",
+          "ideation_id": "refinement-mode-restore_content-idea",
+          "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:07",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-restore_content",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        }
+      },
+      "blocked": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_preview": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "refinement_done",
+          "blocked_reason": "code_investigation_capability_missing: A current, materially compatible Code Evidence mapping is required.",
+          "blocked_facts": null,
+          "preconditions": [
+            "ambiguity_gate_ready",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "ambiguity_assessment_missing",
+            "ambiguity_assessment_stale",
+            "ambiguity_score_exceeds_threshold",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": true,
+          "policy_compliance_decision": {
+            "projection": "full",
+            "state": "policy_compliance_not_applicable",
+            "allowed": true,
+            "policy_compliance_required": true,
+            "reason_codes": [
+              "policy_compliance_not_applicable"
+            ],
+            "decision_digest": "d295c4e23bff85a22749f431c61a9a477ab96b50ce53fa00f2c5bd5452031e88",
+            "fence_digest": "ff94516b761b07673448db2a8037c4833e1fba6bfe44122d4f097194f916b234",
+            "receipt_ids": [],
+            "currentness": null,
+            "currentness_reasons": [],
+            "applicable_metric_count": 0,
+            "applicable_blocking_metric_count": 0,
+            "failed_metric_count": 0,
+            "blocking_metric_count": 0,
+            "waived_metric_count": 0,
+            "advisory_issue_count": 0,
+            "skipped_binding_count": 0,
+            "diagnostic_codes": [],
+            "binding_decisions": []
+          }
+        },
+        "mcp_gate": {
+          "id": "refinement.done.refinement_done",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "refinement-mode-restore_content"
+          },
+          "revision": 2,
+          "origin": "core_sdlc_registry_v1",
+          "configuration": {
+            "registry_gate": "refinement_done",
+            "preconditions": [
+              "ambiguity_gate_ready",
+              "resource_gate_ready",
+              "cognitive_gate_ready"
+            ],
+            "policy_compliance": true
+          },
+          "evaluation_reason": "code_investigation_capability_missing: A current, materially compatible Code Evidence mapping is required.",
+          "result": "fail"
+        },
+        "before": {
+          "id": "refinement-mode-restore_content",
+          "ideation_id": "refinement-mode-restore_content-idea",
+          "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:07",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-restore_content",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        },
+        "rest_http": 409,
+        "rest_error": {
+          "code": "code_investigation_capability_missing",
+          "message": "A current, materially compatible Code Evidence mapping is required.",
+          "details": {
+            "refinement_id": "refinement-mode-restore_content",
+            "refinement_version": 2,
+            "active_evidence_count": 1,
+            "invalid_evidence_ids": [
+              "code_evidence_522d22d6673f4a3e84540036c87cc5ee"
+            ],
+            "referenced_evidence_ids": [
+              "code_evidence_522d22d6673f4a3e84540036c87cc5ee"
+            ],
+            "gate_phases": [
+              "refinement_evidence"
+            ],
+            "blockers": [
+              {
+                "code": "code_investigation_capability_missing",
+                "message": "A current, materially compatible Code Evidence mapping is required.",
+                "blocking": true,
+                "details": {
+                  "refinement_id": "refinement-mode-restore_content",
+                  "refinement_version": 2,
+                  "active_evidence_count": 1,
+                  "invalid_evidence_ids": [
+                    "code_evidence_522d22d6673f4a3e84540036c87cc5ee"
+                  ],
+                  "referenced_evidence_ids": [
+                    "code_evidence_522d22d6673f4a3e84540036c87cc5ee"
+                  ]
+                },
+                "remediation": []
+              }
+            ]
+          },
+          "remediation": []
+        },
+        "mcp_error": {
+          "code": "POLICY_BLOCKED",
+          "message": "The native lifecycle gate blocked this action.",
+          "details": {
+            "reason": "code_investigation_capability_missing"
+          },
+          "retryable": false
+        },
+        "after": {
+          "id": "refinement-mode-restore_content",
+          "ideation_id": "refinement-mode-restore_content-idea",
+          "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:07",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-restore_content",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        }
+      },
+      "saved": {
+        "mode": "blocking",
+        "evidence_attestation": "required",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 3600,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "safe_excerpt"
+      },
+      "reopened": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_preview": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "refinement_done",
+          "blocked_reason": "code_investigation_capability_missing: A current, materially compatible Code Evidence mapping is required.",
+          "blocked_facts": null,
+          "preconditions": [
+            "ambiguity_gate_ready",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "ambiguity_assessment_missing",
+            "ambiguity_assessment_stale",
+            "ambiguity_score_exceeds_threshold",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": true,
+          "policy_compliance_decision": {
+            "projection": "full",
+            "state": "policy_compliance_not_applicable",
+            "allowed": true,
+            "policy_compliance_required": true,
+            "reason_codes": [
+              "policy_compliance_not_applicable"
+            ],
+            "decision_digest": "2d61e6d249896d9bf3759ce8f118fff98f7e35f3c60c3defead29efa79219a10",
+            "fence_digest": "132d3a96d7a7644891a660f2021d1283234907cc68b49c550078ecc580f74990",
+            "receipt_ids": [],
+            "currentness": null,
+            "currentness_reasons": [],
+            "applicable_metric_count": 0,
+            "applicable_blocking_metric_count": 0,
+            "failed_metric_count": 0,
+            "blocking_metric_count": 0,
+            "waived_metric_count": 0,
+            "advisory_issue_count": 0,
+            "skipped_binding_count": 0,
+            "diagnostic_codes": [],
+            "binding_decisions": []
+          }
+        },
+        "mcp_gate": {
+          "id": "refinement.done.refinement_done",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "refinement-mode-restore_content"
+          },
+          "revision": 2,
+          "origin": "core_sdlc_registry_v1",
+          "configuration": {
+            "registry_gate": "refinement_done",
+            "preconditions": [
+              "ambiguity_gate_ready",
+              "resource_gate_ready",
+              "cognitive_gate_ready"
+            ],
+            "policy_compliance": true
+          },
+          "evaluation_reason": "code_investigation_capability_missing: A current, materially compatible Code Evidence mapping is required.",
+          "result": "fail"
+        },
+        "before": {
+          "id": "refinement-mode-restore_content",
+          "ideation_id": "refinement-mode-restore_content-idea",
+          "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:07",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-restore_content",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        },
+        "rest_http": 409,
+        "rest_error": {
+          "code": "code_investigation_capability_missing",
+          "message": "A current, materially compatible Code Evidence mapping is required.",
+          "details": {
+            "refinement_id": "refinement-mode-restore_content",
+            "refinement_version": 2,
+            "active_evidence_count": 1,
+            "invalid_evidence_ids": [
+              "code_evidence_522d22d6673f4a3e84540036c87cc5ee"
+            ],
+            "referenced_evidence_ids": [
+              "code_evidence_522d22d6673f4a3e84540036c87cc5ee"
+            ],
+            "gate_phases": [
+              "refinement_evidence"
+            ],
+            "blockers": [
+              {
+                "code": "code_investigation_capability_missing",
+                "message": "A current, materially compatible Code Evidence mapping is required.",
+                "blocking": true,
+                "details": {
+                  "refinement_id": "refinement-mode-restore_content",
+                  "refinement_version": 2,
+                  "active_evidence_count": 1,
+                  "invalid_evidence_ids": [
+                    "code_evidence_522d22d6673f4a3e84540036c87cc5ee"
+                  ],
+                  "referenced_evidence_ids": [
+                    "code_evidence_522d22d6673f4a3e84540036c87cc5ee"
+                  ]
+                },
+                "remediation": []
+              }
+            ]
+          },
+          "remediation": []
+        },
+        "mcp_error": {
+          "code": "POLICY_BLOCKED",
+          "message": "The native lifecycle gate blocked this action.",
+          "details": {
+            "reason": "code_investigation_capability_missing"
+          },
+          "retryable": false
+        },
+        "after": {
+          "id": "refinement-mode-restore_content",
+          "ideation_id": "refinement-mode-restore_content-idea",
+          "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:07",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-restore_content",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        }
+      },
+      "restored": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "rest_preview": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "refinement_done",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [
+            "ambiguity_gate_ready",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "ambiguity_assessment_missing",
+            "ambiguity_assessment_stale",
+            "ambiguity_score_exceeds_threshold",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": true,
+          "policy_compliance_decision": {
+            "projection": "full",
+            "state": "policy_compliance_not_applicable",
+            "allowed": true,
+            "policy_compliance_required": true,
+            "reason_codes": [
+              "policy_compliance_not_applicable"
+            ],
+            "decision_digest": "58dfe14e4c970efe217a6fd57bf4f8d76e5536d9de2995819e2af7a760593970",
+            "fence_digest": "b3c7dc821b8d48c5f7f89efbc9ee477a615a4cc33cd63ca9ed0f7ca775f01cba",
+            "receipt_ids": [],
+            "currentness": null,
+            "currentness_reasons": [],
+            "applicable_metric_count": 0,
+            "applicable_blocking_metric_count": 0,
+            "failed_metric_count": 0,
+            "blocking_metric_count": 0,
+            "waived_metric_count": 0,
+            "advisory_issue_count": 0,
+            "skipped_binding_count": 0,
+            "diagnostic_codes": [],
+            "binding_decisions": []
+          }
+        },
+        "mcp_gate": {
+          "id": "refinement.done.refinement_done",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "refinement-mode-restore_content"
+          },
+          "revision": 2,
+          "origin": "core_sdlc_registry_v1",
+          "configuration": {
+            "registry_gate": "refinement_done",
+            "preconditions": [
+              "ambiguity_gate_ready",
+              "resource_gate_ready",
+              "cognitive_gate_ready"
+            ],
+            "policy_compliance": true
+          },
+          "evaluation_reason": "The transition preview allows this edge.",
+          "result": "pass"
+        },
+        "before": {
+          "id": "refinement-mode-restore_content",
+          "ideation_id": "refinement-mode-restore_content-idea",
+          "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:07",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-restore_content",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        },
+        "after": {
+          "id": "refinement-mode-restore_content",
+          "ideation_id": "refinement-mode-restore_content-idea",
+          "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:07",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-restore_content",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        }
+      },
+      "completion": {
+        "transport": "rest",
+        "http": 200,
+        "decision": {
+          "id": "refinement-mode-restore_content",
+          "ideation_id": "refinement-mode-restore_content-idea",
+          "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "done",
+          "edition": 1,
+          "version": 3,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:48",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-restore_content",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        }
+      },
+      "completed": {
+        "id": "refinement-mode-restore_content",
+        "ideation_id": "refinement-mode-restore_content-idea",
+        "board_id": "6d19236a-d748-4b9b-801e-5e84792f384f",
+        "title": "Refine a source module",
+        "description": null,
+        "in_scope": [
+          "Extend the existing module"
+        ],
+        "out_of_scope": null,
+        "analysis": "The module shapes the Refinement. evidence:code_evidence_522d22d6673f4a3e84540036c87cc5ee",
+        "decisions": null,
+        "screen_mockups": null,
+        "status": "done",
+        "edition": 1,
+        "version": 3,
+        "delivery_context": "brownfield",
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T09:29:38",
+        "updated_at": "2026-11-30T09:30:48",
+        "labels": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "skip_ambiguity_gate": false,
+        "skip_ambiguity_gate_edition": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "specs": [],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "qa_readiness": {
+          "contract_version": "planning-qa-readiness/v1",
+          "subject_type": "refinement",
+          "subject_id": "refinement-mode-restore_content",
+          "state": "ready",
+          "pending_count": 0,
+          "pending_ids": [],
+          "truncated": false,
+          "next_action": null
+        }
+      }
+    },
+    "advisory": {
+      "board": "f7429f23-c740-4105-b058-71edb59a5333",
+      "subject": "refinement-mode-advisory",
+      "base": {
+        "mode": "blocking",
+        "evidence_attestation": "required",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 3600,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "receipt": {
+        "id": "code_receipt_09734417d02f4aa1b4b64aaceb86951e",
+        "request_id": "code_request_2566a49795a84311a5a6852449b23a39",
+        "board_id": "f7429f23-c740-4105-b058-71edb59a5333",
+        "subject_type": "refinement",
+        "subject_id": "refinement-mode-advisory",
+        "subject_version": 1,
+        "attestor_actor_id": "83f1ceb4-de2c-43d7-aed8-21f6a69be2aa",
+        "generation": 1,
+        "trust_level": "single_attestation",
+        "acceptance_status": "accepted",
+        "capabilities": [
+          "binary_detection",
+          "file_read",
+          "path_containment",
+          "revision_identity",
+          "secret_scan",
+          "source_identity",
+          "symlink_containment",
+          "workspace_fingerprint"
+        ],
+        "source_ref": "source_75a4c6c05a264292ac3b34409bd299eb",
+        "source_identity_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "canonicalization_profile": "pulse-code-receipt-c14n-v1",
+        "limits_profile": "pulse-code-receipt-limits-v1",
+        "selector_scope_digest": "eaf2b10f5e27f297740cf423845ba2767c2fc17e781892e6855610ea793f32f3",
+        "declared_revision": "fixture-advisory",
+        "workspace_state": {
+          "declared_revision": "fixture-advisory",
+          "workspace_state_id": "known-worktree-advisory",
+          "declared_dirty": true,
+          "observed_at": "2026-11-30T09:30:08.816934Z",
+          "reproducibility_claim": "worktree_snapshot",
+          "fingerprint_algorithm": "sha256",
+          "manifest_digest": "1736bea90323e4c9fc702383d8e1fa2f4302345d6a112b7d7e1c2c7e54913f14",
+          "manifest_entry_count": 1
+        },
+        "omission_manifest": [],
+        "omission_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "omission_count": 0,
+        "tooling": {
+          "tool_id": "fixture-agent",
+          "tool_version": "1",
+          "method_id": "fixture"
+        },
+        "observed_at": "2026-11-30T09:30:08.816934Z",
+        "received_at": "2026-11-30T09:30:08.873835Z",
+        "expires_at": "2026-11-30T10:30:08.873835Z",
+        "observation_sha256": "535423d2f1292e9f14b85e89d80a2cd656ec0f1f3d412e631b76b1b0a4183e46",
+        "payload_sha256": "ea52629cd443cf411a16067d75e1207556967f920f7c2c898634748201a8821f",
+        "idempotency_key": "capture-advisory",
+        "delivery_context": "brownfield",
+        "contextual_outcome": "evidence_applicable",
+        "context_contract_version": 2
+      },
+      "evidence": {
+        "id": "code_evidence_64abb1ffb8fe4046aaa5926101a5f710",
+        "board_id": "f7429f23-c740-4105-b058-71edb59a5333",
+        "investigation_receipt_id": "code_receipt_09734417d02f4aa1b4b64aaceb86951e",
+        "source_ref": "source_75a4c6c05a264292ac3b34409bd299eb",
+        "parent_type": "refinement",
+        "parent_id": "refinement-mode-advisory",
+        "parent_version": 1,
+        "evidence_type": "structure",
+        "claim": "The current module implements this behavior.",
+        "workspace_state": {
+          "declared_revision": "fixture-advisory",
+          "workspace_state_id": "known-worktree-advisory",
+          "declared_dirty": true,
+          "observed_at": "2026-11-30T09:30:08.816934+00:00",
+          "reproducibility_claim": "worktree_snapshot",
+          "fingerprint_algorithm": "sha256",
+          "manifest_digest": "1736bea90323e4c9fc702383d8e1fa2f4302345d6a112b7d7e1c2c7e54913f14",
+          "manifest_entry_count": 1
+        },
+        "selector_kind": "file",
+        "relative_path": "src/module.py",
+        "declared_source_content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "excerpt_omitted_reason": "not_submitted",
+        "attestation_state": "agent_attested_worktree",
+        "attestation_basis": "authenticated_agent_receipt",
+        "lifecycle_status": "active",
+        "submitted_by": "83f1ceb4-de2c-43d7-aed8-21f6a69be2aa",
+        "received_at": "2026-11-30T09:30:08.992818+00:00",
+        "payload_sha256": "871abb7673602ec0afc0a63d122f3a65fc78725aa449f48d8bcca3ab8ccafe16",
+        "idempotency_key": "evidence-advisory",
+        "source_role": "current_implementation",
+        "context_contract_version": 2,
+        "relevance_summary": "This module is within the Refinement scope.",
+        "scope_relation": "The current module is the starting state.",
+        "source_origin": "Preexisting worktree observed by the fixture agent.",
+        "baseline_provenance": {
+          "presence": "preexisting_worktree",
+          "workspace_state_id": "known-worktree-advisory",
+          "provenance_note": "The module was present before the Refinement."
+        }
+      },
+      "initial": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "rest_preview": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "refinement_done",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [
+            "ambiguity_gate_ready",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "ambiguity_assessment_missing",
+            "ambiguity_assessment_stale",
+            "ambiguity_score_exceeds_threshold",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": true,
+          "policy_compliance_decision": {
+            "projection": "full",
+            "state": "policy_compliance_not_applicable",
+            "allowed": true,
+            "policy_compliance_required": true,
+            "reason_codes": [
+              "policy_compliance_not_applicable"
+            ],
+            "decision_digest": "6c4b9514d470523f30c6f6bb757f0493c39d5c8ee133e0fceb0890ef23b78e16",
+            "fence_digest": "c03c5b3fcfb9e762cadd5f87c0a8ec4cb4ff16db75e7b01ff5672584ba0baf35",
+            "receipt_ids": [],
+            "currentness": null,
+            "currentness_reasons": [],
+            "applicable_metric_count": 0,
+            "applicable_blocking_metric_count": 0,
+            "failed_metric_count": 0,
+            "blocking_metric_count": 0,
+            "waived_metric_count": 0,
+            "advisory_issue_count": 0,
+            "skipped_binding_count": 0,
+            "diagnostic_codes": [],
+            "binding_decisions": []
+          }
+        },
+        "mcp_gate": {
+          "id": "refinement.done.refinement_done",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "refinement-mode-advisory"
+          },
+          "revision": 2,
+          "origin": "core_sdlc_registry_v1",
+          "configuration": {
+            "registry_gate": "refinement_done",
+            "preconditions": [
+              "ambiguity_gate_ready",
+              "resource_gate_ready",
+              "cognitive_gate_ready"
+            ],
+            "policy_compliance": true
+          },
+          "evaluation_reason": "The transition preview allows this edge.",
+          "result": "pass"
+        },
+        "before": {
+          "id": "refinement-mode-advisory",
+          "ideation_id": "refinement-mode-advisory-idea",
+          "board_id": "f7429f23-c740-4105-b058-71edb59a5333",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_64abb1ffb8fe4046aaa5926101a5f710",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:09",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-advisory",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        },
+        "after": {
+          "id": "refinement-mode-advisory",
+          "ideation_id": "refinement-mode-advisory-idea",
+          "board_id": "f7429f23-c740-4105-b058-71edb59a5333",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_64abb1ffb8fe4046aaa5926101a5f710",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:09",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-advisory",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        }
+      },
+      "blocked": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_preview": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "refinement_done",
+          "blocked_reason": "code_investigation_capability_missing: A current, materially compatible Code Evidence mapping is required.",
+          "blocked_facts": null,
+          "preconditions": [
+            "ambiguity_gate_ready",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "ambiguity_assessment_missing",
+            "ambiguity_assessment_stale",
+            "ambiguity_score_exceeds_threshold",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": true,
+          "policy_compliance_decision": {
+            "projection": "full",
+            "state": "policy_compliance_not_applicable",
+            "allowed": true,
+            "policy_compliance_required": true,
+            "reason_codes": [
+              "policy_compliance_not_applicable"
+            ],
+            "decision_digest": "7983199a14438115435f4cfe0c991573e051e008f86e80cb1b87eac556ab5647",
+            "fence_digest": "422c403c3c5d44808efef3cfd1ff7d94c5684d30eca421883b21a4b2840229d4",
+            "receipt_ids": [],
+            "currentness": null,
+            "currentness_reasons": [],
+            "applicable_metric_count": 0,
+            "applicable_blocking_metric_count": 0,
+            "failed_metric_count": 0,
+            "blocking_metric_count": 0,
+            "waived_metric_count": 0,
+            "advisory_issue_count": 0,
+            "skipped_binding_count": 0,
+            "diagnostic_codes": [],
+            "binding_decisions": []
+          }
+        },
+        "mcp_gate": {
+          "id": "refinement.done.refinement_done",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "refinement-mode-advisory"
+          },
+          "revision": 2,
+          "origin": "core_sdlc_registry_v1",
+          "configuration": {
+            "registry_gate": "refinement_done",
+            "preconditions": [
+              "ambiguity_gate_ready",
+              "resource_gate_ready",
+              "cognitive_gate_ready"
+            ],
+            "policy_compliance": true
+          },
+          "evaluation_reason": "code_investigation_capability_missing: A current, materially compatible Code Evidence mapping is required.",
+          "result": "fail"
+        },
+        "before": {
+          "id": "refinement-mode-advisory",
+          "ideation_id": "refinement-mode-advisory-idea",
+          "board_id": "f7429f23-c740-4105-b058-71edb59a5333",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_64abb1ffb8fe4046aaa5926101a5f710",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:09",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-advisory",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        },
+        "rest_http": 409,
+        "rest_error": {
+          "code": "code_investigation_capability_missing",
+          "message": "A current, materially compatible Code Evidence mapping is required.",
+          "details": {
+            "refinement_id": "refinement-mode-advisory",
+            "refinement_version": 2,
+            "active_evidence_count": 1,
+            "invalid_evidence_ids": [
+              "code_evidence_64abb1ffb8fe4046aaa5926101a5f710"
+            ],
+            "referenced_evidence_ids": [
+              "code_evidence_64abb1ffb8fe4046aaa5926101a5f710"
+            ],
+            "gate_phases": [
+              "refinement_evidence"
+            ],
+            "blockers": [
+              {
+                "code": "code_investigation_capability_missing",
+                "message": "A current, materially compatible Code Evidence mapping is required.",
+                "blocking": true,
+                "details": {
+                  "refinement_id": "refinement-mode-advisory",
+                  "refinement_version": 2,
+                  "active_evidence_count": 1,
+                  "invalid_evidence_ids": [
+                    "code_evidence_64abb1ffb8fe4046aaa5926101a5f710"
+                  ],
+                  "referenced_evidence_ids": [
+                    "code_evidence_64abb1ffb8fe4046aaa5926101a5f710"
+                  ]
+                },
+                "remediation": []
+              }
+            ]
+          },
+          "remediation": []
+        },
+        "mcp_error": {
+          "code": "POLICY_BLOCKED",
+          "message": "The native lifecycle gate blocked this action.",
+          "details": {
+            "reason": "code_investigation_capability_missing"
+          },
+          "retryable": false
+        },
+        "after": {
+          "id": "refinement-mode-advisory",
+          "ideation_id": "refinement-mode-advisory-idea",
+          "board_id": "f7429f23-c740-4105-b058-71edb59a5333",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_64abb1ffb8fe4046aaa5926101a5f710",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:09",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-advisory",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        }
+      },
+      "saved": {
+        "mode": "advisory",
+        "evidence_attestation": "required",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 3600,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "safe_excerpt"
+      },
+      "reopened": {
+        "policy": {
+          "mode": "advisory",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 3600,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_preview": {
+          "to_status": "done",
+          "label": "Done",
+          "gate": "refinement_done",
+          "blocked_reason": null,
+          "blocked_facts": null,
+          "preconditions": [
+            "ambiguity_gate_ready",
+            "resource_gate_ready",
+            "cognitive_gate_ready"
+          ],
+          "capabilities": [
+            "complete"
+          ],
+          "effects": [
+            "status_changed",
+            "activity_logged"
+          ],
+          "reason_codes": [
+            "ambiguity_assessment_missing",
+            "ambiguity_assessment_stale",
+            "ambiguity_score_exceeds_threshold",
+            "resource_gate_blocked",
+            "cognitive_gate_blocked",
+            "transition_not_allowed"
+          ],
+          "policy_compliance": true,
+          "policy_compliance_decision": {
+            "projection": "full",
+            "state": "policy_compliance_not_applicable",
+            "allowed": true,
+            "policy_compliance_required": true,
+            "reason_codes": [
+              "policy_compliance_not_applicable"
+            ],
+            "decision_digest": "3df20e9e9e7fa0b6c9500688871fbbedf81a379b0a5ebfc0e7014e23a2305ff0",
+            "fence_digest": "82932e71cbd2f4fcd20b4b8b6eae209d1c02fa26b3f94366cd2bc2736bdf88ec",
+            "receipt_ids": [],
+            "currentness": null,
+            "currentness_reasons": [],
+            "applicable_metric_count": 0,
+            "applicable_blocking_metric_count": 0,
+            "failed_metric_count": 0,
+            "blocking_metric_count": 0,
+            "waived_metric_count": 0,
+            "advisory_issue_count": 0,
+            "skipped_binding_count": 0,
+            "diagnostic_codes": [],
+            "binding_decisions": []
+          }
+        },
+        "mcp_gate": {
+          "id": "refinement.done.refinement_done",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "refinement-mode-advisory"
+          },
+          "revision": 2,
+          "origin": "core_sdlc_registry_v1",
+          "configuration": {
+            "registry_gate": "refinement_done",
+            "preconditions": [
+              "ambiguity_gate_ready",
+              "resource_gate_ready",
+              "cognitive_gate_ready"
+            ],
+            "policy_compliance": true
+          },
+          "evaluation_reason": "The transition preview allows this edge.",
+          "result": "pass"
+        },
+        "before": {
+          "id": "refinement-mode-advisory",
+          "ideation_id": "refinement-mode-advisory-idea",
+          "board_id": "f7429f23-c740-4105-b058-71edb59a5333",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_64abb1ffb8fe4046aaa5926101a5f710",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:09",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-advisory",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        },
+        "after": {
+          "id": "refinement-mode-advisory",
+          "ideation_id": "refinement-mode-advisory-idea",
+          "board_id": "f7429f23-c740-4105-b058-71edb59a5333",
+          "title": "Refine a source module",
+          "description": null,
+          "in_scope": [
+            "Extend the existing module"
+          ],
+          "out_of_scope": null,
+          "analysis": "The module shapes the Refinement. evidence:code_evidence_64abb1ffb8fe4046aaa5926101a5f710",
+          "decisions": null,
+          "screen_mockups": null,
+          "status": "review",
+          "edition": 1,
+          "version": 2,
+          "delivery_context": "brownfield",
+          "assignee_id": null,
+          "created_by": "local-user",
+          "created_at": "2026-11-30T09:29:38",
+          "updated_at": "2026-11-30T09:30:09",
+          "labels": null,
+          "archived": false,
+          "pre_archive_status": null,
+          "skip_ambiguity_gate": false,
+          "skip_ambiguity_gate_edition": null,
+          "cancellation_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "specs": [],
+          "knowledge_bases": [],
+          "architecture_designs": [],
+          "qa_items": [],
+          "qa_readiness": {
+            "contract_version": "planning-qa-readiness/v1",
+            "subject_type": "refinement",
+            "subject_id": "refinement-mode-advisory",
+            "state": "ready",
+            "pending_count": 0,
+            "pending_ids": [],
+            "truncated": false,
+            "next_action": null
+          }
+        }
+      },
+      "completion": {
+        "transport": "mcp",
+        "decision": {
+          "state": "done",
+          "revision": 4068862774511456,
+          "gates": [
+            {
+              "id": "refinement.draft.reopen",
+              "enabled": true,
+              "severity": "blocking",
+              "scope": {
+                "type": "refinement",
+                "id": "refinement-mode-advisory"
+              },
+              "revision": 3,
+              "origin": "core_sdlc_registry_v1",
+              "configuration": {
+                "registry_gate": "reopen",
+                "preconditions": [],
+                "policy_compliance": false
+              },
+              "evaluation_reason": "The transition preview allows this edge.",
+              "result": "pass"
+            }
+          ]
+        }
+      },
+      "completed": {
+        "id": "refinement-mode-advisory",
+        "ideation_id": "refinement-mode-advisory-idea",
+        "board_id": "f7429f23-c740-4105-b058-71edb59a5333",
+        "title": "Refine a source module",
+        "description": null,
+        "in_scope": [
+          "Extend the existing module"
+        ],
+        "out_of_scope": null,
+        "analysis": "The module shapes the Refinement. evidence:code_evidence_64abb1ffb8fe4046aaa5926101a5f710",
+        "decisions": null,
+        "screen_mockups": null,
+        "status": "done",
+        "edition": 1,
+        "version": 3,
+        "delivery_context": "brownfield",
+        "assignee_id": null,
+        "created_by": "local-user",
+        "created_at": "2026-11-30T09:29:38",
+        "updated_at": "2026-11-30T09:30:49",
+        "labels": null,
+        "archived": false,
+        "pre_archive_status": null,
+        "skip_ambiguity_gate": false,
+        "skip_ambiguity_gate_edition": null,
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "specs": [],
+        "knowledge_bases": [],
+        "architecture_designs": [],
+        "qa_items": [],
+        "qa_readiness": {
+          "contract_version": "planning-qa-readiness/v1",
+          "subject_type": "refinement",
+          "subject_id": "refinement-mode-advisory",
+          "state": "ready",
+          "pending_count": 0,
+          "pending_ids": [],
+          "truncated": false,
+          "next_action": null
+        }
+      }
+    }
+  },
+  "invalid_mode": {
+    "status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "enum",
+          "loc": [
+            "body",
+            "settings",
+            "code_traceability",
+            "mode"
+          ],
+          "msg": "Input should be 'advisory' or 'blocking'",
+          "input": "off",
+          "ctx": {
+            "expected": "'advisory' or 'blocking'"
+          }
+        }
+      ]
+    },
+    "policy": {
+      "mode": "advisory",
+      "evidence_attestation": "required",
+      "target_resolution": "advisory",
+      "accepted_attestor_policy": "granular_permission",
+      "minimum_trust": "single_attestation",
+      "preflight_freshness_seconds": 3600,
+      "overlap_policy": "warn",
+      "observed_state_policy": "allow_dirty_attestation",
+      "receipt_content": "safe_excerpt"
+    }
+  }
+}

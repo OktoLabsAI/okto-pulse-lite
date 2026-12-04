@@ -1,0 +1,193 @@
+{
+  "before": {
+    "inventory": {
+      "status": 503,
+      "latency_ms": 899,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    },
+    "health": {
+      "latency_ms": 826,
+      "metric_status": "unavailable",
+      "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity",
+      "graph_metrics": {
+        "status": "unavailable",
+        "reason": "graph_metrics_unavailable"
+      },
+      "digest_layer_parity": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded"
+      },
+      "stale_canonical_parity": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded:stale_canonical_parity"
+      }
+    }
+  },
+  "global_search": {
+    "status": 200,
+    "latency_ms": 2445,
+    "body": {
+      "results": [],
+      "total": 0,
+      "graph_layer": "canonical"
+    }
+  },
+  "graph_stats": {
+    "status": 200,
+    "latency_ms": 1100,
+    "body": {
+      "schema_version": "0.8.0",
+      "graph_schema_version": "0.8.0",
+      "node_counts_by_type": {
+        "Decision": 0,
+        "Criterion": 0,
+        "Constraint": 0,
+        "Assumption": 0,
+        "Requirement": 0,
+        "Entity": 0,
+        "APIContract": 0,
+        "TestScenario": 0,
+        "Bug": 0,
+        "Learning": 0,
+        "Alternative": 0
+      },
+      "edge_counts_by_type": {},
+      "avg_confidence": 0.0,
+      "avg_relevance": 0.0,
+      "pending_queue_count": 0,
+      "last_consolidation_at": null,
+      "min_relevance": 0.0,
+      "graph_layer": "canonical",
+      "edge_count_status": "ok",
+      "edge_count_tables_scanned": 85,
+      "edge_count_tables_failed": 0,
+      "edge_count_errors": []
+    }
+  },
+  "warmed_1": {
+    "inventory": {
+      "status": 503,
+      "latency_ms": 330,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    },
+    "health": {
+      "latency_ms": 233,
+      "metric_status": "unavailable",
+      "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete",
+      "graph_metrics": {
+        "status": "unavailable",
+        "reason": "graph_metrics_query_unavailable"
+      },
+      "digest_layer_parity": {
+        "status": "available",
+        "reason": "no_digests"
+      },
+      "stale_canonical_parity": {
+        "status": "available",
+        "reason": "ok"
+      }
+    }
+  },
+  "warmed_2": {
+    "inventory": {
+      "status": 503,
+      "latency_ms": 243,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    },
+    "health": {
+      "latency_ms": 276,
+      "metric_status": "unavailable",
+      "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete",
+      "graph_metrics": {
+        "status": "unavailable",
+        "reason": "graph_metrics_query_unavailable"
+      },
+      "digest_layer_parity": {
+        "status": "available",
+        "reason": "no_digests"
+      },
+      "stale_canonical_parity": {
+        "status": "available",
+        "reason": "ok"
+      }
+    }
+  },
+  "warmed_3": {
+    "inventory": {
+      "status": 503,
+      "latency_ms": 197,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    },
+    "health": {
+      "latency_ms": 206,
+      "metric_status": "unavailable",
+      "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete",
+      "graph_metrics": {
+        "status": "unavailable",
+        "reason": "graph_metrics_query_unavailable"
+      },
+      "digest_layer_parity": {
+        "status": "available",
+        "reason": "no_digests"
+      },
+      "stale_canonical_parity": {
+        "status": "available",
+        "reason": "ok"
+      }
+    }
+  },
+  "warmed_4": {
+    "inventory": {
+      "status": 503,
+      "latency_ms": 288,
+      "body": {
+        "detail": {
+          "error": "kg_metric_unavailable",
+          "message": "KG metric status is unavailable; inventory cannot be trusted",
+          "status_code": 503
+        }
+      }
+    },
+    "health": {
+      "latency_ms": 251,
+      "metric_status": "unavailable",
+      "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete",
+      "graph_metrics": {
+        "status": "unavailable",
+        "reason": "graph_metrics_query_unavailable"
+      },
+      "digest_layer_parity": {
+        "status": "available",
+        "reason": "no_digests"
+      },
+      "stale_canonical_parity": {
+        "status": "available",
+        "reason": "ok"
+      }
+    }
+  }
+}

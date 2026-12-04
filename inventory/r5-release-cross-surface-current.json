@@ -1,0 +1,190 @@
+{
+  "authority": [
+    "A04",
+    "A61",
+    "A68",
+    "A92"
+  ],
+  "scope": "Current installed artifact, pinned change controls, and recovery on disposable stores.",
+  "source_commit": "a20dcc481a2cbc38d4640e0129252ebd3f026ae9",
+  "verification_commit": "be7d8f2179b1fb9462e8a877de228dd6efb2af64",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "0877d706710ad24a25fcefafb9fe5e1fd0a159537dcc73a1031fa5b15baf18f0",
+    "wheel_sha256": "43f7490c7513725b5c629d565141e88e10dea37eb61014d9919af8f3989eb8c7",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "ci_regressions": {
+    "before": {
+      "commit": "6e25b24291f1415d6ba64129d613f3850f87f7ef",
+      "ui_declarations": {
+        "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/ci-ui.log",
+        "sha256": "a69d89b589c80744a67dbececb6210ed6ba93c8d020fa0ab5478ebf5209bfa82"
+      },
+      "diagram_resources": {
+        "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/ci-resources.log",
+        "sha256": "ad4fd385af6aeefb7757b502a1ef386f01e9df73075425a2de5c90d44c394f5f"
+      },
+      "exit_code": 1,
+      "failure": "The committed evidence belonged to earlier frontend blobs and bundle."
+    },
+    "after": {
+      "ui_declarations": {
+        "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/ci-ui-after.log",
+        "sha256": "a73d98af235d1a0648010ff4726ea3c2046c9b2986a19501f478a23b3eebdb08"
+      },
+      "diagram_resources": {
+        "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/ci-resources-after.log",
+        "sha256": "4841dc122b49b1776b7835d978f62320376ec1079af1ba6dbd3eac11dca6e1c7"
+      },
+      "python_declarations": {
+        "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/ci-declarations.log",
+        "sha256": "39bfc4efbf19c527d85a12f1eb7e7508d60775793071ea4c1c9e1623c62c8272"
+      },
+      "exit_code": 0
+    },
+    "updated_commitment": {
+      "declaration_binding_files": [
+        "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx",
+        "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx"
+      ],
+      "retained_declaration_digests_changed": 0,
+      "diagram_bindings": "inventory/r5-packaged-diagram-resources.json"
+    }
+  },
+  "frontend": {
+    "frontend_source": "91205e37a9130f358dccdba373ffe4a3dbca3c8b",
+    "embedded_frontend": "a602d540d668b6aabf332c0c4b8fe1aeead80c53",
+    "frontend_including_tests": "4970cec0d596a100fe3fa7be89e7b0867ba79ca9",
+    "original_paths": 736,
+    "unchanged_paths": 637,
+    "modified_paths": 99,
+    "added_paths": 6,
+    "removed_paths": 0,
+    "keep_declarations_rechecked_in_changed_files": 920,
+    "unchanged_keep_module_signatures": 5,
+    "previously_reviewed_absences": 22,
+    "diagram_modules": 27,
+    "served_files": 79,
+    "source_result": {
+      "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/ui-files.json",
+      "sha256": "e91524fad2d3b11a5345707778394bf8f2bb7c0476892502d110302664e4bab2"
+    },
+    "served_result": {
+      "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/served-assets.json",
+      "sha256": "dd424667256ca623e48ccc05ead557d271c5a1bc22fe7e1fd59b60cfda82a95f"
+    },
+    "current_source_and_keyboard_tests": "inventory/r5-architecture-keyboard-verification.json"
+  },
+  "rest": {
+    "baseline_route_registrations": 425,
+    "installed_route_registrations": 464,
+    "removed_operations": [],
+    "security_schemes_identical": true,
+    "removed_schema_names": {
+      "GuidelineExportAggregateV3-Input": "A1-12/A1-13",
+      "GuidelineExportAggregateV3-Output": "A1-12/A1-13",
+      "GuidelineExportRevisionV3-Input": "A1-12/A1-13",
+      "GuidelineExportRevisionV3-Output": "A1-12/A1-13",
+      "GuidelineExportV3Request-Input": "A1-12/A1-13",
+      "GuidelineExportV3Request-Output": "A1-12/A1-13",
+      "GuidelineMetricRequest": "A1-12"
+    },
+    "changed_operations": 18,
+    "added_operations": 39,
+    "registered_contract": {
+      "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/rest-registration.json",
+      "sha256": "5471715f0fea0b2133f40b2cdaa2552e73ecebc8b4763a3dc9fcd738bfc947a1"
+    },
+    "served_openapi": {
+      "openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+      "framework_http": {
+        "GET:/docs": 200,
+        "GET:/docs/oauth2-redirect": 200,
+        "GET:/openapi.json": 200,
+        "GET:/redoc": 200,
+        "HEAD:/docs": 200,
+        "HEAD:/docs/oauth2-redirect": 200,
+        "HEAD:/openapi.json": 200,
+        "HEAD:/redoc": 200
+      },
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/live-openapi.json",
+        "sha256": "94d887608971ef303c9e4480c3461eb3f7a538d4165cd501c240696468a7b38b"
+      }
+    }
+  },
+  "mcp": {
+    "pinned_names": 290,
+    "public_tools": 19,
+    "public_resources": 8,
+    "formal_removals": [
+      "okto_pulse_submit_code_investigation_receipt",
+      "okto_pulse_submit_implementation_target_execution_receipt"
+    ],
+    "registry_result": {
+      "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/mcp-crosswalk.json",
+      "sha256": "bb7d530b4c3e077d0daeaa30049803294c064d674d2fb7e4300a071c5c93ed94"
+    },
+    "current_installed_gate_test": "inventory/r5-public-ambiguity-gate-verification.json"
+  },
+  "storage": {
+    "baseline_objects_preserved": 1043,
+    "current_objects": 1058,
+    "removed_or_changed_baseline_objects": 0,
+    "restored_backup_files_verified": 1681,
+    "restored_server_restarted": true,
+    "pinned_copy_checksum_unchanged": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea",
+    "copy_upgrades": [
+      [
+        408,
+        409
+      ],
+      [
+        409,
+        410
+      ],
+      [
+        410,
+        411
+      ]
+    ],
+    "incompatible_store_refusal": {
+      "exit_code": 2,
+      "reason": "STORE_INCOMPATIBLE",
+      "database_sha256_before_and_after": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea",
+      "home_paths_before_and_after": [
+        "data",
+        "data/pulse.db"
+      ]
+    },
+    "runtime": {
+      "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/smoke.json",
+      "sha256": "25cd0c6b8557d403233ef5c356273058e29dee2053a751fe3d50c6fa09ab4fb8"
+    },
+    "comparison": {
+      "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/storage.json",
+      "sha256": "7e742f00caf85bde99f58347c2a24d106fea66fa126fcd566128fef4dc58388c"
+    }
+  },
+  "inventory": {
+    "entries": 30612,
+    "linked_entries_by_disposition": {
+      "KEEP": 26154,
+      "MODIFY": 4455,
+      "REMOVE": 3
+    },
+    "audit": {
+      "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/inventory-after.json",
+      "sha256": "032655ec41c3a80e4122066a44395017f8297a07e13faa02b37eab4d9f9ddd83"
+    },
+    "file_delta": {
+      "path": "D:/tmp/r5qa-5ff971bc/cross-surface-6e25b242/file-delta.json",
+      "sha256": "28ec0a2d484fc5fee10f814a67dbd0a225f03c420ae4148f91efad76cde1822c"
+    }
+  },
+  "open_scope": "The candidate audit adds current artifact evidence. Aggregate behavioral qualification remains open."
+}

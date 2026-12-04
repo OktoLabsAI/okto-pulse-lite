@@ -1,0 +1,115 @@
+{
+  "operation": "POST /api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+  "baseline_schema": "baseline-openapi.json#/components/schemas/GuidelineRevisionPatchRequest",
+  "before": {
+    "properties": {
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "content": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Content"
+      },
+      "tags": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tags"
+      },
+      "metrics": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/components/schemas/GuidelineMetricRequest"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Metrics"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "GuidelineRevisionPatchRequest"
+  },
+  "after": {
+    "properties": {
+      "title": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Title"
+      },
+      "content": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Content"
+      },
+      "tags": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tags"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "GuidelineRevisionPatchRequest"
+  },
+  "removed_request_property": "metrics",
+  "validation_error": {
+    "http_status": 400,
+    "code": "validation_failed"
+  }
+}

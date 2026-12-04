@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="35.508" timestamp="2026-11-29T23:40:20.360724-03:00" hostname="Alienware_m15"><testcase classname="upstream.core.tests.test_kg_r1_imp2" name="test_health_surfaces_mismatch_with_fields_then_clears" time="32.628"><failure message="Failed: Did not observe fresh, evaluated digest parity: {'status': 'unavailable', 'reason': 'global_discovery_read_failed'}, age=0.0">upstream\core\tests\test_kg_r1_imp2.py:472: in test_health_surfaces_mismatch_with_fields_then_clears
+    health = await _health_with_parity_probe_ready(db_factory, board_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+upstream\core\tests\test_kg_r1_imp2.py:264: in _health_with_parity_probe_ready
+    pytest.fail(f"Did not observe fresh, evaluated digest parity: {parity}, age={age}")
+E   Failed: Did not observe fresh, evaluated digest parity: {'status': 'unavailable', 'reason': 'global_discovery_read_failed'}, age=0.0</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,496 @@
+{
+  "scope": "Native Spec inherits one active item from a public authenticated Refinement attestation. The same pending item is observed after Board and Spec exceptions are saved and the installed app restarts. A separate installed replay checks the Draft-to-Review REST mutation and public REST/MCP preview.",
+  "wheel_source_commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+  "wheel_preservation_reference": {
+    "commit": "29516247d56fb0852f8641bf27e69e68b663497f",
+    "sha256": "c3071c35f14973de5b8deb55ac2500f94687756257222fcd66e78819cfd64bef"
+  },
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "dafa5d13c524af2b9a123197bc1247364196472121752b6cd74059ce1d76a9ae",
+    "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
+    "installed_member_count": 1488
+  },
+  "fixture": {
+    "evidence_id": "code_evidence_7969d3d098304ef4a4fa32b8a09035a7",
+    "receipt_id": "code_receipt_9644aef29bbc466397a14e16b531ca0e",
+    "spec_id": "1a38f9ef-d22a-4d2a-9a93-f21800fbe6d1"
+  },
+  "control_board_unchanged": true,
+  "observations": {
+    "strict": {
+      "gate": {
+        "key": "code_evidence",
+        "state": "blocked",
+        "mode": "blocking",
+        "applicable": true,
+        "native_result": "failed",
+        "result_ids": [],
+        "reason_codes": [
+          "code_evidence_disposition_required"
+        ],
+        "message": "Every active inherited Evidence needs a link or final disposition.",
+        "next_action": "review_planning_content"
+      },
+      "coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": false
+      },
+      "spec_state": {
+        "status": "draft",
+        "version": 1,
+        "edition": 1,
+        "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978"
+      },
+      "board_skip": false,
+      "spec_skip": false
+    },
+    "board_override": {
+      "gate": {
+        "key": "code_evidence",
+        "state": "ready",
+        "mode": "off",
+        "applicable": true,
+        "native_result": "off",
+        "result_ids": [],
+        "reason_codes": [
+          "disabled_by_board_policy"
+        ],
+        "message": null,
+        "next_action": null
+      },
+      "coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": true
+      },
+      "spec_state": {
+        "status": "draft",
+        "version": 1,
+        "edition": 1,
+        "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978"
+      },
+      "board_skip": true,
+      "spec_skip": false
+    },
+    "spec_override": {
+      "gate": {
+        "key": "code_evidence",
+        "state": "ready",
+        "mode": "off",
+        "applicable": true,
+        "native_result": "off",
+        "result_ids": [],
+        "reason_codes": [
+          "disabled_by_spec_exception"
+        ],
+        "message": null,
+        "next_action": null
+      },
+      "coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": true
+      },
+      "spec_state": {
+        "status": "draft",
+        "version": 2,
+        "edition": 1,
+        "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978"
+      },
+      "board_skip": false,
+      "spec_skip": true
+    },
+    "strict_restored": {
+      "gate": {
+        "key": "code_evidence",
+        "state": "blocked",
+        "mode": "blocking",
+        "applicable": true,
+        "native_result": "failed",
+        "result_ids": [],
+        "reason_codes": [
+          "code_evidence_disposition_required"
+        ],
+        "message": "Every active inherited Evidence needs a link or final disposition.",
+        "next_action": "review_planning_content"
+      },
+      "coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": false
+      },
+      "spec_state": {
+        "status": "draft",
+        "version": 3,
+        "edition": 1,
+        "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978"
+      },
+      "board_skip": false,
+      "spec_skip": false
+    }
+  },
+  "transition": {
+    "spec_id": "1a38f9ef-d22a-4d2a-9a93-f21800fbe6d1",
+    "strict_edge": {
+      "to_status": "review",
+      "label": "Review",
+      "gate": "none",
+      "blocked_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition.",
+      "blocked_facts": null,
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "policy_compliance": false,
+      "policy_compliance_decision": null
+    },
+    "strict_http": 409,
+    "refusal": {
+      "code": "code_evidence_disposition_required",
+      "message": "Every active inherited Evidence needs a link or final disposition.",
+      "details": {
+        "evidence_pending_ids": [
+          "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+        ],
+        "evidence_disposition_coverage_pct": 0.0,
+        "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978",
+        "gate_phases": [
+          "spec_evidence_disposition"
+        ],
+        "blockers": [
+          {
+            "code": "code_evidence_disposition_required",
+            "message": "Every active inherited Evidence needs a link or final disposition.",
+            "blocking": true,
+            "details": {
+              "evidence_pending_ids": [
+                "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+              ],
+              "evidence_disposition_coverage_pct": 0.0,
+              "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978"
+            },
+            "remediation": [
+              {
+                "action": "link_evidence_or_set_final_disposition",
+                "tool": "okto_pulse_link_code_evidence"
+              }
+            ]
+          }
+        ]
+      },
+      "remediation": [
+        {
+          "action": "link_evidence_or_set_final_disposition",
+          "tool": "okto_pulse_link_code_evidence"
+        }
+      ]
+    },
+    "quiescent_after_refusal": true,
+    "exception_edge": {
+      "to_status": "review",
+      "label": "Review",
+      "gate": "none",
+      "blocked_reason": null,
+      "blocked_facts": null,
+      "preconditions": [],
+      "capabilities": [],
+      "effects": [
+        "status_changed",
+        "activity_logged"
+      ],
+      "reason_codes": [
+        "transition_not_allowed"
+      ],
+      "policy_compliance": false,
+      "policy_compliance_decision": null
+    },
+    "exception_http": 200,
+    "stored_status": "review",
+    "coverage_after_review": {
+      "total": 1,
+      "linked": 0,
+      "dispositioned": 0,
+      "pending": 1,
+      "pending_ids": [
+        "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+      ],
+      "coverage_pct": 0.0,
+      "skipped": true
+    }
+  },
+  "runs": {
+    "policy": {
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/observations.json",
+        "sha256": "8670d8e3210faf34a184eb01cd48c72127cd25066495ebe9320bf2767df12050"
+      },
+      "runner": {
+        "path": "inventory/evidence/code-evidence-skip-replay/historical/policy.py",
+        "sha256": "e896b09ce0f4a3cb8bec77394d84cff060c792d314361c64a9c465d7fb48d923"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/replay.log",
+        "sha256": "a890edf2be9c1a900eefff87b8a01ad0c43d39b9530b87ec5d21e971f042f0b3"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/replay.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "transition": {
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/transition.json",
+        "sha256": "504ca29a4a20657a7bc33766c7ebad3c43ff175af4c1e5b232a1fd6d7b371d19"
+      },
+      "runner": {
+        "path": "inventory/evidence/code-evidence-skip-replay/historical/transition.py",
+        "sha256": "aa0d099cfce0bbf1bc45f2808715583871c2c56b694f512696e01c5c6787aff8"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/transition.log",
+        "sha256": "e884d57b36d3eff28c9058df399eb1ff1920d5f37a274543fc6fa99a19d7af75"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/transition.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "source": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/source-cases.xml",
+        "sha256": "ed9fb7497862c0b325053196751c1c4b63c6195cb86cd08343c5065e0cc75bf4"
+      },
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/pytest_current.py",
+        "sha256": "b02d8a243061194c550cc6b44fbb2965531fb75cd0c48cdb78a3272d35ea3d52"
+      },
+      "selection": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/source-cases.txt",
+        "sha256": "44a7e053ad3d5baa761f2dde599320cc44dce0cce3802648851e518637ee8515"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/source-cases.log",
+        "sha256": "e254d7bfe4f432bd0739fb0258f7b02a4faca0000d45cfd405c8557a2ceecd27"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/source-cases.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "passed": [
+        [
+          "tests.test_code_evidence_board_skip_persistence",
+          "test_board_and_default_template_use_portable_json_schema"
+        ],
+        [
+          "tests.test_code_evidence_board_skip_persistence",
+          "test_board_mapper_round_trips_explicit_code_evidence_skip_without_aliasing"
+        ],
+        [
+          "tests.test_code_evidence_board_skip_persistence",
+          "test_board_rest_openapi_publishes_code_evidence_global_skip_default"
+        ],
+        [
+          "tests.test_code_evidence_board_skip_persistence",
+          "test_board_rest_patch_accepts_and_returns_code_evidence_global_skip"
+        ],
+        [
+          "tests.test_code_evidence_board_skip_persistence",
+          "test_legacy_board_and_default_template_payloads_resolve_flag_fail_closed"
+        ],
+        [
+          "tests.test_code_evidence_board_skip_persistence",
+          "test_sqlite_round_trip_persists_board_and_default_template_skip"
+        ],
+        [
+          "tests.test_code_evidence_coverage_gate_persistence",
+          "test_discovery_spec_fact_projects_code_evidence_coverage_skip[False-False]"
+        ],
+        [
+          "tests.test_code_evidence_coverage_gate_persistence",
+          "test_discovery_spec_fact_projects_code_evidence_coverage_skip[None-False]"
+        ],
+        [
+          "tests.test_code_evidence_coverage_gate_persistence",
+          "test_discovery_spec_fact_projects_code_evidence_coverage_skip[True-True]"
+        ],
+        [
+          "tests.test_code_evidence_coverage_gate_persistence",
+          "test_spec_orm_declares_code_evidence_coverage_skip_fail_closed"
+        ],
+        [
+          "tests.test_code_evidence_coverage_gate_persistence",
+          "test_spec_rest_patch_forwards_and_returns_code_evidence_skip"
+        ],
+        [
+          "tests.test_code_traceability_persistence",
+          "test_spec_context_keeps_active_v3_evidence_in_v4_snapshot_denominator"
+        ]
+      ]
+    },
+    "frontend": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/frontend.xml",
+        "sha256": "76c40b408975680efb21f6daa02364fffcb000546ea06c9a93a4e8882bb1b7e0"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/frontend.log",
+        "sha256": "3f888d0750fa6b523eb5a1954d01f9db95c627a1c32cca82b8edb8e6211a5866"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/frontend.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "passed": [
+        [
+          "src/components/board/__tests__/BoardSettingsForm.test.tsx",
+          "BoardSettingsForm — coverage overrides > configures the Board-wide Code Evidence Matrix skip independently"
+        ],
+        [
+          "src/components/specs/__tests__/SpecModal.activity.test.tsx",
+          "SpecModal Activity tab > passes the effective Board-wide Code Evidence coverage skip to the matrix"
+        ],
+        [
+          "src/components/specs/__tests__/SpecModal.activity.test.tsx",
+          "SpecModal Activity tab > persists the same-version Draft-only Code Evidence coverage skip from its own tab"
+        ]
+      ]
+    }
+  },
+  "qualified_replay": {
+    "runs": {
+      "policy": {
+        "observations": {
+          "path": "inventory/evidence/code-evidence-skip-replay/observations.json",
+          "sha256": "707bd689217cc51ca7bc71fb0da68b1f947f64eac491e03b9866c9433080b643"
+        },
+        "runner": {
+          "path": "inventory/evidence/code-evidence-skip-replay/historical/policy.py",
+          "sha256": "e896b09ce0f4a3cb8bec77394d84cff060c792d314361c64a9c465d7fb48d923"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-skip-replay/policy.stdout",
+          "sha256": "fd22073d02ab0f3c01160bb411518ff9a8113d27f5b463090e42f073d22dab62"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-skip-replay/policy.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "transition": {
+        "observations": {
+          "path": "inventory/evidence/code-evidence-skip-replay/transition.json",
+          "sha256": "13ce32e40b569e0c9a8a46c83e1beb4bb27940d16a197c884b23e21b0885e6b0"
+        },
+        "runner": {
+          "path": "inventory/evidence/code-evidence-skip-replay/historical/transition.py",
+          "sha256": "aa0d099cfce0bbf1bc45f2808715583871c2c56b694f512696e01c5c6787aff8"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-skip-replay/transition.stdout",
+          "sha256": "a8117b7792bf6fc3d59fa8c1659da58fc236376c507fc51e2155ed7dd51341cd"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-skip-replay/transition.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "source": {
+        "junit": {
+          "path": "inventory/evidence/code-evidence-skip-replay/source-cases.xml",
+          "sha256": "12ac6586fdf5bc222960009df81945d55faec0a679afe64e4c9fbf80dd878785"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-skip-replay/source.stdout",
+          "sha256": "08d40ceb4549b4b0919f127eba02ca045663653826084f045a244fd1eb65be34"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-skip-replay/source.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "runner": {
+          "path": "inventory/evidence/code-evidence-skip-replay/source-cases.py",
+          "sha256": "ee8493e1c258e0630b1e0b6345a4e93b562f548bd942357bcdea89eb0ae1dbbb"
+        }
+      },
+      "frontend": {
+        "junit": {
+          "path": "inventory/evidence/code-evidence-skip-replay/frontend.xml",
+          "sha256": "b1cd5c2547c776e5e57ebe34ff0406f817b9917c6b09dbc3d9c09188150d92cc"
+        },
+        "log": {
+          "path": "inventory/evidence/code-evidence-skip-replay/frontend.stdout",
+          "sha256": "ae23f594b9a26293a12c0ec3837b9ceec26e0addb3ccf44b7f79c81f327d18cd"
+        },
+        "terminal": {
+          "path": "inventory/evidence/code-evidence-skip-replay/frontend.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    "inputs": {
+      "source": [
+        {
+          "path": "tests/test_code_evidence_board_skip_persistence.py",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "6314e371b2ca3e46559cb5056a27b6c6feb745b775d52839abaccb234c9557ad"
+        },
+        {
+          "path": "tests/test_code_evidence_coverage_gate_persistence.py",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "61e50536945a9454d6cd34a1c728013dc4bd7a92b7ca6fc984cc8443df84f4b5"
+        },
+        {
+          "path": "tests/test_code_traceability_persistence.py",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "3df95eb69527da49caf0ad3df8accb503408dbec680941c036d70979d937b5de"
+        }
+      ],
+      "frontend": [
+        {
+          "path": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "310347542f585121d9744621939d0c85c7af6f1332ffaa1418fdb3c5df4e2524"
+        },
+        {
+          "path": "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx",
+          "commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+          "sha256_lf": "db523ceb94eb4b006a1aff9dffb7a0fa2eade01dd25017e8cb39bdfd1dbe7144"
+        }
+      ]
+    }
+  }
+}

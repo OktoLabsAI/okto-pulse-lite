@@ -1,0 +1,134 @@
+{
+  "acceptance": [
+    "A30",
+    "A44",
+    "A87",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M14",
+    "R08",
+    "K05",
+    "K15",
+    "K17",
+    "A1-11"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "0583361dbf70a91582e8082cd9655736667e9e696e988fbb294ad2dbcaf1fd50",
+  "preceding_wheel_sha256": "ec3be3fbc6e737c9c98ed92a1ae9066953d94495973b4854de982dbe724f5ae0",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_access.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "pulse_lite/resources/mcp-contracts/pulse_read.input.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_read.output.schema.json"
+  ],
+  "wheel_members_added": [
+    "pulse_lite/inbound/lite_mcp_traceability.py"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "existing_read_schema_definitions_preserved": 151,
+  "rest_matches_preceding_installed_document": true,
+  "rest_operations": [
+    {
+      "view": "bugs",
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/analytics/bug-clusters"
+    },
+    {
+      "view": "coverage",
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/coverage"
+    },
+    {
+      "view": "impact",
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact"
+    },
+    {
+      "view": "lineage",
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/lineage"
+    }
+  ],
+  "verification": {
+    "preceding_wheel_rejects_traceability": {
+      "expected_failure": true,
+      "junit_sha256": "c90271551ee2049dc168f387f9b40029dd45e785bd1e580514951aa5ff6ed866"
+    },
+    "source_sqlite": {
+      "passed": 2,
+      "failed": 0,
+      "junit_sha256": "db201a783060ede07ab8fb979460c0741060d8e57a61d4f8b0b8bbd51fdc2ba0"
+    },
+    "installed_sqlite_and_controls": {
+      "passed": 81,
+      "failed": 0,
+      "junit_sha256": "d0e473102be7db7c48b5559a954d64934eacac0274f2099acd186e30f5f8948d"
+    }
+  },
+  "runtime_observations": [
+    "Compact and artifact-inclusive SDLC reports match the legacy output across four selector combinations. The Lite drilldown calls an installed operation for the same scope.",
+    "The report exposes native grouped Stories, nested and direct Specs, scenario links, a deduplicated Bug index, Knowledge metadata and resolved mockup and architecture references.",
+    "All four specialist queries match the legacy MCP and REST payloads on real SQLite data. The comparison ignores observation timestamps and checks transport-scoped cursors through subsequent pages.",
+    "Foreign Boards, missing Specs, invalid selector combinations, invalid Bug windows and revoked graph permission return typed errors. The native report scope limit produces a conflict, and reading the report preserves Spec revisions and timestamps."
+  ],
+  "tool": "okto_pulse_get_traceability_report",
+  "lite_field_mapping": {
+    "board_id": "board_id",
+    "ideation_id": "traceability.ideation_id in view=sdlc. Omit the empty legacy default.",
+    "spec_id": "traceability.spec_id in view=sdlc. Omit the empty legacy default.",
+    "include_artifacts": "traceability.include_artifacts in view=sdlc, default false",
+    "query": "traceability with the same bugs, coverage, impact or lineage discriminator and selectors"
+  },
+  "lite_selectors": {
+    "target_type": "traceability",
+    "default_report": {
+      "traceability": {
+        "view": "sdlc"
+      }
+    }
+  },
+  "rest_field_mapping": {
+    "bugs": {
+      "date_from": "query.from",
+      "date_to": "query.to",
+      "status": "query.status",
+      "group_by": "query.group_by",
+      "severity": "query.severity"
+    },
+    "coverage": {
+      "subject_ref": "path.spec_id from spec:<id>",
+      "graph_mode": "query.graph_mode"
+    },
+    "impact": {
+      "subject_ref": "path.spec_id and path.decision_id from spec:<id>:decision:<id>",
+      "max_depth": "query.max_depth"
+    },
+    "lineage": {
+      "subject_ref": "query.subject_ref",
+      "max_depth": "query.max_depth"
+    },
+    "shared": {
+      "board_id": "path.board_id",
+      "limit": "query.limit",
+      "cursor": "query.cursor within the same transport",
+      "timeout_ms": "query.timeout_ms"
+    }
+  },
+  "lite_result_mapping": {
+    "$": "result",
+    "artifact_summary.artifact_drilldown": "pulse_read and executable arguments, with native entity context",
+    "typed_errors": "error.code and error.details.reason"
+  },
+  "crosswalk_counts": {
+    "CHECKPOINT": 282,
+    "PASS": 8
+  },
+  "schema_diff_rows_still_pending_field_level_mapping_and_binding": 155
+}

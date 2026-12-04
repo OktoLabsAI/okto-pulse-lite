@@ -1,0 +1,772 @@
+{
+  "scope": "Source review of Code Evidence and cognitive gate declarations, with provider failure probes and the archived Task completion replay.",
+  "source_commit": "c0b3a636d23bf9dbdebbf4765b84a3b6e137c696",
+  "review": {
+    "counts": {
+      "previously_without_direct_binding_or_review": 445,
+      "modules": 13,
+      "declarations": 78,
+      "changes": 1,
+      "remaining": 367
+    },
+    "closeout_replay": {
+      "report": "inventory/r5-card-cognitive-readiness-restart.json",
+      "source_commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+      "method": "CognitiveReadinessService.evaluate_completion"
+    },
+    "declarations": {
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.append_receipt_revocation": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 1289,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.consume_request_append_receipt_and_advance_head": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 1072,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.get_receipt": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 854,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.get_receipt_revocation": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 953,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.list_receipts": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 886,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeInvestigationStore.resolve_receipt_replay": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 868,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeTraceabilityStore._context_attestations": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 4863,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeTraceabilityStore._current_refinement_receipt_outcomes": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 4201,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeTraceabilityStore._lock_current_receipt": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 1505,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#CommunitySqlAlchemyCodeTraceabilityStore._receipt_rows": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 1451,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#_receipt_from_row": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 156,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#_receipt_row": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 271,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py#_workspace_from_receipt": {
+        "role": "code_evidence_persistence",
+        "git_blob": "f47e856cd805e07d84dcc867f7847b1c03b44749",
+        "lite_path": "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "lite_blob": "0fa5ef8ef62bcc2aee95b914f923210a499c8437",
+        "lite_line": 104,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/api/cognitive_action_center.py#build_default_readiness_service": {
+        "role": "cognitive_action_center_http",
+        "git_blob": "573153ba9a51c2d718c1abcafb4e0c7068861f61",
+        "lite_path": "src/pulse_lite/api/cognitive_action_center.py",
+        "lite_blob": "7e240594aed8996e4a50dcc0a430fdcac551e40b",
+        "lite_line": 60,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:community:src/okto_pulse/community/commands/code_traceability_diagnostics.py#list_receipts": {
+        "role": "code_evidence_diagnostics_cli",
+        "git_blob": "906da56e59689377fedfb422d339c9030cbdb2cc",
+        "lite_path": "src/pulse_lite/commands/code_traceability_diagnostics.py",
+        "lite_blob": "5195c9239d9bae95e49b324ebc22a0cc040db62f",
+        "lite_line": 130,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#GetCodeInvestigationReceiptUseCase.__init__": {
+        "role": "code_evidence_commands",
+        "git_blob": "2bdda059d0861f90526a378126693b186c469a33",
+        "lite_path": "src/core/application/use_cases/code_traceability.py",
+        "lite_blob": "72f566547ac41f3cc0d1a3e3d79d1fbd065570f6",
+        "lite_line": 1127,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#GetCodeInvestigationReceiptUseCase.execute": {
+        "role": "code_evidence_commands",
+        "git_blob": "2bdda059d0861f90526a378126693b186c469a33",
+        "lite_path": "src/core/application/use_cases/code_traceability.py",
+        "lite_blob": "72f566547ac41f3cc0d1a3e3d79d1fbd065570f6",
+        "lite_line": 1130,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#ListCodeInvestigationReceiptsUseCase.execute": {
+        "role": "code_evidence_commands",
+        "git_blob": "2bdda059d0861f90526a378126693b186c469a33",
+        "lite_path": "src/core/application/use_cases/code_traceability.py",
+        "lite_blob": "72f566547ac41f3cc0d1a3e3d79d1fbd065570f6",
+        "lite_line": 2601,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#RevokeCodeInvestigationReceiptUseCase.__init__": {
+        "role": "code_evidence_commands",
+        "git_blob": "2bdda059d0861f90526a378126693b186c469a33",
+        "lite_path": "src/core/application/use_cases/code_traceability.py",
+        "lite_blob": "72f566547ac41f3cc0d1a3e3d79d1fbd065570f6",
+        "lite_line": 1078,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#RevokeCodeInvestigationReceiptUseCase.execute": {
+        "role": "code_evidence_commands",
+        "git_blob": "2bdda059d0861f90526a378126693b186c469a33",
+        "lite_path": "src/core/application/use_cases/code_traceability.py",
+        "lite_blob": "72f566547ac41f3cc0d1a3e3d79d1fbd065570f6",
+        "lite_line": 1081,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.__init__": {
+        "role": "code_evidence_commands",
+        "git_blob": "2bdda059d0861f90526a378126693b186c469a33",
+        "lite_path": "src/core/application/use_cases/code_traceability.py",
+        "lite_blob": "72f566547ac41f3cc0d1a3e3d79d1fbd065570f6",
+        "lite_line": 937,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#EvaluateCognitiveReadinessCommand.__init__": {
+        "role": "cognitive_readiness_commands",
+        "git_blob": "fcd1bdffb1640c29a24e6c3872a62787d53dd62a",
+        "lite_path": "src/core/application/use_cases/cognitive_readiness.py",
+        "lite_blob": "92f35a8bdc3b8ff9816ba072355ed791dc8355a4",
+        "lite_line": 184,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#EvaluateCognitiveReadinessResult.__init__": {
+        "role": "cognitive_readiness_commands",
+        "git_blob": "fcd1bdffb1640c29a24e6c3872a62787d53dd62a",
+        "lite_path": "src/core/application/use_cases/cognitive_readiness.py",
+        "lite_blob": "92f35a8bdc3b8ff9816ba072355ed791dc8355a4",
+        "lite_line": 201,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#EvaluateCognitiveReadinessUseCase.execute": {
+        "role": "cognitive_readiness_commands",
+        "git_blob": "fcd1bdffb1640c29a24e6c3872a62787d53dd62a",
+        "lite_path": "src/core/application/use_cases/cognitive_readiness.py",
+        "lite_blob": "92f35a8bdc3b8ff9816ba072355ed791dc8355a4",
+        "lite_line": 210,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#ListCognitiveReadinessItemsCommand.__init__": {
+        "role": "cognitive_readiness_commands",
+        "git_blob": "fcd1bdffb1640c29a24e6c3872a62787d53dd62a",
+        "lite_path": "src/core/application/use_cases/cognitive_readiness.py",
+        "lite_blob": "92f35a8bdc3b8ff9816ba072355ed791dc8355a4",
+        "lite_line": 111,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#ListCognitiveReadinessItemsResult.__init__": {
+        "role": "cognitive_readiness_commands",
+        "git_blob": "fcd1bdffb1640c29a24e6c3872a62787d53dd62a",
+        "lite_path": "src/core/application/use_cases/cognitive_readiness.py",
+        "lite_blob": "92f35a8bdc3b8ff9816ba072355ed791dc8355a4",
+        "lite_line": 140,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#ListCognitiveReadinessItemsUseCase.__init__": {
+        "role": "cognitive_readiness_commands",
+        "git_blob": "fcd1bdffb1640c29a24e6c3872a62787d53dd62a",
+        "lite_path": "src/core/application/use_cases/cognitive_readiness.py",
+        "lite_blob": "92f35a8bdc3b8ff9816ba072355ed791dc8355a4",
+        "lite_line": 148,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/application/use_cases/cognitive_readiness.py#_readiness_service": {
+        "role": "cognitive_readiness_commands",
+        "git_blob": "fcd1bdffb1640c29a24e6c3872a62787d53dd62a",
+        "lite_path": "src/core/application/use_cases/cognitive_readiness.py",
+        "lite_blob": "92f35a8bdc3b8ff9816ba072355ed791dc8355a4",
+        "lite_line": 32,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#CodeInvestigationReceipt.__post_init__": {
+        "role": "code_evidence_domain",
+        "git_blob": "cca9ad6964ca48ac6a660bcc03c0c5af97c3d38f",
+        "lite_path": "src/core/domain/code_traceability.py",
+        "lite_blob": "d3f1f65da7115360e2d1e199798b54515e03285d",
+        "lite_line": 2056,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#CodeInvestigationReceiptCommitResult.__post_init__": {
+        "role": "code_evidence_domain",
+        "git_blob": "cca9ad6964ca48ac6a660bcc03c0c5af97c3d38f",
+        "lite_path": "src/core/domain/code_traceability.py",
+        "lite_blob": "d3f1f65da7115360e2d1e199798b54515e03285d",
+        "lite_line": 2581,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#CodeInvestigationReceiptRevocation.__post_init__": {
+        "role": "code_evidence_domain",
+        "git_blob": "cca9ad6964ca48ac6a660bcc03c0c5af97c3d38f",
+        "lite_path": "src/core/domain/code_traceability.py",
+        "lite_blob": "d3f1f65da7115360e2d1e199798b54515e03285d",
+        "lite_line": 2391,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#SourceContextCurrentReceiptV2.__post_init__": {
+        "role": "code_evidence_domain",
+        "git_blob": "cca9ad6964ca48ac6a660bcc03c0c5af97c3d38f",
+        "lite_path": "src/core/domain/code_traceability.py",
+        "lite_blob": "d3f1f65da7115360e2d1e199798b54515e03285d",
+        "lite_line": 1426,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#SourceContextCurrentReceiptV2.as_dict": {
+        "role": "code_evidence_domain",
+        "git_blob": "cca9ad6964ca48ac6a660bcc03c0c5af97c3d38f",
+        "lite_path": "src/core/domain/code_traceability.py",
+        "lite_blob": "d3f1f65da7115360e2d1e199798b54515e03285d",
+        "lite_line": 1465,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/domain/code_traceability.py#aggregate_current_contextual_investigation_outcome_v2": {
+        "role": "code_evidence_domain",
+        "git_blob": "cca9ad6964ca48ac6a660bcc03c0c5af97c3d38f",
+        "lite_path": "src/core/domain/code_traceability.py",
+        "lite_blob": "d3f1f65da7115360e2d1e199798b54515e03285d",
+        "lite_line": 3112,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/bug_cognitive_closure.py#_aggregate_readiness": {
+        "role": "bug_cognitive_closure",
+        "git_blob": "c31b760a06103d371239a8c2205f447fe996da23",
+        "lite_path": "src/core/kg/bug_cognitive_closure.py",
+        "lite_blob": "64748d6bbe79fcfc81a9e7b679eea3dc785875ac",
+        "lite_line": 520,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#CognitiveCloseoutGate.evaluate": {
+        "role": "cognitive_consolidation",
+        "git_blob": "e68704df70ef616917a58ac1f00bd67b80863606",
+        "lite_path": "src/core/kg/cognitive_closeout_gate.py",
+        "lite_blob": "685404d56863115e4a2c5235a9f413dd71dc700c",
+        "lite_line": 325,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#CognitiveCloseoutGateError.__init__": {
+        "role": "cognitive_consolidation",
+        "git_blob": "e68704df70ef616917a58ac1f00bd67b80863606",
+        "lite_path": "src/core/kg/cognitive_closeout_gate.py",
+        "lite_blob": "685404d56863115e4a2c5235a9f413dd71dc700c",
+        "lite_line": 50,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#build_default_cognitive_closeout_gate": {
+        "role": "cognitive_consolidation",
+        "git_blob": "e68704df70ef616917a58ac1f00bd67b80863606",
+        "lite_path": "src/core/kg/cognitive_closeout_gate.py",
+        "lite_blob": "685404d56863115e4a2c5235a9f413dd71dc700c",
+        "lite_line": 485,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#get_closeout_gate_counter_labels": {
+        "role": "cognitive_consolidation",
+        "git_blob": "e68704df70ef616917a58ac1f00bd67b80863606",
+        "lite_path": "src/core/kg/cognitive_closeout_gate.py",
+        "lite_blob": "685404d56863115e4a2c5235a9f413dd71dc700c",
+        "lite_line": 191,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#get_closeout_gate_event_count": {
+        "role": "cognitive_consolidation",
+        "git_blob": "e68704df70ef616917a58ac1f00bd67b80863606",
+        "lite_path": "src/core/kg/cognitive_closeout_gate.py",
+        "lite_blob": "685404d56863115e4a2c5235a9f413dd71dc700c",
+        "lite_line": 200,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#get_closeout_gate_samples": {
+        "role": "cognitive_consolidation",
+        "git_blob": "e68704df70ef616917a58ac1f00bd67b80863606",
+        "lite_path": "src/core/kg/cognitive_closeout_gate.py",
+        "lite_blob": "685404d56863115e4a2c5235a9f413dd71dc700c",
+        "lite_line": 195,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_closeout_gate.py#reset_closeout_gate_samples": {
+        "role": "cognitive_consolidation",
+        "git_blob": "e68704df70ef616917a58ac1f00bd67b80863606",
+        "lite_path": "src/core/kg/cognitive_closeout_gate.py",
+        "lite_blob": "685404d56863115e4a2c5235a9f413dd71dc700c",
+        "lite_line": 216,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessError.__init__": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 176,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessError.to_dict": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 182,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.__init__": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 457,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService._items_for_artifact": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 496,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService._open_canonical_debt": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 468,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService._technical_dlq": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 483,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.clear_cognitive_skip": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 661,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.cognitive_items_for": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 562,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.evaluate_artifact": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 507,
+        "comparison": "changed_declaration",
+        "authority": "M02/M11/K15",
+        "prior_evidence": [
+          "inventory/r5-current-declaration-review-reconciliation.json",
+          "inventory/r5-gate-candidate-bindings.json",
+          "inventory/r5-resource-declaration-review.json"
+        ]
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.evaluate_completion": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 538,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.record_cognitive_skip": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 577,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessVerdict.__post_init__": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 219,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessVerdict.to_api": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 234,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#compose_cognitive_readiness": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 373,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#compose_readiness": {
+        "role": "cognitive_readiness",
+        "git_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+        "lite_path": "src/core/kg/cognitive_readiness.py",
+        "lite_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+        "lite_line": 325,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/mcp/code_traceability_tools.py#_investigation_receipt_command": {
+        "role": "tagged_code_evidence_tool_registration",
+        "git_blob": "a15245e3fd68c6b019d7b01757ef2b71f195a785",
+        "lite_path": "src/core/mcp/code_traceability_tools.py",
+        "lite_blob": "b37c5d9d888aa637a4df1614fb6caf38a0e65041",
+        "lite_line": 338,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/ports/code_investigation.py#CodeInvestigationReceiptQuery.__post_init__": {
+        "role": "code_investigation_port",
+        "git_blob": "805f2f6806fa0554632a333d7a6d93e860e2741c",
+        "lite_path": "src/core/ports/code_investigation.py",
+        "lite_blob": "bd54af7f53f7ee153f5914e3f7b25f48e82b0ce1",
+        "lite_line": 111,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService._receipt_payload_sha256": {
+        "role": "code_investigation",
+        "git_blob": "3adce7c0428e8a8a0f6d6911b6537e619fdec983",
+        "lite_path": "src/core/services/code_investigation.py",
+        "lite_blob": "8b659516f96224dfb2d5b83fae20e84b40f6c90f",
+        "lite_line": 625,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService.inspect_receipt": {
+        "role": "code_investigation",
+        "git_blob": "3adce7c0428e8a8a0f6d6911b6537e619fdec983",
+        "lite_path": "src/core/services/code_investigation.py",
+        "lite_blob": "8b659516f96224dfb2d5b83fae20e84b40f6c90f",
+        "lite_line": 1032,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService.require_current_receipt": {
+        "role": "code_investigation",
+        "git_blob": "3adce7c0428e8a8a0f6d6911b6537e619fdec983",
+        "lite_path": "src/core/services/code_investigation.py",
+        "lite_blob": "8b659516f96224dfb2d5b83fae20e84b40f6c90f",
+        "lite_line": 934,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService.revoke_receipt": {
+        "role": "code_investigation",
+        "git_blob": "3adce7c0428e8a8a0f6d6911b6537e619fdec983",
+        "lite_path": "src/core/services/code_investigation.py",
+        "lite_blob": "8b659516f96224dfb2d5b83fae20e84b40f6c90f",
+        "lite_line": 1084,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationService.submit_receipt": {
+        "role": "code_investigation",
+        "git_blob": "3adce7c0428e8a8a0f6d6911b6537e619fdec983",
+        "lite_path": "src/core/services/code_investigation.py",
+        "lite_blob": "8b659516f96224dfb2d5b83fae20e84b40f6c90f",
+        "lite_line": 660,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateBlocker.as_dict": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 85,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluation.as_dict": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 216,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.__init__": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 1079,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._evidence_coverage": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 1348,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._inherited_evidence": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 1328,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator._target_coverage": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 1381,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.evaluate": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 1111,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.evaluate_transition": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 1082,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.project": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 1255,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityGateEvaluator.validate_or_raise": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 1289,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#CodeTraceabilityProjection._gate_payload": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 407,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#_gate_evidence": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 841,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#_gate_receipt": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 816,
+        "comparison": "unchanged_declaration"
+      },
+      "gate_candidates:core:src/okto_pulse/core/services/code_traceability_gate.py#_gate_resolution": {
+        "role": "code_evidence_lifecycle_gate",
+        "git_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+        "lite_path": "src/core/services/code_traceability_gate.py",
+        "lite_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+        "lite_line": 855,
+        "comparison": "unchanged_declaration"
+      }
+    }
+  },
+  "provider_probe": {
+    "runner": {
+      "path": "inventory/evidence/gate-reviews/service_probes.py",
+      "sha256": "e8b55e07f84a6d1e7daf1f5c164ef5aed7369dcb33f265017d30e4ae8c7182f5"
+    },
+    "source": {
+      "path": "inventory/evidence/gate-reviews/evidence/evidence-source.json",
+      "sha256": "95014ba70d8752e8cc0a013653fcdd0a1e98f12feb01302590ed38c03668aefb"
+    },
+    "installed": {
+      "path": "inventory/evidence/gate-reviews/evidence/evidence-installed.json",
+      "sha256": "8d3288ca2e572e02b36733c466261473830bef178321b9d632e260210b064cf8"
+    },
+    "cases": {
+      "dead_letters": {
+        "error": "readiness_source_unavailable",
+        "status": 503,
+        "reads": [
+          "dead_letters"
+        ]
+      },
+      "canonical_debt": {
+        "error": "readiness_source_unavailable",
+        "status": 503,
+        "reads": [
+          "dead_letters",
+          "canonical_debt"
+        ]
+      },
+      "ledger": {
+        "error": "readiness_source_unavailable",
+        "status": 503,
+        "reads": [
+          "dead_letters",
+          "canonical_debt",
+          "ledger"
+        ]
+      },
+      "evaluate_artifact": {
+        "ready": true,
+        "blocking": false,
+        "tier": "ready",
+        "reads": [
+          "dead_letters",
+          "canonical_debt",
+          "ledger"
+        ]
+      },
+      "evaluate_completion": {
+        "ready": true,
+        "blocking": false,
+        "tier": "ready",
+        "reads": [
+          "ledger"
+        ]
+      }
+    }
+  },
+  "distribution_metadata": {
+    "path": "dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "tests": {
+    "core": {
+      "counts": {
+        "upstream.core.tests.test_code_traceability_application": 32,
+        "upstream.core.tests.test_code_traceability_contracts": 35,
+        "upstream.core.tests.test_code_traceability_gate": 17,
+        "upstream.core.tests.test_cognitive_closeout_gate": 13,
+        "upstream.core.tests.test_cognitive_readiness_s1_2": 19,
+        "upstream.core.tests.test_contextual_code_investigation_outcomes": 10
+      },
+      "log": {
+        "path": "inventory/evidence/gate-reviews/evidence/core-pytest.log",
+        "sha256": "e0035fed41c53be1dc092dd8f77966cab050a7af7793463608a05125f1a67627"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/evidence/core-junit.xml",
+        "sha256": "0dcffefd84b096a4733d1bf46c3a86acbc9e2cb212072e483293f10548f032b9"
+      },
+      "terminal": {
+        "path": "inventory/evidence/gate-reviews/evidence/core-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/evidence/core-selection.json",
+        "sha256": "06e5040d76a3f2af42d51c32db6ffbb2077efa872c206a8979f462541c1e3cfc"
+      }
+    },
+    "community": {
+      "counts": {
+        "tests.test_code_traceability_persistence": 25,
+        "tests.test_code_traceability_transport_parity": 30,
+        "tests.test_cognitive_closeout_source_observation": 7,
+        "tests.test_kg_cognitive_source_adapter": 49
+      },
+      "log": {
+        "path": "inventory/evidence/gate-reviews/evidence/community-pytest.log",
+        "sha256": "b7397f3d5035b171974875385e080298665d9fe013481cd797ffd882f7432152"
+      },
+      "junit": {
+        "path": "inventory/evidence/gate-reviews/evidence/community-junit.xml",
+        "sha256": "06bd1402d26c6083619f60881818215e6c5e27c4e98856125a3a15545b3f7442"
+      },
+      "terminal": {
+        "path": "inventory/evidence/gate-reviews/evidence/community-exit.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "selection": {
+        "path": "inventory/evidence/gate-reviews/evidence/community-selection.json",
+        "sha256": "818dd8a77e5406a490898977fc11cde8fc6653255350daf8e3ce7b9d28f1b28a"
+      }
+    }
+  },
+  "test_replay": {
+    "review": "evidence",
+    "runner": "scripts/replay_lite_gate_reviews.py",
+    "installation": {
+      "path": "inventory/evidence/gate-reviews/installation.json",
+      "sha256": "17137faf13c58393e27b437d3b1781ae211bb602aa3ab112fd64a94b5a59489e"
+    }
+  }
+}

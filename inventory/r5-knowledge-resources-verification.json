@@ -1,0 +1,447 @@
+{
+  "authority": [
+    "K09",
+    "A1-08"
+  ],
+  "upstream": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "shipped_frontend": true
+  },
+  "lite_wheel_sha256": "85e53da516df4a3f16b36133908d018b318357ebc653f5650782eb90fc5e547d",
+  "frontend_tree_sha256": "f56cc920f8e188565fdf76f6ce0fe44c72bb896c44ea7f4998796a738eea5d7a",
+  "isolation": "Two disposable homes. Both served their real frontends over loopback. No route interception.",
+  "native_crud": {
+    "ideation": {
+      "create": 201,
+      "read": 200,
+      "preview": "# Native recovery",
+      "delete": 204,
+      "read_after_delete": 404,
+      "resource_version": "1"
+    },
+    "refinement": {
+      "create": 201,
+      "read": 200,
+      "preview": "# Native recovery",
+      "delete": 204,
+      "read_after_delete": 404,
+      "resource_version": "1"
+    },
+    "spec": {
+      "created_in_ui": true,
+      "read_and_list": true,
+      "markdown_preview": true,
+      "deleted_in_ui": true,
+      "read_after_delete": 404
+    },
+    "attachment": {
+      "uploaded_downloaded_and_deleted_in_ui": true,
+      "read_after_delete": 404,
+      "different_board": 404,
+      "bytes": 54
+    }
+  },
+  "native_reference_and_snapshot": {
+    "scopeRevision": 2,
+    "items": [
+      {
+        "mode": "reference",
+        "resource_version": "1",
+        "stale": false,
+        "inherited": true,
+        "attachment_kind": "inherited_reference",
+        "source_type": "spec",
+        "source_revision": "1",
+        "content": "# Recovery steps\n\nUse the saved reference before retrying."
+      },
+      {
+        "mode": "snapshot",
+        "resource_version": "1",
+        "stale": false,
+        "inherited": true,
+        "attachment_kind": "inherited_reference",
+        "source_type": "spec",
+        "source_revision": "1",
+        "content": "# Recovery steps\n\nUse the saved reference before retrying."
+      }
+    ],
+    "canonicalDigestVerified": true,
+    "attachmentBytes": 54,
+    "stale_assignment_rejected": 409,
+    "same_assignment_replayed": true,
+    "different_board_effective_resources": 404,
+    "restart_equal_on_both_runtimes": true,
+    "upstream_projection": "The Workspace returns inherited_reference for both modes on these fixtures. The assignment endpoint preserves the distinct reference and snapshot modes.",
+    "temporal_regression_tests": "tests/test_spec_b_knowledge_propagation_e2e.py"
+  },
+  "installed_mcp": {
+    "reference": {
+      "source_id": "f20f5aac-eafb-4706-94e2-7ee4d1e0eac0",
+      "root_id": "71beb144-6fda-4206-87e9-5454bb5fb5a7",
+      "revision": "1",
+      "digest": "6f14f105133f4a6c065a0c7d07f786049f2f3b438ab52e0c375ed7fd897512af"
+    },
+    "snapshot": {
+      "source_id": "f20f5aac-eafb-4706-94e2-7ee4d1e0eac0",
+      "root_id": "71beb144-6fda-4206-87e9-5454bb5fb5a7",
+      "revision": "1",
+      "digest": "6f14f105133f4a6c065a0c7d07f786049f2f3b438ab52e0c375ed7fd897512af"
+    },
+    "mcp_edit": {
+      "title": "Revised workbook",
+      "resource_id": "c3c276ce-c7f0-4ce0-ada6-588071218b23",
+      "revision": "50d8156568f987790b32737387b4295e5800fa8809eef200534528fc8720dc38",
+      "source_hash": "631d50c926e81cd735b0223372449099e3eda054165e111058f90cc6e007a2b8",
+      "search_match": {
+        "type": "knowledge_base",
+        "id": "c3c276ce-c7f0-4ce0-ada6-588071218b23"
+      }
+    },
+    "list_matches_rest": true,
+    "read_matches_native_content": true,
+    "edit_replayed_and_stale_revision_rejected": true,
+    "restart_equal": true
+  },
+  "openapi": {
+    "identical_routes": {
+      "/api/v1/cards/{card_id}/knowledge-assignments": [
+        "GET",
+        "PUT"
+      ],
+      "/api/v1/cards/{card_id}/knowledge-assignments/drop": [
+        "POST"
+      ],
+      "/api/v1/cards/{card_id}/knowledge-assignments/refresh": [
+        "POST"
+      ],
+      "/api/v1/cards/{card_id}/knowledge": [
+        "GET"
+      ],
+      "/api/v1/cards/{card_id}/knowledge/{kb_id}": [
+        "GET"
+      ],
+      "/api/v1/cards/{card_id}/knowledge/{kb_id}/download": [
+        "GET"
+      ],
+      "/api/v1/ideations/{ideation_id}/knowledge": [
+        "GET",
+        "POST"
+      ],
+      "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}": [
+        "DELETE",
+        "GET"
+      ],
+      "/api/v1/refinements/{refinement_id}/knowledge": [
+        "GET",
+        "POST"
+      ],
+      "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}": [
+        "DELETE",
+        "GET"
+      ],
+      "/api/v1/specs/{spec_id}/knowledge": [
+        "GET",
+        "POST"
+      ],
+      "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}": [
+        "DELETE",
+        "GET"
+      ],
+      "/api/v1/attachments/{board_id}/{card_id}": [
+        "POST"
+      ],
+      "/api/v1/attachments/{board_id}/{card_id}/{attachment_id}": [
+        "DELETE",
+        "GET"
+      ],
+      "/api/v1/resource-gate/{entity_type}/{entity_id}/effective-resources": [
+        "GET"
+      ]
+    },
+    "identical_reachable_schemas": [
+      "AttachmentResponse",
+      "Body_upload_attachment_api_v1_attachments__board_id___card_id__post",
+      "HTTPValidationError",
+      "IdeationKnowledgeCreate",
+      "IdeationKnowledgeResponse",
+      "IdeationKnowledgeSummary",
+      "KnowledgeAssignmentDropRequest",
+      "KnowledgeAssignmentRefreshRequest",
+      "KnowledgeAssignmentReplaceRequest",
+      "KnowledgeAssignmentState",
+      "KnowledgeAssignmentTechnicalProjection",
+      "KnowledgeMutationAssignmentResponse",
+      "KnowledgeMutationResponse",
+      "KnowledgePropagationMode",
+      "KnowledgeRefreshItemResponse",
+      "KnowledgeRefreshResponse",
+      "KnowledgeRelevanceEntityType",
+      "KnowledgeRelevanceLinkRequest",
+      "KnowledgeSelectionState",
+      "KnowledgeTechnicalReadResponse",
+      "RefinementKnowledgeCreate",
+      "RefinementKnowledgeResponse",
+      "RefinementKnowledgeSummary",
+      "SpecKnowledgeCreate",
+      "SpecKnowledgeResponse",
+      "SpecKnowledgeSummary",
+      "ValidationError"
+    ]
+  },
+  "unchanged_ui_component_sources": [
+    "resources/KnowledgeWorkspace.tsx",
+    "specs/SpecKnowledgeResources.tsx",
+    "refinements/RefinementResourcesPanel.tsx",
+    "kanban/CardKnowledgeTab.tsx",
+    "kanban/CardResourcesPanel.tsx"
+  ],
+  "tests": {
+    "baseline_pytest_passed": 28,
+    "lite_pytest_passed": 36,
+    "lite_vitest_passed": 53,
+    "chromium_passed_each_runtime": 2,
+    "browser_suite": "frontend/tests/e2e/installed-knowledge-resources.spec.ts"
+  },
+  "screenshots": {
+    "output/playwright/r5-knowledge-resources/baseline/card-attachments.png": "968209f8971ff3c6e3b975fbd8cc9bcfcf3f802141514be95a89127f3452c043",
+    "output/playwright/r5-knowledge-resources/baseline/card-knowledge.png": "f178d2181c8fbe16308c9cc832db32d48054512771c4a1dd52cdc2dc2b657428",
+    "output/playwright/r5-knowledge-resources/baseline/spec-knowledge.png": "d81e905e7fb0aa2cdcfce236d5ecd4bf9d8914a18dcd4b70021ff96e38c0d046",
+    "output/playwright/r5-knowledge-resources/lite/card-attachments.png": "968209f8971ff3c6e3b975fbd8cc9bcfcf3f802141514be95a89127f3452c043",
+    "output/playwright/r5-knowledge-resources/lite/card-knowledge.png": "3495f9e349df763fb2851e717e31db56ada88370e39862a63f6604c1105c36f4",
+    "output/playwright/r5-knowledge-resources/lite/spec-knowledge.png": "0ae8d042479159ce24881264fdcf7a620a8f7fa03180ec4f6535627b748ff713"
+  },
+  "attachment_transport_requalification": {
+    "source_commit": "54364de4e084674eb27ce142c6aec3cfbb8a2e22",
+    "wheel_runtime_commit": "fc0edd790b5b3cf255ef884ab91a0f3e97143510",
+    "wheel_sha256": "10c8abd3dc9105207a6d13c309308f6234bb5731a725d7fdcf628d0f4b9a29d9",
+    "runtime_sources_identical": true,
+    "native_tool": "okto_pulse_upload_attachment",
+    "lite_tool": "pulse_resource_save",
+    "rest_route": "POST /api/v1/attachments/{board_id}/{card_id}",
+    "transport_inputs": [
+      "Native MCP supports inline Base64 or a configured ingestion resolver reference as mutually exclusive inputs.",
+      "The retained REST path accepts the resolved bytes as a multipart file, with the original filename and media type.",
+      "Lite MCP accepts inline Base64 with a 1 MiB bound and Board-scoped saved resource references. The original multipart route preserves its configured upload limit."
+    ],
+    "verified_behavior": [
+      "Native inline, native reference and operator REST accepted the same binary contents and metadata. Each successful write logged one upload.",
+      "All three objects downloaded through the same retained REST route with identical content, content type, length and original filename.",
+      "The native handler rejected simultaneous inline and reference inputs. The separate Lite suite exercised typed scope, reuse and atomic file rollback."
+    ],
+    "backend_tests": {
+      "passed": 21,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 90.365,
+      "junit_sha256": "c4159fab53de062f8562461dfcb3ae3c60e09c5188323193a88aa8aa3677ffa9",
+      "case_ids": [
+        "tests.test_attachment_storage_compensation::test_delete_rejects_paths_outside_storage_scope",
+        "tests.test_attachment_storage_compensation::test_restore_after_purge_fails_closed_without_recreating_namespace",
+        "tests.test_attachment_storage_compensation::test_restore_is_idempotent_and_refuses_to_clobber",
+        "tests.test_attachment_storage_compensation::test_restore_rejects_paths_outside_base_dir",
+        "tests.test_attachment_storage_compensation::test_save_load_delete_restore_preserves_bytes_and_path",
+        "tests.test_attachment_storage_compensation::test_save_publishes_atomically_and_cleans_failed_temporary",
+        "tests.test_lite_mcp_resources::test_lite_resource_saves_use_native_storage_and_revisions",
+        "tests.test_r02_imp1_attachment_storage_provider::test_attachment_upload_preserves_native_bytes_and_multipart_metadata",
+        "tests.test_r02_imp1_attachment_storage_provider::test_card_not_in_board_returns_404",
+        "tests.test_r02_imp1_attachment_storage_provider::test_download_non_ascii_filename_uses_rfc5987",
+        "tests.test_r02_imp1_attachment_storage_provider::test_download_serves_through_storage_provider_preserving_contract",
+        "tests.test_r02_imp1_attachment_storage_provider::test_endpoint_module_holds_no_fileresponse_path_bypass",
+        "tests.test_r02_imp1_attachment_storage_provider::test_file_missing_on_disk_returns_controlled_404",
+        "tests.test_r02_imp1_attachment_storage_provider::test_invalid_filename_is_rejected_before_filesystem_with_typed_envelope[bad:name.txt]",
+        "tests.test_r02_imp1_attachment_storage_provider::test_invalid_filename_is_rejected_before_filesystem_with_typed_envelope[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+        "tests.test_r02_imp1_attachment_storage_provider::test_missing_storage_provider_fails_closed_no_path_fallback",
+        "tests.test_r02_imp1_attachment_storage_provider::test_unknown_attachment_returns_404",
+        "tests.test_r02_imp1_attachment_storage_provider::test_upload_accepts_content_exactly_at_configured_size_limit",
+        "tests.test_r02_imp1_attachment_storage_provider::test_upload_download_delete_roundtrip_real_adapter",
+        "tests.test_r02_imp1_attachment_storage_provider::test_upload_reader_consumes_at_most_limit_plus_one_byte",
+        "tests.test_r02_imp1_attachment_storage_provider::test_upload_rejects_content_above_configured_size_without_side_effects"
+      ]
+    },
+    "installed_http_probe": {
+      "disposable_home": true,
+      "binary_sha256": "5458c23abbce8d80a1b5b46d0555aa348c762d344e86b9f833d54ce982f3832f",
+      "binary_size": 1049600,
+      "multipart_round_trip": true,
+      "foreign_board_status": 404,
+      "after_delete_status": 404
+    },
+    "verified_rest_mappings": 89,
+    "original_stores_used": false
+  },
+  "knowledge_creation_requalification": {
+    "runtime_commit": "f8660215ec669928f36ac8da6c93dfd1994c0cc7",
+    "test_commit": "4b592c74ba29d51b702c9c892bf7324e666dc111",
+    "control_source_commit": "33225686",
+    "control": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 63.757,
+      "junit_sha256": "71caa3c13d1aa9cc10cc949b529d503bd669524a673c7bf1f2045e50b94b1a58",
+      "observed_generic_reason": "resource_save_rejected"
+    },
+    "qualified_backend": {
+      "passed": 58,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 93.639,
+      "junit_sha256": "41692f65fd19f406d7b7773f1ebff2948ac08e9ae13b0fdbf8304162ddcb34a8"
+    },
+    "boundary_docs": {
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 19.319,
+      "junit_sha256": "5411b9fd96256b052e7cf2fd2ea72b37efc406318cb40d6c13447d0b36473082",
+      "public_imports": 1519,
+      "private_imports": 0
+    },
+    "rest_mappings": {
+      "okto_pulse_add_ideation_knowledge": [
+        "POST /api/v1/ideations/{ideation_id}/knowledge"
+      ],
+      "okto_pulse_add_refinement_knowledge": [
+        "POST /api/v1/refinements/{refinement_id}/knowledge"
+      ],
+      "okto_pulse_add_spec_knowledge": [
+        "POST /api/v1/specs/{spec_id}/knowledge"
+      ]
+    },
+    "verified_behavior": [
+      "Native references, REST body text and Lite body content persisted the same semantic fields in Ideation, Refinement and Spec.",
+      "Governance metadata, the canonical projection and each identity-bound content digest survived normal detail reads.",
+      "Lite repeated the successful create without an extra row. For invalid input, native MCP, REST and Lite agreed on the governed refusal and its field issues."
+    ],
+    "installed_invalid_metadata_probe": {
+      "disposable_home": true,
+      "typed_reason": "knowledge_governance_invalid_metadata",
+      "issue_count": 17,
+      "native_rest_http_status": 422,
+      "lite_mcp_matches_issues": true,
+      "unchanged_parent_records": true
+    },
+    "wheel_sha256": "4e277a705cf169b4059dd24f04aec5ca714c62ada5c92f02df909ecca646855f",
+    "wheel_source_members_compared": [
+      "src/pulse_lite/adapters/lite_mcp_host.py",
+      "src/pulse_lite/inbound/lite_mcp_errors.py",
+      "src/pulse_lite/inbound/lite_mcp_resources.py"
+    ],
+    "installed_rest_mappings": 92,
+    "public_contracts_unchanged": 38,
+    "openapi_paths": 376,
+    "openapi_schemas": 804,
+    "openapi_unchanged": true,
+    "original_stores_used": false
+  },
+  "entity_detail_acceptance": {
+    "A26": "PASS",
+    "current_wheel_sha256": "4e277a705cf169b4059dd24f04aec5ca714c62ada5c92f02df909ecca646855f",
+    "paired_browser_scopes": {
+      "ideation": "Resources > Knowledge > Entity runbook, Markdown preview and source label",
+      "story": "Mockups in Story details, saved HTML preview and authoring control"
+    },
+    "other_detail_scopes_with_captures": {
+      "refinement": "output/playwright/r5-mockup-ancestry-lite/refinement-mockups.png",
+      "spec": "output/playwright/r5-knowledge-resources/lite/spec-knowledge.png",
+      "card_attachments": "output/playwright/r5-knowledge-resources/lite/card-attachments.png",
+      "card_inherited_mockup": "output/playwright/r5-mockup-ancestry-lite/card-mockup-ancestry.png"
+    },
+    "complementary_evidence": [
+      "inventory/r5-a1-mockup-ancestry-verification.json",
+      "inventory/r5-a1-design-resources-verification.json",
+      "inventory/r5-a1-mermaid-verification.json"
+    ],
+    "observations": [
+      "Both viewports showed the native resource previews. The Ideation header has the additional authorized Evaluating transition in Lite.",
+      "The tagged server returned 503 for the initial Board graph activation request. Both resource previews still loaded from the native API.",
+      "The browser logs contained the same iframe sandbox annotation in both versions. Mockup sanitization is covered by the separate A88 case."
+    ],
+    "no_request_interception": true,
+    "captures": {
+      "output/playwright/r5-entity-detail-resources/baseline/story-mockup-desktop.png": "9213cca5be024a6fa7255e2cb4ecc963b3645d8d1325a8527246c77ac41c4cc5",
+      "output/playwright/r5-entity-detail-resources/baseline/story-mockup-desktop.yml": "2f03fd660bde6db6efe9dc7c7e0461f9939bf0d3aed0f8a938f43b4bf5fe6242",
+      "output/playwright/r5-entity-detail-resources/baseline/story-mockup-mobile.png": "2b996672e26e95075d54c75f1544e934fa3642d2524dfef8a8d528ef1b9d3c87",
+      "output/playwright/r5-entity-detail-resources/baseline/story-mockup-mobile.yml": "ca02f9387c0a85b6399eb607cb39a03b2e370cfaff9b04228926d15850360829",
+      "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.png": "17dba50d28e81a5e5b5cb5e54b8281c848e88e4ae3cf5e54a1c84b87763e7549",
+      "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.yml": "931267ef7b6b8ece92a862b6a6386cada17fade007108959dbbfb49a4f0355b9",
+      "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-mobile.png": "c8f34e5fc35a54f2568e1c6604bb6d4359809ef9124729072934ca592bf3e0f8",
+      "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-mobile.yml": "9699b008a8806f835734b81b3b5c7b131103ff794af0d018230a180c550dab49",
+      "output/playwright/r5-entity-detail-resources/lite/story-mockup-desktop.png": "08ec6493693cc8b81798518ac14e406862f8f3f82ebf10bc78c0bb6419a3e2c8",
+      "output/playwright/r5-entity-detail-resources/lite/story-mockup-desktop.yml": "493acfb8b314494abbe722c7406e1b4a16b47f6839b7128da48cb250f78954c5",
+      "output/playwright/r5-entity-detail-resources/lite/story-mockup-mobile.png": "a776e95ea0d6446af7da1c6bad9ad244ecfed0500409261fa130a11f36d2b4b6",
+      "output/playwright/r5-entity-detail-resources/lite/story-mockup-mobile.yml": "5568ed97c1b4c6497e3d239e57c14dcb84b10756770533d4bf7db7f5c622cacc",
+      "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-desktop.png": "894a898b4e17f3e014d1e85fc69749716e80a8188a9582bd9b5882279dda5f64",
+      "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-desktop.yml": "cdd1de9cb07c1d780b2971d0f884de79088731899ac591f4ff06d391c3d0a6ea",
+      "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-mobile.png": "edbe84cdc36bd379d67768b3776f3e526fe2725f62337d5b90364db1e61d9a19",
+      "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-mobile.yml": "2f8914ba09b747ff7a5bd1275635bd47ae0d2c146993a87c1f2f29b7f0979982"
+    },
+    "original_stores_used": false,
+    "yaml_line_endings_normalized_for_hash": true,
+    "pixel_comparison": {
+      "method": "Unmasked RGB equality at each pixel. Bounds use the image coordinates of the recorded viewport.",
+      "pairs": {
+        "story-mockup-desktop": {
+          "baseline": "output/playwright/r5-entity-detail-resources/baseline/story-mockup-desktop.png",
+          "lite": "output/playwright/r5-entity-detail-resources/lite/story-mockup-desktop.png",
+          "width": 1365,
+          "height": 900,
+          "changed_pixels": 35460,
+          "changed_percent": 2.8864,
+          "difference_bounds_px": [
+            4,
+            778,
+            1352,
+            900
+          ]
+        },
+        "story-mockup-mobile": {
+          "baseline": "output/playwright/r5-entity-detail-resources/baseline/story-mockup-mobile.png",
+          "lite": "output/playwright/r5-entity-detail-resources/lite/story-mockup-mobile.png",
+          "width": 390,
+          "height": 844,
+          "changed_pixels": 12233,
+          "changed_percent": 3.7164,
+          "difference_bounds_px": [
+            4,
+            728,
+            377,
+            844
+          ]
+        },
+        "ideation-knowledge-desktop": {
+          "baseline": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.png",
+          "lite": "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-desktop.png",
+          "width": 1365,
+          "height": 900,
+          "changed_pixels": 48715,
+          "changed_percent": 3.9654,
+          "difference_bounds_px": [
+            4,
+            116,
+            1352,
+            900
+          ]
+        },
+        "ideation-knowledge-mobile": {
+          "baseline": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-mobile.png",
+          "lite": "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-mobile.png",
+          "width": 390,
+          "height": 844,
+          "changed_pixels": 30069,
+          "changed_percent": 9.1351,
+          "difference_bounds_px": [
+            4,
+            113,
+            377,
+            844
+          ]
+        }
+      }
+    }
+  }
+}

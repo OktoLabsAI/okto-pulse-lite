@@ -1,0 +1,2771 @@
+{
+  "scope": "Installed Community v0.4.3 and current Lite, with native empty Board over loopback.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "reconstructed_wheels": [
+      {
+        "path": "D:/tmp/r5-vis-252d/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "10711d553dadc103564314514961110513bcb1989032a316d7fbfbbf7598f363"
+      },
+      {
+        "path": "D:/tmp/r5-vis-252d/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "9de20b79281f4cf8d900197499dd6d586d414e1207c141617e4fd831dec2c718"
+      }
+    ]
+  },
+  "candidate": "252d2136",
+  "candidate_wheel_sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+  "runtime": {
+    "playwright": "1.59.1",
+    "viewport": {
+      "desktop": [
+        1440,
+        1000
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "served_assets": {
+      "baseline": {
+        "count": 77,
+        "embedded_member_count": 79,
+        "primary": {
+          "path": "D:/tmp/r5-vis-252d/pair-retry/baseline-frontend-proof.json",
+          "sha256": "54c681c906f3cc5aabfdab5119476ee3ad1018243453b76fa21e41187ffa84f7"
+        },
+        "settled_design_system": {
+          "path": "D:/tmp/r5-vis-252d/settled-design/baseline-frontend-proof.json",
+          "sha256": "54c681c906f3cc5aabfdab5119476ee3ad1018243453b76fa21e41187ffa84f7"
+        }
+      },
+      "lite": {
+        "count": 78,
+        "embedded_member_count": 80,
+        "primary": {
+          "path": "D:/tmp/r5-vis-252d/pair-retry/candidate-frontend-proof.json",
+          "sha256": "1ac88a87dd4e510ead2b4223030fee52edd8e8173698656123c15804c4df5554"
+        },
+        "settled_design_system": {
+          "path": "D:/tmp/r5-vis-252d/settled-design/candidate-frontend-proof.json",
+          "sha256": "1ac88a87dd4e510ead2b4223030fee52edd8e8173698656123c15804c4df5554"
+        }
+      }
+    }
+  },
+  "workflows": {
+    "light": {
+      "baseline_primary": {
+        "count": 20,
+        "viewports": {
+          "desktop": 10,
+          "mobile": 10
+        },
+        "junit": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/primary-junit.xml",
+          "sha256": "d0fa98d21e3c37272e6a6b8ded4b67daca342bd3e8841c186a8fd3fc5c7f4f3c"
+        }
+      },
+      "baseline_design-system": {
+        "count": 2,
+        "viewports": {
+          "desktop": 1,
+          "mobile": 1
+        },
+        "junit": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/design-system-junit.xml",
+          "sha256": "ba32b6b401dfa302d6c4b6541f7b322401c15e17a490736e70797bca4834f811"
+        }
+      },
+      "lite_primary": {
+        "count": 20,
+        "viewports": {
+          "desktop": 10,
+          "mobile": 10
+        },
+        "junit": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/primary-junit.xml",
+          "sha256": "aea757030671ae7f6365bc08fdf330b449fe9ab0b870d9e07ca54ab2a6fa70ac"
+        }
+      },
+      "lite_design-system": {
+        "count": 2,
+        "viewports": {
+          "desktop": 1,
+          "mobile": 1
+        },
+        "junit": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/design-system-junit.xml",
+          "sha256": "2dc342b3d4cd9666505fa228e3747129425b476ce0cc7f06efd0a5c6c31e947a"
+        }
+      }
+    },
+    "dark": {
+      "baseline_primary": {
+        "count": 20,
+        "viewports": {
+          "desktop": 10,
+          "mobile": 10
+        },
+        "junit": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/primary-junit.xml",
+          "sha256": "ef6d082dbfeba668177e8c30672d822e44885717f6f76bcb4e9bab08ddfa7a2e"
+        }
+      },
+      "baseline_design-system": {
+        "count": 2,
+        "viewports": {
+          "desktop": 1,
+          "mobile": 1
+        },
+        "junit": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/design-system-junit.xml",
+          "sha256": "8d72591122bbe76ef3f6272f5d3952c24628fed608d17483605b4dbdd03c2071"
+        }
+      },
+      "lite_primary": {
+        "count": 20,
+        "viewports": {
+          "desktop": 10,
+          "mobile": 10
+        },
+        "junit": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/primary-junit.xml",
+          "sha256": "9d0f0f1bc65b6d25d1cc4a4e0da64e77aaa19ec7c1e80197851e5eeb97612d18"
+        }
+      },
+      "lite_design-system": {
+        "count": 2,
+        "viewports": {
+          "desktop": 1,
+          "mobile": 1
+        },
+        "junit": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/design-system-junit.xml",
+          "sha256": "95851f7240fc95b3f39122c01ddfc42b68854bfcc4380858e567a38ac9b4ac7c"
+        }
+      }
+    }
+  },
+  "raw_pair_measurement": {
+    "path": "D:/tmp/r5-vis-252d/current-comparison.json",
+    "sha256": "96cb6009dbe9460d00c1ba04bc97fe0e897be36d34caae5f08570eca03e426ff"
+  },
+  "pairs": {
+    "light": {
+      "desktop-about.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 124003,
+        "bounding_box": [
+          447,
+          8,
+          993,
+          1000
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-about.png",
+          "sha256": "2c276d0153041d9a356a628f2d977dc04b64971b79097ddd8b56ca0c0f46fd21"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-about.png",
+          "sha256": "dc2fb5a63f3add808750b18face1573d4077e802d0410424c40a3391b34f37dd"
+        }
+      },
+      "desktop-agents-board-access.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 33647,
+        "bounding_box": [
+          309,
+          63,
+          1440,
+          359
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-agents-board-access.png",
+          "sha256": "49da2fd03db772342e8312e8d8e99a5c28de20d88766728fa578e5c551e49af0"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-agents-board-access.png",
+          "sha256": "e486304519943c750ef4d3b0fe219642e819fbabada566ffaeb69c65439d0802"
+        }
+      },
+      "desktop-agents-key-setup.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 109243,
+        "bounding_box": [
+          297,
+          445,
+          1143,
+          710
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-agents-key-setup.png",
+          "sha256": "cdfaa8bedd7e105652de2c78c207578578a9662fd23a70b20aa5be2997e9f5bc"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-agents-key-setup.png",
+          "sha256": "929ef1258c71519945060425708ea9821a597f1d5828caa81f769fde5412f7fb"
+        }
+      },
+      "desktop-analytics.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-analytics.png",
+          "sha256": "a58cde838ec63cd57a718429ca05b8f5d611ba18e481a0ac0716f4b33564338f"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-analytics.png",
+          "sha256": "a58cde838ec63cd57a718429ca05b8f5d611ba18e481a0ac0716f4b33564338f"
+        }
+      },
+      "desktop-board-settings.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-board-settings.png",
+          "sha256": "f2def11018d8356a216b4ffd098816fd7b3620d66f0c636360b10668ab573022"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-board-settings.png",
+          "sha256": "f2def11018d8356a216b4ffd098816fd7b3620d66f0c636360b10668ab573022"
+        }
+      },
+      "desktop-board-tabs.png": {
+        "size": [
+          208,
+          38
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-board-tabs.png",
+          "sha256": "667135f19e79277b822c9086d54f792dbda0084c48cb4416782dbf36aceb7c54"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-board-tabs.png",
+          "sha256": "667135f19e79277b822c9086d54f792dbda0084c48cb4416782dbf36aceb7c54"
+        }
+      },
+      "desktop-dark-board.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-dark-board.png",
+          "sha256": "315211a8c4b76d2600683e9401ea3e17aa30048617643dda230e8a77f18b00c3"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-dark-board.png",
+          "sha256": "315211a8c4b76d2600683e9401ea3e17aa30048617643dda230e8a77f18b00c3"
+        }
+      },
+      "desktop-dark-header-menu.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 60414,
+        "bounding_box": [
+          1042,
+          59,
+          1440,
+          591
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-dark-header-menu.png",
+          "sha256": "ece1a7493b1daa96b0546a782787bf04858e89d02ef7305ce9c65f73cb0d101a"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-dark-header-menu.png",
+          "sha256": "13c4056a785e041ec53d2b52bb02db678b97b0ee75887d0f7c1c1a4d7f318fc4"
+        }
+      },
+      "desktop-design-system.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-design-system.png",
+          "sha256": "1cc865e6d8260ddcd5f3de7031c826d976d4b017a3e12cffeb978864a01e43c9"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-design-system.png",
+          "sha256": "1cc865e6d8260ddcd5f3de7031c826d976d4b017a3e12cffeb978864a01e43c9"
+        }
+      },
+      "desktop-guidelines.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-guidelines.png",
+          "sha256": "31e6ce4f9526312eebbabe88d362ecf5b81b80c1f369ce23bc6c341be3931baf"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-guidelines.png",
+          "sha256": "31e6ce4f9526312eebbabe88d362ecf5b81b80c1f369ce23bc6c341be3931baf"
+        }
+      },
+      "desktop-header-menu.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 20743,
+        "bounding_box": [
+          1184,
+          336,
+          1440,
+          591
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-header-menu.png",
+          "sha256": "92aa8d510dbab7f10407320e245f989511ff78d4cf1f56865076c911fc9ed6d9"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-header-menu.png",
+          "sha256": "93679d6acbb7f95489454bbae8954228a58e04d4ebbb2b24ee0522c82d0c454a"
+        }
+      },
+      "desktop-help-bug.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 15712,
+        "bounding_box": [
+          267,
+          118,
+          1174,
+          924
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-help-bug.png",
+          "sha256": "69a4f13c75ba140688400a034b4f1a4d39292e1800761a9899f3f00135ed77a6"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-help-bug.png",
+          "sha256": "59d45fcd88b23e917e10120893645076f652db33304ff56715cd36fa93a17a97"
+        }
+      },
+      "desktop-help-governance.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 2153,
+        "bounding_box": [
+          267,
+          118,
+          811,
+          242
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-help-governance.png",
+          "sha256": "bec0d02c75b003e8d9fd6ce28f5b8366bd1d1b96aee3ab8aa0145bf773eb2c00"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-help-governance.png",
+          "sha256": "8486848e3e5ba81d6136c932713d2e71e119db760588e54c82358faa372c90f4"
+        }
+      },
+      "desktop-help.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 146656,
+        "bounding_box": [
+          267,
+          118,
+          1206,
+          924
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-help.png",
+          "sha256": "703a8f1840d35de0590fd62a0a2044f5b848a1c4a687c5aa2abfc89380799eb2"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-help.png",
+          "sha256": "02c67c05e031fe87dc196c2e11b13094a02ca59c27e393c94112bc2d6f06e034"
+        }
+      },
+      "desktop-ideations.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-ideations.png",
+          "sha256": "742709a5eacd19c7a43490d5cd291706b4b506aa827d9d908b0433a6e202e6c3"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-ideations.png",
+          "sha256": "742709a5eacd19c7a43490d5cd291706b4b506aa827d9d908b0433a6e202e6c3"
+        }
+      },
+      "desktop-knowledge-graph.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 10514,
+        "bounding_box": [
+          16,
+          574,
+          240,
+          766
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-knowledge-graph.png",
+          "sha256": "4da7db7ece3a99dcc2cbfbe742b47b1f7ac5c3d0831b0306a0e1c37f23636a8a"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-knowledge-graph.png",
+          "sha256": "375c642bade239231964866d61120fb2fe7212ebb60e678a510f990e73fc9586"
+        }
+      },
+      "desktop-refinements.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-refinements.png",
+          "sha256": "8b64ae636d8c8f9f313b274fa10fb56b7bd90386f1bfd8f7aee7ad814b3a25c1"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-refinements.png",
+          "sha256": "8b64ae636d8c8f9f313b274fa10fb56b7bd90386f1bfd8f7aee7ad814b3a25c1"
+        }
+      },
+      "desktop-reviewer-policy.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 158571,
+        "bounding_box": [
+          297,
+          400,
+          1143,
+          878
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-reviewer-policy.png",
+          "sha256": "86991ae7c0b9df3f6a93188b09d8b542c1153b02ba062a1757e5088f9054bc19"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-reviewer-policy.png",
+          "sha256": "fd3fbda7f806b10ec81888fd04f0cc2cd506a6cad6ed2505b1b9dce9c652bee0"
+        }
+      },
+      "desktop-specs.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-specs.png",
+          "sha256": "958d6af43ee4894c03c6829e35f15d68f5d48fd64fb2bc4dfa0b41a931f6fa9e"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-specs.png",
+          "sha256": "958d6af43ee4894c03c6829e35f15d68f5d48fd64fb2bc4dfa0b41a931f6fa9e"
+        }
+      },
+      "desktop-stories.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-stories.png",
+          "sha256": "5c1a9f8cf6d9570b3469f54e7fed1494d2e4ddc2147e71f0d213752f93c3ba76"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-stories.png",
+          "sha256": "5c1a9f8cf6d9570b3469f54e7fed1494d2e4ddc2147e71f0d213752f93c3ba76"
+        }
+      },
+      "desktop-tasks.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/desktop-tasks.png",
+          "sha256": "63eb331f5f7adc72b84b09989c2d634dfdeb3b8caa5e4f777cd03b83c019fa61"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-tasks.png",
+          "sha256": "63eb331f5f7adc72b84b09989c2d634dfdeb3b8caa5e4f777cd03b83c019fa61"
+        }
+      },
+      "mobile-about.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 76519,
+        "bounding_box": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-about.png",
+          "sha256": "4fb6497c4a852e4b295976ddd05df16f8944f3d91710a9d63ffa081216b6f8cf"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-about.png",
+          "sha256": "93a5fe0835d4ba1fe478350da0204099a701790084527486783fec11c53d0a9c"
+        }
+      },
+      "mobile-agents-board-access.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 2875,
+        "bounding_box": [
+          37,
+          314,
+          287,
+          367
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-agents-board-access.png",
+          "sha256": "59e8b2b097f6c9094d36db7ea9d5b9fdf1cbc27e4df569be90faa340c277a0ee"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-agents-board-access.png",
+          "sha256": "7a8979e6af156d480508eee4b4525613e35c2d1d5b084a17c8bade9a36784aa2"
+        }
+      },
+      "mobile-agents-key-setup.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 52343,
+        "bounding_box": [
+          25,
+          437,
+          365,
+          702
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-agents-key-setup.png",
+          "sha256": "799cf7a3ba02d07d0275ddf6ae0a781281f0ef62ae44f7e160f6be64d8934c67"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-agents-key-setup.png",
+          "sha256": "db2d937e2f80c6e22c0dfcf3d7f26305f6aac761b998e99afcce83f56f95249f"
+        }
+      },
+      "mobile-analytics.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 136564,
+        "bounding_box": [
+          32,
+          115,
+          390,
+          844
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-analytics.png",
+          "sha256": "65d1102861a4419bdb0ee61d329885b0697514dee18fafdbbb058f89400d86cb"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-analytics.png",
+          "sha256": "3c965245524e9a6f6a1c517788f8089799cbeb769eb5ae033565c2afe78b38d0"
+        }
+      },
+      "mobile-board-settings.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 261,
+        "bounding_box": [
+          317,
+          72,
+          350,
+          104
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-board-settings.png",
+          "sha256": "267732198e667af851d50ee2f3196083f7d8f0e3265f62d51ab7abff8cdb8401"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-board-settings.png",
+          "sha256": "12b6d037fc9111c8c7a5987a4a9d0ab2846c2d4a7e514692862a0a433787e8f2"
+        }
+      },
+      "mobile-board-tabs.png": {
+        "size": [
+          208,
+          39
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-board-tabs.png",
+          "sha256": "ce685eff28a90a80e156da9e9d810e2c9fff48cf44e3aa1121684b84a8291cb7"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-board-tabs.png",
+          "sha256": "ce685eff28a90a80e156da9e9d810e2c9fff48cf44e3aa1121684b84a8291cb7"
+        }
+      },
+      "mobile-dark-board.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-dark-board.png",
+          "sha256": "ce6ab2fe5a4aea43b57ddc9e988d89613809092f0f5e6bb178ec4265ac241592"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-dark-board.png",
+          "sha256": "ce6ab2fe5a4aea43b57ddc9e988d89613809092f0f5e6bb178ec4265ac241592"
+        }
+      },
+      "mobile-dark-header-menu.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 20318,
+        "bounding_box": [
+          134,
+          339,
+          390,
+          594
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-dark-header-menu.png",
+          "sha256": "7728bf051f08528e5806a71fe15f39752e326146712956979e30845098a75f89"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-dark-header-menu.png",
+          "sha256": "ca5bdb11e489eec793e542a7d21d6a471ccb1354059d5c3d839ad8909fe26865"
+        }
+      },
+      "mobile-design-system.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-design-system.png",
+          "sha256": "59dd174817a3b5e65d5595069c4ffaa9d9e1a1eb54230b94742040fc8aa2369b"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-design-system.png",
+          "sha256": "59dd174817a3b5e65d5595069c4ffaa9d9e1a1eb54230b94742040fc8aa2369b"
+        }
+      },
+      "mobile-guidelines.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 135551,
+        "bounding_box": [
+          1,
+          59,
+          389,
+          801
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-guidelines.png",
+          "sha256": "3a9e6bfe52b1b1446000872b87056dd627f7dc680f28a1424447879950d34bb6"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-guidelines.png",
+          "sha256": "678459aee6c3edfa88d69b14cc61e3437f4a0328ad987c07317b9f001ca25249"
+        }
+      },
+      "mobile-header-menu.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 20754,
+        "bounding_box": [
+          134,
+          339,
+          390,
+          594
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-header-menu.png",
+          "sha256": "f046810a5c08608efc8da892c5c696af4ee0cff31a15f130862d82e77bf7f783"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-header-menu.png",
+          "sha256": "6e5885752cac30099aca0c0d629f6eb5f0bb0b554dc1b3ef6016cc848dc41663"
+        }
+      },
+      "mobile-help-bug.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-help-bug.png",
+          "sha256": "c115617e794719cb2633002cafedd4fa7dc50d443827178c60d508c603a99f16"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-help-bug.png",
+          "sha256": "c115617e794719cb2633002cafedd4fa7dc50d443827178c60d508c603a99f16"
+        }
+      },
+      "mobile-help-governance.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 30507,
+        "bounding_box": [
+          36,
+          371,
+          354,
+          779
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-help-governance.png",
+          "sha256": "c743570a8b711faceaef7632a8657456969b3f8e02a743b2d822fbdb7e114c5f"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-help-governance.png",
+          "sha256": "e2e3d0317d6e8edda0b0d4cb9c1b191a759c8e5f998827a470fa28b077e7f3b3"
+        }
+      },
+      "mobile-help.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 60129,
+        "bounding_box": [
+          36,
+          236,
+          354,
+          779
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-help.png",
+          "sha256": "0bd8f77f1bd690872461bd717216c9610f06e9b303024ab8d6e9309fefa9263f"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-help.png",
+          "sha256": "906ab47e6aafb3d526219ab4156f7b682de61c0428359117ab7d6baee8ea6368"
+        }
+      },
+      "mobile-ideations.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-ideations.png",
+          "sha256": "9cd513d96cc6196918ff677f71164f8b1a22f81af31d960d8df03458cb7156bd"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-ideations.png",
+          "sha256": "9cd513d96cc6196918ff677f71164f8b1a22f81af31d960d8df03458cb7156bd"
+        }
+      },
+      "mobile-knowledge-graph.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 50859,
+        "bounding_box": [
+          0,
+          26,
+          390,
+          844
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-knowledge-graph.png",
+          "sha256": "b3187ebe709a2054791c7d12f5c7dcb0ece742070db006dd2dbb2da20163c2c8"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-knowledge-graph.png",
+          "sha256": "511acd93ceff0eec90fc0be14574f17f9dc1d741efb75c529c7e27232e1d1909"
+        }
+      },
+      "mobile-refinements.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-refinements.png",
+          "sha256": "6782d582996efb71a7723008d482c41631970bccfc61a2b0acfcad351d3eeadb"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-refinements.png",
+          "sha256": "6782d582996efb71a7723008d482c41631970bccfc61a2b0acfcad351d3eeadb"
+        }
+      },
+      "mobile-reviewer-policy.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 72649,
+        "bounding_box": [
+          41,
+          72,
+          350,
+          730
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-reviewer-policy.png",
+          "sha256": "a8cb80d057a20875a48b00ba549c018162052d7bc5bbeeb37a92264ee1bcd420"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-reviewer-policy.png",
+          "sha256": "49cdf2104da88200b1aebbdd396c9ce609144d0c7fb0842112c65898649886f1"
+        }
+      },
+      "mobile-specs.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-specs.png",
+          "sha256": "eeb85b532f8ff122a19cbd2f2f2b83c05bd083e25dcd1222c08c1a00e4deea86"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-specs.png",
+          "sha256": "eeb85b532f8ff122a19cbd2f2f2b83c05bd083e25dcd1222c08c1a00e4deea86"
+        }
+      },
+      "mobile-stories.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-stories.png",
+          "sha256": "3f6a2a3b2d58e22e591f90d3d1ef30dd1704f44e462ecf11f753e45ff8f9300e"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-stories.png",
+          "sha256": "3f6a2a3b2d58e22e591f90d3d1ef30dd1704f44e462ecf11f753e45ff8f9300e"
+        }
+      },
+      "mobile-tasks.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/light/mobile-tasks.png",
+          "sha256": "05ebed9bb75d73ddad47d5a229d5bfdd86262797531dea4e41516c7580b49dab"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-tasks.png",
+          "sha256": "05ebed9bb75d73ddad47d5a229d5bfdd86262797531dea4e41516c7580b49dab"
+        }
+      }
+    },
+    "dark": {
+      "desktop-about.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 112896,
+        "bounding_box": [
+          447,
+          16,
+          986,
+          1000
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-about.png",
+          "sha256": "80b4d772e4a5a7d9c8bc8c864f3e880dea0f46aac6f945aa8f7087aee8154dd6"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-about.png",
+          "sha256": "d0cb14346db90680008e8a87ec2933f60d414cee65c5e8d51cefb2845d5253a3"
+        }
+      },
+      "desktop-agents-board-access.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 2978,
+        "bounding_box": [
+          309,
+          306,
+          573,
+          359
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-agents-board-access.png",
+          "sha256": "8cc6ed253b90b7511bf4b96e9897d122d364f8f756f0091edbd0ef7029ed6dd3"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-agents-board-access.png",
+          "sha256": "8b4acd2663528870a623424ae92bba9d7804a15d734852b7e5f30e86eb4134c4"
+        }
+      },
+      "desktop-agents-key-setup.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 117362,
+        "bounding_box": [
+          297,
+          445,
+          1143,
+          710
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-agents-key-setup.png",
+          "sha256": "287f15d9caf54ef9e44f901e5bb8cd242f2862c834719af8e2ef399bd60ccc42"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-agents-key-setup.png",
+          "sha256": "f547c1953cf7c44c331d60461780c07c9d80482a0206745f151930a64cb02e35"
+        }
+      },
+      "desktop-analytics.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 13,
+        "bounding_box": [
+          1019,
+          87,
+          1172,
+          89
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-analytics.png",
+          "sha256": "8abdc4b99ff3650276457c4f27b14818de32ce2b3d13765a2a394b867692e1a3"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-analytics.png",
+          "sha256": "5ac7054bcd06f5c9df082a681f1293c891316d3404528df6b798cebcad5778ca"
+        }
+      },
+      "desktop-board-settings.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-board-settings.png",
+          "sha256": "113d27119fa4dc2398a7bab90062b99474922076eeb3c39716e03c7e4eedd1c6"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-board-settings.png",
+          "sha256": "113d27119fa4dc2398a7bab90062b99474922076eeb3c39716e03c7e4eedd1c6"
+        }
+      },
+      "desktop-board-tabs.png": {
+        "size": [
+          208,
+          38
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-board-tabs.png",
+          "sha256": "ee43414b998b34d43c7dabf8304e5f70be7242ef8d32c99760f2fa97a6e94822"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-board-tabs.png",
+          "sha256": "ee43414b998b34d43c7dabf8304e5f70be7242ef8d32c99760f2fa97a6e94822"
+        }
+      },
+      "desktop-dark-board.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-dark-board.png",
+          "sha256": "315211a8c4b76d2600683e9401ea3e17aa30048617643dda230e8a77f18b00c3"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-dark-board.png",
+          "sha256": "315211a8c4b76d2600683e9401ea3e17aa30048617643dda230e8a77f18b00c3"
+        }
+      },
+      "desktop-dark-header-menu.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 20295,
+        "bounding_box": [
+          1184,
+          336,
+          1440,
+          591
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-dark-header-menu.png",
+          "sha256": "2c5875953fe1c23d6e57398684b96dc62ce19a4a6760bebefc27f6c370218bc4"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-dark-header-menu.png",
+          "sha256": "13c4056a785e041ec53d2b52bb02db678b97b0ee75887d0f7c1c1a4d7f318fc4"
+        }
+      },
+      "desktop-design-system.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-design-system.png",
+          "sha256": "d2ab2c7d19d8e99663337a480ff017e13be96397875494358eb2088b07c45018"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-design-system.png",
+          "sha256": "d2ab2c7d19d8e99663337a480ff017e13be96397875494358eb2088b07c45018"
+        }
+      },
+      "desktop-guidelines.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-guidelines.png",
+          "sha256": "9110d2aae6205701655df04b141300da530da1632b622a78e9952114e33479cf"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-guidelines.png",
+          "sha256": "9110d2aae6205701655df04b141300da530da1632b622a78e9952114e33479cf"
+        }
+      },
+      "desktop-header-menu.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 20295,
+        "bounding_box": [
+          1184,
+          336,
+          1440,
+          591
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-header-menu.png",
+          "sha256": "2c5875953fe1c23d6e57398684b96dc62ce19a4a6760bebefc27f6c370218bc4"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-header-menu.png",
+          "sha256": "13c4056a785e041ec53d2b52bb02db678b97b0ee75887d0f7c1c1a4d7f318fc4"
+        }
+      },
+      "desktop-help-bug.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 15710,
+        "bounding_box": [
+          267,
+          118,
+          1174,
+          924
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-help-bug.png",
+          "sha256": "3e4c2572f2245607ab1692cbda44441f5859a2d983ec9802aadcb5a9b1d7a7f9"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-help-bug.png",
+          "sha256": "a55215116e7dbbbb7f5856a53855cf4ae7a5dcae4e921877e0617205cae92cdc"
+        }
+      },
+      "desktop-help-governance.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 2178,
+        "bounding_box": [
+          225,
+          118,
+          811,
+          763
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-help-governance.png",
+          "sha256": "31024c420acbf9d886a33a410e4aaeb709ee0e4dcc54f12bb033ea1408b4e345"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-help-governance.png",
+          "sha256": "f89b54c6c737a286ed1a857201581c733652c666f3d08451b73d91014970d951"
+        }
+      },
+      "desktop-help.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 146656,
+        "bounding_box": [
+          267,
+          118,
+          1206,
+          924
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-help.png",
+          "sha256": "11a969e830534b501e7ef5e0e44bc8fe11e0877204b31dd5795698f6e4bc46b3"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-help.png",
+          "sha256": "7875a78739cfa9a3a22ef8caed6532275738421876133b9c29e1196016e9d6df"
+        }
+      },
+      "desktop-ideations.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-ideations.png",
+          "sha256": "58cf2c163854b4115d9e660e77d34460d87bfcdce546b2faddbe30a9c3446ccd"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-ideations.png",
+          "sha256": "58cf2c163854b4115d9e660e77d34460d87bfcdce546b2faddbe30a9c3446ccd"
+        }
+      },
+      "desktop-knowledge-graph.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-knowledge-graph.png",
+          "sha256": "eeef9dffa9bf95083849fe74324dc563368cecac0808a09501c2186efb6a2c74"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-knowledge-graph.png",
+          "sha256": "eeef9dffa9bf95083849fe74324dc563368cecac0808a09501c2186efb6a2c74"
+        }
+      },
+      "desktop-refinements.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-refinements.png",
+          "sha256": "1ff9488a792696e88460df7dbe673f89f548c1fd7d1d6d88637bdb657f2fa0f5"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-refinements.png",
+          "sha256": "1ff9488a792696e88460df7dbe673f89f548c1fd7d1d6d88637bdb657f2fa0f5"
+        }
+      },
+      "desktop-reviewer-policy.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 167345,
+        "bounding_box": [
+          297,
+          400,
+          1143,
+          878
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-reviewer-policy.png",
+          "sha256": "fb9e465475ed0ccc4e7ddb1563c0c22ab3f9b72120d78c9f88e2954476b2b712"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-reviewer-policy.png",
+          "sha256": "56eb4ca214dfc75535171c868603e65f7e64ba863a9dad0712fb0cf1eff775ea"
+        }
+      },
+      "desktop-specs.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-specs.png",
+          "sha256": "69c1994830cae3070c2c8665046414b716f73c35d3f46716213e76085422f2b6"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-specs.png",
+          "sha256": "69c1994830cae3070c2c8665046414b716f73c35d3f46716213e76085422f2b6"
+        }
+      },
+      "desktop-stories.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-stories.png",
+          "sha256": "ef30d4b3e146308c3525fd06810faee98edc2e4d145a15f6d8ec535836035ac2"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-stories.png",
+          "sha256": "ef30d4b3e146308c3525fd06810faee98edc2e4d145a15f6d8ec535836035ac2"
+        }
+      },
+      "desktop-tasks.png": {
+        "size": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/desktop-tasks.png",
+          "sha256": "1e8fe90e5f53b7a6e44e901948a43586cecd2d89c79a1725beec1f90f73e5e80"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-tasks.png",
+          "sha256": "1e8fe90e5f53b7a6e44e901948a43586cecd2d89c79a1725beec1f90f73e5e80"
+        }
+      },
+      "mobile-about.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 72806,
+        "bounding_box": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-about.png",
+          "sha256": "c8804bda0a16320f84eb5a85e6db860a413bf05c2535730417f8c0461dbf6635"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-about.png",
+          "sha256": "624f52d0e74199c88d7b1976a0356ea63cbc611760928d8c63e1d24b032218ee"
+        }
+      },
+      "mobile-agents-board-access.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 2875,
+        "bounding_box": [
+          37,
+          314,
+          287,
+          367
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-agents-board-access.png",
+          "sha256": "2275a9e2753f6c9b332cc7cbad6f06ad2ba2faa546886da31b07276d9ea54904"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-agents-board-access.png",
+          "sha256": "bcbeca9679011c0149d37e3d2c5c23d428efcd5859b91429410140ade154ad3d"
+        }
+      },
+      "mobile-agents-key-setup.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 55401,
+        "bounding_box": [
+          25,
+          437,
+          365,
+          702
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-agents-key-setup.png",
+          "sha256": "571d9a756fbe13a62b91f128965abc270410c693169c96e020fd589557254fa3"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-agents-key-setup.png",
+          "sha256": "919852d2917be89aa95e3ed4f263cf107b81d2f6f2e5ae5e2814ca695074cda2"
+        }
+      },
+      "mobile-analytics.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 135723,
+        "bounding_box": [
+          32,
+          115,
+          390,
+          844
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-analytics.png",
+          "sha256": "d14b8c97aa779442c30ea5df983413d3fcb47b4422d42a6b0a1538e6247e12a7"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-analytics.png",
+          "sha256": "c8cf253cf75fd112d2ab3d1d55543ef927e31c29d103060b33bbc6289c43a831"
+        }
+      },
+      "mobile-board-settings.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 389,
+        "bounding_box": [
+          317,
+          71,
+          351,
+          105
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-board-settings.png",
+          "sha256": "954ffc5135413e0cd3219a0db7c6a87ccafd10480f7afc6c7f10858fd60001c6"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-board-settings.png",
+          "sha256": "5f27d69a3c4e761b230ebb3967ca19b3e68c34aba07b0cb4427b32ed8d925aea"
+        }
+      },
+      "mobile-board-tabs.png": {
+        "size": [
+          208,
+          39
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-board-tabs.png",
+          "sha256": "f39e94ca2a4f43e9b4b6b539e653dac6c9aa07239231553e5643ef56ebcaa2b4"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-board-tabs.png",
+          "sha256": "f39e94ca2a4f43e9b4b6b539e653dac6c9aa07239231553e5643ef56ebcaa2b4"
+        }
+      },
+      "mobile-dark-board.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-dark-board.png",
+          "sha256": "ce6ab2fe5a4aea43b57ddc9e988d89613809092f0f5e6bb178ec4265ac241592"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-dark-board.png",
+          "sha256": "ce6ab2fe5a4aea43b57ddc9e988d89613809092f0f5e6bb178ec4265ac241592"
+        }
+      },
+      "mobile-dark-header-menu.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 20318,
+        "bounding_box": [
+          134,
+          339,
+          390,
+          594
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-dark-header-menu.png",
+          "sha256": "7728bf051f08528e5806a71fe15f39752e326146712956979e30845098a75f89"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-dark-header-menu.png",
+          "sha256": "ca5bdb11e489eec793e542a7d21d6a471ccb1354059d5c3d839ad8909fe26865"
+        }
+      },
+      "mobile-design-system.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-design-system.png",
+          "sha256": "3e910d2e4d0ff8c90234d08eeaeedf345e383df7f910c1441426626106669204"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-design-system.png",
+          "sha256": "3e910d2e4d0ff8c90234d08eeaeedf345e383df7f910c1441426626106669204"
+        }
+      },
+      "mobile-guidelines.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 144384,
+        "bounding_box": [
+          1,
+          59,
+          389,
+          801
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-guidelines.png",
+          "sha256": "8633b25f5c1aebe31479e5802e166cc273a36cbf4e83baca4c848f65c46dee1f"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-guidelines.png",
+          "sha256": "f51bf1f59d09a93998d3ebb0b77f18e5bd8697ed57d9d76c913a2216c04fa009"
+        }
+      },
+      "mobile-header-menu.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 20318,
+        "bounding_box": [
+          134,
+          339,
+          390,
+          594
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-header-menu.png",
+          "sha256": "7728bf051f08528e5806a71fe15f39752e326146712956979e30845098a75f89"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-header-menu.png",
+          "sha256": "ca5bdb11e489eec793e542a7d21d6a471ccb1354059d5c3d839ad8909fe26865"
+        }
+      },
+      "mobile-help-bug.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-help-bug.png",
+          "sha256": "ff2ccb242425ca53d118bea5a5cb79b2bd6a7006a7674043521c2c0e76d42efd"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-help-bug.png",
+          "sha256": "ff2ccb242425ca53d118bea5a5cb79b2bd6a7006a7674043521c2c0e76d42efd"
+        }
+      },
+      "mobile-help-governance.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 30511,
+        "bounding_box": [
+          36,
+          371,
+          354,
+          779
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-help-governance.png",
+          "sha256": "2c669b2fe60caada75b8b91be052565cc8223fbf9d2b9f987d300ee9a27a800a"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-help-governance.png",
+          "sha256": "9ebd393afcc73bfc34cb68c1f29e6c4d2442d187b407c772b9be56b3bd491e09"
+        }
+      },
+      "mobile-help.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 60138,
+        "bounding_box": [
+          36,
+          236,
+          354,
+          779
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-help.png",
+          "sha256": "2aa4d86bd04e6073c7a6bdf8fdc791a06938fb78c8afa173d29e0b4010cdf5b8"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-help.png",
+          "sha256": "6343a557f4727982d01be92f5a665931547f56dbca4b90a09e24cc90ed7aec73"
+        }
+      },
+      "mobile-ideations.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-ideations.png",
+          "sha256": "aed4a4b8a9f2c91aca1ac16c74b251178533745f0683e8b3132ea6536c5dbfbe"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-ideations.png",
+          "sha256": "aed4a4b8a9f2c91aca1ac16c74b251178533745f0683e8b3132ea6536c5dbfbe"
+        }
+      },
+      "mobile-knowledge-graph.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 66049,
+        "bounding_box": [
+          0,
+          25,
+          390,
+          844
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-knowledge-graph.png",
+          "sha256": "25beb8a4427edf29eeee662fd8de1aa939fac52c2545513e25f1d72efdd7dd30"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-knowledge-graph.png",
+          "sha256": "fa97f57231acc69226f7ce184cc41c25c14a1f1dc8c321a7f7a8f4c84b6179e9"
+        }
+      },
+      "mobile-refinements.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-refinements.png",
+          "sha256": "e3dfdd786d9aa25a0a489708c29a86c96a34d99584c17d4eaea766d320ca71d1"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-refinements.png",
+          "sha256": "e3dfdd786d9aa25a0a489708c29a86c96a34d99584c17d4eaea766d320ca71d1"
+        }
+      },
+      "mobile-reviewer-policy.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 72901,
+        "bounding_box": [
+          41,
+          71,
+          351,
+          730
+        ],
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-reviewer-policy.png",
+          "sha256": "bfc4cf479e8bec87c511ba2078089fb8d7fe2a79efec00b369c17a0fa488535d"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-reviewer-policy.png",
+          "sha256": "c4a56178bc48ef9bc666e108a6fb4cc4d5be44dd922aa68a4348b72d06a27687"
+        }
+      },
+      "mobile-specs.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-specs.png",
+          "sha256": "d15b13ba7e322f39ec68dfc5e679a0cf5970bd1940063fb898ebe125c102c60a"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-specs.png",
+          "sha256": "d15b13ba7e322f39ec68dfc5e679a0cf5970bd1940063fb898ebe125c102c60a"
+        }
+      },
+      "mobile-stories.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-stories.png",
+          "sha256": "c950aac143b30f4e21aef73ee858c2b8c257e0eca69e6d897b4fc4dcda3ac72c"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-stories.png",
+          "sha256": "c950aac143b30f4e21aef73ee858c2b8c257e0eca69e6d897b4fc4dcda3ac72c"
+        }
+      },
+      "mobile-tasks.png": {
+        "size": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "bounding_box": null,
+        "baseline": {
+          "path": "output/playwright/r5-installed-visual-current/baseline/dark/mobile-tasks.png",
+          "sha256": "8d859f749e8a5bc557b1c5704619f36bf8e9dec2d13c8238d79319ad5f75b0b2"
+        },
+        "lite": {
+          "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-tasks.png",
+          "sha256": "8d859f749e8a5bc557b1c5704619f36bf8e9dec2d13c8238d79319ad5f75b0b2"
+        }
+      }
+    }
+  },
+  "totals": {
+    "light": {
+      "pairs": 42,
+      "identical": 20,
+      "desktop": 21,
+      "mobile": 21
+    },
+    "dark": {
+      "pairs": 42,
+      "identical": 20,
+      "desktop": 21,
+      "mobile": 21
+    }
+  },
+  "lite_only": {
+    "light": [
+      {
+        "path": "output/playwright/r5-installed-visual-current/lite/light/desktop-global-default-keyboard.png",
+        "sha256": "c2ebdd4c188cad9532a0f1c40fcad0b47720c3300ea4638f693f75bebd032528"
+      },
+      {
+        "path": "output/playwright/r5-installed-visual-current/lite/light/mobile-global-default-keyboard.png",
+        "sha256": "4e8b798e8a27651e8c68149dfcf316be5a2f5205b63a4c58b5c56b909c480783"
+      },
+      {
+        "path": "output/playwright/r5-installed-visual-current/lite/light/short-mobile-about-license-end.png",
+        "sha256": "efa51deafbb4761e19dae52115748239ebe8f5dbe14265ca4fd3d7aa7a02b558"
+      },
+      {
+        "path": "output/playwright/r5-installed-visual-current/lite/light/short-mobile-about-license-start.png",
+        "sha256": "ea984ae51384739484310b7f6ace49c2ea2f243213941f20724858bef5e5bd15"
+      }
+    ],
+    "dark": [
+      {
+        "path": "output/playwright/r5-installed-visual-current/lite/dark/desktop-global-default-keyboard.png",
+        "sha256": "2466dd3f676aef8b13d7bf1e4ea752378180de15ecc596fd3ee0b7bfdcbf2334"
+      },
+      {
+        "path": "output/playwright/r5-installed-visual-current/lite/dark/mobile-global-default-keyboard.png",
+        "sha256": "fa6663da972c4f200dbb50fb40b06371c71b14daa7567a717c78c40d4e26f759"
+      },
+      {
+        "path": "output/playwright/r5-installed-visual-current/lite/dark/short-mobile-about-license-end.png",
+        "sha256": "1c63b74492ebdc11a8ca3482bb74f884011861a37856f89a1e08a5b4c7623778"
+      },
+      {
+        "path": "output/playwright/r5-installed-visual-current/lite/dark/short-mobile-about-license-start.png",
+        "sha256": "df4504cb6e9411793b4663e565512cbf86312ee54349d7a29302009036a9e510"
+      }
+    ]
+  },
+  "reviewed_differences": {
+    "mobile_analytics": "Date controls wrap and Export CSV fits at 390 px in the Lite captures. The source capture clips the end-date control.",
+    "mobile_guidelines": "Header actions, catalog navigation and the search field fit inside the Lite viewport.",
+    "mobile_knowledge_graph": "Filters and the graph stack vertically in Lite. The tagged side-by-side layout clips the graph content.",
+    "about": "About uses the approved local-edition identity and a contained scroll region that retains the licensing content.",
+    "agent_key_setup": "The approved permission preset removal leaves the credential form and Board Access tab present; the loopback port is specific to each run.",
+    "desktop_dark_header_menu_primary_light_run": "The tagged capture shows a transient graph-retry notice in addition to its Presets menu entry.",
+    "design_system": "The focused rerun waited for the empty catalog on both editions. Both mobile captures retain the same clipped search control at 390 px."
+  },
+  "completed_primary_cases": 80,
+  "completed_settled_design_system_cases": 8,
+  "populated_native_views": {
+    "scope": "Real native seeded entity lists and dialogs. At mobile width the built-in Hide sidebar control restores the full board workspace.",
+    "fixture": {
+      "story": "Document release checks",
+      "ideation": "Simplify release checks",
+      "refinement": "Define release checks",
+      "spec": "Release verification",
+      "task": "Review release wording",
+      "task_extra_sections": [
+        "Comments",
+        "Q&A"
+      ],
+      "scope_resolution": "Story linked from Ready. Ideation Architecture and Mockup marked not applicable through REST while in Draft before completing the original workflow."
+    },
+    "test_driver": {
+      "path": "D:/tmp/r5-vis-252d/populated_capture_collapsed.cjs",
+      "sha256": "91411626710df5468778c1d843e6f2de48df74567fb45b4532137e081600cfa4"
+    },
+    "editions": {
+      "baseline": {
+        "captures": 48,
+        "native_fixture_readback": {
+          "path": "D:/tmp/r5-vis-252d/populated-collapsed/baseline-captures/fixture.json",
+          "sha256": "20f4fd794f0edf190de6fbd345639120daf850b26f9ada8b7050782af689a1e6"
+        },
+        "runner_results": {
+          "path": "D:/tmp/r5-vis-252d/populated-collapsed/baseline-captures/results.json",
+          "sha256": "524156daee3c9a0e7dbd359e6a8f649017f48c7752c0f27353b741b3f5064d26"
+        },
+        "runner_log": {
+          "path": "D:/tmp/r5-vis-252d/populated-collapsed/baseline-populated-playwright.log",
+          "sha256": "32763719b5a1a395e76498f367178841517a15cfe33a32f777079c9ee9c27930"
+        },
+        "served_asset_proof": {
+          "path": "D:/tmp/r5-vis-252d/populated-collapsed/baseline-frontend-proof.json",
+          "sha256": "54c681c906f3cc5aabfdab5119476ee3ad1018243453b76fa21e41187ffa84f7"
+        }
+      },
+      "lite": {
+        "captures": 48,
+        "native_fixture_readback": {
+          "path": "D:/tmp/r5-vis-252d/populated-collapsed/candidate-captures/fixture.json",
+          "sha256": "c706d62e8e7b61080db98749e928084f0808b4997eb93a9ec1701d64ecf9e34d"
+        },
+        "runner_results": {
+          "path": "D:/tmp/r5-vis-252d/populated-collapsed/candidate-captures/results.json",
+          "sha256": "25e7e6859e18db86c12910740457a931183a0825a664a298cd0c1944926f40d2"
+        },
+        "runner_log": {
+          "path": "D:/tmp/r5-vis-252d/populated-collapsed/candidate-populated-playwright.log",
+          "sha256": "77a56af7db56c0acff3208e24b7ba01bb46e4cf71c4f548e7eb5509abb6ac5b7"
+        },
+        "served_asset_proof": {
+          "path": "D:/tmp/r5-vis-252d/populated-collapsed/candidate-frontend-proof.json",
+          "sha256": "1ac88a87dd4e510ead2b4223030fee52edd8e8173698656123c15804c4df5554"
+        }
+      }
+    },
+    "pairs": {
+      "dark": {
+        "desktop-ideations-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-ideations-detail.png",
+            "sha256": "3b17e5ef0afd71a418db191b9d364e542dce7735816915d13914de399af78b11"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-ideations-detail.png",
+            "sha256": "3b17e5ef0afd71a418db191b9d364e542dce7735816915d13914de399af78b11"
+          }
+        },
+        "desktop-ideations-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-ideations-list.png",
+            "sha256": "1315dfff97ecfa66cc5354681e6ae0890d53d005d885984dbf4e1966b88a5093"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-ideations-list.png",
+            "sha256": "1315dfff97ecfa66cc5354681e6ae0890d53d005d885984dbf4e1966b88a5093"
+          }
+        },
+        "desktop-refinements-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-refinements-detail.png",
+            "sha256": "d15ba049307c75a71c8d307381c197f729d434bcf8c2d09588bdd371d845501f"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-refinements-detail.png",
+            "sha256": "d15ba049307c75a71c8d307381c197f729d434bcf8c2d09588bdd371d845501f"
+          }
+        },
+        "desktop-refinements-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 24,
+          "bounding_box": [
+            273,
+            122,
+            974,
+            228
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-refinements-list.png",
+            "sha256": "915cecb5ef028c7866542508078c8386e04aec13962dcf9315d0010e1b402872"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-refinements-list.png",
+            "sha256": "37e93b2fdd5509fa608f720f5cd280349391d65911e9b0b96187abb446be00ef"
+          }
+        },
+        "desktop-specs-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 22803,
+          "bounding_box": [
+            359,
+            267,
+            1080,
+            634
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-specs-detail.png",
+            "sha256": "445c1be1ba5a4e24baf09492de8ccff81931f11b9950f5abdba49a1e58c6532c"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-specs-detail.png",
+            "sha256": "a7cf86719bcf96bf46cb4cb97a1dd8d96452415c8ebc2fe1f54dfcfb1019a87d"
+          }
+        },
+        "desktop-specs-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 19,
+          "bounding_box": [
+            295,
+            129,
+            855,
+            228
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-specs-list.png",
+            "sha256": "ee51a8a0b6a69f22b6ab7bb3f275864a8093622fd2f3125d2993fcfcdd8206f2"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-specs-list.png",
+            "sha256": "dc46ad3f125b1a47f054a180d21cd1e49460346f49cba01908a194ba71fe3bd5"
+          }
+        },
+        "desktop-stories-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-stories-detail.png",
+            "sha256": "113c70602a22699222d325e29ef7d98c65d6571081887723068e5a4b49910898"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-stories-detail.png",
+            "sha256": "113c70602a22699222d325e29ef7d98c65d6571081887723068e5a4b49910898"
+          }
+        },
+        "desktop-stories-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 49,
+          "bounding_box": [
+            273,
+            68,
+            1267,
+            156
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-stories-list.png",
+            "sha256": "b96fd550e4fb77d3b32776284b1b58494eaf134246da8f5fe286ba935fbd272e"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-stories-list.png",
+            "sha256": "8e546015f306d2e007d1ff2f41ac0c057d26bb67bc925ad0b07a9c59ef794e25"
+          }
+        },
+        "desktop-tasks-comments.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 44889,
+          "bounding_box": [
+            297,
+            59,
+            1440,
+            412
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-comments.png",
+            "sha256": "7553d5bfcffde2b02a5188d042c34a44d19522f283d3bc582306e71010504a86"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-tasks-comments.png",
+            "sha256": "5bbd0e310357ab22991ad69f505718edacfb8c5aaa6133706ff175e13da88907"
+          }
+        },
+        "desktop-tasks-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 37120,
+          "bounding_box": [
+            843,
+            59,
+            1440,
+            161
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-detail.png",
+            "sha256": "e46c4934d1877966370c8784fe309b0dc63451961b82e4f513d9d1e251cd8060"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-tasks-detail.png",
+            "sha256": "85c4b1131439625c3f049293989fcea6cefa9c8dc126efc93b46dbe2cd9f3761"
+          }
+        },
+        "desktop-tasks-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-list.png",
+            "sha256": "25fcb82de3cb0ba2feb67142f030fb1d91b75d75103ea1f6f2d882438977b451"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-tasks-list.png",
+            "sha256": "25fcb82de3cb0ba2feb67142f030fb1d91b75d75103ea1f6f2d882438977b451"
+          }
+        },
+        "desktop-tasks-qa.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 41433,
+          "bounding_box": [
+            1042,
+            59,
+            1440,
+            181
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/desktop-tasks-qa.png",
+            "sha256": "83c1defbc5b7464c66581014e5f3cac3f757decda6d7984c4210e1dcad8e21ac"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/desktop-tasks-qa.png",
+            "sha256": "54fe83d830193b4f01c518da408fb61be2d644ae1017570980eb7b97b247d8b8"
+          }
+        },
+        "mobile-ideations-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-ideations-detail.png",
+            "sha256": "c06e4ee9d10ca35919f9e767d0a7ae3563081c510827b45ff32e67370ae4afa1"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-ideations-detail.png",
+            "sha256": "c06e4ee9d10ca35919f9e767d0a7ae3563081c510827b45ff32e67370ae4afa1"
+          }
+        },
+        "mobile-ideations-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-ideations-list.png",
+            "sha256": "61893c610e0a4eff26fa832d984468508ff5015807e6cc896cf7af852a60a938"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-ideations-list.png",
+            "sha256": "61893c610e0a4eff26fa832d984468508ff5015807e6cc896cf7af852a60a938"
+          }
+        },
+        "mobile-refinements-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-refinements-detail.png",
+            "sha256": "db591e5e1998afe25d459b9f72fd8ca929f60feb46e5aa11da8d5bd67fdf113e"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-refinements-detail.png",
+            "sha256": "db591e5e1998afe25d459b9f72fd8ca929f60feb46e5aa11da8d5bd67fdf113e"
+          }
+        },
+        "mobile-refinements-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 18,
+          "bounding_box": [
+            17,
+            285,
+            29,
+            288
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-refinements-list.png",
+            "sha256": "29ae2bf85106f8684ed88206c37160707f58e1690f2377d5d428182ea55693b8"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-refinements-list.png",
+            "sha256": "6bd4990e7c1fd503a941661d6310fb1b37e66cf8894d1b280b52a96e8c7be8ac"
+          }
+        },
+        "mobile-specs-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 22120,
+          "bounding_box": [
+            39,
+            259,
+            350,
+            658
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-specs-detail.png",
+            "sha256": "c8cfd46f6e513286972b31ff246d67f96fa43388217cd6691fbf6d539b8c3077"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-specs-detail.png",
+            "sha256": "55a75a76475d4627e7e9b9beeda98da4bbef305672ac465684c47d882ebc348b"
+          }
+        },
+        "mobile-specs-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-specs-list.png",
+            "sha256": "4528a788efa6e882456a22eb7e027f31aaf16f77bbc55b1a7927f65fde66118c"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-specs-list.png",
+            "sha256": "4528a788efa6e882456a22eb7e027f31aaf16f77bbc55b1a7927f65fde66118c"
+          }
+        },
+        "mobile-stories-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-stories-detail.png",
+            "sha256": "9497426f5eb1d08dd0988038ebb61f648ea2855e71fbb8a6cade7ad3c276ee27"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-stories-detail.png",
+            "sha256": "9497426f5eb1d08dd0988038ebb61f648ea2855e71fbb8a6cade7ad3c276ee27"
+          }
+        },
+        "mobile-stories-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 215,
+          "bounding_box": [
+            114,
+            532,
+            187,
+            544
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-stories-list.png",
+            "sha256": "65f929ac5ec219a9d5551e67e1552f21b15b205a42896f27c68a4987c378d3df"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-stories-list.png",
+            "sha256": "52e541182f2421512edca6635f504f89ddf4ea9183adf84ef44ec43ec15553d3"
+          }
+        },
+        "mobile-tasks-comments.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 50,
+          "bounding_box": [
+            161,
+            431,
+            169,
+            440
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-comments.png",
+            "sha256": "f73aa451828f8e011b68ce5fa9003861a7c1f261c220f11d3a3d20bb94df36cd"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-tasks-comments.png",
+            "sha256": "9bcb3d60cccaabd745dd625e6d5fa06fc54d65094df76cc3d939a9650f93db4b"
+          }
+        },
+        "mobile-tasks-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-detail.png",
+            "sha256": "c7ce6053e490ce454962e31711f4da55198109035c23648e23916021486033d2"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-tasks-detail.png",
+            "sha256": "c7ce6053e490ce454962e31711f4da55198109035c23648e23916021486033d2"
+          }
+        },
+        "mobile-tasks-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-list.png",
+            "sha256": "fd9784c80dbfe223556ae860209757f791c376567664c7417677753daabe8d4b"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-tasks-list.png",
+            "sha256": "fd9784c80dbfe223556ae860209757f791c376567664c7417677753daabe8d4b"
+          }
+        },
+        "mobile-tasks-qa.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 8,
+          "bounding_box": [
+            97,
+            165,
+            250,
+            166
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/dark/mobile-tasks-qa.png",
+            "sha256": "2ce22a8ba373200efb4c4986631e118ecf74a02b8ebd39525fc2aa7cb0a26663"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/dark/mobile-tasks-qa.png",
+            "sha256": "12128fb55013f6601b1f0597b3d506ce3fe4a16d5c5a9fed6f8f5e344f1b8223"
+          }
+        }
+      },
+      "light": {
+        "desktop-ideations-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-ideations-detail.png",
+            "sha256": "95a42e46e642b9f5f6cfb68693a8d6e91bf4d18b88c8dae6f41b29a0f554d196"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-ideations-detail.png",
+            "sha256": "95a42e46e642b9f5f6cfb68693a8d6e91bf4d18b88c8dae6f41b29a0f554d196"
+          }
+        },
+        "desktop-ideations-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-ideations-list.png",
+            "sha256": "d08b77e01038ca5a7f8cd007798db333c947079a2032f3da6c430ec680807d76"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-ideations-list.png",
+            "sha256": "d08b77e01038ca5a7f8cd007798db333c947079a2032f3da6c430ec680807d76"
+          }
+        },
+        "desktop-refinements-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-refinements-detail.png",
+            "sha256": "26e389fd24bd09c306d7b13a02a1b0cd0366ff8ff59139e2ec244a90a88ebafd"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-refinements-detail.png",
+            "sha256": "26e389fd24bd09c306d7b13a02a1b0cd0366ff8ff59139e2ec244a90a88ebafd"
+          }
+        },
+        "desktop-refinements-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-refinements-list.png",
+            "sha256": "595017fa9dbbdae0cd20a249a7073fa13bb55e4426373554fbdabda84887b9f1"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-refinements-list.png",
+            "sha256": "595017fa9dbbdae0cd20a249a7073fa13bb55e4426373554fbdabda84887b9f1"
+          }
+        },
+        "desktop-specs-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 22804,
+          "bounding_box": [
+            359,
+            267,
+            1080,
+            634
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-specs-detail.png",
+            "sha256": "5b8b9b04b4b2c88c4ed5af212f206af1ce5de7d6134f7da2f1500cfc10436299"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-specs-detail.png",
+            "sha256": "574763a3b72ddea1768f5c34114d053c4b369621726cc94e7dbb9517543c7f53"
+          }
+        },
+        "desktop-specs-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 18,
+          "bounding_box": [
+            295,
+            129,
+            855,
+            227
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-specs-list.png",
+            "sha256": "c2c88fe2897d833a68c28f6073ef536bf5faba62ba83462430451df2257478dc"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-specs-list.png",
+            "sha256": "e2d968e771a010f4e5fb53221dea67cca72e3c32065c75387684517b896d04e8"
+          }
+        },
+        "desktop-stories-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-stories-detail.png",
+            "sha256": "de6277fbcf05a67603437e16b122c666c9f4ed8cd2a23430259c969711251cb3"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-stories-detail.png",
+            "sha256": "de6277fbcf05a67603437e16b122c666c9f4ed8cd2a23430259c969711251cb3"
+          }
+        },
+        "desktop-stories-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-stories-list.png",
+            "sha256": "49a0b81d4e6b8e640a04f29d933ffcb661ef21b87f3f4a111c68e6e0517ad339"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-stories-list.png",
+            "sha256": "49a0b81d4e6b8e640a04f29d933ffcb661ef21b87f3f4a111c68e6e0517ad339"
+          }
+        },
+        "desktop-tasks-comments.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 756,
+          "bounding_box": [
+            297,
+            67,
+            441,
+            412
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-comments.png",
+            "sha256": "2529696704c9cbf876a635720c867de30f91f12973c37eb4ea522cc3c50683d1"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-tasks-comments.png",
+            "sha256": "279aafac7c161f40cc9296929bd0c0f5c4eeb0dcbfdc60e00a079d4bf12d9cfd"
+          }
+        },
+        "desktop-tasks-detail.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 706,
+          "bounding_box": [
+            297,
+            67,
+            407,
+            98
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-detail.png",
+            "sha256": "beadae3b20ca2d6d1134fc04a0a170fd538591993c771997ed829407974bea22"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-tasks-detail.png",
+            "sha256": "e406381c47a14f9415cd86c504c49b23719ccbdf66f4ea2754f44611b170e1f7"
+          }
+        },
+        "desktop-tasks-list.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 1,
+          "bounding_box": [
+            275,
+            152,
+            276,
+            153
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-list.png",
+            "sha256": "681f4e5dd17baf4b1e44216334b69a6b7cf1b2e2c39f6ef7ebaa69e36b9b80d7"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-tasks-list.png",
+            "sha256": "18cbdee2132a9fcfdd06d9cd07db4074aa8840eca6003ac6aee9e72fe8b54ef0"
+          }
+        },
+        "desktop-tasks-qa.png": {
+          "size": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 6,
+          "bounding_box": [
+            868,
+            137,
+            1009,
+            138
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/desktop-tasks-qa.png",
+            "sha256": "9b3755e56f939fc256c061b054c6ef59d3f540f36c5be506946053eeedb9ce59"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/desktop-tasks-qa.png",
+            "sha256": "d8d9c1cb107ff450f4d88267ee8e0df5dd2e0262bd7808f4fce3d869dc83ec38"
+          }
+        },
+        "mobile-ideations-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-ideations-detail.png",
+            "sha256": "18f3a18c45b896d8c9e21c0790297523c5fefc5ca6171de17924d76b15ecf8d6"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-ideations-detail.png",
+            "sha256": "18f3a18c45b896d8c9e21c0790297523c5fefc5ca6171de17924d76b15ecf8d6"
+          }
+        },
+        "mobile-ideations-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-ideations-list.png",
+            "sha256": "8fc5e26c0b4fa145609ace4f26e17c770c54beac9ba9aa48458793870358b440"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-ideations-list.png",
+            "sha256": "8fc5e26c0b4fa145609ace4f26e17c770c54beac9ba9aa48458793870358b440"
+          }
+        },
+        "mobile-refinements-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-refinements-detail.png",
+            "sha256": "3887839a6eee7c8d3312e302b25f4f20831843f84120ed660ab5cceeb333d67e"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-refinements-detail.png",
+            "sha256": "3887839a6eee7c8d3312e302b25f4f20831843f84120ed660ab5cceeb333d67e"
+          }
+        },
+        "mobile-refinements-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-refinements-list.png",
+            "sha256": "aaf880dcaffeba082e7ed94ba0bee91eeb038c29ed2516754abdff099790823e"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-refinements-list.png",
+            "sha256": "aaf880dcaffeba082e7ed94ba0bee91eeb038c29ed2516754abdff099790823e"
+          }
+        },
+        "mobile-specs-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 40104,
+          "bounding_box": [
+            14,
+            69,
+            390,
+            658
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-specs-detail.png",
+            "sha256": "bc49dc00a993008c015e429c0d09ea8549607e03680b223bac28688b7dc84a8d"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-specs-detail.png",
+            "sha256": "e2df9d2346e97a5f4d3970f0d09197f954552cf05465543159c9173e81ebbdb3"
+          }
+        },
+        "mobile-specs-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 32708,
+          "bounding_box": [
+            14,
+            69,
+            390,
+            287
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-specs-list.png",
+            "sha256": "3bdaaaab479de3dbe8760930a046ab64c22e33149a6999696337173e1b346a34"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-specs-list.png",
+            "sha256": "45d1e06f665d4b0199e91ba9cf14b60acfb339eb545d3bf4b6f23dcd4826f28c"
+          }
+        },
+        "mobile-stories-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-stories-detail.png",
+            "sha256": "14e7e64246c91dded438592ed0acba21bfc4ef034a995326e495352d7d000d03"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-stories-detail.png",
+            "sha256": "14e7e64246c91dded438592ed0acba21bfc4ef034a995326e495352d7d000d03"
+          }
+        },
+        "mobile-stories-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 314,
+          "bounding_box": [
+            114,
+            532,
+            192,
+            544
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-stories-list.png",
+            "sha256": "4d7d76bf51673ea6e63b0c8c34f4a3ba2fb863a7f841e55e7600c55d4fe8abef"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-stories-list.png",
+            "sha256": "c4f8f6eda71352e8779227c8622ffa9714a7fc3060b5086355a70e94ae439be4"
+          }
+        },
+        "mobile-tasks-comments.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 816,
+          "bounding_box": [
+            25,
+            59,
+            169,
+            440
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-comments.png",
+            "sha256": "ac9f816bf041b20969efcaa3d18db8a992cfc3b332a07b9bb0e2996409cc088e"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-tasks-comments.png",
+            "sha256": "d1c9a4fcf82990e64900cdf487ea5d2c8ee6686b07539002f61e0b54995b8cb8"
+          }
+        },
+        "mobile-tasks-detail.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 3516,
+          "bounding_box": [
+            25,
+            102,
+            201,
+            122
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-detail.png",
+            "sha256": "a5dcbba6841631cad10e0363539516dd28c657a6c9004da9101e22b1eaefa830"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-tasks-detail.png",
+            "sha256": "ba9304d9bd29fddab1cab97114914d67fb6cc7a327c77e4140b589cf26e258df"
+          }
+        },
+        "mobile-tasks-list.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 31031,
+          "bounding_box": [
+            14,
+            69,
+            390,
+            549
+          ],
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-list.png",
+            "sha256": "53096737ef0429785c83e3b3564fa8c35bd84f12171a4e70a3a050652266c997"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-tasks-list.png",
+            "sha256": "bf89d3ca39ba9cd098d56d3f9d8ad430a48bb4817c207c12579b74b9d0ea2025"
+          }
+        },
+        "mobile-tasks-qa.png": {
+          "size": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "bounding_box": null,
+          "baseline": {
+            "path": "output/playwright/r5-installed-populated-current/baseline/light/mobile-tasks-qa.png",
+            "sha256": "ba2952584341721179db9308550c9db6ffea2af394779f8ba773b85181a297f8"
+          },
+          "lite": {
+            "path": "output/playwright/r5-installed-populated-current/lite/light/mobile-tasks-qa.png",
+            "sha256": "ba2952584341721179db9308550c9db6ffea2af394779f8ba773b85181a297f8"
+          }
+        }
+      }
+    },
+    "totals": {
+      "dark": {
+        "pairs": 24,
+        "identical": 12,
+        "desktop": 12,
+        "mobile": 12
+      },
+      "light": {
+        "pairs": 24,
+        "identical": 12,
+        "desktop": 12,
+        "mobile": 12
+      }
+    },
+    "observations": {
+      "spec_detail": "The Reference gate is visible in Lite before the original Description and Task Validation settings. The tagged light mobile capture also contains a transient graph notice.",
+      "mobile_task_list": "The tagged light shot contains a graph-refresh notice. The Lite shot shows the in-flight implementation and verification summary.",
+      "mobile_navigation": "With the board sidebar hidden through its original toolbar control, all five populated stage lists and detail panels opened in both themes."
+    }
+  },
+  "comparison_acceptances": {
+    "A59": {
+      "status": "PASS",
+      "paired_captures": 66
+    },
+    "A60": {
+      "status": "PASS",
+      "paired_captures": 66
+    }
+  }
+}

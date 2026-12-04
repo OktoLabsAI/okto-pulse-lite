@@ -1,0 +1,30 @@
+{
+  "skip_event_id_required_length": 64,
+  "skip_default_event_id_lengths": {
+    "create": 36,
+    "revoke": 36
+  },
+  "skip_table_constraint": "ck_sg_skip_digests",
+  "rows_after_rejected_skip_create": 0,
+  "historical_rows_after_rejected_skip_revoke": [
+    [
+      "active",
+      1,
+      64
+    ],
+    [
+      "active",
+      1,
+      64
+    ],
+    [
+      "revoked",
+      2,
+      64
+    ]
+  ],
+  "waiver_revalidation_extra_fields": [
+    "evidence_refs"
+  ],
+  "waiver_revalidation_live_exception": "TypeError: RevalidateSemanticMetricWaiverCommand.__init__() got an unexpected keyword argument 'evidence_refs'"
+}

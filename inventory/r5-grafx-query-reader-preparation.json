@@ -1,0 +1,73 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lifecycle_prepare_method_matches_pinned_before_change": true,
+  "source_commit": "60a55f8d4a63f534a59c96b889681e4fc132bbea",
+  "authority": [
+    "M01",
+    "K15",
+    "K17"
+  ],
+  "native_probe": {
+    "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+    "pool_reason": "pool_open_failed",
+    "cause_type": "GrafxUnsupportedOperation",
+    "read_only": true,
+    "cause_message": "A read-only open cannot prove a checkpoint-complete database from commit.state and the WAL. Open writable, run recovery and checkpoint, then reopen read-only. [code=unsupported_operation retryable=False]"
+  },
+  "before": {
+    "passed": 1,
+    "failed": 1,
+    "errors": 0,
+    "seconds": 4.458,
+    "junit_sha256": "9bf7d0d36711d71de9318057e1ec6f366f00d7aef1b93d22c5d70cd50c3d1262"
+  },
+  "after": {
+    "passed": 79,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 31.25,
+    "junit_sha256": "e7cc0b6c8bddec98d92fb1b2ca7d75db759baa1ee3f3904c05a497dc80f61986"
+  },
+  "verified": [
+    "Foreground and lifecycle reader preparation recover a checkpoint-incomplete join.",
+    "Recovery retries the selected reader under the existing write fence.",
+    "Coverage cannot open a cold participant, acquire a writer or checkpoint.",
+    "Activation observation and KG authorization remain qualified."
+  ],
+  "full_learning_rerun": {
+    "passed": 36,
+    "failed": 16,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1888.023,
+    "junit_sha256": "3be3c6cb59f5f885805004a536dc655e7d1c822bfd6128c92afa272f4c5f8d8b",
+    "log_sha256": "877ef3faa7bb74b6428dd7a3d5412fbc841eb4d52006fb57c8f3603d76659c7d",
+    "pool_open_failed_in_report": true,
+    "source_commit": "60a55f8d4a63f534a59c96b889681e4fc132bbea",
+    "reproduced_previous_failures": [
+      "tests.test_authored_learning_debt_recovery::test_debt_reconciliation_rolls_back_with_failed_relational_ack",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[reuse-None]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[reuse-advisory]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[reuse-blocking]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[supersede-None]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[supersede-advisory]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[supersede-blocking]",
+      "tests.test_learning_reuse_closeout::test_reuse_closeout_failure_keeps_capture_history_and_existing_projection[basis]",
+      "tests.test_learning_reuse_closeout::test_reuse_closeout_failure_keeps_capture_history_and_existing_projection[head]",
+      "tests.test_learning_reuse_closeout::test_reuse_closeout_failure_keeps_capture_history_and_existing_projection[late_binding]",
+      "tests.test_learning_scoped_materialization::test_joint_append_failure_compensates_successor_and_restores_old_association",
+      "tests.test_learning_scoped_materialization::test_late_relational_commit_failure_rolls_back_both_heads_and_graph",
+      "tests.test_learning_scoped_materialization::test_scoped_commit_preserves_other_origin_and_replays_joint_history",
+      "tests.test_learning_scoped_materialization::test_target_change_after_capture_cannot_be_overwritten[graph_curation]",
+      "tests.test_learning_scoped_materialization::test_target_change_after_capture_cannot_be_overwritten[source_revision]",
+      "tests.test_learning_scoped_materialization::test_worker_restores_missing_nodes_without_recreating_replaced_origin"
+    ],
+    "recovered_previous_failures": [],
+    "newly_failed_cases": [],
+    "earlier_series_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+    "scratch_run": true
+  },
+  "coverage_matrix_rows_linked": 5,
+  "original_stores_used": false
+}

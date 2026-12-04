@@ -1,0 +1,363 @@
+{
+  "scope": "Tagged-to-release reviews of the shipped frontend journeys, browser fixtures and the credential regression test.",
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "wheel_sha256": "61a819d79cc858347e283d6ed8920037b362aa751550384eafcb7282eab8b84e",
+  "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+  "replay_note": "The native empty-board assertion timed out while its initial run was showing the busy retry state. The same assertion passed separately on the same disposable installed runtime and unchanged test source.",
+  "installed_browser": {
+    "path": "inventory/evidence/browser-file-deltas/installed-runtime.json",
+    "sha256": "0ba075370552da784569f316c75c05b2c9726040d630919ecf5ee2cf5ea1932e"
+  },
+  "raw_observations": {
+    "browser-root": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "raw_junit_sha256": "5c0fbb63ffea8ed08c751b81a82d93859561438c9171456075637f1929290ac8",
+      "collected": 6,
+      "verified_cases_used": 6,
+      "failures": []
+    },
+    "browser-graph": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "raw_junit_sha256": "678ffb40f2c691ba179a1eab13266a93645977fb84f2367535a71993ccb5789f",
+      "collected": 17,
+      "verified_cases_used": 16,
+      "failures": [
+        {
+          "file": "frontend/tests/e2e/graph-empty-states.spec.ts",
+          "name": "empty-yet state renders when the board has no nodes (AC-19)"
+        }
+      ]
+    },
+    "browser-graph-empty-isolated": {
+      "test_source": "9888dc94768211140b8cca05be35357a89ecb9bf",
+      "raw_junit_sha256": "a5bcc8db1082767a3c3cd4124f727d40a9c447ac732bdd9c404dd2f7f65ad330",
+      "collected": 1,
+      "verified_cases_used": 1,
+      "failures": []
+    },
+    "browser-visual": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "raw_junit_sha256": "17894aa010fcdef2deb13c2621021aae7b393862d32bf262bf5233abe03b33a0",
+      "collected": 2,
+      "verified_cases_used": 2,
+      "failures": []
+    },
+    "readiness": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "raw_junit_sha256": "aba3c43448682991e32e5da25303d66bb0876fd3ac0dd4fea6c3027de26375de",
+      "collected": 5,
+      "verified_cases_used": 5,
+      "failures": []
+    },
+    "frontend-panels-unit": {
+      "test_source": "1fc86a63df9918b4abb31f88839094b186c0f9b6",
+      "raw_junit_sha256": "bdd44e536ed5475e881bb8645c129650eee446bb790d2bc577918326bfbe2879",
+      "collected": 231,
+      "verified_cases_used": 3,
+      "failures": []
+    }
+  },
+  "replays": [
+    {
+      "runner": "playwright",
+      "junit": {
+        "path": "inventory/evidence/browser-file-deltas/browser-root.xml",
+        "sha256": "738af8f75f56382a1b5ac6c4f4169c904d4dd2042ad7b812ab3fac6471b0d4eb"
+      },
+      "passed": 6,
+      "files": {
+        "frontend/explore.spec.ts": "4ad18932fbc539823f80a76a76b2678e17deaa2c",
+        "frontend/explore2.spec.ts": "75399aeb82cc037b74eabe5499a7549db0d52bc4",
+        "frontend/test_kg.spec.ts": "cb676323160ed89449cac5424e09cf257055b9b6"
+      }
+    },
+    {
+      "runner": "playwright",
+      "junit": {
+        "path": "inventory/evidence/browser-file-deltas/browser-graph.xml",
+        "sha256": "bd084c25a1a24d59aa23c740eef63c8785b7cfad5464b054984749864f1bb24c"
+      },
+      "passed": 16,
+      "files": {
+        "frontend/tests/e2e/graph-empty-states.spec.ts": "2a01d687555e21665bbd8c2ccaf92866b5217e02",
+        "frontend/tests/e2e/graph-filters.spec.ts": "905cacc1ae656e4e9a93cc3c89cc836b3231fbe8",
+        "frontend/tests/e2e/graph-layout.spec.ts": "b486b0e86aa96bc1ad02ebe2bcf98067c11fd4e3",
+        "frontend/tests/e2e/graph-pagination.spec.ts": "73367e1e91399af585707ce095df47f95a7b76fa",
+        "frontend/tests/e2e/graph-selection.spec.ts": "fa6cce66cb412e3ec5d423ddc65d93eebb439cf1",
+        "frontend/tests/e2e/graph-tooltip.spec.ts": "3f1cdcddb0c8c2f6a3e65e1a06995ceb994491d6",
+        "frontend/tests/e2e/kg-canvas-auto-update.spec.ts": "a9876b1a8b0b274a3a2529512a635ff20344d86d"
+      }
+    },
+    {
+      "runner": "playwright",
+      "junit": {
+        "path": "inventory/evidence/browser-file-deltas/browser-graph-empty-isolated.xml",
+        "sha256": "c94fde0f04164ea3429d95a5cfc8de000c310521154999f9ab380b8976f62703"
+      },
+      "passed": 1,
+      "files": {
+        "frontend/tests/e2e/graph-empty-states.spec.ts": "2a01d687555e21665bbd8c2ccaf92866b5217e02"
+      }
+    },
+    {
+      "runner": "playwright",
+      "junit": {
+        "path": "inventory/evidence/browser-file-deltas/browser-visual.xml",
+        "sha256": "ac66a81fa03007de6af70b0313ed74cd7c197184ab4fde15b6272be4252022fe"
+      },
+      "passed": 2,
+      "files": {
+        "frontend/tests/visual/graph-canvas.spec.ts": "5ad07474ce1d7e93960817014689fc699a7d5f15"
+      }
+    },
+    {
+      "runner": "playwright",
+      "junit": {
+        "path": "inventory/evidence/browser-file-deltas/readiness.xml",
+        "sha256": "0907942fca7d771508e288ba358dd4a5918deb2fa7c0c693eed9847f0acecf66"
+      },
+      "passed": 5,
+      "files": {
+        "frontend/tests/e2e/readiness-persisted.spec.ts": "8de7ef50d94f6e30dba2bc3f991a6a57627c5e76"
+      }
+    },
+    {
+      "runner": "vitest",
+      "junit": {
+        "path": "inventory/evidence/browser-file-deltas/frontend-panels-unit.xml",
+        "sha256": "34b224756c69e93a6a030c79864ab495c6ca6c9fa475d3e47c42636363bf6a53"
+      },
+      "passed": 3,
+      "files": {
+        "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts": "931e7aceeeee865935d8997be274ffe4d491d0f8"
+      }
+    }
+  ],
+  "packaged_sources": {},
+  "installed_replay_references": [],
+  "files": {
+    "frontend/explore.spec.ts": {
+      "id": "files:community:frontend/explore.spec.ts",
+      "authority": "K01/K02/K14/K16",
+      "baseline_blob": "162f19ea47d7c04c0fd13b3d00bcf34ac76f95f1",
+      "candidate_blob": "4ad18932fbc539823f80a76a76b2678e17deaa2c",
+      "authorized_delta": "Assert the selected Board, default Stories pane and all five stage entries in the shipped application.",
+      "review": "Replaces an exploratory fixed-port console probe with a deterministic selection of the disposable Board and assertions for all five native stage views.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-root.xml"
+      ],
+      "cases": [
+        "home opens the selected Board and exposes its five stage views"
+      ]
+    },
+    "frontend/explore2.spec.ts": {
+      "id": "files:community:frontend/explore2.spec.ts",
+      "authority": "K01/K09/K14/K17",
+      "baseline_blob": "1bfe573392f5c18ad4dfb293204d8b56c06d2146",
+      "candidate_blob": "75399aeb82cc037b74eabe5499a7549db0d52bc4",
+      "authorized_delta": "Verify the native Knowledge Graph entry and its four views, then return to the Board with Escape.",
+      "review": "Uses the real Header menu to open Knowledge Graph and return to the retained Story view instead of probing a fixed local port.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-root.xml"
+      ],
+      "cases": [
+        "the Board menu opens the native Knowledge Graph and can return to Stories"
+      ]
+    },
+    "frontend/test_kg.spec.ts": {
+      "id": "files:community:frontend/test_kg.spec.ts",
+      "authority": "K01/K09/K14/K17",
+      "baseline_blob": "2de0331ea263be5f2f50c32d2f23f20371c66c8b",
+      "candidate_blob": "cb676323160ed89449cac5424e09cf257055b9b6",
+      "authorized_delta": "Verify the native English Knowledge Graph help, section alignment, and event-driven Spec and Card projection. Record the missing legacy route family separately.",
+      "review": "Verifies English Help and aligned sections on the shipped UI. Establishes the absence of outdated historical-consolidation routes in OpenAPI and exercises native projection and its accessible node list.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-root.xml"
+      ],
+      "cases": [
+        "Knowledge Graph help section headers share the same left edge",
+        "empty Board opens the English Knowledge Graph help",
+        "native consolidation projects a Card and its parent Spec into the Board graph",
+        "v0.4.3 historical-consolidation route assumptions are absent"
+      ]
+    },
+    "frontend/tests/e2e/graph-empty-states.spec.ts": {
+      "id": "files:community:frontend/tests/e2e/graph-empty-states.spec.ts",
+      "authority": "K01/K09/K14/K17/A59/A60/A62",
+      "baseline_blob": "4715e939c6d3129f4aae40b6d73ad5d269f7d109",
+      "candidate_blob": "2a01d687555e21665bbd8c2ccaf92866b5217e02",
+      "authorized_delta": "Verify the native empty response, filtered-empty state, retry, mobile guidance and keyboard access to the graph controls.",
+      "review": "Exercises filtered, truly empty, failed and retried states against the retained graph screen. Checks that mobile controls preserve access to the empty state in both themes.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-graph-empty-isolated.xml",
+        "inventory/evidence/browser-file-deltas/browser-graph.xml"
+      ],
+      "cases": [
+        "empty-yet state renders when the board has no nodes (AC-19)",
+        "error state exposes Retry and re-runs the fetch (AC-20)",
+        "filtered-empty state shows when every node is filtered out (AC-19)",
+        "installed mobile graph controls leave the empty state reachable in dark mode",
+        "installed mobile graph controls leave the empty state reachable in light mode"
+      ]
+    },
+    "frontend/tests/e2e/graph-filters.spec.ts": {
+      "id": "files:community:frontend/tests/e2e/graph-filters.spec.ts",
+      "authority": "K01/K09/K14/K17",
+      "baseline_blob": "1fd1610db5c21b26287b434233bfa76918501f7d",
+      "candidate_blob": "905cacc1ae656e4e9a93cc3c89cc836b3231fbe8",
+      "authorized_delta": "Verify independent edge switches and live minimum relevance filtering on the retained Board graph.",
+      "review": "Targets the tagged relevance control and tracks the inferred edge explanation independently of visible nodes using the same native filters.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-graph.xml"
+      ],
+      "cases": [
+        "edge chip toggle hides only the targeted edge type (AC-5)",
+        "minimum relevance filters nodes in real time (AC-6)"
+      ]
+    },
+    "frontend/tests/e2e/graph-layout.spec.ts": {
+      "id": "files:community:frontend/tests/e2e/graph-layout.spec.ts",
+      "authority": "K01/K09/K14/K17/A59/A60",
+      "baseline_blob": "a18f79b7b876e10faf290d72e6eac0d261a8fea6",
+      "candidate_blob": "b486b0e86aa96bc1ad02ebe2bcf98067c11fd4e3",
+      "authorized_delta": "Exercise ForceAtlas2 positions, rerun the retained layout and open in-viewport node details on a narrow Sigma canvas.",
+      "review": "Asserts settled native Sigma node geometry and exercises controls and details at the narrow viewport.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-graph.xml"
+      ],
+      "cases": [
+        "KG canvas renders a non-grid, force-directed layout (AC-1)",
+        "installed narrow Sigma canvas stays usable with controls and node details"
+      ]
+    },
+    "frontend/tests/e2e/graph-pagination.spec.ts": {
+      "id": "files:community:frontend/tests/e2e/graph-pagination.spec.ts",
+      "authority": "K01/K09/K14/K17",
+      "baseline_blob": "a1e1f86cfe56647423a32c9196e728854b3476be",
+      "candidate_blob": "73367e1e91399af585707ce095df47f95a7b76fa",
+      "authorized_delta": "Verify native node-limit refetch and cursor-driven append and deduplication with a reproducible second page.",
+      "review": "Uses deterministic cursor pages to verify one append, no duplication or re-fetch, and removal of Load More at exhaustion.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-graph.xml"
+      ],
+      "cases": [
+        "Load More appends a page once and hides when the cursor is exhausted (AC-17)",
+        "changing node-limit dropdown refetches and updates node count (AC-9)"
+      ]
+    },
+    "frontend/tests/e2e/graph-selection.spec.ts": {
+      "id": "files:community:frontend/tests/e2e/graph-selection.spec.ts",
+      "authority": "K01/K09/K14/K17",
+      "baseline_blob": "b8f420778f476230219fdc75d748c6d2738231d1",
+      "candidate_blob": "fa6cce66cb412e3ec5d423ddc65d93eebb439cf1",
+      "authorized_delta": "Exercise Sigma selection, neighbor highlighting, clearing selection and the native detail panel with actual pointer input.",
+      "review": "Uses the actual Sigma positions to exercise connected-node highlighting and clearing, plus node detail opening by double click.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-graph.xml"
+      ],
+      "cases": [
+        "click selection highlights neighbours and paneClick clears it (AC-4)",
+        "double-click opens the detail panel"
+      ]
+    },
+    "frontend/tests/e2e/graph-tooltip.spec.ts": {
+      "id": "files:community:frontend/tests/e2e/graph-tooltip.spec.ts",
+      "authority": "K01/K09/K14/K17",
+      "baseline_blob": "4f444591f2fa823b055a6425f6af8a2cf183ba86",
+      "candidate_blob": "3f1cdcddb0c8c2f6a3e65e1a06995ceb994491d6",
+      "authorized_delta": "Exercise the pinned Sigma hover delay, tooltip removal and inline preview with actual pointer input.",
+      "review": "Asserts the native delayed hover behavior, visible title and confidence, pointer exit, and the keyboard-accessible preview dismissal.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-graph.xml"
+      ],
+      "cases": [
+        "hover on a node shows a delayed tooltip with title and confidence (AC-7)",
+        "single-click opens the preview panel, close button clears it (AC-8)",
+        "tooltip disappears when the mouse leaves the node"
+      ]
+    },
+    "frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
+      "id": "files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts",
+      "authority": "K01/K09/K14/K17",
+      "baseline_blob": "c1806546e407575bab81758ef22559825fda1b39",
+      "candidate_blob": "a9876b1a8b0b274a3a2529512a635ff20344d86d",
+      "authorized_delta": "Deliver a controlled commit frame to the real event consumer and verify refetch and the Apply indicator.",
+      "review": "Drives the retained live-event stream and checks the visible query refetch and node count within the existing update window.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-graph.xml"
+      ],
+      "cases": [
+        "canvas reacts to a kg.session.committed event within 2s"
+      ]
+    },
+    "frontend/tests/e2e/readiness-persisted.spec.ts": {
+      "id": "files:community:frontend/tests/e2e/readiness-persisted.spec.ts",
+      "authority": "M05",
+      "baseline_blob": "c67dde597b257862ac5154db5200bc71c885b46c",
+      "candidate_blob": "8de7ef50d94f6e30dba2bc3f991a6a57627c5e76",
+      "authorized_delta": "Open persisted readiness through the existing Details control and verify scope denial at the Delivery summary.",
+      "review": "Covers the existing details panel, loading and unavailable states, current-generation switch, accessible phase, freshness and proof labels, and the stored-projection timing witness.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/readiness.xml"
+      ],
+      "cases": [
+        "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2",
+        "SC20: a failing Spec retains its prior generation while another Spec remains current",
+        "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation",
+        "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology",
+        "persisted panel renders percentages within one second in 100 warm openings"
+      ]
+    },
+    "frontend/tests/fixtures/readiness-persisted.tsx": {
+      "id": "files:community:frontend/tests/fixtures/readiness-persisted.tsx",
+      "authority": "M05",
+      "baseline_blob": "97349e83d0ce02298398cbaab787427f4157fd24",
+      "candidate_blob": "b18616316e4a15c5424ff6b115410956621623f7",
+      "authorized_delta": "Model the preserved Delivery Summary API alongside the persisted readiness projection in the browser fixture.",
+      "review": "The browser fixture supplies a matching native Delivery Summary for current and degraded data. Request state remains isolated from other Boards and the rendered panel is driven through the same production component.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/readiness.xml"
+      ],
+      "cases": [
+        "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2",
+        "SC20: a failing Spec retains its prior generation while another Spec remains current",
+        "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation",
+        "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology",
+        "persisted panel renders percentages within one second in 100 warm openings"
+      ],
+      "fixture_consumer": "frontend/tests/e2e/readiness-persisted.spec.ts",
+      "fixture_template_blob": "82de11406d8f9566d164d79029e9d46b7a7c3e2e"
+    },
+    "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts": {
+      "id": "files:community:frontend/tests/unit/frontendCredentialSurfaceGate.test.ts",
+      "authority": "M01/A1-10",
+      "baseline_blob": "ca0765985604320c7f81871195f45b6acdae2346",
+      "candidate_blob": "931e7aceeeee865935d8997be274ffe4d491d0f8",
+      "authorized_delta": "Scan the generated Mermaid preview and recognize the exact vendored Lodash hash literal.",
+      "review": "Allows only the exact historical Lodash sentinel in the generated Mermaid preview while continuing to flag standalone credentials in that same bundle.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/frontend-panels-unit.xml"
+      ],
+      "cases": [
+        "frontend credential surface gate > allows exact reveal-once, documentation and Mermaid literals",
+        "frontend credential surface gate > flags a secret sentinel outside the reveal-once allowlist",
+        "frontend credential surface gate > scans the generated Mermaid bundle for standalone credentials"
+      ]
+    },
+    "frontend/tests/visual/graph-canvas.spec.ts": {
+      "id": "files:community:frontend/tests/visual/graph-canvas.spec.ts",
+      "authority": "K01/K09/K14/K17/A59",
+      "baseline_blob": "a0ec625fcf736969fdab1bcbab5f68c953fc0b29",
+      "candidate_blob": "5ad07474ce1d7e93960817014689fc699a7d5f15",
+      "authorized_delta": "Compare the shipped Sigma canvas in light and dark with matching inputs and fixed ForceAtlas2 iterations.",
+      "review": "Runs the shipped Sigma canvas with a fixed worker settling point in light and dark mode and checks the pinned image comparison without updating snapshots.",
+      "replays": [
+        "inventory/evidence/browser-file-deltas/browser-visual.xml"
+      ],
+      "cases": [
+        "baseline snapshot in dark mode",
+        "baseline snapshot in light mode"
+      ]
+    }
+  }
+}

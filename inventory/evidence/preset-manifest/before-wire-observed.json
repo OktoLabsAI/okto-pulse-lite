@@ -1,0 +1,11 @@
+{
+  "stage": "before",
+  "installed": [
+    {
+      "wheel_sha256": "f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536",
+      "package_members": 1489
+    }
+  ],
+  "original_stores_used": false,
+  "sqlite_integrity": "ok"
+}

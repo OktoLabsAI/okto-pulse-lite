@@ -1,0 +1,157 @@
+{
+  "scope": "Installed Activity headings at narrow and wide panel widths for Ideation, Refinement, Spec and Card.",
+  "authority": [
+    "M01",
+    "K01",
+    "A62"
+  ],
+  "source_commit": "6589e0206da00527ff9edcb6c1e4adbe49d4a8c7",
+  "test_commit": "6589e0206da00527ff9edcb6c1e4adbe49d4a8c7",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "276fe121f18eebcd2aab602e66bb0e7f36ed24c22b983283f10a160d6454b107",
+    "wheel_sha256": "57674693aa1c355df3eade71315c150c6003bb379c3c3ed39e6fcb6bc5129900",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "non_frontend_members_byte_identical": 1408
+  },
+  "interaction": {
+    "viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        1440,
+        960
+      ]
+    ],
+    "sections": [
+      "Ideation Activity",
+      "Ideation Versions",
+      "Refinement Activity",
+      "Refinement Versions",
+      "Spec Activity",
+      "Card Activity"
+    ],
+    "activity_heading_text_fits_each_tested_panel": true,
+    "layout": "Action label, summary and metadata stack when the history container is narrower than 36rem.",
+    "tested_keys": [
+      "Tab",
+      "Enter",
+      "Space",
+      "Escape"
+    ],
+    "visible_focus_and_expanded_diffs": true,
+    "rest_readback_preserved_entities_and_discovery_snapshots": true
+  },
+  "tests": {
+    "vitest": {
+      "passed": 241,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/frontend.xml",
+        "sha256": "9ab83caed0b9e234bcc555d5208e1f0a289915d8760eb938b651352aebc24b9b"
+      },
+      "files": 16
+    },
+    "chromium": {
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-final/browser.xml",
+        "sha256": "ee302f0b6bc496ba221962cc24efe9f1b9069756a971aac98074ae58fdaf5ed3"
+      },
+      "script": {
+        "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/discovery-history.spec.cjs",
+        "sha256": "9e35a750322a48b12777b613fceb249245d4fd0361055643a6435d8fb172be24"
+      }
+    },
+    "first_candidate_fixture": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-current/browser.xml",
+        "sha256": "831b2d246d138c24a857b782422ca9098b99793fdbd28715fd7b72dba7d0603a"
+      },
+      "correction": "Associate the test Card with its native Spec."
+    },
+    "first_candidate_navigation": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-retest/browser.xml",
+        "sha256": "338fb85ad7e9ab89ccf4a7b15ff2b8735c9966460186e782fe619bc850257fd2"
+      },
+      "correction": "Use the preserved board view buttons for Specs and Tasks."
+    },
+    "before_correction": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-before/browser.xml",
+        "sha256": "288282682a43092409068aea6211426e36d57a17eadb34ba221f994bbe810b7a"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-before/browser.log",
+        "sha256": "4cd894ad541b9a519c17fef4872c34bbeacd7fab0aaf90d845d079e3be16e87d"
+      },
+      "script": {
+        "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/discovery-history-before.cjs",
+        "sha256": "e844fa8cc9a9c66cbc73c6842350a34215e18813f753d9e0fbe440996069cdcb"
+      },
+      "observation": "The previous installed wheel clipped the Ideation activity summary at 390 px."
+    }
+  },
+  "mobile_screenshots": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-final/artifacts/discovery-history-installe-3bde4--retain-keyboard-navigation/card-history-mobile.png",
+      "sha256": "dc769df1e6e5faf1b1f29f980c433d51dea3691cfef91ef66f734f5a477c5fdb"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-final/artifacts/discovery-history-installe-3bde4--retain-keyboard-navigation/ideation-history-mobile.png",
+      "sha256": "3c35a8c80e2b36179a6cb3afa71008922459c0eed1ba4ec28a43977a8002d869"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-final/artifacts/discovery-history-installe-3bde4--retain-keyboard-navigation/ideation-snapshot-mobile.png",
+      "sha256": "92c86c7f45eb91d5d8410deadcdbfe75457b9c6d7e388ca1e4f4186fc971d738"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-final/artifacts/discovery-history-installe-3bde4--retain-keyboard-navigation/refinement-history-mobile.png",
+      "sha256": "2c8dd7799c463ed9b70e082d9f2f76ab5df882c636d2d1e6b9c3673c127546b5"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-final/artifacts/discovery-history-installe-3bde4--retain-keyboard-navigation/refinement-snapshot-mobile.png",
+      "sha256": "d247f47bfcc4775d7e2a6fc6eebcec580a4fe95d04088171c49f37b272bb8144"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-final/artifacts/discovery-history-installe-3bde4--retain-keyboard-navigation/spec-history-mobile.png",
+      "sha256": "dd898fba83a560688664c0418a18c2df0ee771043ea3a7533b130e3ef1d7c3f5"
+    }
+  ],
+  "frontend": {
+    "embedded_git_tree": "aae1d65dabe90e3dea51a3806fa21d38d6d48a70",
+    "source_paths": {
+      "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/ui-paths.json",
+      "sha256": "eb8d8faab8eee63278a1ed2896565472488b7cacce34cc7b8739fe39945b1cac"
+    },
+    "keep_ui_declarations": 971,
+    "keep_ui_modules": 12,
+    "diagram_modules": 27,
+    "served_manifest_assets": 79,
+    "live": {
+      "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/live.json",
+      "sha256": "496820e17c9b8d57336d3b28758cd23150482f59ca71d7bf45c492960311dd66"
+    },
+    "browser_observation": {
+      "path": "D:/tmp/r5qa-5ff971bc/activity-width-e342d375/browser-final/result.json",
+      "sha256": "060825f94f1b938e0673a31b8e4fa8fe93c37a98c62cc9d18621f2664718ccf1"
+    }
+  },
+  "mcp": {
+    "public_tools": 19,
+    "schemas": 38,
+    "public_resources": 8
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": "A62 remains partial and A92 remains pending."
+}

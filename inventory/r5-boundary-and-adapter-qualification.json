@@ -1,0 +1,2511 @@
+{
+  "scope": "Core boundary scans and retained local Community adapters compared with the pinned source blobs.",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tested_source_commit": "d6d76282f042c5de6ca3c84864c7d2acb19ded47",
+  "pytest_runs": {
+    "core-boundaries": {
+      "outcomes": {
+        "passed": 144,
+        "skipped": 2,
+        "error": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/core-boundaries-junit.xml",
+        "sha256": "1713b4e656a11fbfa9f4d27698e378fb8fcc3fc74261ea22725f6c3b89e33e40"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/core-boundaries-pytest.log",
+        "sha256": "0f93817c4a7f881e4d759927cce1f81fd7521f0dac0e2c63d11c80cfad2db2cc"
+      }
+    },
+    "community-adapters": {
+      "outcomes": {
+        "passed": 331
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/community-adapters-junit.xml",
+        "sha256": "bce9ebffa1e9e4e67045770b0f3169a79dd06acb657f3c21ba8abef62cda9b20"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/community-adapters-pytest.log",
+        "sha256": "34e639cea02e1cb0cfb9b0c80d07130b871e2e7ddc91a6ea4d9525bac2315259"
+      }
+    },
+    "core-runtime-scan": {
+      "outcomes": {
+        "passed": 126
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/core-runtime-scan-junit.xml",
+        "sha256": "41db74503435325f25604ddc41dbc4932dc2c2b280a24c127f5d3ca99a00d3f7"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/core-runtime-scan-pytest.log",
+        "sha256": "947fbaab281aeab223f9ac6fbc011663e63ab852ae384fe78077b8d6cd384a89"
+      }
+    },
+    "community-runtime-extra": {
+      "outcomes": {
+        "passed": 84
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/community-runtime-extra-junit.xml",
+        "sha256": "943844a75ce9adedf4bab5dbf2d76bffe0bc2a397540745d7d7f49d697679678"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/community-runtime-extra-pytest.log",
+        "sha256": "56bb9f544f57766b00b4a090af9b7b5873916a26ca19faa039c9fbbec3df641e"
+      }
+    },
+    "f14-rechecked": {
+      "outcomes": {
+        "passed": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/f14-rechecked-junit.xml",
+        "sha256": "8acc19350afe0b4974f8c5a0fdc5ccc840af071a17e41ada107102918ecd8cf5"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/f14-rechecked-pytest.log",
+        "sha256": "14c72fe6aa61c3e15029f4fb6b567b409e5468a6828d8a10a90e5dddb28e5692"
+      }
+    }
+  },
+  "distribution_fixture_retry": "The initial build inherited PYTHONHOME for Python 3.12 while uv selected the separate build Python. Clearing that variable inside the initialized virtual environment prevented the build interpreter from inheriting the wrong standard library.",
+  "latest_outcomes_by_case": {
+    "passed": 686,
+    "skipped": 2
+  },
+  "full_passing_test_file_reviews": {
+    "files:community:tests/test_af09_mcp_trace_sink_adapter.py": {
+      "path": "tests/test_af09_mcp_trace_sink_adapter.py",
+      "authority": "M02/R08/K17",
+      "baseline_blob": "e91d97380c0d2b8513f8fea831d1e4d0c91ca8d1",
+      "candidate_blob": "a1d4f8d0a98e87317a8c90b8e7f4ff8d5392ae7f",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          113,
+          1,
+          113,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 7,
+      "pinned_declaration_count": 7
+    },
+    "files:community:tests/test_af41_serving_boundary.py": {
+      "path": "tests/test_af41_serving_boundary.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "1431edddeb8c98bd3675221efa128c52583f42bd",
+      "candidate_blob": "493731372870c44a558c0b8276cb37388101e410",
+      "delta_hunks_after_relocation": [
+        [
+          "insert",
+          33,
+          0,
+          33,
+          1
+        ],
+        [
+          "replace",
+          56,
+          1,
+          57,
+          1
+        ],
+        [
+          "insert",
+          90,
+          0,
+          91,
+          1
+        ],
+        [
+          "replace",
+          91,
+          3,
+          93,
+          1
+        ],
+        [
+          "delete",
+          95,
+          1,
+          95,
+          0
+        ],
+        [
+          "delete",
+          97,
+          1,
+          96,
+          0
+        ],
+        [
+          "replace",
+          99,
+          2,
+          97,
+          1
+        ],
+        [
+          "replace",
+          123,
+          1,
+          120,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 2,
+      "pinned_declaration_count": 2
+    },
+    "files:community:tests/test_architecture_start_transition.py": {
+      "path": "tests/test_architecture_start_transition.py",
+      "authority": "M08/A1-06/A1-07",
+      "baseline_blob": "77cdb2feda4bbcf39b5444a40ab639914f432d07",
+      "candidate_blob": "30c9fe2f3ae27da383abe8b382969b702e310f44",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          233,
+          1,
+          233,
+          2
+        ]
+      ],
+      "all_collected_cases_passed": 7,
+      "pinned_declaration_count": 4
+    },
+    "files:community:tests/test_c5_list_routes_pagination.py": {
+      "path": "tests/test_c5_list_routes_pagination.py",
+      "authority": "M02/R08/K17",
+      "baseline_blob": "b84760ca8e4afd67c2a32a6eaadf11a9c075bc3a",
+      "candidate_blob": "9d9523df432ded85946656f428055e8939a95cd0",
+      "delta_hunks_after_relocation": [
+        [
+          "insert",
+          32,
+          0,
+          32,
+          2
+        ],
+        [
+          "insert",
+          353,
+          0,
+          355,
+          23
+        ]
+      ],
+      "all_collected_cases_passed": 79,
+      "pinned_declaration_count": 29
+    },
+    "files:community:tests/test_code_traceability_persistence.py": {
+      "path": "tests/test_code_traceability_persistence.py",
+      "authority": "M01/K09/K17/A1-01",
+      "baseline_blob": "61da4a0e980c2bf494606a788b436a114254ca12",
+      "candidate_blob": "cabb886e68158b47207ab82320d73202ea924424",
+      "delta_hunks_after_relocation": [
+        [
+          "insert",
+          18,
+          0,
+          18,
+          1
+        ],
+        [
+          "replace",
+          2200,
+          8,
+          2201,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 25,
+      "pinned_declaration_count": 16
+    },
+    "files:community:tests/test_code_traceability_transport_parity.py": {
+      "path": "tests/test_code_traceability_transport_parity.py",
+      "authority": "M01/R07/A1-02",
+      "baseline_blob": "73be19304db4645ef24802bbf4dcf6fe5cbb4828",
+      "candidate_blob": "83bf00931caf96b6b7e2beffd9bac3ae2037423a",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          26,
+          1,
+          26,
+          1
+        ],
+        [
+          "insert",
+          38,
+          0,
+          38,
+          4
+        ],
+        [
+          "insert",
+          401,
+          0,
+          405,
+          1
+        ],
+        [
+          "insert",
+          411,
+          0,
+          416,
+          3
+        ],
+        [
+          "insert",
+          472,
+          0,
+          480,
+          1
+        ],
+        [
+          "insert",
+          912,
+          0,
+          921,
+          36
+        ],
+        [
+          "replace",
+          968,
+          1,
+          1013,
+          1
+        ],
+        [
+          "insert",
+          1088,
+          0,
+          1133,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 30,
+      "pinned_declaration_count": 7
+    },
+    "files:community:tests/test_community_cold_start_atomic_publication.py": {
+      "path": "tests/test_community_cold_start_atomic_publication.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "3c8879d7857d83af29c95960b22d6bcd6848edcb",
+      "candidate_blob": "205a1d9aa05f41b85b930146763a86754b803ada",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          31,
+          1,
+          31,
+          1
+        ],
+        [
+          "replace",
+          333,
+          2,
+          333,
+          1
+        ],
+        [
+          "replace",
+          340,
+          2,
+          339,
+          2
+        ]
+      ],
+      "all_collected_cases_passed": 11,
+      "pinned_declaration_count": 1
+    },
+    "files:community:tests/test_delivery_readiness_batch.py": {
+      "path": "tests/test_delivery_readiness_batch.py",
+      "authority": "A1-05",
+      "baseline_blob": "845e7569a0fe82474f79e953034f4f149c298efd",
+      "candidate_blob": "523dc31c75035e0f7c63700f9481ff03a4ba6c92",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          74,
+          3,
+          74,
+          4
+        ],
+        [
+          "replace",
+          184,
+          1,
+          185,
+          1
+        ],
+        [
+          "replace",
+          276,
+          1,
+          277,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 21,
+      "pinned_declaration_count": 14
+    },
+    "files:community:tests/test_executor_reviewer_handoff.py": {
+      "path": "tests/test_executor_reviewer_handoff.py",
+      "authority": "M04/M08/R02",
+      "baseline_blob": "dffa722f64c96f4c9f57bc5d46f930b43d2d0a52",
+      "candidate_blob": "ab101c49c8ef49591f8883a2815fbdbeebec1ff9",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          75,
+          1,
+          75,
+          1
+        ],
+        [
+          "replace",
+          168,
+          1,
+          168,
+          1
+        ],
+        [
+          "replace",
+          171,
+          8,
+          171,
+          3
+        ],
+        [
+          "replace",
+          197,
+          1,
+          192,
+          5
+        ],
+        [
+          "replace",
+          201,
+          1,
+          200,
+          1
+        ],
+        [
+          "insert",
+          203,
+          0,
+          202,
+          10
+        ],
+        [
+          "replace",
+          235,
+          1,
+          244,
+          1
+        ],
+        [
+          "replace",
+          282,
+          3,
+          291,
+          3
+        ],
+        [
+          "replace",
+          292,
+          1,
+          301,
+          1
+        ],
+        [
+          "insert",
+          294,
+          0,
+          303,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 4,
+      "pinned_declaration_count": 1
+    },
+    "files:community:tests/test_f16_saas_closure.py": {
+      "path": "tests/test_f16_saas_closure.py",
+      "authority": "M01/R07/K17",
+      "baseline_blob": "5ef5ea69fceb8c1cc1218f373f837b6d3e8fbefa",
+      "candidate_blob": "c1868ae3ffe293e4e6927e958786d365edaed46b",
+      "delta_hunks_after_relocation": [
+        [
+          "insert",
+          8,
+          0,
+          8,
+          1
+        ],
+        [
+          "insert",
+          34,
+          0,
+          35,
+          4
+        ]
+      ],
+      "all_collected_cases_passed": 1,
+      "pinned_declaration_count": 1
+    },
+    "files:community:tests/test_kg_query_policy_transports.py": {
+      "path": "tests/test_kg_query_policy_transports.py",
+      "authority": "M11/K15/K17",
+      "baseline_blob": "f0aa1e7ece806db6fc3235590f1c9ddc83296150",
+      "candidate_blob": "f020e88a8edb919556c8ad293e8a8cfc3c3c4987",
+      "delta_hunks_after_relocation": [
+        [
+          "insert",
+          11,
+          0,
+          11,
+          11
+        ]
+      ],
+      "all_collected_cases_passed": 10,
+      "pinned_declaration_count": 1
+    },
+    "files:community:tests/test_mcp_host_adapter.py": {
+      "path": "tests/test_mcp_host_adapter.py",
+      "authority": "M02/R08/K17",
+      "baseline_blob": "0876fd3c5590cbf880fd0f3ca22bce9e00ee4a7e",
+      "candidate_blob": "8990b0c0f970d039431535639d210f19f5afc586",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          499,
+          7,
+          499,
+          1
+        ],
+        [
+          "replace",
+          507,
+          2,
+          501,
+          9
+        ],
+        [
+          "replace",
+          511,
+          1,
+          512,
+          2
+        ],
+        [
+          "replace",
+          515,
+          2,
+          517,
+          1
+        ],
+        [
+          "replace",
+          518,
+          1,
+          519,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 30,
+      "pinned_declaration_count": 17
+    },
+    "files:community:tests/test_r08a_mcp_auth_adapter.py": {
+      "path": "tests/test_r08a_mcp_auth_adapter.py",
+      "authority": "M14/R04/K15/K17",
+      "baseline_blob": "c51ab59c6c52a6e4ebe9d314c9f8001aa8bd74bd",
+      "candidate_blob": "2c5b323e02371190a1a6bbbc39b54fcb6dd7fb5a",
+      "delta_hunks_after_relocation": [
+        [
+          "insert",
+          160,
+          0,
+          160,
+          6
+        ],
+        [
+          "replace",
+          162,
+          1,
+          168,
+          1
+        ],
+        [
+          "replace",
+          164,
+          1,
+          170,
+          1
+        ],
+        [
+          "insert",
+          166,
+          0,
+          172,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 9,
+      "pinned_declaration_count": 9
+    },
+    "files:community:tests/test_readiness_projection_worker.py": {
+      "path": "tests/test_readiness_projection_worker.py",
+      "authority": "M12",
+      "baseline_blob": "5a09c474f0511efcd8704770ac9f8c61795a69f5",
+      "candidate_blob": "314b66b67cdb06471adf042afe6e4ac1afb19cc9",
+      "delta_hunks_after_relocation": [
+        [
+          "insert",
+          543,
+          0,
+          543,
+          1
+        ],
+        [
+          "replace",
+          550,
+          2,
+          551,
+          11
+        ],
+        [
+          "insert",
+          1665,
+          0,
+          1675,
+          2
+        ]
+      ],
+      "all_collected_cases_passed": 46,
+      "pinned_declaration_count": 43
+    },
+    "files:community:tests/test_reflective_query_adapters.py": {
+      "path": "tests/test_reflective_query_adapters.py",
+      "authority": "M11/K15/K17",
+      "baseline_blob": "670d4ea50e3d2b187fc39c5c927761a69c3373f0",
+      "candidate_blob": "02f54608f748e758683395687089b125ae439e9f",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          372,
+          1,
+          372,
+          1
+        ],
+        [
+          "replace",
+          474,
+          1,
+          474,
+          1
+        ],
+        [
+          "insert",
+          482,
+          0,
+          482,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 8,
+      "pinned_declaration_count": 8
+    },
+    "files:community:tests/test_spec_validation_lifecycle_gate.py": {
+      "path": "tests/test_spec_validation_lifecycle_gate.py",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "baseline_blob": "4a1d1306ce185e22b9aea877d81eb9d44951e3e1",
+      "candidate_blob": "e0eb136a0188e640fb49b80b7ecd9315d4ac5290",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          153,
+          1,
+          153,
+          1
+        ],
+        [
+          "replace",
+          581,
+          4,
+          581,
+          2
+        ],
+        [
+          "replace",
+          586,
+          13,
+          584,
+          11
+        ],
+        [
+          "replace",
+          600,
+          29,
+          596,
+          6
+        ],
+        [
+          "replace",
+          1125,
+          1,
+          1098,
+          1
+        ],
+        [
+          "replace",
+          1144,
+          1,
+          1117,
+          3
+        ],
+        [
+          "insert",
+          1155,
+          0,
+          1130,
+          1
+        ]
+      ],
+      "all_collected_cases_passed": 67,
+      "pinned_declaration_count": 67
+    },
+    "files:community:tests/test_sqlalchemy_checklist.py": {
+      "path": "tests/test_sqlalchemy_checklist.py",
+      "authority": "M02/R08/K15/K17",
+      "baseline_blob": "3d84908d66e971679fb2025520e551913e1ce97d",
+      "candidate_blob": "0d89e08779f779126229538619fa1140805b931f",
+      "delta_hunks_after_relocation": [
+        [
+          "insert",
+          337,
+          0,
+          337,
+          156
+        ]
+      ],
+      "all_collected_cases_passed": 18,
+      "pinned_declaration_count": 15
+    },
+    "files:core:tests/test_r17_core_settings_defaults_gate.py": {
+      "path": "upstream/core/tests/test_r17_core_settings_defaults_gate.py",
+      "authority": "M01/K17",
+      "baseline_blob": "d9025b3419af2dbf7c8d86e17b28ba3ae1576d87",
+      "candidate_blob": "fed7599cb2ba27440429c525dddd9fed3258850e",
+      "delta_hunks_after_relocation": [
+        [
+          "replace",
+          34,
+          1,
+          34,
+          1
+        ],
+        [
+          "delete",
+          36,
+          1,
+          36,
+          0
+        ]
+      ],
+      "all_collected_cases_passed": 9,
+      "pinned_declaration_count": 9
+    }
+  },
+  "module_reviews": {
+    "architecture:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py": {
+      "path": "src/core/application/boundary/core_settings_defaults_gate.py",
+      "baseline_blob": "7ad120bbd32bf09252f6c4a5ab3d49b5363fe1fd",
+      "candidate_blob": "64f58f3fc012a1f984442b65a514266d7db60215",
+      "hunks": [
+        [
+          "delete",
+          535,
+          4,
+          535,
+          0
+        ],
+        [
+          "replace",
+          540,
+          2,
+          536,
+          7
+        ]
+      ],
+      "verified_behavior": "Find the settings source in the unified tree and maintain owner, default, exception and alias checks.",
+      "case_counts": {
+        "upstream/core/tests/test_af31_s4_core_settings_defaults.py": {
+          "passed": 3
+        },
+        "upstream/core/tests/test_r17_core_settings_defaults_gate.py": {
+          "passed": 9
+        }
+      },
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py",
+        "files:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/dependency_conformance.py": {
+      "path": "src/core/application/boundary/dependency_conformance.py",
+      "baseline_blob": "0014edd4d0f3a5b672726e1152551d9f31e702e1",
+      "candidate_blob": "4ce703bca6e37aeddc3fc1514d7104972759a5a6",
+      "hunks": [
+        [
+          "insert",
+          38,
+          0,
+          38,
+          1
+        ],
+        [
+          "insert",
+          52,
+          0,
+          53,
+          6
+        ],
+        [
+          "replace",
+          161,
+          1,
+          168,
+          1
+        ],
+        [
+          "insert",
+          271,
+          0,
+          278,
+          1
+        ],
+        [
+          "replace",
+          286,
+          5,
+          294,
+          6
+        ],
+        [
+          "replace",
+          321,
+          2,
+          330,
+          2
+        ],
+        [
+          "replace",
+          333,
+          1,
+          342,
+          1
+        ],
+        [
+          "replace",
+          336,
+          1,
+          345,
+          10
+        ],
+        [
+          "replace",
+          441,
+          1,
+          459,
+          1
+        ],
+        [
+          "replace",
+          444,
+          1,
+          462,
+          1
+        ],
+        [
+          "replace",
+          448,
+          1,
+          466,
+          12
+        ],
+        [
+          "replace",
+          531,
+          1,
+          560,
+          2
+        ],
+        [
+          "insert",
+          599,
+          0,
+          629,
+          2
+        ],
+        [
+          "insert",
+          718,
+          0,
+          750,
+          1
+        ],
+        [
+          "insert",
+          757,
+          0,
+          790,
+          2
+        ],
+        [
+          "insert",
+          787,
+          0,
+          822,
+          23
+        ]
+      ],
+      "verified_behavior": "Check the unified manifest, lock, source imports and current wheel alongside the paired fixture and reject missing or unowned dependencies.",
+      "case_counts": {
+        "upstream/core/tests/test_boundary_wheel_metadata_input.py": {
+          "passed": 10
+        },
+        "upstream/core/tests/test_fcc07a_conformance_matrix.py": {
+          "passed": 12
+        },
+        "upstream/core/tests/test_r05e_dependency_conformance.py": {
+          "passed": 17
+        }
+      },
+      "runtime_proof": "dependency_conformance",
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/dependency_conformance.py",
+        "files:core:src/okto_pulse/core/application/boundary/dependency_conformance.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/distribution_dependency_ownership.py": {
+      "path": "src/core/application/boundary/distribution_dependency_ownership.py",
+      "baseline_blob": "49fa53408a07cd03b16bcceda0e4da28cf55f8e0",
+      "candidate_blob": "360a7713fb0322affbdbdce2f4ceedaa5caa8123",
+      "hunks": [
+        [
+          "replace",
+          15,
+          1,
+          15,
+          3
+        ],
+        [
+          "insert",
+          19,
+          0,
+          21,
+          2
+        ],
+        [
+          "insert",
+          22,
+          0,
+          26,
+          1
+        ],
+        [
+          "insert",
+          23,
+          0,
+          28,
+          1
+        ],
+        [
+          "insert",
+          25,
+          0,
+          31,
+          1
+        ],
+        [
+          "insert",
+          335,
+          0,
+          342,
+          40
+        ],
+        [
+          "replace",
+          378,
+          6,
+          425,
+          8
+        ],
+        [
+          "replace",
+          385,
+          4,
+          434,
+          1
+        ],
+        [
+          "insert",
+          404,
+          0,
+          450,
+          1
+        ],
+        [
+          "replace",
+          430,
+          1,
+          477,
+          1
+        ],
+        [
+          "insert",
+          441,
+          0,
+          488,
+          1
+        ],
+        [
+          "insert",
+          458,
+          0,
+          506,
+          1
+        ],
+        [
+          "insert",
+          488,
+          0,
+          537,
+          1
+        ],
+        [
+          "insert",
+          497,
+          0,
+          547,
+          1
+        ],
+        [
+          "insert",
+          527,
+          0,
+          578,
+          30
+        ],
+        [
+          "insert",
+          533,
+          0,
+          614,
+          1
+        ],
+        [
+          "replace",
+          537,
+          1,
+          619,
+          8
+        ],
+        [
+          "replace",
+          539,
+          4,
+          628,
+          7
+        ],
+        [
+          "replace",
+          544,
+          1,
+          636,
+          4
+        ],
+        [
+          "insert",
+          546,
+          0,
+          641,
+          2
+        ],
+        [
+          "replace",
+          547,
+          1,
+          644,
+          1
+        ],
+        [
+          "insert",
+          550,
+          0,
+          647,
+          2
+        ],
+        [
+          "replace",
+          560,
+          1,
+          659,
+          6
+        ],
+        [
+          "replace",
+          564,
+          6,
+          668,
+          10
+        ],
+        [
+          "insert",
+          582,
+          0,
+          690,
+          6
+        ],
+        [
+          "replace",
+          583,
+          1,
+          697,
+          3
+        ],
+        [
+          "replace",
+          586,
+          1,
+          702,
+          1
+        ],
+        [
+          "insert",
+          623,
+          0,
+          739,
+          22
+        ],
+        [
+          "insert",
+          625,
+          0,
+          763,
+          2
+        ],
+        [
+          "insert",
+          632,
+          0,
+          772,
+          1
+        ],
+        [
+          "replace",
+          634,
+          31,
+          775,
+          4
+        ],
+        [
+          "replace",
+          667,
+          1,
+          781,
+          1
+        ],
+        [
+          "insert",
+          677,
+          0,
+          791,
+          1
+        ],
+        [
+          "insert",
+          682,
+          0,
+          797,
+          3
+        ]
+      ],
+      "verified_behavior": "Verify the manifest, lock and wheel agree for the unified distribution while preserving the Core and Community ownership split. Match source imports with the wheel imports.",
+      "case_counts": {
+        "upstream/core/tests/test_boundary_wheel_metadata_input.py": {
+          "passed": 10
+        },
+        "upstream/core/tests/test_f14_distribution_dependency_ownership.py": {
+          "passed": 13,
+          "skipped": 1
+        }
+      },
+      "runtime_proof": "distribution_dependency_ownership",
+      "authority": "M01/R07/A1-10/R08",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/distribution_dependency_ownership.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py": {
+      "path": "src/core/application/boundary/global_discovery_consumer_gate.py",
+      "baseline_blob": "e78e232c77cffc9c0b41587ab52f91de65e26e27",
+      "candidate_blob": "254aff83d3ac91bb2e6aa44ed64e589282720b74",
+      "hunks": [
+        [
+          "insert",
+          15,
+          0,
+          15,
+          1
+        ],
+        [
+          "delete",
+          39,
+          12,
+          40,
+          0
+        ],
+        [
+          "replace",
+          62,
+          1,
+          51,
+          1
+        ],
+        [
+          "replace",
+          74,
+          1,
+          63,
+          1
+        ],
+        [
+          "replace",
+          80,
+          1,
+          69,
+          1
+        ]
+      ],
+      "verified_behavior": "Scan the actual relocated Core code and retain the pinned diagnostic path. Reject the same concrete discovery storage reference in each checkout layout and admit the port based consumer.",
+      "case_counts": {},
+      "runtime_proof": "global_discovery_consumer",
+      "authority": "M01",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py": {
+      "path": "src/core/application/boundary/graph_runtime_surface_gate.py",
+      "baseline_blob": "9f3f8369968582ea1a9ed46302cc6918d876a38a",
+      "candidate_blob": "f202d63bba5ece9dcd7af8be22bcfa86c03f1ac1",
+      "hunks": [
+        [
+          "insert",
+          11,
+          0,
+          11,
+          1
+        ],
+        [
+          "replace",
+          126,
+          2,
+          127,
+          2
+        ],
+        [
+          "replace",
+          129,
+          2,
+          130,
+          9
+        ],
+        [
+          "replace",
+          141,
+          1,
+          149,
+          1
+        ],
+        [
+          "replace",
+          172,
+          2,
+          180,
+          1
+        ],
+        [
+          "replace",
+          258,
+          7,
+          265,
+          9
+        ],
+        [
+          "replace",
+          266,
+          3,
+          275,
+          2
+        ],
+        [
+          "replace",
+          270,
+          2,
+          278,
+          2
+        ],
+        [
+          "replace",
+          277,
+          1,
+          285,
+          1
+        ],
+        [
+          "delete",
+          279,
+          7,
+          287,
+          0
+        ]
+      ],
+      "verified_behavior": "Scan relocated Core runtime sources under the existing diagnostic identifiers. Detect a prohibited graph dependency in the negative control.",
+      "case_counts": {
+        "upstream/core/tests/test_f16_saas_closure_report.py": {
+          "passed": 23
+        },
+        "upstream/core/tests/test_af17_graph_runtime_store.py": {
+          "passed": 7
+        }
+      },
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py",
+        "files:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/layer_resolver.py": {
+      "path": "src/core/application/boundary/layer_resolver.py",
+      "baseline_blob": "40b18dbcd966091c12dcf445b3d1a285fc2fa225",
+      "candidate_blob": "a7277705ac80816f8b7810fa7c9f9d080e9f894e",
+      "hunks": [
+        [
+          "insert",
+          104,
+          0,
+          104,
+          2
+        ],
+        [
+          "replace",
+          122,
+          1,
+          124,
+          1
+        ],
+        [
+          "replace",
+          126,
+          1,
+          128,
+          3
+        ],
+        [
+          "replace",
+          133,
+          1,
+          137,
+          1
+        ]
+      ],
+      "verified_behavior": "Resolve both relocated and paired paths to the pinned layer identifiers while preserving the conformance diagnostics.",
+      "case_counts": {
+        "upstream/core/tests/test_fcc07a_conformance_matrix.py": {
+          "passed": 12
+        },
+        "upstream/core/tests/test_boundary_audit_12.py": {
+          "passed": 55
+        }
+      },
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/layer_resolver.py",
+        "files:core:src/okto_pulse/core/application/boundary/layer_resolver.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py": {
+      "path": "src/core/application/boundary/lifecycle_fallback_gate.py",
+      "baseline_blob": "9ff7b4d8d2e4b864936529e9897e2b068bfbd89e",
+      "candidate_blob": "bc1618eaefb78374d60d5d8537e325ee8b031c36",
+      "hunks": [
+        [
+          "insert",
+          16,
+          0,
+          16,
+          1
+        ],
+        [
+          "delete",
+          48,
+          12,
+          49,
+          0
+        ],
+        [
+          "replace",
+          66,
+          1,
+          55,
+          1
+        ],
+        [
+          "replace",
+          75,
+          1,
+          64,
+          1
+        ],
+        [
+          "replace",
+          84,
+          1,
+          73,
+          1
+        ]
+      ],
+      "verified_behavior": "Identify the real Core package and block concrete Community lifecycle fallback imports, including aliases.",
+      "case_counts": {
+        "upstream/core/tests/test_lifespan_replay_boundary_03b.py": {
+          "passed": 30
+        }
+      },
+      "authority": "M01",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py": {
+      "path": "src/core/application/boundary/mcp_runtime_ownership_gate.py",
+      "baseline_blob": "bd65e9a5c3f990f6e9c2701f9ce41cca9f806ad2",
+      "candidate_blob": "684c20e32d47c851c49cc32af8bcc46196301189",
+      "hunks": [
+        [
+          "insert",
+          16,
+          0,
+          16,
+          4
+        ],
+        [
+          "replace",
+          24,
+          1,
+          28,
+          1
+        ],
+        [
+          "delete",
+          128,
+          4,
+          132,
+          0
+        ],
+        [
+          "replace",
+          133,
+          1,
+          133,
+          3
+        ],
+        [
+          "replace",
+          201,
+          3,
+          203,
+          3
+        ],
+        [
+          "insert",
+          245,
+          0,
+          247,
+          30
+        ],
+        [
+          "insert",
+          255,
+          0,
+          287,
+          9
+        ]
+      ],
+      "verified_behavior": "Keep Uvicorn and HTTP transport ownership outside Core. Verify both the unified checkout and the current wheel and retain fail-closed diagnostics.",
+      "case_counts": {
+        "upstream/core/tests/test_af41_mcp_runner_ownership.py": {
+          "passed": 7,
+          "skipped": 1
+        },
+        "upstream/core/tests/test_boundary_wheel_metadata_input.py": {
+          "passed": 10
+        }
+      },
+      "runtime_proof": "mcp_runtime_ownership",
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/saas_closure_report.py": {
+      "path": "src/core/application/boundary/saas_closure_report.py",
+      "baseline_blob": "be5904da3d49dc5ca15a1938432af6e22c4ea544",
+      "candidate_blob": "7c1eff09a2cddf956262f2539294cff3b1986117",
+      "hunks": [
+        [
+          "delete",
+          21,
+          1,
+          21,
+          0
+        ],
+        [
+          "insert",
+          25,
+          0,
+          24,
+          2
+        ],
+        [
+          "insert",
+          33,
+          0,
+          34,
+          1
+        ],
+        [
+          "replace",
+          121,
+          1,
+          123,
+          1
+        ],
+        [
+          "replace",
+          140,
+          1,
+          142,
+          1
+        ],
+        [
+          "replace",
+          153,
+          1,
+          155,
+          4
+        ],
+        [
+          "insert",
+          162,
+          0,
+          167,
+          3
+        ],
+        [
+          "delete",
+          177,
+          4,
+          185,
+          0
+        ],
+        [
+          "replace",
+          193,
+          2,
+          197,
+          2
+        ],
+        [
+          "replace",
+          199,
+          1,
+          203,
+          3
+        ],
+        [
+          "replace",
+          210,
+          1,
+          216,
+          1
+        ],
+        [
+          "insert",
+          366,
+          0,
+          372,
+          1
+        ],
+        [
+          "replace",
+          369,
+          1,
+          376,
+          5
+        ],
+        [
+          "insert",
+          380,
+          0,
+          391,
+          1
+        ],
+        [
+          "replace",
+          392,
+          1,
+          404,
+          2
+        ],
+        [
+          "insert",
+          520,
+          0,
+          533,
+          1
+        ]
+      ],
+      "verified_behavior": "Project Core boundary conformance for the shared checkout and preserve ownership, graph runtime and policy import findings.",
+      "case_counts": {
+        "upstream/core/tests/test_f16_saas_closure_report.py": {
+          "passed": 23
+        }
+      },
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/saas_closure_report.py",
+        "files:core:src/okto_pulse/core/application/boundary/saas_closure_report.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py": {
+      "path": "src/core/application/boundary/scheduler_control_symbol_gate.py",
+      "baseline_blob": "d210a666536fc740a1a0314319f9b7587644e51a",
+      "candidate_blob": "258d69b15d387780055ff96bf744db4f2b03c2bc",
+      "hunks": [
+        [
+          "delete",
+          30,
+          4,
+          30,
+          0
+        ],
+        [
+          "replace",
+          35,
+          5,
+          31,
+          10
+        ],
+        [
+          "replace",
+          65,
+          1,
+          66,
+          1
+        ],
+        [
+          "replace",
+          71,
+          1,
+          72,
+          1
+        ]
+      ],
+      "verified_behavior": "Resolve the relocated Core source package and preserve blocked outcomes for forbidden scheduler symbols.",
+      "case_counts": {
+        "upstream/core/tests/test_conformance_suite_15.py": {
+          "passed": 16
+        }
+      },
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py",
+        "files:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/singleton_gate.py": {
+      "path": "src/core/application/boundary/singleton_gate.py",
+      "baseline_blob": "10e668be76b131b1f218948938f005dcfe19917e",
+      "candidate_blob": "2bd6dd5431b0db3aa9dc0e723d5b7f5f555766dd",
+      "hunks": [
+        [
+          "replace",
+          71,
+          2,
+          71,
+          2
+        ],
+        [
+          "replace",
+          315,
+          1,
+          315,
+          3
+        ],
+        [
+          "insert",
+          317,
+          0,
+          319,
+          4
+        ],
+        [
+          "replace",
+          321,
+          1,
+          327,
+          4
+        ],
+        [
+          "insert",
+          323,
+          0,
+          332,
+          1
+        ],
+        [
+          "replace",
+          325,
+          1,
+          335,
+          2
+        ],
+        [
+          "replace",
+          327,
+          1,
+          338,
+          2
+        ],
+        [
+          "insert",
+          353,
+          0,
+          365,
+          1
+        ],
+        [
+          "insert",
+          354,
+          0,
+          367,
+          16
+        ]
+      ],
+      "verified_behavior": "Scan the relocated source and reject missing selectors, malformed input and unledgered process singletons while retaining the canonical diagnostic paths.",
+      "case_counts": {
+        "upstream/core/tests/test_conformance_suite_15.py": {
+          "passed": 16
+        },
+        "upstream/core/tests/test_r08c_facade_migration.py": {
+          "passed": 8
+        }
+      },
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/singleton_gate.py",
+        "files:core:src/okto_pulse/core/application/boundary/singleton_gate.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py": {
+      "path": "src/core/application/boundary/source_read_consumer_gate.py",
+      "baseline_blob": "01b860df952fe82de62f29b56b4bda44470751dc",
+      "candidate_blob": "392deef297908788e887f5791d3bbaf6f15b8b90",
+      "hunks": [
+        [
+          "insert",
+          10,
+          0,
+          10,
+          1
+        ],
+        [
+          "delete",
+          50,
+          25,
+          51,
+          0
+        ],
+        [
+          "replace",
+          95,
+          2,
+          71,
+          1
+        ],
+        [
+          "replace",
+          108,
+          1,
+          83,
+          1
+        ],
+        [
+          "replace",
+          114,
+          1,
+          89,
+          1
+        ]
+      ],
+      "verified_behavior": "Find raw source consumers in the relocated Core tree and keep the original occurrence keys and read port boundary.",
+      "case_counts": {
+        "upstream/core/tests/test_r10a_board_source_reader.py": {
+          "passed": 8
+        }
+      },
+      "authority": "M01",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py"
+      ]
+    },
+    "architecture:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py": {
+      "path": "src/core/application/boundary/storage_bypass_gate.py",
+      "baseline_blob": "6a46e44aef1486a04da05c489b9c37ec1ce2fee4",
+      "candidate_blob": "96a1e26416cee5d5f43a6c66b192e046f3976401",
+      "hunks": [
+        [
+          "insert",
+          244,
+          0,
+          244,
+          5
+        ],
+        [
+          "insert",
+          266,
+          0,
+          271,
+          2
+        ]
+      ],
+      "verified_behavior": "Retain the SQLite AST occurrence fingerprint and exact allowlist semantics when Core moves to src/core.",
+      "case_counts": {
+        "upstream/core/tests/test_r02_imp2_storage_bypass_gate_and_ledger.py": {
+          "passed": 17
+        },
+        "upstream/core/tests/test_r_p2_01_sqlite_raw_ledger.py": {
+          "passed": 3
+        }
+      },
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py",
+        "files:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/saas_closure.py": {
+      "path": "src/pulse_lite/saas_closure.py",
+      "baseline_blob": "96fdf542f5aa831f0b530c354e161979c9690e72",
+      "candidate_blob": "7e2b773d44fc942031b17d6e4b41d37c13680081",
+      "hunks": [
+        [
+          "insert",
+          34,
+          0,
+          34,
+          1
+        ],
+        [
+          "insert",
+          47,
+          0,
+          48,
+          1
+        ],
+        [
+          "replace",
+          51,
+          1,
+          53,
+          1
+        ],
+        [
+          "insert",
+          87,
+          0,
+          89,
+          1
+        ],
+        [
+          "insert",
+          102,
+          0,
+          105,
+          1
+        ]
+      ],
+      "verified_behavior": "Pass the Lite wheel through the Community conformance CLI and preserve canonical import and adapter evidence.",
+      "case_counts": {
+        "tests/test_f16_saas_closure.py": {
+          "passed": 1
+        }
+      },
+      "authority": "M01/R07",
+      "new_coverage_links": [
+        "architecture:community:src/okto_pulse/community/saas_closure.py",
+        "files:community:src/okto_pulse/community/saas_closure.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/grafx_query_execution.py": {
+      "path": "src/pulse_lite/adapters/grafx_query_execution.py",
+      "baseline_blob": "d5cce1e07a18720cff3a47b7cb1374c86479b295",
+      "candidate_blob": "a88260de73c67b12cced48eecd84e76e87d65243",
+      "hunks": [
+        [
+          "replace",
+          12,
+          1,
+          12,
+          1
+        ],
+        [
+          "replace",
+          27,
+          1,
+          27,
+          2
+        ],
+        [
+          "replace",
+          33,
+          1,
+          34,
+          2
+        ],
+        [
+          "replace",
+          51,
+          1,
+          53,
+          2
+        ]
+      ],
+      "verified_behavior": "Keep the nested board query fence and cap the reported remaining timeout to the requested value.",
+      "case_counts": {
+        "tests/test_kg_query_policy_transports.py": {
+          "passed": 10
+        },
+        "tests/test_reflective_query_adapters.py": {
+          "passed": 8
+        }
+      },
+      "authority": "M08/M11",
+      "new_coverage_links": [
+        "architecture:community:src/okto_pulse/community/adapters/grafx_query_execution.py",
+        "files:community:src/okto_pulse/community/adapters/grafx_query_execution.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/mcp_auth.py": {
+      "path": "src/pulse_lite/adapters/mcp_auth.py",
+      "baseline_blob": "27e5abe6515d1c4c64dd07e5c27dc33010e0b025",
+      "candidate_blob": "665c9974d4d7ea5886a1c12dfbef743a2a2ef820",
+      "hunks": [
+        [
+          "insert",
+          11,
+          0,
+          11,
+          3
+        ],
+        [
+          "insert",
+          71,
+          0,
+          74,
+          1
+        ],
+        [
+          "insert",
+          74,
+          0,
+          78,
+          1
+        ],
+        [
+          "insert",
+          81,
+          0,
+          86,
+          7
+        ],
+        [
+          "insert",
+          109,
+          0,
+          121,
+          1
+        ],
+        [
+          "replace",
+          111,
+          1,
+          124,
+          2
+        ],
+        [
+          "insert",
+          124,
+          0,
+          138,
+          1
+        ]
+      ],
+      "verified_behavior": "Keep canonical credentials and the public listener path while retaining historical adapter behavior and identity isolation.",
+      "case_counts": {
+        "upstream/core/tests/test_r08d_auth_replay_gates.py": {
+          "passed": 7
+        },
+        "tests/test_af41_serving_boundary.py": {
+          "passed": 2
+        },
+        "tests/test_mcp_host_adapter.py": {
+          "passed": 30
+        },
+        "tests/test_r08a_mcp_auth_adapter.py": {
+          "passed": 9
+        }
+      },
+      "runtime_proof": "installed_public_host",
+      "authority": "M14/R04",
+      "new_coverage_links": [
+        "architecture:community:src/okto_pulse/community/adapters/mcp_auth.py",
+        "files:community:src/okto_pulse/community/adapters/mcp_auth.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py": {
+      "path": "src/pulse_lite/adapters/sqlalchemy_checklist.py",
+      "baseline_blob": "689defec44e896c5be809ce5aedf3afbb1807ade",
+      "candidate_blob": "9cdc880241018b9c737f7ab2190d5cf85eaedd2a",
+      "hunks": [
+        [
+          "replace",
+          580,
+          1,
+          580,
+          1
+        ],
+        [
+          "replace",
+          837,
+          1,
+          837,
+          1
+        ]
+      ],
+      "verified_behavior": "Allow the existing checklist lifecycle in Review and Approved while preserving revision fencing, content lock and validation history.",
+      "case_counts": {
+        "tests/test_sqlalchemy_checklist.py": {
+          "passed": 18
+        },
+        "tests/test_spec_validation_lifecycle_gate.py": {
+          "passed": 67
+        }
+      },
+      "authority": "M03/M08",
+      "new_coverage_links": [
+        "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py",
+        "files:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py": {
+      "path": "src/pulse_lite/adapters/sqlalchemy_delivery_readiness.py",
+      "baseline_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+      "candidate_blob": "464d41e73268ff34d66672287d70fe03d650825e",
+      "hunks": [
+        [
+          "replace",
+          20,
+          1,
+          20,
+          1
+        ],
+        [
+          "insert",
+          35,
+          0,
+          35,
+          1
+        ],
+        [
+          "replace",
+          134,
+          3,
+          135,
+          7
+        ],
+        [
+          "replace",
+          495,
+          1,
+          500,
+          1
+        ],
+        [
+          "replace",
+          515,
+          8,
+          520,
+          7
+        ],
+        [
+          "replace",
+          563,
+          2,
+          567,
+          4
+        ]
+      ],
+      "verified_behavior": "Project local operator access while preserving board scope, authority, bounded query counts and concurrent snapshot behavior.",
+      "case_counts": {
+        "tests/test_delivery_readiness_batch.py": {
+          "passed": 21
+        }
+      },
+      "authority": "M14/R04",
+      "new_coverage_links": [
+        "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py",
+        "files:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py": {
+      "path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment_lifecycle.py",
+      "baseline_blob": "2ffbd50d74a74394c11156f5ce986e7e7004c6ac",
+      "candidate_blob": "39fe71174c749bcf5841d4284ba0369572ef482a",
+      "hunks": [
+        [
+          "insert",
+          52,
+          0,
+          52,
+          1
+        ],
+        [
+          "replace",
+          278,
+          1,
+          279,
+          1
+        ],
+        [
+          "insert",
+          293,
+          0,
+          294,
+          4
+        ],
+        [
+          "replace",
+          307,
+          4,
+          312,
+          4
+        ],
+        [
+          "replace",
+          312,
+          1,
+          317,
+          1
+        ]
+      ],
+      "verified_behavior": "Retain the assessment fence and history when entering native Spec validation states and reset stale work after going back.",
+      "case_counts": {
+        "tests/test_sqlalchemy_checklist.py": {
+          "passed": 18
+        },
+        "tests/test_spec_validation_lifecycle_gate.py": {
+          "passed": 67
+        }
+      },
+      "authority": "M03/M04/M08/R01/A1-06",
+      "new_coverage_links": [
+        "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py",
+        "files:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/api/auth_deps.py": {
+      "path": "src/pulse_lite/api/auth_deps.py",
+      "baseline_blob": "be813ba0929889da68ab2c82afbbf619863921fd",
+      "candidate_blob": "f1747e8c7f15199e66e1374ac747140bd0a606bb",
+      "hunks": [
+        [
+          "replace",
+          10,
+          1,
+          10,
+          3
+        ],
+        [
+          "insert",
+          14,
+          0,
+          16,
+          2
+        ],
+        [
+          "insert",
+          22,
+          0,
+          26,
+          1
+        ],
+        [
+          "insert",
+          24,
+          0,
+          29,
+          9
+        ],
+        [
+          "insert",
+          94,
+          0,
+          108,
+          34
+        ]
+      ],
+      "verified_behavior": "Resolve local operator context or an active agent for the bounded Code Evidence operations, preserving denial and board isolation.",
+      "case_counts": {
+        "tests/test_code_traceability_transport_parity.py": {
+          "passed": 30
+        },
+        "tests/test_code_traceability_rest.py": {
+          "passed": 17
+        }
+      },
+      "authority": "M02/M14/A1-01/A1-02/R08/K17",
+      "new_coverage_links": [
+        "architecture:community:src/okto_pulse/community/api/auth_deps.py",
+        "files:community:src/okto_pulse/community/api/auth_deps.py"
+      ]
+    },
+    "architecture:community:src/okto_pulse/community/api/code_traceability.py": {
+      "path": "src/pulse_lite/api/code_traceability.py",
+      "baseline_blob": "29c73578dd8114c1ceff38f38b7724ca9bf03f26",
+      "candidate_blob": "ce31a2251ebb394cfd0652c75d3ff490223224bf",
+      "hunks": [
+        [
+          "replace",
+          39,
+          2,
+          39,
+          6
+        ],
+        [
+          "replace",
+          577,
+          2,
+          581,
+          2
+        ],
+        [
+          "replace",
+          598,
+          2,
+          602,
+          2
+        ],
+        [
+          "replace",
+          625,
+          2,
+          629,
+          2
+        ],
+        [
+          "replace",
+          658,
+          2,
+          662,
+          2
+        ],
+        [
+          "replace",
+          696,
+          2,
+          700,
+          2
+        ],
+        [
+          "replace",
+          733,
+          2,
+          737,
+          2
+        ],
+        [
+          "replace",
+          773,
+          2,
+          777,
+          2
+        ],
+        [
+          "replace",
+          790,
+          2,
+          794,
+          2
+        ],
+        [
+          "replace",
+          838,
+          2,
+          842,
+          2
+        ],
+        [
+          "replace",
+          1222,
+          2,
+          1226,
+          2
+        ]
+      ],
+      "verified_behavior": "Use the bounded credential and unit-of-work path for Code Evidence, preserving typed request, board and original provenance contracts.",
+      "case_counts": {
+        "tests/test_code_traceability_persistence.py": {
+          "passed": 25
+        },
+        "tests/test_code_traceability_transport_parity.py": {
+          "passed": 30
+        },
+        "tests/test_code_traceability_rest.py": {
+          "passed": 17
+        }
+      },
+      "authority": "M02/M14/A1-01/A1-02",
+      "new_coverage_links": [
+        "architecture:community:src/okto_pulse/community/api/code_traceability.py",
+        "files:community:src/okto_pulse/community/api/code_traceability.py"
+      ]
+    }
+  },
+  "wheel_ownership": {
+    "wheel": "D:/tmp/r5-igr/runtime-architecture-d126/candidate/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+    "dependency_issue_count": 0,
+    "distribution_dependency_ownership": {
+      "expected": [
+        "aiosqlite",
+        "anyio",
+        "apscheduler",
+        "authlib",
+        "chardet",
+        "fastapi",
+        "fastmcp",
+        "filelock",
+        "httpx",
+        "jsonschema",
+        "mcp",
+        "mini-racer",
+        "okto-grafx",
+        "orjson",
+        "pydantic",
+        "pydantic-core",
+        "pydantic-settings",
+        "python-multipart",
+        "pyyaml",
+        "requests",
+        "sentence-transformers",
+        "sqlalchemy",
+        "starlette",
+        "typing-extensions",
+        "uvicorn",
+        "wsproto"
+      ],
+      "manifest": [
+        "aiosqlite",
+        "anyio",
+        "apscheduler",
+        "authlib",
+        "chardet",
+        "fastapi",
+        "fastmcp",
+        "filelock",
+        "httpx",
+        "jsonschema",
+        "mcp",
+        "mini-racer",
+        "okto-grafx",
+        "orjson",
+        "pydantic",
+        "pydantic-core",
+        "pydantic-settings",
+        "python-multipart",
+        "pyyaml",
+        "requests",
+        "sentence-transformers",
+        "sqlalchemy",
+        "starlette",
+        "typing-extensions",
+        "uvicorn",
+        "wsproto"
+      ],
+      "lock": [
+        "aiosqlite",
+        "anyio",
+        "apscheduler",
+        "authlib",
+        "chardet",
+        "fastapi",
+        "fastmcp",
+        "filelock",
+        "httpx",
+        "jsonschema",
+        "mcp",
+        "mini-racer",
+        "okto-grafx",
+        "orjson",
+        "pydantic",
+        "pydantic-core",
+        "pydantic-settings",
+        "python-multipart",
+        "pyyaml",
+        "requests",
+        "sentence-transformers",
+        "sqlalchemy",
+        "starlette",
+        "typing-extensions",
+        "uvicorn",
+        "wsproto"
+      ],
+      "wheel": [
+        "aiosqlite",
+        "anyio",
+        "apscheduler",
+        "authlib",
+        "chardet",
+        "fastapi",
+        "fastmcp",
+        "filelock",
+        "httpx",
+        "jsonschema",
+        "mcp",
+        "mini-racer",
+        "okto-grafx",
+        "orjson",
+        "pydantic",
+        "pydantic-core",
+        "pydantic-settings",
+        "python-multipart",
+        "pyyaml",
+        "requests",
+        "sentence-transformers",
+        "sqlalchemy",
+        "starlette",
+        "typing-extensions",
+        "uvicorn",
+        "wsproto"
+      ]
+    },
+    "mcp_runtime_ownership": {
+      "ok": true,
+      "status": "passed",
+      "surfaces_audited": [
+        "manifest",
+        "lock",
+        "source",
+        "ledger",
+        "wheel"
+      ],
+      "analyzed_paths": [
+        "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/pyproject.toml",
+        "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/uv.lock",
+        "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/src/core",
+        "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/src/pulse_lite",
+        "D:/tmp/r5-igr/runtime-architecture-d126/candidate/okto_pulse_lite-0.4.3-py3-none-any.whl"
+      ],
+      "findings": [],
+      "allowed_source_imports": [],
+      "forbidden_core_mcp_runtime_dependencies": [
+        "fastmcp",
+        "uvicorn",
+        "wsproto"
+      ],
+      "allowed_legacy_uvicorn_import": null
+    },
+    "dependency_conformance_ok": true
+  },
+  "discovery_consumer_layouts": {
+    "status": "passed",
+    "real_files_scanned": 900,
+    "layout_probes": {
+      "lite": {
+        "blocking": [
+          {
+            "file": "okto_pulse/core/consumer.py",
+            "line": 2,
+            "kind": "forbidden_path_resolution",
+            "symbol": "discovery.lbug"
+          }
+        ],
+        "accepted": "passed"
+      },
+      "paired": {
+        "blocking": [
+          {
+            "file": "okto_pulse/core/consumer.py",
+            "line": 2,
+            "kind": "forbidden_path_resolution",
+            "symbol": "discovery.lbug"
+          }
+        ],
+        "accepted": "passed"
+      }
+    }
+  },
+  "installed_public_host": "inventory/r5-runtime-storage-architecture-qualification.json",
+  "probe_artifacts": [
+    {
+      "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/verify-native-boundary-probes.py",
+      "sha256": "80a88f261a026dc26277781bc5e98740c910e34690c99a2b574635fac6670bd6"
+    },
+    {
+      "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/live-boundary-source-and-wheel.json",
+      "sha256": "6a87d59b1974967def69c7e14f8020803605a5a2d7a301b4882808175e9836f1"
+    },
+    {
+      "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/verify-current-wheel-dependencies.py",
+      "sha256": "426437e0337483ecb217227332bd81730f5bdb6e785fafa616cc8845f290ef74"
+    },
+    {
+      "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/current-wheel-dependency-ownership.json",
+      "sha256": "a11689446b93dfe1768dbfe66a3ef8e2205818ecb43f2dee77c15af3aae0699b"
+    }
+  ],
+  "remaining_behavior_evidence_gaps": {
+    "before": {
+      "architecture": 83,
+      "files": 195,
+      "test_baseline": 1
+    },
+    "after": {
+      "architecture": 62,
+      "files": 161,
+      "test_baseline": 1
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "installed": [
+    {
+      "wheel_sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993",
+      "package_members": 1489
+    }
+  ],
+  "suites": {
+    "installed-gates": [
+      "test_checklist_routes_contract.py",
+      "test_sqlalchemy_checklist.py",
+      "test_skb_b11_default_guideline_community.py",
+      "test_resource_gate_metadata_only_adapter.py"
+    ],
+    "installed-telemetry": [
+      "telemetry_behavioral/test_telemetry_local_first.py"
+    ]
+  },
+  "inputs": {
+    "tests/test_checklist_routes_contract.py": {
+      "git_blob": "b93f0119f1dd1e497d13aca3ab6cd4ae099980bc",
+      "sha256_lf": "21e78e4767306986ebf33fb5269c403393a5a853751e3107af53cecbb4c9d754"
+    },
+    "tests/test_sqlalchemy_checklist.py": {
+      "git_blob": "0d89e08779f779126229538619fa1140805b931f",
+      "sha256_lf": "e8f17ea353e45eb155ae35ef6d7c01659ef583b69378388fb4601bd5a180ec53"
+    },
+    "tests/test_skb_b11_default_guideline_community.py": {
+      "git_blob": "afc62ba5d44c1f4bcc948d1a436b77ee038c26a7",
+      "sha256_lf": "459d78c5bf79af7d52f82988714eaaccd17e6b80b417a218cef4febb988bf020"
+    },
+    "tests/test_resource_gate_metadata_only_adapter.py": {
+      "git_blob": "3c4002af136ae89d7c6e950842b01544bad73b0e",
+      "sha256_lf": "90118c5e6742937c5e284de11ac59eceb7759b924942ecdb41556c4164550348"
+    },
+    "tests/telemetry_behavioral/test_telemetry_local_first.py": {
+      "git_blob": "f574b76e845feae525f37e39335dfd336c3b0b1d",
+      "sha256_lf": "d9930c25edd5591e54e98e114dbddeda328ee6d3c5428d4485de461c19261e7d"
+    }
+  },
+  "supplemental_sources": {
+    "tests/telemetry_behavioral/conftest.py": {
+      "git_blob": "90f9e7e63484ced7d09d6632a94511934f70c583",
+      "sha256_lf": "121950813185d8a8f55096ddb8c90d79a3ae193763aa8991cc3d2853c8b2fcde"
+    }
+  }
+}

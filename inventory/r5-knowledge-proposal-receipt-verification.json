@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "acceptance_cases": [
+    "A46",
+    "A47",
+    "A68"
+  ],
+  "runtime_source_commit": "5c06d30ac83821fc4c98b3073094f2a1fe7a2c3c",
+  "wheel_sha256": "fe422b7645b20c05be4a9129ad5ab819fe32ebee3bdad0368c00b1371ef0b1ed",
+  "selection": [
+    "tests/test_lite_mcp_knowledge.py",
+    "tests/test_lite_mcp_host.py",
+    "tests/test_lite_mcp_knowledge_list.py"
+  ],
+  "test_source_bytes_sha256": {
+    "tests/test_lite_mcp_knowledge.py": "b0213d72494b2c3a74050cda96727899c41a59fb087017c31c3ec73139170d90",
+    "tests/test_lite_mcp_host.py": "34d8a6afb6bc88d15133646e74981073b7dce7c02faedd248571a5a3a5cd1fb9",
+    "tests/test_lite_mcp_knowledge_list.py": "d94f4367388a0b30c132326b9cdfbe7b36290de6633c53757877559ad45e322c"
+  },
+  "tests_passed": 8,
+  "junit_sha256": "4d22a9e23d63fddf7af7fd1052ff7a18dcf2857bbd5f4185b8b22c94d6723295",
+  "registered_counts": {
+    "tools": 19,
+    "resources": 8
+  },
+  "context": "Package installed outside the worktree, in-process public FastMCP client, native SQLite and Grafx in temporary test directories",
+  "observed": {
+    "identical_concurrent_requests": "Same response and persisted digest, with one proposal and one receipt for the request ID.",
+    "different_concurrent_requests_for_one_id": "One proposal and matching receipt for the winning body. The competing request returned CONFLICT/request_id_reused with retryable false. The winning request replayed the exact response.",
+    "changed_source_revision": "New write with a stale citation returned CONFLICT/knowledge_source_changed with retryable true and wrote no receipt. Original receipt remained replayable.",
+    "invalid_result_projection": "The transaction rolled back both the pending proposal and its receipt. A valid retry used the same request ID."
+  },
+  "acceptance_scope": "Knowledge proposal creation and retry behavior. A46 and A47 remain partial across other operation variants."
+}

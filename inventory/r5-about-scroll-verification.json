@@ -1,0 +1,557 @@
+{
+  "scope": "About clipping, keyboard scrolling and focus return at a short viewport. The tagged mobile and desktop captures are reused because the new assertions run only against Lite. Aggregate accessibility and preservation remain open.",
+  "authority": [
+    "K01",
+    "A22",
+    "A59",
+    "A60",
+    "A61",
+    "A62",
+    "A92"
+  ],
+  "short_viewport": {
+    "pixels": [
+      390,
+      320
+    ],
+    "before": {
+      "observed_dialog_top_px": -116.5,
+      "regression_log": {
+        "path": "D:/tmp/r5q/about-scroll-control/candidate-playwright.log",
+        "sha256": "e03be1b48a5d5984708b491533ec1c8e3d933fe7b43738a0e6650f1f696abcb2"
+      }
+    },
+    "candidate": {
+      "verified": [
+        "The bounds fit completely inside the viewport.",
+        "Close remains in view while the content scrolls.",
+        "Tab moves focus into the named reading region.",
+        "End reaches the source and contact line and Home returns to the product heading.",
+        "Escape closes About and returns focus to the Header menu."
+      ],
+      "log": {
+        "path": "D:/tmp/r5q/about-scroll-candidate/candidate-playwright.log",
+        "sha256": "02c322314d94d208c48f37bf2c0fc597c4faf7e26718d1eca26407e2727d43ce"
+      }
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-about-scroll/390x320-previous.png",
+        "sha256": "149e081d93ef818a45758a686599e4427bc7096a35b5d5e03976ea245c049b3b"
+      },
+      {
+        "path": "output/playwright/r5-about-scroll/390x320-licensing-start.png",
+        "sha256": "4b81100b966a8b42ee7a58386c0a036f8833a90b7ab4b72391b66ae207583204"
+      },
+      {
+        "path": "output/playwright/r5-about-scroll/390x320-licensing-end.png",
+        "sha256": "efa51deafbb4761e19dae52115748239ebe8f5dbe14265ca4fd3d7aa7a02b558"
+      }
+    ]
+  },
+  "licensing_content": {
+    "previous": "f80a82bf",
+    "normalized_licensing_source_sha256": "1e760245b9c1feca7aa62aac9539ac77ce107db2f2691f1c545cf5c455d4cd49",
+    "artifact": {
+      "path": "D:/tmp/r5q/about-license-text-proof.json",
+      "sha256": "4b94c3c427b7451b8c36b9153a20f574780b7ce2eb616d3efa1e52aa8fe7e22b"
+    }
+  },
+  "unit_tests": {
+    "passed": 52,
+    "junit": {
+      "path": "D:/tmp/r5q/about-scroll-source-test/junit.xml",
+      "sha256": "5f4ca39f85b389ca879bd806d34699d19ec9b5d90a5e6e98dc2f43535dbdb496"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/about-scroll-source-test/vitest.log",
+      "sha256": "1fc951cde63eb8ffa266791f7acbad47cbc343e0d74ab57b765611a0e9ad243b"
+    }
+  },
+  "packaged_frontend": {
+    "files": 80,
+    "tree_sha256": "51df5fd4f2aa9d6957ab57472b8a72947159c2b7b3070ba3d3aa5f5f97579041",
+    "build_log": {
+      "path": "D:/tmp/r5q/about-scroll-build/build.log",
+      "sha256": "03cd70e60f41c974e89519391edb532ad3bc0180713f5e7262ee8e8b6ac7311f"
+    }
+  },
+  "wheel": {
+    "source_commit": "647bb1f6a38ce92a7d892ff504fa1961a2981f13",
+    "artifact": {
+      "path": "D:/tmp/r5q/about-scroll-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f8d57b5c760320c4f63b4ebb156bd09c8503437821619b88ad21406985a59d10"
+    },
+    "smoke": {
+      "path": "D:/tmp/r5q/about-scroll-pkg/smoke.json",
+      "sha256": "00a880c8078e711e6f834603567bc6173a96d2027840f657e72ead2827694b54"
+    },
+    "results": {
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "1e61b178-7070-4dbd-809e-e046d0d0961e",
+          "6a8e3892-0e5d-59b8-b02a-05c146805e07"
+        ],
+        "html_sha256": "a7bb139b807647467f25b21f23cc34188ae87cad31898aba691350973012e1fe",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "6a8e3892-0e5d-59b8-b02a-05c146805e07",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1474,
+        "payload_sha256": "450a94f6bcb350cea9381761b4650a90b3b4ca95b5ac804e319a66a618d68127",
+        "wheel_sha256": "f8d57b5c760320c4f63b4ebb156bd09c8503437821619b88ad21406985a59d10",
+        "installed_member_count": 1478
+      }
+    }
+  },
+  "source_preservation": {
+    "path": "D:/tmp/r5q/about-scroll-pkg/ui-sources.json",
+    "sha256": "b322472221a556307ae0a7de06ed21036c3acaaa630daeb3c6407202fe4ecd80"
+  },
+  "visual_pair": {
+    "tagged_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "tagged_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "tagged_log": {
+      "path": "D:/tmp/r5q/header-keyboard-visual/baseline-playwright.log",
+      "sha256": "9ee6b3b458d42aee9a2a5085cc1ee46fb94d8edb2fa458eaa5fea2bc4007204d"
+    },
+    "candidate_log": {
+      "path": "D:/tmp/r5q/about-scroll-candidate/candidate-playwright.log",
+      "sha256": "02c322314d94d208c48f37bf2c0fc597c4faf7e26718d1eca26407e2727d43ce"
+    },
+    "cases_per_runtime": 20,
+    "comparison": {
+      "path": "D:/tmp/r5q/about-scroll-candidate/paired-pixel-comparison.json",
+      "sha256": "6e0fa5d099731852813636d00b4c8b98306f65bd5c4839ffa911e64a4e5a58d1"
+    },
+    "pixel_comparison": {
+      "pairs": [
+        {
+          "image": "desktop-about.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 124003,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.08611319444444444
+        },
+        {
+          "image": "desktop-agents-board-access.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 2984,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0020722222222222223
+        },
+        {
+          "image": "desktop-agents-key-setup.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 109261,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.07587569444444445
+        },
+        {
+          "image": "desktop-analytics.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-board-settings.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-dark-board.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 2212,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0015361111111111111
+        },
+        {
+          "image": "desktop-dark-header-menu.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 20295,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.01409375
+        },
+        {
+          "image": "desktop-design-system.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-guidelines.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-header-menu.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 20743,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.014404861111111111
+        },
+        {
+          "image": "desktop-help-bug.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 15712,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.010911111111111111
+        },
+        {
+          "image": "desktop-help-governance.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 2153,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.001495138888888889
+        },
+        {
+          "image": "desktop-help.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 146656,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.10184444444444445
+        },
+        {
+          "image": "desktop-ideations.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-knowledge-graph.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 10514,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0073013888888888885
+        },
+        {
+          "image": "desktop-refinements.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-reviewer-policy.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 184625,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.12821180555555556
+        },
+        {
+          "image": "desktop-specs.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-stories.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 1440000,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "desktop-tasks.png",
+          "viewport": [
+            1440,
+            1000
+          ],
+          "pixels_changed": 1,
+          "pixels_total": 1440000,
+          "fraction_changed": 6.944444444444445e-07
+        },
+        {
+          "image": "mobile-about.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 76519,
+          "pixels_total": 329160,
+          "fraction_changed": 0.2324674930125167
+        },
+        {
+          "image": "mobile-agents-board-access.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 2875,
+          "pixels_total": 329160,
+          "fraction_changed": 0.008734354113501033
+        },
+        {
+          "image": "mobile-agents-key-setup.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 52361,
+          "pixels_total": 329160,
+          "fraction_changed": 0.1590746141694009
+        },
+        {
+          "image": "mobile-analytics.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-board-settings.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 261,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0007929274516952242
+        },
+        {
+          "image": "mobile-dark-board.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-dark-header-menu.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 20318,
+          "pixels_total": 329160,
+          "fraction_changed": 0.06172681978369182
+        },
+        {
+          "image": "mobile-design-system.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-guidelines.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-header-menu.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 20754,
+          "pixels_total": 329160,
+          "fraction_changed": 0.06305140357273059
+        },
+        {
+          "image": "mobile-help-bug.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-help-governance.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 30507,
+          "pixels_total": 329160,
+          "fraction_changed": 0.09268137076193948
+        },
+        {
+          "image": "mobile-help.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 60129,
+          "pixels_total": 329160,
+          "fraction_changed": 0.18267407947502734
+        },
+        {
+          "image": "mobile-ideations.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-knowledge-graph.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 264,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0008020415603353991
+        },
+        {
+          "image": "mobile-refinements.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-reviewer-policy.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 72649,
+          "pixels_total": 329160,
+          "fraction_changed": 0.22071029286669097
+        },
+        {
+          "image": "mobile-specs.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-stories.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        },
+        {
+          "image": "mobile-tasks.png",
+          "viewport": [
+            390,
+            844
+          ],
+          "pixels_changed": 0,
+          "pixels_total": 329160,
+          "fraction_changed": 0.0
+        }
+      ],
+      "identical": 18
+    }
+  },
+  "data_isolation": "Control, candidate and backup verification each used a fresh temporary home.",
+  "full_frontend_qualification_at_publication": {
+    "state": "running",
+    "source_commit": "647bb1f6a38ce92a7d892ff504fa1961a2981f13",
+    "workers": 2,
+    "test_timeout_ms": 15000,
+    "log": "D:/tmp/r5q/about-scroll-frontend-full/vitest.log",
+    "junit": "D:/tmp/r5q/about-scroll-frontend-full/junit.xml"
+  }
+}

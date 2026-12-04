@@ -1,0 +1,203 @@
+{
+  "acceptance": [
+    "A62",
+    "A68",
+    "A92"
+  ],
+  "corrected_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+  "control_wheel_source": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+  "control_wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+    "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "wheel_payload_delta": "Packaged frontend files and wheel RECORD.",
+  "browser_script": {
+    "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/keyboard.js",
+    "sha256": "487fefce0c79eaeeb97be4dcdf434466a87ded20c2f3e33c911e5cb830ab0395"
+  },
+  "control": {
+    "browser": {
+      "results": [
+        {
+          "width": 1440,
+          "introInitial": true,
+          "introWrap": {
+            "forward": true,
+            "reverse": true
+          },
+          "slides": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "finalCTA": "Get started",
+          "completion": "true",
+          "firstRun": {
+            "namedDialog": false,
+            "initialFocus": false,
+            "forward": false,
+            "reverse": false
+          },
+          "landing": "BODY",
+          "nextOnBoard": false,
+          "launched": {
+            "namedDialog": false,
+            "initialFocus": false,
+            "forward": false,
+            "reverse": false,
+            "restoredMenu": false
+          }
+        },
+        {
+          "width": 390,
+          "introInitial": true,
+          "introWrap": {
+            "forward": true,
+            "reverse": true
+          },
+          "slides": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "finalCTA": "Get started",
+          "completion": "true",
+          "firstRun": {
+            "namedDialog": false,
+            "initialFocus": false,
+            "forward": false,
+            "reverse": false
+          },
+          "landing": "BODY",
+          "nextOnBoard": false,
+          "launched": {
+            "namedDialog": false,
+            "initialFocus": false,
+            "forward": false,
+            "reverse": false,
+            "restoredMenu": false
+          }
+        }
+      ],
+      "metricsWrites": []
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/before-browser.log",
+      "sha256": "f9ef41ae2f808a9c3177d53d27f8e7e2c8cbc4485899560adb7c6a0bf81a4af0"
+    },
+    "readback": {
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/original/readback.json",
+      "sha256": "e1a7e3429b3f59a22e9784c810e8b58e676f4520f44e251cbf39adbf7c935be7"
+    }
+  },
+  "corrected": {
+    "browser": {
+      "results": [
+        {
+          "width": 1440,
+          "introInitial": true,
+          "introWrap": {
+            "forward": true,
+            "reverse": true
+          },
+          "slides": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "finalCTA": "Get started",
+          "completion": "true",
+          "firstRun": {
+            "namedDialog": true,
+            "initialFocus": true,
+            "forward": true,
+            "reverse": true
+          },
+          "landing": "MAIN",
+          "nextOnBoard": true,
+          "launched": {
+            "namedDialog": true,
+            "initialFocus": true,
+            "forward": true,
+            "reverse": true,
+            "restoredMenu": true
+          }
+        },
+        {
+          "width": 390,
+          "introInitial": true,
+          "introWrap": {
+            "forward": true,
+            "reverse": true
+          },
+          "slides": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "finalCTA": "Get started",
+          "completion": "true",
+          "firstRun": {
+            "namedDialog": true,
+            "initialFocus": true,
+            "forward": true,
+            "reverse": true
+          },
+          "landing": "MAIN",
+          "nextOnBoard": true,
+          "launched": {
+            "namedDialog": true,
+            "initialFocus": true,
+            "forward": true,
+            "reverse": true,
+            "restoredMenu": true
+          }
+        }
+      ],
+      "metricsWrites": []
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/fixed-browser.log",
+      "sha256": "50f8afe30cad53dd22bb74801c311148aa385ef6ad2ea6a2985c66894f41a4ce"
+    },
+    "readback": {
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/fixed/readback.json",
+      "sha256": "e1a7e3429b3f59a22e9784c810e8b58e676f4520f44e251cbf39adbf7c935be7"
+    }
+  },
+  "tests": {
+    "passes": 78,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/validation.xml",
+      "sha256": "ab5f3e62f3eef05505dfb772a27d7b15a3d869efd9b880700a0706104530468a"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/validation.log",
+      "sha256": "b66869b8dcb935725ffc34e9638169e56120fc5f52144ea3813d6abdf329a375"
+    }
+  },
+  "bindings": {
+    "ui_components:community:frontend/src/App.tsx#App::154": "K01/K06/K10/A62",
+    "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",
+    "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#MetricsSettingsPanel:MetricsSettingsPanel:60": "K01/A62",
+    "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75": "K01/A62"
+  },
+  "pinned_ui_paths": {
+    "original_paths": 736,
+    "unchanged_paths": 612,
+    "modified_paths": 124,
+    "added_paths": 7,
+    "removed_paths": 0
+  },
+  "packaged_assets": "inventory/r5-packaged-diagram-resources.json"
+}

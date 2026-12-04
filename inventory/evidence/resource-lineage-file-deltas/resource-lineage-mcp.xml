@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="resource-lineage-mcp">
+    <testcase classname="tests.test_lite_mcp_knowledge" name="test_missing_graph_query_port_keeps_typed_lite_error" />
+    <testcase classname="tests.test_lite_mcp_knowledge" name="test_knowledge_search_and_proposals_use_native_sources" />
+    <testcase classname="tests.test_lite_mcp_cards" name="test_card_save_uses_native_cards_dependencies_and_revisions" />
+    <testcase classname="tests.test_lite_mcp_specs" name="test_spec_save_preserves_native_authoring_and_snapshot_fences" />
+    <testcase classname="tests.test_lite_mcp_resources" name="test_lite_resource_saves_use_native_storage_and_revisions" />
+    <testcase classname="tests.test_lite_mcp_resources" name="test_native_lite_and_rest_preserve_entity_knowledge_and_governance" />
+    <testcase classname="tests.test_lite_architecture_mockup_migration" name="test_architecture_authoring_and_retained_reads_match_native_mcp" />
+    <testcase classname="tests.test_lite_architecture_mockup_migration" name="test_mockup_direct_pages_and_design_gate_match_native_mcp" />
+  </testsuite>
+</testsuites>

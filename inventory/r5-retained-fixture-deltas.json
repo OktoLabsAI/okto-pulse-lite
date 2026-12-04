@@ -1,0 +1,889 @@
+{
+  "acceptance": [
+    "A04",
+    "A68"
+  ],
+  "product_source": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "scope": "Scoped review of retained Pytest fixtures, source path lookups, and the reviewer-separation default.",
+  "files": {
+    "tests/test_c7_rdl_erasure_contract.py": {
+      "id": "files:community:tests/test_c7_rdl_erasure_contract.py",
+      "authority": "M01/R07/K15",
+      "baseline_blob": "bab113899ac907cbdf011333490f86918562053b",
+      "candidate_blob": "5e49c770cd79cce22626ba0c2b4154bc317509b2",
+      "comparison": "reviewed_test_setup",
+      "review": "Wire native consolidation persistence into the retained erasure and recovery fixture.",
+      "declarations": [
+        "test_archive_restore_reconciles_quality_lifecycle_in_same_uow",
+        "test_board_erasure_permit_purges_c7_rows_and_remains_narrow",
+        "test_delete_board_use_case_purges_quality_before_source_flush",
+        "test_delete_refinement_purges_complete_rdl_slice_before_parents",
+        "test_direct_rdl_delete_without_permit_stays_blocked",
+        "test_refinement_purge_residual_audit_counts_derivations"
+      ],
+      "changed_declarations": {
+        "test_delete_board_use_case_purges_quality_before_source_flush": [
+          "b84151a8b80ed89cc81dd948971505f9e3687f133472e57e5ead3d195cd307ed",
+          "5ce0fd1b43479c98a30d3c2b7c14b29f59bd7ac8f15fad1e1e6e20f5450bc898"
+        ]
+      },
+      "passed_cases": 6,
+      "suite": "fixture-related"
+    },
+    "tests/test_code_traceability_persistence.py": {
+      "id": "files:community:tests/test_code_traceability_persistence.py",
+      "authority": "M01/K09/K17/A1-01",
+      "baseline_blob": "61da4a0e980c2bf494606a788b436a114254ca12",
+      "candidate_blob": "cabb886e68158b47207ab82320d73202ea924424",
+      "comparison": "reviewed_test_setup",
+      "review": "Resolve the source inspection against the imported Community adapter at its relocated path.",
+      "declarations": [
+        "test_adapter_source_has_no_local_code_acquisition_capability",
+        "test_evidence_racing_a_newer_preflight_fails_closed_without_busy_error",
+        "test_gate_projection_caps_targets_before_overlap_and_discloses_omission",
+        "test_graph_ddl_declares_only_contract_owned_traceability_columns",
+        "test_open_request_admission_is_atomic_for_quota_and_replay",
+        "test_overlap_budget_excludes_unrelated_board_history",
+        "test_overlap_candidates_require_both_current_active_target_revisions",
+        "test_overlap_relevant_population_still_fails_closed_at_existing_cap",
+        "test_overlap_same_path_in_another_source_does_not_consume_budget",
+        "test_overlap_sql_candidates_preserve_symbol_classification",
+        "test_receipt_head_compare_and_swap_is_atomic_under_sqlite_race",
+        "test_receipt_submission_admits_writer_before_policy_read",
+        "test_resolution_snapshot_is_unique_under_real_sqlite_race",
+        "test_source_census_is_exact_and_every_manifest_is_closed",
+        "test_spec_context_keeps_active_v3_evidence_in_v4_snapshot_denominator",
+        "test_transaction_bound_stores_persist_only_submitted_attestations"
+      ],
+      "changed_declarations": {
+        "test_adapter_source_has_no_local_code_acquisition_capability": [
+          "eeea598955f0c787cb689d6f62e6e6151dbeee603afbe43d999f8f801cd158ab",
+          "3560b39147b2953d75309cf59f96a7e8eda14a4fff47f6575636ba687a4313b4"
+        ]
+      },
+      "passed_cases": 25,
+      "suite": "fixture-related"
+    },
+    "tests/test_delivery_batch.py": {
+      "id": "files:community:tests/test_delivery_batch.py",
+      "authority": "M01/M02/K15/A1-05",
+      "baseline_blob": "493e1a4bf08368e748b15402d5957fb7ea4df0d5",
+      "candidate_blob": "9a7544cfbebc0a4e658c9dc7fca1b9504a3f3d60",
+      "comparison": "reviewed_test_setup",
+      "review": "Exercise the mixed report over REST with the native transaction lifecycle bound to the test session.",
+      "declarations": [
+        "test_atomic_batch_replay_manifest_and_revision",
+        "test_authenticated_test_card_result_can_use_same_batch_envelope",
+        "test_batch_cannot_bypass_frozen_card",
+        "test_failure_after_first_insert_rolls_back_even_if_caller_commits",
+        "test_invalid_execution_does_not_degrade_to_progress",
+        "test_native_rest_mcp_batch_replay_and_entry_errors",
+        "test_progress_and_real_accepted_implementation_share_transaction",
+        "test_single_writer_key_cannot_be_reused_as_batch_and_current_append_fences_batch",
+        "test_two_concurrent_batches_cannot_claim_same_delivery_revision"
+      ],
+      "changed_declarations": {
+        "test_native_rest_mcp_batch_replay_and_entry_errors": [
+          "411e0a9718281f45ff142bc98e515b38e7863b2d6b0e1d1b166c0ea7317a1d02",
+          "c6478140b039e4ff550f376f75df7e4f87dbe52c23ccf8c7e3c42aefb8e0b3b4"
+        ]
+      },
+      "passed_cases": 13,
+      "suite": "community-alone"
+    },
+    "tests/test_delivery_contributions.py": {
+      "id": "files:community:tests/test_delivery_contributions.py",
+      "authority": "M01/M05/K15/A1-05",
+      "baseline_blob": "70c4cf1882688c61171519a1aa19c7f8b9d28fba",
+      "candidate_blob": "bc3dbf37388fad7855c9903c32e945e9624b1a5d",
+      "comparison": "reviewed_test_setup",
+      "review": "Install native verification store functions and triggers before testing mixed declarations and rollups.",
+      "declarations": [
+        "test_declared_binding_cannot_name_another_cards_scope",
+        "test_mixed_declarations_persist_and_gate_matches_rollup",
+        "test_partial_replay_does_not_upgrade_and_explicit_complete_is_new_history",
+        "test_partial_requires_origin_authority_and_later_error_rolls_back",
+        "test_reader_refuses_missing_declarations_without_converting_the_record"
+      ],
+      "changed_declarations": {
+        "test_mixed_declarations_persist_and_gate_matches_rollup": [
+          "05eeb2cda7f12cff2f86de3a23ec5949286cf9750848ae133e07912e528326fc",
+          "9f042d59fed61607f02fa2fcaa80b077540e9239e8c8d62aac9751cd04e0b106"
+        ]
+      },
+      "passed_cases": 5,
+      "suite": "fixture-related"
+    },
+    "tests/test_delivery_evidence_integration.py": {
+      "id": "files:community:tests/test_delivery_evidence_integration.py",
+      "authority": "M01/K15/A1-05",
+      "baseline_blob": "526faf40b66e82348a60704922de6bfb79c56461",
+      "candidate_blob": "6678040d9f8659a4502facd004464d4657c42375",
+      "comparison": "fixture_only",
+      "review": "Accept explicit board, Spec and executor inputs in shared native reservation and publication fixtures while retaining their defaults.",
+      "declarations": [
+        "test_core_use_case_denies_before_persistence_and_agents_cannot_waive",
+        "test_currentness_is_rechecked_not_cached",
+        "test_database_rejects_audit_rewriting",
+        "test_direct_legacy_writer_cannot_bypass_closed_transport",
+        "test_full_delivery_roundtrip_signed_test_replay_and_read_only_projection",
+        "test_gate_accepts_chain_valid_proof_recorded_before_done",
+        "test_legacy_spec_proof_writer_rejects_invisible_bindings",
+        "test_maturity_reads_other_cards_authenticated_tests_before_completion",
+        "test_mcp_runs_same_store_closed_inputs_permissions_and_explicit_errors",
+        "test_old_signed_test_cannot_be_associated_with_newer_source_observation",
+        "test_projection_lists_receipts_of_in_progress_cards",
+        "test_real_sqlite_race_has_one_audit_record_and_one_replay",
+        "test_rejects_cross_scope_stale_version_unknown_obligation_and_replay_conflict",
+        "test_rest_roundtrip_closed_schema_and_domain_errors",
+        "test_spec_gate_refuses_mismatched_edition_through_public_snapshot_port",
+        "test_spec_ledger_rejects_proof_rows_at_storage_boundary",
+        "test_spec_level_skip_overrides_the_spec_done_gate",
+        "test_test_card_done_requires_current_cross_card_delivery_verification",
+        "test_test_record_without_outcome_cannot_borrow_live_scenario_result",
+        "test_waiver_is_human_scoped_phase_specific_revocable_and_preserves_done"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 38,
+      "suite": "fixture-current"
+    },
+    "tests/test_delivery_execution_sets.py": {
+      "id": "files:community:tests/test_delivery_execution_sets.py",
+      "authority": "M01/K15/A1-05",
+      "baseline_blob": "af9ffebb0890419c31b7c456e1ac36e8cf6890f9",
+      "candidate_blob": "01689bf438909042a634bc3e089797d7c8b2221f",
+      "comparison": "fixture_only",
+      "review": "Register the native verification store and its SQLite functions and triggers for dependent Delivery tests.",
+      "declarations": [
+        "test_inline_set_is_atomic_replayable_and_staleness_is_per_binding",
+        "test_same_base_is_required_without_git_ancestry_inference",
+        "test_signed_test_checks_every_member_of_the_named_receipt_set",
+        "test_unadmitted_or_duplicate_resolved_member_rolls_back_whole_batch"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 6,
+      "suite": "fixture-current"
+    },
+    "tests/test_delivery_progress_currentness.py": {
+      "id": "files:community:tests/test_delivery_progress_currentness.py",
+      "authority": "M01/K15/A1-07",
+      "baseline_blob": "3a7b5820eaba0db8b216824693202a637941b690",
+      "candidate_blob": "caecd2fcc1c90bc82240d5dba76003fc8d957c42",
+      "comparison": "fixture_only",
+      "review": "Run unchanged progress and currentness assertions with the native currentness store fixture.",
+      "declarations": [
+        "test_dirty_checkpoint_hidden_by_summary_cap_still_blocks_and_revoke_is_authorized",
+        "test_dirty_then_inline_old_observation_rolls_back_origin_and_checkpoint",
+        "test_progress_recomputes_exact_sets_candidates_and_pre_done_gate",
+        "test_progress_target_source_conflict_is_refused_before_persistence",
+        "test_rebinding_old_observation_or_clean_note_cannot_restore_proof"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 7,
+      "suite": "community-alone"
+    },
+    "tests/test_delivery_reused_impact.py": {
+      "id": "files:community:tests/test_delivery_reused_impact.py",
+      "authority": "M01/K15/A1-07",
+      "baseline_blob": "c398ad809f7415c796b4f83e6668d15133d80cb6",
+      "candidate_blob": "b9a43dc2db12fae4eff88273913b5b3855262671",
+      "comparison": "fixture_only",
+      "review": "Register the native currentness store and SQLite triggers on connection checkout and remove the fixture bindings at teardown.",
+      "declarations": [
+        "test_completion_impact_policy_is_independent_of_advisory_delivery",
+        "test_current_impact_changes_without_rewriting_report_or_delivery_verdict",
+        "test_real_report_satisfies_require_from_selected_claims_without_manual_block",
+        "test_reuse_refuses_ambiguous_or_stale_input_without_staging_report",
+        "test_same_known_base_observed_again_does_not_invalidate_report"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 16,
+      "suite": "fixture-current"
+    },
+    "tests/test_evidence_recovery.py": {
+      "id": "files:community:tests/test_evidence_recovery.py",
+      "authority": "M01/K15",
+      "baseline_blob": "1a6d5e7004fdeff351c869dd91e244f31b9ae933",
+      "candidate_blob": "dc7630e534e71b9789c23c603c81901f0476b16b",
+      "comparison": "fixture_only",
+      "review": "Admit the same verification report with the native typed, revision-bound scenario verification context.",
+      "declarations": [
+        "test_absent_ledger_remains_absent_without_generating_key",
+        "test_current_report_transport_preserves_signed_evidence",
+        "test_hardlinked_key_is_refused",
+        "test_live_change_after_copy_refuses_publication",
+        "test_live_receipt_append_refuses_restore_and_capture_publication",
+        "test_missing_key_never_reissues_it",
+        "test_nonempty_staging_refuses_capture_without_removing_owned_files",
+        "test_retained_tampering_is_rejected",
+        "test_roundtrip_preserves_acceptance_and_denial_without_issuing",
+        "test_staging_cannot_be_replaced_by_a_regular_file",
+        "test_staging_write_invalidates_an_existing_capture_guard"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 15,
+      "suite": "fixture-current"
+    },
+    "tests/test_execution_contract_integration.py": {
+      "id": "files:community:tests/test_execution_contract_integration.py",
+      "authority": "M01/K15/A1-05",
+      "baseline_blob": "c71df962faafde33449156cdb43645a669f6e713",
+      "candidate_blob": "76fe90b0fac3f4c4d332c5ad7e8f9ae620784c5b",
+      "comparison": "reviewed_test_setup",
+      "review": "Issue current native evidence with the existing execution basis before the test records the scenario outcome.",
+      "declarations": [
+        "test_changed_allocation_cannot_borrow_existing_attestation",
+        "test_first_start_checks_real_shared_plan_without_requiring_execution",
+        "test_missing_contract_cannot_write_proof_or_use_old_snapshot_reader",
+        "test_native_writer_requires_explicit_contribution_not_legacy_shorthand",
+        "test_scopes_persist_and_signed_test_completes_shared_rollup"
+      ],
+      "changed_declarations": {
+        "test_scopes_persist_and_signed_test_completes_shared_rollup": [
+          "c87aeb772d868e42be2191ffc251fc912e67bf7a0ce13b856afaffe82b407b77",
+          "acfa50ca8f744d2c0bcb5c70a15f2dd1698ca88a64b1dff98d86a9c7c232fedf"
+        ]
+      },
+      "passed_cases": 5,
+      "suite": "fixture-related"
+    },
+    "tests/test_global_discovery_recovery_lifespan.py": {
+      "id": "files:community:tests/test_global_discovery_recovery_lifespan.py",
+      "authority": "M01/R07/K17",
+      "baseline_blob": "435033bc574ce90e0205acd95092614409046e1e",
+      "candidate_blob": "677e568b6b8bce22b3af05d4bbb1500ee3ca18de",
+      "comparison": "fixture_only",
+      "review": "Load the Community lifespan entrypoint from its resolved source path in the unified checkout.",
+      "declarations": [
+        "test_combined_lifespan_orders_recovery_before_graph_and_database_close",
+        "test_real_community_lifespan_publishes_then_resets_control_plane",
+        "test_real_lifespan_skips_graph_and_database_when_recovery_drain_fails",
+        "test_recovery_runtime_composition_uses_live_registry_and_database_url",
+        "test_recovery_runtime_teardown_resets_before_off_loop_close",
+        "test_recovery_runtime_teardown_timeout_is_fail_closed"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 6,
+      "suite": "fixture-current"
+    },
+    "tests/test_grafx_projection_active_set.py": {
+      "id": "files:community:tests/test_grafx_projection_active_set.py",
+      "authority": "M01/R07/K17",
+      "baseline_blob": "ca0c2eb9415730f8ae23fffa06884d068ac88207",
+      "candidate_blob": "b29012cc125a90ad255ab5f67e23be52245bef1b",
+      "comparison": "reviewed_test_setup",
+      "review": "Compare the graph adapter to its actual package path using the Community source resolver, with provider identity still asserted.",
+      "declarations": [
+        "test_a_compensation_that_cannot_confirm_itself_poisons_the_scope",
+        "test_a_dependency_edge_outside_the_exact_scope_is_refused",
+        "test_a_desired_dependency_edge_that_is_not_stored_is_missing",
+        "test_a_duplicate_source_reference_is_refused_before_any_mutation",
+        "test_a_failure_after_the_first_write_restores_the_complete_before_image",
+        "test_a_fence_lost_mid_apply_leaves_the_board_exactly_as_it_was",
+        "test_a_lost_fence_refuses_the_reconciliation_before_any_read",
+        "test_a_member_from_another_owner_is_outside_the_scope",
+        "test_a_member_with_foreign_revocation_provenance_is_left_alone",
+        "test_a_process_signal_after_a_write_keeps_its_own_identity",
+        "test_a_reference_resolving_to_another_identity_is_a_conflict",
+        "test_a_removal_the_engine_did_not_apply_fails_typed_and_leaves_nothing_behind",
+        "test_a_removed_member_returning_to_the_active_set_is_restored",
+        "test_a_stale_member_loses_every_incident_edge_and_keeps_its_identity",
+        "test_a_stored_edge_with_no_logical_name_cannot_be_silently_dropped",
+        "test_an_edge_with_no_single_logical_name_refuses_before_mutating",
+        "test_an_empty_active_set_leaves_an_untouched_board_untouched",
+        "test_an_empty_dependency_reconciliation_removes_every_owned_edge",
+        "test_an_unowned_active_member_is_reported_missing",
+        "test_an_unrestorable_failure_poisons_the_scope_so_nothing_commits",
+        "test_authority_is_revalidated_before_every_projection_write",
+        "test_compensation_is_repeatable_in_a_fresh_scope",
+        "test_compensation_refuses_to_restore_onto_a_node_that_is_gone",
+        "test_compensation_removes_an_edge_that_appeared_after_the_apply",
+        "test_compensation_restores_the_payload_and_every_incident_edge",
+        "test_compensation_round_trips_a_non_null_projection_vector",
+        "test_dependency_compensation_is_exact_and_repeatable_in_a_fresh_scope",
+        "test_one_source_reference_on_two_nodes_is_ambiguous",
+        "test_restoring_parallel_edges_does_not_collapse_their_multiplicity",
+        "test_restoring_parallel_edges_keeps_each_distinct_payload",
+        "test_session_cleanup_refuses_non_finite_preservation_before_delete",
+        "test_stale_dependency_edges_go_and_hand_authored_precedence_stays",
+        "test_the_dependency_route_requires_its_root_and_owns_no_nodes",
+        "test_the_provider_under_test_is_this_worktree",
+        "test_the_rdl_route_refuses_an_out_of_scope_intent",
+        "test_two_desired_edges_over_one_pair_are_refused_even_under_different_rules"
+      ],
+      "changed_declarations": {
+        "test_the_provider_under_test_is_this_worktree": [
+          "d51244904bcb51fb7c29b402629f65d0b64b7a9d4739975bb5dd79cd20253058",
+          "7a824f1168393a8287e638bb818bdef2aa66c63b849f35c65fa761bcbde39a83"
+        ]
+      },
+      "passed_cases": 42,
+      "suite": "fixture-related"
+    },
+    "tests/test_learning_scope_history.py": {
+      "id": "files:community:tests/test_learning_scope_history.py",
+      "authority": "M01/K15",
+      "baseline_blob": "033d5cf8daf8b1f617e8e82979ac012e58ff25c8",
+      "candidate_blob": "0f22f63de7577505a6580828e8224a41749bdcde",
+      "comparison": "fixture_only",
+      "review": "Resolve the shared Core fixture from its transplanted location, with the standalone checkout path retained as a fallback.",
+      "declarations": [
+        "test_concurrent_scoped_replacements_have_one_cas_winner_without_arbitrary_chain",
+        "test_corrupt_unselected_history_is_not_hidden_by_birth_selection",
+        "test_history_is_complete_ordered_scoped_and_includes_staged_writes",
+        "test_history_selector_rejects_malformed_identity",
+        "test_joint_scope_writer_rejects_either_changed_head_without_partial_successor",
+        "test_later_literal_cannot_hide_a_historical_replacement_claim",
+        "test_new_intent_respects_exact_replaced_bug_and_keeps_other_origins_eligible",
+        "test_old_scope_claim_does_not_block_explicit_reassessment_of_current_bug",
+        "test_successor_and_target_claim_share_one_conditional_transaction"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 16,
+      "suite": "fixture-current"
+    },
+    "tests/test_native_delivery_authority.py": {
+      "id": "files:community:tests/test_native_delivery_authority.py",
+      "authority": "M01/K15",
+      "baseline_blob": "a615c6d4e3a1d4e978a83d4372dc3e549058aaec",
+      "candidate_blob": "79134b402796f0ddfc454f8ce04fd00e445827af",
+      "comparison": "fixture_only",
+      "review": "Use the native transaction lifecycle and construct the same children under the explicit batch envelope before testing authority.",
+      "declarations": [
+        "test_client_cannot_mint_identity_or_trusted_facts",
+        "test_executor_without_target_create_only_binds_existing_target",
+        "test_planner_cannot_gain_execution_authority_through_envelopes",
+        "test_tester_can_bind_signed_test_without_implementation_write"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 30,
+      "suite": "fixture-current"
+    },
+    "tests/test_release_credential_handoff.py": {
+      "id": "files:community:tests/test_release_credential_handoff.py",
+      "authority": "M01/M12/K15",
+      "baseline_blob": "1d293031090273cfaacc46b8edda76b119782590",
+      "candidate_blob": "2b3716163a4a96abf431a4510b98f033fcd6c404",
+      "comparison": "reviewed_test_setup",
+      "review": "Run the lifespan handoff fixture with a file-backed SQLite store and explicit graph and metrics storage under tmp_path.",
+      "declarations": [
+        "test_concurrent_consumers_deliver_credential_to_exactly_one",
+        "test_consumer_cannot_see_or_steal_unpublished_pending_handoff",
+        "test_init_preflight_rejects_existing_handoff_before_database_init",
+        "test_publication_race_preserves_destination_and_complete_pending_secret",
+        "test_release_handoff_consumes_and_rejects_invalid_payload",
+        "test_release_handoff_is_private_and_consumed_exactly_once",
+        "test_release_handoff_refuses_overwrite_without_removing_existing_file",
+        "test_release_handoff_requires_absolute_path",
+        "test_release_workflow_uses_tmpfs_handoff_instead_of_database_recovery"
+      ],
+      "changed_declarations": {
+        "test_init_preflight_rejects_existing_handoff_before_database_init": [
+          "656d67d798f9aaa2cfdf8c489ea2bbe1e580e32eccb7ec7b9c890b42395997c4",
+          "a1632b7f90e0e99ebd8666c15145cb85806e1bfe82cc125d051edee5f5e353ce"
+        ]
+      },
+      "passed_cases": 9,
+      "suite": "fixture-related"
+    },
+    "tests/test_spec_b_knowledge_propagation_e2e.py": {
+      "id": "files:community:tests/test_spec_b_knowledge_propagation_e2e.py",
+      "authority": "M02/R08/K09/K17/A1-10/A92",
+      "baseline_blob": "049d41315850315ea93eda00e8bd287bcd4ade0d",
+      "candidate_blob": "ba6f3e04998d9908802d91770578bf56c7d3917b",
+      "comparison": "fixture_only",
+      "review": "Allow the shared Ideation and Refinement seeding helper to carry existing screen mockups while keeping their absence as the default.",
+      "declarations": [
+        "test_traceability_refuses_unavailable_knowledge_without_physical_fallback",
+        "test_traceability_reports_native_card_knowledge_selection",
+        "test_ts_1e0f5761_reference_snapshot_temporal_semantics",
+        "test_ts_9e54d02f_tri_state_v2_end_to_end",
+        "test_ts_f9c3c8e0_drop_survives_reconcilers_and_source_delete"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 8,
+      "suite": "fixture-current"
+    },
+    "upstream/core/tests/kg_schema_testing.py": {
+      "id": "files:core:tests/kg_schema_testing.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "35428cdf6b62a7d1b8f13c2d128fdaa214fd8bcc",
+      "candidate_blob": "e6337ac5351f408c71ca46c2172ff2fe68d46394",
+      "comparison": "fixture_only",
+      "review": "Close cached Grafx query pools alongside the read and write pools when rebuilding isolated graph fixtures.",
+      "declarations": [],
+      "changed_declarations": {},
+      "passed_cases": 0,
+      "exercised_by": "upstream/core/tests/test_spec_takedown_ts1_ts8.py"
+    },
+    "upstream/core/tests/test_add_business_rule_structured_fr.py": {
+      "id": "files:core:tests/test_add_business_rule_structured_fr.py",
+      "authority": "M14/R04",
+      "baseline_blob": "960fbb036bd1cb89e59b6744239b77da30a20d96",
+      "candidate_blob": "14ab83361d8431f07f41c46e6ce08df49b8f5318",
+      "comparison": "fixture_only",
+      "review": "Seed the Lite local operator after retirement of the agent-role preset and keep the original structured requirement assertions.",
+      "declarations": [
+        "test_add_api_contract_native_fr",
+        "test_add_api_contract_tr_id_structured_requirement",
+        "test_add_business_rule_first_native_fr",
+        "test_add_business_rule_fr_id_structured_fr",
+        "test_add_business_rule_index_out_of_range",
+        "test_add_business_rule_text_reference_rejected",
+        "test_add_decision_linked_requirements_rejects_ambiguous_comma_input",
+        "test_add_decision_linked_requirements_schema_accepts_native_list",
+        "test_add_decision_native_list_persists_and_pipe_is_rejected",
+        "test_add_decision_tr_id_structured_requirement",
+        "test_add_integration_requirement_tr_id_structured_requirement",
+        "test_add_integration_requirement_unknown_requirement_fails_closed",
+        "test_add_observability_requirement_native_tr",
+        "test_update_api_contract_tr_id_structured_requirement",
+        "test_update_decision_tr_id_structured_requirement"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 15,
+      "suite": "core-alone"
+    },
+    "upstream/core/tests/test_code_traceability_contracts.py": {
+      "id": "files:core:tests/test_code_traceability_contracts.py",
+      "authority": "M01/K17/A1-01",
+      "baseline_blob": "ec227382d93de9767cc464cf8e35d19a0b119e77",
+      "candidate_blob": "53625afd62c2a9e9374d86c76b2756f1acca8e5e",
+      "comparison": "relocated_source_path",
+      "review": "Resolve the same Core contract source in the unified layout, with whole-file Python AST equivalence after path normalization.",
+      "declarations": [
+        "test_atomic_commit_bundle_enforces_request_receipt_head_lineage",
+        "test_canonical_json_is_sorted_nfc_and_deterministic",
+        "test_canonical_parser_rejects_ambiguous_json",
+        "test_disposition_clearance_state_is_coherent",
+        "test_evidence_accepts_bounded_multiline_excerpt_and_dirty_label",
+        "test_evidence_envelope_limit_rejects_whole_submission",
+        "test_evidence_selector_and_excerpt_hash_are_coherent",
+        "test_evidence_submission_forbids_attestation_and_actor_fields",
+        "test_evidence_view_enforces_profile_excerpt_policy",
+        "test_execution_replacement_requires_another_target",
+        "test_missing_adapters_fail_closed_with_typed_errors",
+        "test_overlap_acknowledgement_canonicalizes_pair_with_resolutions",
+        "test_overlap_classification_uses_only_attested_coordinates",
+        "test_path_and_symbol_limits_reject_without_truncation",
+        "test_ports_are_runtime_checkable_and_transaction_bound",
+        "test_projection_query_requires_full_for_gate_scope",
+        "test_public_contracts_do_not_import_repository_access_mechanisms",
+        "test_receipt_currentness_is_pure_ledger_classification",
+        "test_receipt_validates_outcome_omissions_and_server_digest",
+        "test_receipt_workspace_revision_and_observed_time_are_single_source",
+        "test_relative_path_validation_is_pure_and_fail_closed",
+        "test_request_and_evidence_records_are_immutable",
+        "test_request_is_single_use_bounded_and_status_coherent",
+        "test_request_view_never_projects_challenge_hash",
+        "test_resolution_enforces_closed_state_shapes_and_candidate_cap",
+        "test_resolution_submission_has_no_server_lineage_fields",
+        "test_start_input_is_closed_and_version_fenced",
+        "test_submission_models_forbid_server_owned_fields",
+        "test_summary_and_gate_contexts_cannot_carry_excerpts",
+        "test_target_selector_requires_semantic_identity",
+        "test_typed_error_has_required_transport_envelope",
+        "test_waiver_clear_is_monotonic_and_auditable",
+        "test_workspace_claim_rejects_dirty_committed_state"
+      ],
+      "changed_declarations": {
+        "test_public_contracts_do_not_import_repository_access_mechanisms": [
+          "26bc2098d66b82a811fb48e6670efffdef35f9ae8a8b350d22123486719d2124",
+          "05cd2487c6cc9e04e6798e1e6b1097b91eabf472b398a810a20b4b0c924e2375"
+        ]
+      },
+      "passed_cases": 35,
+      "suite": "fixture-current"
+    },
+    "upstream/core/tests/test_code_traceability_mcp_surface.py": {
+      "id": "files:core:tests/test_code_traceability_mcp_surface.py",
+      "authority": "M01/K17/A1-01",
+      "baseline_blob": "b668bfd69fba3d4edaa2d847029920506e328213",
+      "candidate_blob": "b51c8270ea91cba45a897f11f615aaea4bacd439",
+      "comparison": "reviewed_test_setup",
+      "review": "Scan the relocated MCP adapter for the same source-acquisition boundary assertions.",
+      "declarations": [
+        "test_closed_tool_preserves_unrecognized_failure_for_edition_transport",
+        "test_code_traceability_guidance_is_operational_and_warns_on_advisory",
+        "test_code_traceability_lazy_docs_are_canonical_and_complete",
+        "test_code_traceability_registers_exact_reviewed_inventory",
+        "test_code_traceability_tools_have_one_exact_granular_permission",
+        "test_entity_workflows_bridge_to_code_traceability_recording_contract",
+        "test_every_code_traceability_tool_has_a_closed_specific_schema",
+        "test_invalid_relative_path_is_a_serializable_error_before_uow",
+        "test_mcp_adapter_has_no_source_acquisition_capability",
+        "test_update_target_closed_input_keeps_omitted_fields_out_of_patch",
+        "test_update_target_closed_input_preserves_false_and_empty_patch_values"
+      ],
+      "changed_declarations": {
+        "test_mcp_adapter_has_no_source_acquisition_capability": [
+          "ca8530b105f25ac4f06827f0705a488e8d9245e592df546ce27cc1c82f646081",
+          "ce2f92ab350b8de4eb218b3e229d962d53aa80927094d0193b4da3bd32e54611"
+        ]
+      },
+      "passed_cases": 13,
+      "suite": "fixture-related"
+    },
+    "upstream/core/tests/test_cognitive_action_center_s3_1.py": {
+      "id": "files:core:tests/test_cognitive_action_center_s3_1.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "e7da0859c4a388aafcc79c9d22767a2efafe7dad",
+      "candidate_blob": "ee2aa0dc3a189e92cfc6e4dbb3e718b21361b7e5",
+      "comparison": "fixture_only",
+      "review": "Seed the same cognitive item coordinates, states and optional metadata using the native item serializer.",
+      "declarations": [
+        "test_invalid_signal_filter_raises_400",
+        "test_rest_happy_path",
+        "test_rest_invalid_filter_400",
+        "test_rest_source_unavailable_503",
+        "test_route_is_registered",
+        "test_signal_filter_and_pagination",
+        "test_source_failure_raises_503",
+        "test_ts_290926c7_read_model_never_writes",
+        "test_ts_95b27c55_skip_valid_vs_expired",
+        "test_ts_c66892f6_debt_terminal_dlq",
+        "test_ts_d3ae61b3_all_tiers_and_task_advisory",
+        "test_ts_ee91c90f_card_bug_aliases_one_precedence"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 12,
+      "suite": "core-alone"
+    },
+    "upstream/core/tests/test_cognitive_closeout_service_wiring.py": {
+      "id": "files:core:tests/test_cognitive_closeout_service_wiring.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "c6fdd0057694a4a6e9d12d4a900e6343a4790b4c",
+      "candidate_blob": "1673571ad40669108e0e4deaf041663115fe3aef",
+      "comparison": "fixture_only",
+      "review": "Link a functional requirement and the normal Card in the fixture so closeout traverses the structural coverage gate.",
+      "declarations": [
+        "test_advisory_default_board_does_not_block_on_open_debt",
+        "test_advisory_default_does_not_instantiate_readiness_service",
+        "test_blocking_active_fails_closed_when_readiness_service_errors",
+        "test_blocking_active_fails_closed_when_source_ref_resolution_errors",
+        "test_blocking_active_needs_both_flag_and_policy",
+        "test_blocking_policy_no_debt_passes",
+        "test_board_policy_defaults_to_advisory",
+        "test_board_skip_allows_done_but_keeps_pending_item_visible_and_status_done",
+        "test_bug_without_regression_cannot_reach_cognitive_closeout",
+        "test_done_does_not_require_technical_dlq_maintenance",
+        "test_done_preserves_validation_with_only_projection_debt",
+        "test_move_card_done_blocks_task_and_test_before_status_mutation",
+        "test_spec_done_blocks_on_active_decision_child_cognitive_item",
+        "test_spec_done_blocks_on_direct_spec_cognitive_item",
+        "test_submit_task_validation_records_cognitive_rejection"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 16,
+      "suite": "core-alone"
+    },
+    "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py": {
+      "id": "files:core:tests/test_cognitive_mcp_tools_s3_2.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "e340702af301340d037a68d7f06ba037c40c00c9",
+      "candidate_blob": "2806acb975d4505fb36f6037bdf64cad04bff719",
+      "comparison": "fixture_only",
+      "review": "Reuse the fixture that serializes typed cognitive items into the same pending artifact scope.",
+      "declarations": [
+        "test_clear_non_skipped_409",
+        "test_evaluate_tool_mirrors_service",
+        "test_list_invalid_filter_400_via_mcp",
+        "test_record_then_clear_reopen_central",
+        "test_revisit_required_needs_future_revisit_at",
+        "test_skip_blocked_by_open_debt_409",
+        "test_ts_87b584b4_reason_code_registry_closed",
+        "test_ts_9862838e_list_all_signals",
+        "test_ts_d3ae61b3_mcp_all_tiers_task_advisory",
+        "test_ts_d5d8b99e_bug_twin_in_catalog",
+        "test_ts_e1b66ffa_skip_blocked_by_dlq_409_no_write",
+        "test_ts_ee91c90f_mcp_aliases_one_precedence",
+        "test_would_block_done_enforcement"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 13,
+      "suite": "core-alone"
+    },
+    "upstream/core/tests/test_default_board_configuration.py": {
+      "id": "files:core:tests/test_default_board_configuration.py",
+      "authority": "M03/M08/R02",
+      "baseline_blob": "f72f35bbeac7dee998b0d3bb0c6aa5bbce2ec317",
+      "candidate_blob": "6e53edfd8cf0795fe926e50af1a9f3301df4f74d",
+      "comparison": "reviewed_test_setup",
+      "review": "Expect the authorized warn default for reviewer separation on new and legacy Board settings while continuing to compare the full resolved object.",
+      "declarations": [
+        "test_activate_second_template_audits_supersede_of_first",
+        "test_create_board_applies_active_template_and_persists_snapshot",
+        "test_create_board_without_template_uses_defaults_no_snapshot",
+        "test_create_version_rejects_invalid_settings_payload",
+        "test_default_guideline_non_global_blocks_activation",
+        "test_default_guideline_not_found_blocks_activation",
+        "test_design_system_default_invalid_gate_mode_blocks_activation",
+        "test_global_audit_events_reconstituible_by_query",
+        "test_materialize_default_guidelines_is_idempotent_and_unique",
+        "test_no_active_template_materializes_no_guidelines",
+        "test_partial_override_wins_and_records_override_summary",
+        "test_resolve_active_none_when_no_active_template",
+        "test_single_active_per_scope_enforced",
+        "test_snapshot_outside_board_settings_and_not_masked_by_boardsettings",
+        "test_spec_checklist_default_is_versioned_snapshotted_and_inherited",
+        "test_spec_checklist_default_rejects_unknown_modes",
+        "test_template_change_after_creation_does_not_mutate_existing_board",
+        "test_tr11_board_response_contract_exposes_default_config_snapshot",
+        "test_ts_3312f7bd_bootstrap_fallback_no_template_no_error",
+        "test_ts_cdb70cc0_inline_guideline_default_blocks_activation",
+        "test_ts_cdb70cc0_valid_template_materializes_global_board_guidelines",
+        "test_ts_d3363274_adapter_failure_rolls_back_board_creation",
+        "test_ts_d45c1602_umbrella_applies_both_defaults_without_parallel_store",
+        "test_ts_dcd56041_template_changes_preserve_boards_created_without_template"
+      ],
+      "changed_declarations": {
+        "test_create_board_without_template_uses_defaults_no_snapshot": [
+          "3a394b43eae52e07e6384bdd572b21fc539a9f622afdf49c8585209ec42c9ec1",
+          "ef745185b49745581dd56bd84cfc978d2b86f33b148a16414c5e479dfb484f9e"
+        ],
+        "test_ts_3312f7bd_bootstrap_fallback_no_template_no_error": [
+          "fc339f1b647f899f236bb0d2b7ab9eeb3d36ab529196bf8cb1b36c95e84d6502",
+          "49dd133a36eedcc44399f18772f4c9341343f481a9fc25aed01005b7c153d686"
+        ]
+      },
+      "passed_cases": 24,
+      "suite": "fixture-related"
+    },
+    "upstream/core/tests/test_e2e043_cognitive_transactions.py": {
+      "id": "files:core:tests/test_e2e043_cognitive_transactions.py",
+      "authority": "M01/M02/M11/R08/K15/K17",
+      "baseline_blob": "78e7b6132d2377dc72f8324d6f7b793843d27ffd",
+      "candidate_blob": "952e642cf308c3e3d241c3ba54682c9a42d97041",
+      "comparison": "reviewed_test_setup",
+      "review": "Bind the write guard at its transaction module after the native handler extraction and keep the same rollback assertions.",
+      "declarations": [
+        "test_cognitive_settlement_rejects_unowned_or_unstaged_snapshots",
+        "test_native_mcp_commit_releases_sql_writer_before_durability"
+      ],
+      "changed_declarations": {
+        "test_native_mcp_commit_releases_sql_writer_before_durability": [
+          "335f7b0502feb70bf057d038ba5f5b5c220363be0894f9eb91b1100f8be6a3be",
+          "85a238a930052992840ff4bfc1ff0801bd97fc8e1ae87845e2e82a9800ad4ac9"
+        ]
+      },
+      "passed_cases": 7,
+      "suite": "fixture-related"
+    },
+    "upstream/core/tests/test_kg_mcp_list_cognitive_pending_items.py": {
+      "id": "files:core:tests/test_kg_mcp_list_cognitive_pending_items.py",
+      "authority": "M01/M02/R08/K17",
+      "baseline_blob": "cdf928df4cbf21d5d3b4ad71f8516c0b90abb54b",
+      "candidate_blob": "ab946877f7fad96bb97af98e1741f09c52328aa1",
+      "comparison": "reviewed_test_setup",
+      "review": "Intercept the artifact store in the extracted pending-list service and keep the assertion that authorization runs first.",
+      "declarations": [
+        "test_aggregate_only_record_is_refused",
+        "test_counter_emits_one_sample_per_call_for_repeated_invocations",
+        "test_counter_emits_validation_error_on_invalid_status",
+        "test_counter_label_set_excludes_high_cardinality_dims",
+        "test_counts_have_all_status_buckets_plus_total",
+        "test_counts_total_equals_len_items_after_pagination",
+        "test_empty_board_id_returns_missing_board_id_error",
+        "test_exact_permission_denial_short_circuits_before_storage_read",
+        "test_explicit_unknown_generation_returns_generation_not_found",
+        "test_invalid_limit_returns_typed_error",
+        "test_invalid_offset_returns_typed_error",
+        "test_invalid_status_returns_typed_error",
+        "test_item_shape_exposes_only_contract_fields",
+        "test_item_shape_uses_reason_code_not_reason",
+        "test_limit_caps_returned_items",
+        "test_native_record_has_no_legacy_mode",
+        "test_offset_skips_items",
+        "test_omitted_generation_with_no_latest_returns_safe_empty",
+        "test_omitting_kg_generation_id_uses_latest",
+        "test_response_includes_all_required_contract_keys",
+        "test_safe_projection_drops_raw_artifact_body",
+        "test_status_filter_compat_alias_still_works",
+        "test_status_param_accepts_bounded_enum",
+        "test_status_param_filters_items",
+        "test_unauthorized_short_circuits_before_storage_read"
+      ],
+      "changed_declarations": {
+        "test_exact_permission_denial_short_circuits_before_storage_read": [
+          "01d805acb9b33c5a9186739cf0f4f5f10dd0c6845527b37781539a2df103d498",
+          "01634a2eddd414f4c5635f7eec9daf8cbbd4a2ad7cdd4182d074b035eed013a9"
+        ]
+      },
+      "passed_cases": 38,
+      "suite": "fixture-related"
+    },
+    "upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py": {
+      "id": "files:core:tests/test_r5_test1_mcp_skip_fails_closed.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "7184c6fe19e01c28a215c4084d9467c3ea0d72f0",
+      "candidate_blob": "ec40bbcd7f293057dfff68fca8006caf1bc97e91",
+      "comparison": "fixture_only",
+      "review": "Seed typed cognitive items with pending refs and counts derived from the pending state and preserve the denial assertions.",
+      "declarations": [
+        "test_evaluate_bug_evaluate_and_create_learning_not_refused",
+        "test_ts_4eee7e88_clear_cognitive_skip_mcp_fails_closed_ledger_unchanged",
+        "test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged",
+        "test_ts_4eee7e88_record_cognitive_skip_mcp_fails_closed_ledger_unchanged",
+        "test_ts_c9d10fb7_ambiguity_skip_mcp_fails_closed_no_state_change"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 6,
+      "suite": "core-alone"
+    },
+    "upstream/core/tests/test_r5_test2_context_skip_overrides_readonly.py": {
+      "id": "files:core:tests/test_r5_test2_context_skip_overrides_readonly.py",
+      "authority": "K15/M11",
+      "baseline_blob": "2ba221a9928a65242298673fb4a37fa94eadcea2",
+      "candidate_blob": "27462620603bb6dfa68e10319b25f7a2a156aba2",
+      "comparison": "fixture_only",
+      "review": "Serialize the typed skip fixture with the original actor, reason, evidence, and optional revisit date.",
+      "declarations": [
+        "test_ts_62759ca4_contexts_skip_overrides_empty_when_none",
+        "test_ts_62759ca4_ideation_context_exposes_ambiguity_skip_override",
+        "test_ts_62759ca4_spec_context_exposes_cognitive_skip_override",
+        "test_ts_af750802_override_is_read_only_and_agent_skip_refused"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 4,
+      "suite": "core-alone"
+    },
+    "upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py": {
+      "id": "files:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "a1ae9b2eab3962a9671dbfd4484362c270ec6420",
+      "candidate_blob": "fc4c4c0359e45fe78a2264f6981cb5cf2879a593",
+      "comparison": "fixture_only",
+      "review": "Serialize the same cognitive state, supplying skip reason and outcome only for skipped items.",
+      "declarations": [
+        "test_ts_85e18262_dlq_visible_and_blocking_with_active_skip",
+        "test_ts_85e18262_human_skip_cannot_mark_debt_resolved",
+        "test_ts_85e18262_open_debt_visible_and_blocking_with_active_skip",
+        "test_ts_9455d0bf_human_ambiguity_apply_and_remove_audited",
+        "test_ts_9455d0bf_human_cognitive_apply_and_remove_audited"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 5,
+      "suite": "core-alone"
+    },
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py": {
+      "id": "files:core:tests/test_spec_takedown_ts1_ts8.py",
+      "authority": "M01/K15/K17",
+      "baseline_blob": "2cb872586c84d3f79e85babeb4e6a1e80a2e3f32",
+      "candidate_blob": "d83867dcb6799dd63b7e050016cdbc629277f029",
+      "comparison": "fixture_only",
+      "review": "Release cached fixture graph participants and seed the SQL Spec with the same structured requirements seen by the worker.",
+      "declarations": [
+        "test_spec_delete_mints_only_spec_takedown_without_sprint_lookup",
+        "test_ts1_spec_done_rolls_back_at_each_uow_phase",
+        "test_ts45_targeted_intent_crash_retry_is_order_independent",
+        "test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt",
+        "test_ts7_three_delete_uows_converge_independent_intents",
+        "test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest"
+      ],
+      "changed_declarations": {},
+      "passed_cases": 10,
+      "suite": "core-alone"
+    }
+  },
+  "suites": [
+    {
+      "name": "fixture-current",
+      "files": [
+        "tests/test_delivery_evidence_integration.py",
+        "tests/test_delivery_execution_sets.py",
+        "tests/test_delivery_progress_currentness.py",
+        "tests/test_delivery_reused_impact.py",
+        "tests/test_evidence_recovery.py",
+        "tests/test_global_discovery_recovery_lifespan.py",
+        "tests/test_learning_scope_history.py",
+        "tests/test_native_delivery_authority.py",
+        "tests/test_spec_b_knowledge_propagation_e2e.py",
+        "upstream/core/tests/test_add_business_rule_structured_fr.py",
+        "upstream/core/tests/test_code_traceability_contracts.py",
+        "upstream/core/tests/test_cognitive_action_center_s3_1.py",
+        "upstream/core/tests/test_cognitive_closeout_service_wiring.py",
+        "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py",
+        "upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py",
+        "upstream/core/tests/test_r5_test2_context_skip_overrides_readonly.py",
+        "upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py",
+        "upstream/core/tests/test_spec_takedown_ts1_ts8.py"
+      ],
+      "outcomes": {
+        "passed": 180,
+        "failure": 75,
+        "error": 3
+      },
+      "original_junit_sha256": "428d35675ea8d7a850829c10b3e9bc3ed22697950097684e62d382a70bf209f6",
+      "junit": {
+        "path": "inventory/evidence/retained-fixture-deltas/fixture-current.xml",
+        "sha256": "16a7e91bd38cba34ab259a9a4b6a44b0d91ad0f226caa480766ea266e2959418"
+      }
+    },
+    {
+      "name": "fixture-related",
+      "files": [
+        "tests/test_c7_rdl_erasure_contract.py",
+        "tests/test_code_traceability_persistence.py",
+        "tests/test_delivery_batch.py",
+        "tests/test_delivery_contributions.py",
+        "tests/test_execution_contract_integration.py",
+        "tests/test_grafx_projection_active_set.py",
+        "tests/test_release_credential_handoff.py",
+        "upstream/core/tests/test_code_traceability_mcp_surface.py",
+        "upstream/core/tests/test_default_board_configuration.py",
+        "upstream/core/tests/test_e2e043_cognitive_transactions.py",
+        "upstream/core/tests/test_kg_mcp_list_cognitive_pending_items.py"
+      ],
+      "outcomes": {
+        "passed": 186,
+        "failure": 1
+      },
+      "original_junit_sha256": "8e6cd81640048722fbefd674e49e377a17351aa27fd25c78332be0d8c5c60657",
+      "junit": {
+        "path": "inventory/evidence/retained-fixture-deltas/fixture-related.xml",
+        "sha256": "6f6dde7bf22d81a7a1ba73e59b410e06240e7e4880c84598abeee443bcb49878"
+      }
+    },
+    {
+      "name": "core-alone",
+      "files": [
+        "upstream/core/tests/test_add_business_rule_structured_fr.py",
+        "upstream/core/tests/test_cognitive_action_center_s3_1.py",
+        "upstream/core/tests/test_cognitive_closeout_service_wiring.py",
+        "upstream/core/tests/test_cognitive_mcp_tools_s3_2.py",
+        "upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py",
+        "upstream/core/tests/test_r5_test2_context_skip_overrides_readonly.py",
+        "upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py",
+        "upstream/core/tests/test_spec_takedown_ts1_ts8.py"
+      ],
+      "outcomes": {
+        "passed": 81
+      },
+      "original_junit_sha256": "0b5f5315f110bbb0097233bcfff2f43fadbe74711ab4b11a08916c1c1192d2c4",
+      "junit": {
+        "path": "inventory/evidence/retained-fixture-deltas/core-alone.xml",
+        "sha256": "1b3475945ac7be3f9508e19f7262d25835f9094151229173417665ff08399678"
+      }
+    },
+    {
+      "name": "community-alone",
+      "files": [
+        "tests/test_delivery_batch.py",
+        "tests/test_delivery_progress_currentness.py"
+      ],
+      "outcomes": {
+        "passed": 20
+      },
+      "original_junit_sha256": "4665f4a50fb2f0b3e2419080b5a8128ff9e1fe5750435c692cf0ee1850dd6b6c",
+      "junit": {
+        "path": "inventory/evidence/retained-fixture-deltas/community-alone.xml",
+        "sha256": "4a77c925634887d6385a53b96c6f40bb204d1b811a3646870184f7702a375e3c"
+      }
+    }
+  ],
+  "not_qualified": {},
+  "counts": {
+    "files": 30,
+    "passing_cases_in_qualified_files": 445
+  }
+}

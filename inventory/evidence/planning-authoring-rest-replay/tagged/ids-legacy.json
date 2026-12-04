@@ -1,0 +1,20 @@
+{
+  "911b4f86-e945-4a56-81dd-85d701128d48": "board",
+  "78fd16f9-8a60-457b-8535-2bd65ffc904e": "spec",
+  "ecf4c11a-6a0c-5be1-977f-76ba05ced9a8": "task",
+  "eb0c8a99-a46f-5a15-8ffb-6845a6339286": "peer_task",
+  "bf93fa2a-8b14-4bf2-baad-3d87e74a0615": "design_spec",
+  "03520697-189e-55c7-9f47-498a55cce39b": "bug",
+  "bb048dd6-175e-5c5d-bedf-755f27a8cad9": "first_test",
+  "1561aba8-e4fb-545a-98f7-5a3585aa0b96": "second_test",
+  "77c6c560e9234a76451cfef2b41f023e8580c0d4f351c8f78cf1cac588ede2b2": "initial_basis",
+  "ec2e84e9ca3d3fc641d35c06f78a7e4879dbc27b7660683d668bd3cd3524abcf": "task_scope",
+  "task_requirement_op_56dc2651d4b24ebbb05cfa96b62057b5": "optional_operation",
+  "task_requirement_eed45fca7ca24a6db8d480beb81b36bf": "optional_decision",
+  "03d0eb12c984c80fb3a7c31e5d4b29d23c991c07c5492b48006a5ee16fc5cfb4": "optional_basis",
+  "task_requirement_op_3c778a7cce084ca796d999255c950a0f": "required_operation",
+  "task_requirement_5473e6e89b8d4160a14c2da034570cc2": "required_decision",
+  "93d849c6a36cb749bb635271625567ba56a08d15c7ae5a344337a288796d3e69": "final_basis",
+  "7ce59896-c8ae-42a4-9780-24a8c7220f88": "legacy_spec",
+  "1dbb1391-da13-4f23-ae92-686e0268c5af": "legacy_design"
+}

@@ -1,0 +1,214 @@
+/**
+ * API client for Knowledge Graph REST endpoints (/api/kg/).
+ * Thin wrapper over fetch with typed responses from types/knowledge-graph.ts.
+ */
+
+import type {
+  KGNode,
+  KGEdge,
+  KGStats,
+  AuditEntry,
+  GraphLayerMode,
+} from '@/types/knowledge-graph';
+import { authFetchJson } from '@/lib/authFetch';
+
+async function kgFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  // The shared authenticated client owns both the configured API base URL and
+  // bearer-token refresh. KG calls must not silently bypass either in hosted
+  // deployments merely because this module is consumed outside a component.
+  return authFetchJson<T>(`/kg${path}`, init);
+}
+
+// Nodes
+export async function listNodes(boardId: string, params?: {
+  type?: string;
+  min_confidence?: number;
+  min_relevance?: number;
+  limit?: number;
+  cursor?: string;
+  graph_layer?: GraphLayerMode;
+}) {
+  const qs = new URLSearchParams();
+  if (params?.type) qs.set('type', params.type);
+  if (params?.min_confidence) qs.set('min_confidence', String(params.min_confidence));
+  if (params?.min_relevance !== undefined) qs.set('min_relevance', String(params.min_relevance));
+  if (params?.limit) qs.set('limit', String(params.limit));
+  if (params?.cursor) qs.set('cursor', params.cursor);
+  if (params?.graph_layer) qs.set('graph_layer', params.graph_layer);
+  return kgFetch<{
+    nodes: KGNode[];
+    next_cursor: string | null;
+    /** Total nodes matching filters across all pages, not the current page size. */
+    total_hint: number;
+    /** Number of nodes returned in this page. */
+    page_count?: number;
+    graph_layer?: GraphLayerMode;
+  }>(
+    `/boards/${boardId}/nodes?${qs}`
+  );
+}
+
+export async function getNodeDetail(boardId: string, nodeId: string) {
+  return kgFetch<KGNode>(`/boards/${boardId}/nodes/${nodeId}`);
+}
+
+export interface KGNodeSource {
+  status: 'resolved' | 'missing_source' | 'unsupported' | 'unavailable';
+  source_artifact_ref: string | null;
+  target: {
+    board_id: string;
+    entity_type: 'spec' | 'refinement' | 'ideation' | 'story' | 'card';
+    entity_kind: string;
+    entity_id: string;
+    title: string;
+    source_version: number | null;
+  } | null;
+}
+
+export async function getNodeSource(boardId: string, nodeId: string, signal?: AbortSignal) {
+  return kgFetch<KGNodeSource>(`/boards/${encodeURIComponent(boardId)}/nodes/${encodeURIComponent(nodeId)}/source`, { signal });
+}
+
+// Graph (for visualization)
+export interface GraphEdgeReadError {
+  relationship?: string;
+  from_type?: string;
+  to_type?: string;
+  error: string;
+}
+
+export interface GraphMetadata extends Record<string, unknown> {
+  depth?: number;
+  truncated?: boolean;
+  min_relevance?: number;
+  edge_read_status?: 'ok' | 'partial_failure' | 'failed';
+  edge_tables_scanned?: number;
+  edge_tables_failed?: number;
+  edge_errors?: GraphEdgeReadError[];
+  edges_returned?: number;
+}
+
+export interface SubgraphResponse {
+  nodes: KGNode[];
+  edges: KGEdge[];
+  metadata: GraphMetadata;
+  next_cursor: string | null;
+}
+
+export async function getSubgraph(boardId: string, params?: {
+  center?: string;
+  depth?: number;
+  limit?: number;
+  cursor?: string;
+  min_relevance?: number;
+  type?: string;
+  graph_layer?: GraphLayerMode;
+}) {
+  const qs = new URLSearchParams();
+  if (params?.center) qs.set('center', params.center);
+  if (params?.depth) qs.set('depth', String(params.depth));
+  if (params?.limit) qs.set('limit', String(params.limit));
+  if (params?.cursor) qs.set('cursor', params.cursor);
+  if (params?.min_relevance !== undefined) qs.set('min_relevance', String(params.min_relevance));
+  if (params?.type) qs.set('type', params.type);
+  if (params?.graph_layer) qs.set('graph_layer', params.graph_layer);
+  return kgFetch<SubgraphResponse>(`/boards/${boardId}/graph?${qs}`);
+}
+
+// Stats
+export async function getStats(boardId: string, params?: { graph_layer?: GraphLayerMode }) {
+  const qs = new URLSearchParams();
+  if (params?.graph_layer) qs.set('graph_layer', params.graph_layer);
+  const suffix = qs.toString() ? `?${qs}` : '';
+  return kgFetch<KGStats>(`/boards/${boardId}/stats${suffix}`);
+}
+
+// Audit
+export async function listAudit(boardId: string, limit = 50) {
+  return kgFetch<{ entries: AuditEntry[]; next_cursor: string | null }>(
+    `/boards/${boardId}/audit?limit=${limit}`
+  );
+}
+
+// Similar nodes
+export async function findSimilar(boardId: string, topic: string, topK = 10) {
+  return kgFetch<{
+    results: Array<{
+      id: string;
+      title: string;
+      source_artifact_ref?: string;
+      similarity: number;
+      combined_score: number;
+    }>;
+    total: number;
+  }>(`/boards/${boardId}/similar?topic=${encodeURIComponent(topic)}&top_k=${topK}`);
+}
+
+// Supersedence chain
+export async function getSupersedenceChain(boardId: string, decisionId: string) {
+  return kgFetch<{
+    chain: Array<{
+      id: string;
+      title: string;
+      created_at?: string;
+      superseded_by?: string;
+      superseded_at?: string;
+    }>;
+    depth: number;
+    current_active: string;
+  }>(`/boards/${boardId}/supersedence/${decisionId}`);
+}
+
+// Contradictions
+export async function findContradictions(boardId: string, nodeId?: string, limit = 50) {
+  const qs = new URLSearchParams();
+  if (nodeId) qs.set('node_id', nodeId);
+  qs.set('limit', String(limit));
+  return kgFetch<{
+    contradictions: Array<{
+      id_a: string;
+      title_a: string;
+      id_b: string;
+      title_b: string;
+      confidence: number;
+    }>;
+    total: number;
+  }>(`/boards/${boardId}/contradictions?${qs}`);
+}
+
+// Global search
+export async function globalSearch(
+  query: string,
+  limit = 20,
+  minSimilarity = 0.3,
+  graphLayer: GraphLayerMode = 'canonical',
+) {
+  return kgFetch<{
+    results: Array<{
+      board_id: string;
+      id: string;
+      digest_id?: string;
+      title: string;
+      summary?: string;
+      node_type?: string;
+      graph_layer?: 'canonical' | 'working';
+      similarity: number | null;
+    }>;
+    total: number;
+    graph_layer?: GraphLayerMode;
+  }>(
+    `/global/search?q=${encodeURIComponent(query)}&limit=${limit}&min_similarity=${minSimilarity}&graph_layer=${graphLayer}`
+  );
+}
+
+// Delete KG (right-to-erasure)
+export async function deleteKG(boardId: string) {
+  return kgFetch<void>(`/boards/${boardId}/kg`, { method: 'DELETE' });
+}
+
+// Schema
+export async function getSchemaInfo(boardId?: string) {
+  const qs = new URLSearchParams();
+  if (boardId) qs.set('board_id', boardId);
+  return kgFetch<Record<string, unknown>>(`/schema?${qs}`);
+}

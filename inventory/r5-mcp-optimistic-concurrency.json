@@ -1,0 +1,313 @@
+{
+  "acceptance_id": "A47",
+  "scope": "Public Lite MCP optimistic revision checking. Each listed mutation family had overlapping calls with different request IDs and the same expected revision. The installed client observed one success and one retryable typed conflict, and both responses matched the published schema. The retained tests check their applicable persisted state and replay behavior.",
+  "current_product_commit": "35577ccab83918212227f284ca2e24f7fcbdfd90",
+  "runtime_changes_between_wheels": [
+    "core/application/boundary/distribution_dependency_ownership.py",
+    "core/application/boundary/mcp_runtime_ownership_gate.py"
+  ],
+  "overlapping_pairs_with_validated_results": 28,
+  "eligible_mutation_families": 14,
+  "runs": {
+    "initial_installed_writer_matrix": {
+      "wheel_sha256": "bd7dc01784b04718570b5e7fcbd4b7cd249048087b5b12a2a1cc35ecc0964238",
+      "passed": 14,
+      "overlapping_pairs": 17,
+      "junit_sha256": "6ea814c5885eb7e111734a6a701fabe14f272765c2759dfb8a081480baab0441",
+      "raw_report_sha256": "22dcd83e12ed86f8638abd275591d234264e741b12dc0bd08bf1235c11e43d5e",
+      "tested_files_sha256_lf": {
+        "tests/test_lite_mcp_cards.py": "8a3041e665f4d7bdb47f1363f4369870efc0bde5dfcce7f7cc860c3890dfd3bd",
+        "tests/test_lite_mcp_discovery.py": "36e0c880988480d2187009a871a1db73ff0e2e20c62380dbe6636dc24e7d02bf",
+        "tests/test_lite_mcp_messages.py": "2d1aecc8d09eb906cd029a1c2732339706b19da7025977bb37477490858ec461",
+        "tests/test_lite_mcp_progress.py": "0e8fb4a18185b00ba51702d9be734f0791bc869958d19b621a2ce80125810064",
+        "tests/test_lite_mcp_projects.py": "53cc954edc60da00f2e81adc34f506f7db7d5104752f2829eb8cc179762162c3",
+        "tests/test_lite_mcp_resources.py": "36fdc751ff2387c57e21b4961cf71d9391516e970d779cce2d6e656c2ece944a",
+        "tests/test_lite_mcp_retire.py": "423351bb944fad303f5e84062475b372f517a2f95b61af7dcb6cda45a61adca9",
+        "tests/test_lite_mcp_specs.py": "024b97959ecf206f96a1b51bcbfebd0167a6159bfefc0d9e2b39427f6359020b",
+        "tests/test_lite_mcp_spec_children.py": "9bc84c730ae98644c6505f0179f745f718f780e2a1518b89f5b9009820774cda",
+        "tests/test_lite_mcp_spec_evaluations.py": "6013074a78f12640e0cf2cf63ec9252b8cec3587fe13d2b02dd1a74d0146d57b",
+        "tests/test_lite_mcp_corrections.py": "9ea3d0934809d0c070920e1dcac44153b42ad5815f3bbf354621a700bae97861",
+        "tests/test_lite_completion.py": "4c3bb5341c94fbec71cd76ed0a3a06d5e1fbfee91dd2e1c6f95bbd52d5b6a4ea"
+      }
+    },
+    "current_installed_scenario_and_relation": {
+      "wheel_sha256": "f7eb8ce138a1b661f5aa3c49e2d3bb5f52ba5f29c9b2a9fa707a4edc94277eb2",
+      "passed": 3,
+      "overlapping_pairs": 11,
+      "junit_sha256": "9dace920770b3c07118c050b9f9571b1b937a2bffab57bdd9a1f64e689abd740",
+      "raw_report_sha256": "9f523a00a198a7e2e7e0347f31fb1e2653f2e2250c19629943f0c9f1bade7192",
+      "tested_files_sha256_lf": {
+        "tests/test_lite_mcp_cards.py": "954f13f76a2eb0268eb0947fc6efd2383eff26ba665dc6fe0da24c2224d584f0",
+        "tests/test_lite_mcp_spec_children.py": "a78edc5e9818819ca83bc2be6ff4f5a22acf66e19db97790da40e6c559ea7d7f"
+      },
+      "installed_members_verified": 1486
+    }
+  },
+  "tools": {
+    "pulse_card_save": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+        "same_target_identifiers": true,
+        "operation": {
+          "card_type": "test"
+        },
+        "conflict_reason": "card_revision_changed"
+      },
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+        "same_target_identifiers": true,
+        "operation": {
+          "card_type": "test"
+        },
+        "conflict_reason": "card_revision_changed"
+      }
+    ],
+    "pulse_criterion_save": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "same_target_identifiers": true,
+        "operation": {},
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "same_target_identifiers": true,
+        "operation": {},
+        "conflict_reason": "spec_revision_changed"
+      }
+    ],
+    "pulse_decision_save": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {},
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {},
+        "conflict_reason": "spec_revision_changed"
+      }
+    ],
+    "pulse_discovery_save": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "ideation"
+        },
+        "conflict_reason": "discovery_revision_changed"
+      }
+    ],
+    "pulse_message_post": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp",
+        "same_target_identifiers": true,
+        "operation": {
+          "message_type": "comment_edit"
+        },
+        "conflict_reason": "thread_revision_changed"
+      }
+    ],
+    "pulse_project_save": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state",
+        "same_target_identifiers": true,
+        "operation": {},
+        "conflict_reason": "project_revision_changed"
+      }
+    ],
+    "pulse_relation_save": [
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+        "same_target_identifiers": true,
+        "operation": {
+          "operation": "remove",
+          "relation_type": "precedes"
+        },
+        "conflict_reason": "card_revision_changed"
+      }
+    ],
+    "pulse_report_progress": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+        "same_target_identifiers": false,
+        "operation": {},
+        "conflict_reason": "card_revision_changed"
+      }
+    ],
+    "pulse_requirement_save": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "functional"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "technical"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "business_rule"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "api_contract"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "integration"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "observability"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "functional"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "technical"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "business_rule"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "api_contract"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "integration"
+        },
+        "conflict_reason": "spec_revision_changed"
+      },
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+        "same_target_identifiers": true,
+        "operation": {
+          "kind": "observability"
+        },
+        "conflict_reason": "spec_revision_changed"
+      }
+    ],
+    "pulse_resource_save": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+        "same_target_identifiers": true,
+        "operation": {
+          "resource_type": "knowledge"
+        },
+        "conflict_reason": "resource_revision_changed"
+      }
+    ],
+    "pulse_retire": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_retire.py::test_retire_uses_native_archives_revisions_and_move_gates",
+        "same_target_identifiers": true,
+        "operation": {
+          "action": "archive"
+        },
+        "conflict_reason": "transition_revision_changed"
+      }
+    ],
+    "pulse_scenario_save": [
+      {
+        "run": "current_installed_scenario_and_relation",
+        "case": "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "same_target_identifiers": true,
+        "operation": {},
+        "conflict_reason": "spec_revision_changed"
+      }
+    ],
+    "pulse_spec_save": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences",
+        "same_target_identifiers": true,
+        "operation": {},
+        "conflict_reason": "spec_revision_changed"
+      }
+    ],
+    "pulse_transition": [
+      {
+        "run": "initial_installed_writer_matrix",
+        "case": "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history",
+        "same_target_identifiers": true,
+        "operation": {
+          "action": "submit_evaluation"
+        },
+        "conflict_reason": "spec_evaluation_revision_changed"
+      }
+    ]
+  }
+}

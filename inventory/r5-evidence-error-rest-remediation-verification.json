@@ -1,0 +1,113 @@
+{
+  "scope": "Decision review and Delivery evidence errors translated by the scoped REST adapter.",
+  "authority": [
+    "M02",
+    "R08",
+    "K17",
+    "A45",
+    "A46",
+    "A92"
+  ],
+  "source_commit": "e8e39e3c5c7d33d27ea082b5dfe0427783fa51cb",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "1d432270cc8e49613489bbb63a4401402540dd9ba71ca0cece8a4640032b2eeb",
+    "wheel_sha256": "50c2528d4bd108b9d598eb660a0b4636461254f075acacc95ac42f6514693a6d",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/evidence-remediation-28e51b1c/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "changed_members_from_previous": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/api/code_traceability.py"
+    ]
+  },
+  "previous_artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "89dbe2ecc9574416ae5171c5e366599950956b8be67a5020de03031e0a1415d6",
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/done-guide-2e5daf26/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "previous_failing_assertions": {
+    "path": "D:/tmp/r5qa-5ff971bc/evidence-remediation-28e51b1c/before.xml",
+    "sha256": "28cc3bfa75b7343ffe6424a7686c565e272ad4172db23315dbcf7132a873e619"
+  },
+  "scoped_rest_recovery": {
+    "decision": {
+      "case": "test_decision_review_read_and_write_match_native_mcp",
+      "previous_tool": "okto_pulse_get_decision_reviews",
+      "follow_up_method": "GET",
+      "previous_status_and_code_retained": true,
+      "follow_up_status": 200,
+      "successful_projection_matches_retained_native_mcp": true,
+      "idempotency_conflict_non_mutating": true
+    },
+    "delivery": {
+      "case": "test_delivery_evidence_replays_across_rest_and_native_mcp[native_schema]",
+      "previous_tool": "okto_pulse_get_delivery_evidence",
+      "follow_up_method": "GET",
+      "previous_status_and_code_retained": true,
+      "follow_up_status": 200,
+      "successful_projection_matches_retained_native_mcp": true,
+      "idempotency_conflict_non_mutating": true
+    }
+  },
+  "installed_tests": {
+    "passed": 74,
+    "case_counts_by_file": {
+      "tests.test_lite_delivery_transport": 4,
+      "tests.test_decision_reviews": 15,
+      "tests.test_code_traceability_rest": 17,
+      "tests.test_delivery_readiness_error_routes": 8,
+      "tests.test_native_delivery_authority": 30
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-remediation-28e51b1c/after.xml",
+      "sha256": "8598d585df98116e99de05df1021f3071c30c88aabb152a24179c8a053900d1f"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-remediation-28e51b1c/after.log",
+      "sha256": "3eec608a06925e20c4e79476a7fa68c29591fc58693bd21e73a5ac147af0466d"
+    }
+  },
+  "registry": {
+    "pinned_tool_count": 290,
+    "installed_public_tools": 19,
+    "installed_rest_registrations": 464,
+    "removed_openapi_operations": [],
+    "installed_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "openapi_matches_previous_installed_wheel": true,
+    "rest_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-remediation-28e51b1c/rest-registry.json",
+      "sha256": "fc44221dc2f26dc6b2d72c041582c0e45adc351b03c66f665c685f01e7131b63"
+    },
+    "mcp_evidence": {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-remediation-28e51b1c/mcp-crosswalk.json",
+      "sha256": "c840b04daca15b13b67656e829aea5d02d06cf29c4234219648e4385d9b319be"
+    }
+  },
+  "classification": {
+    "rest_operations": [
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/decision-reviews",
+      "GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence",
+      "POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
+      "POST:/api/v1/boards/{board_id}/specs/{spec_id}/decision-reviews",
+      "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence"
+    ],
+    "source_declaration_observations_unchanged": true,
+    "refreshed_declaration_locations": [
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_code_investigation_receipt",
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_delivery_readiness_summary",
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_persisted_delivery_readiness",
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#list_code_investigation_receipts",
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#requeue_persisted_delivery_readiness",
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#revoke_code_investigation_receipt",
+      "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#submit_code_investigation_receipt"
+    ]
+  },
+  "original_databases_used": false,
+  "aggregate_acceptance": "A92 remains open for wider behavioral preservation."
+}

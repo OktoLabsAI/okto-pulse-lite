@@ -1,0 +1,171 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A45",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K12",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "fcbaa57337a641211706cd3ce72b00df369de9da2e391e4de52775de807e6610",
+  "packaged_members_verified": [
+    "core/mcp/history_projection.py",
+    "core/mcp/server.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_read.py",
+    "pulse_lite/resources/lite/discovery.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_discovery_guide": {
+    "name": "discovery",
+    "uri": "pulse-lite://guides/discovery",
+    "version": 8,
+    "sha256": "da6c588402477920200fcc1f0f08b7103149336522a3c02632c4e64646a1aeef",
+    "content_bytes": 1129,
+    "token_budget": 1129,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_lite_history_in_preceding_wheel": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "03d6416ff28b5b102a2107ab3f197d70c67a5cd4540f302a3e5fc81fb5bda743"
+    },
+    "pinned_history_projection_and_broad_pagination_control": {
+      "passed": 115,
+      "failed": 2,
+      "junit_sha256": "e2e18f635499c45c9ecd7adba2b40ba5ad2d675fc522db78106f7a18b34c39d4"
+    },
+    "retained_history_projection_and_broad_pagination_control": {
+      "passed": 118,
+      "failed": 0,
+      "junit_sha256": "fa5259bb0eb61c0a438c41703e3023c3d4f55e4d05db100a9a938b8f12717c27"
+    },
+    "source_history_rest_snapshots_and_host": {
+      "passed": 6,
+      "failed": 0,
+      "junit_sha256": "c76aa0e265a0fa34125f06c79bf9bf971a21a5635f172dc129c1fc467c587c74"
+    },
+    "installed_history_rest_snapshots_host_and_guides": {
+      "passed": 10,
+      "failed": 0,
+      "junit_sha256": "dce74a5eaac2612477cfc7744287d8b22c5b9c100dc9b4fd52436e79d67ce41a"
+    }
+  },
+  "pinned_control_failures_outside_history": [
+    "test_list_cards_by_status_modes_preserve_semantics_and_total_all[started-expected_keys2]",
+    "test_list_cards_by_status_include_archived_is_explicit_and_projected"
+  ],
+  "runtime_test": "tests/test_lite_mcp_planning_history.py::test_planning_history_and_rest_snapshots_preserve_native_records",
+  "selector_schema_cases_verified": 17,
+  "observed": [
+    "Twelve bounded history pages matched native MCP for Ideation, Refinement and Spec, including latest-first changes, attribution, exact totals, default and explicitly empty offset pages.",
+    "A WAL writer committed after reading rows and before counting. The ongoing page counted two rows and the next page counted three with a different revision.",
+    "A credential without the history permission and foreign or nonexistent subjects received their typed errors. History reads did not commit.",
+    "Both installed snapshot routes returned the same immutable authored fields and stored Q&A as native MCP. The Refinement response also retained delivery context. Missing versions and foreign parent Boards returned 404.",
+    "The existing UI snapshot client still uses both preserved route paths."
+  ],
+  "fixture": "Disposable SQLite and isolated HTTP and MCP adapters. No original stores used.",
+  "operations": {
+    "okto_pulse_get_ideation_history": {
+      "selectors": {
+        "profile": "history",
+        "target_type": "ideation"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "ideation_id": "target_id",
+        "limit": "limit",
+        "offset": "offset"
+      },
+      "legacy_required_fields": [
+        "board_id",
+        "ideation_id"
+      ],
+      "legacy_defaults": {
+        "limit": "30",
+        "offset": "0"
+      }
+    },
+    "okto_pulse_get_refinement_history": {
+      "selectors": {
+        "profile": "history",
+        "target_type": "refinement"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "refinement_id": "target_id",
+        "limit": "limit",
+        "offset": "offset"
+      },
+      "legacy_required_fields": [
+        "board_id",
+        "refinement_id"
+      ],
+      "legacy_defaults": {
+        "limit": "30",
+        "offset": "0"
+      }
+    },
+    "okto_pulse_get_spec_history": {
+      "selectors": {
+        "profile": "history",
+        "target_type": "spec"
+      },
+      "field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "target_id",
+        "limit": "limit",
+        "offset": "offset"
+      },
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id"
+      ],
+      "legacy_defaults": {
+        "limit": "30",
+        "offset": "0"
+      }
+    },
+    "okto_pulse_get_ideation_snapshot": {
+      "rest_method": "GET",
+      "rest_path": "/api/v1/ideations/{ideation_id}/snapshots/{version}",
+      "field_mapping": {
+        "board_id": "authorized parent Board of the requested entity",
+        "ideation_id": "path.ideation_id",
+        "version": "path.version as an integer"
+      },
+      "frontend_client": "frontend/src/services/api.ts#getIdeationSnapshot"
+    },
+    "okto_pulse_get_refinement_snapshot": {
+      "rest_method": "GET",
+      "rest_path": "/api/v1/refinements/{refinement_id}/snapshots/{version}",
+      "field_mapping": {
+        "board_id": "authorized parent Board of the requested entity",
+        "refinement_id": "path.refinement_id",
+        "version": "path.version as an integer"
+      },
+      "frontend_client": "frontend/src/services/api.ts#getRefinementSnapshot"
+    }
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 236,
+    "PENDING": 46,
+    "PASS": 8
+  },
+  "qualification": "Selected planning history and snapshot coverage. Aggregate A44 and A92 remain open."
+}

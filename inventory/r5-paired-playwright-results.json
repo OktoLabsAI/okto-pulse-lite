@@ -1,0 +1,357 @@
+{
+  "authority": [
+    "K01",
+    "A03",
+    "A61",
+    "A62",
+    "A68",
+    "A92"
+  ],
+  "runner": {
+    "node": "v24.15.0",
+    "playwright": "1.59.1",
+    "chromium": "147.0.7727.15",
+    "workers_per_edition": 1,
+    "package_lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "frontend_base_viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "environment": "Loopback Vite with the original standalone architecture config and no API proxy. The selected scenarios use test fixtures. No original databases were used."
+  },
+  "source": {
+    "checked_tag_frontend_git_blobs": 805,
+    "commits": {
+      "tag": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "lite": "93acc977543822b32eedca06209649bd07f12d06"
+    },
+    "trees": {
+      "tag": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+      "lite": "fd9d76e3e87cc7862e04b2d1ef7690c3dcf8095a"
+    },
+    "package_lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a"
+  },
+  "tag": {
+    "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "git_frontend_tree": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+    "files": 11,
+    "outcomes": {
+      "passed": 12,
+      "failures": 9,
+      "errors": 4,
+      "skipped": 0
+    },
+    "junit_sha256": "21ce4b183d5431d139d78931affebf3b21d7c742ad7b28f522c80bc03ed313f4"
+  },
+  "lite": {
+    "source_commit": "93acc977543822b32eedca06209649bd07f12d06",
+    "git_frontend_tree": "fd9d76e3e87cc7862e04b2d1ef7690c3dcf8095a",
+    "files": 11,
+    "outcomes": {
+      "passed": 18,
+      "failures": 4,
+      "errors": 3,
+      "skipped": 0
+    },
+    "junit_sha256": "12b34fdb9289a99da93624f8e0041afccc621a390babae8065ec291f9d7b6ee7"
+  },
+  "test_files": {
+    "frontend/tests/canvas/architecture-margins.spec.ts": {
+      "tag": {
+        "git_blob": "5c44d00243e4e14db4cf8b9721082f0a3d04fbf3",
+        "cases": {
+          "negative nodes and connectors are visible after fit, without changing stored coordinates": "passed",
+          "dragging left/top grows the canvas without jumping the other nodes or accumulating drift": "passed",
+          "zoom, focus, fullscreen and read-only keep negative nodes reachable without writes": "passed"
+        }
+      },
+      "lite": {
+        "git_blob": "5c44d00243e4e14db4cf8b9721082f0a3d04fbf3",
+        "cases": {
+          "negative nodes and connectors are visible after fit, without changing stored coordinates": "passed",
+          "dragging left/top grows the canvas without jumping the other nodes or accumulating drift": "passed",
+          "zoom, focus, fullscreen and read-only keep negative nodes reachable without writes": "passed"
+        }
+      }
+    },
+    "frontend/tests/canvas/cognitive-center.spec.ts": {
+      "tag": {
+        "git_blob": "00f64503b729a782e65c6b4a6f77c2ab1c2ae005",
+        "cases": {
+          "explains next steps, opens artifacts, paginates and removes historical actions": "passed",
+          "waiver requires an explicit decision and portal help never shifts the layout": "passed"
+        }
+      },
+      "lite": {
+        "git_blob": "00f64503b729a782e65c6b4a6f77c2ab1c2ae005",
+        "cases": {
+          "explains next steps, opens artifacts, paginates and removes historical actions": "passed",
+          "waiver requires an explicit decision and portal help never shifts the layout": "passed"
+        }
+      }
+    },
+    "frontend/tests/canvas/evidence-matrix.spec.ts": {
+      "tag": {
+        "git_blob": "061216c268ec3b70d8c2d98f427252b1e9d4a1aa",
+        "cases": {
+          "contextual TR reference stays visible without becoming implementation coverage": "passed"
+        }
+      },
+      "lite": {
+        "git_blob": "061216c268ec3b70d8c2d98f427252b1e9d4a1aa",
+        "cases": {
+          "contextual TR reference stays visible without becoming implementation coverage": "passed"
+        }
+      }
+    },
+    "frontend/tests/canvas/lineage-routing.spec.ts": {
+      "tag": {
+        "git_blob": "2b92ec097387a644792c219c811ce00ead851082",
+        "cases": {
+          "React Flow uses the explicit right source, and every displayed status has a distinct node/minimap color": "passed"
+        }
+      },
+      "lite": {
+        "git_blob": "2b92ec097387a644792c219c811ce00ead851082",
+        "cases": {
+          "React Flow uses the explicit right source, and every displayed status has a distinct node/minimap color": "passed"
+        }
+      }
+    },
+    "frontend/tests/e2e/delivery-readiness.spec.ts": {
+      "tag": {
+        "git_blob": "91b47d725192b56d4efdb0767b90ad1423c94bc5",
+        "cases": {
+          "P08/U01/U04/U09: native board and Delivery show separate accessible metrics": "failures"
+        }
+      },
+      "lite": {
+        "git_blob": "91b47d725192b56d4efdb0767b90ad1423c94bc5",
+        "cases": {
+          "P08/U01/U04/U09: native board and Delivery show separate accessible metrics": "failures"
+        }
+      }
+    },
+    "frontend/tests/e2e/historical-archives.spec.ts": {
+      "tag": {
+        "git_blob": "d38d72c7e5f0eef7c8563f7a16bc08015c3db43e",
+        "cases": {
+          "packaged archive navigation, section access, revocation, responsive layout and accessibility": "errors"
+        }
+      },
+      "lite": {
+        "git_blob": "d38d72c7e5f0eef7c8563f7a16bc08015c3db43e",
+        "cases": {
+          "packaged archive navigation, section access, revocation, responsive layout and accessibility": "errors"
+        }
+      }
+    },
+    "frontend/tests/e2e/historical-context.spec.ts": {
+      "tag": {
+        "git_blob": "7d8336177ea16cb8ff6cf77958cdf4e9c08eaaec",
+        "cases": {
+          "packaged spec historical context preserves provenance, safe text and revoked access": "errors",
+          "packaged card historical context preserves provenance, safe text and revoked access": "errors"
+        }
+      },
+      "lite": {
+        "git_blob": "7d8336177ea16cb8ff6cf77958cdf4e9c08eaaec",
+        "cases": {
+          "packaged spec historical context preserves provenance, safe text and revoked access": "errors",
+          "packaged card historical context preserves provenance, safe text and revoked access": "errors"
+        }
+      }
+    },
+    "frontend/tests/e2e/kg-health.spec.ts": {
+      "tag": {
+        "git_blob": "296f0a90f113d7abb5ba7b692ea652c4b059af30",
+        "cases": {
+          "KGHealthView passes accessibility, responsive navigation, help and maintenance absence": "passed"
+        }
+      },
+      "lite": {
+        "git_blob": "296f0a90f113d7abb5ba7b692ea652c4b059af30",
+        "cases": {
+          "KGHealthView passes accessibility, responsive navigation, help and maintenance absence": "passed"
+        }
+      }
+    },
+    "frontend/tests/e2e/lineage-without-sprints.spec.ts": {
+      "tag": {
+        "git_blob": "5e4dc0dc722cfdb7a8e2dea581258c56da22110d",
+        "cases": {
+          "packaged lineage connects Spec to task and opens its details without a Sprint stage": "errors"
+        }
+      },
+      "lite": {
+        "git_blob": "cc6e419ac2d99cc36a821a3e43f36096df6f751a",
+        "cases": {
+          "packaged lineage connects Spec to task and opens its details without a Sprint stage": "passed"
+        }
+      }
+    },
+    "frontend/tests/e2e/onboarding.spec.ts": {
+      "tag": {
+        "git_blob": "9ee0d82fa2d9e12461690c5e03bf764f8a0eee78",
+        "cases": {
+          "OnboardingModal — TS-1 first-time user › mounts on slide 1 immediately after Terms accept": "failures",
+          "OnboardingModal — TS-2 returning user › does NOT mount when the completion flag is set": "passed",
+          "OnboardingModal — TS-7 keyboard navigation › Right + Right + Esc advances to slide 3 then closes with flag set": "passed",
+          "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 3 sets flag + fires CustomEvent": "failures",
+          "OnboardingModal — TS-10 dismissal paths › Close (X) button sets flag + fires CustomEvent": "passed",
+          "OnboardingModal — TS-10 dismissal paths › Esc key sets flag + fires CustomEvent": "failures",
+          "OnboardingModal — TS-10 dismissal paths › Backdrop click sets flag + fires CustomEvent": "passed"
+        }
+      },
+      "lite": {
+        "git_blob": "9ee0d82fa2d9e12461690c5e03bf764f8a0eee78",
+        "cases": {
+          "OnboardingModal — TS-1 first-time user › mounts on slide 1 immediately after Terms accept": "failures",
+          "OnboardingModal — TS-2 returning user › does NOT mount when the completion flag is set": "passed",
+          "OnboardingModal — TS-7 keyboard navigation › Right + Right + Esc advances to slide 3 then closes with flag set": "passed",
+          "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 3 sets flag + fires CustomEvent": "failures",
+          "OnboardingModal — TS-10 dismissal paths › Close (X) button sets flag + fires CustomEvent": "passed",
+          "OnboardingModal — TS-10 dismissal paths › Esc key sets flag + fires CustomEvent": "failures",
+          "OnboardingModal — TS-10 dismissal paths › Backdrop click sets flag + fires CustomEvent": "passed"
+        }
+      }
+    },
+    "frontend/tests/e2e/readiness-persisted.spec.ts": {
+      "tag": {
+        "git_blob": "c67dde597b257862ac5154db5200bc71c885b46c",
+        "cases": {
+          "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2": "failures",
+          "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation": "failures",
+          "SC20: a failing Spec retains its prior generation while another Spec remains current": "failures",
+          "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology": "failures",
+          "persisted panel renders percentages within one second in 100 warm openings": "failures"
+        }
+      },
+      "lite": {
+        "git_blob": "8de7ef50d94f6e30dba2bc3f991a6a57627c5e76",
+        "cases": {
+          "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2": "passed",
+          "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation": "passed",
+          "SC20: a failing Spec retains its prior generation while another Spec remains current": "passed",
+          "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology": "passed",
+          "persisted panel renders percentages within one second in 100 warm openings": "passed"
+        }
+      }
+    }
+  },
+  "onboarding_repair": {
+    "shared_test_blob": "80130d56889f3fe3067ebee605625668744e14cd",
+    "baseline_control": "Archive of the pinned Community frontend with only the revised test file overlaid.",
+    "verified_overlay_frontend_blobs": 805,
+    "tag_with_repaired_test": {
+      "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "git_frontend_tree": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+      "files": 1,
+      "outcomes": {
+        "passed": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "ba4298e835ba3e60249874c354dab9b52b3f9341ad8161c62bddc3b46c3357bd"
+    },
+    "lite_with_repaired_test": {
+      "source_commit": "82b0dcb83f1b2d0204cdd061f7b2cade19e051de",
+      "git_frontend_tree": "394dfac0185c20888e7d9665667a86a65fff81c1",
+      "files": 1,
+      "outcomes": {
+        "passed": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "eec2427d355512ffa221a050a4dd5712ff59e53c87b4203493cedede7f448efc"
+    },
+    "cases": {
+      "OnboardingModal — TS-1 first-time user › mounts on slide 1 immediately after Terms accept": "passed",
+      "OnboardingModal — TS-2 returning user › does NOT mount when the completion flag is set": "passed",
+      "OnboardingModal — TS-7 keyboard navigation › Right + Right + Esc advances to slide 3 then closes with flag set": "passed",
+      "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 4 sets flag + fires CustomEvent": "passed",
+      "OnboardingModal — TS-10 dismissal paths › Close (X) button sets flag + fires CustomEvent": "passed",
+      "OnboardingModal — TS-10 dismissal paths › Esc key sets flag + fires CustomEvent": "passed",
+      "OnboardingModal — TS-10 dismissal paths › Backdrop click sets flag + fires CustomEvent": "passed"
+    },
+    "fixes": [
+      "Accessible heading and live region asserted separately.",
+      "CTA closes from the fourth slide.",
+      "Escape is pressed after the initial focus effect."
+    ]
+  },
+  "comparison": {
+    "both_editions_passed_all_cases": [
+      "frontend/tests/canvas/architecture-margins.spec.ts",
+      "frontend/tests/canvas/cognitive-center.spec.ts",
+      "frontend/tests/canvas/evidence-matrix.spec.ts",
+      "frontend/tests/canvas/lineage-routing.spec.ts",
+      "frontend/tests/e2e/kg-health.spec.ts"
+    ],
+    "lite_passed_after_previous_fixture_adaptations": [
+      "frontend/tests/e2e/lineage-without-sprints.spec.ts",
+      "frontend/tests/e2e/readiness-persisted.spec.ts"
+    ],
+    "lite_nonpassing_files_after_onboarding_repair": [
+      "frontend/tests/e2e/delivery-readiness.spec.ts",
+      "frontend/tests/e2e/historical-archives.spec.ts",
+      "frontend/tests/e2e/historical-context.spec.ts"
+    ],
+    "pinned_browser_test_files_newly_linked": 7,
+    "pinned_frontend_test_files_with_evidence": 313,
+    "pinned_frontend_test_files_without_evidence": [
+      "frontend/explore.spec.ts",
+      "frontend/explore2.spec.ts",
+      "frontend/test_kg.spec.ts",
+      "frontend/tests/canvas/delivery-evidence.spec.ts",
+      "frontend/tests/e2e/delivery-readiness.spec.ts",
+      "frontend/tests/e2e/graph-empty-states.spec.ts",
+      "frontend/tests/e2e/graph-filters.spec.ts",
+      "frontend/tests/e2e/graph-layout.spec.ts",
+      "frontend/tests/e2e/graph-pagination.spec.ts",
+      "frontend/tests/e2e/graph-selection.spec.ts",
+      "frontend/tests/e2e/graph-tooltip.spec.ts",
+      "frontend/tests/e2e/historical-archives.spec.ts",
+      "frontend/tests/e2e/historical-context.spec.ts",
+      "frontend/tests/e2e/installed-delivery.spec.ts",
+      "frontend/tests/e2e/kg-canvas-auto-update.spec.ts",
+      "frontend/tests/visual/architecture-visual-registry.spec.ts",
+      "frontend/tests/visual/graph-canvas.spec.ts"
+    ],
+    "pinned_browser_test_files_not_selected_in_this_pair": [
+      "frontend/explore.spec.ts",
+      "frontend/explore2.spec.ts",
+      "frontend/test_kg.spec.ts",
+      "frontend/tests/canvas/delivery-evidence.spec.ts",
+      "frontend/tests/e2e/graph-empty-states.spec.ts",
+      "frontend/tests/e2e/graph-filters.spec.ts",
+      "frontend/tests/e2e/graph-layout.spec.ts",
+      "frontend/tests/e2e/graph-pagination.spec.ts",
+      "frontend/tests/e2e/graph-selection.spec.ts",
+      "frontend/tests/e2e/graph-tooltip.spec.ts",
+      "frontend/tests/e2e/installed-delivery.spec.ts",
+      "frontend/tests/e2e/kg-canvas-auto-update.spec.ts",
+      "frontend/tests/visual/architecture-visual-registry.spec.ts",
+      "frontend/tests/visual/graph-canvas.spec.ts"
+    ]
+  },
+  "remaining_failures": {
+    "delivery-readiness.spec.ts": "Both editions failed to find the Implementation progress bar on the mocked Kanban card.",
+    "historical-archives.spec.ts": "Both editions timed out waiting for an Archives sidebar button.",
+    "historical-context.spec.ts": "Both editions timed out waiting for the Historical context tab on Spec and Card. The pinned Vitest checks for CardModal and SpecModal.activity explicitly expect this imported tab to be absent."
+  },
+  "native_canvas_delivery_followup": {
+    "attempted_in": "93acc977543822b32eedca06209649bd07f12d06",
+    "installed_backend_source_commit": "f2aa93c8853c981f780930c36ea386cc18b232f9",
+    "junit_sha256": "7c658cfa89335a3a9577d2bfc626bbbd1a70c5f6a77ff61d923dce71b34c0e12",
+    "backend_test_failed": 1,
+    "browser_cases_failed": 2,
+    "diagnostics": [
+      "The isolated Spec rollup displayed Delivery status could not be loaded.",
+      "The isolated Card did not expose the old dod-record-button locator."
+    ],
+    "status": "Unqualified. This additional native harness run had no paired baseline execution."
+  }
+}

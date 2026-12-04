@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="46" failures="0" errors="0" time="13.3482697">
+    <testsuite name="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" timestamp="2026-11-30T12:20:34.596Z" hostname="Alienware_m15" tests="42" failures="0" errors="0" skipped="0" time="10.9817565">
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; replaces repeated agent-mediated notices with contextual Help links" time="0.893645">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; renders accepted projections in the existing modal design without investigation controls" time="0.4998713">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; ts_ddfe595b — renders separate authoritative Brownfield coverage fields and human obligation titles" time="0.248686">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; ts_07ea0cf3 — never aggregates contextual denominator fields from Evidence, links, mappings, or legacy coverage" time="0.0521134">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; never presents a truncated gate projection as covered or skippable" time="0.0460451">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not replace the server-owned contextual aggregate for &apos;detail&apos; + &apos;gate&apos;" time="0.0169011">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not replace the server-owned contextual aggregate for &apos;full&apos; + &apos;default&apos;" time="0.0147344">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; ts_47048de6 — renders the exact server-owned zero-applicable Matrix without coverage artifacts" time="0.022055">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; shows contextual associations in every obligation column without changing server coverage" time="0.1869349">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; excludes direct or future evidence outside the authoritative inherited snapshot" time="0.0456687">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; shows the matrix coverage state and lets an authorized Draft editor skip it" time="0.1187394">
+            <system-err>
+Warning: An update to EvidenceMatrixPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at EvidenceMatrixPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/clipboard/source/frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx:263:32)
+Warning: An update to EvidenceMatrixPanel inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at EvidenceMatrixPanel (C:/Users/jpamb/AppData/Local/Temp/p5target30/code-evidence-skip30/guide-focused-replay/clipboard/source/frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx:263:32)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; reloads the projection when a same-version local skip is turned off" time="0.0393015">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps the coverage state visible without exposing the skip control to read-only viewers" time="0.013269">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; distinguishes a Board-wide skip from the local Spec override" time="0.0554133">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; honors the authoritative effective-skip projection without inventing a local override" time="0.0139238">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; renders agent execution receipts with receipt currentness and resolution freshness" time="0.245025">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; labels receipt acceptance without implying independent verification" time="0.1412995">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; opens Submission guide on Refinement and Task and copies an agent-mediated workflow" time="0.4323353">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; provides the exact workflow for manual copying when clipboard access is denied" time="0.3010828">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps operator revocation separate, permission-gated and append-only" time="0.2729799">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; records human Evidence revocation separately from the immutable attestation" time="0.4660222">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; uses explicit gate currentness expired even when the head points at the receipt" time="0.0229167">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; uses explicit gate currentness revoked even when the head points at the receipt" time="0.0220855">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; uses explicit gate currentness outdated even when the head points at the receipt" time="0.0264677">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; uses explicit gate currentness undefined even when the head points at the receipt" time="0.0313819">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps a historical resolution on its own receipt generation after the head advances" time="0.0317738">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps the target draft on Spec changes until its base is explicitly reviewed" time="0.35722">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; requires target base review when the selected source receipt changes" time="0.407857">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps the target draft but blocks it when its source disappears or reading fails" time="0.3266106">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; defers target reads when hidden and reads the latest revision on opening" time="0.0199209">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not replace current targets with a delayed response from another Card" time="0.0210484">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; clears the target draft and protected projection after a denied read" time="0.1262311">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; requires explicit review after a typed target conflict, preserving intent for retry" time="0.5029761">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; ignores an old target mutation response after switching Cards" time="0.4450586">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not reload a hidden target panel when an outstanding mutation completes" time="0.1715107">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; does not conflict or reset a target draft when the authoritative base is unchanged" time="0.3197245">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; creates a human semantic target with the canonical closed REST body" time="0.2218741">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; keeps Rejected implementation targets readable while freezing human mutations" time="0.1975109">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; records and clears a human waiver through the exact Card-scoped contracts" time="0.6310449">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; appends a closed overlap acknowledgement and reuses the dependency flow" time="0.458296">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; removes already-open human mutation forms immediately when authority is lost" time="2.2533375">
+        </testcase>
+        <testcase classname="src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx" name="Code Traceability passive Community surfaces &gt; owns Escape, traps focus and restores the nested modal opener" time="0.2541363">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx" timestamp="2026-11-30T12:20:34.614Z" hostname="Alienware_m15" tests="4" failures="0" errors="0" skipped="0" time="2.3665132">
+        <testcase classname="src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx" name="HelpPanel Policy Governance guide &gt; deep-links to the canonical contract and exposes its governance markers" time="0.781841">
+        </testcase>
+        <testcase classname="src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx" name="HelpPanel Policy Governance guide &gt; opens semantic metric history and board-configuration guidance" time="0.2321827">
+        </testcase>
+        <testcase classname="src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx" name="HelpPanel Policy Governance guide &gt; stacks above an opener dialog and restores accessibility, focus, and Escape ownership" time="0.2064243">
+        </testcase>
+        <testcase classname="src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx" name="HelpPanel Policy Governance guide &gt; restores the opener dialog when the explicit close action is used" time="1.1399796">
+        </testcase>
+    </testsuite>
+</testsuites>

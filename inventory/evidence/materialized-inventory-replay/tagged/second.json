@@ -1,0 +1,113 @@
+{
+  "health": {
+    "metric_status": "unavailable",
+    "classification_reason": "board_graph_metadata_present;graph:metric.unavailable;graph_metrics_observation_incomplete;health_probe_unavailable:digest_layer_parity,graph_snapshot,parity_snapshot,stale_canonical_parity",
+    "probe_diagnostics": {
+      "graph_snapshot": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded:graph_metrics",
+        "age_seconds": null,
+        "refresh_in_progress": true
+      },
+      "artifact_snapshot": {
+        "status": "available",
+        "reason": "ok",
+        "age_seconds": 0.121,
+        "refresh_in_progress": false
+      },
+      "parity_snapshot": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded:stale_canonical_parity",
+        "age_seconds": null,
+        "refresh_in_progress": true
+      },
+      "discovery_snapshot": {
+        "status": "available",
+        "reason": "global_discovery_anchor_primary_present",
+        "age_seconds": 0.0,
+        "refresh_in_progress": false
+      },
+      "graph_metrics": {
+        "status": "unavailable",
+        "reason": "graph_metrics_unavailable"
+      },
+      "schema_version": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded:graph_metrics"
+      },
+      "discovery_telemetry": {
+        "status": "available",
+        "reason": "global_discovery_anchor_primary_present"
+      },
+      "current_generation": {
+        "status": "available",
+        "reason": "ok",
+        "source_status": "available",
+        "snapshot_freshness": {
+          "status": "available",
+          "reason": "ok",
+          "age_seconds": 0.121,
+          "refresh_in_progress": false,
+          "is_stale": false,
+          "max_age_seconds": 30.0
+        }
+      },
+      "storage_footprint": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded"
+      },
+      "native_runtime_budget": {
+        "status": "available",
+        "reason": null
+      },
+      "layer_counts": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded"
+      },
+      "cognitive_items": {
+        "status": "available",
+        "reason": "ok",
+        "source_status": "available",
+        "snapshot_freshness": {
+          "status": "available",
+          "reason": "ok",
+          "age_seconds": 0.121,
+          "refresh_in_progress": false,
+          "is_stale": false,
+          "max_age_seconds": 30.0
+        }
+      },
+      "rebuild_source_diagnostics": {
+        "status": "available",
+        "reason": "ok",
+        "source_status": "available",
+        "snapshot_freshness": {
+          "status": "available",
+          "reason": "ok",
+          "age_seconds": 0.121,
+          "refresh_in_progress": false,
+          "is_stale": false,
+          "max_age_seconds": 30.0
+        }
+      },
+      "stale_canonical_parity": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded:stale_canonical_parity"
+      },
+      "digest_layer_parity": {
+        "status": "unavailable",
+        "reason": "probe_budget_exceeded"
+      }
+    }
+  },
+  "inventory": {
+    "status": 503,
+    "body": {
+      "detail": {
+        "error": "kg_metric_unavailable",
+        "message": "KG metric status is unavailable; inventory cannot be trusted",
+        "status_code": 503
+      }
+    }
+  }
+}
