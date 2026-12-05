@@ -17,7 +17,13 @@
 #
 # Python 3.12 required: core uses nested f-string syntax (PEP 701) added in 3.12.
 
-FROM python:3.12-slim AS base
+# Base pinned to the debian 13.8 manifest digest of python:3.12-slim (fresh
+# pull verified 2026-12-05 via docker image inspect RepoDigests). The floating
+# tag had drifted debian 13.7 -> 13.8 between the 0.4.5 scan and this fix, and
+# 13.7 alone carried 14 HIGH trivy findings. The digest freezes the starting
+# point; the apt upgrade below then pulls the point releases the fresh base
+# image does not ship yet (openssl 3.5.10-1~deb13u1, libzstd1 deb13u1).
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS base
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
@@ -25,8 +31,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     METRICS_BEACON_URL=https://metrics.oktolabs.ai \
     HF_HOME=/opt/hf-cache \
     SENTENCE_TRANSFORMERS_HOME=/opt/hf-cache/sentence_transformers
+# upgrade after install: clears the HIGH/CRITICAL trivy gate findings that the
+# pinned base image still ships unfixed (openssl QUIC/DTLS CVEs, zstd). Plain
+# upgrade: no new packages, no removals, bounded by the pinned base.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential curl \
+    && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
@@ -50,7 +60,7 @@ RUN pip install /wheels/okto_pulse_lite-*.whl
 # =============================================================================
 
 FROM base AS pypi-install
-ARG PULSE_LITE_VERSION=0.4.5
+ARG PULSE_LITE_VERSION=0.4.6
 RUN pip install "okto-pulse-lite==${PULSE_LITE_VERSION}"
 
 # =============================================================================
