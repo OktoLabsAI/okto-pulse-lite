@@ -111,8 +111,10 @@ from pulse_lite.adapters.routed_graph_transaction import (
 )
 from pulse_lite.config import (
     PULSE_GRAFX_DEFAULT_BUFFER_POOL_MB,
+    PULSE_GRAFX_DEFAULT_MAX_OPEN_FILES,
     validate_grafx_buffer_pool_mb,
     validate_grafx_descriptor_revalidation,
+    validate_grafx_max_open_files,
     validate_grafx_page_size,
 )
 
@@ -911,6 +913,9 @@ def build_community_routed_board_graph_composition(
     configured_buffer_pool_mb = validate_grafx_buffer_pool_mb(
         getattr(settings, "kg_grafx_buffer_pool_mb", PULSE_GRAFX_DEFAULT_BUFFER_POOL_MB)
     )
+    configured_max_open_files = validate_grafx_max_open_files(
+        getattr(settings, "kg_grafx_max_open_files", PULSE_GRAFX_DEFAULT_MAX_OPEN_FILES)
+    )
     configured_descriptor_revalidation = validate_grafx_descriptor_revalidation(
         getattr(settings, "kg_grafx_descriptor_revalidation", "generation")
     )
@@ -934,6 +939,7 @@ def build_community_routed_board_graph_composition(
             max_entries=None,
             descriptor_revalidation=configured_descriptor_revalidation,
             buffer_pool_mb=configured_buffer_pool_mb,
+            max_open_files=configured_max_open_files,
             constructor_options=getattr(settings, "kg_grafx_options", {}),
         )
         resolver = CommunityBoardRouteSessionResolver(
@@ -960,6 +966,10 @@ def build_community_routed_board_graph_composition(
         )
     if grafx_pool.buffer_pool_mb != configured_buffer_pool_mb:
         raise ValueError("the shared Grafx pool buffer budget must match settings")
+    if grafx_pool.max_open_files != configured_max_open_files:
+        raise ValueError(
+            "the shared Grafx pool descriptor cap must match settings"
+        )
     if grafx_pool.constructor_options != getattr(settings, "kg_grafx_options", {}):
         raise ValueError(
             "the shared Grafx pool constructor options must match settings"
@@ -990,6 +1000,7 @@ def build_community_routed_board_graph_composition(
             descriptor_revalidation=configured_descriptor_revalidation,
             read_only=True,
             buffer_pool_mb=configured_buffer_pool_mb,
+            max_open_files=configured_max_open_files,
             constructor_options=getattr(settings, "kg_grafx_options", {}),
         )
         for _lane in range(read_participants)
@@ -1003,6 +1014,7 @@ def build_community_routed_board_graph_composition(
             descriptor_revalidation=configured_descriptor_revalidation,
             read_only=True,
             buffer_pool_mb=min(configured_buffer_pool_mb, FOREGROUND_READER_BUFFER_MB),
+            max_open_files=configured_max_open_files,
             constructor_options=foreground_query_options(getattr(settings, 'kg_grafx_options', {})),
         ) for _lane in range(read_participants)
     )

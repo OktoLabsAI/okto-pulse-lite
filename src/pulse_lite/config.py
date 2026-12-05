@@ -27,6 +27,19 @@ PULSE_GRAFX_DEFAULT_PAGE_SIZE = 8192
 PULSE_GRAFX_MIN_PAGE_SIZE = 4096
 PULSE_GRAFX_MAX_PAGE_SIZE = 32768
 PULSE_GRAFX_DEFAULT_BUFFER_POOL_MB = 64
+# Per-handle descriptor-cache ceiling, forwarded to Grafx as ``max_open_files``.
+# The engine default is 256 per handle, but the routed composition holds several
+# independent handles per database (one writer lane, two Board read lanes and two
+# foreground query lanes, plus the Global writer and Global reader lanes) and
+# every handle caches the same index working set on its own. At 256 that
+# footprint reaches roughly 8 x 256 descriptors for one resident Board plus
+# Global and exhausts the stock 1024-fd container limit (issues #14 / core#141).
+# 96 keeps the worst-case routed-composition graph budget near 8 x 96 = 768
+# descriptors, leaving room for SQLite, sockets and the model runtime below the
+# stock limit. Deployments that raise their file-descriptor ulimit (the shipped
+# compose files and README quick-start do) may raise this back toward 256 via
+# KG_GRAFX_MAX_OPEN_FILES when measurements justify it.
+PULSE_GRAFX_DEFAULT_MAX_OPEN_FILES = 96
 
 
 def validate_grafx_page_size(value: int) -> int:
@@ -56,6 +69,13 @@ def validate_grafx_buffer_pool_mb(value: object) -> int:
 
     if type(value) is not int or value < 1:
         raise ValueError("kg_grafx_buffer_pool_mb must be a positive integer")
+    return value
+
+
+def validate_grafx_max_open_files(value: object) -> int:
+    """Validate a process-local descriptor-cache ceiling for each Grafx handle."""
+    if type(value) is not int or value < 1:
+        raise ValueError("kg_grafx_max_open_files must be a positive integer")
     return value
 
 
@@ -116,6 +136,9 @@ class CommunitySettings(CoreSettings, BaseSettings):
     # Each writer/read lane owns its own buffer pool. This is a per-handle
     # budget, not a process-wide cap; the three ordinary lanes can use 3x it.
     kg_grafx_buffer_pool_mb: int = PULSE_GRAFX_DEFAULT_BUFFER_POOL_MB
+    # Per-handle descriptor-cache ceiling. Bounds the process-wide fd footprint
+    # of the pooled lanes; see the PULSE_GRAFX_DEFAULT_MAX_OPEN_FILES note above.
+    kg_grafx_max_open_files: int = PULSE_GRAFX_DEFAULT_MAX_OPEN_FILES
     kg_grafx_read_participants: int = 2
     kg_grafx_options: dict = Field(default_factory=dict)
     # Pulse owns Grafx's generation directories and replaces them only with every handle closed,
@@ -199,6 +222,16 @@ class CommunitySettings(CoreSettings, BaseSettings):
             except ValueError:
                 pass
         return validate_grafx_buffer_pool_mb(value)
+
+    @field_validator("kg_grafx_max_open_files", mode="before")
+    @classmethod
+    def _validate_grafx_max_open_files(cls, value: object) -> int:
+        if isinstance(value, str):
+            try:
+                value = int(value)
+            except ValueError:
+                pass
+        return validate_grafx_max_open_files(value)
 
     @field_validator("kg_grafx_descriptor_revalidation", mode="before")
     @classmethod

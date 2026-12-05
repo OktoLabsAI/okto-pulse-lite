@@ -7,6 +7,32 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ---
 
+## [0.4.4] - Unreleased
+
+### Fixed
+
+- Graph-runtime file-descriptor exhaustion on stock container limits
+  (issues #14, okto-pulse-core#141). The routed composition opens one Grafx
+  handle per lane (Board writer, two Board read lanes, two foreground query
+  lanes, Global writer and Global reader lanes) and every handle cached the
+  same board index working set independently under the engine's 256-descriptor
+  default, reaching ~946 open graph files with a single Board. Every pooled
+  handle now carries an explicit descriptor ceiling (`KG_GRAFX_MAX_OPEN_FILES`,
+  default 96 per handle; an explicit `kg_grafx_options.max_open_files` still
+  wins). A psutil-based regression guard returns as
+  `tests/test_kg_file_handles.py`, asserting bounded growth across lane loads
+  and full descriptor release on close.
+
+### Added
+
+- `ulimits.nofile: 65536` in both compose files and `--ulimit nofile=65536:65536`
+  in the Docker quick start, so Board + Global graphs never run against the
+  stock 1024-descriptor container limit.
+- `docs/GRAFX_MAX_OPEN_FILES_BUDGET.md`: the per-handle descriptor budget,
+  its lane arithmetic and operator guidance.
+- Troubleshooting notes for "Too many open files" and the stale
+  `.okto-pulse-serve.lock` after a crash.
+
 ## [0.4.3] - Unreleased
 
 ### Added

@@ -40,6 +40,10 @@ def _settings(root, budget=64):
         kg_grafx_page_size=PAGE_SIZE,
         kg_grafx_descriptor_revalidation="strict",
         kg_grafx_buffer_pool_mb=budget,
+        # Pin the descriptor cap to the Grafx engine default so these budget
+        # tests keep asserting the historical connector call surface. The
+        # Pulse default cap is covered by its own forwarding tests.
+        kg_grafx_max_open_files=256,
     )
 
 
