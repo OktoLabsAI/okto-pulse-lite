@@ -1239,7 +1239,7 @@ class CommunitySqlAlchemyConsolidationPersistence:
 
     async def _spec_knowledge_relations(self, context, board_id, spec_id):
         from core.domain.spec_knowledge_review import KNOWLEDGE_REVIEW_OPERATION, decision_knowledge_digest
-        from core.application.processors.deterministic_kg import _spec_child_ref
+        from core.application.processors.deterministic_kg import spec_child_ref
         from .sqlalchemy_lite_progress import CommunityLiteProgressStore
 
         def active_decisions(spec):
@@ -1269,7 +1269,7 @@ class CommunitySqlAlchemyConsolidationPersistence:
             predecessor = owners[prior["spec_id"]].get(prior["decision_id"])
             if predecessor is None or decision_knowledge_digest(predecessor) != prior["revision"]:
                 continue
-            relations.append((decision_id, _spec_child_ref(prior["spec_id"], "decision", predecessor),
+            relations.append((decision_id, spec_child_ref(prior["spec_id"], "decision", predecessor),
                               item["resolution"]["action"], item["resolution"]["rationale"]))
         return tuple(relations)
 

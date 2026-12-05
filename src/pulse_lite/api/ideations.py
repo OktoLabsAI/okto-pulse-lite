@@ -3,7 +3,7 @@
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from core.application.use_cases.ideations_crud import _require_accessible_ideation
+from core.application.use_cases.ideations_crud import require_accessible_ideation
 from core.application.use_cases.quality_assessment import RecordAmbiguityAssessmentCommand
 from core.domain.quality_assessment import AssessmentKind, AssessmentSubjectType
 from core.models.quality_assessment import QualityFindingInput
@@ -493,7 +493,7 @@ async def evaluate_complexity(
             )
             return result.ideation
         await uow.begin_write()
-        ideation = await _require_accessible_ideation(uow, ideation_id, actor, write=True)
+        ideation = await require_accessible_ideation(uow, ideation_id, actor, write=True)
         actor = RESTAdapterContract.actor(user_id, board_id=ideation.board_id)
         score = coerce_scope_score("ambiguity", body["ambiguity"])
         current = await uow.services.quality_assessments.get_current(

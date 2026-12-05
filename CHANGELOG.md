@@ -7,7 +7,39 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ---
 
-## [0.4.4] - Unreleased
+## [0.4.5] - 2026-12-05
+
+Supersedes the `v0.4.4` tag, which was tagged but never published (see the
+0.4.4 note below). Carries the same graph-runtime file-descriptor bounds plus
+the two release-gate fixes that blocked the 0.4.4 wheel qualification.
+
+### Fixed
+
+- `pulse_transition` MCP contract drift that made the installed-wheel smoke
+  gate fail: the advertised input schema is now the committed public contract,
+  derived from the fuller accepted schema the host still validates with (so
+  cached clients sending retired inputs keep working). The pairing is pinned
+  by `tests/test_lite_transition_contract.py` so contract and serve-time
+  projection cannot drift silently again.
+- F16 SaaS closure audit: all 18 findings closed. The Community reach-ins on
+  private Core symbols (`_spec_child_ref`, `_preflight`,
+  `_require_accessible_ideation`, `_COVERAGE_READ_PERMISSIONS`,
+  `get_kg_registry`) now route through public Core facades
+  (`spec_child_ref`, `checklist_preflight`, `require_accessible_ideation`,
+  `COVERAGE_READ_PERMISSIONS`, `execute_cypher_read_only`), and the
+  cross-edition contract surfaces used by the Lite progress/badges paths are
+  declared in the public contract manifest. Transitional budgets
+  (`community_private_reach_ins`, `community_adapter_bridges`) are back to
+  zero and the README closure matrix is regenerated.
+
+## [0.4.4] - 2026-12-05 (tagged, unpublished)
+
+> The `v0.4.4` tag exists but was never shipped: the release workflow could
+> not complete while organization GitHub Actions were billing-blocked (since
+> 2026-12-04), so no wheel, image or CI qualification was ever produced for
+> this tag. The local replication of the release pipeline also surfaced two
+> pre-existing gate failures (present on pristine 0.4.3 too), fixed in 0.4.5.
+> This release is superseded by 0.4.5.
 
 ### Fixed
 

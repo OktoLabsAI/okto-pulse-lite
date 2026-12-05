@@ -132,6 +132,12 @@ async def _preflight(
     )
 
 
+# Public cross-edition facade: Community validation flows resolve the
+# checklist preflight through this name instead of importing the private
+# helper directly.
+checklist_preflight = _preflight
+
+
 @dataclass(frozen=True, slots=True)
 class UpdateChecklistBindingCommand:
     board_id: str

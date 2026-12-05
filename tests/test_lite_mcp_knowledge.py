@@ -379,7 +379,14 @@ def test_native_graph_supplies_known_conflicts_and_title_matches(real_store, mon
     store.create_edge(BOARD_ID, "contradicts", "new", "old", _edge_attrs("review-edge", "test/contradiction"),
                       from_type="Decision", to_type="Decision")
     executor = CommunityGrafxCypherExecutor(lambda _: graph)
-    monkeypatch.setattr(review, "get_kg_registry", lambda: SimpleNamespace(cypher_executor=executor))
+    # The review reads the canonical graph through the public execute_cypher_read_only
+    # facade; this unit test substitutes the embedded executor at that seam.
+    monkeypatch.setattr(
+        review, "execute_cypher_read_only",
+        lambda board_id, query, params=None, **kwargs: executor.execute_read_only(
+            board_id, query, params, max_rows=kwargs.get("max_rows"),
+        ),
+    )
     def contradictions(board, node, max_rows):
         return [{"id_a": a, "id_b": b} for a, _, b, _, _ in store.find_contradictions(board, node, max_rows)]
     monkeypatch.setattr(review, "get_kg_service", lambda: SimpleNamespace(

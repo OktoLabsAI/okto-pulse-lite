@@ -106,6 +106,11 @@ async def _require_accessible_ideation(
     return ideation
 
 
+# Public cross-edition facade for Community REST routes that resolve an
+# ideation through its parent Board instead of importing the private helper.
+require_accessible_ideation = _require_accessible_ideation
+
+
 # --- create -----------------------------------------------------------------
 
 

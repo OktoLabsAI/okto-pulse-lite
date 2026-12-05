@@ -6,7 +6,7 @@ from core.application.use_cases.authorization import PermissionRequirement, deci
 from core.application.use_cases.base import PermissionDeniedError
 from core.application.use_cases.checklist import (
     StartChecklistExecutionCommand, StartChecklistExecutionUseCase,
-    SubmitChecklistExecutionCommand, SubmitChecklistExecutionUseCase, _preflight as checklist_preflight,
+    SubmitChecklistExecutionCommand, SubmitChecklistExecutionUseCase, checklist_preflight,
 )
 from core.application.use_cases.quality_assessment import RecordRequirementLintCommand, RecordRequirementLintUseCase
 from core.application.use_cases.mutation_permissions import transition_permission_requirement
@@ -26,7 +26,7 @@ from core.domain.spec_qualitative_assessment import (
 from core.domain.spec_knowledge_review import KNOWLEDGE_REVIEW_OPERATION
 from core.ports.spec_planning_manifest import SpecPlanningManifest, SpecPlanningManifestConflict, SpecPlanningManifestUnavailable
 from core.services.checklist import ChecklistError
-from core.services.spec_planning_readiness import _COVERAGE_READ_PERMISSIONS
+from core.services.spec_planning_readiness import COVERAGE_READ_PERMISSIONS
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_planning import (
     _OBLIGATION_TYPES, _PLAN_READ_PERMISSIONS, _source_labels,
@@ -524,7 +524,7 @@ async def validate_spec(target, arguments, actor, uow, *, submit_validation=None
 
 
 _REPORT_READS = {
-    **_COVERAGE_READ_PERMISSIONS,
+    **COVERAGE_READ_PERMISSIONS,
     "spec_validation": ("spec.validation.read",),
     "spec_review": ("spec.validation.read",),
     "qualitative_assessment": ("spec.validation.read",),

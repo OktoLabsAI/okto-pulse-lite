@@ -1,0 +1,2320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_transition:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "task",
+                "bug"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "action": {
+          "const": "review_task"
+        },
+        "task_validation": {
+          "type": "object",
+          "properties": {
+            "confidence": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "estimated_completeness": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "estimated_drift": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "confidence_justification": {
+              "type": "string",
+              "minLength": 10
+            },
+            "completeness_justification": {
+              "type": "string",
+              "minLength": 10
+            },
+            "drift_justification": {
+              "type": "string",
+              "minLength": 10
+            },
+            "general_justification": {
+              "type": "string",
+              "minLength": 20
+            },
+            "recommendation": {
+              "enum": [
+                "approve",
+                "reject"
+              ]
+            }
+          },
+          "required": [
+            "confidence",
+            "estimated_completeness",
+            "estimated_drift",
+            "confidence_justification",
+            "completeness_justification",
+            "drift_justification",
+            "general_justification",
+            "recommendation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "board_id",
+        "entity_ref",
+        "expected_revision",
+        "request_id",
+        "action",
+        "task_validation"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "story"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "evaluate",
+            "revise",
+            "complete"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "ideation"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "evaluate",
+            "revise",
+            "complete",
+            "reopen",
+            "cancel"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "cancel"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "refinement"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "evaluate",
+            "revise",
+            "complete",
+            "reopen",
+            "cancel"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "cancel"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "spec_validation": {
+          "$ref": "#/$defs/SpecValidationSubmit"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "evaluate",
+            "approve",
+            "revise",
+            "validate",
+            "start",
+            "complete",
+            "reopen",
+            "cancel"
+          ]
+        },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Submit review findings and any explicitly required Board checklist in one operation. If the report already has a current review and says conclude_validation, submit the current manifest.",
+          "required": [
+            "expected_planning_manifest"
+          ],
+          "properties": {
+            "expected_planning_manifest": {
+              "$ref": "#/$defs/SpecPlanningManifest"
+            },
+            "checklist": {
+              "description": "One answer per validation_report.checklist_items entry. Copy its item_id, choose one of its allowed_outcomes, and cite the relevant Spec item or section in anchor. Include rationale for not_applicable.",
+              "type": "array",
+              "minItems": 10,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "item_id",
+                  "outcome",
+                  "anchor"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "outcome": {
+                          "const": "not_applicable"
+                        }
+                      },
+                      "required": [
+                        "outcome"
+                      ]
+                    },
+                    "then": {
+                      "required": [
+                        "rationale"
+                      ]
+                    }
+                  }
+                ],
+                "properties": {
+                  "item_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "outcome": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "not_applicable"
+                    ]
+                  },
+                  "anchor": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "findings": {
+              "type": "array",
+              "maxItems": 25,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "detail",
+                  "remediation",
+                  "severity"
+                ],
+                "properties": {
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "pattern": "\\S"
+                  },
+                  "remediation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000,
+                    "pattern": "\\S"
+                  },
+                  "severity": {
+                    "enum": [
+                      "blocking",
+                      "advisory"
+                    ]
+                  },
+                  "source_ref": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "id"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "\\S"
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255,
+                        "pattern": "\\S"
+                      }
+                    }
+                  }
+                }
+              },
+              "description": "Submit findings from the review. Use [] only after verifying that the plan covers the behavior and tests. A blocking finding needs a concrete correction."
+            },
+            "knowledge_resolutions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Resolve findings in validation_report.knowledge_review. Copy finding_id from that report and explain the reviewed decision.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "finding_id": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "enum": [
+                      "supersede",
+                      "coexist"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "finding_id",
+                  "action",
+                  "rationale"
+                ]
+              }
+            },
+            "qualitative_assessment": {
+              "$ref": "#/$defs/SpecQualitativeAssessment",
+              "description": "Assess all six dimensions from 0 to 100 with Spec or plan evidence. Lower ambiguity is better. Submit concrete findings in the same validation."
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "action"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "cancel"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "spec_validation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "const": "validate"
+              }
+            },
+            "required": [
+              "expected_revision",
+              "request_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "validation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "const": "validate"
+              }
+            },
+            "not": {
+              "required": [
+                "spec_validation"
+              ]
+            },
+            "required": [
+              "expected_revision",
+              "request_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "not": {
+                  "const": "validate"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expected_revision",
+              "request_id"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "task",
+                "test",
+                "bug",
+                "card"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "report": {
+          "type": "object",
+          "properties": {
+            "conclusion": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Conclusion",
+              "description": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes."
+            },
+            "completeness": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Completeness",
+              "description": "0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done)."
+            },
+            "completeness_justification": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Completeness Justification",
+              "description": "Justificativa para o score de completeness (obrigatorio em validation/done)."
+            },
+            "drift": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Drift",
+              "description": "0-100: o quanto a implementacao desviou do plano (0=exato, 100=completamente diferente)."
+            },
+            "drift_justification": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Drift Justification",
+              "description": "Justificativa para o score de drift — explica desvios do plano original."
+            },
+            "impact_evidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ImpactEvidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Evidencia declarada de impacto (schema v1, opcional): files/symbols/surfaces/tests/evidence_refs re-enumerados pelo autor no ato da conclusion. CLAIM, nao autoridade - o validador continua diffando a realidade. Fica FORA do oneOf de placement."
+            },
+            "delivery_selection": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DeliverySelectionInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "learning_submission": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/LearningSubmission"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional new Learning authored with a Bug execution report; initial source fence and all capture permissions required."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "conclusion",
+            "completeness",
+            "completeness_justification",
+            "drift",
+            "drift_justification"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "start",
+            "block",
+            "resume",
+            "validate",
+            "complete",
+            "revise",
+            "reopen",
+            "cancel"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "cancel"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "report"
+            ]
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "validate",
+                  "complete"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "const": "submit_evaluation"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/SpecEvaluationInput"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "entity_ref",
+        "expected_revision",
+        "action",
+        "evaluation"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "const": "delete_evaluation"
+        },
+        "evaluation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "entity_ref",
+        "expected_revision",
+        "action",
+        "evaluation_id"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "ideation"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "const": "record_ambiguity"
+        },
+        "ambiguity_assessment": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5,
+              "description": "Remaining ambiguity, from 0 (none) to 5. Lower is better."
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Explain the score based on the current artifact and answers to its Q&A."
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LiteAmbiguityFinding"
+              }
+            },
+            "scope": {
+              "description": "Include Domains and Dependencies when evaluating an Ideation. The ambiguity score and findings are part of this same evaluation.",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "domains": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "domains_justification": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "dependencies": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "dependencies_justification": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "domains",
+                "domains_justification",
+                "dependencies",
+                "dependencies_justification"
+              ]
+            }
+          },
+          "required": [
+            "score",
+            "summary",
+            "scope"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "score": {
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "score"
+                ]
+              },
+              "then": {
+                "required": [
+                  "findings"
+                ],
+                "properties": {
+                  "findings": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "description": "Ideation evaluation requires score, summary, and scope with Domains and Dependencies."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action",
+        "ambiguity_assessment"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "refinement"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "const": "record_ambiguity"
+        },
+        "ambiguity_assessment": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5,
+              "description": "Remaining ambiguity, from 0 (none) to 5. Lower is better."
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Explain the score based on the current artifact and answers to its Q&A."
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LiteAmbiguityFinding"
+              }
+            }
+          },
+          "required": [
+            "score",
+            "summary"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "score": {
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "score"
+                ]
+              },
+              "then": {
+                "required": [
+                  "findings"
+                ],
+                "properties": {
+                  "findings": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "description": "Refinement evaluation uses score and summary, with findings required for a positive score. Omit scope."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action",
+        "ambiguity_assessment"
+      ]
+    }
+  ],
+  "$defs": {
+    "DeliverySelectionInput": {
+      "properties": {
+        "expected_card_version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Expected Card Version"
+        },
+        "expected_spec_edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Expected Spec Edition"
+        },
+        "expected_delivery_revision": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Expected Delivery Revision"
+        },
+        "record_ids": {
+          "items": {
+            "type": "string",
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "maxItems": 200,
+          "title": "Record Ids"
+        },
+        "reuse_impact": {
+          "type": "boolean",
+          "title": "Reuse Impact",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "expected_card_version",
+        "expected_spec_edition",
+        "expected_delivery_revision",
+        "record_ids"
+      ],
+      "title": "DeliverySelectionInput"
+    },
+    "FindingAnchorType": {
+      "enum": [
+        "whole_artifact",
+        "field",
+        "structured_child",
+        "qa"
+      ],
+      "title": "FindingAnchorType",
+      "type": "string"
+    },
+    "FindingSeverity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "FindingSeverity",
+      "type": "string"
+    },
+    "ImpactEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceFile"
+          },
+          "maxItems": 200,
+          "type": "array"
+        },
+        "symbols": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceSymbol"
+          },
+          "maxItems": 200,
+          "type": "array"
+        },
+        "surfaces": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceSurface"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "tests": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceTest"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ImpactEvidenceFile": {
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "description": "Use core or community for Pulse repositories, or external:<repository-slug> for a project repository.",
+          "pattern": "^(?:core|community|external:[a-zA-Z0-9][a-zA-Z0-9._-]{0,119})$",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "change_kind": {
+          "enum": [
+            "created",
+            "modified",
+            "deleted",
+            "renamed"
+          ],
+          "type": "string"
+        },
+        "previous_path": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "repo",
+        "path",
+        "change_kind"
+      ],
+      "type": "object"
+    },
+    "ImpactEvidenceSurface": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "rest_route",
+            "mcp_tool",
+            "mcp_resource",
+            "ui_component",
+            "table",
+            "cli_command",
+            "event",
+            "migration",
+            "other"
+          ],
+          "type": "string"
+        },
+        "identifier": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "identifier"
+      ],
+      "type": "object"
+    },
+    "ImpactEvidenceSymbol": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "class",
+            "method",
+            "component",
+            "port",
+            "other"
+          ],
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "created",
+            "modified",
+            "deleted"
+          ],
+          "type": "string"
+        },
+        "repo": {
+          "description": "Use core or community for Pulse repositories, or external:<repository-slug> for a project repository.",
+          "pattern": "^(?:core|community|external:[a-zA-Z0-9][a-zA-Z0-9._-]{0,119})$",
+          "type": "string"
+        },
+        "file": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "action",
+        "repo",
+        "file"
+      ],
+      "type": "object"
+    },
+    "ImpactEvidenceTest": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "added",
+            "updated"
+          ],
+          "type": "string"
+        },
+        "repo": {
+          "description": "Use core or community for Pulse repositories, or external:<repository-slug> for a project repository.",
+          "pattern": "^(?:core|community|external:[a-zA-Z0-9][a-zA-Z0-9._-]{0,119})$",
+          "type": "string"
+        },
+        "test_file_path": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "test_function": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "action",
+        "repo",
+        "test_file_path"
+      ],
+      "type": "object"
+    },
+    "LearningCreateIntent": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "create",
+          "title": "Kind"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "title": "LearningCreateIntent"
+    },
+    "LearningReuseIntent": {
+      "properties": {
+        "target_node_id": {
+          "type": "string",
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Target Node Id"
+        },
+        "target_generation": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Target Generation"
+        },
+        "expected_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Fingerprint"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 16384,
+          "minLength": 1,
+          "title": "Reason"
+        },
+        "kind": {
+          "type": "string",
+          "const": "reuse",
+          "title": "Kind"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "target_node_id",
+        "target_generation",
+        "expected_fingerprint",
+        "reason",
+        "kind"
+      ],
+      "title": "LearningReuseIntent"
+    },
+    "LearningSubmission": {
+      "properties": {
+        "capture_id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Capture Id"
+        },
+        "expected_source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Source Digest"
+        },
+        "expected_source_version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Expected Source Version"
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 65536,
+          "minLength": 1,
+          "title": "Content"
+        },
+        "context": {
+          "type": "string",
+          "maxLength": 65536,
+          "minLength": 1,
+          "title": "Context"
+        },
+        "applicability": {
+          "type": "string",
+          "maxLength": 65536,
+          "minLength": 1,
+          "title": "Applicability"
+        },
+        "scenario_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Scenario Ids"
+        },
+        "intent": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/LearningCreateIntent"
+                },
+                {
+                  "$ref": "#/$defs/LearningReuseIntent"
+                },
+                {
+                  "$ref": "#/$defs/LearningSupersedeIntent"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "kind",
+                "mapping": {
+                  "create": "#/components/schemas/LearningCreateIntent",
+                  "reuse": "#/components/schemas/LearningReuseIntent",
+                  "supersede": "#/components/schemas/LearningSupersedeIntent"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "capture_id",
+        "expected_source_digest",
+        "expected_source_version",
+        "content",
+        "context",
+        "applicability",
+        "scenario_ids"
+      ],
+      "title": "LearningSubmission"
+    },
+    "LearningSupersedeIntent": {
+      "properties": {
+        "target_node_id": {
+          "type": "string",
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Target Node Id"
+        },
+        "target_generation": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Target Generation"
+        },
+        "expected_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Fingerprint"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 16384,
+          "minLength": 1,
+          "title": "Reason"
+        },
+        "kind": {
+          "type": "string",
+          "const": "supersede",
+          "title": "Kind"
+        },
+        "scope": {
+          "type": "string",
+          "const": "source_bug",
+          "title": "Scope"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "target_node_id",
+        "target_generation",
+        "expected_fingerprint",
+        "reason",
+        "kind",
+        "scope"
+      ],
+      "title": "LearningSupersedeIntent"
+    },
+    "LiteAmbiguityFinding": {
+      "additionalProperties": false,
+      "description": "Caller-owned finding content; identity and blocking flags are absent.",
+      "properties": {
+        "finding_key": {
+          "minLength": 1,
+          "title": "Finding Key",
+          "type": "string"
+        },
+        "category_code": {
+          "minLength": 1,
+          "title": "Category Code",
+          "type": "string",
+          "enum": [
+            "acceptance_measurability",
+            "constraints_tradeoffs",
+            "domain_data_model",
+            "edge_failure_handling",
+            "functional_scope_behavior",
+            "integration_dependencies",
+            "interaction_ux_flow",
+            "nonfunctional_quality",
+            "terminology_consistency",
+            "traceability_coverage"
+          ]
+        },
+        "severity": {
+          "$ref": "#/$defs/FindingSeverity"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "deterministic": {
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "anchor": {
+          "$ref": "#/$defs/QualityFindingAnchorInput"
+        },
+        "remediation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remediation"
+        },
+        "rule_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Code"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/QualityEvidenceRefInput"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding_key",
+        "category_code",
+        "severity",
+        "confidence",
+        "deterministic",
+        "title",
+        "detail",
+        "anchor"
+      ],
+      "title": "QualityFindingInput",
+      "type": "object"
+    },
+    "QualityEvidenceRefInput": {
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "minLength": 1,
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_version": {
+          "minimum": 1,
+          "title": "Source Version",
+          "type": "integer"
+        },
+        "content_hash": {
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id",
+        "source_version",
+        "content_hash"
+      ],
+      "title": "QualityEvidenceRefInput",
+      "type": "object"
+    },
+    "QualityFindingAnchorInput": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_type": {
+          "$ref": "#/$defs/FindingAnchorType"
+        },
+        "anchor_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Ref"
+        },
+        "excerpt_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-fA-F]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt Hash"
+        }
+      },
+      "required": [
+        "anchor_type"
+      ],
+      "title": "QualityFindingAnchorInput",
+      "type": "object"
+    },
+    "SpecDimensionJudgment": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "justification": {
+          "maxLength": 600,
+          "minLength": 10,
+          "title": "Justification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "justification"
+      ],
+      "title": "SpecDimensionJudgment",
+      "type": "object"
+    },
+    "SpecEvaluationInput": {
+      "additionalProperties": false,
+      "description": "One authored decomposition review, shared by REST, MCP and composition.",
+      "properties": {
+        "breakdown_completeness": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Breakdown Completeness",
+          "type": "integer"
+        },
+        "breakdown_justification": {
+          "minLength": 10,
+          "title": "Breakdown Justification",
+          "type": "string"
+        },
+        "granularity": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Granularity",
+          "type": "integer"
+        },
+        "granularity_justification": {
+          "minLength": 10,
+          "title": "Granularity Justification",
+          "type": "string"
+        },
+        "dependency_coherence": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Dependency Coherence",
+          "type": "integer"
+        },
+        "dependency_justification": {
+          "minLength": 10,
+          "title": "Dependency Justification",
+          "type": "string"
+        },
+        "test_coverage_quality": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Test Coverage Quality",
+          "type": "integer"
+        },
+        "test_coverage_justification": {
+          "minLength": 10,
+          "title": "Test Coverage Justification",
+          "type": "string"
+        },
+        "overall_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Overall Score",
+          "type": "integer"
+        },
+        "overall_justification": {
+          "minLength": 10,
+          "title": "Overall Justification",
+          "type": "string"
+        },
+        "recommendation": {
+          "enum": [
+            "approve",
+            "request_changes",
+            "reject"
+          ],
+          "title": "Recommendation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "breakdown_completeness",
+        "breakdown_justification",
+        "granularity",
+        "granularity_justification",
+        "dependency_coherence",
+        "dependency_justification",
+        "test_coverage_quality",
+        "test_coverage_justification",
+        "overall_score",
+        "overall_justification",
+        "recommendation"
+      ],
+      "title": "SpecEvaluationInput",
+      "type": "object"
+    },
+    "SpecPlanningManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "board_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Board Id",
+          "type": "string"
+        },
+        "spec_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Spec Id",
+          "type": "string"
+        },
+        "edition": {
+          "minimum": 1,
+          "title": "Edition",
+          "type": "integer"
+        },
+        "spec_version": {
+          "minimum": 1,
+          "title": "Spec Version",
+          "type": "integer"
+        },
+        "subject_incarnation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Subject Incarnation",
+          "type": "string"
+        },
+        "subject_revision": {
+          "minimum": 1,
+          "title": "Subject Revision",
+          "type": "integer"
+        },
+        "authority_incarnation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Authority Incarnation",
+          "type": "string"
+        },
+        "authority_revision": {
+          "minimum": 1,
+          "title": "Authority Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "board_id",
+        "spec_id",
+        "edition",
+        "spec_version",
+        "subject_incarnation",
+        "subject_revision",
+        "authority_incarnation",
+        "authority_revision"
+      ],
+      "title": "SpecPlanningManifest",
+      "type": "object"
+    },
+    "SpecQualitativeAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "clarity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "assertiveness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "decidability": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "completeness": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        },
+        "ambiguity": {
+          "$ref": "#/$defs/SpecDimensionJudgment"
+        }
+      },
+      "required": [
+        "confidence",
+        "clarity",
+        "assertiveness",
+        "decidability",
+        "completeness",
+        "ambiguity"
+      ],
+      "title": "SpecQualitativeAssessment",
+      "type": "object"
+    },
+    "SpecValidationPinpoint": {
+      "additionalProperties": false,
+      "description": "Compact actionable finding; the quoted excerpt is verified before sealing.",
+      "properties": {
+        "metrics": {
+          "items": {
+            "enum": [
+              "confidence",
+              "clarity",
+              "assertiveness",
+              "decidability",
+              "ambiguity"
+            ],
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "problem",
+            "opportunity"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "excerpt": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "detail": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "recommendation": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Recommendation",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Evaluator justification: why the quoted issue matters and its concrete impact. Do not restate the issue or recommendation.",
+          "title": "Rationale"
+        },
+        "anchor_type": {
+          "enum": [
+            "whole_artifact",
+            "field",
+            "structured_child",
+            "qa"
+          ],
+          "title": "Anchor Type",
+          "type": "string"
+        },
+        "anchor_ref": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Ref"
+        }
+      },
+      "required": [
+        "metrics",
+        "kind",
+        "severity",
+        "excerpt",
+        "detail",
+        "recommendation",
+        "anchor_type"
+      ],
+      "title": "SpecValidationPinpoint",
+      "type": "object"
+    },
+    "SpecValidationSubmit": {
+      "additionalProperties": false,
+      "description": "Canonical five-dimensional Spec Validation submission.",
+      "properties": {
+        "idempotency_key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "expected_planning_manifest": {
+          "$ref": "#/$defs/SpecPlanningManifest"
+        },
+        "expected_validation_edition": {
+          "minimum": 1,
+          "title": "Expected Validation Edition",
+          "type": "integer"
+        },
+        "expected_spec_version": {
+          "minimum": 1,
+          "title": "Expected Spec Version",
+          "type": "integer"
+        },
+        "expected_head_revision": {
+          "minimum": 0,
+          "title": "Expected Head Revision",
+          "type": "integer"
+        },
+        "confidence": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "integer"
+        },
+        "confidence_justification": {
+          "minLength": 10,
+          "title": "Confidence Justification",
+          "type": "string"
+        },
+        "clarity": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Clarity",
+          "type": "integer"
+        },
+        "clarity_justification": {
+          "minLength": 10,
+          "title": "Clarity Justification",
+          "type": "string"
+        },
+        "assertiveness": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Assertiveness",
+          "type": "integer"
+        },
+        "assertiveness_justification": {
+          "minLength": 10,
+          "title": "Assertiveness Justification",
+          "type": "string"
+        },
+        "decidability": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Decidability",
+          "type": "integer"
+        },
+        "decidability_justification": {
+          "minLength": 10,
+          "title": "Decidability Justification",
+          "type": "string"
+        },
+        "ambiguity": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Ambiguity",
+          "type": "integer"
+        },
+        "ambiguity_justification": {
+          "minLength": 10,
+          "title": "Ambiguity Justification",
+          "type": "string"
+        },
+        "recommendation": {
+          "enum": [
+            "approve",
+            "reject"
+          ],
+          "title": "Recommendation",
+          "type": "string"
+        },
+        "pinpoints": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SpecValidationPinpoint"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pinpoints"
+        },
+        "decomposition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpecEvaluationInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "idempotency_key",
+        "expected_planning_manifest",
+        "expected_validation_edition",
+        "expected_spec_version",
+        "expected_head_revision",
+        "confidence",
+        "confidence_justification",
+        "clarity",
+        "clarity_justification",
+        "assertiveness",
+        "assertiveness_justification",
+        "decidability",
+        "decidability_justification",
+        "ambiguity",
+        "ambiguity_justification",
+        "recommendation"
+      ],
+      "title": "SpecValidationSubmit",
+      "type": "object"
+    }
+  }
+}
