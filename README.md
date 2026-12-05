@@ -485,19 +485,19 @@ WAL contract.
 
 ## Release Notes
 
-**In development: 0.4.5.** Supersedes the `v0.4.4` tag, which was tagged but
-never published while organization GitHub Actions were billing-blocked; no
-image or wheel qualification was ever produced for it. The release bounds the
-graph runtime's file-descriptor footprint: every pooled Grafx lane handle now
-carries an explicit per-handle descriptor cap (`KG_GRAFX_MAX_OPEN_FILES`,
-default 96) instead of inheriting the engine's 256 per handle, and Docker
-deployments get an explicit `nofile` ulimit. This fixes the "Too many open
-files" exhaustion seen on stock 1024-descriptor containers with one Board
-plus Global Discovery. 0.4.5 also closes the two release-gate findings that
-blocked the 0.4.4 qualification: the `pulse_transition` MCP contract now pins
-the public projection of the accepted schema, and the F16 SaaS closure audit
-reports zero findings. Startup continues to require the exact storage format;
-it never silently converts an existing database.
+**In development: 0.4.6.** Supersedes the `v0.4.5` tag, which was tagged and
+merged but never published: the release workflow's trivy gate failed with 14
+HIGH findings, all in the debian 13.7 `python:3.12-slim` base image (apt RCE,
+OpenSSL QUIC/DTLS, zlib, PCRE2, zstd). The 0.4.6 image pins the fresh debian
+13.8 base manifest digest and upgrades the base stage's apt packages at build
+time, clearing the gate with zero HIGH/CRITICAL. All 0.4.5 content ships
+unchanged: the graph runtime's file-descriptor bounds (every pooled Grafx lane
+handle carries an explicit per-handle descriptor cap,
+`KG_GRAFX_MAX_OPEN_FILES`, default 96, plus an explicit Docker `nofile`
+ulimit), the `pulse_transition` MCP contract pin to the public projection of
+the accepted schema, and a clean F16 SaaS closure audit. Startup continues to
+require the exact storage format; it never silently converts an existing
+database.
 
 A supported predecessor database can be converted one schema at a time
 into **new verified copies**. [Supported sequence](docs/INSTALL_LITE.md).

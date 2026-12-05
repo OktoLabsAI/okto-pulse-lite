@@ -7,7 +7,30 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ---
 
-## [0.4.5] - 2026-12-05
+## [0.4.6] - 2026-12-05
+
+Supersedes the `v0.4.5` tag, which was tagged and merged but never published:
+the release workflow's trivy gate failed with 14 HIGH / 0 CRITICAL findings,
+every one of them in the debian 13.7 `python:3.12-slim` base image (apt RCE,
+OpenSSL QUIC/DTLS, zlib, PCRE2, zstd), before any image was pushed. The 0.4.5
+content ships unchanged here; only the image base and version change.
+
+### Fixed
+
+- Base-image CVE clearance for the release trivy gate. The `base` stage now
+  pins the fresh debian 13.8 `python:3.12-slim` manifest digest and runs
+  `apt-get upgrade` after the package install, pulling the point releases the
+  base image does not ship yet (openssl 3.5.10-1~deb13u1, libzstd1 deb13u1).
+  Verified locally with the release workflow's exact trivy invocation
+  (`HIGH,CRITICAL`, `--ignore-unfixed`, `.trivyignore`): 14 HIGH before,
+  7 HIGH on the fresh base alone, 0 after the upgrade.
+
+## [0.4.5] - 2026-12-05 (tagged, unpublished)
+
+> The `v0.4.5` tag exists but was never shipped: the release workflow's trivy
+> gate failed on base-image CVEs (14 HIGH in the debian 13.7 base) before any
+> image or wheel was published. Superseded by 0.4.6, which fixes the base
+> image and carries this release's content unchanged.
 
 Supersedes the `v0.4.4` tag, which was tagged but never published (see the
 0.4.4 note below). Carries the same graph-runtime file-descriptor bounds plus
