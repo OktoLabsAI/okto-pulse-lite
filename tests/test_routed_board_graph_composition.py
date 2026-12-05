@@ -882,9 +882,17 @@ async def test_routed_grafx_open_validates_without_schema_initialization(
     from pulse_lite.adapters.grafx_foreground_query_limits import (
         FOREGROUND_QUERY_LIMITS, FOREGROUND_READER_BUFFER_MB,
     )
+    from pulse_lite.config import PULSE_GRAFX_DEFAULT_MAX_OPEN_FILES
     for options, read_only in zip(connector.constructor_options_calls, connector.read_only_calls):
         if read_only:
-            assert options == dict(FOREGROUND_QUERY_LIMITS, buffer_budget_bytes=FOREGROUND_READER_BUFFER_MB * 1024 * 1024)
+            assert options == dict(
+                FOREGROUND_QUERY_LIMITS,
+                buffer_budget_bytes=FOREGROUND_READER_BUFFER_MB * 1024 * 1024,
+                # Pulse bounds every pooled lane's descriptor cache so the
+                # routed composition cannot exhaust the process fd limit
+                # (issues #14 / core#141); the settings default applies.
+                max_open_files=PULSE_GRAFX_DEFAULT_MAX_OPEN_FILES,
+            )
     for pool in bundle.grafx_query_pools:
         with pool.acquire_existing(snapshot.active_path, page_size=PAGE_SIZE) as lease:
             assert lease.database.path == str(snapshot.active_path)

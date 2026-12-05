@@ -1300,6 +1300,7 @@ def build_community_routed_global_graph_composition(
             binding_store.root, connect=grafx_connect,
             descriptor_revalidation=grafx_pool.descriptor_revalidation,
             buffer_pool_mb=grafx_pool.buffer_pool_mb,
+            max_open_files=grafx_pool.max_open_files,
             constructor_options=grafx_pool.constructor_options,
         )) for _ in range(count))
         def refuse_read_write(phase):

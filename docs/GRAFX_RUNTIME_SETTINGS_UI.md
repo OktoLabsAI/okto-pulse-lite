@@ -138,6 +138,9 @@ policy. Those are API capabilities, not `DatabaseConfig` startup settings.
 No live settings were changed during validation. Persistence/restart and actual
 native budget refusal were tested against isolated databases. The default buffer
 budget remains 64 MiB; see `GRAFX_BUFFER_POOL_BUDGET.md` for the per-lane envelope.
+The descriptor-cache ceiling `kg_grafx_max_open_files` (default 96 per handle,
+`KG_GRAFX_MAX_OPEN_FILES`) joined the same restart-required allowlist later;
+see `GRAFX_MAX_OPEN_FILES_BUDGET.md`.
 
 Validation on 2026-09-07: 66 distinct Python tests across settings persistence,
 native configuration, pools, composition and boot ordering; 19 UI tests; production

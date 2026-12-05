@@ -33,6 +33,14 @@ services:
       MCP_TRACE_DIR: "${MCP_TRACE_DIR:-/data/mcp_traces}"
     volumes:
       - pulse-lite-data:/data
+    # The routed graph runtime holds one descriptor cache per pooled lane
+    # handle (Board writer/read/query lanes + Global lanes). The stock
+    # container nofile limit (often 1024) is too small for Board + Global
+    # graphs; 65536 covers the capped lanes with headroom (issue #14).
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
     restart: unless-stopped
 
 volumes:

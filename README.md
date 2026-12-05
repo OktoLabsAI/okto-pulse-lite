@@ -275,6 +275,7 @@ and the [historical CLI corrections](docs/CLI_ISSUE_CLOSEOUT_20260913.md).
 
 ```bash
 docker run -d --name pulse-lite \
+  --ulimit nofile=65536:65536 \
   -e HOST=0.0.0.0 \
   -e MCP_HOST=0.0.0.0 \
   -e DATA_DIR=/data \
@@ -315,6 +316,7 @@ docker compose up -d
 | `CORS_ORIGINS` | `*` | Comma-separated allowed browser origins, e.g. `https://one.example,https://two.example`. Explicit values are preserved. Not authentication or a firewall. |
 | `KG_BASE_DIR` | derived from `DATA_DIR` | Per-board graph database location. |
 | `KG_GRAFX_DESCRIPTOR_REVALIDATION` | `generation` | Grafx process-local descriptor policy: `generation` or `strict`. |
+| `KG_GRAFX_MAX_OPEN_FILES` | `96` | Per-handle descriptor-cache ceiling for the pooled Grafx lanes. Bounds the process file-descriptor footprint of Board + Global graph handles; restart required. Raise only together with the container `nofile` ulimit. |
 | `HF_HOME` | `~/.cache/huggingface` | Sentence-transformers model cache. |
 | `MCP_TRACE_ENABLED` | unset | Set to `1` to record MCP calls for replay testing. |
 | `MCP_TRACE_DIR` | `${KG_BASE_DIR}/mcp_traces` | Trace output directory when tracing is enabled; falls back to `./mcp_traces` when `KG_BASE_DIR` is unset. |
@@ -439,12 +441,58 @@ Use the contextual error message as the source of truth when reporting an issue.
 
 </details>
 
+<details>
+<summary>Server stops accepting requests: "Too many open files"</summary>
+
+The graph runtime caches file descriptors per pooled lane handle
+(`KG_GRAFX_MAX_OPEN_FILES`, default 96 per handle), but the process also holds
+SQLite, socket and embedding-model descriptors. On a stock container limit
+(often 1024) a busy Board plus Global Discovery can still exhaust the process
+file-descriptor budget: `socket.accept()` starts failing with
+`OSError: [Errno 24] Too many open files` and board creation stops working.
+
+Give the container more room and restart. The shipped compose files already set
+`ulimits.nofile` to 65536; a plain `docker run` needs the flag:
+
+```bash
+docker run -d --name pulse-lite --ulimit nofile=65536:65536 \
+  -e HOST=0.0.0.0 -e MCP_HOST=0.0.0.0 -e DATA_DIR=/data \
+  -p 127.0.0.1:8100:8100 -p 127.0.0.1:8101:8101 \
+  -v pulse-lite-data:/data \
+  ghcr.io/oktolabsai/okto-pulse-lite:latest
+```
+
+**Stale serve lock after a crash.** A server that dies hard can leave
+`<data-dir>/.okto-pulse-serve.lock` behind. Normally the lock self-heals: the
+owner refreshes a heartbeat every 30 s, and a peer takes over once the
+heartbeat is older than 120 s **and** the recorded PID is dead. If startup
+still refuses with `ServeAlreadyRunningError`, inspect the lock and remove it
+only when the recorded PID is provably not a live Pulse Lite server:
+
+```bash
+cat /data/.okto-pulse-serve.lock        # JSON payload; note "pid"
+kill -0 <pid>                           # fails => PID is dead; safe to remove
+rm /data/.okto-pulse-serve.lock
+```
+
+A recycled PID owned by an unrelated process also counts as dead for this
+purpose — verify with `ps -p <pid>` that it is not `pulse-lite serve` against
+the same data directory. Never remove the lock while a server may still be
+running against that directory: two writers on one graph directory corrupt the
+WAL contract.
+
+</details>
+
 ## Release Notes
 
-**In development: 0.4.3.** Core and Community use the matching `0.4.3` version.
-The release simplifies Spec validation and human task requirement decisions,
-with central and contextual Help. Startup continues to require the exact storage
-format; it never silently converts an existing database.
+**In development: 0.4.4.** The release bounds the graph runtime's
+file-descriptor footprint: every pooled Grafx lane handle now carries an
+explicit per-handle descriptor cap (`KG_GRAFX_MAX_OPEN_FILES`, default 96)
+instead of inheriting the engine's 256 per handle, and Docker deployments get
+an explicit `nofile` ulimit. This fixes the "Too many open files" exhaustion
+seen on stock 1024-descriptor containers with one Board plus Global Discovery.
+Startup continues to require the exact storage format; it never silently
+converts an existing database.
 
 A supported predecessor database can be converted one schema at a time
 into **new verified copies**. [Supported sequence](docs/INSTALL_LITE.md).

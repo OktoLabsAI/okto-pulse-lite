@@ -48,6 +48,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Self
 
+from okto_grafx.runtime.config import DEFAULT_MAX_OPEN_FILES
 from pulse_lite.adapters.filesystem_erasure import (
     contained_lexical_path,
     is_filesystem_alias,
@@ -59,6 +60,7 @@ from pulse_lite.config import (
     PULSE_GRAFX_DEFAULT_BUFFER_POOL_MB,
     validate_grafx_buffer_pool_mb,
     validate_grafx_descriptor_revalidation,
+    validate_grafx_max_open_files,
     validate_grafx_page_size,
 )
 
@@ -152,6 +154,7 @@ class CommunityGrafxDatabasePool:
         descriptor_revalidation: str = "strict",
         read_only: bool = False,
         buffer_pool_mb: int = PULSE_GRAFX_DEFAULT_BUFFER_POOL_MB,
+        max_open_files: int | None = None,
         constructor_options: dict[str, Any] | None = None,
     ) -> None:
         root = Path(os.path.abspath(Path(os.fspath(kg_base_dir)).expanduser()))
@@ -192,6 +195,19 @@ class CommunityGrafxDatabasePool:
                 reason="pool_buffer_pool_mb_invalid",
                 buffer_pool_mb=buffer_pool_mb,
             ) from failure
+        if max_open_files is None:
+            # None keeps the engine default and the historical connector call
+            # surface; the Community composition always supplies an explicit cap.
+            self._max_open_files = None
+        else:
+            try:
+                self._max_open_files = validate_grafx_max_open_files(max_open_files)
+            except ValueError as failure:
+                raise GrafxDatabasePoolError(
+                    "The Grafx descriptor-cache budget must be a positive integer.",
+                    reason="pool_max_open_files_invalid",
+                    max_open_files=max_open_files,
+                ) from failure
         try:
             self._descriptor_revalidation = validate_grafx_descriptor_revalidation(
                 descriptor_revalidation
@@ -278,6 +294,12 @@ class CommunityGrafxDatabasePool:
         """The immutable per-handle budget used by every open in this pool."""
 
         return self._buffer_pool_mb
+
+    @property
+    def max_open_files(self) -> int | None:
+        """The immutable per-handle descriptor ceiling, or None for the engine default."""
+
+        return self._max_open_files
 
     @property
     def constructor_options(self) -> dict[str, Any]:
@@ -571,6 +593,17 @@ class CommunityGrafxDatabasePool:
             # connector: never retry without it and silently discard the cap.
             if self._buffer_pool_mb != PULSE_GRAFX_DEFAULT_BUFFER_POOL_MB:
                 options["buffer_budget_bytes"] = self._buffer_pool_mb * 1024 * 1024
+            # Bound every handle's descriptor cache so the pooled lanes cannot
+            # together exhaust the process file-descriptor limit: each lane
+            # caches the same index working set independently. The engine
+            # default applies when Pulse configures no cap, preserving the
+            # historical connector surface; an explicit constructor option from
+            # the operator still wins over the pool default.
+            if (
+                self._max_open_files is not None
+                and self._max_open_files != DEFAULT_MAX_OPEN_FILES
+            ):
+                options.setdefault("max_open_files", self._max_open_files)
             # Preserve the historical connector call for writable pools.  Some
             # injected connectors intentionally expose only that narrow shape.
             # The explicit flag is needed only by the dedicated foreground
