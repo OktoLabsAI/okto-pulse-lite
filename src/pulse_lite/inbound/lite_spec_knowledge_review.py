@@ -6,11 +6,10 @@ from core.composition import RuntimeProviderMissing
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.spec_knowledge_review import KNOWLEDGE_REVIEW_OPERATION, decision_knowledge_digest
 from core.kg.cypher_templates import active_read_filter_clause
-from core.kg.interfaces import get_kg_registry
 from core.kg.interfaces.graph_errors import GraphError
 from core.kg.kg_service import KGToolError, get_kg_service
-from core.kg.tier_power import TierPowerError
-from core.application.processors.deterministic_kg import _spec_child_ref
+from core.kg.tier_power import TierPowerError, execute_cypher_read_only
+from core.application.processors.deterministic_kg import spec_child_ref
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_knowledge import _run_board_query
 
@@ -20,15 +19,14 @@ _MAX_PER_DECISION = 5
 
 def _graph_candidates(board_id, decisions, spec_id):
     graph = get_kg_service()
-    executor = get_kg_registry().cypher_executor
     predicate = active_read_filter_clause("d") + " AND d.graph_layer = 'canonical' AND d.superseded_by IS NULL"
 
     def read(query, params, limit=1):
-        return executor.execute_read_only(board_id, query, params, max_rows=limit)["rows"]
+        return execute_cypher_read_only(board_id, query, params, max_rows=limit)["rows"]
 
     found = []
     for decision in decisions:
-        source = _spec_child_ref(spec_id, "decision", decision)
+        source = spec_child_ref(spec_id, "decision", decision)
         current_ids = {row[0] for row in read(
             f"MATCH (d:Decision) WHERE d.source_artifact_ref = $ref AND {predicate} RETURN d.id LIMIT 8",
             {"ref": source}, 8,
@@ -113,7 +111,7 @@ async def inspect_knowledge(spec, board, actor, uow, *, editable, payload, can):
         if not can_read_knowledge_source(actor, other, board.id):
             continue
         predecessor = next((item for item in other.decisions or () if item.get("status", "active") == "active"
-                            and _spec_child_ref(other.id, "decision", item) == source_ref), None)
+                            and spec_child_ref(other.id, "decision", item) == source_ref), None)
         if predecessor is None or (other.id == spec.id and predecessor["id"] == decision.get("supersedes_decision_id")):
             continue
         basis = decision_knowledge_digest(decision)
@@ -122,7 +120,7 @@ async def inspect_knowledge(spec, board, actor, uow, *, editable, payload, can):
         current[identity] = {
             "id": identity, "kind": kind, "decision_id": decision["id"], "decision_title": decision["title"][:240],
             "decision_revision": basis, "decision_excerpt": str(decision.get("rationale") or "")[:800],
-            "decision_source_ref": _spec_child_ref(spec.id, "decision", decision),
+            "decision_source_ref": spec_child_ref(spec.id, "decision", decision),
             "prior": {"spec_id": other_id, "decision_id": predecessor["id"], "source_ref": source_ref,
                       "revision": prior_basis, "title": predecessor["title"][:240],
                       "excerpt": str(predecessor.get("rationale") or content or "")[:800]},

@@ -59,7 +59,7 @@ def count_effective_planning_exceptions(*, spec, board, planning) -> int | None:
     return len(skips)
 
 
-_COVERAGE_READ_PERMISSIONS = {
+COVERAGE_READ_PERMISSIONS = {
     "acceptance_coverage": ("spec.tests.read",),
     "test_card_coverage": ("spec.tests.read", "card.entity.read"),
     "business_coverage": ("spec.rules.read", "card.entity.read"),
@@ -71,6 +71,9 @@ _COVERAGE_READ_PERMISSIONS = {
     "decision_verification": (),
     "code_evidence": ("code_traceability.evidence.read", "code_traceability.investigation.read"),
 }
+
+# Internal alias kept for existing core call sites.
+_COVERAGE_READ_PERMISSIONS = COVERAGE_READ_PERMISSIONS
 
 
 async def read_planning_link_gaps(cards, spec, board, *, can_read):

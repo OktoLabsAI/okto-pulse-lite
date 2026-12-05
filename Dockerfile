@@ -50,7 +50,7 @@ RUN pip install /wheels/okto_pulse_lite-*.whl
 # =============================================================================
 
 FROM base AS pypi-install
-ARG PULSE_LITE_VERSION=0.4.4
+ARG PULSE_LITE_VERSION=0.4.5
 RUN pip install "okto-pulse-lite==${PULSE_LITE_VERSION}"
 
 # =============================================================================

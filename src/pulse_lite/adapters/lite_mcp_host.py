@@ -152,7 +152,11 @@ def _schema_issues(error) -> list[dict]:
 
 
 def _public_transition_input(accepted: dict) -> dict:
-    """Keep cached client requests working without advertising the retired inputs."""
+    """Keep cached client requests working without advertising the retired inputs.
+
+    The projection of the committed accepted contract must equal the committed
+    public contract; tests/test_lite_transition_contract.py pins that equality.
+    """
     schema = deepcopy(accepted)
     branches = schema["oneOf"]
     branches[:] = [
@@ -515,8 +519,15 @@ def build_lite_mcp_host(
         ("pulse_knowledge_propose", "Record a pending Knowledge proposal with verified sources.", propose_knowledge, False, True),
         ("pulse_retire", "Archive, cancel or restore work through the native lifecycle.", retire_work, False, True),
     ):
-        accepted_input = _schema(name, "input")
-        public_input = _public_transition_input(accepted_input) if name == "pulse_transition" else accepted_input
+        if name == "pulse_transition":
+            # The committed input contract is the public projection. Validation
+            # keeps the fuller accepted schema so cached clients sending retired
+            # inputs still pass schema validation.
+            accepted_input = _schema(name, "accepted")
+            public_input = _public_transition_input(accepted_input)
+        else:
+            accepted_input = _schema(name, "input")
+            public_input = accepted_input
         tool = _LiteTool(
             name=name, description=description,
             parameters=public_input, output_schema=_schema(name, "output"),

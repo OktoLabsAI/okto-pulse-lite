@@ -782,8 +782,17 @@ def _spec_child_id(item: Any) -> str:
     return item["id"]
 
 
-def _spec_child_ref(spec_id: str, section: str, item: Any) -> str:
+def spec_child_ref(spec_id: str, section: str, item: Any) -> str:
+    """Deterministic source-reference builder for spec children.
+
+    The deterministic KG worker persists ``source_artifact_ref`` values with
+    this builder, so Community read paths must derive identical references
+    instead of re-implementing the private token derivation.
+    """
     return f"spec:{spec_id}:{section}:{_ref_token(_spec_child_id(item))}"
+
+
+_spec_child_ref = spec_child_ref
 
 
 def _arch_value(value: Any) -> str:
