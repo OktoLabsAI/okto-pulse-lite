@@ -93,10 +93,15 @@ Not mirrored locally (deliberate):
 ## Known-failure allowlist
 
 `scripts/local-ci-known-failures.txt` lists gates that **already fail on
-`main`** (recorded at commit `5983bf30`, verified 2026-12-06): six static
-gates, one pytest nodeid (README CLI drift), ten vitest titles. They report
-`KNOWN` (yellow) and do not block. Anything not listed that fails **blocks the
-push**.
+`main`** (recorded at commit `5983bf30`/`5bd0c164`, verified 2026-12-06):
+six static gates, ten vitest titles, and 168 pytest nodeids — 167 of them
+enumerated by the first `full` run of the `tests/` suite (133/168 plain
+AssertionErrors: behavioral drift the never-run CI would have caught;
+hotspots: `test_test_card_creation_surfaces` ×36, `test_spec_planning_*_parity`
+×43, `test_external_test_runner` ×9). They report `KNOWN` (yellow) and do not
+block. Anything not listed that fails **blocks the push**. The
+`upstream/core/tests` suite enumeration was still running when this landed;
+its failures get their own allowlist section once known.
 
 Rules:
 
@@ -158,6 +163,10 @@ The parity map is the table in this file and the header of
 - `scripts/local-ci.sh fast` on untouched `main`: **PASS 13, KNOWN 2, FAIL 0**
   in 184s (340s under load), also via the real `pre-push` chain
   (git-guardrails shim → repo hook) on `git push -u origin feat/local-ci`.
+- `full` mode `tests/` suite (8 shards, ~26 min): 168 failures on untouched
+  main — all but one pre-date this branch; 167 joined the allowlist, the 1
+  README-drift nodeid was already allowlisted and matched during the run
+  (classification verified end-to-end).
 - Deliberate-break test: corrupting `frontend/scripts/sync-frontend-dist.mjs`
   makes `verify:frontend-dist` fail, the run exits **1** (the pre-push hook
   blocks the push) and reports `Blocked by:verify:frontend-dist`; after
