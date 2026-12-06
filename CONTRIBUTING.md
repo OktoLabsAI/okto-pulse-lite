@@ -51,6 +51,23 @@ Run the standard Community suite:
 pytest -q -m "not e2e and not stress" tests
 ```
 
+### Local CI (pre-push)
+
+This repository's GitHub Actions CI could not run for months, so gates rotted
+unnoticed. Run the CI locally before pushing:
+
+```bash
+scripts/local-ci.sh --install-hook   # one-time per clone; runs the fast gate on push
+scripts/local-ci.sh                  # fast mode (~3 min), same as the hook
+scripts/local-ci.sh full             # full ci.yml parity (~1-2 h)
+```
+
+Known pre-existing failures are allowlisted in
+`scripts/local-ci-known-failures.txt`; everything new blocks the push. See
+[docs/LOCAL_CI.md](docs/LOCAL_CI.md) for the full guide, the ci.yml parity
+map, and environment gotchas (Node version, `omni_flow_portal_bar` sibling,
+Python versions). Bypass a single push with `LOCAL_CI_SKIP=1 git push`.
+
 Run a focused test while iterating:
 
 ```bash
