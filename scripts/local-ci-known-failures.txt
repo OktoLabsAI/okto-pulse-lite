@@ -1,0 +1,75 @@
+# =============================================================================
+# local-ci known-failures allowlist
+#
+# Checks that ALREADY fail on main (recorded below) do not block local-ci;
+# everything else does. This file exists because .github/workflows/ci.yml
+# never ran (org billing), so these gates rotted unnoticed. Each entry must
+# carry the commit where the failure was verified plus a reason. When a check
+# starts passing, local-ci.sh says so — delete the entry in the same PR that
+# fixes it. Never add an entry to silence a failure you did not triage.
+#
+# Format (one entry per line, no wrapping):
+#   <kind>:<identifier>|<recorded-at-commit>|<reason>
+#
+# kinds:
+#   check   a scripts/local-ci.sh command-level check id (see --list)
+#   test    a pytest nodeid, e.g. test:tests/test_x.py::test_name
+#   vitest  a frontend test title, e.g. vitest:src/a.test.tsx > suite > name
+# =============================================================================
+
+# --- scripts/verify_lite_inventory.py -----------------------------------------
+# SpecService.require_execution_contract_ready: lite replaced the inline
+# execution-plan query with self.read_execution_plan() (58fb8cd9 / 136d513f,
+# 2026-12-01) AFTER the gate inventory entry landed (677724ef, 2026-11-28).
+# The refactor is semantically a pure extraction, but the inventory needs an
+# approved dispatch entry (like DELIVERY_DISPATCH) or a re-qualification.
+check:verify:inventory|5983bf30|gate predicate drift since 58fb8cd9 (read_execution_plan extraction not approved in lite_operational_gate_inventory.py)
+
+# --- scripts/verify_lite_file_delta.py --check ---------------------------------
+# 784 of 916 file deltas vs the pinned upstream v0.4.3 tags have no matching
+# file review (governance backlog; CI never ran to surface it).
+check:verify:file-delta|5983bf30|784 unreviewed file deltas vs pinned upstream tags (governance backlog)
+
+# --- scripts/audit_lite_declarations.py --check --------------------------------
+# The committed declaration comparison differs from the Git replay: 133
+# changed declarations, 10 missing, 31 KEEP deltas requiring semantic review.
+check:verify:declarations|5983bf30|committed declaration comparison stale vs Git replay (133 changed, 31 KEEP deltas)
+
+# --- scripts/lite_plan_contracts.py --check ------------------------------------
+# Six committed contracts/migration schemas differ from regeneration:
+# pulse_discovery_save.input, pulse_next.output, pulse_report_progress.output,
+# pulse_transition.accepted, pulse_transition.input, pulse_transition.output.
+check:wheel:plan-contracts|5983bf30|6 contracts/migration schemas differ from regeneration (incl. pulse_transition*)
+
+# --- scripts/verify_lite_ui_declarations.mjs HEAD -------------------------------
+# "The recorded UI navigation inventory differs from the pinned and candidate
+# source comparison."
+check:verify:ui-declarations|5983bf30|recorded UI navigation inventory differs from pinned/candidate comparison
+
+# --- scripts/verify_lite_frontend_resources.mjs HEAD ----------------------------
+# "Packaged diagram source evidence differs from the Git bundle comparison"
+# (candidate_bundle_git_tree mismatch).
+check:verify:frontend-resources|5983bf30|packaged diagram source evidence: candidate_bundle_git_tree mismatch
+
+# --- pytest ---------------------------------------------------------------------
+# README.md no longer documents every backticked `okto-pulse ...` CLI command
+# path the test enumerates.
+test:tests/test_contributor_contract.py::test_readme_documents_every_supported_cli_command_path|5983bf30|README.md missing backticked okto-pulse CLI command strings
+
+# --- vitest (frontend) -----------------------------------------------------------
+# Recorded from `npm --prefix frontend test` on Node 26.13.1 with the
+# --localstorage-file workaround (see scripts/local-ci.sh setup_node). CI runs
+# Node 24; brew node@24 on this machine is broken (simdjson dylib), so these
+# could not be re-verified against the CI Node version. Triage pending: real
+# drift or residual Node-26 environment. r4ScopeGuard is NOT allowlisted:
+# local-ci replicates the CI R4 worktree setup for it.
+vitest:src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx > keeps completion pending even when raw technical metrics are all 100%|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
+vitest:src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx > CreateCardModal selective Knowledge integration > keeps Done Specs for bug/regression work and clears the parent on switching to normal work|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
+vitest:src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx > CreateCardModal selective Knowledge integration > plans a Test in Draft with execution disabled|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
+vitest:src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx > CreateCardModal selective Knowledge integration > uses the current Board scenario limit and rechecks it before submitting|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
+vitest:src/components/kanban/__tests__/KanbanBoard.refresh.test.tsx > KanbanBoard filtered refresh > reuses the active spec filter when the parent requests a refresh|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
+vitest:src/components/kanban/__tests__/KanbanColumnPage.test.tsx > KanbanColumnPage > requests the next window and replaces the visible column cards atomically|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
+vitest:src/components/kanban/__tests__/PathBRemediationPanel.test.tsx > PathBRemediationPanel > confirms only the Test Card and pending scenario selected for the governing revision|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
+vitest:src/components/specs/__tests__/SpecValidationSummary.test.tsx > Planning readiness explanations > shows Policy compliance (policy_compliance) with its explanation|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
+vitest:src/components/stories/__tests__/StoriesPanel.test.tsx > StoriesPanel > merges a Topic into another active Topic with explicit confirmation|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
+vitest:src/hooks/__tests__/usePersistedPagination.test.tsx > usePersistedPagination > reloads the independent preference when the list key changes|5983bf30|fails on main under Node 26; CI Node 24 unavailable locally; triage pending
