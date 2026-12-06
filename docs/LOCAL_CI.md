@@ -94,14 +94,16 @@ Not mirrored locally (deliberate):
 
 `scripts/local-ci-known-failures.txt` lists gates that **already fail on
 `main`** (recorded at commit `5983bf30`/`5bd0c164`, verified 2026-12-06):
-six static gates, ten vitest titles, and 168 pytest nodeids — 167 of them
-enumerated by the first `full` run of the `tests/` suite (133/168 plain
-AssertionErrors: behavioral drift the never-run CI would have caught;
-hotspots: `test_test_card_creation_surfaces` ×36, `test_spec_planning_*_parity`
-×43, `test_external_test_runner` ×9). They report `KNOWN` (yellow) and do not
-block. Anything not listed that fails **blocks the push**. The
-`upstream/core/tests` suite enumeration was still running when this landed;
-its failures get their own allowlist section once known.
+six static gates, ten vitest titles, and 499 pytest nodeids from the two
+full-mode suite enumerations — `tests/` (167 + 1 already-listed; 133/168
+plain AssertionErrors; hotspots `test_test_card_creation_surfaces` ×36,
+`test_spec_planning_*_parity` ×43) and `upstream/core/tests` (331; the
+vendored upstream v0.4.3 engine tests vs the lite core deltas — 74 TypeErrors
+alone are one signature, `read_spec_planning_readiness() got an unexpected
+keyword argument 'policy'`, ×75 in `test_spec_planning_readiness`). They
+report `KNOWN` (yellow) and do not block. Anything not listed that fails
+**blocks the push**. The allowlist is the triage backlog: every entry says
+fix-then-delete, and the script flags entries that turn green.
 
 Rules:
 
@@ -167,6 +169,12 @@ The parity map is the table in this file and the header of
   main — all but one pre-date this branch; 167 joined the allowlist, the 1
   README-drift nodeid was already allowlisted and matched during the run
   (classification verified end-to-end).
+- `full` mode `upstream/core/tests` suite (8 shards, ~55 min): 331 failures
+  on untouched main, all pre-existing; all 331 joined the allowlist.
+- `full` mode frontend path: `frontend:build` PASS (20s, tree stays clean —
+  the build is deterministic), R4 worktree setup created and cleaned
+  automatically, vitest 8 failures — all 8 matched the allowlist exactly
+  (2 of the 10 recorded titles did not reproduce: flaky under load).
 - Deliberate-break test: corrupting `frontend/scripts/sync-frontend-dist.mjs`
   makes `verify:frontend-dist` fail, the run exits **1** (the pre-push hook
   blocks the push) and reports `Blocked by:verify:frontend-dist`; after
