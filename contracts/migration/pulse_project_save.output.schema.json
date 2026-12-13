@@ -36,6 +36,63 @@
     {
       "type": "object",
       "properties": {
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "impact": {
+          "type": "object"
+        },
+        "adoption": {
+          "type": "object"
+        },
+        "instruction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "revision",
+        "impact",
+        "adoption",
+        "instruction"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "runner_status": {
+          "enum": [
+            "available",
+            "requested"
+          ]
+        },
+        "runners": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "comment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "required": [
+        "runner_status",
+        "runners",
+        "instruction"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
         "error": {
           "$ref": "#/$defs/LiteError"
         }

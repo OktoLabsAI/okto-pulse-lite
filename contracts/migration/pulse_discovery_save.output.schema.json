@@ -278,6 +278,27 @@
     {
       "type": "object",
       "properties": {
+        "entity": {
+          "type": "object",
+          "required": [
+            "name",
+            "board_id",
+            "id"
+          ]
+        },
+        "instruction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity",
+        "instruction"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
         "error": {
           "$ref": "#/$defs/LiteError"
         }

@@ -41,9 +41,7 @@ from core.services.card_errors import CardOperationError
 from core.services.gate_contracts import GATE_SPEC_CHECKLIST, GateContractError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from pulse_lite.inbound.code_evidence_remediation import (
-    SPEC_EVIDENCE_DISPOSITION_REQUIRED, spec_evidence_remediation,
-)
+from pulse_lite.inbound.code_evidence_remediation import SPEC_EVIDENCE_DISPOSITION_REQUIRED
 from pulse_lite.inbound.lite_mcp_errors import (
     LiteToolError, full_context_denial, public_transition_blocker, spec_checklist_rejection, spec_gate_remediation,
     stale_revision,
@@ -336,7 +334,13 @@ async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: C
             raise LiteToolError("POLICY_BLOCKED", reason, str(exc),
                                 details={"field": "report.impact_evidence", **exc.facts}) from exc
         remediation = spec_gate_remediation(reason)
-        details = {"remediation": spec_evidence_remediation()} if reason == SPEC_EVIDENCE_DISPOSITION_REQUIRED else None
+        details = None
+        if reason == SPEC_EVIDENCE_DISPOSITION_REQUIRED:
+            details = {"remediation": {
+                "tool": "pulse_read",
+                "arguments": {"board_id": board_id, "target_type": "spec", "target_id": identity,
+                              "profile": "code_evidence_matrix"},
+            }}
         raise LiteToolError(
             "POLICY_BLOCKED", reason, remediation or "The native lifecycle gate blocked this action.",
             details=details,

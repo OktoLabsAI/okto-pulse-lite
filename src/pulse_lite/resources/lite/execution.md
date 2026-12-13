@@ -10,6 +10,20 @@ with its default scope. An empty list means there are no saved links of
 that type. Fields for collections you cannot read are omitted. Use the
 [Progress guide](pulse-lite://guides/progress) for the exact link arguments.
 
+When resuming, read the board context and the effective guidelines.
+Use `pulse_next` with `target_type=task` for the next command. Read the
+same Task as a Card to recover the implementation context.
+
+```json pulse_read
+{"board_id":"board","target_type":"card","target_id":"task-id","profile":"context","context":{"profile":"full","context_scope":"all"}}
+```
+
+Check the selected requirements, rules, decisions, answered questions,
+Knowledge, architecture and mockups before editing. For interface changes
+apply the effective Design System. See [Project resources](pulse-lite://guides/project-resources).
+If `work.context_accessible` is false report the missing access. Never
+infer there are no dependencies from an absent detail field.
+
 ## Define Task precedence
 
 When planning several Tasks, identify the deliverables each Task needs
@@ -37,7 +51,7 @@ The `source` is the prerequisite and the `target` is the dependent.
 
 To replace the entire prerequisite list, use `pulse_card_save` with
 `patch.depends_on` containing all prerequisite Task IDs the dependent must
-keep. For an exact graph read, use `pulse_read` with
+keep. An empty array clears every prerequisite. Omit `depends_on` to preserve the current list. For an exact graph read, use `pulse_read` with
 `target_type: "lineage"`, `profile: "dependencies"`, and
 `target_id: "card:<dependent_task_id>"`. In `result.edges` the direction is
 prerequisite to dependent. Use `pulse_next` to confirm the prerequisites

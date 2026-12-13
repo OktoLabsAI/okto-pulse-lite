@@ -73,7 +73,7 @@ _REPAIR_GUIDANCE = {
     "link_task_to_requirement": (
         "Link an implementing Task",
         "Call pulse_relation_save with relation_type=link_task and operation=add. Use the Task as "
-        "source and the requirement as target. Read the Task with pulse_read profile=detail. Map "
+        "source and the requirement as target. Read the Task with pulse_read target_type=card profile=detail. Map "
         "result.spec_links.spec_revision to expected_revision, spec_edition to expected_edition, "
         "and card_revision to expected_card_revision.",
         "pulse_relation_save", ("board_id", "spec_id", "source", "target", "relation_type", "operation",
@@ -413,11 +413,10 @@ def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=(), review_
                     source={"type": "code_evidence", "id": evidence_id},
                     instruction=(
                         "Read the Spec's code_evidence_matrix profile. Link this evidence to the Spec item it supports, "
-                        "with the relation and rationale. If it does not apply, ask the user to record a disposition "
-                        "in Code Evidence Matrix."
+                        "with the relation and rationale. If it does not apply, identify the evidence ID and "
+                        "use pulse_spec_save code_evidence_disposition with evidence_id, disposition and justification when authorized. Recheck the matrix."
                         if can_link_code_evidence else
-                        "Ask someone with Code Evidence link authority to review this item in Code Evidence Matrix. "
-                        "A user can record a disposition when it does not apply."
+                        "Report the specific evidence ID and missing link permission. Recheck the matrix after review."
                     ),
                     tool=("pulse_spec_save" if can_link_code_evidence else
                           "pulse_read" if can_read_code_evidence_matrix else None),
@@ -442,7 +441,7 @@ def validation_work(spec, unresolved, gaps, *, inputs, coverage_gaps=(), review_
         tool = None
         if "checklist_validation_binding_snapshot_missing" in reasons:
             kind, action = "configuration", "configure_board_checklist"
-            instruction = "In Board Settings, open Board Config and set the Spec Validation checklist mode. A Board administrator can make this change. Check again after it is saved."
+            instruction = "Report the missing Spec checklist configuration to the board administrator. Recheck pulse_next after the configuration is resolved."
         elif "decomposition_rejected" in reasons:
             kind, action = "decision", "resolve_rejected_decomposition"
             instruction = (

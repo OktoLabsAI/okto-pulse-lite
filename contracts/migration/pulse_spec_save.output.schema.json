@@ -464,6 +464,28 @@
     {
       "type": "object",
       "properties": {
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "result": {
+          "type": "object"
+        },
+        "instruction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "result",
+        "instruction"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
         "error": {
           "$ref": "#/$defs/LiteError"
         }

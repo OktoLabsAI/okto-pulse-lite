@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import RLock
@@ -117,6 +118,39 @@ def _count_row(rows: tuple[tuple[Any, ...], ...]) -> int:
     if len(rows) != 1 or len(rows[0]) != 1:
         raise _capability("count_result_shape_invalid", operation="global_statement")
     return int(rows[0][0] or 0)
+
+
+# Shared only by the physical and routed bootstrap inside one locked
+# initialization. Keep the object itself, never a reusable integer ID.
+_certification: ContextVar[list[tuple[object, Path, int]] | None] = ContextVar(
+    "global_bootstrap_certification", default=None,
+)
+
+
+@contextmanager
+def global_bootstrap_certification() -> Iterator[None]:
+    proofs: list[tuple[object, Path, int]] = []
+    token = _certification.set(proofs)
+    try:
+        yield
+    finally:
+        proofs.clear()
+        _certification.reset(token)
+
+
+def _verify_bootstrap(database, path: Path) -> None:
+    proofs = _certification.get()
+    if proofs is None:
+        certify_grafx_global_vector_indexes(database)
+        return
+    revision = database.transactions.published_lsn()
+    if proofs:
+        previous, location, verified = proofs.pop()
+        if previous is database and location == path and verified == revision:
+            return
+    certify_grafx_global_vector_indexes(database)
+    if database.transactions.published_lsn() == revision:
+        proofs.append((database, path, revision))
 
 
 class CommunityGrafxGlobalDiscoveryRuntime:
@@ -259,7 +293,7 @@ class CommunityGrafxGlobalDiscoveryRuntime:
                     database,
                     revalidate_fence=self._fence,
                 )
-                certify_grafx_global_vector_indexes(database)
+                _verify_bootstrap(database, self._path_resolver())
                 return GraphHandle(
                     board_id=GLOBAL_SCOPE,
                     storage_ref=global_discovery_storage_ref(),

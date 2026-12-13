@@ -354,6 +354,11 @@ async def read_knowledge_detail(arguments: dict, actor: ActorContext, uow: Commu
 
 async def save_resource(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_write()
+    if arguments["resource_type"] in {"diagram_preview", "mockup_annotation", "copy_mockups", "copy_answers"}:
+        return await _material_action(arguments, actor, uow)
+    if arguments["resource_type"] == "code_evidence":
+        from pulse_lite.inbound.lite_mcp_evidence import save_proof
+        return await save_proof(arguments, actor, uow)
     board_id, scope_ref, kind = arguments["board_id"], arguments["scope_ref"], arguments["resource_type"]
     board = await _accessible_board(board_id, actor, uow)
     target = await _resource_target(board_id, scope_ref, kind, actor, uow, board=board, include_archived=True)
@@ -423,3 +428,57 @@ async def save_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
         result["design_system_gate"] = design_system_gate
     uow.lite_progress.remember(**receipt, response=result)
     return result
+
+
+async def _material_action(arguments, actor, uow):
+    from core.application.use_cases import mcp_mockups_copy_lists as material
+    from core.services.architecture_mermaid import mermaid_syntax_issues
+
+    board_id, kind = arguments["board_id"], arguments["resource_type"]
+    board = await _accessible_board(board_id, actor, uow)
+    if kind == "diagram_preview":
+        import asyncio
+        issues = await asyncio.to_thread(mermaid_syntax_issues, [("diagram", arguments["mermaid"])])
+        return {"operation": kind, "result": {"issues": issues, "valid": not issues},
+                "instruction": "Correct the listed syntax issues." if issues else "Syntax passed. Save with resource_type=diagram."}
+    key = dict(actor=actor, board_id=board_id, operation="pulse_resource_save",
+               request_id=arguments["request_id"], request_digest=delivery_digest(arguments))
+    if kind == "mockup_annotation":
+        scope = arguments["scope_ref"]
+        parent = await _resource_target(board_id, scope, "mockup", actor, uow, board=board)
+        await require_all(actor, PermissionRequirement(f"{parent.native_kind}.mockups.annotate"),
+                          PermissionRequirement(f"{parent.native_kind}.mockups.read"), uow=uow, board_id=board_id)
+        if prior := await uow.lite_progress.recall(**key):
+            return prior
+        screen = await _load_resource(parent, "mockup", arguments["resource_id"], actor, uow)
+        if screen.revision != arguments["expected_revision"]:
+            raise LiteMutationConflict("resource_revision_changed")
+        if parent.native_kind != "story" and parent.status != "draft":
+            raise LiteToolError("POLICY_BLOCKED", "draft_required", "Review the parent status before annotating.")
+        command = material.McpScreenMockupCommand(board_id, parent.entity.id, parent.native_kind,
+                                                  screen_id=screen.identity, text=arguments["text"])
+        handler = material.McpAnnotateMockupUseCase()
+    else:
+        spec = await _target(board_id, "spec", arguments["spec_id"], actor, uow, board=board)
+        task = await _target(board_id, "task", arguments["card_id"], actor, uow, board=board)
+        if task.entity.spec_id != spec.entity.id:
+            raise EntityNotFoundError("task", arguments["card_id"])
+        section = "qa" if kind == "copy_answers" else "mockups"
+        await require_all(actor, PermissionRequirement(f"spec.{section}.read"),
+                          card_requirement(f"card.copy_from_spec.{section}", state=entity_state(task.entity)),
+                          uow=uow, board_id=board_id)
+        if prior := await uow.lite_progress.recall(**key):
+            return prior
+        if spec.revision != arguments["expected_spec_revision"] or task.revision != arguments["expected_card_revision"]:
+            raise LiteMutationConflict("copy_source_or_task_changed")
+        if kind == "copy_answers":
+            command = material.McpCopyQaToCardCommand(board_id, spec.entity.id, task.entity.id)
+            handler = material.McpCopyQaToCardUseCase()
+        else:
+            command = material.McpCopyMockupsToCardCommand(board_id, spec.entity.id, task.entity.id, arguments["screen_ids"])
+            handler = material.McpCopyMockupsToCardUseCase()
+    result = await handler.execute(command, actor=actor, uow=uow, commit_changes=False)
+    payload = result.to_payload() if kind == "copy_mockups" else result.payload
+    response = {"operation": kind, "result": payload, "instruction": "Read the destination again to verify its current revision."}
+    uow.lite_progress.remember(**key, response=response)
+    return response

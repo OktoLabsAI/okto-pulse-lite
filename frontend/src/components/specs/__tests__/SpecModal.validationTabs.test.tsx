@@ -30,7 +30,7 @@ vi.mock('@/hooks/useWorkspaceRevisions', () => ({
 
 const apiMock = vi.hoisted(() => ({
   getSpec: vi.fn(),
-  getSpecCoverage: vi.fn(),
+  activateBoardRuntime: vi.fn(), getSpecCoverage: vi.fn(),
   getScopeProgress: vi.fn(),
   getPersistedReadinessProjection: vi.fn(),
   getDeliverySummary: vi.fn(),

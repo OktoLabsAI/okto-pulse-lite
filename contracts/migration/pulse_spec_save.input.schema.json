@@ -1031,6 +1031,64 @@
         "expected_revision",
         "code_evidence_link"
       ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "code_evidence_disposition": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence_id": {
+              "minLength": 1,
+              "title": "Evidence Id",
+              "type": "string"
+            },
+            "disposition": {
+              "$ref": "#/$defs/CodeEvidenceDispositionKind"
+            },
+            "justification": {
+              "minLength": 1,
+              "title": "Justification",
+              "type": "string"
+            }
+          },
+          "required": [
+            "evidence_id",
+            "disposition",
+            "justification"
+          ],
+          "title": "CodeEvidenceDispositionInput",
+          "type": "object"
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "spec_id",
+        "expected_revision",
+        "code_evidence_disposition"
+      ],
+      "additionalProperties": false
     }
   ],
   "$defs": {
@@ -3619,6 +3677,15 @@
         "sha256"
       ],
       "title": "VersionedVerificationObject"
+    },
+    "CodeEvidenceDispositionKind": {
+      "enum": [
+        "not_relevant",
+        "superseded",
+        "deferred"
+      ],
+      "title": "CodeEvidenceDispositionKind",
+      "type": "string"
     }
   }
 }

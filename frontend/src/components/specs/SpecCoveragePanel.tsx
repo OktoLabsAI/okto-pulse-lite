@@ -1,3 +1,4 @@
+import { useBoardRuntimeActivation } from '@/hooks/useBoardRuntimeActivation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useDashboardApi } from '@/services/api';
@@ -161,6 +162,9 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
   const [detail, setDetail] = useState<CoverageDetail | null>(focusExceptionId && canReadImplementation ? 'implementation' : null);
   const heading = useRef<HTMLHeadingElement>(null);
   const focusOnNavigation = useRef(false);
+  const activate = useBoardRuntimeActivation(
+    api.activateBoardRuntime, id => id === boardId, () => { /* Report inline without hiding Coverage. */ },
+  );
   const mode = useRef<CoverageGraphMode>('summary');
   const [coverage, setCoverage] = useState<{ api: typeof api; state: Snapshot<SpecCoverageResponse>; mode: CoverageGraphMode }>();
   const request = useRef<AbortController>();
@@ -175,6 +179,17 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
     setCoverage(old => ({ api, mode: graphMode, state: { value: old?.api === api ? old.state.value : undefined,
       loading: true, previous: Boolean(old?.api === api && old.state.value) } }));
     try {
+      if (graphMode === 'detail' && !previous) {
+        const ready = await activate(boardId);
+        if (controller.signal.aborted || sequence.current !== id) return;
+        if (!ready) {
+          setCoverage(old => ({ api, mode: graphMode, state: {
+            value: old?.api === api ? old.state.value : undefined,
+            loading: false, error: 'Graph details could not be prepared. Retry to reconnect.',
+          } }));
+          return;
+        }
+      }
       const page = await api.getSpecCoverage(boardId, specId,
         { graph_mode: graphMode, include_graph: graphMode === 'detail', include_delivery: false,
           limit: 200, cursor: previous?.next_cursor }, controller.signal);
@@ -199,7 +214,7 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
                   : 'Coverage could not be loaded. Use Refresh in the Spec modal to try again.' } };
       });
     }
-  }, [api, boardId, specId, edition, canReadSummary, started]);
+  }, [api, boardId, specId, edition, canReadSummary, started, activate]);
   useEffect(() => { void load(mode.current); return () => request.current?.abort(); }, [load, readRevision]);
   const readProjection = useCallback(async (signal: AbortSignal) => {
     const value = await api.getPersistedReadinessProjection(boardId, specId, { unitLimit: 250 }, signal);
@@ -411,13 +426,16 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
         <summary className="cursor-pointer">Technical diagnostics</summary>
         {projection?.projection.generation_id && <p className="mt-3 break-all">Delivery generation: {projection.projection.generation_id}</p>}
         {coverage?.mode === 'detail' && state.loading && <PulseLoader label="Loading graph details…" size="sm" />}
-        {coverage?.mode === 'detail' && state.error && <p role="alert" className="mt-3">{state.error}</p>}
+        {coverage?.mode === 'detail' && state.error && <div role="alert" className="mt-3">
+          <p>{state.error}</p>
+          <button className={button} onClick={() => void load('detail')}>Retry graph details</button>
+        </div>}
         {data?.structure.graph.state === 'unavailable' && coverage?.mode === 'detail' && !state.loading && !state.error &&
           <div className="mt-3 space-y-2">
             <p role="status">The graph details could not be loaded.</p>
             <button className={button} onClick={() => void load('detail')}>Retry graph details</button>
           </div>}
-        {data && data.structure.graph.state !== 'unavailable' && coverage?.mode === 'detail' && <section aria-label="Structural graph observations" className="mt-3 space-y-2">
+        {data && !state.error && data.structure.graph.state !== 'unavailable' && coverage?.mode === 'detail' && <section aria-label="Structural graph observations" className="mt-3 space-y-2">
           <p>Graph access: {data.structure.graph.state}. Observation: {data.projection_freshness.checked_at}.</p>
           <p>Missing graph observations are not proof of missing work.</p>
           <p>Source nodes: {data.structure.graph.expected_nodes ?? 'Unknown'}. Observed nodes: {data.structure.graph.observed_nodes ?? 'Unknown'}.</p>

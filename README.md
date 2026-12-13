@@ -485,19 +485,11 @@ WAL contract.
 
 ## Release Notes
 
-**In development: 0.4.6.** Supersedes the `v0.4.5` tag, which was tagged and
-merged but never published: the release workflow's trivy gate failed with 14
-HIGH findings, all in the debian 13.7 `python:3.12-slim` base image (apt RCE,
-OpenSSL QUIC/DTLS, zlib, PCRE2, zstd). The 0.4.6 image pins the fresh debian
-13.8 base manifest digest and upgrades the base stage's apt packages at build
-time, clearing the gate with zero HIGH/CRITICAL. All 0.4.5 content ships
-unchanged: the graph runtime's file-descriptor bounds (every pooled Grafx lane
-handle carries an explicit per-handle descriptor cap,
-`KG_GRAFX_MAX_OPEN_FILES`, default 96, plus an explicit Docker `nofile`
-ulimit), the `pulse_transition` MCP contract pin to the public projection of
-the accepted schema, and a clean F16 SaaS closure audit. Startup continues to
-require the exact storage format; it never silently converts an existing
-database.
+**0.4.7** reduces repeated graph reads and coverage refreshes. Agents
+receive the board's guidelines and pinned Design System through `pulse_next`.
+The 20 MCP tools now support code evidence capture, guideline previews,
+runner requests and additional resource and collaboration actions.
+See the [changelog](CHANGELOG.md) for release details.
 
 A supported predecessor database can be converted one schema at a time
 into **new verified copies**. [Supported sequence](docs/INSTALL_LITE.md).

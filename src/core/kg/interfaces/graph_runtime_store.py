@@ -193,6 +193,25 @@ class GraphPurgeResult:
     error_code: str | None = None
 
 
+@dataclass(frozen=True)
+class RelevanceSchedule:
+    generation: str
+    checked_at: datetime
+    next_due: datetime
+    audit_type: str
+    audit_after: str | None = None
+    pending: tuple[tuple[str, str], ...] = ()
+
+
+@runtime_checkable
+class RelevanceScheduleStore(Protocol):
+    """Optional non-opening metadata under the board writer lease."""
+
+    def relevance_schedule(self, board_id: str) -> tuple[str, RelevanceSchedule | None]: ...
+
+    def save_relevance_schedule(self, board_id: str, schedule: RelevanceSchedule) -> None: ...
+
+
 @runtime_checkable
 class GraphRuntimeStore(Protocol):
     def graph_state(
@@ -232,4 +251,6 @@ __all__ = [
     "GraphRuntimeState",
     "GraphRuntimeStore",
     "GraphStorageFootprint",
+    "RelevanceSchedule",
+    "RelevanceScheduleStore",
 ]

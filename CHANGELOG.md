@@ -7,6 +7,22 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ---
 
+## [0.4.7] - 2026-12-13
+
+### Changed
+
+- Pulse Lite now includes bound guidelines and the pinned Design System in
+  MCP progress guidance. Agents can reuse an unchanged material revision.
+- The existing MCP tools now cover code investigation and evidence, guideline
+  impact previews, runner requests, Topics, resource checks and collaboration.
+
+### Fixed
+
+- Keep dependent Specs blocked until their prerequisites are complete and
+  direct agents to the relevant dependency information.
+- Reduce redundant Grafx reads during relevance maintenance and avoid
+  unnecessary coverage refreshes in the dashboard.
+
 ## [0.4.6] - 2026-12-05
 
 Supersedes the `v0.4.5` tag, which was tagged and merged but never published:

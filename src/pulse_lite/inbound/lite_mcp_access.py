@@ -13,8 +13,10 @@ _WORKFLOW_ENTITIES = ("story.", "ideation.", "refinement.", "spec.", "test_scena
 _GLOBAL_OPERATIONS = ("agent.board_access.read", "board.admin.create", "kg.query.global")
 _BOARD_OPERATIONS = (
     "board.read",
+    "board.activity_read",
     "board.admin.edit",
     "topic.entity.read",
+    "topic.entity.create",
     "design_system.entity.read",
     "design_system.board_link.read",
     "design_system.board_link.create",
@@ -35,6 +37,13 @@ _BOARD_OPERATIONS = (
     "kg.session.propose",
     *CODE_TRACEABILITY_KG_READ_PERMISSIONS,
     "code_traceability.spec_link.create",
+    "code_traceability.investigation.start",
+    "code_traceability.investigation.receipt_submit",
+    "code_traceability.evidence.submit",
+    "code_traceability.spec_link.set_disposition",
+    "code_traceability.target.suggest",
+    "code_traceability.target.resolution_submit",
+    "code_traceability.target.execution_submit",
     *(flag for flag in ALL_FLAGS if flag.startswith(_WORKFLOW_ENTITIES) and not flag.endswith(".entity.delete")),
 )
 

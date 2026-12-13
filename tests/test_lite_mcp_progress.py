@@ -52,10 +52,23 @@ def test_blocked_automated_scenario_does_not_hide_recoverable_static_proof():
     ]
     missing_runner = card_next_step("board", guide, pending[:1])
     assert missing_runner["state"] == "blocked"
-    assert "pulse-lite test-runner --project" in missing_runner["instruction"]
+    assert "pulse_report_progress" in missing_runner["instruction"]
+    assert "work.verification_setup" in missing_runner["instruction"]
+    assert "test-runner --project" not in missing_runner["instruction"]
     assert "verification.manifest_ref" in missing_runner["instruction"]
+    work["reporting"]["arguments"].update(board_id="board", card_id="task", expected_revision=4)
+    request = card_next_step("board", guide, pending[:1])
+    assert request["tool"] == "pulse_project_save" and request["state"] == "blocked"
+    runner_request = request["arguments"]
+    runner_request["request_id"] = "runner-request"
+    runner_request["runner_request"]["source_ref"] = "external:product"
+    runner_schema = Draft202012Validator(_schema("pulse_project_save", "input"))
+    runner_schema.validate(runner_request)
+    runner_request["runner_request"]["command"] = "run"
+    assert not runner_schema.is_valid(runner_request)
     assert work["verification_setup"]["scenarios_to_check"] == ["automated"]
-    assert "--board-id board" in work["verification_setup"]["instruction"]
+    assert "Board ID board." in work["verification_setup"]["instruction"]
+    assert "pulse_report_progress" in work["verification_setup"]["instruction"]
 
     observed = card_next_step("board", guide, pending)
     assert observed["tool"] == "pulse_report_progress"

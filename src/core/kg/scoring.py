@@ -46,10 +46,9 @@ on-read decay cost:
        CardSeverityChangedHandler) — fired by services.update_card after
        a real transition. Audit Decision nodes are emitted in the KG when
        ``|delta_boost| > 0.05`` (dec_cb956457).
-    3. Daily decay tick via ``kg.tick.daily`` at 03:00 UTC
-       (KGDailyTickHandler) — the SchedulerControl runtime emits the event;
-       handler iterates active boards and recomputes nodes whose
-       ``last_recomputed_at`` is older than KG_DECAY_TICK_STALENESS_DAYS.
+    3. The daily tick evaluates due temporal signals, unscored nodes
+       and a bounded sample of otherwise stable nodes. The board schedule
+       tracks evaluations separately from score writes.
 
 The decay-on-read path (``_apply_decay_reorder``) remains the canonical
 ranking truth — events and tick keep the raw score "reasonably fresh" so
@@ -74,6 +73,7 @@ from __future__ import annotations
 import logging
 import math
 from collections import defaultdict
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from typing import Any
 
@@ -223,7 +223,6 @@ def apply_decay_reorder(
     return _apply_decay_reorder(rows, top_k, now=now)
 
 
-BATCH_UPDATE_THRESHOLD = 50  # endpoints above this use the UNWIND path
 
 # v0.3.1 (spec 0eb51d3e): priority_boost mapping table. The boost is applied
 # additively ONCE at node insert time and then persisted as an immutable
@@ -500,7 +499,10 @@ def _fetch_node_inputs(
 
     if not res.rows:
         return None
-    row = res.rows[0]
+    return _decode_inputs(res.rows[0], board_id, node_type, node_id)
+
+
+def _decode_inputs(row, board_id: str | None, node_type: str, node_id: str) -> dict[str, Any]:
     source_conf = float(row[0]) if row[0] is not None else 0.5
     out_deg = int(row[1] or 0)
     in_deg = int(row[2] or 0)
@@ -556,6 +558,7 @@ def _fetch_node_inputs(
         "contradict_penalty": penalty,
         "raw_contradict_penalty": raw_penalty,
         "score_before": score_before,
+        "score_missing": row[5] is None,
         "priority_boost": priority_boost,
         "attestation_count": attestation_count,
         "revocation_reason": revocation_reason,
@@ -660,7 +663,7 @@ def _recompute_relevance(
         or abs(base_score - inputs["pre_cancellation_relevance_score"]) > 1e-6
     )
 
-    if abs(new_score - inputs["score_before"]) > 1e-6 or cancelled_base_changed:
+    if inputs["score_missing"] or abs(new_score - inputs["score_before"]) > 1e-6 or cancelled_base_changed:
         _persist_score(
             conn,
             node_type,
@@ -702,6 +705,116 @@ def _recompute_relevance(
 # ---------------------------------------------------------------------------
 
 
+@dataclass(frozen=True)
+class RelevanceBatch:
+    evaluated: int
+    written: int
+
+
+def queue_relevance_repair(board_id: str, endpoints: list[tuple[str, str]]) -> None:
+    """Record failed event scoring under the same board guard as the mutation.
+
+    A missing schedule already requests a full assessment. Bound the repair
+    list and invalidate the cursor if the affected set is unknown or large.
+    """
+    from core.kg.interfaces.graph_runtime_store import RelevanceScheduleStore
+    from core.kg.interfaces.registry import get_kg_registry
+
+    store = get_kg_registry().graph_runtime_store
+    if not isinstance(store, RelevanceScheduleStore):
+        return
+    _, saved = store.relevance_schedule(board_id)
+    if saved is None:
+        return
+    pending = tuple(dict.fromkeys((*saved.pending, *endpoints)))
+    if not endpoints or len(pending) > 64:
+        # Expired interval is never trusted on read.
+        saved = replace(saved, next_due=saved.checked_at, pending=())
+    else:
+        saved = replace(saved, pending=pending)
+    store.save_relevance_schedule(board_id, saved)
+
+
+def _read_score_inputs(conn, kind, ids, board_id):
+    """Keep the ID in the grouping key even when scores and degrees are identical."""
+    from core.kg.schema_contract import NODE_TYPES
+
+    if kind not in NODE_TYPES:
+        raise ValueError("unknown_relevance_node_type")
+    rows = conn.execute(
+        f"MATCH (n:{kind}) WHERE n.id IN $ids "
+        "OPTIONAL MATCH (n)-[r_out]->() WITH n, COUNT(r_out) AS out_deg "
+        "OPTIONAL MATCH (n)<-[r_in]-() WITH n, out_deg, COUNT(r_in) AS in_deg "
+        "OPTIONAL MATCH (n)<-[c:contradicts]-() "
+        "RETURN n.id, n.source_confidence, out_deg, in_deg, "
+        "n.query_hits, n.last_queried_at, n.relevance_score, "
+        "CASE WHEN COUNT(c) = 0 THEN 0.0 "
+        "ELSE SUM(COALESCE(c.confidence, $default_conf)) END, "
+        "n.priority_boost, n.attestation_count, n.revocation_reason, "
+        "n.pre_cancellation_relevance_score, n.last_recomputed_at",
+        {"ids": ids, "default_conf": DEFAULT_CONTRADICT_CONFIDENCE},
+    ).rows
+    for row in rows:
+        identity = str(row[0])
+        yield identity, _decode_inputs(row[1:], board_id, kind, identity), row[-1]
+
+
+def score_relevance_batch(
+    conn, board_id: str, endpoints: list[tuple[str, str]], *, now: datetime,
+    trigger: str, require_all: bool = False,
+) -> RelevanceBatch:
+    """Commit only changed scores or uninitialized markers, independent of batch size.
+
+    Exceptions must reach the transaction owner. A failed write cannot be
+    acknowledged as an unchanged graph or advance the maintenance cursor.
+    """
+    grouped: dict[str, list[str]] = defaultdict(list)
+    for kind, identity in dict.fromkeys(endpoints):
+        grouped[kind].append(identity)
+    evaluated = written = 0
+    for kind, identities in grouped.items():
+        for offset in range(0, len(identities), 200):
+            ids = identities[offset:offset + 200]
+            pending: dict[bool, list[dict[str, Any]]] = defaultdict(list)
+            remaining = set(ids)
+            for identity, inputs, last in _read_score_inputs(conn, kind, ids, board_id):
+                remaining.remove(identity)
+                hits = _decay_hits(inputs["query_hits"], inputs["last_queried_at"], now=now)
+                base = _compute_relevance(
+                    inputs["source_confidence"], inputs["degree"], hits,
+                    inputs["contradict_penalty"], priority_boost=inputs["priority_boost"],
+                    attestation_count=inputs["attestation_count"],
+                )
+                reason = inputs["revocation_reason"]
+                score = _effective_score_for_revocation(base, reason)
+                cancelled = reason == CANCELLATION_REVOCATION_REASON
+                old_base = inputs["pre_cancellation_relevance_score"]
+                changed = (
+                    last is None or inputs["score_missing"]
+                    or abs(score - inputs["score_before"]) > 1e-6
+                    or (cancelled and (old_base is None or abs(base - old_base) > 1e-6))
+                )
+                if changed:
+                    pending[cancelled].append(
+                        {"id": identity, "score": score, "base_score": base, "now": now.isoformat()}
+                    )
+                evaluated += 1
+                _observe_histogram(board_id, kind, score)
+            if require_all and remaining:
+                raise RuntimeError("incomplete_relevance_batch")
+            for cancelled, rows in pending.items():
+                extra = "n.pre_cancellation_relevance_score = r.base_score, " if cancelled else ""
+                conn.execute(
+                    f"UNWIND $rows AS r MATCH (n:{kind} {{id: r.id}}) "
+                    f"SET n.relevance_score = r.score, {extra}n.last_recomputed_at = r.now",
+                    {"rows": rows},
+                )
+                written += len(rows)
+    logger.info("kg.recompute.batch board=%s trigger=%s evaluated=%d written=%d",
+                board_id, trigger, evaluated, written)
+    return RelevanceBatch(evaluated, written)
+
+
 def _recompute_relevance_batch(
     conn,
     board_id: str,
@@ -710,113 +823,6 @@ def _recompute_relevance_batch(
     trigger: str = "degree_delta",
     now: datetime | None = None,
 ) -> int:
-    """Recompute scores for a list of ``(node_type, node_id)`` in a batch.
-
-    Returns the number of nodes successfully recomputed. When
-    ``len(endpoints) > BATCH_UPDATE_THRESHOLD``, uses the UNWIND variant:
-    inputs are fetched individually (graph backend 0.6 has no cross-table batch
-    fetch), scores computed in Python, and persisted with a single
-    ``UNWIND $rows AS r MATCH (n:Type {id: r.id}) SET n.relevance_score = r.s``
-    per node type. Groups by node type to keep the MATCH table-bound.
-
-    Below the threshold, falls back to the per-row path since the saving
-    is negligible vs. the UNWIND machinery overhead.
-    """
-    started = datetime.now(timezone.utc)
-    if len(endpoints) <= BATCH_UPDATE_THRESHOLD:
-        recomputed = 0
-        for node_type, node_id in endpoints:
-            result = _recompute_relevance(
-                conn,
-                board_id,
-                node_type,
-                node_id,
-                trigger=trigger,
-                now=now,
-            )
-            if result is not None:
-                recomputed += 1
-        return recomputed
-
-    # Batch path: compute every new score in memory, then do one UPDATE
-    # per node_type carrying all the (id, score, now) rows via UNWIND.
-    # All rows in a single batch share the same now_iso so kg_health can
-    # report a coherent "last decay tick" timestamp (BR8 / spec 28583299).
-    now_iso = (now or datetime.now(timezone.utc)).isoformat()
-    score_rows_by_type: dict[tuple[str, bool], list[dict[str, Any]]] = {}
-    observed_scores: list[tuple[str, float]] = []  # (node_type, score) for histogram
-
-    for node_type, node_id in endpoints:
-        inputs = _fetch_node_inputs(conn, node_type, node_id, board_id=board_id)
-        if inputs is None:
-            continue
-        decayed = _decay_hits(
-            inputs["query_hits"],
-            inputs["last_queried_at"],
-            now=now,
-        )
-        base_score = _compute_relevance(
-            inputs["source_confidence"],
-            inputs["degree"],
-            decayed,
-            inputs["contradict_penalty"],
-            priority_boost=inputs["priority_boost"],
-            attestation_count=inputs["attestation_count"],
-        )
-        cancelled = inputs["revocation_reason"] == CANCELLATION_REVOCATION_REASON
-        new_score = _effective_score_for_revocation(
-            base_score,
-            inputs["revocation_reason"],
-        )
-        score_rows_by_type.setdefault((node_type, cancelled), []).append(
-            {
-                "id": node_id,
-                "score": new_score,
-                "base_score": base_score,
-                "now": now_iso,
-            }
-        )
-        observed_scores.append((node_type, new_score))
-
-    recomputed = 0
-    for (node_type, cancelled), rows in score_rows_by_type.items():
-        try:
-            set_clause = (
-                "SET n.relevance_score = r.score, "
-                "n.pre_cancellation_relevance_score = r.base_score, "
-                "n.last_recomputed_at = r.now"
-                if cancelled
-                else ("SET n.relevance_score = r.score, n.last_recomputed_at = r.now")
-            )
-            conn.execute(
-                f"UNWIND $rows AS r MATCH (n:{node_type} {{id: r.id}}) {set_clause}",
-                {"rows": rows},
-            )
-            recomputed += len(rows)
-        except Exception as exc:
-            logger.error(
-                "kg.scoring.batch_persist_failed node_type=%s count=%d err=%s",
-                node_type,
-                len(rows),
-                exc,
-            )
-
-    for node_type, score in observed_scores:
-        _observe_histogram(board_id, node_type, score)
-
-    duration_ms = (datetime.now(timezone.utc) - started).total_seconds() * 1000
-    logger.info(
-        "kg.recompute.batch board=%s endpoints=%d recomputed=%d duration_ms=%.1f",
-        board_id,
-        len(endpoints),
-        recomputed,
-        duration_ms,
-        extra={
-            "event": "kg.recompute.batch",
-            "board_id": board_id,
-            "endpoints": len(endpoints),
-            "recomputed": recomputed,
-            "duration_ms": round(duration_ms, 1),
-        },
-    )
-    return recomputed
+    return score_relevance_batch(
+        conn, board_id, endpoints, trigger=trigger, now=now or datetime.now(timezone.utc)
+    ).evaluated

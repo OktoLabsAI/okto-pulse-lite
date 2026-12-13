@@ -4,9 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pulse_lite.inbound.code_evidence_remediation import (
-    SPEC_EVIDENCE_DISPOSITION_REQUIRED, SPEC_EVIDENCE_GUIDANCE,
-)
+from pulse_lite.inbound.code_evidence_remediation import SPEC_EVIDENCE_DISPOSITION_REQUIRED
 
 if TYPE_CHECKING:
     from core.application.errors import CardOperationError
@@ -21,7 +19,11 @@ _SPEC_VALIDATION_REMEDIATION = (
     "For a submission use validation_report.submission.arguments and add the requested evidence and a new request_id."
 )
 _SPEC_GATE_REMEDIATION = {
-    SPEC_EVIDENCE_DISPOSITION_REQUIRED: SPEC_EVIDENCE_GUIDANCE,
+    SPEC_EVIDENCE_DISPOSITION_REQUIRED: (
+        "Use pulse_read with target_type=spec and profile=code_evidence_matrix. "
+        "Link applicable evidence using pulse_spec_save.code_evidence_link. For an inapplicable item, "
+        "use pulse_spec_save.code_evidence_disposition with evidence_id, disposition and justification when authorized. Recheck the Spec with pulse_next."
+    ),
     "spec_evaluation_required": _SPEC_VALIDATION_REMEDIATION,
     "spec_validation_gate_required": _SPEC_VALIDATION_REMEDIATION,
     "spec_validation_required": _SPEC_VALIDATION_REMEDIATION,
@@ -31,6 +33,7 @@ _SPEC_GATE_REMEDIATION = {
 AMBIGUITY_ASSESSMENT_GUIDANCE = (
     "Review the current artifact and Q&A, then call pulse_transition with action=record_ambiguity, "
     "ambiguity_assessment and the current pulse_next transition_revision. Include scope with Domains and Dependencies for an Ideation. "
+    "Omit scope for Refinement. For a positive score include an anchored finding. "
     "Resolve open questions and reassess if the score exceeds the Board threshold."
 )
 _AMBIGUITY_ASSESSMENT_REASONS = {"ambiguity_assessment_missing", "ambiguity_assessment_stale"}

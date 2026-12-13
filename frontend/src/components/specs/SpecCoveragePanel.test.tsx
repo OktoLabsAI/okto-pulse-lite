@@ -6,7 +6,7 @@ import { persistedProjection } from '@/components/code-traceability/__tests__/re
 import { deliverySummary } from '@/components/code-traceability/__tests__/deliverySummaryFixture';
 import { coverageHelp } from './coverageHelp';
 import { HELP_SECTION_IDS, CONTEXTUAL_HELP_EVENT } from '@/components/help/contextualHelp';
-const api = vi.hoisted(() => ({ getSpecCoverage: vi.fn(), getScopeProgress: vi.fn(),
+const api = vi.hoisted(() => ({ activateBoardRuntime: vi.fn(), getSpecCoverage: vi.fn(), getScopeProgress: vi.fn(),
   getPersistedReadinessProjection: vi.fn(), getDeliverySummary: vi.fn() }));
 vi.mock('@/services/api', () => ({ useDashboardApi: () => api }));
 vi.mock('@/components/code-traceability/DeliveryEvidencePanel', () => ({
@@ -310,4 +310,33 @@ it.each([false, true])('loads a manual requirement page and rejects generation c
   }
   expect(api.getPersistedReadinessProjection.mock.calls[1][2]).toEqual({ unitLimit: 250, cursor: 'cursor-1' });
   expect(api.getSpecCoverage).toHaveBeenCalledOnce();
+});
+
+it('prepares the graph only for diagnostics and waits for readiness', async () => {
+  let ready!: () => void;
+  api.activateBoardRuntime.mockImplementationOnce(() => new Promise<void>(resolve => { ready = resolve; }));
+  render(<SpecCoveragePanel {...props} />);
+  await screen.findByRole('progressbar', planning);
+  openPlanning();
+  expect(api.activateBoardRuntime).not.toHaveBeenCalled();
+  openDiagnostics();
+  await waitFor(() => expect(api.activateBoardRuntime).toHaveBeenCalledExactlyOnceWith('b'));
+  expect(api.getSpecCoverage).toHaveBeenCalledOnce();
+  await act(async () => ready());
+  await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
+});
+
+it('retries failed activation without discarding planning data', async () => {
+  api.activateBoardRuntime.mockRejectedValueOnce(new Error('offline'));
+  render(<SpecCoveragePanel {...props} />);
+  await screen.findByRole('progressbar', planning);
+  openPlanning();
+  openDiagnostics();
+  expect(await screen.findByText(/could not be prepared/)).toBeVisible();
+  expect(api.getSpecCoverage).toHaveBeenCalledOnce();
+  fireEvent.click(screen.getByRole('button', { name: 'Retry graph details' }));
+  await waitFor(() => expect(api.getSpecCoverage).toHaveBeenCalledTimes(2));
+  expect(api.activateBoardRuntime).toHaveBeenCalledTimes(2);
+  back();
+  expect(await screen.findByRole('progressbar', planning)).toHaveAttribute('aria-valuenow', '1');
 });

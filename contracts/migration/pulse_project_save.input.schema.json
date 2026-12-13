@@ -232,6 +232,127 @@
         "expected_revision",
         "patch"
       ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "guideline_preview": {
+          "type": "object",
+          "properties": {
+            "guideline_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 36
+            },
+            "revision_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 36
+            },
+            "priority": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "enforcement": {
+              "type": "string",
+              "enum": [
+                "advisory",
+                "blocking"
+              ]
+            },
+            "minimum_confidence": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "guideline_id",
+            "revision_id",
+            "priority",
+            "enforcement",
+            "minimum_confidence"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "board_id",
+        "expected_revision",
+        "guideline_preview"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "runner_request": {
+          "type": "object",
+          "properties": {
+            "card_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "expected_card_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scenario_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "source_ref": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*(?::[a-zA-Z0-9][a-zA-Z0-9._-]*)*$",
+              "maxLength": 255,
+              "description": "Opaque repository identifier such as external:product. No path or command."
+            }
+          },
+          "required": [
+            "card_id",
+            "expected_card_revision",
+            "scenario_id",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "runner_request"
+      ],
+      "additionalProperties": false
     }
   ],
   "$defs": {

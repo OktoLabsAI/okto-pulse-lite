@@ -33,7 +33,9 @@
             "detail",
             "traceability",
             "choice_responses",
-            "code_evidence_matrix"
+            "code_evidence_matrix",
+            "code_evidence",
+            "investigation_receipt"
           ]
         },
         "view": {
@@ -587,11 +589,90 @@
             ],
             "properties": {
               "profile": {
+                "const": "code_evidence"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "revision": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "result": {
+                "type": "object",
+                "required": [
+                  "id"
+                ]
+              },
+              "provenance": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "type": {
+                      "const": "code_evidence"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "const": "investigation_receipt"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "revision": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "result": {
+                "type": "object",
+                "required": [
+                  "receipt",
+                  "currentness"
+                ]
+              },
+              "provenance": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "type": {
+                      "const": "investigation_receipt"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
                 "type": "string",
                 "enum": [
                   "traceability",
                   "choice_responses",
-                  "code_evidence_matrix"
+                  "code_evidence_matrix",
+                  "code_evidence",
+                  "investigation_receipt"
                 ]
               }
             }

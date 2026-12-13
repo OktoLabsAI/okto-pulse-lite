@@ -384,6 +384,9 @@ export interface ActivityLogEntry {
   details?: Record<string, unknown> | null;
 }
 
+// Only share live requests belonging to the same authenticated client.
+const boardActivations = new WeakMap<ReturnType<typeof useApiClient>, Map<string, Promise<void>>>();
+
 function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
   // Selectors need all candidates; the transport always uses the same page envelope.
   async function collectListPages<T>(path: string, params: URLSearchParams): Promise<T[]> {
@@ -869,12 +872,19 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
     },
 
     async activateBoardRuntime(boardId: string): Promise<void> {
-      const result = await apiClient.fetchJson<{ board_id: string; state: string }>(
+      const pending = boardActivations.get(apiClient) ?? new Map<string, Promise<void>>();
+      boardActivations.set(apiClient, pending);
+      const running = pending.get(boardId);
+      if (running) return running;
+      const request = apiClient.fetchJson<{ board_id: string; state: string }>(
         `/boards/${encodeURIComponent(boardId)}/runtime/activate`, { method: 'POST' },
-      );
-      if (result?.board_id !== boardId || result.state !== 'ready') {
-        throw new Error('Board graph activation could not be confirmed.');
-      }
+      ).then(result => {
+        if (result?.board_id !== boardId || result.state !== 'ready') {
+          throw new Error('Board graph activation could not be confirmed.');
+        }
+      }).finally(() => pending.delete(boardId));
+      pending.set(boardId, request);
+      return request;
     },
 
     async updateBoard(boardId: string, data: UpdateBoardRequest): Promise<Board> {

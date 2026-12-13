@@ -181,10 +181,14 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
     async def open_uow(*, actor):
         assert actor.actor_id == identity.agent_id
         yield SimpleNamespace(
-            services=SimpleNamespace(agent_authentication=SimpleNamespace(
-                agent_has_board_access=has_access,
-                list_accessible_board_ids_for_agent=AsyncMock(return_value=[]),
-            )),
+            services=SimpleNamespace(
+                guidelines=SimpleNamespace(get_board_guidelines=AsyncMock(return_value=[])),
+                design_systems=SimpleNamespace(get_board_effective_design_system=AsyncMock(return_value=None)),
+                agent_authentication=SimpleNamespace(
+                    agent_has_board_access=has_access,
+                    list_accessible_board_ids_for_agent=AsyncMock(return_value=[]),
+                ),
+            ),
             boards=SimpleNamespace(get=lookup_board),
             lite_progress=SimpleNamespace(board_spec_progress=empty_board_progress),
             board_overview=SimpleNamespace(list_granted_boards=read_directory),
@@ -387,3 +391,23 @@ async def test_lite_resource_list_uses_the_workspace_resolver_and_revision():
         resolve_lineage.assert_awaited_once_with(
             board.id, "spec", spec.id, include_coverage=False, projection_profile="summary",
         )
+
+
+@pytest.mark.asyncio
+async def test_next_with_restricted_material_withholds_content_and_start():
+    from pulse_lite.inbound.lite_mcp_context import with_board_material
+
+    actor = ActorContext("agent", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                         permissions=["board.read"])
+    services = SimpleNamespace(
+        guidelines=SimpleNamespace(get_board_guidelines=AsyncMock(return_value=[
+            {"guideline": {"id": "protected", "content": "restricted information"}},
+        ])),
+        design_systems=SimpleNamespace(get_board_effective_design_system=AsyncMock(return_value=None)),
+    )
+    original = {"next_step": {"tool": "pulse_transition", "instruction": "Start the Task.", "state": "actionable"}}
+    response = await with_board_material(original, actor=actor, uow=SimpleNamespace(services=services), board_id="work")
+    assert response["next_step"]["state"] == "blocked"
+    assert "tool" not in response["next_step"]
+    assert "restricted information" not in json.dumps(response)
+    assert original["next_step"]["state"] == "actionable"

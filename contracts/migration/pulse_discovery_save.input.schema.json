@@ -15,8 +15,10 @@
       "enum": [
         "story",
         "ideation",
-        "refinement"
-      ]
+        "refinement",
+        "topic"
+      ],
+      "description": "List Topics first. To create a missing Topic use kind=topic and patch.name. Use the returned entity.id as the Story topic_id."
     },
     "request_id": {
       "type": "string",
@@ -404,7 +406,7 @@
                     }
                   ],
                   "title": "Scope Assessment",
-                  "description": "Nova avaliacao de escopo em formato livre (opcional)."
+                  "description": "Optional scoping notes. The formal evaluation is pulse_transition action=record_ambiguity while evaluating. Use pulse_next.next_step."
                 },
                 "complexity": {
                   "anyOf": [
@@ -525,7 +527,7 @@
                     }
                   ],
                   "title": "Scope Assessment",
-                  "description": "Avaliacao do escopo em formato livre (impacto, esforco, etc)."
+                  "description": "Optional scoping notes. The formal evaluation is pulse_transition action=record_ambiguity while evaluating. Use pulse_next.next_step."
                 },
                 "complexity": {
                   "anyOf": [
@@ -936,6 +938,46 @@
                 "delivery_context"
               ]
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "topic"
+          }
+        }
+      },
+      "then": {
+        "propertyNames": {
+          "enum": [
+            "board_id",
+            "kind",
+            "request_id",
+            "patch"
+          ]
+        },
+        "properties": {
+          "patch": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255,
+                "pattern": "\\S"
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
           }
         }
       }

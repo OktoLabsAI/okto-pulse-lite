@@ -87,39 +87,18 @@ external test, and replace the example revision and status with your values.
 The outer `expected_revision` and `expected_spec_revision` still come from
 the same `pulse_next` response.
 
-Set up one project runner for the repository and board. If you have shell
-access on the Pulse host, run this yourself from the repository root with the
-installed Pulse Lite CLI. Use your runner and repository names and the current
-board ID. Use the same `DATA_DIR` as the service or pass its `--home`.
+Use the authorized runner that matches the repository. For a project runner,
+read `test_selector` from `pulse_next`, implement that test and commit it
+with the work. Verify that it asserts the planned outcome. Pulse runs the
+replay through `pulse_report_progress` and records its proof.
 
-```text
-pulse-lite test-runner my-project --project --workspace . --source-ref external:my-project --board-id BOARD_ID
-```
-
-This authorizes execution of the repository's tracked tests as the Pulse OS
-user. Once enrolled, the same runner serves all Specs on that board for this
-repository. If you only have remote MCP access, ask for that host enrollment once.
-For each scenario, `pulse_next` returns its `test_selector` alongside the
-runner. Create that unittest file and method, write assertions for the
-scenario, and commit the test with the work it exercises. The method can
-execute a Node or Playwright test and assert its actual result. Existing
-individually configured test runners can also be used.
-
-Runner setup guides planning. You can start eligible work, write the tests
-and register the project before reporting verification. If setup is still missing
-when you need to verify the result, report `blocked` with the concrete prerequisite.
-A screenshot
-or a successful standalone script can support the checkpoint. To obtain a
-receipt, run the registered test through the reporting call. Use the full
-commit ID from `git rev-parse HEAD`. Consult `pulse_next` on the Spec for
-other eligible work while an external prerequisite is blocked. For the local Pulse API,
-provide a registered `verification.manifest_ref` or an inline replay with
-`description` and `steps`. A repository path such as `tests/manifest.json`
-is a project file. The Pulse runtime manages its own manifests and receipts.
-Each HTTP step takes `name`,
-a local API `path`, `expected_status`, and `assertions` with `name`,
-`kind` (`json_equals` with a JSON field `path`, or `body_contains`) and
-`expected`.
+If no runner is visible, identify the board, repository, scenario and missing
+authorization. When proof is due, submit `blocked` once with those details in
+`notes`. Continue eligible work through the Spec's `pulse_next` and recheck the
+scenario after authorization. Preserve the planned method. A local test result
+or screenshot can inform a checkpoint but cannot stand in for accepted proof.
+Use `verification.manifest_ref` only when a registered replay is available.
+Never guess a reference from a repository path or modify Pulse storage.
 
 Example for a registered external automated test. Replace the runner and
 commit with values from the current scenario and repository.
@@ -295,3 +274,19 @@ For `link_business_rule_to_requirement`, follow the
 [Specification guide](pulse-lite://guides/specification) to edit the rule with
 `pulse_requirement_save`. Read the Task again after a link conflict. Rerun
 `pulse_next` for the Spec after repairing a reported link.
+
+### Request an authorized runner
+
+If an automated scenario has no matching `external_runners` entry, use its
+Task revision and the approved repository identifier. Never send a path,
+command, credential or invented reference.
+
+```json pulse_project_save
+{"board_id":"board","request_id":"request-runner-1","runner_request":{
+ "card_id":"task","expected_card_revision":3,"scenario_id":"scenario","source_ref":"product"}}
+```
+
+`requested` records a comment for the operator on the Task. It grants no
+execution rights. Check the discussion and poll `pulse_next` for that Task.
+Continue independent work. Once available, use only the returned runner
+and selector. Record a real blocked result if proof remains unavailable.

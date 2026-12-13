@@ -151,8 +151,11 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
             assert reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
             await call(**key, **{**edit, "request_id": "new-edit"}, error="NOT_FOUND")
 
-            diagram = {"id": "flow", "title": "Flow", "format": "excalidraw_json",
-                       "adapter_payload": {"elements": [], "appState": {"viewBackgroundColor": "#fff"}}}
+            diagram = {"id": "flow", "title": "Flow", "format": "mermaid",
+                       "adapter_payload": "flowchart LR\n A --> B"}
+            await call(scope_ref=spec, resource_type="diagram", request_id="unsupported-format",
+                       content=[{**diagram, "format": "excalidraw_json"}],
+                       patch={"title": "Unsupported"}, error="VALIDATION_ERROR")
             design = await call(
                 scope_ref=spec, resource_type="diagram", request_id="flow", content=[diagram],
                 patch={"title": "Delivery flow", "global_description": "The flow has two steps."},
@@ -161,7 +164,7 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
             revised = await call(
                 scope_ref=spec, resource_type="diagram", request_id="flow-edit", resource_id=design["resource"]["id"],
                 expected_revision=design["revision"], content=[{
-                    **diagram, "adapter_payload": {"elements": [], "appState": {"viewBackgroundColor": "#eee"}},
+                    **diagram, "adapter_payload": "flowchart LR\n A --> B --> C",
                 }],
             )
             assert revised["preview"]["hash"] != design["preview"]["hash"]
@@ -234,6 +237,13 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
             )
             assert edited_mockup["resource"]["title"] == "Reviewed screen"
             assert edited_mockup["preview"]["hash"] == mockup["preview"]["hash"]
+            note = dict(scope_ref=spec, resource_type="mockup_annotation", request_id="annotate",
+                        resource_id=mockup["resource"]["id"], expected_revision=edited_mockup["revision"],
+                        text="Use an accessible name.")
+            annotated = await call(**note)
+            assert annotated["result"]["annotation"]["text"] == note["text"]
+            assert annotated == await call(**note)
+            await call(**dict(note, request_id="stale-annotation"), error="CONFLICT")
             async with uows(actor=actor) as uow:
                 stored_spec = await uow.services.specs.get_spec("spec")
                 assert stored_spec.screen_mockups[0]["html_content"] == "<main><h1>Summary</h1></main>"
@@ -268,6 +278,13 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
                        error="VALIDATION_ERROR")
             assert await read(card_diagram["result"]) == card_diagram
 
+            detail = await call("pulse_read", target_type="card", target_id="task", profile="detail")
+            links = detail["result"]["spec_links"]
+            copy_answers = dict(resource_type="copy_answers", spec_id="spec", card_id="task", request_id="copy-answers",
+                                expected_spec_revision=links["spec_revision"], expected_card_revision=links["card_revision"])
+            answers = await call(**copy_answers)
+            assert answers["result"]["success"]
+            assert answers == await call(**copy_answers)
             copied_mockups = await rest.post(
                 "boards/work/specs/spec/cards/task/copy-mockups",
                 json={"screen_ids": [mockup["resource"]["id"]]},
@@ -345,6 +362,9 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
             examples = re.findall(r"^```json pulse_resource_save\n(.*?)\n```", guide.text, re.M | re.S)
             payloads = [json.loads(sample) for sample in examples]
             templates = {payload["resource_type"]: payload for payload in payloads}
+            preview = templates.pop("diagram_preview")
+            syntax = await call(**dict(preview, board_id="work"))
+            assert syntax["result"]["valid"]
             assert templates.keys() == {"diagram", "mockup", "knowledge"}
             for stage, target_id in (("ideation", "resource-idea"), ("refinement", "resource-refinement"), ("spec", "spec")):
                 next_step = await call("pulse_next", target_type=stage, target_id=target_id)

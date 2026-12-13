@@ -6,6 +6,13 @@ accessible boards. An entity `scope`, such as `{"type":"spec","id":"spec-id"}`,
 searches its effective resources. Reuse the query, board, scope and limit with
 the returned cursor.
 
+Check existing decisions before proposing a conflicting design. Use a
+scope for effective resources and verify the source IDs in the results.
+
+```json pulse_knowledge_search
+{"board_id":"board","query":"save feedback","limit":10}
+```
+
 ## Explore graph relationships
 
 Use `pulse_knowledge_cypher` after finding a source or when you need an explicit
@@ -41,3 +48,10 @@ Keep each hit's source reference and revision. Use
 `pulse_knowledge_propose` to submit a change with its source references.
 Use `pulse_read` with target type `knowledge_proposal` and the returned
 ID to inspect the pending update and its pinned sources.
+
+For a durable correction, use verified source references from this board.
+A proposal remains pending until accepted.
+
+```json pulse_knowledge_propose
+{"board_id":"board","request_id":"knowledge-1","scope_ref":{"type":"spec","id":"spec"},"proposal":{"title":"Save feedback","body":"Confirm only after persistence succeeds."},"source_refs":[{"type":"spec","id":"spec"}]}
+```

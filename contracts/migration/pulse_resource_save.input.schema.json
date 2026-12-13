@@ -731,6 +731,1019 @@
         "content_ref",
         "patch"
       ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "code_evidence"
+        },
+        "start_investigation": {
+          "additionalProperties": false,
+          "description": "Agent-facing request; head, profiles, scope and challenge are server-owned.",
+          "properties": {
+            "subject_type": {
+              "$ref": "#/$defs/CodeTraceabilitySubjectType"
+            },
+            "subject_id": {
+              "minLength": 1,
+              "title": "Subject Id",
+              "type": "string"
+            },
+            "expected_subject_version": {
+              "minimum": 1,
+              "title": "Expected Subject Version",
+              "type": "integer"
+            },
+            "source_ref": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Ref"
+            }
+          },
+          "required": [
+            "subject_type",
+            "subject_id",
+            "expected_subject_version"
+          ],
+          "title": "StartCodeInvestigationInput",
+          "type": "object"
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "start_investigation"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "code_evidence"
+        },
+        "submit_receipt": {
+          "additionalProperties": false,
+          "description": "Context-aware attestation; delivery context remains server-owned.",
+          "properties": {
+            "contract_version": {
+              "const": 2,
+              "title": "Contract Version",
+              "type": "integer"
+            },
+            "request_id": {
+              "minLength": 1,
+              "title": "Request Id",
+              "type": "string"
+            },
+            "challenge_token": {
+              "format": "password",
+              "maxLength": 4096,
+              "minLength": 1,
+              "title": "Challenge Token",
+              "type": "string",
+              "writeOnly": true
+            },
+            "outcome": {
+              "$ref": "#/$defs/ContextualInvestigationOutcomeV2"
+            },
+            "capabilities": {
+              "items": {
+                "$ref": "#/$defs/CodeInvestigationCapability"
+              },
+              "title": "Capabilities",
+              "type": "array"
+            },
+            "source_identity_digest": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9a-fA-F]{64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source Identity Digest"
+            },
+            "declared_revision": {
+              "anyOf": [
+                {
+                  "maxLength": 2048,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Declared Revision"
+            },
+            "workspace_state": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ObservedWorkspaceStateSubmission"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "omission_manifest": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/CodeInvestigationOmissionInput"
+              },
+              "maxItems": 100,
+              "title": "Omission Manifest",
+              "type": "array"
+            },
+            "tooling": {
+              "$ref": "#/$defs/CodeInvestigationToolingInput"
+            },
+            "observed_at": {
+              "format": "date-time",
+              "title": "Observed At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "contract_version",
+            "request_id",
+            "challenge_token",
+            "outcome",
+            "capabilities",
+            "tooling",
+            "observed_at"
+          ],
+          "title": "CodeInvestigationReceiptSubmission",
+          "type": "object"
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "submit_receipt"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "code_evidence"
+        },
+        "submit_evidence": {
+          "additionalProperties": false,
+          "description": "Agent-owned Evidence fields; receipt supplies every attestation field.",
+          "properties": {
+            "investigation_receipt_id": {
+              "minLength": 1,
+              "title": "Investigation Receipt Id",
+              "type": "string"
+            },
+            "parent_type": {
+              "$ref": "#/$defs/CodeTraceabilitySubjectType"
+            },
+            "parent_id": {
+              "minLength": 1,
+              "title": "Parent Id",
+              "type": "string"
+            },
+            "evidence_type": {
+              "$ref": "#/$defs/CodeEvidenceType"
+            },
+            "claim": {
+              "minLength": 1,
+              "title": "Claim",
+              "type": "string"
+            },
+            "selector": {
+              "$ref": "#/$defs/CodeEvidenceSelectorInput"
+            },
+            "excerpt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Excerpt"
+            },
+            "excerpt_sha256": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9a-fA-F]{64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Excerpt Sha256"
+            },
+            "declared_file_blob_sha256": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9a-fA-F]{64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Declared File Blob Sha256"
+            },
+            "declared_source_content_sha256": {
+              "pattern": "^[0-9a-fA-F]{64}$",
+              "title": "Declared Source Content Sha256",
+              "type": "string"
+            },
+            "contract_version": {
+              "const": 2,
+              "title": "Contract Version",
+              "type": "integer"
+            },
+            "source_role": {
+              "$ref": "#/$defs/CodeEvidenceSourceRole"
+            },
+            "relevance_summary": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "title": "Relevance Summary",
+              "type": "string"
+            },
+            "scope_relation": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "title": "Scope Relation",
+              "type": "string"
+            },
+            "source_origin": {
+              "maxLength": 20000,
+              "minLength": 1,
+              "title": "Source Origin",
+              "type": "string"
+            },
+            "interpretation_limit": {
+              "anyOf": [
+                {
+                  "maxLength": 20000,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Interpretation Limit"
+            },
+            "baseline_provenance": {
+              "$ref": "#/$defs/CodeEvidenceBaselineProvenance"
+            }
+          },
+          "required": [
+            "investigation_receipt_id",
+            "parent_type",
+            "parent_id",
+            "evidence_type",
+            "claim",
+            "selector",
+            "declared_source_content_sha256",
+            "contract_version",
+            "source_role",
+            "relevance_summary",
+            "scope_relation",
+            "source_origin",
+            "baseline_provenance"
+          ],
+          "title": "CodeEvidenceSubmission",
+          "type": "object"
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "submit_evidence"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "code_evidence"
+        },
+        "create_target": {
+          "additionalProperties": false,
+          "properties": {
+            "card_id": {
+              "minLength": 1,
+              "title": "Card Id",
+              "type": "string"
+            },
+            "source_ref": {
+              "minLength": 1,
+              "title": "Source Ref",
+              "type": "string"
+            },
+            "selector_kind": {
+              "$ref": "#/$defs/ImplementationTargetSelectorKind"
+            },
+            "relative_path_hint": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Relative Path Hint"
+            },
+            "language": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Language"
+            },
+            "symbol_kind": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Symbol Kind"
+            },
+            "qualified_symbol": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Qualified Symbol"
+            },
+            "symbol_signature": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Symbol Signature"
+            },
+            "role": {
+              "$ref": "#/$defs/ImplementationTargetRole"
+            },
+            "intent": {
+              "minLength": 1,
+              "title": "Intent",
+              "type": "string"
+            },
+            "required": {
+              "default": true,
+              "title": "Required",
+              "type": "boolean"
+            },
+            "expected_spec_version": {
+              "minimum": 1,
+              "title": "Expected Spec Version",
+              "type": "integer"
+            },
+            "baseline_evidence_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Baseline Evidence Id"
+            },
+            "spec_links": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/ImplementationTargetSpecLinkInput"
+              },
+              "maxItems": 100,
+              "title": "Spec Links",
+              "type": "array"
+            },
+            "evidence_links": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/ImplementationTargetEvidenceLinkInput"
+              },
+              "maxItems": 100,
+              "title": "Evidence Links",
+              "type": "array"
+            }
+          },
+          "required": [
+            "card_id",
+            "source_ref",
+            "selector_kind",
+            "role",
+            "intent",
+            "expected_spec_version"
+          ],
+          "title": "ImplementationTargetCreateInput",
+          "type": "object"
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "create_target"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "code_evidence"
+        },
+        "resolve_target": {
+          "additionalProperties": false,
+          "description": "Agent resolution claim; lineage/currentness fields are absent by design.",
+          "properties": {
+            "card_id": {
+              "minLength": 1,
+              "title": "Card Id",
+              "type": "string"
+            },
+            "target_id": {
+              "minLength": 1,
+              "title": "Target Id",
+              "type": "string"
+            },
+            "investigation_receipt_id": {
+              "minLength": 1,
+              "title": "Investigation Receipt Id",
+              "type": "string"
+            },
+            "state": {
+              "$ref": "#/$defs/ImplementationTargetResolutionState"
+            },
+            "resolved_relative_path": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Resolved Relative Path"
+            },
+            "resolved_language": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Resolved Language"
+            },
+            "resolved_symbol_kind": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Resolved Symbol Kind"
+            },
+            "resolved_qualified_symbol": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Resolved Qualified Symbol"
+            },
+            "resolved_symbol_signature": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Resolved Symbol Signature"
+            },
+            "resolved_line_start": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Resolved Line Start"
+            },
+            "resolved_line_end": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Resolved Line End"
+            },
+            "symbol_fingerprint": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9a-fA-F]{64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Symbol Fingerprint"
+            },
+            "declared_file_blob_sha256": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9a-fA-F]{64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Declared File Blob Sha256"
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Confidence"
+            },
+            "reason_code": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reason Code"
+            },
+            "candidates": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/ResolutionCandidateInput"
+              },
+              "maxItems": 20,
+              "title": "Candidates",
+              "type": "array"
+            },
+            "tooling": {
+              "$ref": "#/$defs/CodeInvestigationToolingInput"
+            },
+            "agent_observed_at": {
+              "format": "date-time",
+              "title": "Agent Observed At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "card_id",
+            "target_id",
+            "investigation_receipt_id",
+            "state",
+            "tooling",
+            "agent_observed_at"
+          ],
+          "title": "ImplementationTargetResolutionSubmission",
+          "type": "object"
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "resolve_target"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "code_evidence"
+        },
+        "target_execution": {
+          "additionalProperties": false,
+          "properties": {
+            "target_id": {
+              "minLength": 1,
+              "title": "Target Id",
+              "type": "string"
+            },
+            "result_investigation_receipt_id": {
+              "minLength": 1,
+              "title": "Result Investigation Receipt Id",
+              "type": "string"
+            },
+            "disposition": {
+              "$ref": "#/$defs/ImplementationTargetExecutionDisposition"
+            },
+            "actual_relative_path": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Actual Relative Path"
+            },
+            "actual_qualified_symbol": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Actual Qualified Symbol"
+            },
+            "replacement_target_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Replacement Target Id"
+            },
+            "card_id": {
+              "minLength": 1,
+              "title": "Card Id",
+              "type": "string"
+            },
+            "justification": {
+              "minLength": 1,
+              "title": "Justification",
+              "type": "string"
+            }
+          },
+          "required": [
+            "target_id",
+            "result_investigation_receipt_id",
+            "disposition",
+            "card_id",
+            "justification"
+          ],
+          "title": "ImplementationTargetExecutionSubmission",
+          "type": "object"
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "target_execution"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "diagram_preview"
+        },
+        "mermaid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50000
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "mermaid"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "mockup_annotation"
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteMockupResourceScope"
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "scope_ref",
+        "resource_id",
+        "expected_revision",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "copy_mockups"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "card_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_spec_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "expected_card_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "screen_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "spec_id",
+        "card_id",
+        "expected_spec_revision",
+        "expected_card_revision",
+        "screen_ids"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "resource_type": {
+          "const": "copy_answers"
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "card_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_spec_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "expected_card_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "resource_type",
+        "spec_id",
+        "card_id",
+        "expected_spec_revision",
+        "expected_card_revision"
+      ],
+      "additionalProperties": false
     }
   ],
   "$defs": {
@@ -770,8 +1783,7 @@
         },
         "format": {
           "enum": [
-            "mermaid",
-            "excalidraw_json"
+            "mermaid"
           ]
         },
         "is_conceptual": {
@@ -1576,13 +2588,17 @@
         "design_system_ref": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "description": "Copy design_system.effective.design_system_id from the board context."
         },
         "design_system_version": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "Use the effective pinned_version. Check the catalog payload matches that version first."
         },
-        "design_system_evidence": {}
+        "design_system_evidence": {
+          "description": "Identify the tokens and components actually used by the HTML. Required with the ID and version for an applicable blocking Design System."
+        }
       },
       "additionalProperties": false,
       "required": [
@@ -1611,13 +2627,17 @@
         "design_system_ref": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "description": "Copy design_system.effective.design_system_id from the board context."
         },
         "design_system_version": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "Use the effective pinned_version. Check the catalog payload matches that version first."
         },
-        "design_system_evidence": {}
+        "design_system_evidence": {
+          "description": "Identify the tokens and components actually used by the HTML. Required with the ID and version for an applicable blocking Design System."
+        }
       },
       "additionalProperties": false,
       "minProperties": 1
@@ -1645,6 +2665,522 @@
         "type",
         "id"
       ]
+    },
+    "CodeTraceabilitySubjectType": {
+      "enum": [
+        "refinement",
+        "spec",
+        "card"
+      ],
+      "title": "CodeTraceabilitySubjectType",
+      "type": "string"
+    },
+    "CodeInvestigationCapability": {
+      "enum": [
+        "source_identity",
+        "revision_identity",
+        "workspace_fingerprint",
+        "file_read",
+        "symbol_resolution",
+        "rename_observation",
+        "safe_excerpt",
+        "path_containment",
+        "symlink_containment",
+        "secret_scan",
+        "binary_detection"
+      ],
+      "title": "CodeInvestigationCapability",
+      "type": "string"
+    },
+    "CodeInvestigationOmissionInput": {
+      "additionalProperties": false,
+      "properties": {
+        "reason_code": {
+          "$ref": "#/$defs/CodeInvestigationOmissionReason"
+        },
+        "affected_scope_digest": {
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "title": "Affected Scope Digest",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reason_code",
+        "affected_scope_digest",
+        "count"
+      ],
+      "title": "CodeInvestigationOmissionInput",
+      "type": "object"
+    },
+    "CodeInvestigationOmissionReason": {
+      "enum": [
+        "size_cap",
+        "secret_redaction",
+        "binary_content",
+        "permission_denied",
+        "path_policy",
+        "unsupported_language",
+        "timeout",
+        "submodule_skipped",
+        "other_bounded"
+      ],
+      "title": "CodeInvestigationOmissionReason",
+      "type": "string"
+    },
+    "CodeInvestigationToolingInput": {
+      "additionalProperties": false,
+      "properties": {
+        "tool_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Tool Id",
+          "type": "string"
+        },
+        "tool_version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Tool Version",
+          "type": "string"
+        },
+        "method_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Method Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool_id",
+        "tool_version",
+        "method_id"
+      ],
+      "title": "CodeInvestigationToolingInput",
+      "type": "object"
+    },
+    "ContextualInvestigationOutcomeV2": {
+      "description": "Meaning of an investigation after applying the delivery context.",
+      "enum": [
+        "evidence_applicable",
+        "no_relevant_existing_implementation",
+        "partial",
+        "unavailable"
+      ],
+      "title": "ContextualInvestigationOutcomeV2",
+      "type": "string"
+    },
+    "ObservedWorkspaceStateSubmission": {
+      "additionalProperties": false,
+      "description": "Workspace fields supplied once; revision/time live on the receipt.",
+      "properties": {
+        "workspace_state_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Workspace State Id",
+          "type": "string"
+        },
+        "declared_dirty": {
+          "title": "Declared Dirty",
+          "type": "boolean"
+        },
+        "reproducibility_claim": {
+          "$ref": "#/$defs/WorkspaceReproducibilityClaim"
+        },
+        "fingerprint_algorithm": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Fingerprint Algorithm",
+          "type": "string"
+        },
+        "manifest_digest": {
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "title": "Manifest Digest",
+          "type": "string"
+        },
+        "manifest_entry_count": {
+          "minimum": 0,
+          "title": "Manifest Entry Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "workspace_state_id",
+        "declared_dirty",
+        "reproducibility_claim",
+        "fingerprint_algorithm",
+        "manifest_digest",
+        "manifest_entry_count"
+      ],
+      "title": "ObservedWorkspaceStateSubmission",
+      "type": "object"
+    },
+    "WorkspaceReproducibilityClaim": {
+      "enum": [
+        "committed",
+        "worktree_snapshot",
+        "metadata_only"
+      ],
+      "title": "WorkspaceReproducibilityClaim",
+      "type": "string"
+    },
+    "CodeEvidenceBaselinePresence": {
+      "description": "Where the evidenced source existed at the frozen investigation baseline.",
+      "enum": [
+        "committed_snapshot",
+        "preexisting_worktree"
+      ],
+      "title": "CodeEvidenceBaselinePresence",
+      "type": "string"
+    },
+    "CodeEvidenceBaselineProvenance": {
+      "description": "Frozen proof that Evidence points to source present before delivery work.",
+      "properties": {
+        "presence": {
+          "$ref": "#/$defs/CodeEvidenceBaselinePresence"
+        },
+        "workspace_state_id": {
+          "title": "Workspace State Id",
+          "type": "string"
+        },
+        "provenance_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Note"
+        }
+      },
+      "required": [
+        "presence",
+        "workspace_state_id"
+      ],
+      "title": "CodeEvidenceBaselineProvenance",
+      "type": "object"
+    },
+    "CodeEvidenceSelectorInput": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/CodeEvidenceSelectorKind"
+        },
+        "relative_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relative Path"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "symbol_kind": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol Kind"
+        },
+        "qualified_symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qualified Symbol"
+        },
+        "symbol_signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol Signature"
+        },
+        "line_start": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Start"
+        },
+        "line_end": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line End"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "CodeEvidenceSelectorInput",
+      "type": "object"
+    },
+    "CodeEvidenceSelectorKind": {
+      "enum": [
+        "symbol",
+        "file",
+        "span",
+        "configuration_key",
+        "schema_object",
+        "endpoint",
+        "test_case"
+      ],
+      "title": "CodeEvidenceSelectorKind",
+      "type": "string"
+    },
+    "CodeEvidenceSourceRole": {
+      "description": "The authored meaning of an AS-IS source in the current contract.",
+      "enum": [
+        "current_implementation",
+        "existing_scaffold",
+        "existing_constraint",
+        "reference_pattern"
+      ],
+      "title": "CodeEvidenceSourceRole",
+      "type": "string"
+    },
+    "CodeEvidenceType": {
+      "enum": [
+        "behavior",
+        "structure",
+        "contract",
+        "test",
+        "configuration",
+        "data_model",
+        "migration",
+        "dependency",
+        "runtime_observation"
+      ],
+      "title": "CodeEvidenceType",
+      "type": "string"
+    },
+    "ImplementationTargetEvidenceLinkInput": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "relation_type": {
+          "$ref": "#/$defs/ImplementationTargetEvidenceRelationType"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "relation_type"
+      ],
+      "title": "ImplementationTargetEvidenceLinkInput",
+      "type": "object"
+    },
+    "ImplementationTargetEvidenceRelationType": {
+      "enum": [
+        "derived_from",
+        "validates",
+        "replaces"
+      ],
+      "title": "ImplementationTargetEvidenceRelationType",
+      "type": "string"
+    },
+    "ImplementationTargetRole": {
+      "enum": [
+        "read",
+        "modify",
+        "extend",
+        "create",
+        "delete",
+        "test",
+        "validate"
+      ],
+      "title": "ImplementationTargetRole",
+      "type": "string"
+    },
+    "ImplementationTargetSelectorKind": {
+      "enum": [
+        "symbol",
+        "file",
+        "glob",
+        "semantic",
+        "new_file"
+      ],
+      "title": "ImplementationTargetSelectorKind",
+      "type": "string"
+    },
+    "ImplementationTargetSpecLinkInput": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_type": {
+          "$ref": "#/$defs/SpecEntityType"
+        },
+        "entity_id": {
+          "minLength": 1,
+          "title": "Entity Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_type",
+        "entity_id"
+      ],
+      "title": "ImplementationTargetSpecLinkInput",
+      "type": "object"
+    },
+    "SpecEntityType": {
+      "enum": [
+        "spec",
+        "functional_requirement",
+        "technical_requirement",
+        "acceptance_criterion",
+        "business_rule",
+        "api_contract",
+        "integration_requirement",
+        "observability_requirement",
+        "decision",
+        "test_scenario"
+      ],
+      "title": "SpecEntityType",
+      "type": "string"
+    },
+    "ImplementationTargetResolutionState": {
+      "enum": [
+        "resolved",
+        "moved",
+        "stale",
+        "ambiguous",
+        "missing",
+        "unavailable"
+      ],
+      "title": "ImplementationTargetResolutionState",
+      "type": "string"
+    },
+    "ResolutionCandidateInput": {
+      "additionalProperties": false,
+      "properties": {
+        "relative_path": {
+          "title": "Relative Path",
+          "type": "string"
+        },
+        "qualified_symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qualified Symbol"
+        },
+        "symbol_signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol Signature"
+        },
+        "symbol_fingerprint": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-fA-F]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol Fingerprint"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "reason_code": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Reason Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "relative_path",
+        "confidence",
+        "reason_code"
+      ],
+      "title": "ResolutionCandidateInput",
+      "type": "object"
+    },
+    "ImplementationTargetExecutionDisposition": {
+      "enum": [
+        "touched",
+        "not_touched",
+        "replaced",
+        "created",
+        "deleted",
+        "superseded"
+      ],
+      "title": "ImplementationTargetExecutionDisposition",
+      "type": "string"
     }
   }
 }

@@ -5,8 +5,10 @@ from __future__ import annotations
 import logging
 import stat
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
+from okto_grafx import Database
 from okto_grafx.errors import GrafxRecoveryRefused, GrafxUnsupportedOperation
 from core.kg.interfaces.graph_errors import GraphError
 from core.kg.interfaces.graph_lifecycle import (
@@ -20,6 +22,7 @@ from core.kg.safe_write_lifecycle import (
     STEP_CLOSE_REOPEN_PROBE,
     STEP_FLUSH,
     STEP_FSYNC,
+    current_lifecycle_execution,
 )
 
 from pulse_lite.adapters.grafx_board_operational import (
@@ -93,6 +96,23 @@ def _has_primary_identity(path: Path) -> bool:
     return stat.S_ISREG(identity.st_mode)
 
 
+def _publication(database: Database) -> int | None:
+    # Observation is optional. If it fails, let the native checkpoint
+    # exercise its normal refusal and recovery path.
+    try:
+        revision = database.transactions.published_lsn()
+    except Exception:
+        return None
+    return revision if type(revision) is int else None
+
+
+@dataclass
+class _Checkpoint:
+    database: Database
+    revision: int
+    clean_flush: bool = False
+
+
 class CommunityGrafxGraphLifecycle:
     """Operate one resolved Grafx board without selecting its binding."""
 
@@ -140,7 +160,7 @@ class CommunityGrafxGraphLifecycle:
         self,
         board_id: str,
         database: object,
-    ) -> None:
+    ) -> bool:
         """Retry one checkpoint after the bounded native Grafx recovery path.
 
         Production calls this method only from the routed CHECKPOINT lifecycle
@@ -153,7 +173,7 @@ class CommunityGrafxGraphLifecycle:
 
         try:
             database.checkpoint()  # type: ignore[attr-defined]
-            return
+            return True
         except (GrafxRecoveryRefused, GrafxUnsupportedOperation) as failure:
             _log_checkpoint_refusal(board_id, failure)
             if (
@@ -201,6 +221,8 @@ class CommunityGrafxGraphLifecycle:
             status,
             getattr(recovery, "quarantine_id", None),
         )
+
+        return False  # The recovered handle must pass its own barrier.
 
     async def open(self, board_id: str) -> GraphHandle:
         board_id = _require_board_id(board_id)
@@ -365,23 +387,38 @@ class CommunityGrafxGraphLifecycle:
                     self._prepare_query_readers(board_id)
                 return GraphLifecycleStepResult(ok=True)
 
+            execution = current_lifecycle_execution(board_id)
             if step == STEP_CHECKPOINT:
                 self._revalidate_fence(board_id, "checkpoint")
                 database = self._database(board_id)
                 self._revalidate_fence(board_id, "checkpoint")
-                self._checkpoint_with_transparent_recovery(board_id, database)
-            elif step == STEP_FLUSH:
-                self._revalidate_fence(board_id, "flush")
-                database = self._database(board_id)
-                self._revalidate_fence(board_id, "flush")
-                database.flush()
+                if execution:
+                    execution.checkpoint = None
+                revision = _publication(database) if execution and isinstance(database, Database) else None
+                direct = self._checkpoint_with_transparent_recovery(board_id, database)
+                if execution and direct and revision is not None:
+                    execution.checkpoint = _Checkpoint(database, revision)
             else:
                 self._revalidate_fence(board_id, "flush")
                 database = self._database(board_id)
                 self._revalidate_fence(board_id, "flush")
-                database.flush()
-                self._revalidate_fence(board_id, "checkpoint")
-                self._checkpoint_with_transparent_recovery(board_id, database)
+                flushed = database.flush()
+                proof = execution.checkpoint if execution else None
+                clean = (isinstance(proof, _Checkpoint) and proof.database is database
+                         and type(flushed) is int and flushed == 0)
+                if step == STEP_FLUSH:
+                    if execution and isinstance(proof, _Checkpoint):
+                        proof.clean_flush = clean
+                else:
+                    self._revalidate_fence(board_id, "checkpoint")
+                    # Grafx checkpoint already completed the native data barrier.
+                    # Reuse it only for the same handle and publication, with
+                    # BOTH intervening flushes clean, under this very same lease.
+                    if not (clean and isinstance(proof, _Checkpoint) and proof.clean_flush
+                            and _publication(database) == proof.revision):
+                        self._checkpoint_with_transparent_recovery(board_id, database)
+                    if execution:
+                        execution.checkpoint = None
             if step in {STEP_CHECKPOINT, STEP_FSYNC} and self._prepare_query_readers is not None:
                 self._prepare_query_readers(board_id)
             return GraphLifecycleStepResult(ok=True)

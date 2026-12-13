@@ -99,6 +99,20 @@ async def save_code_evidence_link(arguments, actor, uow):
 
 
 def _evidence_error(exc):
+    if exc.code == "code_delivery_context_required":
+        return LiteToolError(
+            "POLICY_BLOCKED", exc.code,
+            "Read the source Refinement with pulse_read profile=full. Confirm delivery_context is greenfield, "
+            "brownfield or hybrid. For an editable Refinement save the correct context with pulse_discovery_save. "
+            "A derived Spec must retain the approved source context. If missing, request a board owner review. "
+            "Do not supply provenance in a receipt. Recheck pulse_next before starting a new investigation.",
+        )
+    if exc.code == "code_investigation_unavailable":
+        return LiteToolError(
+            "POLICY_BLOCKED", exc.code,
+            "Investigation authority is unavailable. Ask the operator to check the signing configuration. "
+            "Retry start_investigation after recovery. Never invent a challenge or receipt.",
+        )
     if exc.code == "code_evidence_immutable":
         return LiteToolError("CONFLICT", exc.code, "The evidence link already exists. Read the matrix for the saved links.")
     conflict = exc.code.endswith("_conflict") or exc.details.get("reason") == "spec_version_conflict"

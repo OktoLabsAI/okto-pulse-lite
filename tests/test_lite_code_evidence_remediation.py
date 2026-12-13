@@ -37,7 +37,8 @@ def test_lite_spec_evidence_conflict_points_to_retained_actions() -> None:
     assert native.to_error_dict()["remediation"] == [action.as_dict(), other_action.as_dict()]
     assert blocker["remediation"] == [action.as_dict(), other_action.as_dict()]
     reason = f"{code}: {native.message}"
-    assert public_transition_blocker(reason).startswith(reason + " Open the Spec's Code Evidence Matrix")
+    assert public_transition_blocker(reason).startswith(reason + " Use pulse_read")
+    assert "code_evidence_matrix" in public_transition_blocker(reason)
     assert public_transition_blocker("implementation_target_invalid: no target") == "implementation_target_invalid: no target"
 
 

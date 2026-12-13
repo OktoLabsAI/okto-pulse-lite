@@ -20,7 +20,8 @@
         "task",
         "test",
         "bug"
-      ]
+      ],
+      "description": "Use task for executable work, spec for planning and delivery, board for the Spec progress summary. Use pulse_read with card/detail to inspect a Task. Apply returned board_material before following next_step."
     },
     "target_id": {
       "type": "string",
@@ -81,7 +82,13 @@
           "default": ""
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Only for target_type=board. Use filter_type=spec_dependency_blocked and inspect blockers[].evidence.blocking_specs to find predecessor Specs."
+    },
+    "known_material_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Optional. Only send the board_material.revision already read and retained in this session. Omit to receive full content."
     }
   },
   "additionalProperties": false,

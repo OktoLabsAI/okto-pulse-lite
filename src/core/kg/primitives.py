@@ -4637,10 +4637,11 @@ def _do_graph_commit(
         # this session. This includes nodes-only fallback commits, which
         # otherwise stay pinned to the neutral 0.5 score and inflate
         # kg_health.default_score_ratio.
+        endpoints_to_recompute: list[tuple[str, str]] = []
+        endpoints_resolved = False
         try:
             from core.kg.scoring import _recompute_relevance_batch
 
-            endpoints_to_recompute: list[tuple[str, str]] = []
             seen: set[tuple[str, str]] = set()
             for cand_id, node_id in candidate_to_graph_id.items():
                 node_type = candidate_to_node_type.get(cand_id)
@@ -4677,6 +4678,7 @@ def _do_graph_commit(
                     if key not in seen:
                         seen.add(key)
                         endpoints_to_recompute.append(key)
+            endpoints_resolved = True
             if endpoints_to_recompute:
                 for node_type, node_id in endpoints_to_recompute:
                     orch.protect_node_properties(
@@ -4700,6 +4702,9 @@ def _do_graph_commit(
                 session_id,
                 exc,
             )
+            from core.kg.scoring import queue_relevance_repair
+
+            queue_relevance_repair(board_id, endpoints_to_recompute if endpoints_resolved else [])
 
         if agent_id == 'system:historical_consolidation' and any(
             getattr(candidate, '_source_projection_metadata', None) is not None

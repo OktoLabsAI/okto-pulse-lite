@@ -87,6 +87,27 @@ async def save_discovery(arguments: dict, actor: ActorContext, uow: CommunityUni
         "actor": actor, "board_id": board_id, "operation": "pulse_discovery_save",
         "request_id": arguments["request_id"], "request_digest": delivery_digest(arguments),
     }
+    if kind == "topic":
+        from core.models.schemas import TopicCreate, TopicResponse
+        from core.services import TopicOperationError
+
+        await require_all(actor, PermissionRequirement("topic.entity.create"), PermissionRequirement("topic.entity.read"),
+                          uow=uow, board_id=board_id)
+        if prior := await uow.lite_progress.recall(**key):
+            return prior
+        try:
+            topic = await uow.services.stories.create_topic(
+                board_id, actor.actor_id, TopicCreate.model_validate(patch), skip_ownership_check=True,
+            )
+        except TopicOperationError as exc:
+            raise LiteToolError("CONFLICT", "topic_creation_conflict",
+                                "List Topics with pulse_list entity_type=topic and reuse the matching ID.") from exc
+        if not topic:
+            raise EntityNotFoundError("board", board_id)
+        result = {"entity": TopicResponse.model_validate(topic).model_dump(mode="json"),
+                  "instruction": "Use entity.id as patch.topic_id in pulse_discovery_save kind=story."}
+        uow.lite_progress.remember(**key, response=result)
+        return result
     identity = arguments.get("entity_id")
     replay = await uow.lite_progress.recall(**key)
     if replay is not None:

@@ -1184,7 +1184,9 @@ class CommunityGlobalGraphRouteInitializer:
             holder.release()
 
     def __call__(self) -> CommunityGraphRouteSnapshot:
-        with self._global_lock:
+        from pulse_lite.adapters.grafx_global_discovery_runtime import global_bootstrap_certification
+
+        with self._global_lock, global_bootstrap_certification():
             self._revalidate_write_fence("initialize_global_route")
             self._resolver.initialize_global_route(
                 create_physical=self._create_physical,

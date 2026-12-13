@@ -848,20 +848,30 @@ def _filter_natural_source_confidence(board_id: str, rows: list[dict], minimum: 
         kind, identity = row.get("node_type"), row.get("node_id")
         if kind in NODE_TYPES and isinstance(identity, str) and identity:
             grouped.setdefault(kind, set()).add(identity)
-    allowed: set[tuple[str, str]] = set()
+    from core.kg import cypher_templates as tpl
+
+    # Post-equivalence identities are typed. Read their layer in the same
+    # snapshot as their confidence, without probing unrelated labels.
+    allowed: dict[tuple[str, str], str | None] = {}
     try:
         for kind, identities in grouped.items():
             result = executor.execute_read_only(
                 board_id,
-                f"MATCH (n:{kind}) WHERE n.id IN $ids AND n.source_confidence >= $minimum RETURN n.id",
+                f"MATCH (n:{kind}) WHERE n.id IN $ids AND n.source_confidence >= $minimum "
+                f"RETURN n.id, {tpl.layer_label_projection('n')}",
                 {"ids": sorted(identities), "minimum": minimum}, max_rows=len(identities),
             )
-            allowed.update((kind, row[0]) for row in result.get("rows", []) if row and row[0] in identities)
+            for hit in result.get("rows", []):
+                if hit and hit[0] in identities:
+                    allowed[kind, hit[0]] = hit[1] if len(hit) > 1 else None
     except (GraphQueryTimeout, GraphQueryResourceLimit):
         raise
     except Exception as exc:
         raise TierPowerError("query_confidence_unavailable", "Source confidence could not be resolved.") from exc
-    return [row for row in rows if (row.get("node_type"), row.get("node_id")) in allowed]
+    return [
+        {**row, "graph_layer": _classify_natural_layer(row["node_type"], allowed[key])}
+        for row in rows if (key := (row.get("node_type"), row.get("node_id"))) in allowed
+    ]
 
 
 def execute_natural_query(
@@ -1140,7 +1150,7 @@ def execute_natural_query(
     # leakage across layers, then filter to the requested layer. Fail-closed —
     # legacy_unknown/metadata only surface under graph_layer='all'.
     all_results, layer_audit = _apply_graph_layer_to_natural_results(
-        board_id, all_results, graph_layer
+        all_results, graph_layer
     )
 
     # Final ordering: fusion preserves RRF; others sort by similarity
@@ -1329,40 +1339,8 @@ def _classify_natural_layer(node_type: str, raw_layer: str | None) -> str:
     return "legacy_unknown"
 
 
-def _batch_lookup_graph_layer(board_id: str, node_ids: list[str]) -> dict[str, str]:
-    """Fetch graph_layer for node ids in one pass across all node types.
-
-    Reuses the fail-safe projection ``cypher_templates.layer_label_projection``:
-    a NULL/absent graph_layer is reported as ``'legacy_unknown'`` — never
-    coerced to canonical — so the natural-query layer filter stays fail-closed.
-    """
-    if not node_ids:
-        return {}
-    from core.kg import cypher_templates as tpl
-    from core.kg.interfaces.registry import get_kg_registry
-
-    out: dict[str, str] = {}
-    executor = getattr(get_kg_registry(), "cypher_executor", None)
-    if executor is None:
-        return out
-    for node_type in NODE_TYPES:
-        try:
-            result = executor.execute_read_only(
-                board_id,
-                f"MATCH (n:{node_type}) WHERE n.id IN $ids "
-                f"RETURN n.id, {tpl.layer_label_projection('n')}",
-                {"ids": node_ids},
-                max_rows=max(len(node_ids), 1),
-            )
-            for row in result.get("rows") or []:
-                out[row[0]] = str(row[1] or "legacy_unknown")
-        except Exception:
-            continue
-    return out
-
-
 def _apply_graph_layer_to_natural_results(
-    board_id: str, rows: list[dict], graph_layer: str
+    rows: list[dict], graph_layer: str
 ) -> tuple[list[dict], dict]:
     """Attach each result's graph_layer bucket, audit leakage across layers, and
     filter to the requested layer.
@@ -1377,11 +1355,8 @@ def _apply_graph_layer_to_natural_results(
     counts = {bucket: 0 for bucket in _NATURAL_LAYER_BUCKETS}
     if not rows:
         return rows, {"applied_graph_layer": graph_layer, "counts_by_layer": counts}
-    layers = _batch_lookup_graph_layer(board_id, [r["node_id"] for r in rows])
-    for r in rows:
-        bucket = _classify_natural_layer(r.get("node_type", ""), layers.get(r["node_id"]))
-        r["graph_layer"] = bucket
-        counts[bucket] += 1
+    for row in rows:
+        counts[row["graph_layer"]] += 1
     if graph_layer == "all":
         kept = rows
     else:

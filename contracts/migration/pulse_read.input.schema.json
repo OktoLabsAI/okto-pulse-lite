@@ -44,8 +44,12 @@
         "design_system",
         "test_scenario",
         "traceability",
-        "choice_comment"
-      ]
+        "choice_comment",
+        "guideline",
+        "code_evidence",
+        "investigation_receipt"
+      ],
+      "description": "Read context first. For a guideline use target_id=effective_guidelines[].id. For Design System content use the effective design_system_id. For Task detail choose card. For board-pinned design content require profile=effective. Read investigation_receipt or code_evidence by ID."
     },
     "profile": {
       "type": "string",
@@ -70,7 +74,8 @@
         "choice_responses",
         "research_decisions",
         "code_evidence_matrix"
-      ]
+      ],
+      "description": "Board policy: context/effective. Task: card/detail for links, card/context for inherited resources. Saved prerequisites: lineage/dependencies. Guide: resource/full with the guide URI."
     },
     "qa_filter": {
       "type": "object",
@@ -1487,7 +1492,8 @@
               "summary",
               "detail",
               "full",
-              "legacy"
+              "legacy",
+              "effective"
             ]
           }
         },
@@ -1706,6 +1712,87 @@
               }
             ]
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "guideline"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ],
+        "properties": {
+          "profile": {
+            "const": "full"
+          }
+        },
+        "propertyNames": {
+          "enum": [
+            "board_id",
+            "target_type",
+            "target_id",
+            "profile"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "code_evidence"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ],
+        "properties": {
+          "profile": {
+            "const": "full"
+          }
+        },
+        "propertyNames": {
+          "enum": [
+            "board_id",
+            "target_type",
+            "target_id",
+            "profile"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "investigation_receipt"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ],
+        "properties": {
+          "profile": {
+            "const": "full"
+          }
+        },
+        "propertyNames": {
+          "enum": [
+            "board_id",
+            "target_type",
+            "target_id",
+            "profile"
+          ]
         }
       }
     }

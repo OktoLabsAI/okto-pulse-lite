@@ -1,20 +1,7 @@
-"""KGDailyTickHandler — daily decay tick for the KG (Ideação #4, IMPL-D).
+"""Maintenance of time-dependent KG scores and bounded repair of static scores.
 
-Reacts to ``kg.tick.daily`` (emitted by the active scheduler adapter using the
-``kg_decay_tick_interval_minutes`` policy configured in ``config.py``) by
-walking every active board and recomputing the relevance_score of nodes that
-haven't been recomputed in
-``KG_DECAY_TICK_STALENESS_DAYS`` days.
-
-Cursor scan keeps memory bounded: results stream in batches of
-``KG_DECAY_TICK_BATCH_SIZE`` ordered by ``id ASC`` so a tick never revisits
-a node in the same run. Failure of one node never aborts the loop (BR14).
-Board-level failures (corrupt/locked graph) are caught and counted
-(``boards_failed``) so the rest of the fleet continues — FR1.
-
-The tick run is persisted through the registered relational effects port so
-kg_health can surface ``last_decay_tick_at`` and
-``nodes_recomputed_in_last_tick`` without core owning SQL dialect mechanics.
+An assessment cursor is independent of the per-node last score write. Queue
+reconciliation and delivery maintenance run even when no assessment is due.
 """
 
 from __future__ import annotations
@@ -22,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import uuid
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 from core.events.bus import register_handler
@@ -34,7 +22,8 @@ from core.kg.async_bridge import run_async_blocking
 from core.kg.guarded_write import GuardedWriteError
 from core.kg.interfaces import get_kg_registry
 from core.kg.schema_contract import NODE_TYPES
-from core.kg.scoring import _recompute_relevance_batch
+from core.kg.interfaces.graph_runtime_store import RelevanceSchedule, RelevanceScheduleStore
+from core.kg.scoring import score_relevance_batch
 from core.ports.delivery_ledger import (
     DeliveryLedgerPort,
     DeliveryMaintenanceReceipt,
@@ -507,159 +496,136 @@ async def publish_tick_events(
     return tick_ids
 
 
+# Bound preventive repair independently of the configured bulk write size.
+_AUDIT_PAGE_SIZE = 20
+
+
 def _fetch_stale_nodes(
-    conn,
-    node_type: str,
-    cutoff_iso: str,
-    cursor_id: str | None,
-    *,
-    limit: int,
+    conn, node_type: str, cutoff_iso: str, cursor_id: str | None, *, limit: int,
+    mode: str,
 ) -> list[tuple[str, str]]:
-    """Return up to ``limit`` (node_type, node_id) pairs needing recompute.
-
-    A node is "stale" when ``last_recomputed_at IS NULL`` or strictly less
-    than ``cutoff_iso`` (ISO datetime). Pagination uses a strictly
-    increasing ``id > cursor_id`` keyset so a tick never revisits the same
-    node within one scan, even when later writes shift the candidate set.
-    """
-    res = None
-    rows: list[tuple[str, str]] = []
-    try:
-        if cursor_id is None:
-            res = conn.execute(
-                f"MATCH (n:{node_type}) "
-                f"WHERE (n.last_recomputed_at IS NULL "
-                f"       OR n.last_recomputed_at < $cutoff) "
-                f"RETURN n.id "
-                f"ORDER BY n.id ASC "
-                f"LIMIT $limit",
-                {"cutoff": cutoff_iso, "limit": limit},
-            )
-        else:
-            res = conn.execute(
-                f"MATCH (n:{node_type}) "
-                f"WHERE (n.last_recomputed_at IS NULL "
-                f"       OR n.last_recomputed_at < $cutoff) "
-                f"  AND n.id > $cursor "
-                f"RETURN n.id "
-                f"ORDER BY n.id ASC "
-                f"LIMIT $limit",
-                {"cutoff": cutoff_iso, "cursor": cursor_id, "limit": limit},
-            )
-        for row in res.rows:
-            rows.append((node_type, str(row[0])))
-    except Exception as exc:
-        logger.warning(
-            "kg.tick.fetch_stale_failed node_type=%s err=%s",
-            node_type,
-            exc,
-        )
-    return rows
-
-
-def _count_stale_nodes_pre_tick(conn, cutoff_iso: str) -> int:
-    """Count nodes meeting the stale criterion BEFORE the tick processes them.
-
-    Spec 28583299 (Ideação #4, AC41/TS42): the structured log
-    ``kg.relevance.tick.completed`` exposes ``nodes_with_stale_score_pre_tick``
-    so operators / agents can spot drift in the recompute mechanism — a
-    sustained high value means hit-flush / boost-change recompute aren't
-    keeping pace and the tick is doing more catch-up work than expected.
-    """
-    total = 0
-    for node_type in NODE_TYPES:
-        res = None
-        try:
-            res = conn.execute(
-                f"MATCH (n:{node_type}) "
-                f"WHERE (n.last_recomputed_at IS NULL "
-                f"       OR n.last_recomputed_at < $cutoff) "
-                f"RETURN count(n) AS c",
-                {"cutoff": cutoff_iso},
-            )
-            if res.rows:
-                row = res.rows[0]
-                total += int(row[0] or 0)
-        except GuardedWriteError:
-            # Ownership/lifecycle failures are not ordinary per-board graph
-            # failures.  Swallowing one here would let the dispatcher ACK the
-            # event even though the guarded write could not be made durable.
-            raise
-        except Exception as exc:
-            logger.debug(
-                "kg.tick.stale_count_failed node_type=%s err=%s",
-                node_type,
-                exc,
-            )
-    return total
+    # Missing or superseded metadata requires a complete reconciliation,
+    # including recent changes whose normal event hook may have failed.
+    if mode == "initial":
+        predicate = "n.id IS NOT NULL"
+    elif mode == "temporal":
+        predicate = ("(n.last_recomputed_at IS NULL OR "
+                     "(n.query_hits > 0 AND n.last_queried_at IS NOT NULL))")
+    else:
+        predicate = ("n.last_recomputed_at <= $cutoff AND "
+                     "(coalesce(n.query_hits, 0) <= 0 OR n.last_queried_at IS NULL)")
+    params = {"limit": limit}
+    if mode == "audit":
+        params["cutoff"] = cutoff_iso
+    if cursor_id is not None:
+        predicate += " AND n.id > $cursor"
+        params["cursor"] = cursor_id
+    rows = conn.execute(
+        f"MATCH (n:{node_type}) WHERE {predicate} RETURN n.id ORDER BY n.id ASC LIMIT $limit",
+        params,
+    ).rows
+    return [(node_type, str(row[0])) for row in rows]
 
 
 def _process_board_sync(
-    board_id: str,
-    cutoff_iso: str,
-    *,
-    batch_size: int,
+    board_id: str, cutoff_iso: str, *, batch_size: int,
+    now: datetime | None = None, force: bool = False,
 ) -> tuple[int, int]:
-    """Drain stale nodes for one board. Returns (recomputed, stale_pre_count).
-
-    FR7: opening the graph transaction port happens before the per-node loop.
-    If the concrete backend raises (e.g. corrupt or locked graph), the exception
-    propagates to ``_run_daily_tick`` so only that board increments
-    ``boards_failed``.
-    """
-    registry = get_kg_registry()
-    if not registry.graph_runtime_store.exists(board_id):
-        return (0, 0)
-
-    async def _run() -> tuple[int, int]:
-        total = 0
-        async with await registry.graph_transaction.begin(board_id) as scope:
-            stale_pre_count = _count_stale_nodes_pre_tick(scope, cutoff_iso)
-            for node_type in NODE_TYPES:
-                cursor: str | None = None
-                while True:
-                    stale = _fetch_stale_nodes(
-                        scope,
-                        node_type,
-                        cutoff_iso,
-                        cursor,
-                        limit=batch_size,
-                    )
-                    if not stale:
-                        break
-                    try:
-                        persisted = _recompute_relevance_batch(
-                            scope,
-                            board_id,
-                            stale,
-                            trigger="daily_tick",
-                        )
-                        total += persisted
-                    except Exception as exc:
-                        # BR14 — a single batch failure does not abort the tick.
-                        logger.warning(
-                            "kg.tick.batch_failed board=%s node_type=%s err=%s",
-                            board_id,
-                            node_type,
-                            exc,
-                        )
-                    cursor = stale[-1][1]
-                    if len(stale) < batch_size:
-                        break
-        return (total, stale_pre_count)
-
+    """Assess eligible nodes once, returning evaluated and pre-update candidate counts."""
     from core.kg.guarded_write import guarded_board_write
 
+    registry = get_kg_registry()
+    store = registry.graph_runtime_store
+    if not store.exists(board_id):
+        return (0, 0)
+    now = now or datetime.now(timezone.utc)
+    cutoff = datetime.fromisoformat(cutoff_iso)
+    interval = now - cutoff
+    if batch_size <= 0:
+        raise ValueError("kg_decay_tick_batch_size must be positive")
+    scheduled = isinstance(store, RelevanceScheduleStore)
     with guarded_board_write(
         board_id,
         operation="kg.relevance_decay_tick",
         owner_id="system:kg_decay_tick_handler",
         mutation_ref=f"cutoff:{cutoff_iso}",
     ) as lease:
+        generation, saved = store.relevance_schedule(board_id) if scheduled else ("", None)
+        if force or (saved and (saved.checked_at > now or saved.next_due - saved.checked_at != interval)):
+            saved = None
+        due = saved is None or now >= saved.next_due
+        if not due and not saved.pending:
+            lease.complete_without_graph_change()
+            return (0, 0)
+
+        audit_type = saved.audit_type if saved else NODE_TYPES[0]
+        audit_after = saved.audit_after if saved else None
+
+        async def assess():
+            nonlocal audit_type, audit_after
+            evaluated = candidates = written = 0
+            repairs = set(saved.pending if saved else ())
+            async with await registry.graph_transaction.begin(board_id) as scope:
+                def page(kind, cursor, mode, limit=batch_size):
+                    nonlocal evaluated, candidates, written
+                    rows = _fetch_stale_nodes(
+                        scope, kind, cutoff_iso, cursor, limit=limit, mode=mode,
+                    )
+                    if rows:
+                        repairs.difference_update(rows)
+                        result = score_relevance_batch(
+                            scope, board_id, rows, trigger="daily_tick", now=now, require_all=True,
+                        )
+                        evaluated += result.evaluated
+                        written += result.written
+                        candidates += len(rows)
+                    return rows
+
+                for kind in (NODE_TYPES if due else ()):
+                    cursor = None
+                    while True:
+                        rows = page(kind, cursor, "temporal" if saved else "initial")
+                        if len(rows) < batch_size:
+                            break
+                        cursor = rows[-1][1]
+                if saved and due:
+                    limit = min(batch_size, _AUDIT_PAGE_SIZE)
+                    rows = page(audit_type, audit_after, "audit", limit)
+                    if len(rows) == limit:
+                        audit_after = rows[-1][1]
+                    else:
+                        audit_type = NODE_TYPES[(NODE_TYPES.index(audit_type) + 1) % len(NODE_TYPES)]
+                        audit_after = None
+                if repairs:
+                    # A target may have been deleted since the failed event.
+                    repair = score_relevance_batch(
+                        scope, board_id, sorted(repairs), trigger="repair", now=now,
+                    )
+                    evaluated += repair.evaluated
+                    written += repair.written
+                    candidates += len(repairs)
+                if not written:
+                    await scope.rollback()
+            return evaluated, candidates, written
+
+        unchanged = False
         try:
-            return run_async_blocking(_run())
+            evaluated, candidates, written = run_async_blocking(assess())
+            unchanged = written == 0
         finally:
-            lease.ensure_durable()
+            # Only an explicitly successful rollback is a no-op. Keep the
+            # conservative path on any exception, including uncertain commit.
+            if unchanged:
+                lease.complete_without_graph_change()
+            else:
+                lease.ensure_durable()
+        if scheduled:
+            lease.ensure_owned(failure_phase="publish_relevance_schedule")
+            updated = RelevanceSchedule(
+                generation, now, now + interval, audit_type, audit_after,
+            ) if due else replace(saved, pending=())
+            store.save_relevance_schedule(board_id, updated)
+        return evaluated, candidates
 
 
 async def _persist_tick_run(
@@ -698,6 +664,7 @@ async def _run_daily_tick(
     board_id: str | None = None,
     batch_size: int | None = None,
     staleness_days: int | None = None,
+    force_full_rebuild: bool = False,
     delivery_watchdog_limit: int | None = None,
     delivery_redrive_limit: int | None = None,
     stale_sweep_budget: int | None = None,
@@ -768,7 +735,7 @@ async def _run_daily_tick(
                 _process_board_sync,
                 bid,
                 cutoff_iso,
-                batch_size=batch_size,
+                batch_size=batch_size, now=started_at, force=force_full_rebuild,
             )
             boards_processed += 1
             total_recomputed += recomputed
@@ -929,6 +896,7 @@ class KGDailyTickHandler:
                 tick_id=event.tick_id,
                 session=session,
                 board_id=event.board_id,
+                force_full_rebuild=event.force_full_rebuild,
                 clock=self._clock,
             )
         except KGTickAdmissionDeferred:

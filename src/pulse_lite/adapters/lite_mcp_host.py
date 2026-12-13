@@ -48,7 +48,7 @@ from pulse_lite.adapters.mcp_trace_middleware import install_trace_sink
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_board
 from pulse_lite.inbound.lite_mcp_cards import save_card
-from pulse_lite.inbound.lite_mcp_context import read_board_context
+from pulse_lite.inbound.lite_mcp_context import effective_design, read_board_context, read_effective_guideline, with_board_material
 from pulse_lite.inbound.lite_mcp_discovery import save_discovery
 from pulse_lite.inbound.lite_mcp_knowledge import query_knowledge_cypher, search_knowledge
 from pulse_lite.inbound.lite_mcp_knowledge_proposals import propose_knowledge, read_knowledge_proposal
@@ -189,12 +189,22 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_code_evidence_matrix(arguments, actor, uow)
     if target == "context" and target_id in {None, arguments["board_id"]} and profile in {None, "effective"}:
         return await read_board_context(**scope, **page)
+    if target in {"investigation_receipt", "code_evidence"}:
+        from pulse_lite.inbound.lite_mcp_evidence import read_proof
+        return await read_proof(**scope, target_id=target_id, kind=target)
+    if target == "guideline":
+        return await read_effective_guideline(**scope, guideline_id=target_id)
     if target == "board" and profile == "project":
         if target_id not in {None, arguments["board_id"]}:
             raise EntityNotFoundError("board", target_id)
         return await read_project(**scope)
     if target == "board" and profile == "overview":
         return await read_board_overview(arguments, actor, uow)
+    if target == "design_system" and profile == "effective":
+        await uow.begin_consistent_read()
+        design = await effective_design(**scope, target_id=target_id)
+        return {"result": design, "revision": design.get("content_sha256", "unavailable"),
+                "provenance": [{"type": "design_system", "id": target_id}]}
     if target == "design_system":
         return await read_design_system(**scope, target_id=target_id, profile=profile or "full")
     if target == "card" and profile == "detail":
@@ -241,6 +251,9 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
 async def _list(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
     entity_type = arguments["entity_type"]
     projection = arguments.get("projection", "summary")
+    if entity_type in {"guideline", "activity", "mention"}:
+        from pulse_lite.inbound.lite_mcp_directory import list_directory
+        return await list_directory(arguments, actor, uow)
     if entity_type == "board" and "board_id" not in arguments:
         return await list_granted_boards(arguments, actor, uow)
     scope = {"board_id": arguments["board_id"], "actor": actor, "uow": uow}
@@ -324,6 +337,12 @@ class _LiteTool(Tool):
                 )
             async with self._open_uow(actor) as uow:
                 payload = await self._handler(arguments, actor, uow)
+                if self.name in {"pulse_next", "pulse_report_progress"}:
+                    guide = await with_board_material(
+                        payload if self.name == "pulse_next" else payload["next"],
+                        board_id=board_id, actor=actor, uow=uow, known_revision=arguments.get("known_material_revision"),
+                    )
+                    payload = guide if self.name == "pulse_next" else {**payload, "next": guide}
                 if not self._output_validator.is_valid(payload):
                     raise LiteToolError(
                         "VALIDATION_ERROR", "response_contract_mismatch",
@@ -416,11 +435,19 @@ def build_lite_mcp_host(
         "Pulse Lite", version=__version__,
         instructions=(
             "Select a board with pulse_list(entity_type=board) on this connection. Copy items[].id into board_id. "
-            "Read pulse-lite://guides/bootstrap for the workflow from Story to delivery. "
+            "Use only the Pulse MCP tools and guides for Pulse operations. Read pulse-lite://guides/bootstrap. "
+            "Before changes, even on resumed work, use pulse_read target_type=context for board policy, "
+            "use pulse_next to read board_material.guidelines and design_system. Apply their text, constraints and tokens "
+            "through planning, implementation and verification. If content is missing, read target_type=guideline or "
+            "target_type=design_system profile=effective. Pause affected work if the pin is unavailable. "
+            "Use pulse_next for the assigned artifact. Resolve open decisions through choice Q&A with a recommendation "
+            "and allow_free_text=true. Use optional mockups, diagrams and Knowledge when useful. "
             "For Story-led work, link Ready Stories to a Draft Ideation. Complete the Ideation before deriving its "
             "Refinement, and complete the Refinement before deriving its Spec. Plan Tasks in Draft. "
+            "Record real prerequisites between Specs and between Tasks before validation. Keep independent work parallel. "
             "Validate and start the Spec, then start the selected Task and confirm In Progress before editing code. "
-            "Use pulse_next for pending work, execution and confirmation of delivery."
+            "Report checkpoints, criterion changes and scenario proof with pulse_report_progress. "
+            "Submit completeness and drift at finalization. Confirm Task and Spec completion through pulse_next."
         ),
         mask_error_details=True, strict_input_validation=False,
     )
@@ -456,38 +483,46 @@ def build_lite_mcp_host(
 
     admission_classes = {}
     for name, description, handler, read_only, commit_on_success in (
-        ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
+        ("pulse_project_save", "Create or edit a board, policy or bindings only when authorized. "
+         "For edits read pulse_read target_type=board profile=project for expected_revision. "
+         "Use guideline_preview before adoption. For automated proof use runner_request to request or check operator authorization on a Task.", save_project, False, True),
         ("pulse_resource_save", (
             "Create or edit optional HTML mockups, Mermaid architecture diagrams or Markdown Knowledge Base entries "
             "on an Ideation, Refinement or Spec. Set scope_ref.type to ideation, refinement or spec and scope_ref.id "
             "to the corresponding entity ID. See pulse-lite://guides/project-resources for examples. "
-            "Also supports attachments on eligible Cards."
+            "Stories also accept mockups. For UI work check result.design_system in the board context before authoring. "
+            "Supply the effective design_system_ref, design_system_version and actual design_system_evidence in patch. "
+            "Also supports attachments, diagram_preview, mockup_annotation, copy_answers and copy_mockups. For code_evidence start with start_investigation. See pulse-lite://guides/discovery."
         ), save_resource, False, True),
-        ("pulse_read", "Read a board-scoped entity or guide. Card detail and context include spec_links with saved requirement "
+        ("pulse_read", "Read a board-scoped entity or guide. Start with target_type=context. "
+         "For bound rules use target_type=guideline and target_id=effective_guidelines[].id. "
+         "For UI use target_type=design_system profile=effective and the bound ID. Read investigation_receipt or code_evidence by ID. For Task detail use target_type=card, profile=detail. "
+         "Card detail and context include spec_links with saved requirement "
          "and scenario IDs and the revisions for link edits. For a Spec, use detail to read its Project Structure and "
          "code_evidence_matrix to read inherited evidence, saved links and pending dispositions. Also supports history, "
          "allowed transitions, Spec evaluations, lineage, traceability, design system and Knowledge. "
          "In allowed_transitions, blocked_reason describes the current blocker and reason_codes lists possible failures. "
          "Use pulse_next for executable MCP arguments.", _read, True, False),
-        ("pulse_list", "Call with entity_type=board to discover boards on this agent connection. Copy the selected items[].id to board_id to list work inside that board. Use each item's name for selection only.", _list, True, False),
-        ("pulse_next", "Read next_step first. When it contains a tool, copy arguments and fill required_fields from real work. "
+        ("pulse_list", "Use guideline for the authorized catalog, activity for the board log and mention for your inbox. Call with entity_type=board to discover boards on this agent connection. Copy the selected items[].id to board_id to list work inside that board. Use each item's name for selection only.", _list, True, False),
+        ("pulse_next", "Read next_step first. Apply board_material when present. Only send known_material_revision for content already retained. When it contains a tool, copy arguments and fill required_fields from real work. "
          "After a write, use its next result or call pulse_next again. If blocked, follow the instruction before retrying. "
          "Get executable work, saved Task prerequisites in work.prerequisites, work.resume and instructions "
          "in work.reporting. Before editing code, start or resume the Task through pulse_transition and confirm "
          "lifecycle=in_progress with pulse_next. Check pending and confirm completion with pulse_next. "
          "For Ideation and Refinement, copy next_transition.arguments and add its required_fields to call pulse_transition. "
-         "For a planning Spec, follow validation_report. After validation, use start_execution.arguments when offered.",
+         "For a planning Spec, check precedences and follow validation_report. After validation, use start_execution.arguments when offered. "
+         "For blocked Specs use target_type=board with board_blockers.filter_type=spec_dependency_blocked.",
          next_progress, True, False),
-        ("pulse_report_progress", "Record a Task checkpoint, criterion results and Spec scenario proof. Criterion results advance the linked requirements in the dashboard and pulse_next. Copy revisions from work.reporting and consult pulse-lite://guides/progress.", report_progress, False, True),
+        ("pulse_report_progress", "Record a Task checkpoint, criterion results and Spec scenario proof. Criterion results advance the linked requirements in pulse_next. Copy revisions from work.reporting and consult pulse-lite://guides/progress.", report_progress, False, True),
         ("pulse_relation_save", "Record execution precedence with relation_type=precedes, source=prerequisite, target=dependent. "
          "Use the dependent Task revision, or the dependent Spec version and edition. See execution and specification guides for examples. "
          "Link a Ready Story to a Draft Ideation with relation_type=feeds_ideation, operation=add and the Story transition_revision. "
          "To attach a Task to a Spec child, use relation_type=link_task, operation=add, source=Task, target=child and spec_id. "
-         "Read the Task with pulse_read profile=detail for spec_links.spec_revision, spec_edition and card_revision. "
+         "Read the Task with pulse_read target_type=card profile=detail for spec_links.spec_revision, spec_edition and card_revision. "
          "Provide them as expected_revision, expected_edition and expected_card_revision, with a new request_id.", save_relation, False, True),
-        ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
-        ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
-        ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),
+        ("pulse_criterion_save", "Write a measurable acceptance criterion in Draft. Link it to requirements and disambiguate Task ownership when needed.", save_criterion, False, True),
+        ("pulse_scenario_save", "Write a Spec scenario in Draft. Set given, when, then, linked_criteria and the verification_method you can prove. Report results through pulse_report_progress.", save_scenario, False, True),
+        ("pulse_requirement_save", "Create or edit a typed requirement in Draft. Use pulse_next.spec_revision. Keep returned IDs for criteria, rules and responsible Tasks. See pulse-lite://guides/specification.", save_requirement, False, True),
         ("pulse_decision_save", "Save a decision in a Draft Spec or a Research Decision in a Draft Refinement. "
          "Use pulse_next for the current revision and pulse-lite://guides/discovery for research examples.",
          save_decision, False, True),
@@ -497,23 +532,25 @@ def build_lite_mcp_host(
             "For record_ambiguity, Ideation requires ambiguity_assessment.scope with Domains and Dependencies. "
             "Refinement uses score, summary and findings, with scope omitted. A positive score requires an anchored finding. "
             "Use pulse_next.next_step for the matching command and example. "
-            "For a Spec, action=validate previews or submits the same validation as the dashboard. "
+            "For a Spec, action=validate previews or submits the unified validation. "
             "Omit validation, request_id and expected_revision to preview. Submit the six evidence-based scores and concrete "
             "findings together. See pulse-lite://guides/specification for scoring anchors and the full request. "
             "For a Task in Validation, submit a Task review using action=review_task with task_validation when pulse_next offers it. "
             "If the client cannot read MCP resources, use pulse_read with target_type=resource and target_id set to that URI."
         ), save_transition, False, True),
         ("pulse_discovery_save", (
-            "Create or edit a Story, Ideation or Refinement. Pass the selected board_id, kind, request_id and patch "
+            "Create a Topic with kind=topic and patch.name when needed. Create or edit a Story, Ideation or Refinement. Pass the selected board_id, kind, request_id and patch "
             "at the top level. For a new Story, first list Topics and put title, description and topic_id in patch. "
             "To derive a Refinement, put the Done Ideation ID in patch.ideation_id. "
             "For an edit, add entity_id and the current expected_revision."
         ), save_discovery, False, True),
-        ("pulse_message_post", "Post a question, answer, choice or Card comment, or edit or delete your own Card comment.", post_message, False, True),
-        ("pulse_spec_save", "Create or edit a Spec, apply a Project Structure batch, or link inherited Code Evidence "
+        ("pulse_message_post", "Use mark_mentions_seen only for reviewed IDs. For decisions use message_type=choice, plausible alternatives, one recommended option and allow_free_text=true. "
+         "Reuse existing answers. Also post answers or manage your own Card comments.", post_message, False, True),
+        ("pulse_spec_save", "Create or edit a Spec, apply a Project Structure batch, use code_evidence_disposition for justified exceptions, or link inherited Code Evidence "
          "to a Spec item. To derive a Draft Spec from a Done Refinement, pass patch.refinement_id. "
          "Use the current Spec revision for edits and a unique request_id for writes.", save_spec, False, True),
-        ("pulse_card_save", "Create or edit a Task or Bug and its prerequisites. Define tests as Spec scenarios with pulse_scenario_save.", save_card, False, True),
+        ("pulse_card_save", "Create or edit a Task or Bug. patch.depends_on replaces ALL prerequisites, including clearing them with []. "
+         "To add one edge use pulse_relation_save with precedes. Define tests as Spec scenarios with pulse_scenario_save.", save_card, False, True),
         ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references. Pass board_id to search a specific board. Omit it to search published digests across your boards.", search_knowledge, True, False),
         ("pulse_knowledge_cypher", "Run a read-only Cypher query on the canonical graph of one accessible board. Use named nodes and explicit hops. See pulse-lite://guides/knowledge for examples.", query_knowledge_cypher, True, False),
         ("pulse_knowledge_propose", "Record a pending Knowledge proposal with verified sources.", propose_knowledge, False, True),

@@ -191,6 +191,20 @@ async def _write_message(
 
 async def post_message(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_write()
+    if "mark_mentions_seen" in arguments:
+        board_id = arguments["board_id"]
+        await _accessible_board(board_id, actor, uow)
+        key = dict(actor=actor, board_id=board_id, operation="pulse_message_post.seen",
+                   request_id=arguments["request_id"], request_digest=delivery_digest(arguments))
+        if replay := await uow.lite_progress.recall(**key):
+            return replay
+        marked, total = await uow.services.mark_mentions_seen(
+            board_id=board_id, agent_id=actor.actor_id, agent_name=actor.actor_name,
+            item_ids=arguments["mark_mentions_seen"],
+        )
+        response = {"marked_count": marked, "total_requested": total}
+        uow.lite_progress.remember(**key, response=response)
+        return response
     board_id, scope = arguments["board_id"], arguments["scope_ref"]
     await _accessible_board(board_id, actor, uow)
     key = {

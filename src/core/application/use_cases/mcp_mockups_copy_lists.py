@@ -262,6 +262,7 @@ class McpCopyMockupsToCardUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpCopyMockupsToCardResult:
 
         spec = await uow.services.specs.get_spec(command.spec_id)
@@ -396,7 +397,8 @@ class McpCopyMockupsToCardUseCase:
             payload(screen_mockups=existing),
             allow_card_resource_write=True,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpCopyMockupsToCardResult(
             copied=copied, total_on_card=len(existing), fallback=fallback
         )
@@ -450,6 +452,7 @@ class McpCopyQaToCardUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpPayloadResult:
 
         spec = await uow.services.specs.get_spec(command.spec_id)
@@ -487,7 +490,8 @@ class McpCopyQaToCardUseCase:
                 allow_free_text=False,
             ),
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpPayloadResult({"success": True, "copied": len(qa_items)})
 
 
@@ -687,6 +691,7 @@ class McpAnnotateMockupUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpPayloadResult:
         await require_authorization(
             actor,
@@ -731,7 +736,8 @@ class McpAnnotateMockupUseCase:
             update_class,
             **authored_base,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpPayloadResult({"success": True, "annotation": annotation})
 
 

@@ -792,7 +792,8 @@
         "minLength": 1,
         "maxLength": 255
       },
-      "uniqueItems": true
+      "uniqueItems": true,
+      "description": "Complete list of prerequisite Task IDs for this dependent. Replaces all saved prerequisites. [] clears them. Omit to preserve, or add one using pulse_relation_save with precedes."
     },
     "LiteCardKnowledgeSelection": {
       "type": "object",

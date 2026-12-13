@@ -11,8 +11,8 @@ services:
       dockerfile: Dockerfile
       target: pypi-runtime
       args:
-        PULSE_LITE_VERSION: "${PULSE_LITE_VERSION:-0.4.6}"
-    image: pulse-lite:${PULSE_LITE_VERSION:-0.4.6}
+        PULSE_LITE_VERSION: "${PULSE_LITE_VERSION:-0.4.7}"
+    image: pulse-lite:${PULSE_LITE_VERSION:-0.4.7}
     container_name: pulse-lite
     ports:
       - "127.0.0.1:8100:8100"

@@ -54,6 +54,11 @@
     "checkpoint": {
       "$ref": "#/$defs/DeliveryProgress",
       "description": "Save recovery details, changed files and remaining work with summary."
+    },
+    "known_material_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Optional. Only send the board_material.revision already read and retained in this session. Omit to receive full content."
     }
   },
   "additionalProperties": false,
@@ -715,7 +720,7 @@
               "properties": {
                 "inline_replay": {
                   "type": "object",
-                  "description": "For a repository test, supply exactly runner_ref and revision. Use steps and optional description for a Pulse HTTP replay.",
+                  "description": "For a repository test supply exactly runner_ref and revision. Pulse executes the replay through this MCP call.",
                   "properties": {
                     "runner_ref": {
                       "type": "string",

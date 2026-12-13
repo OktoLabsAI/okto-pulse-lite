@@ -21,6 +21,7 @@ from core.kg.interfaces.graph_errors import (
 )
 from core.kg.interfaces.graph_recovery import WalRecoveryReport
 from core.kg.interfaces.graph_runtime_store import (
+    RelevanceSchedule,
     GraphPurgeResult,
     GraphRuntimeBudgetSnapshot,
     GraphRuntimeObservationState,
@@ -886,6 +887,20 @@ class CommunityRoutedGraphRuntimeStore:
                     return _missing_runtime_state(board_id, generation=generation)
                 raise
             return provider.graph_state(board_id, generation=generation)
+
+    def relevance_schedule(self, board_id: str) -> tuple[str, RelevanceSchedule | None]:
+        from pulse_lite.adapters.relevance_schedule import load_schedule
+
+        with self._operation_window(board_id):
+            snapshot = self._resolver.acquire_board_route(board_id)
+            return snapshot.route_sha256, load_schedule(snapshot)
+
+    def save_relevance_schedule(self, board_id: str, schedule: RelevanceSchedule) -> None:
+        from pulse_lite.adapters.relevance_schedule import save_schedule
+
+        with self._operation_window(board_id):
+            snapshot = self._resolver.acquire_board_route(board_id)
+            save_schedule(snapshot, schedule)
 
     def exists(self, board_id: str) -> bool:
         with self._operation_window(board_id):

@@ -27,8 +27,12 @@
         "criterion",
         "scenario",
         "resource",
-        "decision"
-      ]
+        "decision",
+        "guideline",
+        "mention",
+        "activity"
+      ],
+      "description": "Start with board, then topic for Stories. Use card for Task lists, scenario for Spec tests and resource for inherited material. Use guideline for authorized catalog revisions, mention for your own inbox and activity for the board log."
     },
     "filter": {
       "$ref": "#/$defs/LiteFilter"
@@ -56,6 +60,19 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 9223372036854775807
+    },
+    "include_seen": {
+      "type": "boolean"
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "card_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
     }
   },
   "additionalProperties": false,
@@ -429,8 +446,6 @@
                     "type": "string",
                     "enum": [
                       "draft",
-                      "review",
-                      "approved",
                       "validated",
                       "in_progress",
                       "done",
@@ -489,8 +504,6 @@
                     "type": "string",
                     "enum": [
                       "draft",
-                      "review",
-                      "approved",
                       "evaluating",
                       "done",
                       "cancelled"
@@ -549,8 +562,6 @@
                     "enum": [
                       "draft",
                       "evaluating",
-                      "review",
-                      "approved",
                       "done",
                       "cancelled"
                     ]
@@ -821,6 +832,114 @@
             "required": [
               "parent_id",
               "parent_type"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "guideline"
+          }
+        }
+      },
+      "then": {
+        "propertyNames": {
+          "enum": [
+            "board_id",
+            "entity_type",
+            "limit",
+            "offset"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "mention"
+          }
+        }
+      },
+      "then": {
+        "propertyNames": {
+          "enum": [
+            "board_id",
+            "entity_type",
+            "limit",
+            "offset",
+            "include_seen"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "activity"
+          }
+        }
+      },
+      "then": {
+        "propertyNames": {
+          "enum": [
+            "board_id",
+            "entity_type",
+            "limit",
+            "cursor",
+            "action",
+            "card_id"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "include_seen"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entity_type": {
+            "enum": [
+              "mention"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entity_type": {
+            "enum": [
+              "activity"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "card_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entity_type": {
+            "enum": [
+              "activity"
             ]
           }
         }

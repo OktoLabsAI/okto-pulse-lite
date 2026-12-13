@@ -117,9 +117,9 @@ async def test_planning_context_matches_native_profiles_without_writes(tmp_path,
                     assert full["result"]["functional_requirements"][0]["id"] == "fr_a"
                     assert [entry["id"] for entry in full["result"]["decisions"]] == ["active"]
                     checklist = full["result"]["gate_readiness"]["spec_checklist"]
-                    assert checklist["mode"] is None and checklist["allowed"] is False
-                    assert checklist["reason"] == "checklist_validation_binding_snapshot_missing"
-                    assert checklist["configuration_error"]["details"]["gate_type"] == "spec_checklist"
+                    # No checklist was selected on this board.
+                    assert checklist["mode"] == "off" and checklist["allowed"] is True
+                    assert not checklist.get("configuration_error")
 
             foreign = await read("ideation", "foreign")
             assert foreign.structuredContent["error"]["code"] == "NOT_FOUND"

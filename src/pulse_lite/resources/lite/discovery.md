@@ -9,8 +9,17 @@ with the current entity as `scope_ref`. See the
 [Project resources guide](pulse-lite://guides/project-resources) for each format.
 
 List Topics with `pulse_list` using `entity_type: "topic"`. Use an existing
-Topic ID in `patch.topic_id`. If the Board has no Topics, ask its operator to
-create one in the dashboard before authoring a Story.
+Topic ID in `patch.topic_id`. If none fits and Topic creation is authorized,
+create it once. Use `entity.id` for the Story. On a name conflict reuse
+the existing Topic.
+
+```json pulse_discovery_save
+{"board_id":"board","kind":"topic","request_id":"topic-1","patch":{"name":"Product onboarding"}}
+```
+
+Recheck the list before authoring the Story.
+A Story may carry an optional mockup. Use `pulse_resource_save` with
+`scope_ref.type=story` after checking the effective Design System.
 
 Use `projection: "native"` for Board lists with link and derivation filters.
 Put a Story's Topic ID or a Refinement's Ideation ID in `filter.parent_id`.
@@ -22,6 +31,13 @@ Put a Story's Topic ID or a Refinement's Ideation ID in `filter.parent_id`.
 `pulse_discovery_save` also accepts `ideation` and `refinement`. Edits need
 `entity_id` and the current `pulse_next.transition_revision` as
 `expected_revision`.
+
+Before creating a new Ideation, list existing Draft Ideations and check
+their problem statements and Story links. Use a matching Draft when possible.
+
+```json pulse_discovery_save
+{"board_id":"board","kind":"ideation","request_id":"idea-1","patch":{"title":"Visible retry status","problem_statement":"Users cannot tell whether a failed save is being retried."}}
+```
 
 ### Link a Ready Story to an Ideation
 
@@ -62,6 +78,10 @@ can be returned during a transition.
 Use `revise` to return to Draft for
 material changes or `cancel` with a reason to cancel an unfinished Ideation.
 A Refinement also moves from Draft to Evaluate and then to Done. Use `evaluate`, `complete` and `revise` with the current transition revision.
+
+Use `patch.scope_assessment` only for scoping notes. Formal scores belong
+in the evaluation below. A Dependencies score measures coordination complexity.
+Use `pulse_relation_save` during Spec planning for execution order.
 
 ### Evaluate an Ideation
 
@@ -228,10 +248,36 @@ Use Code Evidence for source observations that need verifiable provenance.
 Capture existing code, scaffolding or constraints at the inspected revision.
 Describe proposed files and functions in the Refinement or Spec.
 
-An authorized agent with source access can submit Code Evidence through the
-local REST API. Under `/api/v1/boards/{board_id}`, start the investigation with
-`POST /code-investigations`, submit the observed state at
-`POST /code-investigations/{request_id}/receipts`, then submit the observation
-with `POST /code-evidence` using the accepted receipt. Use the API schema in
-`/docs`. Cite the resulting Evidence ID in the Research Decision when it
-supports the choice. The Code Evidence tab shows the submitted observation.
+Before recording a Research Decision, check the Refinement's existing
+research, answers and Knowledge. Cite available evidence IDs and actual
+observations with their revision. In greenfield work distinguish proposed
+paths from inspected files. A Research Decision records a conclusion.
+It does not issue an investigation receipt.
+
+For a formal observation, use `pulse_resource_save` with
+`resource_type=code_evidence` and one operation per request.
+
+```json pulse_resource_save
+{"board_id":"board","request_id":"inspect-1","resource_type":"code_evidence",
+ "start_investigation":{"subject_type":"refinement","subject_id":"ref-1","expected_subject_version":3}}
+```
+
+1. Use the current subject version. Inspect the requested scope with the
+   capabilities in `result.request.required_capabilities`. Keep the challenge
+   private. Retry an interrupted start with the same request and body.
+2. Send `submit_receipt` with a fresh outer `request_id`. Inside it set
+   `request_id=result.request.id`, `challenge_token=result.challenge_token`,
+   `contract_version=2`, actual `capabilities`, `observed_at`, `tooling`
+   (tool_id, tool_version, method_id), `outcome` and the observed source,
+   revision, workspace state and omissions. Record partial or unavailable
+   honestly. Read `pulse_read` with `target_type=investigation_receipt`
+   and `target_id=result.receipt.id` to check currentness.
+3. For applicable findings submit `submit_evidence` with that
+   `investigation_receipt_id`, parent, selector, claim, source role,
+   relevance, baseline provenance and real content hashes. Follow the
+   operation's input schema. Read the returned ID via `pulse_read`
+   with `target_type=code_evidence` before linking it to a Spec.
+4. When implementation targets are needed use `create_target` for the
+   Task's proposed selector and intent, `resolve_target` with the receipt,
+   and `target_execution` with the resulting observation. Report Task
+   progress and scenario results only through `pulse_report_progress`.

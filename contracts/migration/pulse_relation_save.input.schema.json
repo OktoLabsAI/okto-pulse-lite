@@ -10,15 +10,22 @@
       "maxLength": 36
     },
     "source": {
-      "$ref": "#/$defs/LiteEntityReference"
+      "$ref": "#/$defs/LiteEntityReference",
+      "description": "For precedes, the item that must finish first."
     },
     "target": {
-      "$ref": "#/$defs/LiteEntityReference"
+      "$ref": "#/$defs/LiteEntityReference",
+      "description": "For precedes, the dependent item whose revision is required."
     },
     "relation_type": {
       "type": "string",
-      "minLength": 1,
-      "maxLength": 255
+      "enum": [
+        "link_task",
+        "feeds_ideation",
+        "precedes",
+        "corrects"
+      ],
+      "description": "precedes links two Specs or two Cards, prerequisite first. feeds_ideation links a Ready Story to a Draft Ideation. link_task assigns a Task to a Spec item. corrects links a corrective Bug."
     },
     "operation": {
       "type": "string",
@@ -37,12 +44,12 @@
     "expected_revision": {
       "type": "integer",
       "minimum": 0,
-      "description": "For link_task, copy result.spec_links.spec_revision from the Task detail."
+      "description": "precedes: dependent Task revision or dependent spec_revision. feeds_ideation: Story transition_revision. link_task: result.spec_links.spec_revision."
     },
     "expected_edition": {
       "type": "integer",
       "minimum": 1,
-      "description": "For link_task, copy result.spec_links.spec_edition from the same Task detail."
+      "description": "precedes between Specs: dependent spec_edition. link_task: result.spec_links.spec_edition."
     },
     "spec_id": {
       "type": "string",
@@ -439,6 +446,67 @@
             }
           ]
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "relation_type": {
+            "const": "precedes"
+          }
+        }
+      },
+      "then": {
+        "oneOf": [
+          {
+            "properties": {
+              "source": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "spec"
+                    ]
+                  }
+                }
+              },
+              "target": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "spec"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "source": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "task",
+                      "bug",
+                      "card"
+                    ]
+                  }
+                }
+              },
+              "target": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "task",
+                      "bug",
+                      "card"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     }
   ],

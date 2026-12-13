@@ -314,7 +314,8 @@
           ]
         },
         "allow_free_text": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Set true on choice questions so the respondent can add an observation."
         }
       },
       "additionalProperties": false,
@@ -601,6 +602,39 @@
           ]
         }
       ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "mark_mentions_seen": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "board_id",
+        "request_id",
+        "mark_mentions_seen"
+      ],
+      "additionalProperties": false
     }
   ],
   "$defs": {
@@ -619,7 +653,8 @@
           "pattern": "\\S"
         },
         "recommended": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "For a decision recommend exactly one option. Explain the tradeoff."
         },
         "tradeoff": {
           "anyOf": [

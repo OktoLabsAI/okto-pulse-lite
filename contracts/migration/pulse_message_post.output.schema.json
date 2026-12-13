@@ -64,6 +64,22 @@
     {
       "type": "object",
       "properties": {
+        "marked_count": {
+          "type": "integer"
+        },
+        "total_requested": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "marked_count",
+        "total_requested"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
         "error": {
           "$ref": "#/$defs/LiteError"
         }

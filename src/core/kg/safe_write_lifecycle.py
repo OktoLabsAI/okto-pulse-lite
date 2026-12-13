@@ -33,6 +33,8 @@ the owner_token presented to it.
 from __future__ import annotations
 
 import logging
+from contextlib import contextmanager
+from contextvars import ContextVar
 from core.runtime_context import runtime_lock, runtime_state
 import uuid
 from dataclasses import dataclass
@@ -266,6 +268,35 @@ def _conservative_health_classifier(
     return "recovery_needed"
 
 
+@dataclass
+class LifecycleExecution:
+    """Opaque adapter receipt shared only by steps of this guarded apply."""
+
+    board_id: str
+    checkpoint: object | None = None
+
+
+_execution: ContextVar[LifecycleExecution | None] = ContextVar(
+    "kg_safe_write_execution", default=None,
+)
+
+
+def current_lifecycle_execution(board_id: str) -> LifecycleExecution | None:
+    execution = _execution.get()
+    return execution if execution and execution.board_id == board_id else None
+
+
+@contextmanager
+def _lifecycle_execution(board_id: str):
+    execution = LifecycleExecution(board_id)
+    token = _execution.set(execution)
+    try:
+        yield
+    finally:
+        execution.checkpoint = None
+        _execution.reset(token)
+
+
 class KGSafeWriteLifecycle:
     """Apply the safe write lifecycle around a embedded graph backend mutation.
 
@@ -387,7 +418,7 @@ class KGSafeWriteLifecycle:
             raise
 
         applied: list[str] = []
-        with under_safe_write(board_id, owner_token, operation):
+        with under_safe_write(board_id, owner_token, operation), _lifecycle_execution(board_id):
             for step in steps:
                 try:
                     result = self._step(board_id, graph_type, step)

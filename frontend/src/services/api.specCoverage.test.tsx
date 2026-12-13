@@ -48,3 +48,17 @@ it('preserves transport refusal without retrying the activation', async () => {
   await expect(result.current.activateBoardRuntime('board')).rejects.toThrow('unavailable');
   expect(client.fetchJson).toHaveBeenCalledTimes(1);
 });
+
+it('shares only simultaneous activations of the same board across consumers', async () => {
+  client.fetchJson.mockClear();
+  client.fetchJson
+    .mockResolvedValueOnce({ board_id: 'one', state: 'ready' })
+    .mockResolvedValueOnce({ board_id: 'two', state: 'ready' })
+    .mockResolvedValueOnce({ board_id: 'one', state: 'ready' });
+  const a = renderHook(() => useDashboardApi()).result.current;
+  const b = renderHook(() => useDashboardApi()).result.current;
+  await Promise.all([a.activateBoardRuntime('one'), b.activateBoardRuntime('one'), a.activateBoardRuntime('two')]);
+  expect(client.fetchJson).toHaveBeenCalledTimes(2);
+  await b.activateBoardRuntime('one');
+  expect(client.fetchJson).toHaveBeenCalledTimes(3);
+});

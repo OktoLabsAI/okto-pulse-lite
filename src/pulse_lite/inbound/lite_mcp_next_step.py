@@ -1,10 +1,10 @@
 """One actionable instruction per pulse_next response."""
 
 _TRANSITION_INSTRUCTIONS = {
-    "evaluate": "Move this artifact into evaluation. Then call pulse_next again.",
+    "evaluate": "Check scope, applicable guidelines and open questions first. Then evaluate and refresh pulse_next.",
     "record_ambiguity": "Review the artifact and its Q&A. Submit the current evaluation, then call pulse_next again.",
     "complete": "Submit completion and use pulse_next to confirm it.",
-    "start": "Start this work and use pulse_next to confirm In Progress before editing code.",
+    "start": "Check prerequisites and applicable guidelines. Start this work and use pulse_next to confirm In Progress before editing code.",
     "resume": "Resume this Task, verify the saved workspace and confirm In Progress before editing code.",
     "reopen": "Reopen this Task for rework and confirm In Progress before editing code.",
     "review_task": "Review the current evidence against the Board policy, submit task_validation and confirm the result with pulse_next.",
@@ -42,6 +42,7 @@ def _spec_plan(report):
         fields = tuple(dict.fromkeys(field for item in remaining if item.get("tool") == "pulse_transition"
                                      for field in item["fields"]))
         return _step(
+            "Check real Spec and Task prerequisites before validation. Use pulse_relation_save with precedes only when needed. "
             "Submit the current Spec once using the validation report. Include only requested evidence supported by your review. "
             "Refresh pulse_next and check the outcome.",
             tool=submission["tool"], arguments=submission["arguments"], fields=("request_id", *fields),
@@ -72,6 +73,13 @@ def _spec_plan(report):
 def _pending_step(board_id, guide, items):
     item = next((item for item in items if item["blocking"]), None)
     ref = guide["target"]
+    if item and ref["type"] == "spec" and item["next_action"] == "read_spec_dependencies":
+        return _step(
+            "Read result.edges to find the prerequisite Specs. Check pulse_next for each unfinished predecessor "
+            "before starting the dependent Spec.", state="blocked",
+            tool="pulse_read", arguments={"board_id": board_id, "target_type": "lineage",
+                                         "profile": "dependencies", "target_id": f"spec:{ref['id']}"},
+        )
     if item and item["next_action"] == "read_pending_questions":
         return _step(
             "Read the unanswered questions. Use existing answers or ask the responsible person before advancing.",
@@ -202,14 +210,23 @@ def _scenario_step(work, reporting, item):
             }
         else:
             instruction = (
-                f"Scenario {scenario_id} requires automated proof. On the Pulse host, authorize the external product "
-                "repository once using the pulse-lite test-runner --project command in the progress guide. "
-                "Remote MCP clients need the repository enrolled on that host once. "
-                "Use verification.inline_replay with the registered runner_ref and full Git commit. "
-                "For tests of Pulse's own API, use declarative inline steps or a registered verification.manifest_ref. "
-                "See work.verification_setup and the progress guide."
+                f"Scenario {scenario_id} requires automated proof. No external runner is visible for this scenario. "
+                "For repository tests request authorization once with pulse_project_save runner_request. Recheck work.verification_setup "
+                "after enrollment. Use pulse_report_progress with the returned runner_ref and full Git commit. "
+                "Use verification.manifest_ref only for a registered replay applicable to this scenario."
             )
             if status == "scenario_blocked":
+                args = reporting["arguments"]
+                if {"board_id", "card_id", "expected_revision"} <= args.keys():
+                    return _step(
+                        instruction + " If already requested, check the Task discussion and continue independent work.",
+                        state="blocked", tool="pulse_project_save",
+                        arguments={"board_id": args["board_id"], "runner_request": {
+                            "card_id": args["card_id"], "expected_card_revision": args["expected_revision"],
+                            "scenario_id": scenario_id,
+                        }},
+                        fields=("request_id", "runner_request.source_ref"),
+                    )
                 return _step(instruction + " Once proof is available, refresh pulse_next and submit the result.", state="blocked")
             instruction += " If proof cannot be run, record blocked once with the prerequisite in notes."
     elif method in {"inspection", "demonstration", "static_analysis"}:
@@ -275,7 +292,7 @@ def primary_next_step(board_id, guide, pending):
     if kind == "board":
         if pending:
             return _read_next(board_id, pending[0]["source_ref"], pending[0]["reason"])
-        return _step("The Board progress summary has no pending Specs. List Stories or Ideations to continue planning.",
+        return _step("The Board progress summary has no pending Specs. List Stories, Ideations and Refinements to check discovery work.",
                      state="no_action")
     if status == "cancelled":
         return _step("This scope is cancelled.", state="no_action")
@@ -287,7 +304,7 @@ def primary_next_step(board_id, guide, pending):
         if status in {"draft", "triage"} and "transition:ready" in actions:
             return _transition(board_id, guide, "complete", instruction="Mark the Story Ready so it can be linked to an Ideation.")
         if status == "ready":
-            return _step("Choose a Draft Ideation and link the Ready Story using feeds_ideation.",
+            return _step("List Ideations and select a matching Draft. If none fits, create one with pulse_discovery_save. Link it using feeds_ideation.",
                          tool="pulse_relation_save", arguments={
                              "board_id": board_id, "source": ref, "relation_type": "feeds_ideation", "operation": "add",
                              "expected_revision": guide["transition_revision"],

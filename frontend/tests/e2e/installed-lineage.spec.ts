@@ -30,18 +30,7 @@ function graphRead(page: Page, mode: 'lineage' | 'dependency'): Promise<Response
 }
 
 async function openSpec(page: Page, spec: string) {
-  const activation = page.waitForResponse(response =>
-    response.request().method() === 'POST'
-    && new URL(response.url()).pathname.endsWith('/runtime/activate')
-    && response.ok(),
-  );
-  const activationWarning = page.getByRole('alert').filter({
-    hasText: 'You can still use this board. Refresh the board to try again.',
-  });
-  // Board selection activates its graph separately from the relational lineage view.
-  const settled = Promise.race([activation, activationWarning.waitFor({ state: 'visible' })]);
   await page.goto('/?accept_terms=1');
-  await settled;
   await page.getByRole('button', { name: 'Specs', ...exact }).click();
   return page.getByRole('heading', { name: spec, ...exact })
     .locator('xpath=ancestor::*[.//button[@title="Open lineage graph"]][1]')

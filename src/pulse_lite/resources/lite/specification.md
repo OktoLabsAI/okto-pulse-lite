@@ -32,6 +32,43 @@ optional HTML mockup, Mermaid architecture diagram or Markdown Knowledge Base
 entry. See the [Project resources guide](pulse-lite://guides/project-resources)
 for each format.
 
+## Build one delivery path in Draft
+
+Read the current context and applicable guidelines before defining scope.
+Derive the Spec from the completed source. Check for an existing linked
+Spec first. Include real implementation and test work in the plan.
+
+```json pulse_spec_save
+{"board_id":"board","request_id":"spec-create","patch":{"title":"Save feedback","refinement_id":"refinement-id"}}
+```
+
+Use the returned IDs below. Recheck `pulse_next` on the Spec after each write.
+Replace every sample `expected_revision` with its latest `spec_revision`.
+
+```json pulse_requirement_save
+{"board_id":"board","spec_id":"spec","kind":"functional","request_id":"fr-create","expected_revision":1,"patch":{"text":"Show confirmation after a successful save."}}
+```
+
+```json pulse_criterion_save
+{"board_id":"board","spec_id":"spec","request_id":"ac-create","expected_revision":2,"patch":{"text":"After save succeeds, Saved is visible next to the button.","requirement_links":[{"requirement_type":"functional_requirement","requirement_id":"fr-id"}]}}
+```
+
+```json pulse_scenario_save
+{"board_id":"board","spec_id":"spec","request_id":"scenario-create","expected_revision":3,"patch":{"title":"Confirm save","given":"An edited record","when":"Saving succeeds","then":"Saved appears next to the button","linked_criteria":["ac-id"],"verification_method":"demonstration"}}
+```
+
+```json pulse_card_save
+{"board_id":"board","card_type":"task","spec_id":"spec","request_id":"task-create","patch":{"title":"Render save feedback","functional_requirement_ids":["fr-id"]}}
+```
+
+Confirm `card.spec_links`, then check `validation_report.remaining_work`.
+Use [Execution](pulse-lite://guides/execution) for Task prerequisites.
+Verify inherited resources and decide whether a dedicated implementation
+plan, architecture, Knowledge entry or mockup would change the outcome.
+Use the appropriate requirement kind for rules, technical constraints, API
+contracts, integrations and observability. Add decisions with their
+rationale, alternatives and verification obligations when applicable.
+
 ## Project Structure
 
 Author a tree when it helps agents locate code or find what a Task will
@@ -91,9 +128,9 @@ After defining the scenarios, call `pulse_next` on the Spec and read
 scenarios as part of their Tasks. One project runner can execute the external
 repository's tracked tests for the board. The runner is needed to record proof.
 Eligible Tasks can start while tests and setup are being prepared. Keep
-`automated_test` for outcomes the plan expects a test to assert. Tests of the
-Pulse API can use declarative HTTP steps. See the progress guide for registration
-and submission.
+`automated_test` for outcomes the plan expects a test to assert. Use the
+[Progress guide](pulse-lite://guides/progress) for proof submission.
+If no authorized runner is visible, identify the affected scenarios early.
 
 ## Code Evidence Matrix
 
@@ -123,9 +160,11 @@ whose behavior or constraint the evidence actually explains.
 }
 ```
 
-If the evidence does not apply, explain why and ask an authorized Board user
-to record a disposition on that row in **Code Evidence Matrix**. Run the
-same validation again after linking or after the disposition is saved.
+If the evidence does not apply and the decision is authorized, use the
+same `pulse_spec_save` envelope with `code_evidence_disposition` instead
+of a link. Provide `evidence_id`, `disposition` (`not_relevant`, `superseded`
+or `deferred`) and a concrete `justification`. Recheck the matrix. For a
+missing observation follow [Code Evidence](pulse-lite://guides/discovery).
 
 For example, use `pulse_requirement_save` to record an observability
 requirement and `pulse_criterion_save` to add an observable outcome. Link a
@@ -171,11 +210,20 @@ Verify the saved edge with `pulse_read`, `target_type: "lineage"`,
 Inspect `result.edges` for the prerequisite-to-dependent direction, then use
 `pulse_next` on the dependent Spec to confirm which work can start.
 
+To locate blocked Specs across the board, use this diagnostic query.
+
+```json pulse_next
+{"board_id":"board","target_type":"board","target_id":"board","board_blockers":{"filter_type":"spec_dependency_blocked"}}
+```
+
+Read `board_blockers.blockers[].evidence.blocking_specs`. Call `pulse_next`
+on the unfinished predecessor. When it completes, recheck the dependent.
+If the reference is inaccessible, request access and continue independent work.
+
 ## Check and submit validation
 
 Call `pulse_next` with `board_id`, `target_type: "spec"` and `target_id`.
-Read `validation_report.remaining_work`, the same pending work shown by
-**Check pending work** in the dashboard. Follow each entry's `instruction`,
+Read `validation_report.remaining_work` for the current pending items. Follow each entry's `instruction`,
 `source_ref`, `tool` and `fields` when present. Copy `arguments` when the report
 provides them and add the requested fields and a new `request_id`. For Spec
 planning, use `next_step` to identify the first actionable instruction and
@@ -270,7 +318,7 @@ Read planning context with `pulse_read`, `target_type: "spec"` and
    sequencing or Task scope, read that Card with `pulse_read`,
    `target_type: "card"`, `profile: "detail"`. `result.spec_links` shows saved
    links. If `review_scope.truncated` is true, use the Spec details and its
-   Card IDs to inspect the rest. Use `remaining_work` for plan gaps. Trace verification through the
+   Card IDs to inspect additional items. Use `remaining_work` for plan gaps. Trace verification through the
    Spec's criteria and scenarios, including failure paths and boundaries where
    material. A link confirms a relationship. Read both ends to check what it
    covers. Tests are planned here. Execution evidence is recorded during delivery.

@@ -9,8 +9,6 @@ from sqlalchemy import select
 
 from core.application.use_cases.base import ActorContext
 from core.application.use_cases.boards_crud import UpdateBoardCommand, UpdateBoardUseCase
-from core.application.use_cases.policy_governance import PreviewGuidelineImpactCommand, PreviewGuidelineImpactUseCase
-from core.domain.guideline_policy import GuidelineEnforcement
 from core.kg.interfaces.graph_errors import GraphLockContention
 from core.kg.interfaces.graph_runtime_store import GraphRuntimeObservationState
 from core.domain.spec_qualitative_assessment import spec_qualitative_thresholds
@@ -148,6 +146,22 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             context = (await call("pulse_read", board_id=board_id, target_type="context"))["result"]
             assert context["design_system"]["effective"]["design_system_id"] == design.id
             assert context["effective_guidelines"][0]["id"] == guideline_id
+            rule = await call("pulse_read", board_id=board_id, target_type="guideline", target_id=guideline_id)
+            assert rule["result"]["content"] == "Provide an accessible name for each control."
+            assert rule["revision"] == context["effective_guidelines"][0]["content_ref"]
+            assert rule["result"]["content_sha256"] == context["effective_guidelines"][0]["content_sha256"]
+            await call("pulse_read", board_id=board_id, target_type="guideline", target_id="missing", error="NOT_FOUND")
+            for kind in ("guideline", "mention", "activity"):
+                listing = await call("pulse_list", board_id=board_id, entity_type=kind, limit=2)
+                assert listing["entity_type"] == kind and len(listing["items"]) <= 2
+            topic = dict(board_id=board_id, kind="topic", request_id="topic-1", patch={"name": "Product"})
+            saved = await call("pulse_discovery_save", **topic)
+            assert saved["entity"]["board_id"] == board_id
+            assert saved == await call("pulse_discovery_save", **topic)
+            await call("pulse_discovery_save", **dict(topic, patch={"name": "Other"}), error="CONFLICT")
+            diagram = await call("pulse_resource_save", board_id=board_id, resource_type="diagram_preview",
+                                 request_id="diagram-check", mermaid="flowchart LR\n A --> B")
+            assert diagram["result"]["valid"], diagram
             catalog_read = {"board_id": board_id, "target_type": "design_system", "target_id": design.id}
             full = await call("pulse_read", **catalog_read)
             assert full["result"]["payload"] == design_payload
@@ -165,17 +179,24 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             await call("pulse_read", **catalog_read, limit=1, error="VALIDATION_ERROR")
             await call("pulse_read", **{**catalog_read, "board_id": "foreign"}, error="NOT_FOUND")
 
+            query = dict(board_id=board_id, target_type="board", target_id=board_id)
+            material = (await call("pulse_next", **query))["board_material"]
+            assert material["guidelines"][0]["content"] == rule["result"]["content"]
+            assert material["design_system"]["payload"] == design_payload
+            known = dict(query, known_material_revision=material["revision"])
+            cached = (await call("pulse_next", **known))["board_material"]
+            assert cached["unchanged"] and "content" not in cached["guidelines"][0]
+            assert "payload" not in cached["design_system"]
+            proposal = dict(board_id=board_id, expected_revision=initial["revision"], request_id="preview",
+                            guideline_preview=dict(guideline_id=guideline_id, revision_id=head.revision_id,
+                                                   priority=2, enforcement="advisory", minimum_confidence=70))
+            preview = await call(**proposal)
+            assert preview == await call(**proposal)
+            assert preview["impact"]["priority"] == 2
+            assert (await read())["revision"] == initial["revision"]
             scoped = await authorize(board_id)
-            async with uows(actor=scoped) as uow:
-                preview = await PreviewGuidelineImpactUseCase().execute(
-                    PreviewGuidelineImpactCommand(board_id, guideline_id, 2, GuidelineEnforcement.ADVISORY, 70, {}, "review"),
-                    actor=scoped, uow=uow,
-                )
             edit = {"board_id": board_id, "expected_revision": initial["revision"], "request_id": "update",
-                    "patch": {"name": "Edited", "gate_policy": {"require_full_context_for_critical_actions": False}, "guidelines": [{
-                        "action": "adopt", "guideline_id": guideline_id,
-                        "impact_receipt_id": preview.receipt.impact_receipt_id, "impact_digest": preview.receipt.impact_digest,
-                    }]}}
+                    "patch": {"name": "Edited", "gate_policy": {"require_full_context_for_critical_actions": False}, "guidelines": [preview["adoption"]]}}
             edited = await call(**edit)
             assert edited == await call(**edit)
             assert edited["changed_fields"] == ["gate_policy.require_full_context_for_critical_actions", "guidelines", "name"]
@@ -193,6 +214,11 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             effective = context["design_system"]["effective"]
             assert effective["pinned_version"] == 1 and effective["catalog_version"] == 2
             assert effective["version_is_current"] is False
+            changed = (await call("pulse_next", **known))["board_material"]
+            assert not changed["unchanged"] and changed["guidelines"][0]["priority"] == 2
+            pinned = (await call("pulse_read", **catalog_read, profile="effective"))["result"]
+            assert pinned == changed["design_system"]
+            assert pinned["state"] == "pinned_version_unavailable" and "payload" not in pinned
 
             async with uows(actor=owner) as uow:
                 await UpdateBoardUseCase().execute(

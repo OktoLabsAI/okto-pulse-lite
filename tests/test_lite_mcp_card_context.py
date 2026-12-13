@@ -101,7 +101,13 @@ async def test_card_context_preserves_native_profiles_and_one_snapshot(tmp_path,
                 response = await read(card_id, **options)
                 assert not response.isError, response.content
                 current = response.structuredContent
-                assert current["result"] == json.loads(await legacy.fn(board_id="work", card_id=card_id, **options))
+                native = json.loads(await legacy.fn(board_id="work", card_id=card_id, **options))
+                assert {k: v for k, v in current["result"].items() if k != "spec_links"} == native
+                if card_id == "task" and not options:
+                    links = current["result"]["spec_links"]
+                    assert links["board_id"] == "work"
+                    assert links["card_revision"] > 0
+                    assert links["spec_revision"] > 0
                 assert current["provenance"] == [{"type": "card", "id": card_id}]
                 data = current["result"]
                 if card_id == "task":

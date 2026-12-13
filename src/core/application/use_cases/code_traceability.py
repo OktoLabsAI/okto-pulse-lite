@@ -850,6 +850,7 @@ class StartCodeInvestigationUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> StartCodeInvestigationResult:
         # Acquire writer admission before policy/subject reads and request CAS.
         await uow.begin_write()
@@ -924,7 +925,7 @@ class StartCodeInvestigationUseCase:
             selector_scope_digest=started.request.selector_scope_digest,
             request_payload_sha256=started.request.request_payload_sha256,
         )
-        if not started.replayed:
+        if commit_changes and not started.replayed:
             await commit(uow)
         return StartCodeInvestigationResult(
             request=CodeInvestigationRequestView.from_domain(started.request),
@@ -945,6 +946,7 @@ class SubmitCodeInvestigationReceiptUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> SubmittedCodeInvestigationReceiptResult:
         # Admit this write before policy/request reads so a concurrent writer
         # cannot take ownership between validation and the receipt/head CAS.
@@ -1050,7 +1052,8 @@ class SubmitCodeInvestigationReceiptUseCase:
             context_contract_version=receipt.context_contract_version,
         )
         if not submitted.replayed:
-            await commit(uow)
+            if commit_changes:
+                await commit(uow)
             observe_code_traceability_metric(
                 METRIC_CODE_INVESTIGATION_RECEIPT_TOTAL,
                 labels={
@@ -1172,6 +1175,7 @@ class SubmitCodeEvidenceUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> CodeEvidenceMutationResult:
         policy = await _load_policy(board_id=command.board_id, uow=uow)
         await _authorize(
@@ -1218,7 +1222,7 @@ class SubmitCodeEvidenceUseCase:
             payload_sha256=evidence.payload_sha256,
             **_code_evidence_event_context(evidence),
         )
-        if not result.replayed:
+        if commit_changes and not result.replayed:
             await commit(uow)
         return result
 
@@ -1488,6 +1492,7 @@ class SetCodeEvidenceDispositionUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> CodeEvidenceDispositionMutationResult:
         await _load_policy(board_id=command.board_id, uow=uow)
         await _authorize(
@@ -1532,7 +1537,8 @@ class SetCodeEvidenceDispositionUseCase:
             active_state=("active" if result.disposition.active else "cleared"),
             spec_version=result.spec_version,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return result
 
 
@@ -1824,6 +1830,7 @@ class CreateImplementationTargetUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> ImplementationTargetMutationResult:
         policy = await _load_policy(board_id=command.board_id, uow=uow)
         await _authorize(
@@ -1868,7 +1875,8 @@ class CreateImplementationTargetUseCase:
             revision=result.target.revision,
             payload_sha256=canonical_code_traceability_sha256(result.target),
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return result
 
 
@@ -1973,6 +1981,7 @@ class SubmitImplementationTargetResolutionUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> ImplementationTargetResolutionResult:
         policy = await _load_policy(board_id=command.board_id, uow=uow)
         await _authorize(
@@ -2030,7 +2039,7 @@ class SubmitImplementationTargetResolutionUseCase:
             selector_fingerprint=resolution.selector_fingerprint,
             payload_sha256=resolution.payload_sha256,
         )
-        if not result.replayed:
+        if commit_changes and not result.replayed:
             await commit(uow)
         return result
 

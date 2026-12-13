@@ -89,7 +89,7 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             schema = next(tool.inputSchema for tool in await mcp.list_tools() if tool.name == "pulse_discovery_save")
             assert set(schema["required"]) == {"board_id", "kind", "request_id", "patch"}
             assert schema["properties"]["board_id"]["type"] == "string"
-            assert set(schema["properties"]["kind"]["enum"]) == {"story", "ideation", "refinement"}
+            assert set(schema["properties"]["kind"]["enum"]) == {"topic", "story", "ideation", "refinement"}
             validator = Draft202012Validator(schema)
             draft = {"board_id": "work", "kind": "story", "request_id": "story-schema",
                      "patch": {"title": "Example", "description": "Describe the need", "topic_id": "topic"}}

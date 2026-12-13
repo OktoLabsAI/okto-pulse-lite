@@ -8,6 +8,33 @@ Set `scope_ref.type` to `ideation`, `refinement` or `spec` and use the
 corresponding entity ID in `scope_ref.id`. Each example below uses a different
 stage. The same resource format works in all three stages.
 
+### Apply the board rules
+
+Read `pulse_read` with `target_type=context` and follow `result.next_cursor`.
+For each applicable `effective_guidelines` entry read the bound revision
+using its `id`.
+
+```json pulse_read
+{"board_id":"board-1","target_type":"guideline","target_id":"guideline-id","profile":"full"}
+```
+
+Apply `result.content` according to scope, priority and enforcement. Compare
+`result.content_ref` and `result.content_sha256` with the context entry.
+Refresh the context if the binding changed. If access is missing, identify
+the affected rule and request access before relying on it.
+
+For interface work check `result.design_system` in the context. If configured
+and resolvable, use `effective.design_system_id` with `profile=effective` to read the pinned payload.
+
+```json pulse_read
+{"board_id":"board-1","target_type":"design_system","target_id":"design-id","profile":"effective"}
+```
+
+Check `result.state=available` and `result.pinned_version`. When the
+catalog differs, request the correct snapshot or a binding decision. Do not
+label newer tokens with the pinned version. If there is no configured design,
+the design check does not apply. A broken binding needs an owner decision.
+
 ### Architecture diagram
 
 Use `resource_type: "diagram"` and submit the editable Mermaid source in the
@@ -42,6 +69,22 @@ per screen.
 }
 ```
 
+Stories also accept mockups using `scope_ref.type=story`. For an applicable
+Design System supply the actual ID, version and evidence in `patch`. An
+advisory check can save with a warning. A blocking check requires matching
+evidence before saving. Inspect `design_system_gate` in the result.
+Only cite tokens or components used by the submitted HTML.
+
+```json pulse_resource_save
+{
+  "board_id":"board-1","scope_ref":{"type":"spec","id":"spec-1"},
+  "resource_type":"mockup","request_id":"mockup-design-1",
+  "patch":{"title":"Save state","design_system_ref":"design-id","design_system_version":2,
+           "design_system_evidence":{"tokens":["surface","text"]}},
+  "content":"<main style='background:var(--surface);color:var(--text)'>Saved</main>"
+}
+```
+
 ### Knowledge Base entry
 
 Use `resource_type: "knowledge"` for a KB entry scoped to the selected artifact.
@@ -61,48 +104,59 @@ Send Markdown as `content`.
 To edit a resource, use its returned ID as `resource_id` and its revision as
 `expected_revision`. Supply a new request ID.
 
-Use `pulse_read` with `target_type: context` for effective guidelines and the
-design system pin. Read linked catalog content with `target_type: design_system`
-and the Design System ID as `target_id`. Check `pinned_version` and
-`catalog_version` in the Board context before authoring a mockup.
-Read the pinned guideline text at
-`GET /api/v1/boards/{board_id}/guidelines/{id}/revisions/{content_ref}`.
-For Board totals and the effective Design System, read `target_type: "board"`
-with `profile: "overview"`. Use `include` to page selected collections.
+### Reuse and verify resources
 
-Create boards with `pulse_project_save` and a unique
-request ID. The `project` profile returns the edit revision. Adopt guidelines
-with the impact receipt and digest. A null design system link restores the
-snapshotted default.
+Before creating more material read the artifact's consolidated context
+with `pulse_read`, `profile=context` and `context.profile=full`. Check
+inherited mockups, architecture, Knowledge and answered Q&A. Read a selected
+resource with `target_type=resource`, `profile=native`, `scope_ref`,
+`resource_type` and its actual `target_id`. Reuse effective material.
+Use [Knowledge](pulse-lite://guides/knowledge) to search prior decisions
+and [Specification](pulse-lite://guides/specification) to resolve conflicts.
 
-## Additional REST operations
+### Authorized board administration
 
-The scoped `native` resource profile returns revisions and content references.
-For REST authoring, read the architecture contract at
-`GET /api/v1/boards/{board_id}/architecture/schema`. Validate a draft with
-`POST /api/v1/architecture/validate` before saving.
+Only create a board when requested. First check the board directory.
 
-The local REST API accepts annotations on source mockups and copies Spec
-context into Cards. Use the Board-scoped `annotations`, `copy-mockups`, and
-`copy-answered-qa` operations in OpenAPI. Copied mockups are governed Card
-snapshots. The Q&A copy creates one comment from answered questions.
+```json pulse_project_save
+{"request_id":"new-board-1","patch":{"name":"Product discovery"}}
+```
 
-The Board-scoped Knowledge Graph reads in OpenAPI include decision history,
-recorded alternatives, constraint context and lessons learned from Bugs.
-Use the graph's Decision or Constraint IDs for the individual reads.
-Use the Board audit `takedown` operation to read a deletion timeline by its
-event ID or delivery key. The Board `grounding` operation checks named
-entities against the graph rows supplied in the request.
+For an authorized edit read `target_type=board` and `profile=project` to
+obtain `expected_revision`. A new board can bind known guideline revisions.
+For an existing board, list authorized catalog revisions with
+`pulse_list` using `entity_type=guideline`. Follow `next_offset` with `offset`.
+Preview the selected revision before changing its binding.
 
-Use the Board-scoped `me/mentions` routes to read your mentions, mark selected
-items as seen, and get unseen counts. Authenticate with your agent key in the
-Bearer header.
+```json pulse_project_save
+{"board_id":"board","request_id":"preview-1","expected_revision":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+ "guideline_preview":{"guideline_id":"rule-id","revision_id":"revision-id","priority":2,
+ "enforcement":"advisory","minimum_confidence":70}}
+```
 
-Use `GET /api/v1/boards/{board_id}/activity` to read Board activity with optional
-`action` and `card_id` filters. Set `envelope=true` to obtain `next_cursor` and
-reuse it with the same Board and filters. `include_details=true` adds sanitized
-details and attribution.
+Read `impact.items`. Only after approval, submit the returned `adoption`
+as the sole entry in `patch.guidelines` with the same project revision and
+a new request ID. Repeat the preview after any conflict.
+A null design link restores the snapshotted default. Refresh the effective
+context after a change. Use `profile=overview` for board totals.
 
-Submit the Spec through the unified validation flow. Follow any Knowledge
-findings in that report. The application projects the reviewed decisions into
-the graph. See the Specification guide for resolution commands.
+### Optional checks and snapshots
+
+```json pulse_resource_save
+{"board_id":"board","resource_type":"diagram_preview","request_id":"preview-diagram","mermaid":"flowchart LR\n A --> B"}
+```
+
+Syntax preview saves nothing. To annotate an editable mockup, send
+`resource_type=mockup_annotation`, `scope_ref`, `resource_id`, the current
+resource `expected_revision` and `text`. Check the updated resource.
+Use inherited content by default. Only if requested, copy selected Spec
+mockups (`resource_type=copy_mockups`, `screen_ids`) or answered Q&A
+(`copy_answers`) to a Task with `spec_id`, `card_id`, `expected_spec_revision`
+and `expected_card_revision`. Supply `board_id` and a new `request_id`.
+The copy is a snapshot. Recheck its source after changes.
+
+For board activity use `pulse_list` with `entity_type=activity`, optional
+`action` or `card_id`, and follow `next_cursor`. Use `entity_type=mention`
+for your own inbox, `include_seen` for history and `next_offset` for paging.
+Reading leaves mentions unseen. Mark only reviewed IDs with
+`pulse_message_post` using `board_id`, `request_id` and `mark_mentions_seen`.

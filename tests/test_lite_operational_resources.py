@@ -43,12 +43,12 @@ def test_unknown_guide_is_not_resolved_as_a_file():
 def test_specification_guide_example_matches_unified_validation_contract():
     from core.domain.spec_planning import SpecPlanningManifest
     from core.domain.spec_qualitative_assessment import SpecQualitativeAssessment
-    from pulse_lite.adapters.lite_mcp_host import _public_transition_input, _schema
+    from pulse_lite.adapters.lite_mcp_host import _schema
 
     guide = resources.read_operational_resource("pulse-lite://guides/specification")["content"]
     example = guide.split("Example `pulse_transition` submission", 1)[1]
     request = json.loads(example.split("```json pulse_transition\n", 1)[1].split("\n```", 1)[0])
-    Draft202012Validator(_public_transition_input(_schema("pulse_transition", "input"))).validate(request)
+    Draft202012Validator(_schema("pulse_transition", "input")).validate(request)
     validation = request["validation"]
     SpecPlanningManifest.model_validate(validation["expected_planning_manifest"])
     SpecQualitativeAssessment.model_validate(validation["qualitative_assessment"])
@@ -57,16 +57,19 @@ def test_specification_guide_example_matches_unified_validation_contract():
 
 
 def test_all_guide_requests_match_public_tool_schemas():
-    from pulse_lite.adapters.lite_mcp_host import _public_transition_input, _schema
+    from pulse_lite.adapters.lite_mcp_host import _schema
 
-    transition = _public_transition_input(_schema("pulse_transition", "input"))
+    transition = _schema("pulse_transition", "input")
     transition_validator = Draft202012Validator(transition)
+    covered = set()
     for guide in resources.operational_resources():
         content = resources.read_operational_resource(guide.uri)["content"]
         examples = re.findall(r"^```json (\w+)\n(.*?)\n```", content, re.M | re.S)
         assert len(examples) == len(re.findall(r"^```json\b", content, re.M)), guide.name
         requests = [(name, json.loads(body)) for name, body in examples]
         for name, payload in requests:
+            if name.startswith("pulse_"):
+                covered.add(name)
             if name == "pulse_transition":
                 transition_validator.validate(payload)
             elif name == "checklist_item":
@@ -85,12 +88,47 @@ def test_all_guide_requests_match_public_tool_schemas():
                     assert name == "knowledge_resolutions"
                     transition_validator.validate({**base, "validation": {**base["validation"], **payload}})
 
+    contracts = Path(__file__).resolve().parents[1] / "contracts" / "migration"
+    assert covered == {p.name.split(".")[0] for p in contracts.glob("pulse_*.input.schema.json")}
 
-def test_next_step_ambiguity_examples_match_each_advertised_branch():
-    from pulse_lite.adapters.lite_mcp_host import _public_transition_input, _schema
+
+def test_mcp_instructions_keep_pulse_operations_inside_the_connection():
+    from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
+    from unittest.mock import AsyncMock
+
+    host = build_lite_mcp_host(AsyncMock(), AsyncMock())
+    text = [host.instructions, *(resources.read_operational_resource(guide.uri)["content"]
+                                 for guide in resources.operational_resources())]
+    for instruction in text:
+        assert not re.search(r"\bREST\b|/api/v\d|\bOpenAPI\b|\bBearer\b|pulse-lite test-runner|/docs\b",
+                             instruction, re.I)
+    assert "target_type=guideline" in host.instructions
+
+
+def test_precedence_rejects_mixed_scopes_and_points_to_the_predecessor_graph():
+    from pulse_lite.adapters.lite_mcp_host import _schema
     from pulse_lite.inbound.lite_mcp_next_step import primary_next_step
 
-    validator = Draft202012Validator(_public_transition_input(_schema("pulse_transition", "input")))
+    validate = Draft202012Validator(_schema("pulse_relation_save", "input"))
+    edge = {"board_id": "board", "source": {"type": "spec", "id": "first"},
+            "target": {"type": "spec", "id": "second"}, "operation": "add", "relation_type": "precedes",
+            "expected_revision": 2, "expected_edition": 1, "request_id": "link"}
+    validate.validate(edge)
+    assert not validate.is_valid({**edge, "target": {"type": "task", "id": "second"}})
+    assert not validate.is_valid({**edge, "relation_type": "depends_on"})
+    step = primary_next_step("board", {"target": edge["target"], "lifecycle": "validated", "next_actions": []},
+                             [{"blocking": True, "next_action": "read_spec_dependencies"}])
+    assert step["tool"] == "pulse_read"
+    assert step["state"] == "blocked"
+    assert step["arguments"]["target_id"] == "spec:second"
+    Draft202012Validator(_schema("pulse_read", "input")).validate(step["arguments"])
+
+
+def test_next_step_ambiguity_examples_match_each_advertised_branch():
+    from pulse_lite.adapters.lite_mcp_host import _schema
+    from pulse_lite.inbound.lite_mcp_next_step import primary_next_step
+
+    validator = Draft202012Validator(_schema("pulse_transition", "input"))
     for kind in ("ideation", "refinement"):
         entity_ref = {"type": kind, "id": "example"}
         guide = {

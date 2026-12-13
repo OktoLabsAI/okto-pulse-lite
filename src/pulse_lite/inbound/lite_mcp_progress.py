@@ -79,7 +79,7 @@ _TEST_START_LINKS = frozenset({"card_without_scenarios", "scenario_link_missing"
 _TASK_LINK_GUIDANCE = (
     "Choose the active requirement or rule this Task implements. Call pulse_relation_save "
     "with relation_type=link_task and operation=add, using the Task as source and that item as target. "
-    "Read the Task with pulse_read profile=detail for spec_links, including the Spec edition "
+    "Read the Task with pulse_read target_type=card profile=detail for spec_links, including the Spec edition "
     "and the exact Spec and Card revisions."
 )
 _CURSOR = re.compile(r"progress-v1:([0-9a-f]{64}):([1-9][0-9]{0,8})")
@@ -347,7 +347,7 @@ async def _planning_links(
             reason = (
                 "Link the responsible Task using pulse_relation_save with relation_type=link_task and "
                 "operation=add. The Task is the source, and this item is the target. "
-                "Read the Task with pulse_read profile=detail to obtain the Spec and Card revisions."
+                "Read the Task with pulse_read target_type=card profile=detail to obtain the Spec and Card revisions."
             )
             if kind == "business_rule":
                 reason = (
@@ -515,7 +515,7 @@ async def _guide(
                             f"maximum drift {policy['max_drift']}%."
                         )
                     else:
-                        blocked_reason = "The Task is ready for its reviewer. Request a Task review in the dashboard and continue other eligible work from the Spec's pulse_next."
+                        blocked_reason = "The Task is ready for its reviewer. Have an authorized reviewer follow pulse_next to submit review_task. Continue other eligible work from the Spec's pulse_next."
                 else:
                     blocked_reason = "Finish implementation and verification, then use pulse_transition with action validate to request a Task review."
             link_blocked = destination == "in_progress" and structural_pending
@@ -537,6 +537,7 @@ async def _guide(
                     "id": gate_id, "kind": "transition_blocked", "source_ref": reference,
                     "blocking": True, "reason": blocked_reason,
                     "next_action": {
+                        "spec_dependencies_incomplete": "read_spec_dependencies",
                         "spec_status_too_early": "read_spec_progress",
                         "spec_validation_gate_required": "validate_spec",
                         "spec_validation_required": "validate_spec",
@@ -611,8 +612,12 @@ async def _guide(
     guide_names = {"execution", "progress"} if target.native_kind == "card" else {
         "specification" if target.native_kind == "spec" else "discovery",
     }
-    if target.native_kind in {"ideation", "refinement", "spec"}:
+    if target.native_kind in {"story", "ideation", "refinement", "spec", "card"}:
         guide_names.add("project-resources")
+    if target.native_kind == "spec":
+        guide_names.add("execution")
+    if target.native_kind in {"refinement", "spec", "card"}:
+        guide_names.add("knowledge")
     next_actions = [item["next_action"] for item in pending] + recommended
     if "transition:record_ambiguity" in recommended:
         next_actions.insert(0, "transition:record_ambiguity")
@@ -1275,12 +1280,10 @@ def _verification_setup(scenario_ids, runners, truncated, *, board_id):
         return None
     unchecked = sorted(scenario_id for scenario_id in scenario_ids if not (runners or {}).get(scenario_id))
     instruction = (
-        "Plan automated verification for these scenarios. An external product can use one project runner for the board. "
-        "On the Pulse host, run this from the repository root with your project name: "
-        f"`pulse-lite test-runner my-project --project --workspace . --source-ref external:my-project --board-id {board_id}`. "
-        "Write the tests alongside implementation and commit them at the selectors that pulse_next supplies. "
-        "Runner setup is required to record external proof. Eligible work can start while setup is pending. For Pulse API tests, "
-        "use local API inline replay or a registered HTTP manifest. See pulse-lite://guides/progress."
+        f"Board ID {board_id}. Check work.scenarios[].external_runners for an authorized runner and test_selector. "
+        "If authorization is missing, send pulse_project_save runner_request once for the affected Task and repository. Check the Task discussion and recheck pulse_next. "
+        "Eligible work can start. When proof is due, use pulse_report_progress to record blocked with notes "
+        "if still unavailable. Use pulse_next to find other eligible work and recheck after authorization."
         if unchecked else
         "Read work.scenarios on each Task. For a project runner, write and commit the test at test_selector. "
         "Confirm each selected test asserts the planned outcome."
@@ -1345,6 +1348,7 @@ async def _load_progress_report(arguments: dict, actor: ActorContext, uow: Commu
         **arguments, "expected_revision": expected_revision, "expected_spec_revision": expected_spec_revision,
         "scenario_results": scenarios,
     }
+    request.pop("known_material_revision", None)
     current_spec_id = target.spec.id if target.spec is not None else None
     replay = await store.recall_progress(actor=actor, board_id=board_id, request=request, current_spec_id=current_spec_id)
     if replay is not None:
@@ -1444,7 +1448,7 @@ async def _issue_progress_proof(target, patch, actor, uow):
                 "VALIDATION_ERROR", "automated_test_replay_required",
                 "This automated_test needs executable verification. For an external project, use verification.inline_replay "
                 "with runner_ref from this scenario's work.scenarios[].external_runners and the full Git commit as revision. "
-                "For Pulse API checks, use declared HTTP inline steps or a registered verification.manifest_ref. "
+                "For a managed replay, supply its registered verification.manifest_ref through pulse_report_progress. "
                 "If the external runner is unavailable, record blocked "
                 "with notes identifying the scenario and the required test runner, then check pulse_next on the Spec.",
                 details={"scenario_id": patch["scenario_id"], "verification_method": "automated_test"},
@@ -1467,10 +1471,9 @@ async def _issue_progress_proof(target, patch, actor, uow):
                                      "evidence_v2.manifest_unexpected_fields"))):
             raise LiteToolError(
                 "VALIDATION_ERROR", "scenario_http_manifest_unavailable",
-                f"Scenario {patch['scenario_id']}: verification.manifest_ref identifies a registered declarative "
-                "manifest for Pulse's API. For a repository test, use verification.inline_replay with the "
-                "scenario's scoped runner_ref and full Git commit. If needed, use pulse-lite test-runner --project "
-                "on the Pulse host to authorize the repository once.",
+                f"Scenario {patch['scenario_id']}: verification.manifest_ref requires a registered replay. "
+                "For a repository test use verification.inline_replay with this scenario's runner_ref and full Git commit. "
+                "Check work.verification_setup in pulse_next. If authorization is missing, report blocked with notes.",
             ) from exc
         raise LiteToolError("VALIDATION_ERROR", "scenario_verification_rejected",
                             f"Scenario {patch['scenario_id']}: {exc}") from exc

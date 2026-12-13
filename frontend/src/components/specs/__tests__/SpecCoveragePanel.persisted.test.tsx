@@ -7,7 +7,7 @@ import { deliverySummary } from '@/components/code-traceability/__tests__/delive
 import { READINESS_CHANGED } from '@/lib/readinessEvents';
 
 const api = vi.hoisted(() => ({
-  getSpecCoverage: vi.fn(),
+  activateBoardRuntime: vi.fn(), getSpecCoverage: vi.fn(),
   getScopeProgress: vi.fn(),
   getPersistedReadinessProjection: vi.fn(),
   getDeliverySummary: vi.fn(),

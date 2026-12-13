@@ -288,6 +288,7 @@ class McpGetActivityLogUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpGetActivityLogResult:
         await require_authorization(
             actor,
@@ -312,7 +313,8 @@ class McpGetActivityLogUseCase:
         )
         if not can_read_validations:
             rows = [redact_task_validation_activity(row) for row in rows]
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
 
         next_cursor: str | None = None
         if next_cursor_pair:

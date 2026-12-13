@@ -98,6 +98,9 @@ async def _validate_new_card_links(uow: CommunityUnitOfWork, existing, data: Spe
 
 async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_write()
+    if "code_evidence_disposition" in arguments:
+        from pulse_lite.inbound.lite_mcp_evidence import save_proof
+        return await save_proof(arguments, actor, uow)
     if "project_structure_batch" in arguments:
         return await save_project_structure(arguments, actor, uow)
     if "code_evidence_link" in arguments:

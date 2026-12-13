@@ -199,6 +199,48 @@
             },
             "work": {
               "$ref": "#/$defs/LiteWork"
+            },
+            "board_material": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "board_id": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "unchanged": {
+                  "type": "boolean"
+                },
+                "guidelines": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "revision",
+                      "content_sha256",
+                      "enforcement"
+                    ]
+                  }
+                },
+                "design_system": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "state",
+                    "pinned_version"
+                  ]
+                }
+              },
+              "required": [
+                "board_id",
+                "revision",
+                "unchanged",
+                "guidelines"
+              ]
             }
           },
           "additionalProperties": false,
@@ -829,7 +871,12 @@
           "maxLength": 255
         },
         "verification_status": {
-          "enum": ["passed", "failed", "stale", "blocked"],
+          "enum": [
+            "passed",
+            "failed",
+            "stale",
+            "blocked"
+          ],
           "description": "Current proof state. An acceptance ID can refer to proof that is stale for the latest checkpoint."
         }
       },
@@ -1590,10 +1637,21 @@
                 "thresholds": {
                   "type": "object",
                   "properties": {
-                    "min_completeness": { "type": "integer", "minimum": 0, "maximum": 100 },
-                    "max_drift": { "type": "integer", "minimum": 0, "maximum": 100 }
+                    "min_completeness": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "max_drift": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
                   },
-                  "required": ["min_completeness", "max_drift"],
+                  "required": [
+                    "min_completeness",
+                    "max_drift"
+                  ],
                   "additionalProperties": false
                 },
                 "tool": {
