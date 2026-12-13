@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Okto Pulse Lite · Desenvolvimento estruturado para agentes de IA</title>
+<meta name="description" content="Desenvolva sistemas complexos com modelos menores. O Okto Pulse Lite organiza specs, tarefas e verificações para agentes de programação via MCP na sua máquina.">
+<meta name="theme-color" content="#f8fbff">
+<meta property="og:title" content="Okto Pulse Lite">
+<meta property="og:description" content="Desenvolva sistemas complexos com modelos menores. O Okto Pulse Lite organiza specs, tarefas e verificações para agentes de programação via MCP na sua máquina.">
+<meta property="og:image" content="https://oktolabsai.github.io/okto-pulse-lite/assets/tasks.png">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="pt-BR" href="pt-br.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" href="assets/geist.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top" aria-label="Okto Pulse Lite"><img src="assets/mark.svg" width="38" height="38" alt="">Okto Pulse <span>Lite</span></a>
+<nav id="nav"><a href="#screens">Telas</a><a href="#workflow">Fluxo</a><a href="#install">Instalação</a><a href="https://github.com/OktoLabsAI/okto-pulse-lite/tree/main/src/pulse_lite/resources/lite">Guias MCP<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav>
+<div class="end"><a class="lang" href="index.html" lang="en" aria-label="English"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></svg>EN</a>
+<a class="github" href="https://github.com/OktoLabsAI/okto-pulse-lite"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.15c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.19 1.19a11.04 11.04 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.59.23 2.77.11 3.06.75.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.15v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub</a>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button></div>
+</div></header>
+<main>
+<div class="intro">
+<div class="trace"><svg viewBox="0 0 540 240" fill="none" aria-hidden="true"><path d="M0 126H190l10 -13 12 23 21 -91 27 147 24 -97 15 31H540"/><circle cx="133" cy="126" r="4"/><circle cx="344" cy="126" r="4"/></svg><svg viewBox="0 0 540 240" fill="none" aria-hidden="true"><path d="M0 126H190l10 -13 12 23 21 -91 27 147 24 -97 15 31H540"/><circle cx="133" cy="126" r="4"/><circle cx="344" cy="126" r="4"/></svg></div>
+<section class="hero wrap">
+<a class="version" href="https://pypi.org/project/okto-pulse-lite/"><span></span>Disponível no PyPI<b>v0.4.7</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<h1>Sistemas complexos.<br><em>Modelos menores.</em></h1>
+<p>O Okto Pulse Lite organiza specs, tarefas e evidências de teste na sua máquina para que agentes de IA trabalhem com segurança até em sistemas existentes.</p>
+<div class="cta"><a class="btn" href="#install">Começar agora<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button class="copy quick" data-copy="pip install okto-pulse-lite" aria-label="Copiar comando de instalação"><b>$</b> <code>pip install okto-pulse-lite</code><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button></div>
+</section>
+<section class="tour wrap" id="screens" aria-label="Telas">
+<div class="switch" role="tablist" aria-label="Telas"><button id="tasks" role="tab" aria-controls="view" aria-selected="true" tabindex="0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 8v6m4-6v8m4-8v4"/></svg>Tarefas</button><button id="ideation" role="tab" aria-controls="view" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6m-6-4v-1c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7v1H9Zm1-8 2 2 2-2m-2 2v6"/></svg>Ideação</button><button id="spec" role="tab" aria-controls="view" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h5"/></svg>Specs</button><button id="knowledge" role="tab" aria-controls="view" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 10v5m3-7 6 3M9 17l6-4"/></svg>Grafo de conhecimento</button></div>
+<div id="view" role="tabpanel" aria-labelledby="tasks">
+<div class="frame"><button class="photo" aria-label="Ampliar captura de tela"><img fetchpriority="high" src="assets/tasks.png" width="1200" height="798" alt="Tarefas de checkout com indicadores distintos de implementação e verificação"><img hidden src="assets/ideation.png" width="1200" height="798" alt="Ideias de checkout, entregas e pagamentos com perguntas pendentes"><img hidden src="assets/spec.png" width="1200" height="798" alt="Especificação de checkout com cinco requisitos funcionais ligados a tarefas"><img hidden src="assets/knowledge.png" width="1200" height="798" alt="Grafo ligando decisões de pedidos e pagamentos a restrições e falhas"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></button></div>
+<div class="caption" aria-live="polite"><p ><strong>Acompanhe a entrega.</strong> Veja quanto de cada tarefa já foi implementado e quanto já foi verificado.</p><p hidden><strong>Resolva as dúvidas em aberto.</strong> Avalie o escopo de cada ideia e identifique as perguntas que precisam de resposta antes do planejamento.</p><p hidden><strong>Ligue cada requisito a uma tarefa.</strong> Veja qual tarefa deve garantir que uma nova tentativa de pagamento retorne o pedido original.</p><p hidden><strong>Recupere o contexto da mudança.</strong> Explore as relações entre regras de retentativa, restrições de pagamento e decisões anteriores.</p><small>Dados de demonstração</small></div>
+</div>
+</section></div>
+<section class="wrap flow" id="workflow">
+<div class="label">Como funciona</div>
+<h2>Um plano que o agente consegue seguir.</h2>
+<div class="features"><article><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><h3>Uma tarefa por vez</h3><p>O Pulse divide uma spec complexa em tarefas com pré-requisitos e critérios de aceitação. O agente consulta <code>pulse_next</code> para saber qual delas pode iniciar.</p></article><article><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 9v6m12-6c0 6-6 9-9 9"/></svg><h3>Evolua sistemas existentes</h3><p>Associe decisões aos arquivos e métodos afetados. Registre o comportamento atual e defina cenários de regressão para o que deve ser preservado.</p></article><article><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><h3>Retome com evidências</h3><p>Cada registro de progresso identifica alterações em arquivos e o trabalho pendente. Na sessão seguinte, o agente pode retomar a tarefa, executar os testes restantes e confirmar a entrega.</p></article></div>
+<div class="case"><div><div class="label">O exemplo da Atlas Commerce</div>
+<h2>Uma compra.<br>Um pedido.</h2>
+<p>Acompanhe um caso de pedido duplicado, do relato inicial à correção verificada em uma aplicação existente.</p>
+<a class="textlink" href="https://github.com/OktoLabsAI/okto-pulse-lite/blob/main/src/pulse_lite/resources/lite/bootstrap.md">Ver o fluxo do agente<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+<ol><li><b>Story</b><span>Após uma falha de conexão, o cliente repete o pagamento e recebe dois pedidos.</span></li><li><b>Ideação</b><span>Defina o que deve acontecer quando a mesma solicitação de compra chegar duas vezes.</span></li><li><b>Refinamento</b><span>Investigue como o código atual registra pagamentos e trata novas tentativas.</span></li><li><b>Spec</b><span>Exija que ambas as requisições retornem o mesmo ID de pedido. Defina um teste com tentativas simultâneas.</span></li><li><b>Tarefas</b><span>Implemente a proteção, registre os arquivos alterados e comprove que existe apenas um pedido.</span></li></ol></div>
+</section>
+<section id="install"><div class="wrap installation"><div><div class="label">Instalação</div><h2>Execute o Pulse Lite localmente.</h2>
+<p>Use Python 3.11 a 3.13 com pip e venv. Escolha seu terminal, copie os comandos e mantenha o servidor em execução.</p>
+<a class="textlink" href="https://pypi.org/project/okto-pulse-lite/">Ver pacote no PyPI<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+<div class="terminal">
+<div class="shells" role="tablist" aria-label="Terminal"><button id="sh0" role="tab" aria-controls="cli" aria-selected="true" tabindex="0">Linux / macOS</button><button id="sh1" role="tab" aria-controls="cli" aria-selected="false" tabindex="-1">PowerShell</button><button id="sh2" role="tab" aria-controls="cli" aria-selected="false" tabindex="-1">CMD</button></div>
+<div id="cli" role="tabpanel" aria-labelledby="sh0"><pre><code>python3 -m venv pulse-lite-env
+. pulse-lite-env/bin/activate
+python -m pip install okto-pulse-lite
+pulse-lite serve</code></pre></div>
+<button class="copy full"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg> Copiar comandos</button>
+</div>
+<div class="setup"><h3>Conecte o agente de programação</h3>
+<p>Abra <a href="http://127.0.0.1:8100">127.0.0.1:8100</a> e escolha um board. Em <b>Menu → Agents</b>, crie um agente e conceda acesso ao board. Adicione a URL autenticada do MCP ao cliente de programação. Mantenha a chave em segredo.</p>
+<p>Experimente pedir ao agente</p><blockquote>“Use o Pulse Lite via MCP. Leia as diretrizes do meu board e consulte pulse_next. Diga qual tarefa está pronta para começar e o que preciso verificar.”</blockquote>
+</div></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top" aria-label="Okto Pulse Lite"><img src="assets/mark.svg" width="38" height="38" alt="">Okto Pulse <span>Lite</span></a><small>© 2026 Okto Labs</small><div><a href="https://github.com/OktoLabsAI/okto-pulse-lite/issues">Issues</a><a href="https://github.com/OktoLabsAI/okto-pulse-lite/blob/main/LICENSE">Elastic License 2.0</a><a href="https://github.com/OktoLabsAI/okto-pulse-lite">GitHub <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></footer>
+<dialog aria-label="Telas"><button class="x" aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img alt=""></dialog>
+<div role="status" class="toast"></div>
+</body></html>
