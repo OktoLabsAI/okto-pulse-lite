@@ -55,7 +55,7 @@ dependencies = [
     "okto-grafx[accel]==0.0.8",
     "requests>=2.32.0,<3.0.0",
     "filelock>=4.2.1,<5.0.0",
-    "chardet>=3.0.2,<6.0.0",
+    "chardet>=3.0.2,<8.0.0",
     "sentence-transformers>=2.5.0,<6.0.0",
 ]
 
